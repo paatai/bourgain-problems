@@ -1,0 +1,4 @@
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/disc-algebra-extension/audit-second/t9_bmo.py:49: RuntimeWarning: invalid value encountered in scalar divide
+  re = max(re, norm(e(b)) / bmo(b))
+n=1 N=16 nN=16 q=4: max ||j(x)||/||x|| = 1.0000 (bound sqrt2; x = 1: 1.0000), max ||e(b)||/||b|| = 1.0000 (bound 1), |e(j(x)) - x| <= 0.0e+00
+n=2 N=64 nN=128 q=7: max ||j(x)||/||x|| = 1.1948 (bound sqrt2; x = 1: 1.0000), max ||e(b)||/||b|| = 0.5023 (bound 1), |e(j(x)) - x| <= 1.9e-15

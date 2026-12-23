@@ -1,0 +1,17 @@
+A. exhaustive exact checks of Theorem 5, small L
+  L=1 N=1 t_N=2.0393 |U|=2 p=1 |T|=4: orthonormal True, mean zero True, max|psi|=2/sqrt2; max|S_x(y)|=1; ||sum c psi(x)psi|| = 1 (= maxS/N: True), K2 >= 1
+  L=2 N=3 t_N=4.0787 |U|=8 p=1 |T|=32: orthonormal True, mean zero True, max|psi|=2/sqrt2; max|S_x(y)|=3; ||sum c psi(x)psi|| = 1 (= maxS/N: True), K2 >= 1
+  L=3 N=7 t_N=6.9657 |U|=112 p=7/8 |T|=896: orthonormal True, mean zero True, max|psi|=2/sqrt2; max|S_x(y)|=5; ||sum c psi(x)psi|| = 5/7 (= maxS/N: True), K2 >= 7/5
+B. exact RS averages by brute force over all signs and all points (no splitting)
+  L=1: exact RS constant (real coeff., from the uniform vector) = sqrt2*1 = 1.4142  (Theorem 5(b): <= 4 sqrt2 = 5.6569)
+       65 further coefficient vectors: E||.|| >= p*sum max(|a|,|b|)/sqrt2 and >= |c|_1/(sqrt2*1) hold exactly: True; smallest ratio sqrt2*E||.||/|c|_1 = 1
+  L=2: exact RS constant (real coeff., from the uniform vector) = sqrt2*1 = 1.4142  (Theorem 5(b): <= 4 sqrt2 = 5.6569)
+       76 further coefficient vectors: E||.|| >= p*sum max(|a|,|b|)/sqrt2 and >= |c|_1/(sqrt2*1) hold exactly: True; smallest ratio sqrt2*E||.||/|c|_1 = 1
+  L=3: exact RS constant (real coeff., from the uniform vector) = sqrt2*1792/1711 = 1.4812  (Theorem 5(b): <= 4 sqrt2 = 5.6569)
+       92 further coefficient vectors: E||.|| >= p*sum max(|a|,|b|)/sqrt2 and >= |c|_1/(sqrt2*1792/1711) hold exactly: True; smallest ratio sqrt2*E||.||/|c|_1 = 1711/1792
+C. Step 6 on two blocks (L=1 and L=2; product space), exact
+  orthonormal on the product: True; ||F1+F2|| >= (||F1||+||F2||)/2 for all signs, 200 vectors: True; smallest E||.||/|c|_1 = 0.7299 (needed >= 1/(8 sqrt2) = 0.0884)
+
+real	0m13.910s
+user	0m12.904s
+sys	0m1.728s

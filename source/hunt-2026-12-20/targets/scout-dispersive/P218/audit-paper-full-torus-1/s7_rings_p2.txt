@@ -1,0 +1,31 @@
+== d=1, R=[60, 240, 720], ell=[8, 14, 22], eps=0.03, nu=0.5
+  (B) p=1: max |sum eta^2 T_a - T_n| = 2.1e-18, max T_(n n0) = 1.7e-03
+  (B) p=2: max |sum eta^2 T_a - T_n| = 1.1e-18, max T_(n n0) = 8.4e-04
+  (B) p=3: max |sum eta^2 T_a - T_n| = 1.1e-18, max T_(n n0) = 8.4e-04
+  (A) p=2, block 1|2: |Y|=44, old modes 16, active 8: max |C - lam(p+1-p d)T| = 3.4e-08; with only the averages carried 1.5e-04;  e^-nu ell = 1.8e-02
+  (C) ring 2: nu ell = 7.0, log of the localization constant 6.31; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 0.07, deg 4/1 der: -0.00, deg 4/0 der: -0.00, deg 6/2 der: -0.00, deg 6/1 der: -0.00, deg 6/0 der: -0.00
+  (C) ring 3: nu ell = 11.0, log of the localization constant 10.62; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 0.11, deg 4/1 der: -0.00, deg 4/0 der: -0.00, deg 6/2 der: -0.00, deg 6/1 der: -0.00, deg 6/0 der: -0.00
+== d=1, R=[60, 240, 720], ell=[8, 14, 22], eps=0.1, nu=0.25
+  (B) p=1: max |sum eta^2 T_a - T_n| = 1.2e-09, max T_(n n0) = 1.9e-02
+  (B) p=2: max |sum eta^2 T_a - T_n| = 3.1e-10, max T_(n n0) = 9.6e-03
+  (B) p=3: max |sum eta^2 T_a - T_n| = 2.9e-10, max T_(n n0) = 9.0e-03
+  (A) p=2, block 1|2: |Y|=44, old modes 16, active 8: max |C - lam(p+1-p d)T| = 1.5e-05; with only the averages carried 4.1e-02;  e^-nu ell = 1.4e-01
+  (C) ring 2: nu ell = 3.5, log of the localization constant 3.79; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 0.21, deg 4/1 der: -0.01, deg 4/0 der: -0.01, deg 6/2 der: -0.02, deg 6/1 der: -0.02, deg 6/0 der: -0.02
+  (C) ring 3: nu ell = 5.5, log of the localization constant 8.77; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 3.73, deg 4/1 der: -0.01, deg 4/0 der: 0.53, deg 6/2 der: -0.02, deg 6/1 der: -0.02, deg 6/0 der: 0.07
+== d=1, R=[60, 240, 720], ell=[8, 14, 22], eps=0.1, nu=0.45
+  (B) p=1: max |sum eta^2 T_a - T_n| = 6.1e-07, max T_(n n0) = 4.7e-01
+  (B) p=2: max |sum eta^2 T_a - T_n| = 2.5e-08, max T_(n n0) = 2.3e-01
+  (B) p=3: max |sum eta^2 T_a - T_n| = 1.4e-08, max T_(n n0) = 1.2e-01
+  (A) p=2, block 1|2: |Y|=44, old modes 16, active 8: max |C - lam(p+1-p d)T| = 2.8e-06; with only the averages carried 4.8e-02;  e^-nu ell = 2.7e-02
+  (C) ring 2: nu ell = 6.3, log of the localization constant 20.82; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 1.06, deg 4/1 der: -0.02, deg 4/0 der: -0.01, deg 6/2 der: -0.02, deg 6/1 der: -0.02, deg 6/0 der: -0.02
+  (C) ring 3: nu ell = 9.9, log of the localization constant 24.85; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 2.38, deg 4/1 der: -0.01, deg 4/0 der: 0.08, deg 6/2 der: -0.02, deg 6/1 der: -0.02, deg 6/0 der: -0.02
+== d=1, R=[60, 240, 720], ell=[10, 24, 50], eps=0.02, nu=0.6
+  (B) p=1: max |sum eta^2 T_a - T_n| = 7.6e-19, max T_(n n0) = 5.4e-04
+  (B) p=2: max |sum eta^2 T_a - T_n| = 3.7e-19, max T_(n n0) = 2.7e-04
+  (B) p=3: max |sum eta^2 T_a - T_n| = 3.7e-19, max T_(n n0) = 2.7e-04
+  (A) p=2, block 1|2: |Y|=68, old modes 20, active 10: max |C - lam(p+1-p d)T| = 4.6e-09; with only the averages carried 1.2e-04;  e^-nu ell = 2.5e-03
+  (C) ring 2: nu ell = 14.4, log of the localization constant 6.67; max over all monomials of log|coef|+spread+weight: deg 4/2 der: -0.00, deg 4/1 der: -0.00, deg 4/0 der: -0.00, deg 6/2 der: -0.00, deg 6/1 der: -0.00, deg 6/0 der: -0.00
+  (C) ring 3: nu ell = 30.0, log of the localization constant 8.72; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 0.36, deg 4/1 der: -0.00, deg 4/0 der: -0.00, deg 6/2 der: -0.00, deg 6/1 der: -0.00, deg 6/0 der: -0.00
+== d=2, R=[6, 14, 24], ell=[1.6, 2.6, 4.0], eps=0.01, nu=0.7
+  (C) ring 2: nu ell = 1.8, log of the localization constant 11.49; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 1.84, deg 4/1 der: 1.09, deg 4/0 der: -0.00, deg 6/2 der: 1.45, deg 6/1 der: 0.70, deg 6/0 der: -0.00
+  (C) ring 3: nu ell = 2.8, log of the localization constant 12.99; max over all monomials of log|coef|+spread+weight: deg 4/2 der: 2.09, deg 4/1 der: 1.00, deg 4/0 der: 0.07, deg 6/2 der: 0.89, deg 6/1 der: 0.70, deg 6/0 der: -0.00

@@ -1,0 +1,15 @@
+(1) 1-sup|rhat(k)| over all densities r <= D0 on [-V,V] (V=1)
+  D0=0.55, k=.25,.5,1,2,4,8,16,40: 0.0086 0.0341 0.1322 0.4667 0.6940 0.7661 0.8815 0.8810   min over k>=0.5: 0.0341
+  D0=1.00, k=.25,.5,1,2,4,8,16,40: 0.0026 0.0104 0.0411 0.1585 0.1669 0.2710 0.3392 0.3503   min over k>=0.5: 0.0104
+  D0=2.00, k=.25,.5,1,2,4,8,16,40: 0.0007 0.0026 0.0104 0.0411 0.0411 0.0724 0.0837 0.0957   min over k>=0.5: 0.0026
+  D0=5.00, k=.25,.5,1,2,4,8,16,40: 0.0001 0.0004 0.0017 0.0067 0.0067 0.0118 0.0118 0.0157   min over k>=0.5: 0.0004
+(2) E sum_n|psi_n(x)||psi_n(y)|, d = 1, H = eps*Delta+V, laws depend on x
+  eps=0.5 iid         N=60: rate 0.1164, value at N/3 7.2e-02  N=120: rate 0.1006, value at N/3 1.0e-02  N=240: rate 0.0918, value at N/3 2.9e-04
+  eps=0.5 alternating N=60: rate 0.0861, value at N/3 1.3e-01  N=120: rate 0.0695, value at N/3 3.5e-02  N=240: rate 0.0589, value at N/3 3.6e-03
+  eps=0.5 two-block   N=60: rate 0.1752, value at N/3 2.4e-02  N=120: rate 0.1617, value at N/3 1.0e-03  N=240: rate 0.1543, value at N/3 4.0e-06
+  eps=1.0 iid         N=60: rate 0.0446, value at N/3 3.2e-01  N=120: rate 0.0349, value at N/3 1.7e-01  N=240: rate 0.0287, value at N/3 5.6e-02
+  eps=1.0 alternating N=60: rate 0.0358, value at N/3 3.9e-01  N=120: rate 0.0273, value at N/3 2.3e-01  N=240: rate 0.0215, value at N/3 1.0e-01
+  eps=1.0 two-block   N=60: rate 0.0641, value at N/3 2.2e-01  N=120: rate 0.0538, value at N/3 7.7e-02  N=240: rate 0.0416, value at N/3 1.7e-02
+  eps=2.0 iid         N=60: rate 0.0184, value at N/3 5.6e-01  N=120: rate 0.0138, value at N/3 4.3e-01  N=240: rate 0.0103, value at N/3 3.0e-01
+  eps=2.0 alternating N=60: rate 0.0150, value at N/3 6.0e-01  N=120: rate 0.0115, value at N/3 4.8e-01  N=240: rate 0.0082, value at N/3 3.6e-01
+  eps=2.0 two-block   N=60: rate 0.0257, value at N/3 4.8e-01  N=120: rate 0.0193, value at N/3 3.4e-01  N=240: rate 0.0148, value at N/3 2.0e-01

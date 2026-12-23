@@ -1,0 +1,28 @@
+(1) Numbers
+  ok  120 sequences; violations of 0<u<=1/2, T_i(1-u_i)<=T_(i-1), mu identity, strict convexity, last bound: [0, 0, 0, 0, 0]
+  ok  smallest gain f(x+y)-f(x)-yf'(x), divided by 1-tanh x: 7.5e-07 > 0
+  ok  mu_i at the end is large for the quickly growing solutions (smallest: 1.23e+64)
+(4) correction b_1 in the new gaps: |b_1~| <= C h (1 + log(pi/h))
+      quotients: 1.298 1.196 1.122 1.065 1.020 0.983 0.953 0.927
+  ok  the quotient stays bounded
+  ok  (14.11) on 300 random trigonometric polynomials (violations: 0)
+(5) Remark 64(ii)
+  ok  T_(2^m) >= m-th term (violations: 0); R_i log^2(i+1) >= 0.360; partial sum of R_i = 1950
+(6) Corollary 62 and Remark 64(iv)
+  ok  k_i - k_(i-1) >= i^2 and k_(i-1) >= i^2 for i >= 7 (violations: 0)
+  ok  R_i >= 1/(i_1+i) for beta = 1 (violations: 0)
+      k_i = i^3, beta = 1.0: partial sums of P_k up to k = 10^9, 10^12, 10^15: 752254 7.50225e+07 7.50023e+09 -> diverges
+      k_i = i^3, beta = 2.0: partial sums of P_k up to k = 10^9, 10^12, 10^15: 2283.3 22543.7 225054 -> diverges
+      k_i = i^3, beta = 3.0: partial sums of P_k up to k = 10^9, 10^12, 10^15: 54.1614 67.1312 80.085 -> diverges
+      k_i = i^3, beta = 3.5: partial sums of P_k up to k = 10^9, 10^12, 10^15: 32.0505 32.4906 32.6295 -> converges
+      k_i = i^3, beta = 4.0: partial sums of P_k up to k = 10^9, 10^12, 10^15: 27.4204 27.4381 27.4399 -> converges
+      k_i = i^3, beta = 5.0: partial sums of P_k up to k = 10^9, 10^12, 10^15: 25.4458 25.4458 25.4458 -> converges
+(7) constants
+  ok  pi + (2/pi)/4 = 3.3007 <= 4
+  ok  pi + (6/pi)/4 = 3.6191 < 4
+  ok  L_0/16 <= 2 pi/16 = 0.3927 < 1/2
+all checks passed
+
+real	0m4.031s
+user	0m3.840s
+sys	0m0.170s

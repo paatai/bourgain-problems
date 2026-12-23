@@ -1,0 +1,14 @@
+binary tree a=0.1 eta=0.1 functions per gap=3
+levels   n  gaps  delta  4pi/delta  C(random)  C(level sign)  C(order sign)  C(greedy)  LP 1/s   time
+   1      1     4   1.864     6.74       9.59         9.59          9.59         9.59      8.91   0s
+   2      3     8   1.061    11.85      22.16        22.16         22.16        22.16     21.02   0s
+   3      7    16   1.001    12.56      22.16        25.08         30.46        30.46     27.83   0s
+   4     15    32   0.930    13.51      30.05        28.99         28.85        35.14     32.40   0s
+   5     31    64   0.902    13.94      41.47        40.05         29.18        40.06     35.20   3s
+binary tree a=0.05 eta=0.2 functions per gap=3
+levels   n  gaps  delta  4pi/delta  C(random)  C(level sign)  C(order sign)  C(greedy)  LP 1/s   time
+   1      1     4   5.580     2.25       3.28         3.28          3.28         3.28      3.01   0s
+   2      3     8   4.562     2.75       4.49         4.49          4.49         4.49      4.11   0s
+   3      7    16   4.599     2.73       4.56         4.77          5.18         5.18      4.83   0s
+   4     15    32   4.597     2.73       5.21         5.11          5.14         5.46      4.96   0s
+   5     31    64   4.572     2.75       5.67         5.83          5.16         6.39      5.24   1s

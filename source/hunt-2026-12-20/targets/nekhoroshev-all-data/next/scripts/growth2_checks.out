@@ -1,0 +1,47 @@
+ok    (1.2) sums
+ok    (1.2) squares
+ok    E0 = E1+E2-2E3
+ok    E1E2 = 2E1E3+2E2E3-3E3^2
+ok    five products independent (det = 1)
+ok    case table: all 25 solutions have n2, n2' in {0,E0,E1,E2,E3}
+ok    (vii) F = (y-x)(y+3x-4M)
+ok    (b) kappa=4: coefficient of M0^2 is -12
+ok    (b) kappa=2: degree 1 in M0, coefficient 8(p3-p0)
+ok    (b) kappa=0: F = (n-n')^2 - 4(f0-f1)(f0-f2)
+ok    h''' = N/(8 F^(5/2))
+ok    64 c4^3 F = W^2 + 8 c4 N1 v + N0
+ok    box: (1.10) and F <= H^2 at 48 points; max |low| R/(sqrt(Theta) M_*) = 2.350 (<= 3), max |f|/(Theta M_*) = 1.021 (<= 1.2)
+ok    (1.02e7)^9 <= 1.2e63 and 1.2e63*300 <= 1e66
+ok    32e6*J^6 <= L/4 at J=1, R=3
+ok    calE <= 1e-6 eta^2
+ok    p1 <= 6.001 J
+ok    (2.17) first term <= 216.1
+ok    (2.17) sum <= 218
+ok    norms: ||K|| <= 12.01, ||E|| <= 36.01
+ok    12.01^2 <= 144.25
+ok    (a) derivative 73225.3 <= 73300
+ok    (a) 73300/80 <= 917
+ok    (a) ||Kz(0)||^2 <= 36.001 eta^2
+ok    (a) 300 eta eps_1 tau_1 <= 1e-3 eta^2
+ok    (a) total defect <= 0.01
+ok    (b) 2.01 and 290/J <= 1
+ok    (c) z_J
+ok    (d) ||N|| <= 3481, 6963
+ok    (2.19) 49 J eta eps_1 <= 1e-3 eta^2 and 4*12.01*||z||/eta <= 49
+ok    X_1' >= 66.481 eta^2 >= 66 eta^2
+ok    virial end: 33/6400 J^2eta^2 - c7 eta >= J^2eta^2/200
+ok    2.6: J/200 -> J/210
+ok    2.6: 0.99, 1.01
+ok    2.1: constants 3.7 and 13
+ok    2.3: 8J+2 <= 8.01J, 8.01*6.01 <= 49
+ok    3.2: 220/(210*1.01) >= 1, 0.99*2 >= 1
+ok    Lemma 10, spacing of square values: 2316 quadruples, min (y3-y0)^6 max|h3|/6 = 1.088e+04 (>= 1)
+ok    random points J=1 L=100000 without signs: failures (C1),(C2),(C3),coincidences = [0, 0, 0, 0]
+ok    random points J=1 L=100000 with signs: failures (C1),(C2),(C3),coincidences = [0, 0, 0, 0]
+ok    random points J=2 L=100000 without signs: failures (C1),(C2),(C3),coincidences = [0, 0, 0, 0]
+ok    random points J=2 L=100000 with signs: failures (C1),(C2),(C3),coincidences = [0, 0, 0, 0]
+ok    random points J=3 L=100000 without signs: failures (C1),(C2),(C3),coincidences = [0, 0, 0, 0]
+ok    random points J=3 L=100000 with signs: failures (C1),(C2),(C3),coincidences = [0, 0, 0, 0]
+ok    random points J=4 L=100000 without signs: failures (C1),(C2),(C3),coincidences = [0, 0, 0, 0]
+ok    random points J=4 L=100000 with signs: failures (C1),(C2),(C3),coincidences = [0, 0, 0, 0]
+ALL OK 46 checks

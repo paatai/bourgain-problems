@@ -1,0 +1,740 @@
+===== Sec 1 / results 106 166 ratio 0.537
+replace
+   - L26  |b(g)|\leK\|b\|(\int|g|^sd\nu)^{1/s}(b\inW,g\inA(\D))
+   + L87  1<s<\infty
+   + L87  K\ge1
+   + L87  W\subsetA(\D)^*
+   + L87  (s,K)
+   + L87  \nu
+   + L87  \T
+   + L88  |b(g)|\leK\|b\|(\int|g|^sd\nu)^{1/s}forallb\inW,g\inA(\D)
+replace
+   - L27  \leK
+   + L93  K
+replace
+   - L29  j=1,\dots,n
+   + L96  1\lej\len
+insert
+   + L102  W_j
+   + L102  j
+replace
+   - L34  \lek
+   - L34  f_j\inA(\D^2)^*
+   - L34  \lek
+   - L34  (\sum\|f_j\|^2)^{1/2}\leC(1+\logk)\E\|\sum\eps_jf_j\|
+   - L36  \dimW=k
+   + L115  f_1,\dots,f_n\inA(\D^2)^*
+   + L115  k
+   + L116  (\sum_{j=1}^n\|f_j\|^2)^{1/2}\leC(1+\logk)\E\|\sum_{j=1}^n\eps_jf_j\|_{A(\D^2)^*}
+   + L122  W\subsetA(\D)^*
+   + L122  k
+insert
+   + L122  \|\nu_i\|=1
+replace
+   - L36  \|\nu_i\|=1
+   + L122  \nu=k^{-1}\sum_i|\nu_i|
+replace
+   - L36  |b(g)|\le\sum_i|e_i^*(b)||e_i(g)|\le\|b\|\sum_i\int|g|d|\nu_i|=k\|b\|\int|g|d\nu
+   - L36  \nu=k^{-1}\sum|\nu_i|
+   + L122  g\inA(\D)
+   + L123  |b(g)|\le\sum_i|e_i^*(b)||e_i(g)|\le\|b\|\sum_i\int|g|d|\nu_i|=k\|b\|\int|g|d\nu\lek\|b\|(\int|g|^2d\nu)^{1/2}
+replace
+   - L36  \lek
+   + L126  k
+insert
+   + L126  W
+insert
+   + L126  K=k
+delete
+   - L36  K=1
+   - L36  \square
+   - L38  \ell_\infty^n
+replace
+   - L40  n/2
+   + L134  k\ge1
+   + L134  J
+replace
+   - L40  \lek
+   + L134  f_j
+   + L134  k
+   + L134  |J|\gen/2
+replace
+   - L40  \square
+   + L134  1+\logk\ge2c\sqrtn/C_0
+   + L134  c>0
+   + L134  |J|<n/2
+   + L134  k\le\exp(c\sqrtn/C_0-1)
+   + L134  k\ge1
+   + L134  f_j\ne0
+   + L134  j
+insert
+   + L140  \T
+replace
+   - L46  f(g)=\iintgFdxdy
+   + L149  f
+   + L149  F
+replace
+   - L46  u,V
+   + L149  u
+   + L149  V
+   + L149  \T
+   + L149  f
+replace
+   - L46  \lek
+   + L149  dm=udx
+   + L149  d\nu=Vdy
+   + L149  \psi=F/(u\otimesV)
+   + L149  \psi=0
+   + L149  uV=0
+   + L150  f
+   + L150  k
+insert
+   + L150  f\inA(\D)^*\otimesW
+   + L150  d=\dimW\lek
+   + L150  e_i
+   + L150  e_i^*
+   + L150  \nu_i
+   + L150  d
+   + L150  k
+   + L150  f=\sum_{i\led}a_i\otimese_i
+   + L150  a_i(g)=e_i^*(f(g\otimes\cdot))
+   + L150  \|a_i\|\le\|f\|
+   + L150  \mu_i
+   + L150  a_i
+   + L150  \|\mu_i\|\le\|f\|
+   + L150  m=\sum_i|\mu_i|
+   + L150  \nu=d^{-1}\sum_i|\nu_i|
+   + L150  \psi(x,y)=\sum_i\frac{d\mu_i}{dm}(x)\frac{d\nu_i}{d\nu}(y)
+   + L150  |\frac{d\nu_i}{d\nu}|\led
+   + L150  \int\|\psi(x,\cdot)\|_{L^r(\nu)}dm(x)\led\sum_i\|\mu_i\|\led^2\|f\|
+replace
+   - L48  (\sum\|f_j\|^2)^{1/2}\leC_r(1+\logK)\E\|\sum\eps_jf_j\|
+   + L155  (\sum_{j=1}^n\|f_j\|^2)^{1/2}\leC_r(1+\logK)\E\|\sum_{j=1}^n\eps_jf_j\|_{A(\D^2)^*}
+   + L160  s
+   + L163  C_0,K\ge1
+   + L163  \eps\in\{-1,1\}^n
+replace
+   - L50  \sum_{j\len}\eps_jf_j
+   + L163  \sum_j\eps_jf_j
+insert
+   + L163  j
+   + L163  \E\|F(\eps)\|_1\leC_0
+replace
+   - L50  u,V
+   - L50  K\ge1
+   - L50  \E\|F(\eps)\|_1\leC_0
+   - L50  C_0\ge1
+   + L163  u
+   + L163  V
+replace
+   - L50  r=2
+   + L167  f_j
+   + L167  (2,C_0K)
+   + L167  \sqrtn\leC(1+\log(C_0K))C_0
+   + L170  L^p
+   + L170  p=1
+   + L170  H(\eps)-\sum_j\eps_jf_j\in\cZ
+   + L170  \eps
+   + L170  \psi_j\inf_j+\cZ
+   + L170  \|(\sum_j|\psi_j|^2)^{1/2}\|_1\leC\|\E|H(\eps)|\|_1
+   + L170  A(\D^2)^*
+   + L170  2
+replace
+   - L52  H(\eps)
+   + L173  H(\eps)\inL^p(\T^2)
+delete
+   - L52  \T^2
+insert
+   + L180  \eps\in\{-1,1\}^n
+replace
+   - L55  \Phi,1/\Phi\inH^\infty(\D^2)
+   + L180  \Phi
+   + L180  1/\Phi
+   + L180  H^\infty(\D^2)
+replace
+   - L55  \iint(\sum|\psi_j|^2)^{1/2}\leC\iint|\Phi|^2
+   - L55  (\sum\|f_j\|_*^2)^{1/2}\leC\iint|\Phi|^2
+   + L181  (\sum_j\|f_j\|_*^2)^{1/2}\le\iint(\sum_j|\psi_j|^2)^{1/2}\leC\iint|\Phi|^2
+===== 2.0 / 2.1 34 35 ratio 0.551
+replace
+   - L61  c\inL^1(\T)
+   + L214  f\inL^1(\T)
+replace
+   - L61  \intc\psi=\|c\|_E
+   - L61  ^*
+   - L61  H^\infty
+   + L214  \intf\psi=\|f\|_E
+   + L214  \|f\|_E
+insert
+   + L214  ^*
+replace
+   - L63  \sum_J|\vphi_j|^2\le1
+   - L63  \sum_J\kappa_j\vphi_j=|\kappa|:=(\sum_J|\kappa_j|^2)^{1/2}
+   - L63  N=\inf\{\int(\sum|c_j-h_j|^2)^{1/2}:h_j\inH^1_0\}
+   - L63  M(\T;\ell^2_J)
+   + L217  \sum_{j\inJ}|\vphi_j|^2\le1and\sum_{j\inJ}\kappa_j\vphi_j=|\kappa|:=(\sum_{j\inJ}|\kappa_j|^2)^{1/2}a.e
+   + L220  N=\inf\int(\sum_j|c_j-h_j|^2)^{1/2}
+   + L220  h_j\inH^1_0
+   + L220  \ell^2_J
+   + L220  \T
+   + L220  \mu=(\mu_j)
+delete
+   - L63  \mu=(\mu_j)
+insert
+   + L220  \mu_j-c_jdy
+replace
+   - L63  \kappa_j=d\mu_j/dy
+   + L220  \kappa_j
+   + L220  \mu_j
+replace
+   - L63  L^1(\ell^2_J)/H^1_0(\ell^2_J)
+   - L63  H^\infty(\ell_J^2)
+   - L63  \vphi=(\vphi_j)
+   + L220  L^1(\T;\ell^2_J)/H^1_0(\T;\ell^2_J)
+   + L220  H^\infty(\T;\ell^2_J)
+   + L220  \vphi_j\inH^\infty
+delete
+   - L63  \sum\kappa_j\vphi_j=|\kappa|
+   - L63  \square
+===== 2.1 Lemma1 / 2.2 65 67 ratio 0.667
+replace
+   - L65  X=\C
+   + L223  \C
+replace
+   - L65  X=L^r(\mu)
+   + L223  L^r(\mu)
+insert
+   + L223  A_r
+replace
+   - L65  A=A_r
+   - L67  q
+   + L225  X_\sigma=\C
+   + L225  C/(1-q)
+   + L225  X_\sigma
+   + L225  \sigma
+replace
+   - L67  (S,m)
+   + L228  (\Sigma,m)
+replace
+   - L67  \sigma\inS
+   - L67  \leA
+   - L67  F(x,\sigma)\inX_\sigma
+   - L67  F(\cdot,\sigma)
+   + L228  \sigma\in\Sigma
+   + L228  A
+insert
+   + L228  F(\cdot,\sigma):\T\toX_\sigma
+replace
+   - L67  U(x)=\int\|F(x,\sigma)\|dm(\sigma)
+   - L68  (\int_{\T(\int_S\|R_-F(x,\sigma)\|^qdm(\sigma))^{P/q}dx)^{1/P}\le\frac{C(P,A)}{1-q}\|U\|_{L^P(\T)}
+   - L70  \Phi(x)=\int\|R_-F(x,\sigma)\|^qdm(\sigma)
+   + L228  U(x)=\int_\Sigma\|F(x,\sigma)\|dm(\sigma)
+   + L229  (\int_\T(\int_\Sigma\|R_-F(x,\sigma)\|^qdm(\sigma))^{P/q}dx)^{1/P}\le\frac{C(P,A)}{1-q}\|U\|_{L^P(\T)}
+   + L235  \Upsilon(x)=\int_\Sigma\|R_-F(x,\sigma)\|^qdm(\sigma)
+insert
+   + L239  |\alpha^q-\beta^q|\le|\alpha-\beta|^q
+   + L239  \alpha,\beta\ge0
+delete
+   - L72  |\alpha^q-\beta^q|\le|\alpha-\beta|^q
+replace
+   - L74  m(S)=1
+   - L75  \frac1{|I|}\int_I\int_S\|R_-F_1\|^qdmdx\le\frac1{1-q}\int_S(\fracA{|I|}\int_{2I}\|F(t,\sigma)\|dt)^qdm\le\frac1{1-q}(\fracA{|I|}\int_{2I}U)^q\le\frac{C(A)}{1-q}\inf_I(\cMU)^q
+   + L243  m(\Sigma)=1
+   + L244  \frac1{|I|}\int_I\int_\Sigma\|R_-F_1\|^qdmdx\le\frac1{1-q}\int_\Sigma(\fracA{|I|}\int_{2I}\|F(t,\sigma)\|dt)^qdm(\sigma)\le\frac1{1-q}(\fracA{|I|}\int_{2I}U)^q\le\frac{C(A)}{1-q}\inf_I(\cMU)^q
+replace
+   - L77  \int_S\|R_-F_2(x,\sigma)-c_I(\sigma)\|^qdm\le\int_S(C\int_{\T\setminus2I}\frac{|I|}{|t-x_I|^2}\|F(t,\sigma)\|dt)^qdm\le(C\int_{\T\setminus2I}\frac{|I|}{|t-x_I|^2}U(t)dt)^q\leC\inf_I(\cMU)^q
+   - L78  \Phi^\#\le\frac{C(A)}{1-q}(\cMU)^q
+   + L249  \int_\Sigma\|R_-F_2(x,\sigma)-c_I(\sigma)\|^qdm(\sigma)\le\int_\Sigma(C\int_{\T\setminus2I}\frac{|I|}{|t-x_I|^2}\|F(t,\sigma)\|dt)^qdm(\sigma)\le(C\int_{\T\setminus2I}\frac{|I|}{|t-x_I|^2}U(t)dt)^q\leC\inf_I(\cMU)^q
+   + L253  \Upsilon^\#\le\frac{C(A)}{1-q}(\cMU)^q
+replace
+   - L78  \int\Phi\le\frac{C(A)}{1-q}(\intU)^q
+   - L78  \|\Phi\|_\vrho\leC_\vrho(\|\Phi^\#\|_\vrho+\|\Phi\|_1)
+   + L253  \int\Upsilon\le\frac{C(A)}{1-q}(\intU)^q
+   + L253  \|\Upsilon\|_\vrho\leC_\vrho(\|\Upsilon^\#\|_\vrho+\|\Upsilon\|_1)
+replace
+   - L78  \|\Phi\|_{P/q}\le\frac{C(P,A)}{1-q}\|U\|_P^q
+   + L253  \|\Upsilon\|_{P/q}\le\frac{C(P,A)}{1-q}\|U\|_P^q
+delete
+   - L78  \square
+===== 2.2 Lemma2 / 2.3 41 50 ratio 0.703
+replace
+   - L80  H^\infty
+   + L257  L^1/H^1_0
+   + L257  2
+   + L257  \Theta
+   + L257  \Theta^{1/2}R_-(\Theta^{-1/2}\cdot)
+replace
+   - L82  \vphi_j\inH^\infty(\T)
+   + L260  \vphi_j\inH^\infty
+   + L260  j\inJ
+delete
+   - L84  L^1/H^1_0
+insert
+   + L264  j\inJ
+replace
+   - L84  \ge\mu
+   + L264  \T
+replace
+   - L84  \Theta^{-1/2}H^1_0
+   + L264  u+\mu
+   + L264  \mu
+   + L264  \Theta^{\pm1/2}\inH^\infty
+insert
+   + L264  \Theta^{-1/2}h
+   + L264  h\inH^1_0
+replace
+   - L84  P=2,q=\frac12
+   + L264  P=2
+   + L264  q=\frac12
+replace
+   - L84  S=\{\pm1\}^J
+   + L264  \Sigma=\{-1,1\}^J
+replace
+   - L88  \leC_0
+   + L272  C_0
+insert
+   + L272  C_0
+delete
+   - L88  \square
+===== 2.3 Lemma3 / 2.4 78 84 ratio 0.753
+delete
+   - L90  w=|G|^2
+delete
+   - L90  \ReG_g=
+replace
+   - L90  \ImG_g(0)=0
+   + L276  0
+insert
+   + L276  \ReG_g=g
+replace
+   - L93  |\rho|\leC\min(1,T/X),|1-\rho|\leC\min(1,Z^2)
+   - L94  |\vartheta|\le\min(1,(T/X)^{1/4}),\Re\vartheta\ge(1+Z^{1/2})^{-2}
+   + L280  |\rho|\leC\min(1,T/X),|1-\rho|\leC\min(1,Z^2),|\vartheta|\le\min(1,(T/X)^{1/4}),\Re\vartheta\ge(1+Z^{1/2})^{-2}
+replace
+   - L99  |\rho|\le4^4\min(1,|z|^{-4})=4^4\min(1,Z^{-2})
+   + L295  |\rho|\le4^4\min(1,Z^{-2})
+replace
+   - L101  \beta=\argG\in[-\frac\pi2,\frac\pi2]
+   + L297  \beta=\argG
+   + L297  [-\frac\pi2,\frac\pi2]
+replace
+   - L101  |G_f|\lef/\cos\frac{3\pi}7\le5f
+   - L102  \sin(\frac\pi8)\int_{|\alpha|\ge3\pi/7}|\Xi|\le\int_{|\alpha|<3\pi/7}|\Xi|\le5^{7/4}\intf^{7/4}|G|^{1/4}
+   + L297  |G_f|=f/\cos\alpha\le5f
+   + L298  \sin(\frac\pi8)\int_{\{|\alpha|\ge3\pi/7\}}|\Xi|\le\int_{\{|\alpha|<3\pi/7\}}|\Xi|\le5^{7/4}\intf^{7/4}|G|^{1/4}
+replace
+   - L103  Z^{7/4}w=|G_f|^{7/4}|G|^{1/4}
+   - L103  f^{7/4}|G|^{1/4}=(X/T)^{7/8}1_{\{X>T\}}w
+   - L103  \square
+   + L302  Z^{7/4}w=|G_f|^{7/4}|G|^{1/4}andf^{7/4}|G|^{1/4}=(X/T)^{7/8}1_{\{X>T\}}w
+replace
+   - L105  |G_{g_0}|^2
+   - L105  v\inL^1_+
+   - L105  \le2\intv
+   + L307  v\inL^1(\T)
+   + L307  v\ge0
+   + L307  v\not\equiv0
+replace
+   - L105  A_\infty
+   - L105  L^1
+   + L307  \intw\le2\intv
+   + L307  \Delta\ge0
+   + L307  L^1(\T)
+   + L307  \Delta_1
+   + L307  \int\Delta_1\leC\int\Delta
+   + L307  L^2(\Delta_1)
+   + L307  H^2(\Delta_1)
+   + L307  L^p(\Delta_1)
+   + L307  1<p<\infty
+   + L307  (1,1)
+   + L307  \Delta_1
+===== Prop4 164 173 ratio 0.837
+insert
+   + L311  y\in\T
+replace
+   - L112  p:=\sum_J\lambda_j^2\le1,\sum_J\lambda_j^2V_j\lewa.e.,\|c_j\|_E\ge\lambda_j
+   - L113  C_j-c_j\inH^1_0,C_j=0on\{V_j=0\},(\int_{V_j>0}|C_j|^rV_j^{1-r}dy)^{1/r}\leK\lambda_j
+   + L315  p:=\sum_{j\inJ}\lambda_j^2\le1,\sum_{j\inJ}\lambda_j^2V_j\lewa.e.,\|c_j\|_E\ge\lambda_j,\tildec_j-c_j\inH^1_0,\tildec_j=0on\{V_j=0\},(\int_{\{V_j>0\}}|\tildec_j|^rV_j^{1-r})^{1/r}\leK\lambda_j
+replace
+   - L114  (\eps_j)_{j\inJ}
+   + L319  \eps_j=\eps_j(\omega)
+   + L319  j\inJ
+replace
+   - L115  S:=\E\int|a_\omega|^qw^{1-q}dy\gec(\fracp{(C_1K)^{r'}})^{4(1-q)}p^{1/2}
+   + L320  S:=\E\int|a_\omega|^qw^{1-q}\gec(\fracp{(C_1K)^{r'}})^{4(1-q)}p^{1/2}
+delete
+   - L117  |\kappa|=(\sum|\kappa_j|^2)^{1/2}
+replace
+   - L118  D(s)=\int\min(|\kappa|,sw)dy,h(s)=\int_{\{|\kappa|>sw\}}wdy
+   + L327  D(s)=\int\min(|\kappa|,sw),h(s)=\int_{\{|\kappa|>sw\}}w
+replace
+   - L120  \int_{\{|\kappa|>tw\}}(\frac{|\kappa|}{tw})^{7/8}wdy=h(t)+\frac78t^{-7/8}\int_t^\inftys^{-1/8}h(s)ds
+   + L331  \int_{\{|\kappa|>tw\}}(\frac{|\kappa|}{tw})^{7/8}w=h(t)+\frac78t^{-7/8}\int_t^\inftys^{-1/8}h(s)ds
+   + L335  D
+replace
+   - L125  \int_{\{|\kappa|>s_0w\}}(\frac{|\kappa|}{s_0w})^{7/8}w\le\frac{c_1p^{1/2}}{s_0}(1+\frac78\int_1^\infty\tau^{-\frac18-1+\frac1{16}}d\tau)=\frac{15c_1p^{1/2}}{s_0}\le\frac{15}{s_0}
+   + L338  \int_{\{|\kappa|>s_0w\}}(\frac{|\kappa|}{s_0w})^{7/8}w\le\frac{c_1p^{1/2}}{s_0}(1+\frac78\int_1^\infty\tau^{-1-\frac1{16}}d\tau)=\frac{15c_1p^{1/2}}{s_0}\le\frac{15}{s_0}
+insert
+   + L341  Z
+replace
+   - L130  \ge\sum\lambda_j^2=p
+   + L349  \sum_j\lambda_j^2=p
+replace
+   - L131  |\sum_J\lambda_j\intC_j\psi_j(1-\rho)|\leK\sum_J\lambda_j^2(\int|1-\rho|^{r'}V_j)^{1/r'}\leKp^{1/r}(\int|1-\rho|^{r'}\sum_J\lambda_j^2V_j)^{1/r'}\le15Kp^{1/r}(\intZ^{7/4}w)^{1/r'}
+   - L132  \le15Kp^{1/r}(\frac{C_4p}{(C_1K)^{r'}})^{1/r'}=\frac{15C_4^{1/r'}}{C_1}p\le\fracp2ifC_1=30C_4
+   + L350  |\sum_j\lambda_j\int\tildec_j\psi_j(1-\rho)|\leK\sum_j\lambda_j^2(\int|1-\rho|^{r'}V_j)^{1/r'}\leKp^{1/r}(\int|1-\rho|^{r'}\sum_j\lambda_j^2V_j)^{1/r'}\le15Kp^{1/r}(\intZ^{7/4}w)^{1/r'}\le15Kp^{1/r}(\frac{C_4p}{(C_1K)^{r'}})^{1/r'}=\frac{15C_4^{1/r'}}{C_1}p
+   + L354  p/2
+   + L354  C_1=30C_4
+replace
+   - L138  \int_{\{|\kappa|>tw\}}(\frac{|\kappa|}{tw})^{7/8}wdy\le30(\fracRt)^{15/16}\frac{D(R)}R
+   + L361  \int_{\{|\kappa|>tw\}}(\frac{|\kappa|}{tw})^{7/8}w\le30(\fracRt)^{15/16}\frac{D(R)}R
+insert
+   + L365  \vartheta
+   + L365  Z
+insert
+   + L365  \rho
+   + L365  Z
+replace
+   - L141  \Re\int|\kappa|\vartheta\rhody\gec_2D(R)
+   + L366  \Re\int|\kappa|\vartheta\rho\gec_2D(R)
+replace
+   - L142  L_1
+   - L143  \Re\int|\kappa|\vartheta\ge(1+L_1^{1/2})^{-2}\int_{\{Z_1\leL_1\}}\min(|\kappa|,Rw)\ge2c_2D(R),c_2:=\frac14(1+L_1^{1/2})^{-2}
+   + L374  \Re\int|\kappa|\vartheta\ge(1+L_1^{1/2})^{-2}\int_{\{Z_1\leL_1\}}\min(|\kappa|,Rw)\ge2c_2D(R)withc_2=\frac14(1+L_1^{1/2})^{-2}
+replace
+   - L148  \lec_2D(R)
+   + L385  c_2D(R)
+insert
+   + L387  T
+delete
+   - L150  T
+insert
+   + L387  Z
+replace
+   - L153  (U_\eps)_{\eps\in\{\pm1\}^J}
+   + L392  U_\eps
+   + L392  \eps\in\{-1,1\}^J
+replace
+   - L153  U_\omega:=U_{(\eps_j(\omega))_J}
+   + L392  U_\omega=U_{(\eps_j(\omega))_{j\inJ}}
+replace
+   - L158  \cI=\E\int(\sum_J\eps_j\kappa_j)U_\omega\vartheta\rhody-\E\int(\sum_J\eps_j\kappa_j)U_\omega\vartheta\rho(1-\tau_\omega)dy=:\cI_1-\cI_2
+   + L397  \cI=\E\int(\sum_j\eps_j\kappa_j)U_\omega\vartheta\rho-\E\int(\sum_j\eps_j\kappa_j)U_\omega\vartheta\rho(1-\tau_\omega)=:\cI_1-\cI_2
+replace
+   - L160  |\cI_2|\leC\int|\kappa||\rho|(\E|1-\tau_\omega|^2)^{1/2}dy\leCR(\intw)^{1/2}(\E\int|1-\tau_\omega|^2w)^{1/2}\leC_6RT^{-7/16}
+   + L401  |\cI_2|\leC\int|\kappa||\rho|(\E|1-\tau_\omega|^2)^{1/2}\leCR(\intw)^{1/2}(\E\int|1-\tau_\omega|^2w)^{1/2}\leC_6RT^{-7/16}
+delete
+   - L161  |\cI_2|\le\frac{c_2}2D(R)
+insert
+   + L404  |\cI_2|\le\frac{c_2}2D(R)
+   + L404  C_7
+delete
+   - L163  \square
+insert
+   + L411  D(R)
+===== Sec4 proof T1 168 184 ratio 0.705
+insert
+   + L415  L^1/H^1_0
+   + L415  L^1/H^1_0
+   + L415  L^q/H^q_0
+   + L415  j
+insert
+   + L418  g\mapstoF_N*g
+insert
+   + L418  A(\D^2)
+   + L418  A(\D)
+insert
+   + L418  N\to\infty
+replace
+   - L171  f^N_j
+   + L422  f_j^N
+delete
+   - L171  Cs(1+\logK)
+insert
+   + L424  f_j
+   + L424  W_j
+   + L424  s
+   + L424  K
+replace
+   - L173  f_j=\sum_{i\led_j}a_{ji}\otimesb_{ji}
+   + L424  f_j=\sum_ia_{ji}\otimesb_{ji}
+replace
+   - L173  W_j'=\operatorname{span}_ib_{ji}
+   + L424  W_j'=\spn_ib_{ji}
+replace
+   - L173  N_0
+   + L424  b\mapsto\|b^N\|
+   + L424  \|b\|
+   + L424  W_j'
+replace
+   - L173  N\geN_0
+   + L424  j
+   + L424  N
+replace
+   - L175  b\inW'_j
+   + L428  b\inW_j'
+insert
+   + L433  r=s'=\fracs{s-1}
+replace
+   - L177  r=\fracs{s-1}
+   - L177  \le4K\|b^N\|
+   + L433  4K\|b^N\|
+replace
+   - L177  C=\etaV_j\inL^1(\T)
+   - L179  c\inW_j'^N:=\{b^N:b\inW_j'\}
+   - L179  e^{-iy}
+   - L179  C\inc+H^1_0
+   - L179  (\int|C|^rV_j^{1-r}dy)^{1/r}\le4K\|c\|_E
+   - L179  r=s'
+   + L433  \tildec=\etaV_j\inL^1(\T)
+   + L433  c=b^N
+   + L434  \parbox{0.82\textwidth}{Every$c$inthespace$\{b^N:b\inW_j'\}$ofpolynomialsin$e^{-iy}$hasalift$\tildec\inc+H^1_0$with$(\int|\tildec|^rV_j^{1-r}dy)^{1/r}\le4K\|c\|_E$,where$r=s'$.}
+replace
+   - L181  W_j'^N
+   - L181  f_j(x,y)=\sum_ia_{ji}(x)b_{ji}(y)\neq0
+   + L437  \{b^N:b\inW_j'\}
+   + L437  f_j(x,y)=\sum_ia_{ji}(x)b_{ji}(y)\ne0
+replace
+   - L184  \Lambda=(\sum\|f_j\|_*^2)^{1/2},\lambda_j=\|f_j\|_*/\Lambda,\sum\lambda_j^2=1,M=\E\|\sum\eps_jf_j\|_*>0
+   + L441  \Lambda=(\sum_j\|f_j\|_*^2)^{1/2},\lambda_j=\|f_j\|_*/\Lambda,M=\E\|\sum_j\eps_jf_j\|_*>0
+   + L444  \sum_j\lambda_j^2=1
+replace
+   - L185  \|F(\eps)\|_{L^1(\T^2)}\le2\|\sum\eps_jf_j\|_*
+   + L444  \|F(\eps)\|_1\le2\|\sum_j\eps_jf_j\|_*
+replace
+   - L185  \le\sqrt2
+   + L444  \sqrt2
+replace
+   - L187  \geM
+   + L448  M
+insert
+   + L452  a(\eps)(x,\cdot)
+   + L452  c_j^x
+replace
+   - L190  a(\eps)(x,\cdot)-\sum_j\eps_jc_j^x\inH^1_0(dy),c_j^x\inW_j,\int\|c_j^x\|_Edx\ge\|f_j\|_*
+   + L453  a(\eps)(x,\cdot)-\sum_j\eps_jc_j^x\inH^1_0,c_j^x\inW_j,\int\|c_j^x\|_Edx\ge\|f_j\|_*
+replace
+   - L191  \cRh=\sum_{n\ge1}(\dots)e^{iny}
+   + L456  \cRh
+   + L456  n\ge1
+   + L456  y
+delete
+   - L191  c_j^x\inW_j
+replace
+   - L191  x
+   - L191  \Psi^{1/2}H^2_0\subsetH^2_0
+   + L460  \Psi^{1/2}(1-R_-)(\Psi^{-1/2}a_{ji})\in\Psi^{1/2}H^2_0\subsetH^2_0
+replace
+   - L192  |\iintf_jg|=|\iint(\cRf_j)g|\le\int|\intc_j^x(y)g(x,y)dy|dx\le\int\|c_j^x\|_Edx.\square
+   + L461  |\iintf_jg|=|\iint(\cRf_j)g|\le\int|\intc_j^x(y)g(x,y)dy|dx\le\int\|c_j^x\|_Edx
+replace
+   - L200  S=\{-1,1\}^n\times\T\ni(\eps,y)
+   - L200  m=\P\otimesW_0^{-1}wdy
+   + L478  \Sigma=\{-1,1\}^n\times\T
+   + L478  (\eps,y)
+   + L478  m
+   + L478  W_0^{-1}wdy
+replace
+   - L201  \int|\Psi|^{-1}\cS^2dx\leW_0^{\frac2q-2}(\fracC{1-q})^2\int|\Psi|^{-1}U_0^2dx\le(\fracC{1-q})^2\intU_0\le(\fracC{1-q})^22M
+   - L202  \int\cS\le(\int|\Psi|)^{1/2}(\int|\Psi|^{-1}\cS^2)^{1/2}\le\fracC{1-q}M
+   - L202  \square
+   + L483  \int|\Psi|^{-1}\cS^2dx\leW_0^{\frac2q-2}(\fracC{1-q})^2\int|\Psi|^{-1}u^2dx\le(\fracC{1-q})^2\intudx\le(\fracC{1-q})^22M
+   + L486  \int\cS\le(\int|\Psi|)^{1/2}(\int|\Psi|^{-1}\cS^2)^{1/2}
+   + L488  x
+replace
+   - L205  \sum_j\lambda_j\|c_j^x\|_E\leC\cS(x),Cabsolute
+   + L490  \sum_j\lambda_j\|c_j^x\|_E\leC\cS(x)
+   + L493  C
+replace
+   - L206  m\in\Z
+   - L206  J_m=\{j:2^m\lambda_j\le\alpha_j<2^{m+1}\lambda_j\}
+   - L206  p_m=\sum_{J_m}\lambda_j^2
+   + L493  \ell\in\Z
+   + L494  J_\ell=\{j:2^\ell\lambda_j\le\alpha_j<2^{\ell+1}\lambda_j\},p_\ell=\sum_{j\inJ_\ell}\lambda_j^2
+replace
+   - L207  a'_\eps=2^{-m}\frac12(a_\eps+a_{\eps'}),sothata'_\eps-\sum_{J_m}\eps_j2^{-m}c_j^x\inH^1_0
+   + L498  a'_\eps=2^{-\ell}\frac12(a_\eps+a_{\eps'}),sothata'_\eps-\sum_{j\inJ_\ell}\eps_j2^{-\ell}c_j^x\inH^1_0
+replace
+   - L208  c_j=2^{-m}c_j^x
+   - L208  C_j
+   + L501  2^{-\ell}c_j^x
+   + L501  c_j
+   + L501  8K
+replace
+   - L208  8K
+   - L208  \|2^{-m}c^x_j\|_E\ge\lambda_j
+   + L501  \|2^{-\ell}c_j^x\|_E\ge\lambda_j
+replace
+   - L210  m
+   - L211  \sum_j\lambda_j\alpha_j\le\sum_m2^{m+1}p_m\le2\sum_m2^m\min(1,(\frac{C_8\cS(x)}{2^m})^{7/4})\leC\cS(x).\square
+   + L505  \ell
+   + L506  \sum_j\lambda_j\alpha_j\le\sum_\ell2^{\ell+1}p_\ell\le2\sum_\ell2^\ell\min(1,(\frac{C_8\cS(x)}{2^\ell})^{7/4})\leC\cS(x)
+replace
+   - L214  \Lambda=\sum_j\lambda_j\|f_j\|_*\le\int\sum_j\lambda_j\|c_j^x\|_Edx\leC\int\cS(x)dx\le\fracC{1-q}M=C's(1+\logK)M.\blacksquare
+   + L513  \Lambda=\sum_j\lambda_j\|f_j\|_*\le\int\sum_j\lambda_j\|c_j^x\|_Edx\leC\int\cS(x)dx\le\fracC{1-q}M=192Cs(1+\logK)M
+===== Sec5 proof T2 115 128 ratio 0.700
+replace
+   - L222  x,y
+   - L222  \nu_j,m_j,\psi_j
+   + L532  x
+   + L532  y
+   + L532  f_j
+   + L532  \nu_j
+   + L532  m_j
+   + L532  \psi_j
+insert
+   + L538  \eta
+   + L538  \T
+   + L539  \|\eta\|_{(j)}=(\int|\eta|^rV_j^{1-r}dy)^{1/r}
+replace
+   - L228  \|\eta\|_{(j)}:=(\int|\eta|^rV_j^{1-r}dy)^{1/r}
+   - L228  \le2\|\psi_j(t,\cdot)\|_{L^r(\nu_j)}
+   - L228  \int\|\psi^N_j(x,\cdot)\|_{(j)}dx\le2\int\|\psi_j(t,\cdot)\|_{L^r(\nu_j)}dm_j(t)\le2K\|f_j\|\le4K\|f_j^N\|
+   + L546  \|\cdot\|_{(j)}
+   + L546  2\|\psi_j(t,\cdot)\|_{L^r(\nu_j)}
+   + L547  \int\|\psi_j^N(x,\cdot)\|_{(j)}dx\le2\int\|\psi_j(t,\cdot)\|_{L^r(\nu_j)}dm_j(t)\le2K\|f_j\|\le4K\|f_j^N\|
+replace
+   - L228  f_j,\psi_j
+   - L228  f_j^N,\psi_j^N
+   + L550  f_j
+   + L550  \psi_j
+   + L550  f_j^N
+   + L550  \psi_j^N
+replace
+   - L231  \Lambda,\lambda_j,M,F(\eps),U_0
+   + L556  \Lambda
+   + L556  \lambda_j
+   + L556  M
+   + L556  F(\eps)
+   + L556  u
+replace
+   - L233  \geM
+   + L560  M
+replace
+   - L237  S=\{1,\dots,n\}
+   + L568  \Sigma=\{1,\dots,n\}
+replace
+   - L237  \leA_r
+   + L568  A_r
+replace
+   - L237  \int\|\hatF(x,j)\|dm=|\Psi|^{-1/2}\sum\lambda_jk_j=4K\Lambda|\Psi|^{-1/2}\fk
+   - L237  \|R_-^x\hatF(x,j)\|=|\Psi|^{-1/2}K_j(x)/\lambda_j
+   - L238  \int|\Psi|^{-1}\cN^2dx\leC_r\int|\Psi|^{-1}(4K\Lambda\fk)^2dx\leC_r\frac{(K\Lambda)^2}M\int\fk\leC_r\frac{(K\Lambda)^2}M
+   + L569  \int\|\widetildeF(x,j)\|dm(j)=|\Psi|^{-1/2}\sum_j\lambda_jk_j=4K\Lambda|\Psi|^{-1/2}\fk,\|R_-^x\widetildeF(x,j)\|=|\Psi|^{-1/2}\tildek_j(x)/\lambda_j
+insert
+   + L573  \int|\Psi|^{-1}\cN^2dx\leC_r\int|\Psi|^{-1}(4K\Lambda\fk)^2dx\leC_r\frac{(K\Lambda)^2}M\int\fkdx\leC_r\frac{(K\Lambda)^2}M
+replace
+   - L239  \square
+   - L241  \cS
+   - L241  v,G,w
+   + L578  x
+   + L579  v
+   + L579  G
+   + L579  w
+replace
+   - L244  \sum_j\lambda_j\|c_j^x\|_E\leC\cS(x)+\frac2H\cN(x),Cabsolute
+   + L584  \sum_j\lambda_j\|c_j^x\|_E\leC\cS(x)+\frac2H\cN(x)
+   + L587  C
+replace
+   - L245  \sum_{J_m}\lambda_j\alpha_j\le2^{m+1}p_m\le\frac2H\cN(x)p_m
+   - L245  m
+   + L587  \sum_{j\inJ_\ell}\lambda_j\alpha_j\le2^{\ell+1}p_\ell\le\frac2H\cN(x)p_\ell
+   + L587  \ell
+insert
+   + L589  j
+replace
+   - L247  \sum_j\lambda_j^2(K_j/\lambda_j)^{1/2}=\cN^{1/2}
+   + L589  \sum_j\lambda_j^2(\tildek_j(x)/\lambda_j)^{1/2}=\cN(x)^{1/2}
+   + L589  \lambda_j^2
+replace
+   - L247  \lambda_j^2
+   - L247  <\frac{p_m}2
+   - L248  J_m'=\{j\inJ_m:K_j(x)\le\frac4{p_m^2}\cN(x)\lambda_j\}satisfiesp'_m:=\sum_{J'_m}\lambda_j^2\ge\frac{p_m}2
+   + L589  \frac{p_\ell}2
+   + L590  J_\ell'=\{j\inJ_\ell:\tildek_j(x)\le\frac4{p_\ell^2}\cN(x)\lambda_j\}satisfiesp'_\ell:=\sum_{j\inJ'_\ell}\lambda_j^2\ge\frac{p_\ell}2
+replace
+   - L249  J=J_m'
+   + L597  J=J'_\ell
+replace
+   - L251  m
+   + L601  \ell
+replace
+   - L251  \leC\cS(x)
+   - L251  \square
+   + L601  C\cS(x)
+replace
+   - L255  \Lambda\le\frac{2C}{1-q}M=C'r'(1+\logH)M\leC'_r(1+\logK)M
+   - L255  \blacksquare
+   + L608  \Lambda\le\frac{2C}{1-q}M=384Cr'(1+\logH)M\leC'_r(1+\logK)M
+===== Sec7 T3 94 100 ratio 0.742
+replace
+   - L271  \|(\sum|S_j|^2)^{1/2}\|_{L^p(\T)}\leC_p\|A\|_{L^p(\T)}
+   - L271  A:=(\E|a_\eps|^{7/8})^{8/7}
+   + L614  \|(\sum_j|S_j|^2)^{1/2}\|_{L^p(\T)}\leC_p\|Q\|_{L^p(\T)},Q:=(\E|a_\eps|^{7/8})^{8/7}
+replace
+   - L273  A\not\equiv0
+   - L273  \|A\|_p=1
+   + L620  Q\not\equiv0
+   + L620  \|Q\|_p=1
+delete
+   - L273  0
+replace
+   - L273  \vphi_j=q_j/O\inH^\infty
+   + L620  \vphi_j=q_j/O
+   + L620  \vphi_j\inH^\infty
+replace
+   - L275  g_0=(|O|^{p'}+A^p)^{1/2}
+   + L622  g_0=(|O|^{p'}+Q^p)^{1/2}
+replace
+   - L275  w\geA^p
+   + L622  w\geQ^p
+replace
+   - L276  \EX_\eps^{7/8}=(Aw^{-1/p})^{7/8}\le1a.e.,\intX_\epsw=\int|a_\eps|w^{1/p'}<\infty
+   + L623  \EX_\eps^{7/8}=(Qw^{-1/p})^{7/8}\le1a.e.,\intX_\epsw=\int|a_\eps|w^{1/p'}<\infty
+insert
+   + L626  Z_\eps
+replace
+   - L277  Z_\eps
+   + L626  Z
+replace
+   - L281  \intw
+   + L638  \intw\leC_p
+replace
+   - L282  |\cI|\leC\E\int|a_\eps||\tau_\eps||O|\leC\intw^{1/p}|O|\E\min(X_\eps,T)dy\leCT(\intw)^{1/p}\|O\|_{p'}\leC_p
+   + L639  |\cI|\leC\E\int|a_\eps||\tau_\eps||O|\leC\intw^{1/p}|O|\E\min(X_\eps,T)\leCT(\intw)^{1/p}\|O\|_{p'}\leC_p
+replace
+   - L283  \square
+   + L646  H(\eps)
+replace
+   - L285  S=\{\pm1\}^n
+   + L646  \Sigma=\{-1,1\}^n
+replace
+   - L285  \int(\E|a|^{7/8})^{8p/7}dx\leC_p\int(\E|H|)^pdx
+   + L647  \int(\E|a(\eps)|^{7/8})^{8p/7}dx\leC_p\int(\E|H(\eps)|)^pdx
+replace
+   - L285  \int(\sum|F_j|^2)^{p/2}dy\leC_p\int(\E|a|^{7/8})^{8p/7}dy
+   + L651  \int(\sum_j|F_j|^2)^{p/2}dy\leC_p\int(\E|a(\eps)|^{7/8})^{8p/7}dy
+delete
+   - L285  \square
+replace
+   - L289  H(\eps)=\Phi^{-1}F(\eps)\inL^2(\T^2)
+   + L654  H(\eps)
+   + L654  F_N(x)F_N(y)
+   + L654  N\to\infty
+   + L654  1
+   + L654  \|\E|H(\eps)|\|_p
+   + L654  \cK
+   + L658  H(\eps)=\Phi^{-1}F(\eps)
+   + L658  |F(\eps)|\le2^n|\Phi|^2
+replace
+   - L289  \cZ\capL^2
+   + L658  \cZ\capL^2(\T^2)
+replace
+   - L289  \Z_+^2
+   + L658  \{0,1,2,\dots\}^2
+replace
+   - L291  \psi_j=\Phi\cK(\Phi^{-1}f_j)=f_j-\Phi(1-\cK)(\Phi^{-1}f_j)\inf_j+\cZ
+   + L662  \psi_j=\Phi\cK(\Phi^{-1}f_j)=f_j-\Phi(1-\cK)(\Phi^{-1}f_j)
+   + L662  \psi_j\inf_j+\cZ
+delete
+   - L291  \square

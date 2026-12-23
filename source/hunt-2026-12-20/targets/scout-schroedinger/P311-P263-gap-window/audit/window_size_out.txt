@@ -1,0 +1,19 @@
+Theorem A: tau, m, a, log10 of the largest small lambda with a non-empty window
+  tau=0.999: m=12, a=0.06244, 10^-50.3
+  tau=0.89: m=12, a=0.05563, 10^-57.6
+  tau=0.75: m=14, a=0.04688, 10^-71.8
+  tau=0.5: m=19, a=0.03125, 10^-118.9
+  tau=0.25: m=35, a=0.01562, 10^-278.5
+  tau=0.1: m=83, a=0.00625, 10^-832.2
+  tau=0.01: m=803, a=0.00063, 10^-11738.5
+  smallest over all tau < 1: 10^-50.3
+Theorem E: m=356, a=1/11: N_1 <= N_2 needs lambda <= 10^-50.8
+  k=1: N_2^(-1/(7(k+2))) <= exp(-lambda^(-1/12)) needs lambda <= 10^-174.5
+  k=2: N_2^(-1/(7(k+2))) <= exp(-lambda^(-1/12)) needs lambda <= 10^-191.0
+  k=3: N_2^(-1/(7(k+2))) <= exp(-lambda^(-1/12)) needs lambda <= 10^-203.8
+Theorem D(b): R >= 1 needs lambda <= 15^(-48k): k=2: 10^-113, k=3: 10^-169
+Paper, (1.6): smallest over all tau < 1: 10^-31.7
+  exp(L/10) < 20 L for L = ln(1/lambda) between 0.050 and 72.84, so the window is empty for exp(-72.84) < lambda <= 1/2
+Paper, Theorem 4, k=1: h <= exp(-lambda^(-1/12)) needs lambda <= 10^-165.7; h <= exp(-(k+2) lambda^(-1/12)) (fix P4) needs lambda <= 10^-228.7
+Paper, Theorem 4, k=2: h <= exp(-lambda^(-1/12)) needs lambda <= 10^-182.2; h <= exp(-(k+2) lambda^(-1/12)) (fix P4) needs lambda <= 10^-261.7
+Paper, Theorem 4, k=3: h <= exp(-lambda^(-1/12)) needs lambda <= 10^-195.0; h <= exp(-(k+2) lambda^(-1/12)) (fix P4) needs lambda <= 10^-287.2

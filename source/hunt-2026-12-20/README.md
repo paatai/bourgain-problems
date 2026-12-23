@@ -14,7 +14,7 @@ already resolved.
 - Any new PDF says that the proof was generated using Grok Bot using Grok Build. Earlier item-specific attribution
   exceptions stay unchanged.
 - No chasing of explicit constants and no constant-only improvements.
-- No company email anywhere. Commits: Paata Ivanishvili <ivanishvili.paata@gmail.com>, no Co-authored-by trailers.
+- No email address in any file. Commits: author Paata Ivanishvili, no Co-authored-by trailers.
 - README intro stays "A public collection of open problems found in Bourgain's papers, assembled by Grok Bot".
 - Pull requests #3 and #4 (artnoage) are left as they are.
 - Work goes on a new branch with a pull request; nothing is merged into main.
@@ -27,6 +27,13 @@ already resolved.
 - `lit/`: raw reports of the literature-sweep batches.
 - `targets/<slug>/`: notes, proof attempts (`CONSTRUCTOR.md`), hostile audits (`AUDIT.md`) and blind reconstructions
   (`BLIND.md`) for each attacked problem.
+
+## Extension, 21-22 December 2026
+The hunt went on for another 24 hours, from Monday 21 December 2026, 20:05 PT, to Tuesday 22 December 2026, 20:05 PT. The rules
+are in `EXTENSION.md`. The results are in the part "Extension" of `ATTEMPTS.md`: for every changed problem the number of
+audits and reconstructions, the parts that were only audited, the work that was stopped, and the sources that could not be
+read. The working files in `targets/` were kept as they were written; a status line at the top of such a file ("not audited
+yet") gives the state at that time.
 
 ## Gate
 A claimed solution is recorded as solved (green) only when a hostile audit and an independent blind reconstruction

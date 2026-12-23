@@ -59,7 +59,7 @@ Converse direction: does the $\ell{}${}$^{1}$-behaviour of $\mathrm{sign}\,\Im\g
 The catalog's one-line summary of the same question is: Converse direction: does the $\ell{}${}$^{1}$-behaviour of $\mathrm{sign}\,\Im\gamma_n$ imply that $\Lambda{}$ is Sidon?.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
 Pointer in the status table: Pisier review (1984/85); no later work.
 
@@ -70,6 +70,8 @@ zbMATH review (G. Pisier) of J. Bourgain, "$\ell{}${}$^{1}$ sequences generated 
 \end{itemize}
 \paragraph{Evidence}
 the DOI record returned by the web search shows only 3 citing works. No work addressing the converse was found; the search returns only the paper, its reviews and a bibliography.
+
+Neighbouring theorems. Call \(E\subset\Gamma\) \(\varepsilon\)-Kronecker if for every function \(\varphi:E\to\mathbb T\) there is \(x\in G\) with \(|\varphi(\gamma)-\gamma(x)|<\varepsilon\) for all \(\gamma\in E\). (i) K. E. Hare, L. T. Ramsey, "The relationship between \(\epsilon\)-Kronecker sets and Sidon sets", Canad. Math. Bull. 59 (2016) 521--527, arXiv:1506.07389 (there Theorems 2 and 5): \(E\) is Sidon if it is \(\varepsilon\)-Kronecker for some \(\varepsilon<2\) (Theorem 2.2), and also if the condition holds with some \(\varepsilon<\sqrt2\) for the functions \(\varphi:E\to\{-1,1\}\) only (Theorem 2.5 with \(n=2\)). (ii) C. C. Graham, K. E. Hare, "Characterizing Sidon sets by interpolation properties of subsets", Colloq. Math. 112 (2008) 175--199, Theorem 4.4: suppose that the 2-subgroup of \(\Gamma\) is finite, that \(1\notin E\) and that \(E\) has no elements of order 2. Then \(E\) is Sidon if and only if there are \(\varepsilon<\sqrt2\) and \(c>0\) such that every finite \(F\subset E\) has an \(\varepsilon\)-Kronecker subset with at least \(c|F|\) elements. These theorems do not decide the converse asked here.
 \paragraph{Most recent source confirming openness}
 Pisier's review (1984/85). No later treatment was found, so this is open by default and little studied.
 
@@ -81,7 +83,7 @@ The converse (2)\(\Rightarrow\)(1) is not decided; the results are partial. Here
 \item Reduction: the converse is equivalent to its case \(G=\mathbb T\); to a finite form \(S(A)\le\Phi(K(A))\) with \(\Phi\) nondecreasing, \(S\) the Sidon constant; to ``every \(\Lambda\) with \(K(\Lambda)=1\) is Sidon''; and to the existence of \(\delta>0\) such that every finite sign-shattered set \(F\) contains a quasi-independent subset of at least \(\delta|F|\) elements. So a counterexample, if one exists, can be taken in \(\mathbb Z\) with constant \(1\). The proof uses Pisier's arithmetic characterization of Sidon sets and the Sauer--Shelah lemma.
 \item Logarithmic form: if \(K(A)\le C\), every maximal quasi-independent subset of \(A\) has at least \(|A|/(2C^2\log(2e|A|))\) elements, which is Pisier's criterion up to a factor \(\log|A|\).
 \item Special classes: the converse holds for subsets of \(\mathbb Z^{(\infty)}\) of bounded \(\ell^1\)-height (for example bounded-size hypergraph sets), and for sets not containing \(0\) with no relation whose nonzero coefficients are odd and even in number; such sets are a quasi-independent set plus finitely many points. In \(\mathbb Z\), the signs \(\operatorname{sign}\sin(nx)\), \(n\in A\), are independent if and only if the \(2\)-adic valuations of the elements of \(A\) are distinct.
-\item Conditionally, the converse follows if the largest sign-shattered subset of \(\{-1,0,1\}^D\) has \(O(D)\) elements; exact certificates give \(8\) for \(D=3\) and at least \(12\) for \(D=4\).
+\item The condition that the largest sign-shattered subset of \(\{-1,0,1\}^D\) has \(O(D)\) elements would imply the converse, but this condition is false: the maximum has order \(D\log D\), and for \(D=2^k\) there is a quasi-independent sign-shattered subset with \(2^{k-1}(k+2)\) elements; this closes a route to the converse and gives no counterexample. (If \(E\subset\{-1,0,1\}^r\) is sign-shattered, so is \(\{(a,a),(a,-a):a\in E\}\cup\{(e_i,0):i\le r\}\subset\{-1,0,1\}^{2r}\). Starting from \(\{1\}\), this gives, up to sign, the columns of the matrices of Cantor and Mills, 1966.) The note cited below was written before this correction and still treats the condition as open.
 \end{itemize}
 The question is recorded in Pisier's zbMATH review of the paper; no treatment of the converse was found in the literature. The counting steps are classical (Sauer--Shelah; Elton; Pajor).
 

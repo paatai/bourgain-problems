@@ -1,0 +1,718 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Iterated projection bodies and two questions of Bourgain and Lindenstrauss},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\DeclareTextSymbolDefault{\textsection}{OMS}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ka}{\kappa}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cyl}{\ell_2^{n-1}\oplus_\infty\R}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\conv}{conv}
+
+\begin{document}
+
+\title[Iterated projection bodies]{Iterated projection bodies and two questions\\ of Bourgain and Lindenstrauss}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 52A20; Secondary 46B04, 52A21, 52A40}
+\keywords{projection body, iterated projection bodies, body of revolution, fixed points, Petty's conjecture, Banach--Mazur distance}
+
+\begin{abstract}
+The projection body $\Pi K$ of a convex body $K\subset\R^n$ is the convex body whose support function at a unit vector $u$ is the volume of the projection of $K$ to $u^\perp$. In 1988 Bourgain and Lindenstrauss asked for which normed spaces $X$ the body $\Pi(B_X)$ is a linear image of the unit ball $B_X$, and for which $X$ the ball $B_X$ is a $k$-fold projection body for every $k$. For polytopes the two properties are equivalent, by a theorem of Weil. We show that they are not equivalent in general: for every $n\ge3$ there is an $n$-dimensional $X$ such that $B_X$ is a $k$-fold projection body for every $k$, but no iterate $\Pi^i(B_X)$, $i\ge1$, is a linear image of $B_X$. The examples come from bodies of revolution. In this class the solutions of $\Pi^2K=cK$, and more generally of $\Pi^iK=AK$ with $i\ge1$ and $A\in GL(n)$, are the ellipsoids and the right circular cylinders with centre $0$. This classification was proved shortly before, by another method, in another paper with the same curator; our proof was found independently. If a body of revolution $K$ is not a cylinder, then $\Pi^kK$ converges to the ball in the Banach--Mazur distance. The bodies of revolution that are $k$-fold projection bodies for every $k$ are, up to linear maps, the ball, the cylinder, and the members of two-sided orbits of $\Pi$ that lead from the cylinder to the ball. There are uncountably many such orbits, but we know none of them explicitly. Without rotational symmetry both questions stay open, in particular the classification of the solutions of $\Pi^2K=cK$. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The two questions}\label{subsec:questions}
+A convex body is a compact convex set $K\subset\R^n$ with nonempty interior. We write $|\cdot|$ for the volume in the dimension of the set and $S_K$ for the surface area measure of $K$ on the unit sphere $S^{n-1}$. The \emph{projection body} $\Pi K$ is the convex body with the support function
+\begin{equation}\label{eq:def}
+h_{\Pi K}(u)=\frac12\int_{S^{n-1}}|\ip u\nu|\,dS_K(\nu),\qquad u\in\R^n .
+\end{equation}
+For $|u|=1$ this is the volume of the orthogonal projection of $K$ to the hyperplane $u^\perp$. Bourgain and Lindenstrauss \cite{BL88} write $Z(K)$ for $\Pi K$, with the same normalization. Let $\Pi^k$ be the $k$th iterate of $\Pi$. We call $K$ a \emph{$k$-fold projection body} if $K=\Pi^kL$ for some convex body $L$. All normed spaces in this paper are real and finite-dimensional, and $B_X$ is the unit ball of $X$. Since $\Pi(AK)=|\det A|\,A^{-T}\,\Pi K$ for $A\in GL(n)$, the isometry class of the space with unit ball $\Pi(B_X)$ depends only on the isometry class of $X$.
+
+Weil \cite{We71} studied $\Pi$ on polytopes. We have not seen his paper. According to \cite[\S1, (v)]{BL88} his results show that for a symmetric polytope $K\subset\R^n$ the following are equivalent:
+\begin{enumerate}
+\item[(W1)] $\Pi^2K=\rho K$ for some $\rho>0$;
+\item[(W2)] $K$ is the unit ball of an $\ell_\infty$-sum of two-dimensional spaces and, if $n$ is odd, a line;
+\item[(W3)] $K$ is a $k$-fold projection body for every $k$.
+\end{enumerate}
+Bourgain and Lindenstrauss continue (we quote the preprint IHES/M/88/4, \S1, example~(v)):
+\begin{quote}\small
+This method of proof breaks down if we pass to general convex bodies. This leads to some interesting open questions in the isometric theory of Banach spaces (which we did not study). For which Banach space $X$ is the space isometric to $Y$ where $B_Y=Z(B_X)$? For which Banach space $X$ is $B_X=Z(Z(\cdots(Z(K_k))))$ [$k$-fold] for some body $K_k$ and every $k=1,2,\ldots$?
+\end{quote}
+
+\noindent For $n=2$ both questions are trivial, because for $K=-K\subset\R^2$ the body $\Pi K$ is $K$ turned by $\pi/2$ and dilated by the factor $2$. So let $n\ge3$. For $n$-dimensional $X$ we have the implications
+\begin{equation}\label{eq:implications}
+\begin{split}
+\Pi(B_X)=A(B_X)\text{ with }A\in GL(n)\ &\Longrightarrow\ \Pi^2(B_X)=cB_X\text{ with }c>0\\
+&\Longrightarrow\ B_X\text{ is a $k$-fold projection body for every }k .
+\end{split}
+\end{equation}
+The first one follows from an inequality of Schneider (Lemma~\ref{lem:schneider}). The second one is clear, since $B_X=\Pi^{2k}(\lambda B_X)$ with a suitable $\lambda>0$. For polytopes all three properties are equivalent, by Weil's theorem and the product formula \eqref{eq:product} below.
+
+\subsection{Results}\label{subsec:results}
+The first result shows that the last implication in \eqref{eq:implications} cannot be reversed. So the equivalence of (W1) and (W3) fails for general convex bodies in every dimension $n\ge3$, and the two questions have different answers.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge3$ there is an $n$-dimensional normed space $X$ such that $B_X$ is a $k$-fold projection body for every $k\ge1$, but $\Pi^i(B_X)$ is not a linear image of $B_X$ for any $i\ge1$. There are uncountably many such spaces, no two of them isometric.
+\end{theorem}
+
+We find these spaces among the bodies of revolution. A convex body $K\subset\R^n$, $n\ge3$, is a \emph{body of revolution} if there is a line, called an \emph{axis} of $K$, such that $K$ is invariant under all rotations of $\R^n$ that fix every point of this line. A \emph{cylinder} is always a right circular cylinder, that is, a set congruent to $\{(y,z)\in\R^{n-1}\times\R:|y|\le r,\ |z|\le h\}$ with $r,h>0$. Let $B_2^n$ be the Euclidean unit ball, and let $\cyl$ be the space $\R^{n-1}\times\R$ with the norm $\max(|y|,|z|)$; its unit ball is the cylinder $B_2^{n-1}\times[-1,1]$. For origin-symmetric convex bodies $K,L\subset\R^n$ let $d(K,L)$ be the Banach--Mazur distance, the smallest $\lambda\ge1$ such that $L\subset AK\subset\lambda L$ for some $A\in GL(n)$. The distance of two normed spaces is the distance of their unit balls.
+
+\begin{theorem}\label{thm:rev}
+Let $n\ge3$ and let $K\subset\R^n$ be a body of revolution.
+\begin{enumerate}
+\item[(a)] The following are equivalent:
+\begin{enumerate}
+\item[(a1)] $\Pi^2K=cK$ for some $c>0$;
+\item[(a2)] $\Pi^iK=AK$ for some $i\ge1$ and some $A\in GL(n)$;
+\item[(a3)] $K$ is an ellipsoid with centre $0$ or a cylinder with centre $0$.
+\end{enumerate}
+Moreover, $\Pi^2K$ is homothetic to $K$ if and only if $K$ is an ellipsoid or a cylinder, with an arbitrary centre.
+\item[(b)] If $K$ is not a cylinder, then $d(\Pi^kK,B_2^n)\to1$ as $k\to\infty$.
+\item[(c)] Let $X$ be a normed space such that $B_X$ is a linear image of $K$. Then $X$ is isometric to the space with unit ball $\Pi(B_X)$ if and only if $X$ is isometric to $\ell_2^n$ or to $\cyl$.
+\end{enumerate}
+\end{theorem}
+
+The classification in (a), and with it (c), was proved before, by another method, in \cite[Theorem~3]{CP26a}; see Section~\ref{subsec:known}. If $K$ is a cylinder, then all $\Pi^kK$ are cylinders. For the second question we use Petty's functional
+\begin{equation}\label{eq:P}
+P(K)=\frac{|\Pi K|}{|K|^{n-1}},
+\end{equation}
+which is invariant under the maps $K\mapsto AK+v$ with $A\in GL(n)$ and $v\in\R^n$.
+
+\begin{theorem}\label{thm:orbits}
+Let $n\ge3$ and let $X$ be an $n$-dimensional normed space such that $B_X$ is a linear image of a body of revolution. Then $B_X$ is a $k$-fold projection body for every $k\ge1$ if and only if one of the following holds.
+\begin{enumerate}
+\item[(i)] $X$ is isometric to $\ell_2^n$.
+\item[(ii)] $X$ is isometric to $\cyl$.
+\item[(iii)] There is a sequence $(X_j)_{j\in\Z}$ of normed spaces with $X_0=X$ such that for every $j\in\Z$ the space $X_{j+1}$ is isometric to the space with unit ball $\Pi(B_{X_j})$, and such that $X_j\to\cyl$ as $j\to-\infty$ and $X_j\to\ell_2^n$ as $j\to+\infty$ in the Banach--Mazur distance.
+\end{enumerate}
+In case {\rm(iii)} the sequence is unique up to isometry, every $B_{X_j}$ is a linear image of a body of revolution, and $P(B_{X_j})$ is strictly decreasing in $j$; so no two of the spaces $X_j$ are isometric. For every number $v$ with $P(B_2^n)<v<P(B_2^{n-1}\times[-1,1])$ there is a space $X$ of type {\rm(iii)} with $P(B_X)=v$.
+\end{theorem}
+
+For $n=3$ the two bounds for $v$ are $3\pi^2/4=7.40\ldots$ and $8$; for general $n$ see \eqref{eq:values}. The number $8$ is also the maximum of $P$ on all zonoids in $\R^3$, by a theorem of Saroglou that is quoted in \cite[Theorem~A]{Sa15}. Theorem~\ref{thm:main} follows at once from Theorem~\ref{thm:orbits}: every $X$ of type (iii) has the required properties.
+
+Theorem~\ref{thm:orbits} describes the spaces of type (iii) only through the iteration. We know no explicit example. That $B_X$ is a $k$-fold projection body for every $k$ if and only if there is a complete backward orbit $\dots,X_{-2},X_{-1},X_0=X$ is a consequence of the injectivity of $\Pi$ on origin-symmetric bodies, and it holds for all $X$. The content of the theorem is the two limits and the existence. Section~\ref{sec:general} contains two remarks on bodies without rotational symmetry: the general form of this structure, and further examples for Theorem~\ref{thm:main} in dimensions $n\ge4$, which are products.
+
+\subsection{What was known and what is new}\label{subsec:known}
+\emph{The equation $\Pi^2K=cK$.} For polytopes it was solved by Weil \cite{We71}. In Problem~1.44 of the AIM list \cite{AIM} he asks: ``If $K$ is an arbitrary convex body and $\Pi\Pi K$ is homothetic to $K$, what can we conclude about $K$?'' For bodies of revolution the answer is given by \cite[Theorem~3]{CP26a} and by Theorem~\ref{thm:rev}(a). Schneider \cite{Sc87} showed that $P(\Pi K)\le P(K)$, with equality if and only if $\Pi^2K$ is homothetic to $K$; see \cite[\S1]{SZ17}. So the minimizers of $P$ satisfy the equation up to a translation. According to Petty's conjecture these are only the ellipsoids, if $n\ge3$. Milman, Shabelman and Yehudayoff \cite{MSY25} solved the analogous problem for the intersection body operator. They call it ``very interesting to classify those convex bodies $K$ in $\R^n$ ($n\ge3$) such that $\Pi^2K=cK$'' \cite[\S9.2]{MSY25}. Near the ball only ellipsoids occur, where ``near'' means that a linear image of $K$ has a surface area measure with a density close to $1$ (Saroglou and Zvavitch \cite[Theorem~1.1]{SZ17}) or a support function close to $1$ in $C^2(S^{n-1})$ (Ivaki \cite{Iv18}). For $n=3$ it is enough that $K$ is close to an ellipsoid in the Banach--Mazur distance \cite[Theorem~7]{CP26b}. For similar results on other operators see \cite{BO24,Or23,OS21}, and for a short survey the report on Problem~4.4 in \cite{Ga26}.
+
+\emph{Iteration.} Saroglou and Zvavitch \cite[Theorem~1.1]{SZ17} proved that $\Pi^kK$ converges to the ball if some linear image of $K$ has a surface area measure with a density close to $1$; for $n=3$ see also \cite[Theorem~7]{CP26b}. Saroglou and Zvavitch write: ``It seems more plausible, however, that $\Pi^mK\to B_2^d$, if $K$ has absolutely continuous surface area measure and $d\ge3$'' \cite[\S1]{SZ17}. Theorem~\ref{thm:rev}(b) confirms this for bodies of revolution, where only the cylinders have to be excluded.
+
+\emph{Petty's conjecture.} For bodies of revolution it was proved by Mielke-Sulz \cite{MS26} and independently, with the help of AI, by Dorrek \cite{Do26}. Two further preprints of 2026 claim proofs of the full conjecture, for $n=3$ \cite{CFLXX26} and for $n\ge4$ \cite{OAI26}. These results do not give the classification in Theorem~\ref{thm:rev}(a), because a solution of $\Pi^2K=cK$ need not be a minimizer of $P$; the cylinder is an example. We do not use them. On the way we get a proof of Petty's inequality for bodies of revolution (Corollary~\ref{cor:ball}(a) and the text after it). This inequality is due to \cite{MS26} and \cite{Do26}, and like the proof in \cite{MS26} ours ends with H\"older's inequality.
+
+\emph{Bodies of revolution.} Problem N108 of the public collection \texttt{paatai/nazarov-problems} \cite{N108} is an AI-generated, unrefereed paper of December 2026 on the equations $\Pi K=AK$ and $\Pi^2K=cK$ in $\R^3$. It shows the following. A body of revolution with $\Pi^2K=cK$ is strictly convex or a cylinder \cite[Theorem~C]{N108}. The cylinder is unstable to first order \cite[Proposition~D]{N108}. The normalized orbits of all origin-symmetric bodies of revolution converge to the ball or to the cylinder if and only if the ellipsoids are the only strictly convex solutions among the bodies of revolution \cite[\S6.9]{N108}. The strictly convex case was left open there, apart from special cases \cite[Theorem~F]{N108}; for the equation $\Pi K=AK$ it is Lemma~S in \cite[\S8]{N108}.
+
+This case was settled in another AI-generated, unrefereed paper of the same collection, which is earlier than ours. By \cite[Theorem~3]{CP26a}, for every $n\ge3$ the bodies of revolution with $\Pi^2K=cK$ are exactly the ellipsoids of revolution and the cylinders with centre $0$, and the same holds for $\Pi K=AK$. So the classification in Theorem~\ref{thm:rev}(a), which contains Lemma~S, and part (c) are not new; the step from these two equations to $\Pi^iK=AK$ is Schneider's inequality (Lemma~\ref{lem:schneider}). Our proof was written down without use of \cite{CP26a}. If $K$ has an $(n-1)$-dimensional face orthogonal to the axis, the argument is the same (Proposition~\ref{prop:top} and \cite[Lemma~5.3]{CP26a}). In the other case the two proofs are different: the one in \cite{CP26a} considers the ellipsoids of revolution that are tangent to $K$ at its boundary points, and the supremum of their axis ratios. For $n=3$, \cite[Theorem~3]{CP26a} and \cite[\S6.9]{N108} together show that the normalized orbit of every origin-symmetric body of revolution converges to the ball or to the cylinder. It is not shown there that only the orbits of cylinders converge to the cylinder. In the numerical experiments of \cite[\S7.2]{N108} all orbits of other bodies approached the ball.
+
+\emph{Solutions in $\R^3$ without rotational symmetry.} If $\Pi K=AK$ and the generating measure of $K$ has only finitely many atoms, then $K$ is strictly convex or a linear image of a product of a centrally symmetric planar convex body and a segment \cite[Theorem~A]{N108}. The paper \cite{CP26b}, which is also AI-generated and unrefereed, proves this for all solutions of $\Pi^2K=cK$ in $\R^3$, without an assumption on the generating measure \cite[Theorem~1]{CP26b}. None of the papers \cite{N108}, \cite{CP26a} and \cite{CP26b} treats the second question.
+
+\emph{New here}, as far as we know, are Theorem~\ref{thm:main}, Theorem~\ref{thm:orbits}, Theorem~\ref{thm:rev}(b) with the inequality in Proposition~\ref{prop:repel}, and the main part of the proof of Theorem~\ref{thm:rev}(a), which is Proposition~\ref{prop:min}, but not the classification itself.
+
+\subsection{Ideas of the proofs}\label{subsec:ideas}
+\emph{Classification.} Let $K$ be a body of revolution with $\Pi^2K=cK$, normalized so that its axis is the last coordinate axis and its base has radius $1$. Let $R_K(t)$ be the radius of the section of $\Pi K$ at the height $t$. The equation determines the boundary points of $K$ from the function $R_K$. Suppose that $K$ has no flat top, that is, no $(n-1)$-dimensional face orthogonal to the axis. Then we get for all normalized bodies of revolution $M$
+\[
+\int R_M(t)\,R_K(t)^{n-2}\,dt\ \ge\ \frac c{\ka_{n-1}}\,|M| ,\qquad\text{with equality for }M=K ,
+\]
+where $\ka_{n-1}$ is the volume of the unit ball of $\R^{n-1}$. The reason is that $R_M(t)$ is a maximum of linear functionals of the profile of $M$, and that the functional which is optimal for $K$ is admissible for $M$. Now H\"older's inequality gives $P(K)\le P(M)$. So all solutions without a flat top have the same value of $P$. The ball is one of them, and the case of equality shows that all of them are ellipsoids. If $K$ has a flat top, we compare $K$ with an inscribed cylinder.
+
+\emph{Convergence.} Since $P$ decreases along the orbit $\Pi^kK$, all limit points of the normalized orbit are solutions (this use of $P$ is known, see \cite{SZ17} and \cite[\S6.9]{N108}), that is, the ball or the cylinder. To exclude the cylinder we introduce a number $q(K)\in[0,1)$ that vanishes only for cylinders and prove
+\[
+q(\Pi K)\ \ge\ \delta\bigl(1-(1-q(K))^{n-1}\bigr),
+\]
+where $\delta$ depends only on $n$ and $(n-1)\delta>1$. So, if $K$ is not a cylinder, $q$ grows by a fixed factor as long as it is small, and the orbit cannot converge to the cylinder.
+
+\emph{Orbits.} The normalized bodies of revolution form a compact connected space $\cJ$, on which $\Pi$, followed by the normalization, is an injective continuous map $\Phi$. The bodies in Theorem~\ref{thm:orbits} form the set $\bigcap_k\Phi^k(\cJ)$. This set is compact and connected, and it contains the ball and the cylinder. So $P$ takes on it all values between $P(\text{ball})$ and $P(\text{cylinder})$.
+
+\subsection{What stays open}\label{subsec:open}
+Without rotational symmetry both questions are open. The solutions of $\Pi^2K=cK$ that we know are the linear images of products of segments, centrally symmetric planar convex bodies and Euclidean balls, all with centre $0$. In \cite[\S1.3]{N108} it is conjectured that there are no others for the equation $\Pi K=AK$, and the same is expected for $\Pi^2K=cK$. By \cite[Theorem~1]{CP26b}, for $n=3$ it remains to decide whether every strictly convex solution is an ellipsoid. We do not know whether $\Pi^2K=cK$ always implies that $\Pi K$ is a linear image of $K$. Our proof of the classification does not extend. It uses that the sections of $\Pi K$ and $\Pi M$ at a given height are homothetic, which is clear only for bodies of revolution, where they are balls. In general one would need an upper bound for a mixed volume of these sections, and Minkowski's inequality gives a lower bound. We also do not know an explicit space of type (iii) in Theorem~\ref{thm:orbits}, or a description of these spaces that does not use the iteration.
+
+\section{Projection bodies}\label{sec:proj}
+
+A function $g\colon\R^n\to\R$ is called \emph{$1$-homogeneous} if it is continuous and $g(\lambda x)=\lambda g(x)$ for $\lambda\ge0$. A \emph{linear image} of $K$ is a set $AK$ with $A\in GL(n)$. We use the standard fact that $S_K$ depends continuously on $K$, with respect to the Hausdorff metric and the weak topology of measures.
+
+\begin{lemma}\label{lem:basic}
+Let $n\ge2$ and let $K,L\subset\R^n$ be convex bodies.
+\begin{enumerate}
+\item[(a)] For $A\in GL(n)$ and $v\in\R^n$ we have $\Pi(AK+v)=|\det A|\,A^{-T}\,\Pi K$ and $\Pi^2(AK+v)=|\det A|^{n-2}A\,\Pi^2K$. For $k\ge1$ every linear image of $\Pi^kK$ is equal to $\Pi^k(A'K)$ for some $A'\in GL(n)$.
+\item[(b)] The map $\Pi$ is continuous with respect to the Hausdorff metric.
+\item[(c)] Let $K$ and $L$ be origin-symmetric. If $\Pi K=\Pi L$, then $K=L$. If $\Pi L=B\,\Pi K$ with $B\in GL(n)$, then $L=|\det B|^{1/(n-1)}B^{-T}K$.
+\item[(d)] There is exactly one origin-symmetric convex body $K^s$ with $S_{K^s}=\frac12(S_K+S_{-K})$, and $\Pi K^s=\Pi K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For every $1$-homogeneous function $g$ we have
+\begin{equation}\label{eq:SAK}
+\int g\,dS_{AK+v}=|\det A|\int g(A^{-T}\nu)\,dS_K(\nu) .
+\end{equation}
+By continuity it is enough to show this for polytopes. Let $F$ be a facet of $K$ with the outer unit normal $\nu$. Then $AF+v$ is a facet of $AK+v$ with the outer normal vector $A^{-T}\nu$. The prism with base $F$ and edge $\nu$ has the volume $|F|$. Its image under $A$ has the base $AF$ and the height $\ip{A\nu}{A^{-T}\nu}/|A^{-T}\nu|=1/|A^{-T}\nu|$. Hence $|AF|=|\det A|\,|A^{-T}\nu|\,|F|$, and \eqref{eq:SAK} follows. With $g=\frac12|\ip u\cdot|$ we get $h_{\Pi(AK+v)}(u)=|\det A|\,h_{\Pi K}(A^{-1}u)$, which is the first formula. If we apply it twice, we get the second one. For $B\in GL(n)$ the first formula gives
+\begin{equation}\label{eq:BPi}
+B\,\Pi K=\Pi\bigl(|\det B|^{1/(n-1)}B^{-T}K\bigr) .
+\end{equation}
+This is the last statement for $k=1$, and the general case follows by induction.
+
+(b) We may assume that $0$ is an interior point of $K$. If $L$ is close to $K$, then $(1+\eps)^{-1}K\subset L\subset(1+\eps)K$ with a small $\eps>0$. Since the volumes of projections are monotone, $(1+\eps)^{1-n}\,\Pi K\subset\Pi L\subset(1+\eps)^{n-1}\,\Pi K$.
+
+(c) The first statement is well known, see \cite[Theorem~1]{BL88}: by a theorem of Aleksandrov an even measure on the sphere is determined by the integrals \eqref{eq:def}, and a convex body is determined by its surface area measure up to a translation. The second statement follows from the first one and \eqref{eq:BPi}.
+
+(d) By Minkowski's existence theorem \cite[\S1]{BL88} there is a convex body with the surface area measure $\frac12(S_K+S_{-K})$, and it is unique up to translations. Since this measure is even, the body has a centre of symmetry, which we move to $0$. By \eqref{eq:def}, $\Pi K^s=\Pi K$.
+\end{proof}
+
+For convex bodies $K,L\subset\R^n$ let $V_1(K,L)=\frac1n\int h_L\,dS_K$. Then $V_1(K,K)=|K|$, and Minkowski's inequality \cite[(1.9)]{BL88} says that $V_1(K,L)^n\ge|K|^{n-1}|L|$, with equality if and only if $L=\lambda K+v$ with $\lambda>0$ and $v\in\R^n$.
+
+\begin{lemma}[Schneider]\label{lem:schneider}
+Let $n\ge2$ and let $K\subset\R^n$ be a convex body. The functional $P$ is continuous, and $P(AK+v)=P(K)$ for $A\in GL(n)$ and $v\in\R^n$. We have
+\[
+P(\Pi K)\le P(K) ,
+\]
+with equality if and only if $\Pi^2K=cK+v$ for some $c>0$ and $v\in\R^n$; then $c=|\Pi K|/|K|$. If $\Pi^iK=AK$ for some $i\ge1$ and some $A\in GL(n)$, then $\Pi^2K=cK$ for some $c>0$.
+\end{lemma}
+
+\begin{proof}
+The first statement follows from Lemma~\ref{lem:basic}(a),(b). By \eqref{eq:def} and Fubini's theorem we have $V_1(K,\Pi L)=V_1(L,\Pi K)$ for all convex bodies $K$ and $L$. For $L=\Pi K$ this gives $V_1(K,\Pi^2K)=|\Pi K|$. By Minkowski's inequality $|\Pi K|^n\ge|K|^{n-1}|\Pi^2K|$, that is, $P(\Pi K)\le P(K)$, with equality if and only if $\Pi^2K=cK+v$. In this case $|\Pi K|=V_1(K,cK+v)=c|K|$, because $\int\nu\,dS_K(\nu)=0$.
+
+Let $\Pi^iK=AK$. Then $P(K)\ge P(\Pi K)\ge P(\Pi^iK)=P(AK)=P(K)$, and so $\Pi^2K=cK+v$. Since $K=A^{-1}\Pi^iK$ is origin-symmetric, $v=0$.
+\end{proof}
+
+\section{Bodies of revolution}\label{sec:formulas}
+
+\subsection{Notation}\label{subsec:notation}
+From now on $n\ge3$ and
+\[
+m=n-1\ge2 .
+\]
+We write the points of $\R^n=\R^m\times\R$ as $(y,z)$. Let $D$ be the open unit ball of $\R^m$, $S$ its boundary, $\sigma$ the surface measure on $S$, and $\ka_j$ the volume of the unit ball of $\R^j$. So $|D|=\ka_m$ and $\sigma(S)=m\ka_m$. We fix a vector $e\in S$ and put $\omega_y=y/|y|$ for $y\in\R^m\setminus\{0\}$. Let $\omega$ be a random vector with the uniform distribution on $S$, and let $U=|\ip\omega e|$. The density of $U$ is proportional to $(1-x^2)^{(m-3)/2}$ on $(0,1)$. Therefore
+\begin{equation}\label{eq:U}
+\EE\bigl[U\,1_{\{U>x\}}\bigr]=(1-x^2)_+^{(m-1)/2}\,\EE U\quad(x\ge0),\qquad \EE U>\EE U^2=\frac1m ,
+\end{equation}
+where $x_+=\max(x,0)$. We put
+\begin{equation}\label{eq:gamma}
+\gamma=\int_S|\ip{e'}e|\,d\sigma(e')=m\ka_m\,\EE U=2\ka_{m-1} ;
+\end{equation}
+the last equation is \eqref{eq:def} for the unit ball of $\R^m$.
+
+Let $\cS$ be the set of all origin-symmetric convex bodies $K\subset\R^n$ that are invariant under the rotations fixing every point of the axis $\{0\}\times\R$. For $K\in\cS$ there are $a>0$ and a continuous, concave, nonincreasing function $f\colon[0,a]\to[0,\infty)$, $f(0)>0$, such that
+\begin{equation}\label{eq:profile}
+K=\{(y,z):|y|\le a,\ |z|\le f(|y|)\} .
+\end{equation}
+We call $a$ the \emph{base radius}, $f(0)$ the \emph{half-height} and $f$ the \emph{profile} of $K$. The body $K$ is invariant under all maps $(y,z)\mapsto(Oy,\pm z)$ with $O\in O(m)$. By Lemma~\ref{lem:basic}(a) $\Pi$ commutes with orthogonal maps, and so $\Pi K\in\cS$. The maps $\Delta_{s,t}(y,z)=(sy,tz)$ with $s,t>0$ act on $\cS$. We put
+\[
+B=B_2^n\qquad\text{and}\qquad C=\{(y,z):|y|\le1,\ |z|\le1\} .
+\]
+The ellipsoids in $\cS$ are the bodies $\Delta_{s,t}B$, and the cylinders in $\cS$ are the bodies $\Delta_{s,t}C$. (A cylinder has exactly two $(n-1)$-dimensional faces. The rotations about $\{0\}\times\R$ form a connected group, so for a cylinder in $\cS$ they fix both faces, and hence the axis of the cylinder is $\{0\}\times\R$.)
+
+Let $\cS_1$ be the set of all $K\in\cS$ with base radius $1$. The profile $f$ of such a body has a \emph{slope} $p=-f'$, which is defined almost everywhere on $(0,1)$, nonnegative and nondecreasing. With $b=f(1)$ we have $f(r)=b+\int_r^1p(x)\,dx$. So $K$ is determined by its \emph{data} $(p,b)$. Let $r_0\in[0,1]$ be the largest number such that $p=0$ almost everywhere on $(0,r_0)$, and let $F=\{y\in D:|y|<r_0\}$. Then $|F|=\ka_mr_0^m$, and $p>0$ almost everywhere on $(r_0,1)$. If $r_0>0$, we say that $K$ has a \emph{flat top}. The body $K$ is a cylinder if and only if $r_0=1$. We put
+\begin{equation}\label{eq:xi}
+\xi_K(y)=p(|y|)\,\ip{\omega_y}e\quad(y\in D),\qquad w_K=b+\int_0^1p(r)\,r^{m-1}\,dr .
+\end{equation}
+On every sphere $|y|=r$ with $p(r)>0$ the function $\xi_K$ is distributed like $p(r)\ip\omega e$. This distribution is symmetric and has no atoms. Hence
+\begin{equation}\label{eq:atoms}
+|\{y\in D:\xi_K(y)=0\}|=|F|,\qquad|\{y\in D:\xi_K(y)=x\}|=0\quad(x\ne0) .
+\end{equation}
+
+\begin{lemma}\label{lem:formulas}
+Let $K\in\cS_1$ have the data $(p,b)$.
+\begin{enumerate}
+\item[(a)] $|K|=2\ka_mb+\frac2m\int_Dp(|y|)\,|y|\,dy$.
+\item[(b)] For every $1$-homogeneous function $g$ on $\R^m\times\R$
+\[
+\int g\,dS_K=\int_D\bigl[g\bigl(p(|y|)\omega_y,1\bigr)+g\bigl(p(|y|)\omega_y,-1\bigr)\bigr]dy+2b\int_Sg(e',0)\,d\sigma(e') .
+\]
+\item[(c)] For $\eta\in\R^m$ and $\zeta\in\R$
+\begin{equation}\label{eq:hPi}
+h_{\Pi K}(\eta,\zeta)=\int_D\bigl|p(|y|)\ip{\omega_y}\eta+\zeta\bigr|\,dy+b\int_S|\ip{e'}\eta|\,d\sigma(e') .
+\end{equation}
+The body $\Pi K$ has the base radius $\gamma w_K$ and the half-height $\ka_m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) An integration by parts gives $|K|=2\int_Df(|y|)\,dy=2m\ka_m\int_0^1f(r)r^{m-1}dr=2\ka_mb+2\ka_m\int_0^1p(r)r^m\,dr$, and $\int_Dp(|y|)|y|\,dy=m\ka_m\int_0^1p(r)r^m\,dr$.
+
+(b) The part of $\partial K$ above $D$ is the graph of $f(|y|)$. For almost every $y$ it has the outer normal vector $(p(|y|)\omega_y,1)$ and the surface element $(1+p(|y|)^2)^{1/2}\,dy$. This gives the first term, and the part below $D$ gives the second one. The rest of $\partial K$ is the set $\{|y|=1,\ |z|\le b\}$, up to a set of surface measure zero.
+
+(c) Put $g=\frac12|\ip{(\eta,\zeta)}\cdot|$ in (b) and use the symmetry $y\mapsto-y$. The half-height of $\Pi K$ is $h_{\Pi K}(0,1)=\ka_m$, and its base radius is $h_{\Pi K}(e,0)=\int_D|\xi_K|\,dy+\gamma b=m\ka_m\,\EE U\int_0^1p(r)r^{m-1}dr+\gamma b=\gamma w_K$.
+\end{proof}
+
+\subsection{The sections of \texorpdfstring{$\Pi K$}{Pi K}}\label{subsec:sections}
+Let $K\in\cS_1$. For $|t|<\ka_m$ let $R_K(t)>0$ be the radius of the ball $\{y\in\R^m:(y,t)\in\Pi K\}$. The function $R_K$ is even and concave, and
+\begin{equation}\label{eq:volPi}
+|\Pi K|=\ka_m\int_{-\ka_m}^{\ka_m}R_K(t)^m\,dt .
+\end{equation}
+
+\begin{lemma}\label{lem:sections}
+Let $K\in\cS_1$ have the data $(p,b)$, and let $|t|<\ka_m$.
+\begin{enumerate}
+\item[(a)] $R_K(t)=\min_{\zeta\in\R}\bigl(\int_D|\xi_K+\zeta|\,dy-t\zeta\bigr)+\gamma b$.
+\item[(b)] If $\varphi\colon D\to[-1,1]$ is measurable and $\int_D\varphi\,dy=t$, then $R_K(t)\ge\int_D\varphi\,\xi_K\,dy+\gamma b$.
+\item[(c)] Let $K$ have no flat top and let $R_K$ be differentiable at $t$. Then the function $\varphi_t=\sgn(\xi_K-R_K'(t))$ satisfies $\int_D\varphi_t\,dy=t$ and $\int_D\varphi_t\,\xi_K\,dy+\gamma b=R_K(t)$.
+\item[(d)] $R_K(t)$ is equal to the base radius $\gamma w_K$ of $\Pi K$ if and only if $|t|\le|F|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $H(\zeta)=h_{\Pi K}(e,\zeta)=\int_D|\xi_K+\zeta|\,dy+\gamma b$, a convex function.
+
+(a) Since the section of $\Pi K$ at the height $t$ is a ball with centre $(0,t)$ and radius $R_K(t)$, we have $H(\zeta)=\sup_{|t|<\ka_m}(R_K(t)+t\zeta)$. As $R_K$ is concave, duality gives $R_K(t)=\inf_\zeta(H(\zeta)-t\zeta)$. The infimum is attained, because $\int_D\xi_K\,dy=0$ and hence $H(\zeta)\ge\bigl|\int_D(\xi_K+\zeta)\,dy\bigr|=\ka_m|\zeta|$, while $|t|<\ka_m$.
+
+(b) For every $\zeta$ we have $\int_D|\xi_K+\zeta|\,dy-t\zeta\ge\int_D\varphi\,(\xi_K+\zeta)\,dy-t\zeta=\int_D\varphi\,\xi_K\,dy$. Use (a).
+
+(c) Let the minimum in (a) be attained at $\zeta_t$. For $|t'|<\ka_m$ we get from (a), applied to $t'$, that $R_K(t')\le H(\zeta_t)-t'\zeta_t=R_K(t)-(t'-t)\zeta_t$. Hence $R_K'(t)=-\zeta_t$. Since $|F|=0$, by \eqref{eq:atoms} the function $H$ is differentiable with $H'(\zeta)=\int_D\sgn(\xi_K+\zeta)\,dy$. So $\int_D\varphi_t\,dy=H'(\zeta_t)=t$ and
+\[
+\int_D\varphi_t\,\xi_K\,dy+\gamma b=\int_D\varphi_t\,(\xi_K+\zeta_t)\,dy-t\zeta_t+\gamma b=H(\zeta_t)-t\zeta_t=R_K(t) .
+\]
+
+(d) By (a), $R_K(t)\le H(0)=\gamma w_K$, with equality if and only if the convex function $H(\zeta)-t\zeta$ has a minimum at $\zeta=0$, that is, if $H'(0-)\le t\le H'(0+)$. By \eqref{eq:atoms} and the symmetry of $\xi_K$ the one-sided derivatives are $H'(0\pm)=\pm|F|$.
+\end{proof}
+
+\pagebreak
+\subsection{The second projection body}\label{subsec:second}
+
+\begin{lemma}\label{lem:second}
+Let $K\in\cS_1$ and $R=R_K$.
+\begin{enumerate}
+\item[(a)] For $s>0$ and $\theta\in S$ the function $h_{\Pi^2K}$ is differentiable at the point $(s\theta,1)$. The first component of its gradient, in $\R^m$, is $\rho(s)\,\theta$ with
+\begin{equation}\label{eq:rho}
+\rho(s)=\frac12\int_{-\ka_m}^{\ka_m}R(t)^{m-1}\int_S\ip{\theta}{e'}\,\sgn\bigl(s\ip{\theta}{e'}-R'(t)\bigr)\,d\sigma(e')\,dt .
+\end{equation}
+\item[(b)] The base radius of $\Pi^2K$ is $\frac\gamma2\int_{-\ka_m}^{\ka_m}R(t)^{m-1}dt$, and its half-height is $\ka_m(\gamma w_K)^m$. The face of $\Pi^2K$ with the outer normal $(0,1)$ is a ball with the radius $\gamma\,|F|\,(\gamma w_K)^{m-1}$, which is a point if $K$ has no flat top.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The part of $\partial(\Pi K)$ with $|z|<\ka_m$ consists of the points $(R(t)e',t)$ with $e'\in S$. The outer normal vector at almost every such point is $(e',-R'(t))$, and the surface element of this part is $(1+R'(t)^2)^{1/2}R(t)^{m-1}\,d\sigma(e')\,dt$. The rest of $\partial(\Pi K)$ consists of two flat faces with the normals $(0,\pm1)$. They have the same volume $c_0\ge0$. So for every $1$-homogeneous $g$
+\begin{equation}\label{eq:SPi}
+\int g\,dS_{\Pi K}=\int_{-\ka_m}^{\ka_m}R(t)^{m-1}\int_Sg\bigl(e',-R'(t)\bigr)\,d\sigma(e')\,dt+c_0\,g(0,1)+c_0\,g(0,-1) .
+\end{equation}
+In particular, for $\eta\in\R^m$,
+\begin{equation}\label{eq:hPi2}
+h_{\Pi^2K}(\eta,1)=\frac12\int_{-\ka_m}^{\ka_m}R(t)^{m-1}\int_S\bigl|\ip\eta{e'}-R'(t)\bigr|\,d\sigma(e')\,dt+c_0 .
+\end{equation}
+
+(a) Let $\eta=s\theta$ with $s>0$. For every $t$ the set of all $e'\in S$ with $\ip\eta{e'}=R'(t)$ has $\sigma$-measure zero, because $m\ge2$. By dominated convergence the convex function $h_{\Pi^2K}(\cdot,1)$ is differentiable at $\eta$ with the gradient $\frac12\int R^{m-1}\int_Se'\sgn(\ip\eta{e'}-R')\,d\sigma(e')\,dt$. By symmetry this is a multiple of $\theta$, and the factor is \eqref{eq:rho}. Since $h_{\Pi^2K}(\eta',\zeta)=\zeta\,h_{\Pi^2K}(\eta'/\zeta,1)$ for $\zeta>0$, the function $h_{\Pi^2K}$ is differentiable at $(\eta,1)$, and the first component of its gradient is the same vector.
+
+(b) The base radius is $h_{\Pi^2K}(e,0)$, which we compute from \eqref{eq:SPi}. The half-height is the volume of the projection of $\Pi K$ to $\R^m\times\{0\}$, which is a ball of radius $\gamma w_K$. The support function of the face with the normal $(0,1)$ is the directional derivative of $h_{\Pi^2K}$ at this point. In the direction $(\eta,0)$ it is, by \eqref{eq:hPi2} and dominated convergence,
+\[
+-\frac12\int_{\{R'\ne0\}}R^{m-1}\sgn(R')\int_S\ip\eta{e'}\,d\sigma(e')\,dt+\frac12\int_{\{R'=0\}}R^{m-1}\int_S|\ip\eta{e'}|\,d\sigma(e')\,dt .
+\]
+The first term is zero. Since $R$ is concave, $R'(t)=0$ implies that $R(t)$ is the maximum of $R$. By Lemma~\ref{lem:sections}(d) the set $\{R'=0\}$ is, up to a set of measure zero, the interval $|t|<|F|$, and there $R=\gamma w_K$. So the second term is $|F|\,(\gamma w_K)^{m-1}\,\gamma\,|\eta|$.
+\end{proof}
+
+\section{Bodies of revolution with \texorpdfstring{$\Pi^2K=cK$}{Pi\texttwosuperior K = cK}}\label{sec:classification}
+
+In this section we prove Theorem~\ref{thm:rev}(a) and (c). For the earlier and different proof of the classification see \cite[Section~5]{CP26a}.
+
+\subsection{Bodies without a flat top}\label{subsec:notop}
+
+\begin{proposition}\label{prop:min}
+Let $K\in\cS_1$ have no flat top, and let $\Pi^2K=cK$ for some $c>0$. Then for all $M\in\cS_1$
+\begin{equation}\label{eq:key}
+\int_{-\ka_m}^{\ka_m}R_M(t)\,R_K(t)^{m-1}\,dt\ \ge\ \frac c{\ka_m}\,|M| ,
+\end{equation}
+with equality for $M=K$. Consequently $P(K)\le P(M)$ for all $M\in\cS_1$. If $P(K)=P(M)$, then $R_M=\lambda R_K$ with a constant $\lambda>0$.
+\end{proposition}
+
+\begin{proof}
+Let $(p_K,b_K)$ and $(p_M,b_M)$ be the data of $K$ and $M$, let $f$ be the profile of $K$ and $R=R_K$.
+
+\emph{Step 1: the equation at the boundary points of $K$.} For almost every $y\in D$ the vector $(p_K(|y|)\omega_y,1)$ is an outer normal vector of $K$ at the point $(y,f(|y|))$, and $p_K(|y|)>0$, because $K$ has no flat top. So the point $c\,(y,f(|y|))$ of $cK=\Pi^2K$ lies in the face of $\Pi^2K$ with this normal vector. By Lemma~\ref{lem:second}(a) this face consists of one point, the gradient of $h_{\Pi^2K}$. Hence
+\begin{equation}\label{eq:EL}
+c\,|y|=\rho\bigl(p_K(|y|)\bigr)\qquad\text{for almost every }y\in D .
+\end{equation}
+
+\emph{Step 2: integration against the slope of $M$.} We multiply \eqref{eq:EL} by $p_M(|y|)$, insert \eqref{eq:rho} with $\theta=\omega_y$ and integrate over $D$. All integrals converge absolutely, because $R$ is bounded and $\int_Dp_M(|y|)\,dy<\infty$. With Fubini's theorem we get
+\[
+c\int_Dp_M(|y|)\,|y|\,dy=\frac12\int_{-\ka_m}^{\ka_m}R(t)^{m-1}\int_SJ(e',t)\,d\sigma(e')\,dt ,
+\]
+where
+\[
+J(e',t)=\int_Dp_M(|y|)\,\ip{\omega_y}{e'}\,\sgn\bigl(p_K(|y|)\ip{\omega_y}{e'}-R'(t)\bigr)\,dy .
+\]
+By rotational symmetry $J(e',t)$ does not depend on $e'\in S$. For $e'=e$ it is $\int_D\varphi_t\,\xi_M\,dy$ with $\varphi_t=\sgn(\xi_K-R'(t))$. Therefore
+\begin{equation}\label{eq:tested}
+\int_{-\ka_m}^{\ka_m}R(t)^{m-1}\int_D\varphi_t\,\xi_M\,dy\,dt=\frac{2c}{m\ka_m}\int_Dp_M(|y|)\,|y|\,dy .
+\end{equation}
+Moreover, the base radius of $\Pi^2K=cK$ is $c$, and by Lemma~\ref{lem:second}(b)
+\begin{equation}\label{eq:radius}
+\gamma\int_{-\ka_m}^{\ka_m}R(t)^{m-1}\,dt=2c .
+\end{equation}
+
+\emph{Step 3: the functional of $K$ is admissible for $M$.} The concave function $R$ is differentiable at almost every $t$, and then $\int_D\varphi_t\,dy=t$ by Lemma~\ref{lem:sections}(c). Lemma~\ref{lem:sections}(b), applied to $M$, gives
+\[
+R_M(t)\ge\int_D\varphi_t\,\xi_M\,dy+\gamma b_M ,
+\]
+and by Lemma~\ref{lem:sections}(c) this is an equality if $M=K$. We multiply by $R(t)^{m-1}$ and integrate. By \eqref{eq:tested}, \eqref{eq:radius} and Lemma~\ref{lem:formulas}(a)
+\[
+\int_{-\ka_m}^{\ka_m}R_M(t)R(t)^{m-1}\,dt\ \ge\ \frac{2c}{m\ka_m}\int_Dp_M(|y|)\,|y|\,dy+2c\,b_M=\frac c{\ka_m}\,|M| ,
+\]
+with equality for $M=K$. This is \eqref{eq:key}.
+
+\emph{Step 4: H\"older's inequality.} By \eqref{eq:key}, H\"older's inequality with the exponents $m$ and $m/(m-1)$, and \eqref{eq:volPi}
+\[
+\frac c{\ka_m}\,|M|\le\biggl(\int_{-\ka_m}^{\ka_m}R_M^m\,dt\biggr)^{1/m}\biggl(\int_{-\ka_m}^{\ka_m}R_K^m\,dt\biggr)^{(m-1)/m}=\frac1{\ka_m}\,|\Pi M|^{1/m}\,|\Pi K|^{(m-1)/m} .
+\]
+By the case $M=K$ of \eqref{eq:key} we have $c=|\Pi K|/|K|$. Hence $|\Pi K|^{1/m}/|K|\le|\Pi M|^{1/m}/|M|$, which is $P(K)\le P(M)$. If $P(K)=P(M)$, then there is equality in H\"older's inequality, and $R_M$ is a constant multiple of $R_K$ almost everywhere, hence everywhere.
+\end{proof}
+
+\begin{corollary}\label{cor:ball}
+The following statements hold.
+\begin{enumerate}
+\item[(a)] $P(B)\le P(M)$ for all $M\in\cS$.
+\item[(b)] $P(B)<P(C)$.
+\item[(c)] If $K\in\cS_1$ has no flat top and $\Pi^2K=cK$ for some $c>0$, then $K$ is an ellipsoid.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The slope of $B$ is $r(1-r^2)^{-1/2}>0$, and $\Pi B=\ka_mB$. So $B$ has no flat top, and $\Pi^2B$ is a multiple of $B$. By Proposition~\ref{prop:min} with $K=B$ we have $P(B)\le P(M)$ for $M\in\cS_1$, and hence for all $M\in\cS$, because $P$ is invariant under $\Delta_{s,t}$. This is (a). The function $R_C$ is constant by Lemma~\ref{lem:sections}(d), and $R_B(t)=(\ka_m^2-t^2)^{1/2}$. So $P(B)=P(C)$ is impossible by the last statement of Proposition~\ref{prop:min}, and (b) follows from (a).
+
+Let $K$ be as in (c). Then $P(K)\le P(B)$ by Proposition~\ref{prop:min} with $M=B$, and $P(B)\le P(K)$ by (a). So $P(B)=P(K)$. Now Proposition~\ref{prop:min} with $B$ and $K$ in the roles of $K$ and $M$ gives $R_K=\lambda R_B$. Hence $\Pi K=\Delta_{\lambda,1}(\ka_mB)$ is an ellipsoid with centre $0$, and so is $K=c^{-1}\,\Pi(\Pi K)$ by Lemma~\ref{lem:basic}(a).
+\end{proof}
+
+Part (a) is Petty's inequality for origin-symmetric bodies of revolution. It holds for every body of revolution $K$, because $P(K)\ge P(\Pi K)\ge P(B)$ by Lemma~\ref{lem:schneider} and (a). The inequality is due to Mielke-Sulz \cite{MS26} and Dorrek \cite{Do26}. From $\Pi B=\ka_mB$ and $\Pi C=\Delta_{\gamma,\ka_m}C$ we get the values
+\begin{equation}\label{eq:values}
+P(B_2^n)=\ka_{n-1}^n\,\ka_n^{2-n},\qquad P(B_2^{n-1}\times[-1,1])=2\,\ka_{n-2}^{n-1}\,\ka_{n-1}^{3-n} .
+\end{equation}
+
+\begin{remark}\label{rem:flat}
+The assumption that $K$ has no flat top is necessary for \eqref{eq:key}. Let $n=3$, $K=C$, and let $M$ be the double cone with the data $p=1$, $b=0$. Then $R_C=\gamma=4$, $c=16\pi$, $|M|=2\pi/3$ and $R_M(t)=2\cos(t/2)$ for $|t|<\pi$. So the left side of \eqref{eq:key} is $32$, but the right side is $32\pi/3>32$.
+\end{remark}
+
+\subsection{Bodies with a flat top}\label{subsec:top}
+
+\begin{proposition}\label{prop:top}
+Let $K\in\cS_1$ have a flat top, and let $\Pi^2K=cK$ for some $c>0$. Then $K$ is a cylinder.
+\end{proposition}
+
+\begin{proof}
+Let $f$ be the profile of $K$, and let $a=\gamma w_K$ be the base radius of $\Pi K$. The body $cK$ has the half-height $c\,f(0)$, and its face with the outer normal $(0,1)$ is a ball of radius $c\,r_0$. For $\Pi^2K$ these two numbers are $\ka_ma^m$ and $\gamma|F|a^{m-1}=\gamma\ka_mr_0^ma^{m-1}$, by Lemma~\ref{lem:second}(b). The quotient of the two numbers is the same for both bodies, so $r_0/f(0)=\gamma r_0^m/a$, that is,
+\begin{equation}\label{eq:shadow}
+a=\gamma\,r_0^{m-1}f(0) .
+\end{equation}
+By \eqref{eq:def} $a=h_{\Pi K}(e,0)$ is the volume of the projection of $K$ to the hyperplane $(e,0)^\perp$. The cylinder $Q=\{(y,z):|y|\le r_0,\ |z|\le f(0)\}$ is contained in $K$. Its projection to $(e,0)^\perp$ has the volume $\ka_{m-1}r_0^{m-1}\cdot2f(0)=\gamma\,r_0^{m-1}f(0)$, by \eqref{eq:gamma}. So the projections of $Q$ and $K$ have the same volume by \eqref{eq:shadow}, and since one contains the other, they coincide. Since $m\ge2$, the projection of $K$ contains a point $(y,0)$ with $y\perp e$ and $|y|=1$. For the points $(y,z)$ of the projection of $Q$ we have $|y|\le r_0$. Hence $r_0=1$.
+\end{proof}
+
+The same argument is in the proof of \cite[Lemma~5.3]{CP26a}, for all $n\ge3$. A similar comparison is used for $n=3$ in the proof of \cite[Theorem~C]{N108}.
+
+\subsection{Proof of Theorem~\ref{thm:rev}(a) and (c)}\label{subsec:proofa}
+(a3)$\Rightarrow$(a2). If $K=AB$ with $A\in GL(n)$, then $\Pi K=|\det A|\,\ka_m\,A^{-T}B$ is a linear image of $K$. If $K$ is a cylinder with centre $0$, we may assume that $K=\Delta_{s,t}C$. By Lemmas~\ref{lem:formulas}(c) and~\ref{lem:sections}(d) $\Pi C=\Delta_{\gamma,\ka_m}C$, and so $\Pi K$ is a linear image of $K$ by Lemma~\ref{lem:basic}(a). Hence (a2) holds with $i=1$.
+
+(a2)$\Rightarrow$(a1) is contained in Lemma~\ref{lem:schneider}.
+
+(a1)$\Rightarrow$(a3). The body $K=c^{-1}\,\Pi(\Pi K)$ is origin-symmetric. So its centroid is $0$. The centroid is fixed by all rotations about an axis of $K$, and hence it lies on this axis. After an orthogonal map we have $K\in\cS$. By Lemma~\ref{lem:basic}(a) every body $\Delta_{s,1}K$ satisfies (a1) with another constant. So we may assume that $K\in\cS_1$. By Corollary~\ref{cor:ball}(c) and Proposition~\ref{prop:top} $K$ is an ellipsoid or a cylinder, and its centre is $0$.
+
+If $\Pi^2K=cK+v$, then $K_1=K+c^{-1}v$ satisfies $\Pi^2K_1=\Pi^2K=cK_1$. So $K_1$ is an ellipsoid or a cylinder with centre $0$. The converse is clear, because $\Pi(K+v)=\Pi K$.
+
+(c) We have seen that $\Pi B$ is a linear image of $B$ and that $\Pi C$ is a linear image of $C$. So $\ell_2^n$ and $\cyl$ have the property in (c), by Lemma~\ref{lem:basic}(a). Conversely, let $B_X=TK$ with $T\in GL(n)$, and let $\Pi(B_X)$ be a linear image of $B_X$. By Lemma~\ref{lem:basic}(a) $\Pi K$ is a linear image of $K$, and by (a) $K$ is an ellipsoid or a cylinder with centre $0$. So $X$ is isometric to $\ell_2^n$ or to $\cyl$.\qed
+
+\section{The cylinder is repelling}\label{sec:repelling}
+
+\subsection{A functional that vanishes on the cylinders}\label{subsec:q}
+We write vectors $\nu\in S^{n-1}$ as $\nu=(\nu',\nu_n)\in\R^m\times\R$. For $K\in\cS$ let
+\begin{equation}\label{eq:q}
+\alpha_K=\int|\nu'|\,dS_K,\quad\beta_K=\int|\nu_n|\,dS_K,\quad q(K)=\int\min\Bigl(\frac{|\nu'|}{\alpha_K},\ \delta\,\frac{|\nu_n|}{\beta_K}\Bigr)dS_K,\quad\delta=\Bigl(\frac{\EE U}m\Bigr)^{1/2}.
+\end{equation}
+Here $\alpha_K,\beta_K>0$, because $S_K$ is not concentrated on a great subsphere of $S^{n-1}$. By \eqref{eq:U}
+\begin{equation}\label{eq:mdelta}
+m\,\delta=(m\,\EE U)^{1/2}>1 .
+\end{equation}
+The number $\delta$ is chosen such that $m\delta^2=\EE U$; this is used in the proof of Proposition~\ref{prop:repel}.
+
+\begin{lemma}\label{lem:q}
+The function $q$ is continuous on $\cS$, $0\le q\le\delta<1$, and $q(\Delta_{s,t}K)=q(K)$ for $K\in\cS$ and $s,t>0$. We have $q(K)=0$ if and only if $K$ is a cylinder. If $K\in\cS_1$ has the data $(p,b)$, then
+\begin{equation}\label{eq:qdata}
+q(K)=\int_0^1\min\Bigl(\frac{p(r)}{w_K},\ m\delta\Bigr)r^{m-1}\,dr .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $S_K$ depends continuously on $K$, so do $\alpha_K$, $\beta_K$ and $q(K)$. Clearly $0\le q(K)\le\int\delta|\nu_n|/\beta_K\,dS_K=\delta$, and $\delta<1$ because $\delta^2=\EE U/m$. Let $\Delta=\Delta_{s,t}$. By \eqref{eq:SAK} $\alpha_{\Delta K}=(\det\Delta)\,\alpha_K/s$ and $\beta_{\Delta K}=(\det\Delta)\,\beta_K/t$, and a further application of \eqref{eq:SAK} gives $q(\Delta K)=q(K)$. For $K\in\cS_1$ we get from Lemma~\ref{lem:formulas}(b)
+\begin{equation}\label{eq:alphabeta}
+\alpha_K=2\int_Dp(|y|)\,dy+2b\,m\ka_m=2m\ka_m\,w_K,\qquad\beta_K=2\ka_m,
+\end{equation}
+and $q(K)=2\int_D\min\bigl(p(|y|)/\alpha_K,\ \delta/\beta_K\bigr)dy$, which is \eqref{eq:qdata}. In particular $q(K)=0$ if and only if $p=0$ almost everywhere, that is, if $K$ is a cylinder. By the invariance this holds for all $K\in\cS$.
+\end{proof}
+
+\begin{proposition}\label{prop:repel}
+For every $K\in\cS$
+\[
+q(\Pi K)\ge\psi(q(K)),\qquad\psi(x)=\delta\bigl(1-(1-x)^m\bigr) .
+\]
+Here $\psi(0)=0$ and $\psi'(0)=m\delta>1$. For $n=3$ we have $\psi(x)=(2x-x^2)/\sqrt\pi$.
+\end{proposition}
+
+So the cylinder is a repelling fixed point of the normalized iteration. For $n=3$ a first-order statement of this kind is \cite[Proposition~D]{N108}. The proof needs an elementary inequality.
+
+\begin{lemma}\label{lem:elementary}
+Let $m\ge2$ and $u_1,\dots,u_m\ge0$. Then
+\begin{equation}\label{eq:elementary}
+\int_0^1\prod_{i=1}^m\Bigl(1-\frac{u_i^2}{s^2}\Bigr)_+^{(m-1)/2}ds\ \le\ \prod_{i=1}^m(1-u_i)_+ .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We claim that for $x=(x_1,\dots,x_m)\in[0,1]^m$
+\begin{equation}\label{eq:derivatives}
+\prod_{i=1}^m(1-x_i^2)^{(m-1)/2}\ \le\ E_m(x):=\prod_{i=1}^m(1-x_i)+\sum_{i=1}^mx_i\prod_{j\ne i}(1-x_j) .
+\end{equation}
+Every index $i$ belongs to $m-1$ pairs, and so the left side is equal to $\prod_{i<j}\bigl((1-x_i^2)(1-x_j^2)\bigr)^{1/2}$. Since $(1-x_i^2)(1-x_j^2)=(1-x_ix_j)^2-(x_i-x_j)^2$, it is enough to show that
+\begin{equation}\label{eq:pairs}
+\prod_{1\le i<j\le m}(1-x_ix_j)\ \le\ E_m(x) .
+\end{equation}
+We prove \eqref{eq:pairs} for all $m\ge1$ by induction. For $m=1$ both sides are $1$. Let $m\ge2$. The right side
+\[
+E_m(x)=(1-x_m)\,E_{m-1}(x_1,\dots,x_{m-1})+x_m\prod_{j<m}(1-x_j)
+\]
+is an affine function of $x_m$. (It is the probability that at most one of $m$ independent events with the probabilities $x_i$ occurs.) The left side is a product of nonnegative nonincreasing affine functions of $x_m\in[0,1]$, and so it is a convex function of $x_m$. Hence it is enough to consider $x_m=0$ and $x_m=1$. For $x_m=0$ \eqref{eq:pairs} is the statement for $m-1$. For $x_m=1$ the left side is at most $\prod_{j<m}(1-x_j)=E_m(x)$.
+
+\emph{Step 2.} Let $u=\max_iu_i$. If $u\ge1$, both sides of \eqref{eq:elementary} are $0$, and if $u=0$, both are $1$. Let $0<u<1$. For $u\le T\le1$ let
+\[
+H(T)=\int_0^T\prod_{i=1}^m\Bigl(1-\frac{u_i^2}{s^2}\Bigr)_+^{(m-1)/2}ds,\qquad G(T)=T\prod_{i=1}^m\Bigl(1-\frac{u_i}T\Bigr).
+\]
+Then $H(u)=G(u)=0$. With $x_i=u_i/T\in[0,1]$ the derivatives $H'(T)$ and $G'(T)$ are the left side and the right side of \eqref{eq:derivatives}. So $H'\le G'$ on $[u,1]$, and $H(1)\le G(1)$ is \eqref{eq:elementary}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:repel}]
+By Lemma~\ref{lem:q} and Lemma~\ref{lem:basic}(a) we may assume that $K\in\cS_1$. Let $(p,b)$ be the data of $K$, $w=w_K$ and $L=\Pi K$.
+
+\emph{Step 1: $q(K)$ as a mean value.} Let $\mu$ be the measure on $[0,\infty)$ that consists of the mass $b/w$ at the point $0$ and of the image of the measure $\frac1w\,p(r)\,r^{m-1}dr$ on $\{r\in(0,1):p(r)>0\}$ under the map $r\mapsto m\delta w/p(r)$. By \eqref{eq:xi} $\mu$ is a probability measure, and \eqref{eq:qdata} says that
+\begin{equation}\label{eq:qmu}
+q(K)=\int\min(1,u)\,d\mu(u),\qquad\text{that is,}\qquad\int(1-u)_+\,d\mu(u)=1-q(K) .
+\end{equation}
+
+\emph{Step 2: the slope of $L$.} For $s>0$ and $\theta\in S$ we have by \eqref{eq:hPi}, by symmetry, and since $\frac12(|1+x|+|1-x|)=\max(1,|x|)$,
+\[
+h_L(s\theta,1)=m\ka_m\int_0^1\EE\max\bigl(1,s\,p(r)\,U\bigr)\,r^{m-1}dr+\gamma bs .
+\]
+Since $U$ has no atoms, this is a differentiable function of $s>0$, and by \eqref{eq:U} and \eqref{eq:gamma} its derivative is
+\begin{equation}\label{eq:rhoL}
+\rho_L(s)=\gamma\biggl(b+\int_{\{p>0\}}p(r)\Bigl(1-\frac1{s^2p(r)^2}\Bigr)_+^{(m-1)/2}r^{m-1}dr\biggr).
+\end{equation}
+Since $h_L(\eta,1)$ depends only on $|\eta|$ and $h_L$ is $1$-homogeneous, $h_L$ is differentiable at $(s\theta,1)$. This means that $L$ has exactly one boundary point with the outer normal vector $(s\theta,1)$, and its first component is $\rho_L(s)\,\theta$. Let $a=\gamma w$ be the base radius, $f_L$ the profile and $p_L=-f_L'$ the slope of $L$. The concave function $r\mapsto sr+f_L(r)$ on $[0,a]$ has its maximum only at $r=\rho_L(s)$. Hence $p_L\le s$ almost everywhere on $(0,\rho_L(s))$ and $p_L>s$ almost everywhere on $(\rho_L(s),a)$, and so
+\begin{equation}\label{eq:level}
+|\{y\in\R^m:|y|<a,\ p_L(|y|)\le s\}|=\ka_m\,\rho_L(s)^m .
+\end{equation}
+
+\emph{Step 3: a lower bound for $q(L)$.} Lemma~\ref{lem:formulas}(b) holds for $L$ if $D$ is replaced by $aD$ and $2b$ by $2f_L(a)a^{m-1}$. So $\beta_L=2\ka_ma^m$ and
+\[
+\alpha_L=2m\ka_m\Bigl(\int_0^ap_L(r)r^{m-1}dr+f_L(a)a^{m-1}\Bigr)\le2m\ka_ma^{m-1}\Bigl(\int_0^ap_L(r)\,dr+f_L(a)\Bigr)=2m\ka_m^2\,a^{m-1} ,
+\]
+because the half-height $f_L(0)$ of $L$ is $\ka_m$. Hence $\beta_L/\alpha_L\ge a/(m\ka_m)$ and
+\[
+q(L)=\frac2{\beta_L}\int_{aD}\min\Bigl(\frac{\beta_L}{\alpha_L}\,p_L(|y|),\ \delta\Bigr)dy\ \ge\ \frac1{\ka_ma^m}\int_{aD}\min\Bigl(\frac{a}{m\ka_m}\,p_L(|y|),\ \delta\Bigr)dy .
+\]
+Since $\min(x,\delta)=\delta\int_0^11_{\{x>\delta s\}}\,ds$ for $x\ge0$, we get from \eqref{eq:level}
+\begin{equation}\label{eq:qLlower}
+q(L)\ \ge\ \delta\int_0^1\biggl(1-\Bigl(\frac{\rho_L(\tau s)}a\Bigr)^m\biggr)ds,\qquad\tau=\frac{m\ka_m\delta}a=\frac\delta{w\,\EE U} ,
+\end{equation}
+where the last equality is \eqref{eq:gamma}. For $u=m\delta w/p(r)$ we have
+\[
+\frac1{\tau s\,p(r)}=\frac{w\,\EE U}{\delta s\,p(r)}=\frac{\EE U}{m\delta^2}\cdot\frac us=\frac us ,
+\]
+because $m\delta^2=\EE U$. So \eqref{eq:rhoL} and the definition of $\mu$ give
+\begin{equation}\label{eq:rhomu}
+\frac{\rho_L(\tau s)}a=\int_{[0,\infty)}\Bigl(1-\frac{u^2}{s^2}\Bigr)_+^{(m-1)/2}d\mu(u) .
+\end{equation}
+
+\emph{Step 4: conclusion.} We insert \eqref{eq:rhomu} in \eqref{eq:qLlower} and write the $m$-th power as an integral over $[0,\infty)^m$. By Fubini's theorem, Lemma~\ref{lem:elementary} and \eqref{eq:qmu}
+\[
+\begin{split}
+q(L)&\ge\delta-\delta\int_{[0,\infty)^m}\int_0^1\prod_{i=1}^m\Bigl(1-\frac{u_i^2}{s^2}\Bigr)_+^{(m-1)/2}ds\ d\mu(u_1)\cdots d\mu(u_m)\\
+&\ge\delta-\delta\Bigl(\int(1-u)_+\,d\mu(u)\Bigr)^m=\delta-\delta\,(1-q(K))^m .
+\end{split}
+\]
+For $n=3$ we have $m=2$, $\EE U=2/\pi$ and $\delta=1/\sqrt\pi$.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+Proposition~\ref{prop:repel} is sharp for every $n\ge3$: for every $x\in(0,\delta]$ there is a $K\in\cS_1$ with $q(K)=x$ and $q(\Pi K)=\psi(x)$. Let the slope of $K$ be a constant $p>0$; then $K$ is a cylinder with a cone on each of its two flat faces. Choose $b$ such that $p/(mw_K)=p/(mb+p)=x$. We use the notation of the proof. Since $m\delta w_K/p=\delta/x\ge1$, the measure $\mu$ consists of the mass $b/w_K=1-x$ at $0$ and the mass $x$ at the point $\delta/x$. So $q(K)=x$ by \eqref{eq:qmu}, and $\rho_L(s)=\gamma b$ for $0<s\le1/p$ by \eqref{eq:rhoL}. Hence $p_L=0$ almost everywhere on $(0,\gamma b)$, and $p_L>1/p\ge\tau$ almost everywhere on $(\gamma b,a)$. Since $\beta_L/\alpha_L\ge a/(m\ka_m)=\delta/\tau$, the minimum in the formula for $q(L)$ in Step~3 is $0$ for $|y|<\gamma b$ and $\delta$ for $|y|>\gamma b$. This gives $q(\Pi K)=\delta\bigl(1-(\gamma b/a)^m\bigr)=\psi(x)$, because $\gamma b/a=b/w_K=1-x$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:rev}(b)}\label{subsec:proofb}
+Let $\cJ$ be the set of all $K\in\cS$ whose base radius and half-height are $1$. All these bodies contain $\conv(\{(y,0):|y|\le1\}\cup\{(0,\pm1)\})$ and are contained in $C$. So $\cJ$ is compact in the Hausdorff metric, by Blaschke's selection theorem. The only ellipsoid in $\cJ$ is $B$ and the only cylinder in $\cJ$ is $C$. For $K\in\cS$ let $\cN K\in\cJ$ be the body $\Delta_{s,t}K$ with the suitable $s,t>0$, and let
+\begin{equation}\label{eq:Phi}
+\Phi\colon\cJ\to\cJ,\qquad\Phi(K)=\cN(\Pi K) .
+\end{equation}
+By Lemma~\ref{lem:basic}(a) $\Pi\Delta_{s,t}K$ is the image of $\Pi K$ under a map of the same form. Therefore
+\begin{equation}\label{eq:Phik}
+\Phi^k(\cN K)=\cN(\Pi^kK)\qquad(K\in\cS,\ k\ge1) .
+\end{equation}
+The maps $\cN$ and $\Phi$ are continuous (Lemma~\ref{lem:basic}(b)), and $\Phi(B)=B$, $\Phi(C)=C$. By Lemma~\ref{lem:schneider} and Theorem~\ref{thm:rev}(a)
+\begin{equation}\label{eq:Lyapunov}
+P(\Phi(K))\le P(K)\quad(K\in\cJ),\qquad\text{with equality if and only if }K\in\{B,C\} .
+\end{equation}
+
+Let $K$ be a body of revolution that is not a cylinder. By Lemma~\ref{lem:basic}(a) a rigid motion of $K$ does not change the distances $d(\Pi^kK,B)$. So we may assume that $\{0\}\times\R$ is an axis of $K$. The body $K^s$ of Lemma~\ref{lem:basic}(d) is in $\cS$, because the measure $\frac12(S_K+S_{-K})$ is invariant under the rotations about this axis and $K^s$ is unique.
+
+\emph{$K^s$ is not a cylinder.} Suppose that it is one. Then $S_{K^s}$ is concentrated on the points $(0,\pm1)$ and on the set $\{\nu_n=0\}$, and so is $S_K\le2S_{K^s}$. The restriction of $S_K$ to $\{\nu_n=0\}$ is invariant under rotations, and hence it is an even measure. The masses of $S_K$ at $(0,1)$ and $(0,-1)$ are equal, because $\int\nu\,dS_K(\nu)=0$. So $S_K$ is even, $S_K=S_{K^s}$, and $K$ is a translate of $K^s$. This contradicts the assumption on $K$.
+
+\emph{The orbit.} Let $K_0=\cN K^s$ and $K_j=\Phi^j(K_0)$ for $j\ge1$. By \eqref{eq:Phik} and $\Pi K^s=\Pi K$ we have $K_j=\cN(\Pi^jK)$ for $j\ge1$. By Lemma~\ref{lem:q} $q(K_0)>0$. By Proposition~\ref{prop:repel} and Lemma~\ref{lem:q}
+\begin{equation}\label{eq:qorbit}
+q(K_{j+1})\ge\psi(q(K_j)) ,
+\end{equation}
+and since $\psi>0$ on $(0,1]$, we have $q(K_j)>0$ for all $j$. By \eqref{eq:Lyapunov} the sequence $P(K_j)$ is nonincreasing. Let $P_\infty$ be its limit. If $K_*$ is a limit point of the sequence $(K_j)$, then so is $\Phi(K_*)$. Since $P$ is continuous, $P(\Phi(K_*))=P_\infty=P(K_*)$, and so $K_*\in\{B,C\}$. As $P(B)\ne P(C)$ by Corollary~\ref{cor:ball}(b), only one of the two bodies is a limit point. By compactness $K_j\to B$ or $K_j\to C$.
+
+Suppose that $K_j\to C$. Then $q(K_j)\to q(C)=0$. Since $\psi(0)=0$ and $\psi'(0)>1$, there is $x_0>0$ with $\psi(x)>x$ for $0<x\le x_0$. So \eqref{eq:qorbit} gives $q(K_{j+1})>q(K_j)>0$ for all large $j$, which contradicts $q(K_j)\to0$. Hence $K_j\to B$. For every $\eps>0$ and all large $j$ we have $(1-\eps)B\subset K_j\subset(1+\eps)B$, and $K_j$ is a linear image of $\Pi^jK$. So $d(\Pi^jK,B)\to1$.\qed
+
+\section{Two-sided orbits}\label{sec:orbits}
+
+We use the space $\cJ$ and the map $\Phi$ of Section~\ref{subsec:proofb}. The space $\cJ$ is connected: if $f_0$ and $f_1$ are the profiles of two bodies in $\cJ$, then the bodies with the profiles $(1-\lambda)f_0+\lambda f_1$, $0\le\lambda\le1$, are in $\cJ$ and depend continuously on $\lambda$.
+
+\begin{lemma}\label{lem:Phi}
+The map $\Phi$ is injective. A body $K\in\cJ$ is a $k$-fold projection body if and only if $K\in\Phi^k(\cJ)$.
+\end{lemma}
+
+\begin{proof}
+Let $K,L\in\cJ$ and $\Phi(K)=\Phi(L)$. Then $\Pi L=\Delta\,\Pi K$ with $\Delta=\Delta_{s,t}$ for some $s,t>0$. By Lemma~\ref{lem:basic}(c), $L=(\det\Delta)^{1/(n-1)}\Delta^{-1}K$. Since $K$ and $L$ have the same base radius and the same half-height, $L=K$.
+
+Let $K\in\cJ$ and $K=\Pi^kL$. By Lemma~\ref{lem:basic}(d) we may assume that $L=-L$. For every rotation $O$ about the axis $\{0\}\times\R$ we have $\Pi^k(OL)=O\,\Pi^kL=OK=K=\Pi^kL$. We apply Lemma~\ref{lem:basic}(c) $k$ times and get $OL=L$. So $L\in\cS$, and by \eqref{eq:Phik} $K=\cN K=\cN(\Pi^kL)=\Phi^k(\cN L)\in\Phi^k(\cJ)$. Conversely, let $K=\Phi^k(L)$ with $L\in\cJ$. By \eqref{eq:Phik} $K$ is a linear image of $\Pi^kL$. So $K=\Pi^k(A'L)$ with some $A'\in GL(n)$, by Lemma~\ref{lem:basic}(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orbits}]
+Let $\Omega=\bigcap_{k\ge1}\Phi^k(\cJ)$. The sets $\Phi^k(\cJ)$ are compact and connected and decrease with $k$. So $\Omega$ is compact and connected. Since $\Phi$ is injective, $\Phi(\Omega)=\bigcap_{k\ge1}\Phi^{k+1}(\cJ)=\Omega$. So $\Phi$ maps $\Omega$ homeomorphically onto $\Omega$. The fixed points $B$ and $C$ of $\Phi$ are in $\Omega$.
+
+\emph{Orbits in $\Omega$.} Let $K\in\Omega$, $K\notin\{B,C\}$. For $j\in\Z$ let $K_j=\Phi^j(K)$, where for $j<0$ we use the inverse of $\Phi$ on $\Omega$. Since $\Phi$ is injective and $B$ and $C$ are fixed points, $K_j\notin\{B,C\}$ for all $j$. So $P(K_{j+1})<P(K_j)$ for all $j\in\Z$, by \eqref{eq:Lyapunov}. Let $P_+$ and $P_-$ be the limits of $P(K_j)$ for $j\to+\infty$ and $j\to-\infty$; then $P_+<P_-$. If $K_*$ is a limit point of $(K_j)$ for $j\to+\infty$ or for $j\to-\infty$, then $\Phi(K_*)$ is a limit point for the same direction. As in Section~\ref{subsec:proofb} it follows that $P(\Phi(K_*))=P(K_*)$ and $K_*\in\{B,C\}$. So $P_+$ and $P_-$ are two different elements of $\{P(B),P(C)\}$. Since $P(B)<P(C)$, we have $P_+=P(B)$ and $P_-=P(C)$. By compactness
+\begin{equation}\label{eq:limits}
+K_j\to B\quad(j\to+\infty),\qquad K_j\to C\quad(j\to-\infty) .
+\end{equation}
+
+\emph{The property implies {\rm(i)}, {\rm(ii)} or {\rm(iii)}.} Let $B_X$ be a linear image of a body of revolution. This body is origin-symmetric, and so its axis contains $0$, as in Section~\ref{subsec:proofa}. Hence $B_X=TK$ with $T\in GL(n)$ and $K\in\cJ$. By Lemma~\ref{lem:basic}(a) $B_X$ is a $k$-fold projection body if and only if $K$ is one. If this holds for every $k$, then $K\in\Omega$ by Lemma~\ref{lem:Phi}. If $K=B$ or $K=C$, we have (i) or (ii). Otherwise let $X_0=X$, and for $j\ne0$ let $X_j$ be the space with unit ball $K_j$. By \eqref{eq:Phi} $K_{j+1}$ is a linear image of $\Pi K_j$, and with \eqref{eq:limits} we get (iii).
+
+\emph{Conversely}, in the cases (i) and (ii) $X$ has the property by Lemma~\ref{lem:Phi}, since $B,C\in\Omega$. In case (iii), Lemma~\ref{lem:basic}(a) and induction show that $B_X=\Pi^k(A_kB_{X_{-k}})$ with some $A_k\in GL(n)$, for every $k\ge1$.
+
+\emph{Uniqueness.} Let $X$ be of type (iii). For all $j\in\Z$ the isometry class of $X_j$ determines the one of $X_{j+1}$, and conversely by Lemma~\ref{lem:basic}(c). In particular $X$ is not isometric to $\ell_2^n$ or to $\cyl$. For these two spaces are mapped to themselves by $\Pi$, and so all $X_j$ would be isometric to $X$, which contradicts the two limits. Hence $B_X=TK$ with $K\in\Omega\setminus\{B,C\}$ as above, and $X_j$ is isometric to the space with unit ball $K_j$ for every $j\in\Z$. This is the uniqueness, and the other statements on the sequence $(X_j)$ follow from the properties of the orbit $(K_j)$.
+
+\emph{Existence.} Since $\Omega$ is connected and contains $B$ and $C$, the continuous function $P$ takes on $\Omega$ every value $v$ with $P(B)<v<P(C)$. Let $K\in\Omega$ with $P(K)=v$. Then $K\notin\{B,C\}$, and the space with unit ball $K$ is of type (iii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $X$ be of type (iii) in Theorem~\ref{thm:orbits}. Then $B_X$ is a $k$-fold projection body for every $k$. For $i\ge1$ the body $\Pi^i(B_X)$ is a linear image of $B_{X_i}$, and $P(B_{X_i})<P(B_X)$. So it is not a linear image of $B_X$. For different values of $P(B_X)$ the spaces are not isometric, and by Theorem~\ref{thm:orbits} all values in an interval occur.
+\end{proof}
+
+\section{Bodies without rotational symmetry}\label{sec:general}
+
+\subsection{The general form of the structure}\label{subsec:structure}
+Let $\cM_n$ be the set of the isometry classes of $n$-dimensional normed spaces with the metric $\log d(B_X,B_Y)$. This is a compact metric space, the Banach--Mazur compactum. It is connected, since two unit balls $B_X$ and $B_Y$ can be joined by the path $(1-\lambda)B_X+\lambda B_Y$. By Lemma~\ref{lem:basic} the operator $\Pi$ induces an injective continuous map $\phi\colon\cM_n\to\cM_n$, and $P$ is a continuous function on $\cM_n$. Let $\cW_n\subset\cM_n$ be the set of all $X$ such that $B_X$ is a $k$-fold projection body for every $k$. Let $\cF_n$ be the set of all $X$ with $\Pi^2(B_X)=cB_X$ for some $c>0$.
+
+\begin{proposition}\label{prop:general}
+Let $n\ge3$.
+\begin{enumerate}
+\item[(a)] $\cW_n=\bigcap_{k\ge1}\phi^k(\cM_n)$. This set is compact and connected, it contains $\cF_n$, and $\phi$ maps it homeomorphically onto itself. It is the largest subset $\cA$ of $\cM_n$ with $\phi(\cA)=\cA$.
+\item[(b)] For every $X\in\cW_n$ the distance of $\phi^j(X)$ from $\cF_n$ tends to $0$ as $j\to+\infty$ and as $j\to-\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $B_X=\Pi^kL$, we may assume that $L=-L$ by Lemma~\ref{lem:basic}(d), and so $X\in\phi^k(\cM_n)$. The converse follows from Lemma~\ref{lem:basic}(a). This is the first statement. As in the proof of Theorem~\ref{thm:orbits}, $\cW_n$ is compact and connected and $\phi$ maps it homeomorphically onto itself. If $\phi(\cA)=\cA$, then $\cA=\phi^k(\cA)\subset\phi^k(\cM_n)$ for all $k$, and so $\cA\subset\cW_n$. For $X\in\cF_n$ this applies to $\cA=\{X,\phi(X)\}$.
+
+(b) By Lemma~\ref{lem:schneider} $P(\phi(Y))\le P(Y)$ for $Y\in\cM_n$, with equality if and only if $Y\in\cF_n$. (The translation in Lemma~\ref{lem:schneider} is zero, since the bodies are origin-symmetric.) So $P(\phi^j(X))$ is monotone in $j\in\Z$ and bounded, and all limit points $Y$ of $\phi^j(X)$ for $j\to+\infty$ or $j\to-\infty$ satisfy $P(\phi(Y))=P(Y)$, that is, $Y\in\cF_n$. Now (b) follows by compactness.
+\end{proof}
+
+By Theorem~\ref{thm:main} $\cW_n\ne\cF_n$ for every $n\ge3$. Among the spaces whose unit ball is a linear image of a body of revolution, $\cF_n$ contains only $\ell_2^n$ and $\cyl$, and every other orbit in $\cW_n$ leads from the second space to the first one. In general we know neither $\cF_n$ nor the orbits in $\cW_n$ that connect its points.
+
+\subsection{Products}\label{subsec:products}
+For a segment $L\subset\R$ we put $\Pi L=[-1,1]$, in accordance with \eqref{eq:def}. The formula \eqref{eq:product} is elementary and known; see \cite[\S3.2]{N108}.
+
+\begin{proposition}\label{prop:products}
+Let $K\subset\R^{n_1}$ and $L\subset\R^{n_2}$ be convex bodies, $n_1,n_2\ge1$. Then
+\begin{equation}\label{eq:product}
+\Pi(K\times L)=\bigl(|L|\,\Pi K\bigr)\times\bigl(|K|\,\Pi L\bigr),\qquad P(K\times L)=P(K)\,P(L) .
+\end{equation}
+Let $n_1\ge3$, let $(X_j)_{j\in\Z}$ be a sequence of $n_1$-dimensional spaces as in Theorem~\ref{thm:orbits}{\rm(iii)}, and let $Y$ be an $n_2$-dimensional normed space such that $\Pi(B_Y)$ is a linear image of $B_Y$, for instance $Y=\ell_\infty^{n_2}$. Then every space $X_j\oplus_\infty Y$ has the properties of $X$ in Theorem~\ref{thm:main}, with $n=n_1+n_2$, and its unit ball is not a linear image of a body of revolution.
+\end{proposition}
+
+\begin{proof}
+Up to a set of surface measure zero, the boundary of $K\times L$ consists of $\partial K\times L$, with the normals $(\nu,0)$, and of $K\times\partial L$, with the normals $(0,\nu)$. So $h_{\Pi(K\times L)}(u,v)=|L|\,h_{\Pi K}(u)+|K|\,h_{\Pi L}(v)$ by \eqref{eq:def}, which is the first formula. With $n=n_1+n_2$ it follows that
+\[
+P(K\times L)=\frac{|L|^{n_1}\,|\Pi K|\,|K|^{n_2}\,|\Pi L|}{|K|^{n-1}\,|L|^{n-1}}=\frac{|\Pi K|}{|K|^{n_1-1}}\cdot\frac{|\Pi L|}{|L|^{n_2-1}} .
+\]
+
+Let $W_j=X_j\oplus_\infty Y$. By \eqref{eq:product} $\phi(W_j)=W_{j+1}$ for all $j\in\Z$. So all $W_j$ are in $\cW_n$ by Proposition~\ref{prop:general}(a), and the numbers $P(B_{W_j})=P(B_{X_j})\,P(B_Y)$ are strictly decreasing in $j$. Hence for $i\ge1$ the body $\Pi^i(B_{W_j})$ is not a linear image of $B_{W_j}$. Suppose that $B_{W_j}$ is a linear image of a body of revolution $M$. Then $M$ is not a cylinder, because $P$ is not constant on the orbit, and by Theorem~\ref{thm:rev}(b) $W_i\to\ell_2^n$ as $i\to+\infty$. But $W_i\to\ell_2^{n_1}\oplus_\infty Y$, which is not a Euclidean space.
+\end{proof}
+
+For $Y=\ell_\infty^{n_2}$ these orbits lead from $\ell_2^{n_1-1}\oplus_\infty\ell_\infty^{n_2+1}$ to $\ell_2^{n_1}\oplus_\infty\ell_\infty^{n_2}$.
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build. They were first written down in two parts. The first part contained a version of Theorem~\ref{thm:main} (described below), with another proof, and the results of Section~\ref{sec:general}; the second part contained Theorems~\ref{thm:rev} and~\ref{thm:orbits}. Each part passed two checks by other AI agents.
+
+\emph{Hostile audits.} Every step was checked. No error was found in the proofs, and the result was in both cases ``valid with minor fixes''. The fixes concern the wording, the scope, the credits, one false remark on the case $n=1$ and one numerical value. They are included here, or the passage is omitted. In the audited text Proposition~\ref{prop:general}(b) was stated for $j\to-\infty$, and Proposition~\ref{prop:products} for products with cubes and without its last statement.
+
+\emph{Blind reconstructions.} For each part an agent that saw only the statements wrote its own complete proofs. For the first part the statement was Theorem~\ref{thm:main} with a two-sided orbit of spaces, no two of them isometric, instead of uncountably many spaces; for $n\ge4$ these spaces are products with cubes. For the second part the statements were Theorem~\ref{thm:rev}(a) without its last sentence, Theorem~\ref{thm:rev}(b), and Theorem~\ref{thm:orbits} without the uniqueness and the monotonicity of $P$. These proofs use other arguments: an explicit inequality in $\R^3$ for the first part, and a maximum principle for the classification, which is close to the method of \cite{CP26a}. Theorem~\ref{thm:rev}(c) and Proposition~\ref{prop:general} were not part of the blind reconstructions.
+
+\emph{This paper} differs from the audited text as follows. Proposition~\ref{prop:min} is the audited argument with a new description of the sections of $\Pi K$ (Lemma~\ref{lem:sections}). Proposition~\ref{prop:top} is proved by a second, shorter argument, which the audit of the second part contains. Theorem~\ref{thm:main} is deduced from Theorem~\ref{thm:orbits}. Proposition~\ref{prop:repel} replaces two longer arguments with test functions, one in the audited text and one in the blind reconstruction of the second part, by which it had been shown that only the orbits of cylinders converge to the cylinder. For $n=3$ the inequality of Proposition~\ref{prop:repel} is the explicit inequality of the blind reconstruction of the first part, which proves it in another way. The inequality for $n\ge4$ and, for all $n\ge3$, the proof given here, with Lemma~\ref{lem:elementary}, were found while this paper was written, and they were not part of the checks described above. After that the AI agent that had audited the second part checked a first version of the complete paper, including this proof. It found no mathematical error, and the corrections of the text that it asked for are included. Propositions~\ref{prop:min} and~\ref{prop:repel} and Lemma~\ref{lem:elementary} were also tested numerically, the last two in several dimensions up to $1000$; the proofs do not depend on this.
+
+\emph{The earlier proof of the classification.} The classification in Theorem~\ref{thm:rev}(a) had been proved in \cite{CP26a} some hours before our second part was written. The two parts, their checks and the first version of this paper do not mention \cite{CP26a}; it was found when the final version was prepared. The AI agent that wrote this paper then read the proof in \cite[Section~5]{CP26a} step by step and found no error in it. The proofs in the present paper do not use results of \cite{N108}, \cite{CP26a} or \cite{CP26b}. The proofs in \cite{CP26b} were not checked.
+
+\emph{The final version.} Besides the corrections, the final version contains two additions: Remark~\ref{rem:sharp}, which was proposed and proved by the agent that checked the first version, and the references to \cite{CP26a} and \cite{CP26b}. The same agent compared the final version with the first version word by word. It checked every change, read the proof in \cite[Section~5]{CP26a}, and found no mathematical error; for Remark~\ref{rem:sharp} this is not an independent check. After this comparison only the present paragraph and a few sentences on credits were changed. The paper is unrefereed, and no human has checked the proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem[AIM]{AIM} American Institute of Mathematics, \emph{Fourier analytic methods in convex geometry}, problem list, \url{http://aimpl.org/fourierconvex/1/}, Problem~1.44 (W.~Weil).
+
+\bibitem[BL88]{BL88} J.~Bourgain and J.~Lindenstrauss, \emph{Projection bodies}, in: Geometric Aspects of Functional Analysis (1986/87), Lecture Notes in Math. \textbf{1317}, Springer, Berlin, 1988, 250--270. We use the preprint IHES/M/88/4, January 1988, and its numbering.
+
+\bibitem[BO24]{BO24} L.~Brauner and O.~Ortega-Moreno, \emph{Fixed points of mean section operators}, Trans. Amer. Math. Soc. (2024), doi:10.1090/tran/9270; arXiv:2302.11973.
+
+\bibitem[CFLXX26]{CFLXX26} S.~Chen, Y.~Feng, Y.~Li, D.~Xi and L.~Xu, \emph{Petty's conjectured projection inequality in dimension three}, preprint, 7 August 2026, doi:10.5281/zenodo.21828435. Not refereed.
+
+\bibitem[CP26a]{CP26a} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, 22 December 2026, \url{https://github.com/paatai/nazarov-problems/tree/d4ac785413/paper/busemann-petty-revolution}. AI-generated, not refereed.
+
+\bibitem[CP26b]{CP26b} Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in dimension three that are not strictly convex}, version~1.0, 22 December 2026, \url{https://github.com/paatai/nazarov-problems/tree/57ef9bd7f2/paper/projection-body-fixed-points-3d}. AI-generated, not refereed.
+
+\bibitem[Do26]{Do26} F.~Dorrek, \emph{Proving a math conjecture with AI, and the shape of machine intelligence}, August 2026, \url{https://felixdorrek.com/writing/petty-conjecture}. This page announces the result; it does not contain the proof.
+
+\bibitem[Ga26]{Ga26} R.~J.~Gardner, \emph{Geometric Tomography, second edition: corrections and update}, version 3.0, 14 September 2026, \url{http://faculty.wwu.edu/gardner/}.
+
+\bibitem[Iv18]{Iv18} M.~N.~Ivaki, \emph{A local uniqueness theorem for minimizers of Petty's conjectured projection inequality}, Mathematika \textbf{64} (2018), 1--19; arXiv:1610.03796.
+
+\bibitem[MS26]{MS26} F.~Mielke-Sulz, \emph{The Petty conjecture for convex bodies of revolution}, arXiv:2609.13517v1, 11 September 2026. Preprint, not refereed.
+
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), 509--558; arXiv:2408.08171v4. We use the numbering of the arXiv version.
+
+\bibitem[N108]{N108} \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}, Problem N108 of the collection \texttt{paatai/nazarov-problems}, \url{https://github.com/paatai/nazarov-problems}, version~4, 10 December 2026. AI-generated, not refereed. A note in \S8 of version~4.1 (22 December 2026, \url{https://github.com/paatai/nazarov-problems/tree/15a8ccec40/paper/projection-body-fixed-points}) says that Lemma~S is true, by \cite[Theorem~3]{CP26a}.
+
+\bibitem[OAI26]{OAI26} OpenAI, \emph{Petty's projection-volume conjecture in dimensions at least four}, preprint, 24 September 2026, \url{https://github.com/openai/math}. AI-generated, not refereed.
+
+\bibitem[Or23]{Or23} O.~Ortega-Moreno, \emph{Iterations of Minkowski valuations}, J. Funct. Anal. \textbf{284} (2023), Paper No.~109887; arXiv:2112.03729.
+
+\bibitem[OS21]{OS21} O.~Ortega-Moreno and F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math. \textbf{392} (2021), Paper No.~108017; arXiv:2104.11552.
+
+\bibitem[Sa15]{Sa15} C.~Saroglou, \emph{On the shape of a convex body with respect to its second projection body}, Adv. in Appl. Math. \textbf{67} (2015), 55--74; arXiv:1409.4347. We use the numbering of the arXiv version.
+
+\bibitem[Sc87]{Sc87} R.~Schneider, \emph{Geometric inequalities for Poisson processes of convex bodies and cylinders}, Results Math. \textbf{11} (1987), 165--185. We know this paper only through \cite{SZ17}.
+
+\bibitem[SZ17]{SZ17} C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), 613--630; arXiv:1511.03381. We use the numbering of the arXiv version.
+
+\bibitem[We71]{We71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel) \textbf{22} (1971), 664--672. We know this paper only through \cite{BL88} and \cite{SZ17}.
+
+\end{thebibliography}
+
+\end{document}

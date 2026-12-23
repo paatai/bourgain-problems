@@ -1,0 +1,22 @@
+# q=3, odd and even data, one link, smaller rho (expected order 6)
+q=3 mu=1.0 mu2=0.0 k=1 modes [64, 73, 24, -27, -6] odd eta=0.1 rho=0.22: T=110.2, sup_t err/rho = 1.512e+00, sup | |U_m|/rho-|a_m| | = 1.97e-03; |z_J/eta|^2 max: PDE 1.0000 resonant 0.9988; growth of H^s s=6: 2.199 (2.198), s=10: 3.728 (3.726); mass drift 3.94e-10
+q=3 mu=1.0 mu2=0.0 k=1 modes [64, 73, 24, -27, -6] odd eta=0.1 rho=0.19: T=265.7, sup_t err/rho = 6.305e-01, sup | |U_m|/rho-|a_m| | = 8.42e-04; |z_J/eta|^2 max: PDE 0.9994 resonant 0.9988; growth of H^s s=6: 2.198 (2.198), s=10: 3.727 (3.726); mass drift 1.09e-09
+q=3 mu=1.0 mu2=0.0 k=1 modes [64, 73, 24, -27, -6] odd eta=0.1 rho=0.165: T=619.5, sup_t err/rho = 2.740e-01, sup | |U_m|/rho-|a_m| | = 3.65e-04; |z_J/eta|^2 max: PDE 0.9991 resonant 0.9988; growth of H^s s=6: 2.198 (2.198), s=10: 3.726 (3.726); mass drift 2.03e-09
+  orders [5.97, 5.91]
+q=3 mu=1.0 mu2=0.0 k=1 modes [64, 73, 24, -27, -6] even eta=0.1 rho=0.22: T=110.2, sup_t err/rho = 1.500e+00, sup | |U_m|/rho-|a_m| | = 2.13e-03; |z_J/eta|^2 max: PDE 0.9999 resonant 0.9988; growth of H^s s=6: 2.199 (2.198), s=10: 3.728 (3.726); mass drift 4.10e-10
+q=3 mu=1.0 mu2=0.0 k=1 modes [64, 73, 24, -27, -6] even eta=0.1 rho=0.19: T=265.7, sup_t err/rho = 6.410e-01, sup | |U_m|/rho-|a_m| | = 9.07e-04; |z_J/eta|^2 max: PDE 0.9994 resonant 0.9988; growth of H^s s=6: 2.198 (2.198), s=10: 3.727 (3.726); mass drift 1.13e-09
+q=3 mu=1.0 mu2=0.0 k=1 modes [64, 73, 24, -27, -6] even eta=0.1 rho=0.165: T=619.5, sup_t err/rho = 2.757e-01, sup | |U_m|/rho-|a_m| | = 3.93e-04; |z_J/eta|^2 max: PDE 0.9991 resonant 0.9988; growth of H^s s=6: 2.198 (2.198), s=10: 3.726 (3.726); mass drift 2.13e-09
+  orders [5.8, 5.98]
+# q=3, two links
+q=3 mu=1.0 mu2=0.0 k=1 modes [49, 65, 74, -16, 40, 4, -47, 10, -23] eta=0.1 rho=0.25: T=49.15, sup_t err/rho = 8.479e-01, sup | |U_m|/rho-|a_m| | = 2.47e-03; |z_J/eta|^2 max: PDE 0.9906 resonant 0.9952; growth of H^s s=6: 1.720 (1.722), s=10: 9.093 (9.114); mass drift 8.56e-11
+q=3 mu=1.0 mu2=0.0 k=1 modes [49, 65, 74, -16, 40, 4, -47, 10, -23] eta=0.1 rho=0.21: T=139.9, sup_t err/rho = 2.991e-01, sup | |U_m|/rho-|a_m| | = 8.67e-04; |z_J/eta|^2 max: PDE 0.9935 resonant 0.9952; growth of H^s s=6: 1.722 (1.722), s=10: 9.106 (9.114); mass drift 1.72e-10
+q=3 mu=1.0 mu2=0.0 k=1 modes [49, 65, 74, -16, 40, 4, -47, 10, -23] eta=0.1 rho=0.18: T=352.8, sup_t err/rho = 1.197e-01, sup | |U_m|/rho-|a_m| | = 3.47e-04; |z_J/eta|^2 max: PDE 0.9946 resonant 0.9952; growth of H^s s=6: 1.722 (1.722), s=10: 9.111 (9.114); mass drift 6.89e-10
+  orders [5.98, 5.94]
+# q=4, two links (expected order 8)
+q=4 mu=1.0 mu2=0.0 k=1 modes [64, 80, 84, -41, 31, -13, -60, -16, -40] eta=0.1 rho=0.22: T=54.67, sup_t err/rho = 5.688e+00, sup | |U_m|/rho-|a_m| | = 2.16e-02; |z_J/eta|^2 max: PDE 0.9556 resonant 0.9905; growth of H^s s=6: 1.223 (1.229), s=10: 2.952 (2.992); mass drift 1.31e-10
+q=4 mu=1.0 mu2=0.0 k=1 modes [64, 80, 84, -41, 31, -13, -60, -16, -40] eta=0.1 rho=0.2: T=117.2, sup_t err/rho = 3.091e+00, sup | |U_m|/rho-|a_m| | = 1.11e-02; |z_J/eta|^2 max: PDE 0.9766 resonant 0.9905; growth of H^s s=6: 1.227 (1.229), s=10: 2.976 (2.992); mass drift 5.10e-10
+q=4 mu=1.0 mu2=0.0 k=1 modes [64, 80, 84, -41, 31, -13, -60, -16, -40] eta=0.1 rho=0.18: T=272.2, sup_t err/rho = 1.443e+00, sup | |U_m|/rho-|a_m| | = 5.10e-03; |z_J/eta|^2 max: PDE 0.9852 resonant 0.9905; growth of H^s s=6: 1.228 (1.229), s=10: 2.986 (2.992); mass drift 9.92e-10
+  orders [6.4, 7.23]
+# q=4, two links, dilation k=2: the error must not grow
+q=4 mu=1.0 mu2=0.0 k=2 modes [64, 80, 84, -41, 31, -13, -60, -16, -40] eta=0.1 rho=0.22: T=54.67, sup_t err/rho = 1.770e+00, sup | |U_m|/rho-|a_m| | = 6.25e-03; |z_J/eta|^2 max: PDE 0.9838 resonant 0.9905; growth of H^s s=6: 1.228 (1.229), s=10: 2.984 (2.992); mass drift 7.29e-10
+done

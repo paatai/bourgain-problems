@@ -1,0 +1,21 @@
+(1) constants
+  ok  (5.4): pi q + (2/pi) q^2 <= 4 q for q <= 1/4
+  ok  omega: pi q + (4/pi) q^2 <= 5 q for q <= 1/4
+  ok  h_i <= 2 pi/16 < 1/2
+  ok  log(1+sqrt 2) <= 1
+  ok  c = 1 - log cosh 1 > 0.56
+  ok  C0^2 a <= 1/8 with a = 1/(8 (1+C0)^2): C0^2/(1+C0)^2 <= 1
+  ok  Case A: 1/(1-1/8i) <= 1+1/4i and (1+1/4i)(i-3/4) <= i for i < 2000
+(2) Green function and Lemma 1
+  ok  (g1) on 10^6 points
+  ok  (g2) on the points with |z| >= 1
+  ok  (g3) on 10^6 points of the unit disc
+  ok  Lemma 1 on 3000 functions: max |F(z)|/bound = 0.8644
+(3) omega and (5.4) in complete cells
+  ok  omega - e_i <= 2q_(i+1) + 5q_i: max of the quotient = 0.5455
+  ok  |Im Phi| <= 4 q: max of the quotient = 0.1052
+all checks passed
+
+real	0m8.029s
+user	0m7.658s
+sys	0m0.323s

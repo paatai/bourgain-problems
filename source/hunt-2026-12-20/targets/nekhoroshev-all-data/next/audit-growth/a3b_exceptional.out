@@ -1,0 +1,24 @@
+point J=5 R=1, g_r = ['-7/194', '-18/485', '-3/97', '30/679', '-3/194']
+   L u -L: 2 failing five-tuples of (C1); every one of these functions is non-zero at generic points: True
+      left ['g1', '-g2', '-g4'] | right ['g5', '-g3']
+      left ['g2', 'g4', '-g1'] | right ['g3', '-g5']
+   after a perturbation of size <= 10^-3 of g: (1.9) True; [L: distinct=1 trivial=4851 nontrivial=25 C1fail=0 C2fail=0 OK] [L u -L: distinct=1 trivial=37926 nontrivial=50 C1fail=0 C2fail=0 OKSYM]
+   after a perturbation of size <= 10^-3 of g: (1.9) True; [L: distinct=1 trivial=4851 nontrivial=25 C1fail=0 C2fail=0 OK] [L u -L: distinct=1 trivial=37926 nontrivial=50 C1fail=0 C2fail=0 OKSYM]
+   after a perturbation of size <= 10^-3 of g: (1.9) True; [L: distinct=1 trivial=4851 nontrivial=25 C1fail=0 C2fail=0 OK] [L u -L: distinct=1 trivial=37926 nontrivial=50 C1fail=0 C2fail=0 OKSYM]
+point J=10 R=2, g_r = ['-9/388', '1/194', '2/291', '2/679', '-3/194', '7/582', '17/1940', '17/2134', '1/97', '-12/1261']
+   L: 1 failing five-tuples of (C1); every one of these functions is non-zero at generic points: True
+      left ['g4', 'g6', 'g6'] | right ['g2', 'g3']
+   L u -L: 60 failing five-tuples of (C1); every one of these functions is non-zero at generic points: True
+      left ['M0', 'g1', 'g8'] | right ['-g2', '-g9']
+      left ['g1', 'g2', 'g3'] | right ['-g5', '-g9']
+      left ['g1', 'g2', 'g9'] | right ['g5', '-g9']
+      left ['g1', 'g3', 'g8'] | right ['g5', '-g9']
+      left ['g1', 'g3', '-g2'] | right ['g5', 'g9']
+      left ['g1', 'g4', '-g5'] | right ['g5', '-g9']
+   after a perturbation of size <= 10^-3 of g: (1.9) True; [L: distinct=1 trivial=35301 nontrivial=50 C1fail=0 C2fail=0 OK] [L u -L: distinct=1 trivial=279046 nontrivial=100 C1fail=0 C2fail=0 OKSYM]
+   after a perturbation of size <= 10^-3 of g: (1.9) True; [L: distinct=1 trivial=35301 nontrivial=50 C1fail=0 C2fail=0 OK] [L u -L: distinct=1 trivial=279046 nontrivial=100 C1fail=0 C2fail=0 OKSYM]
+   after a perturbation of size <= 10^-3 of g: (1.9) True; [L: distinct=1 trivial=35301 nontrivial=50 C1fail=0 C2fail=0 OK] [L u -L: distinct=1 trivial=279046 nontrivial=100 C1fail=0 C2fail=0 OKSYM]
+
+real	0m8.315s
+user	0m8.234s
+sys	0m0.080s

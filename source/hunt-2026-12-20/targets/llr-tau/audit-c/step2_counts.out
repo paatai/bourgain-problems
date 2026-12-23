@@ -1,0 +1,18 @@
+(a) number of homomorphisms A -> F_p
+    primes 5..1297: p = +-1 mod 8: #Hom >= 1.820 p;  p = +-3 mod 8: #Hom = 0
+(b) (7.1) for random a, minimal and redundant generators
+    300 random a: identity c_i in aA holds; with the redundant system det M_a = 0 occurred 93 times
+(c), (d) determinants a = det(v(gamma_1),...,v(gamma_5)), gamma_j products of l elements of S_1
+    delta_0=3, Y_0=2
+    l= 1:  0 non-zero dets; max deg q_a =   0 (bound 60), max log|q_a| =    0.0 (bound 81); (7.2) violated 0 times, largest quotient 0.00
+    l= 2:  9 non-zero dets; max deg q_a =  30 (bound 120), max log|q_a| =   13.6 (bound 136); (7.2) violated 0 times, largest quotient 0.07
+    l= 3: 12 non-zero dets; max deg q_a =  40 (bound 180), max log|q_a| =   16.9 (bound 191); (7.2) violated 0 times, largest quotient 0.07
+    l= 4: 17 non-zero dets; max deg q_a =  60 (bound 240), max log|q_a| =   21.3 (bound 247); (7.2) violated 0 times, largest quotient 0.08
+    l= 6: 33 non-zero dets; max deg q_a =  80 (bound 360), max log|q_a| =   30.3 (bound 358); (7.2) violated 0 times, largest quotient 0.08
+    l= 8: 11 non-zero dets; max deg q_a =  80 (bound 480), max log|q_a| =   33.9 (bound 469); (7.2) violated 0 times, largest quotient 0.07
+    l=12: 15 non-zero dets; max deg q_a = 120 (bound 720), max log|q_a| =   47.9 (bound 691); (7.2) violated 0 times, largest quotient 0.06
+all assertions passed [18s]
+
+real	0m17.964s
+user	0m3.390s
+sys	0m0.012s

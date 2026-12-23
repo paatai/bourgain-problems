@@ -1,0 +1,797 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Null sets of uniqueness and free interpolation for harmonic functions in the disc},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Har}{\mathcal{H}^1}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\Wh}{\mathcal{W}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\por}{\operatorname{por}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cl}[1]{\overline{#1}}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Null sets of uniqueness and free interpolation]{Null sets of uniqueness and free interpolation\\ for harmonic functions in the disc}
+\author{Curated by Paata Ivanisvili}
+\date{22 December 2026}
+\subjclass[2020]{Primary 31A20; Secondary 30E05, 30H50, 31A25}
+\keywords{Uniqueness set, free interpolation, Cauchy problem for the Laplace equation, disc algebra, Marcinkiewicz integral, porosity, Cantor set, Blaschke condition}
+
+\begin{abstract}
+Let $\Har$ be the space of real functions that are harmonic in the unit disc and $C^1$ up to the unit circle $\T$. A closed set $E\subset\T$ is in the class $U$ if every $u\in\Har$ with $u=D_nu=0$ on $E$ vanishes, and in the class $S_3$ if $u\mapsto D_nu|_E$ maps $\{u\in\Har:u|_E=0\}$ onto $C(E)$. Aleksandrov, Bourgain, Giesecke, Havin and Vymenets introduced these classes and wrote in 1995 that their structure ``remains rather unclear''. The question to describe $U$ and $S_3$ is open, and it stays open after this paper: we prove partial results on closed sets of length zero. Let $E_*$ be the set of all $x\in E$ for which the Marcinkiewicz integral $\int_\T\dist(\theta,E)\sin^{-2}((x-\theta)/2)\,d\theta$ is finite. (1)~If $E_*$ is finite, then $E\in S_3$, and hence $E\notin U$. (2)~Let the second derived set $E''$ be finite and consist of one-sided limit points. Then a Blaschke condition on $E_*$ implies $E\notin U$, and if $E''$ is a single point, geometric convergence of $E_*$ to this point implies $E\in S_3$. Both conditions are best possible for the family of all sets with given limit points, but they do not decide each single set. (3)~$E$ has only finitely many two-sided limit points if and only if every image of $E$ under a homeomorphism of $\T$ is in $S_3$, and if and only if no such image is in $U$. (4)~For symmetric Cantor sets we give a condition that implies $E\in S_3$ and a condition that implies $E\in U$. We also correct a proposition and an example in the literature and say what remains true. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+
+Let $\D$ be the open unit disc and $\T=\partial\D$. We denote points of $\T$ by their angles, so $\T=\R/2\pi\Z$. Let $\Har$ be the set of all real functions $u\in C^1(\D\cup\T)$ that are harmonic in $\D$. On $\T$ let $D_nu$ be the derivative in the direction of the outer normal and $D_\tau u=\partial_\theta u$ the tangential derivative. Let $E\subset\T$ be closed and not empty. Aleksandrov, Bourgain, Giesecke, Havin and Vymenets \cite{ABGHV95} define two classes of sets:
+\begin{itemize}
+\item $E\in U$ ($E$ is a \emph{uniqueness set}) if $u\in\Har$, $u|_E=0$ and $D_nu|_E=0$ imply $u=0$;
+\item $E\in S_3$ (\emph{free interpolation}) if the map $u\mapsto D_nu|_E$ sends $\{u\in\Har:u|_E=0\}$ onto $C(E)$.
+\end{itemize}
+Sets of positive length are in $U$, and no set is in both classes (Lemmas~\ref{lem:reform} and~\ref{lem:positive}). After their main results they write \cite[p.~533]{ABGHV95}:
+\begin{quote}
+``The structure of sets of classes $U$ and $S_3$ remains rather unclear. There is a large gap between the known necessary condition for $E\notin U$ ($m(E)=0$) and the sufficient one given by the above corollary ($E'$ is finite).''
+\end{quote}
+Here $m$ is the normalized length and $E'$ the set of limit points of $E$. In the same year Vymenets \cite[p.~124]{Vy95b} repeats that no description of $U$ is known. We found no later result on this question.
+
+\emph{The question is open, and this paper does not answer it.} We do not characterize $U$ or $S_3$. We prove partial results about \emph{null sets}, that is, closed sets of length zero.
+
+\subsection{Results}\label{ss:results}
+
+Let $E''=(E')'$. A \emph{gap} of $E$ is a component of $\T\setminus E$. A limit point of $E$ that is an end point of a gap is called \emph{unilateral}, the other limit points are \emph{bilateral}, and $E'_b$ is the set of bilateral limit points. Let $|x-y|\in[0,\pi]$ be the distance on $\T$ and $|A|$ the length of a set $A\subset\T$. For a null set $E$ and $x\in E$ let
+\begin{equation}\label{eq:ME}
+M_E(x)=\int_\T\frac{\dist(\theta,E)}{\sin^2((x-\theta)/2)}\,d\theta\in(0,\infty],\qquad E_*=\{x\in E:M_E(x)<\infty\}.
+\end{equation}
+This is a Marcinkiewicz integral \cite[Chapter~I, Section~2.3]{St70}. It is infinite at each point where $E$ has positive porosity. Here the \emph{porosity} of $E$ at $x$ is
+\[
+\por(E,x)=\limsup_{r\to0}\frac1r\sup\{|J|:J\text{ an arc},\ J\subset\{\theta:|\theta-x|<r\}\setminus E\}.
+\]
+Indeed, for such an arc $J$ we have $\int_J\dist(\theta,E)\sin^{-2}((x-\theta)/2)\,d\theta\ge\frac{|J|^2}4\cdot\frac4{r^2}=(|J|/r)^2$, and the left side tends to $0$ as $r\to0$ if $M_E(x)<\infty$. The porosity is positive at isolated points of $E$ and at unilateral limit points. So
+\begin{equation}\label{eq:Estar}
+E_*\subset\{x\in E:\por(E,x)=0\}\subset E'_b.
+\end{equation}
+
+\begin{theorem}\label{thm:finite}
+Let $E$ be a null set. If $E_*$ is finite, then $E\in S_3$, and therefore $E\notin U$.
+\end{theorem}
+
+So \emph{a null set in $U$ contains infinitely many points $x$ with $M_E(x)<\infty$.} A second necessary condition follows from a theorem of Carleson \cite{Ca52} (see Section~\ref{ss:known}): a null set in $U$ is not a \emph{Beurling--Carleson set}, that is, $\sum_\ell|\ell|\log(1/|\ell|)=\infty$, where $\ell$ runs through the gaps of $E$. Neither condition implies the other. The set $\{0\}\cup\{1/\log(n+2):n\ge1\}$ has only one limit point, which is unilateral, so $E_*=\emptyset$; the length of its $n$-th gap is comparable to $1/(n\log^2(n+2))$, so it is not a Beurling--Carleson set. On the other hand, Example~\ref{ex:lac} is a Beurling--Carleson set with infinite $E_*$.
+
+The next theorem is about sets with a very simple second derived set.
+
+\begin{theorem}\label{thm:onesided}
+Let $E\subset\T$ be closed. Suppose that $E''$ is finite and not empty and that every point of $E''$ is a unilateral limit point of $E$. (Then $E$ is countable. If $E''=\emptyset$, then $E'$ is finite, and Theorem~\ref{thm:finite} applies.)
+\begin{enumerate}
+\item[(a)] If $\sum_{b\in E_*}\dist(b,E'')^{1/2}<\infty$, then $E\notin U$.
+\item[(b)] Let $E''=\{a\}$, and suppose that $E_*$ is finite, or that $E_*=\{b_1,b_2,\dots\}$ with distinct $b_k$ and $\limsup_{k\to\infty}|b_{k+1}-a|/|b_k-a|<1$. Then $E\in S_3$.
+\item[(c)] Let $0<c<2\pi$, and let $b_k\in(0,c)$ decrease strictly to $0$. If $\sum_kb_k^{1/2}=\infty$, then there is a countable closed set $E\subset[0,c]$ with
+\begin{equation}\label{eq:given}
+E'=\{0\}\cup\{b_k:k\ge1\},\qquad E''=\{0\},\qquad E_*=\{b_k:k\ge1\}
+\end{equation}
+and $E\in U$. If $\sup_kb_{k+1}/b_k=1$, then there is a countable closed set $E\subset[0,c]$ with \eqref{eq:given} and $E\notin S_3$.
+\end{enumerate}
+\end{theorem}
+
+Part (c) says in which sense the conditions in (a) and (b) are sharp. Fix $b_k\in(0,c)$ that decrease strictly to $0$, and consider the family of all closed sets $E\subset[0,c]$ with $E'=\{0\}\cup\{b_k:k\ge1\}$. For all of them $E''=\{0\}$ is unilateral, because $(c,2\pi)$ is contained in a gap with end point $0$, and $E_*\subset\{b_k:k\ge1\}$ by \eqref{eq:Estar}. Hence \emph{all} sets of the family are outside $U$ if and only if $\sum_kb_k^{1/2}<\infty$, and \emph{all} of them are in $S_3$ if and only if $\limsup_kb_{k+1}/b_k<1$. (All quotients are less than $1$, so $\sup_kb_{k+1}/b_k=1$ means $\limsup_kb_{k+1}/b_k=1$.) These are the Blaschke condition and Carleson's condition for interpolation by bounded analytic functions in the complement of an arc with end point $0$. The theorem does \emph{not} decide each single set of the family. For instance, if $\sum_kb_k^{1/2}=\infty$, then some sets of the family are in $U$, but those with $\por(E,b_k)>0$ for all $k$ have $E_*=\emptyset$ and are in $S_3$ by Theorem~\ref{thm:finite}. If $0$ may be approached from both sides, the sum $\sum_kb_k^{1/2}$ plays no role; this is a case of a theorem of Bourgain, see Remark~\ref{rem:twosided}.
+
+\begin{theorem}\label{thm:top}
+For a closed set $E\subset\T$, $E\ne\emptyset$, the following are equivalent:
+\begin{enumerate}
+\item[(i)] $E'_b$ is finite;
+\item[(ii)] $h(E)\in S_3$ for every homeomorphism $h$ of $\T$ onto $\T$;
+\item[(iii)] $h(E)\notin U$ for every homeomorphism $h$ of $\T$ onto $\T$.
+\end{enumerate}
+\end{theorem}
+
+It was known that ``$E'_b$ is finite'' implies $E\in S_3$ and $E\notin U$. By Theorem~\ref{thm:top} no weaker topological condition does this; what remains is a question about metric properties of $E$. (In the other direction, every closed set $E$ without interior points has an image $h(E)\in S_3$: it is contained in a Cantor set, some homeomorphism of $\T$ maps this Cantor set onto a middle-thirds Cantor set, and each subset of the latter has positive porosity at all its points, so Theorem~\ref{thm:finite} applies.)
+
+\begin{theorem}\label{thm:cantor}
+Let $\eps_j\in(0,1)$ for $j\ge1$, let $P_k=\prod_{j\le k}(1-\eps_j)$, and suppose that $P_k\to0$. Let $E$ be the symmetric Cantor set that is obtained from a closed arc of length $L_0<2\pi$ if in step $j=1,2,\dots$ one removes from each of the $2^{j-1}$ remaining arcs the open middle arc of relative length $\eps_j$. (So $|E|=0$.)
+\begin{enumerate}
+\item[(a)] If $\sum_j\eps_j^2=\infty$, then $E\in S_3$.
+\item[(b)] If $\sum_j\eps_j^2<\infty$ and $\limsup_{k\to\infty}P_k\log(1/\eta_k)=\infty$, where $\eta_k=\sum_{j>k}\eps_j^2$, then $E\in U$.
+\end{enumerate}
+\end{theorem}
+
+For example, (b) holds for $\eps_j=1/(2(j+1)\log(j+1))$, see Example~\ref{ex:U}; this is an explicit perfect null set in $U$. (Explicit countable sets in $U$ can be obtained from \cite{Vy95a}, see Section~\ref{sec:corr}.) The set $E$ is a Beurling--Carleson set if and only if $\sum_kP_k<\infty$ (Section~\ref{ss:BC}), and then $E\notin U$. The remaining cases are not decided by Theorem~\ref{thm:cantor}. An example is $\eps_j=1/(j+1)$, where $P_k=1/(k+1)$ and $\eta_k$ is comparable to $1/k$.
+
+\subsection{What was known}\label{ss:known}
+
+The following results on null sets were known. A set $E$ is called \emph{porous} if there is $c>0$ such that every arc $I$ contains an arc $J$ with $J\cap E=\emptyset$ and $|J|\ge c|I|$. In \cite{ABGHV95} it is proved that porous sets are in $S_3$ (this is a part of Theorem~1 there), that $S_3\cap U=\emptyset$ (p.~560), that $E\in S_3$ if $E'_b$ is finite (4.7), and that there are countable sets in $U$: for every infinite closed set $E_0$ there is a countable set $e$ with $e'\subset E_0$ and $E_0\cup e\in U$ (Theorem~3 and 5.1; this theorem is due to Bourgain). Vymenets proved that a countable closed set $E$ is in $S_3$ if $\por(E,x)=0$ for only finitely many $x\in E$ \cite[Theorem~2, p.~115]{Vy95a}; see also \cite[4.9]{ABGHV95}. By \eqref{eq:Estar} Theorem~\ref{thm:finite} contains these sufficient conditions for $E\in S_3$, and it does not need countability. In the opposite direction he gave a condition for $E\notin S_3$ \cite[Lemma~18, p.~119]{Vy95a}. Spectral synthesis theorems for related function spaces are proved in \cite[Theorem~4]{ABGHV95} and in \cite{Vy95b}; they are not used here.
+
+Vymenets also introduced, for $x\in E$, the function $F^E_x$ on $\T\setminus E$ which on a gap with end points $c,d$ is equal to $|c-d|/(|c-x||d-x|)$ (chordal distances; $+\infty$ if $x$ is an end point). He calls the property $F_x^E\in L^1(\T)$ ``especially interesting'', because all null sets in $U$ constructed so far have infinitely many points $x$ with this property \cite[p.~118; our translation]{Vy95a}. In fact $E_*=\{x\in E:F_x^E\in L^1(\T)\}$, see Remark~\ref{rem:Vy}. So Theorem~\ref{thm:finite} shows that the property which he observed in all examples known to him is necessary for a null set to be in $U$.
+
+Carleson \cite{Ca52} proved that for a null set $E$ there is a function $G\ne0$ which is analytic in $\D$ and has a derivative $G'$ that is continuous on $\D\cup\T$, with $G=G'=0$ on $E$, if and only if $E$ is a Beurling--Carleson set. Then $u=\Ree G$ shows that $E\notin U$; this is noted in \cite[pp.~119--120]{Vy95a}. If in the definition of $U$ the class $C^1$ is replaced by $C^s$ with $1<s\le\infty$, then the uniqueness sets are exactly the closed sets that are not Beurling--Carleson sets \cite[p.~126]{Vy95b} (a set of positive length is not a Beurling--Carleson set). So the question is special for $s=1$.
+
+In dimension $n\ge3$ the situation is different: by a theorem of Bourgain and Wolff \cite{BW90} there is a nonzero harmonic function in a half-space, $C^1$ up to the boundary, that vanishes together with its gradient on a boundary set of positive measure. For related questions see \cite{BBL16} (inverse Robin problems) and \cite{Mo26} (discrete sets and the fractional Laplacian).
+
+\subsection{What is new and what stays open}
+
+As far as we know, Theorems~\ref{thm:finite}--\ref{thm:cantor} are new. The scheme that leads from information on annihilating measures to $E\in S_3$ is that of \cite[4.5--4.7]{ABGHV95}, and the scheme of the construction in Theorem~\ref{thm:onesided}(c) is Bourgain's \cite[Section~5]{ABGHV95}. The completeness statement in Lemma~\ref{lem:akh} is an $L^1$ version of a theorem of Akhieser. Two consequences concern earlier work. First, the converse of the theorem of Vymenets quoted above is false: Example~\ref{ex:lac} is a countable closed set in $S_3$ with infinitely many points of porosity zero. (He writes: ``We do not know whether the converse is true'' \cite[p.~115; our translation]{Vy95a}.) Second, by Theorem~\ref{thm:onesided}(b) a proposition and an example in \cite{Vy95a} are not correct as printed; Section~\ref{sec:corr} explains this and says what remains true. Bourgain's theorem is not affected.
+
+The main question stays open: \emph{no characterization of $U$ or of $S_3$ is known.} In particular we cannot decide
+\begin{itemize}
+\item a given one-sided set as in Theorem~\ref{thm:onesided} for which the condition in (a), or for $S_3$ the condition in (b), is not satisfied (the sizes of the gaps matter);
+\item in general, sets for which $E''$ is infinite or contains bilateral limit points;
+\item symmetric Cantor sets with $\sum_j\eps_j^2<\infty$, $\sum_kP_k=\infty$ and $\limsup_kP_k\log(1/\eta_k)<\infty$.
+\end{itemize}
+
+\subsection{Idea of the proofs}
+
+For $u\in\Har$ let $\Phi=z(u_x-iu_y)$. This is a function in the disc algebra with $\Phi(0)=0$, and on $\T$ we have $\Ree\Phi=D_nu$ and $\Imm\Phi=-D_\tau u$. If $E$ is a null set, then $u$ is constant on $E$ if and only if $\int_\ell\Imm\Phi\,d\theta=0$ for every gap $\ell$. Let $\J_E$ be the space of these functions $\Phi$. So the question is whether the trace $r:\Phi\mapsto\Ree\Phi|_E$, $\J_E\to C(E)$, is injective ($E\in U$) or onto ($E\in S_3$).
+
+The number $M_E(x)$ measures how strongly $\Imm\Phi$ controls $\Ree\Phi(x)$: for $\Phi\in\J_E$ and $x\in E$ we have $|\Ree\Phi(x)|\le M_E(x)\sup|\Imm\Phi|/4\pi$. Where $M_E=\infty$ there is no such control. Near a compact set of such points we construct functions $\Phi\in\J_E$ with $|\Phi|\le C$ and $\Ree\Phi\ge1$ on this set that are small away from it. Here it is important to select a subfamily of the available arcs, so that $\Ree\Phi$ stays bounded (Lemma~\ref{lem:sel}). As a result, $\|r^*\lambda\|\ge c\,|\lambda|(E\setminus E_*)$ for all measures $\lambda$ on $E$ (Proposition~\ref{prop:lower}). So only the points of $E_*$ matter for the surjectivity of $r$, and Theorem~\ref{thm:finite} follows.
+
+If $E$ lies on one side of its only second order limit point $a$, then functions that are analytic in the complement of a small arc on the other side of $a$ and real on the rest of $\T$ have $\Imm\Phi=0$ in a neighbourhood of $E\setminus\{a\}$. Blaschke products of this kind lead to parts (a) and (b) of Theorem~\ref{thm:onesided}. For the sets in $U$ (Theorem~\ref{thm:onesided}(c) and Theorem~\ref{thm:cantor}(b)) we use the opposite effect: if the gaps near $b\in E$ are very small, then the integral over a neighbourhood of $b$ contributes almost nothing to $\Ree\Phi(b)$, and $\Ree\Phi(b)=0$ becomes a condition on $\Imm\Phi$ away from $b$. For Theorem~\ref{thm:onesided}(c) these conditions are combined by a completeness theorem for the functions $\cot((b_k-\theta)/2)$. For the Cantor sets they show that the part of $\Phi$ that comes from the gaps of the first $k$ steps is very small on most of the set that remains after $k$ steps, and then Jensen's inequality gives $\Phi=0$.
+
+\section{Reformulation in the disc algebra}\label{sec:disc}
+
+\subsection{Kernels}
+
+We use the elementary inequalities
+\begin{equation}\label{eq:elem}
+|t|/\pi\le|\sin(t/2)|\le|t|/2\quad\text{and}\quad|\cot(t/2)|\le2/|t|\qquad(0<|t|\le\pi).
+\end{equation}
+Let $\kappa_x(\theta)=\cot((x-\theta)/2)$, so $\partial_\theta\kappa_x(\theta)=\frac12\sin^{-2}((x-\theta)/2)$. For a bounded measurable real function $h$ on $\T$ let
+\[
+H[h](z)=\frac1{2\pi}\int_\T h(\theta)\,\frac{e^{i\theta}+z}{e^{i\theta}-z}\,d\theta\qquad(z\in\D).
+\]
+For $z=re^{ix}$ the kernel is $p_r(x-\theta)+iq_r(x-\theta)$, where $p_r(s)=(1-r^2)/(1-2r\cos s+r^2)$ is the Poisson kernel and
+\[
+q_r(s)=\frac{2r\sin s}{1-2r\cos s+r^2}=\frac{\sin s}{\alpha-\cos s},\qquad\alpha=\frac{1+r^2}{2r}\ge1.
+\]
+The function $q_r$ is odd, and $q_r(s)\to\cot(s/2)$ as $r\to1$, uniformly for $\delta\le|s|\le\pi$, for each $\delta>0$. For $0<r<1$ and $0<|s|\le\pi$ we have
+\begin{equation}\label{eq:qr}
+|q_r(s)|\le|\cot(s/2)|,\qquad|q_r'(s)|\le\frac1{2\sin^2(s/2)}.
+\end{equation}
+The first inequality is clear because $\cot(s/2)=\sin s/(1-\cos s)$. For the second, $q_r'(s)=(\alpha\cos s-1)/(\alpha-\cos s)^2$, and $|\alpha\cos s-1|\le\alpha-\cos s$ because $(\alpha-\cos s)\mp(\alpha\cos s-1)=(\alpha\pm1)(1\mp\cos s)\ge0$. So $|q_r'(s)|\le1/(\alpha-\cos s)\le1/(1-\cos s)$.
+
+If $h\in C^\infty(\T)$, then $H[h]$ extends continuously to $\D\cup\T$ with boundary values $h+i\tilde h$, where
+\begin{equation}\label{eq:conj}
+\tilde h(x)=\frac1{2\pi}\int_\T(h(\theta)-h(x))\,\kappa_x(\theta)\,d\theta.
+\end{equation}
+(The integral over $\T$ of the odd function $q_r$ is $0$; use \eqref{eq:qr} and dominated convergence.) If $v\in C^\infty(\T)$ and $x\notin\supp v$, then \eqref{eq:conj} for $h=v'$ and an integration by parts give
+\begin{equation}\label{eq:parts}
+\widetilde{(v')}(x)=-\frac1{4\pi}\int_\T\frac{v(\theta)}{\sin^2((x-\theta)/2)}\,d\theta.
+\end{equation}
+
+\subsection{The space \texorpdfstring{$\J_E$}{JE}}
+
+Let $\A$ be the disc algebra, that is, the space of all continuous functions on $\D\cup\T$ that are analytic in $\D$, with $\|\Phi\|=\max|\Phi|$. For a null set $E\ne\emptyset$ let
+\[
+\J_E=\Big\{\Phi\in\A:\ \Phi(0)=0,\ \int_\ell\Imm\Phi\,d\theta=0\text{ for every gap }\ell\text{ of }E\Big\}.
+\]
+(In \cite[0.4.1]{ABGHV95} functions with integral $0$ over all gaps are called \emph{$E$-balanced}.) This is a real Banach space. Let $r:\J_E\to C(E)$, $r\Phi=\Ree\Phi|_E$. Then $\|r\|\le1$.
+
+\begin{lemma}[{\cite{ABGHV95}}]\label{lem:reform}
+Let $E\ne\emptyset$ be a null set.
+\begin{enumerate}
+\item[(a)] For $u\in\Har$ let $\Phi_u(z)=z(u_x-iu_y)(z)$. Then $u\mapsto\Phi_u$ is a bijection of $\{u\in\Har:u|_E=0\}$ onto $\J_E$, and $\Ree\Phi_u=D_nu$, $\Imm\Phi_u=-D_\tau u$ on $\T$.
+\item[(b)] $E\in U$ if and only if $r$ is injective, and $E\in S_3$ if and only if $r$ is onto.
+\item[(c)] If $v\in C^\infty(\T)$ is real and $\supp v\cap E=\emptyset$, then $\Phi_v:=iH[v']\in\J_E$, and
+\[
+\Imm\Phi_v=v'\ \text{ on }\T,\qquad\Ree\Phi_v(x)=\frac1{4\pi}\int_\T\frac{v(\theta)}{\sin^2((x-\theta)/2)}\,d\theta\quad(x\in\T\setminus\supp v).
+\]
+\item[(d)] If $E\in S_3$, then $E\notin U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $f$ be analytic in $\D$ with $\Ree f=u$. Then $f'=u_x-iu_y$, so $\Phi_u=zf'\in\A$ and $\Phi_u(0)=0$. From $r\partial_rf=zf'=\Phi_u$ and $\partial_\theta f=izf'=i\Phi_u$ we get $\Ree\Phi_u=D_nu$ and $\Imm\Phi_u=-D_\tau u$ on $\T$. If $u|_E=0$, then $\int_\ell\Imm\Phi_u\,d\theta=0$ for each gap $\ell$, because the end points of $\ell$ are in $E$. Conversely let $\Phi\in\J_E$ and $f(z)=\int_0^z\Phi(\zeta)\zeta^{-1}\,d\zeta$. Then $f'=\Phi/z\in\A$, so $u=\Ree f\in\Har$ and $\Phi_u=\Phi$. For $x,y\in E$ the difference $u(x)-u(y)$ is, up to the sign, the integral of $\Imm\Phi$ over an arc between $x$ and $y$. This arc is the union of gaps of $E$ and of a set of length $0$, so $u(x)=u(y)$. Hence $u$ is constant on $E$, and we subtract this constant. If $\Phi_u=0$, then $u$ is constant, and $u=0$ if $u|_E=0$.
+
+(b) follows from (a), and (c) from \eqref{eq:parts}: $H[v'](0)$ is the mean value of $v'$, that is $0$, the boundary values of $\Phi_v$ are $-\widetilde{(v')}+iv'$, and $\int_\ell v'\,d\theta=0$ because $v$ vanishes near the end points of $\ell$.
+
+(d) Suppose that $E\in S_3\cap U$. Then $r$ is an isomorphism of Banach spaces. Let $\ell$ be a gap of $E$ and $y\in\ell$. The functional $\Phi\mapsto\Ree\Phi(y)$ is bounded on $\J_E$, so there is a real measure $\lambda$ on $E$ with $\Ree\Phi(y)=\int_E\Ree\Phi\,d\lambda$ for all $\Phi\in\J_E$. We insert $\Phi=\Phi_v$ with $v\in C^\infty(\T)$ supported by a compact subset of $\ell\setminus\{y\}$ and get from (c)
+\[
+\sin^{-2}((y-\theta)/2)=\int_E\sin^{-2}((x-\theta)/2)\,d\lambda(x)\qquad(\theta\in\ell\setminus\{y\}).
+\]
+As $\theta\to y$, the left side is unbounded and the right side is bounded, a contradiction.
+\end{proof}
+
+\begin{lemma}[{\cite{ABGHV95}}]\label{lem:positive}
+If $E\subset\T$ is closed and $|E|>0$, then $E\in U$ and $E\notin S_3$.
+\end{lemma}
+
+\begin{proof}
+Let $u\in\Har$ and $u|_E=0$. Then $D_\tau u=0$ on $E'$, and $E\setminus E'$ is countable. Suppose that $D_nu=0$ on a set $A\subset E$ with $|A|>0$. Then $z(u_x-iu_y)\in\A$ vanishes on $A\cap E'$, a set of positive length, so it is $0$ by the uniqueness theorem of F.\ and M.\ Riesz, and $u=0$. For $A=E$ this gives $E\in U$. If $E\in S_3$, choose $x_0\in E$ and $\delta>0$ such that $A=\{x\in E:|x-x_0|\ge\delta\}$ has positive length, and $u\in\Har$ with $u|_E=0$ and $D_nu(x)=\max(0,\delta-|x-x_0|)$ on $E$. Then $u=0$ by what we just proved, but $D_nu(x_0)=\delta$, a contradiction.
+\end{proof}
+
+If $E_1\subset E_2$ are closed and $E_1\in U$, then $E_2\in U$; this is clear from the definition.
+
+\subsection{The contribution of balanced gaps}
+
+The next lemma says how much the integral of $\Imm\Phi$ over a union of gaps can contribute to $\Ree\Phi(x)$. We will use it several times.
+
+\begin{lemma}\label{lem:balanced}
+Let $E$ be a null set, $\Phi\in\J_E$, $g=\Imm\Phi|_\T$ and $x\in E$. Divide the gaps of $E$ into two families with unions $G_1$ and $G_2$ such that $x\notin\cl{G_2}$. Then
+\[
+\Big|\Ree\Phi(x)+\frac1{2\pi}\int_{G_2}g\,\kappa_x\,d\theta\Big|\le\frac{\max|g|}{4\pi}\int_{G_1}\frac{\dist(\theta,E)}{\sin^2((x-\theta)/2)}\,d\theta.
+\]
+In particular $|\Ree\Phi(x)|\le M_E(x)\max|g|/4\pi$.
+\end{lemma}
+
+\begin{proof}
+We have $\Phi=iH[g]$ in $\D$: both $\Imm\Phi$ and $\Imm(iH[g])=\Ree H[g]$ are the Poisson integral of $g$, so $\Phi-iH[g]$ is a real constant, and at $0$ it is equal to $-iH[g](0)\in i\R$, so it is $0$. Hence
+\[
+-2\pi\Ree\Phi(re^{ix})=\int_\T g(\theta)q_r(x-\theta)\,d\theta=\int_{G_2}g(\theta)q_r(x-\theta)\,d\theta+\sum_{\ell\subset G_1}\int_\ell g(\theta)q_r(x-\theta)\,d\theta .
+\]
+Let $\ell\subset G_1$ be a gap and $c_\ell$ its midpoint. As $\int_\ell g=0$, the second inequality in \eqref{eq:qr} gives
+\begin{align*}
+\Big|\int_\ell g(\theta)q_r(x-\theta)\,d\theta\Big|&=\Big|\int_\ell g(\theta)\big(q_r(x-\theta)-q_r(x-c_\ell)\big)d\theta\Big|\\
+&\le\max|g|\int_\ell\Big|\int_{c_\ell}^\theta\frac{dt}{2\sin^2((x-t)/2)}\Big|d\theta=\max|g|\int_\ell\frac{\dist(t,E)}{2\sin^2((x-t)/2)}\,dt,
+\end{align*}
+because for $t\in\ell$ the set of all $\theta\in\ell$ such that $t$ lies between $c_\ell$ and $\theta$ is an arc of length $\dist(t,E)$. Sum over $\ell$ and let $r\to1$. As $x\notin\cl{G_2}$, we have $q_r(x-\theta)\to\kappa_x(\theta)$ uniformly on $G_2$. For the last statement take $G_2=\emptyset$.
+\end{proof}
+
+\section{The points with \texorpdfstring{$M_E(x)=\infty$}{ME(x) infinite}}\label{sec:inf}
+
+In this section $E$ is a null set. For points $x$ and arcs $V,W$ of $\T$ let
+\[
+\rho(x,W)=|W|+\dist(x,W),\qquad\rho(V,W)=|V|+|W|+\dist(V,W).
+\]
+Clearly
+\begin{equation}\label{eq:rho}
+\rho(V,W)\le\rho(x,V)+\rho(x,W),\qquad\rho(x,V)\le\rho(x,W)+\rho(V,W).
+\end{equation}
+
+\subsection{Whitney arcs}
+
+For each gap $(s,s+L)$ of $E$ take the arcs $(s+2^{-j-1}L,s+2^{-j}L)$ and $(s+L-2^{-j}L,s+L-2^{-j-1}L)$, $j\ge1$. Let $\Wh(E)$ be the family of all these arcs for all gaps. They are pairwise disjoint and cover $\T\setminus E$ up to a countable set, and
+\begin{equation}\label{eq:whit}
+|W|=\dist(W,E)\le\pi/2\qquad(W\in\Wh(E)).
+\end{equation}
+
+\begin{lemma}\label{lem:whit}
+Let $x\in E$ with $M_E(x)=\infty$, and let $O\subset\T$ be an open set that contains $x$. Then the sum of $|W|^2/\rho(x,W)^2$ over all $W\in\Wh(E)$ with $W\subset O$ is infinite.
+\end{lemma}
+
+\begin{proof}
+For $\theta\in W\in\Wh(E)$ we have $\dist(\theta,E)\le2|W|$ and $|x-\theta|\ge\dist(x,W)\ge\rho(x,W)/2$ by \eqref{eq:whit}. So $\int_W\dist(\theta,E)\sin^{-2}((x-\theta)/2)\,d\theta\le8\pi^2|W|^2/\rho(x,W)^2$ by \eqref{eq:elem}, and the sum over all $W\in\Wh(E)$ is infinite. Let $\{|\theta-x|<\delta\}\subset O$. The arcs with $\dist(x,W)\ge\delta/2$ contribute at most $4\delta^{-2}\sum|W|^2<\infty$. If $\dist(x,W)<\delta/2$, then $|W|\le\dist(x,W)<\delta/2$, so $W\subset O$.
+\end{proof}
+
+\subsection{Selection of arcs}
+
+\begin{lemma}\label{lem:sel}
+Let $\mathcal O$ be a countable family of pairwise disjoint arcs. There is a subfamily $\mathcal S\subset\mathcal O$ such that $S(x)=\sum_{W\in\mathcal S}|W|^2/\rho(x,W)^2$ satisfies
+\begin{enumerate}
+\item[(i)] $S(x)\le44$ for all $x\in\T$;
+\item[(ii)] $S(x)\ge1/8$ for all $x\in\T$ with $\sum_{W\in\mathcal O}|W|^2/\rho(x,W)^2=\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{A general estimate.} Let $V$ be an arc and let $\mathcal F$ be a family of pairwise disjoint arcs of length at most $|V|$. Then
+\begin{equation}\label{eq:ten}
+\sum_{W\in\mathcal F}|W|^2/\rho(V,W)^2\le10.
+\end{equation}
+Indeed, all $\rho(V,W)$ are at least $|V|$. Let $i\ge0$. The arcs with $2^i|V|\le\rho(V,W)<2^{i+1}|V|$ lie in the $2^{i+1}|V|$-neighbourhood of $V$, whose length is at most $|V|+4\cdot2^i|V|\le5\cdot2^i|V|$. So for these arcs $\sum|W|^2\le|V|\sum|W|\le5\cdot2^i|V|^2$, and their contribution to \eqref{eq:ten} is at most $5\cdot2^{-i}$. Sum over $i$.
+
+\emph{Selection.} Let $\mathcal O=\{W_1,W_2,\dots\}$ with $|W_1|\ge|W_2|\ge\cdots$. We decide successively: $W_n$ is selected if and only if the sum of $|W_j|^2/\rho(W_n,W_j)^2$ over all $j<n$ such that $W_j$ was selected is at most $1$. Let $\mathcal S$ be the family of selected arcs.
+
+(i) Let $W_n\in\mathcal S$. In $\sum_{V\in\mathcal S}|V|^2/\rho(W_n,V)^2$ the arcs $V=W_j$ with $j<n$ contribute at most $1$, and those with $j\ge n$ at most $10$ by \eqref{eq:ten}. So this sum is at most $11$. Let $x\in\T$ and let $\mathcal F\subset\mathcal S$ be finite and not empty. Choose $W\in\mathcal F$ with minimal $\rho(x,W)$. By \eqref{eq:rho} $\rho(W,V)\le2\rho(x,V)$ for $V\in\mathcal F$, so $\sum_{V\in\mathcal F}|V|^2/\rho(x,V)^2\le4\cdot11$.
+
+(ii) Suppose that $S(x)<1/8$. Let $W\in\mathcal O$ be an arc that was not selected. Then the sum of $|V|^2/\rho(W,V)^2$ over all $V\in\mathcal S$ with $|V|\ge|W|$ is larger than $1$. For those $V$ with $\rho(W,V)\ge\rho(x,W)$ we have $\rho(x,V)\le2\rho(W,V)$ by \eqref{eq:rho}, so together they contribute at most $4S(x)<1/2$. Therefore the $V$ with $\rho(W,V)<\rho(x,W)$ contribute more than $1/2$. For these $V$ we have $\rho(x,V)\le2\rho(x,W)$ by \eqref{eq:rho}. Hence
+\[
+\frac{|W|^2}{\rho(x,W)^2}\le2\sum_{\substack{V\in\mathcal S,\ |V|\ge|W|\\ \rho(W,V)<\rho(x,W)}}\frac{|V|^2}{\rho(W,V)^2}\,\frac{|W|^2}{\rho(x,W)^2}\le8\sum_{V\in\mathcal S,\ |V|\ge|W|}\frac{|V|^2}{\rho(x,V)^2}\,\frac{|W|^2}{\rho(W,V)^2}.
+\]
+We sum this over all $W\in\mathcal O\setminus\mathcal S$ and use \eqref{eq:ten} for the inner sum over $W$. The result is at most $80\,S(x)$. So $\sum_{W\in\mathcal O}|W|^2/\rho(x,W)^2\le81\,S(x)<\infty$.
+\end{proof}
+
+\subsection{Test functions}
+
+Fix once and for all a function $\psi\in C^\infty(\R)$ with $\psi\ge0$, $\supp\psi\subset[\frac14,\frac34]$ and $\int\psi>0$. For an arc $W=(s,s+|W|)$ with $|W|\le\pi/2$ let
+\[
+v_W(\theta)=|W|\,\psi((\theta-s)/|W|),\qquad R_W=-\widetilde{(v_W')}\,.
+\]
+So $v_W\in C^\infty(\T)$, $\supp v_W\subset W$, and $R_W$ is the real part of $iH[v_W']$ on $\T$.
+
+\begin{lemma}\label{lem:test}
+There are absolute constants $A_1\ge1$ and $a_1>0$ such that $|v_W'|\le A_1$ on $\T$ and
+\[
+|R_W(x)|\le A_1\frac{|W|^2}{\rho(x,W)^2}\quad(x\in\T),\qquad R_W(x)\ge a_1\frac{|W|^2}{\rho(x,W)^2}\quad(x\in\T\setminus W).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x\notin W$. For $\theta\in\supp v_W$ we have $\frac14\rho(x,W)\le\dist(x,W)+\frac14|W|\le|x-\theta|\le\rho(x,W)$. By \eqref{eq:parts}, $R_W(x)=\frac1{4\pi}\int v_W(\theta)\sin^{-2}((x-\theta)/2)\,d\theta$, and $\int v_W=|W|^2\int\psi$. So \eqref{eq:elem} gives both estimates. Let $x\in W$. Then $\rho(x,W)=|W|$. Put $w=v_W'$. In \eqref{eq:conj} for $h=w$ the part of the integral over $|\theta-x|\ge|W|$ is $0$, because there $w(\theta)=0$ and $\kappa_x$ is odd with respect to $x$. Since $|w'|\le\max|\psi''|/|W|$ and $|\kappa_x(\theta)|\le2/|x-\theta|$, the remaining part gives $|\tilde w(x)|\le\frac1{2\pi}\cdot2|W|\cdot2\max|\psi''|/|W|$.
+\end{proof}
+
+\subsection{A lower bound for \texorpdfstring{$r^*$}{r*}}
+
+The dual space of $C(E)$ is the space of real measures $\lambda$ on $E$, and $\|r^*\lambda\|$ is the norm of the functional $\Phi\mapsto\int_E\Ree\Phi\,d\lambda$ on $\J_E$. The function $M_E$ is lower semicontinuous on $E$ by Fatou's lemma, so $E_*$ is a Borel set.
+
+\begin{proposition}\label{prop:lower}
+There is an absolute constant $c_0>0$ such that $\|r^*\lambda\|\ge c_0\,|\lambda|(E\setminus E_*)$ for every null set $E$ and every real measure $\lambda$ on $E$.
+\end{proposition}
+
+\begin{proof}
+Let $m=|\lambda|(E\setminus E_*)>0$ and $0<\eps<1$. By the Hahn decomposition and regularity there are disjoint compact sets $K_+,K_-\subset E\setminus E_*$ such that $\lambda$ is a positive measure on $K_+$ and a negative measure on $K_-$, with $|\lambda|(K_+\cup K_-)\ge(1-\eps)m$, and disjoint open sets $V_\pm\supset K_\pm$, $V_\pm\ne\T$, with $|\lambda|(V_\pm\setminus K_\pm)\le\eps m$. The compact sets $K_\pm$ have length $0$. So there are open sets $O_\pm$ with $K_\pm\subset O_\pm\subset V_\pm$ and
+\begin{equation}\label{eq:Osmall}
+A_1|O_\pm|^2\le\eps\dist(O_\pm,\T\setminus V_\pm)^2
+\end{equation}
+(take small neighbourhoods of $K_\pm$; if $K_\pm=\emptyset$ take $V_\pm=O_\pm=\emptyset$).
+
+We apply Lemma~\ref{lem:sel} to $\mathcal O=\{W\in\Wh(E):W\subset O_+\}$. By Lemma~\ref{lem:whit} the function $S$ of Lemma~\ref{lem:sel} is at least $1/8$ on $K_+$. It is the limit of an increasing sequence of continuous functions, the partial sums. Since $K_+$ is compact, there is a finite family $\mathcal S_+\subset\mathcal S$ such that the sum over $\mathcal S_+$ is at least $1/16$ on $K_+$. In the same way we find $\mathcal S_-$ for $K_-$ and $O_-$. Let
+\[
+v=\sum_{W\in\mathcal S_+}v_W-\sum_{W\in\mathcal S_-}v_W,\qquad R_\pm=\sum_{W\in\mathcal S_\pm}R_W .
+\]
+By Lemma~\ref{lem:reform}(c) $\Phi=iH[v']$ is in $\J_E$, and $\Imm\Phi=v'$, $\Ree\Phi=R_+-R_-$ on $\T$. The arcs are pairwise disjoint, so $|\Imm\Phi|\le A_1$. By Lemmas~\ref{lem:sel} and~\ref{lem:test} we have $|R_\pm|\le44A_1$ on $\T$ and $R_\pm\ge a_1/16$ on $K_\pm$. For $x\in\T\setminus V_\pm$ we get from \eqref{eq:Osmall}
+\[
+|R_\pm(x)|\le A_1\sum_{W\in\mathcal S_\pm}\frac{|W|^2}{\dist(x,O_\pm)^2}\le\frac{A_1|O_\pm|^2}{\dist(x,O_\pm)^2}\le\eps .
+\]
+As $V_+\cap V_-=\emptyset$, it follows that $|\Ree\Phi|\le44A_1+1$ and $\|\Phi\|\le46A_1$. Moreover
+\[
+\int R_+\,d\lambda\ge\frac{a_1}{16}|\lambda|(K_+)-44A_1\,|\lambda|(V_+\setminus K_+)-\eps\|\lambda\|\ge\frac{a_1}{16}|\lambda|(K_+)-44A_1\eps m-\eps\|\lambda\|,
+\]
+and in the same way $-\int R_-\,d\lambda\ge\frac{a_1}{16}|\lambda|(K_-)-44A_1\eps m-\eps\|\lambda\|$. Together
+\[
+46A_1\|r^*\lambda\|\ge\int_E\Ree\Phi\,d\lambda\ge\frac{a_1}{16}(1-\eps)m-88A_1\eps m-2\eps\|\lambda\|.
+\]
+Let $\eps\to0$. We get the claim with $c_0=a_1/(736A_1)$.
+\end{proof}
+
+\begin{corollary}\label{cor:only}
+Let $E$ be a null set. Then $E\in S_3$ if and only if there is $\gamma<\infty$ such that $\|\lambda\|\le\gamma\|r^*\lambda\|$ for all real measures $\lambda$ on $E$ with $|\lambda|(E\setminus E_*)=0$.
+\end{corollary}
+
+\begin{proof}
+The operator $r$ is onto if and only if there is $\gamma'$ with $\|\lambda\|\le\gamma'\|r^*\lambda\|$ for \emph{all} real measures $\lambda$ on $E$ \cite[Theorem~4.13]{Ru91}. So we only have to deduce this from the condition in the corollary. Let $\lambda=\lambda_*+\lambda_1$, where $\lambda_*$ is the restriction of $\lambda$ to $E_*$. Then $\|\lambda_1\|\le c_0^{-1}\|r^*\lambda\|$ by Proposition~\ref{prop:lower}, and $\|\lambda_*\|\le\gamma\|r^*\lambda_*\|\le\gamma(\|r^*\lambda\|+\|\lambda_1\|)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:finite}}
+
+Let $E_*=\{x_1,\dots,x_n\}$. If $n=0$, then $E\in S_3$ by Corollary~\ref{cor:only}. Let $n\ge1$. The measures $\lambda=\sum_jc_j\delta_{x_j}$ form a space of finite dimension, so by Corollary~\ref{cor:only} it is enough to show that $r^*\lambda=0$ implies $\lambda=0$. Let $r^*\lambda=0$ and let $\ell$ be a gap of $E$. For all real $v\in C^\infty(\T)$ with compact support in $\ell$ we have, by Lemma~\ref{lem:reform}(c),
+\[
+0=4\pi\int_E\Ree\Phi_v\,d\lambda=\int_\ell v(\theta)\sum_jc_j\sin^{-2}((x_j-\theta)/2)\,d\theta .
+\]
+So the meromorphic function $\sum_jc_j\sin^{-2}((x_j-\theta)/2)$ of $\theta\in\C$ is $0$ on $\ell$, hence everywhere. It has a double pole at $x_j$ unless $c_j=0$. So all $c_j$ are $0$. This proves $E\in S_3$, and $E\notin U$ by Lemma~\ref{lem:reform}(d). \qed
+
+\begin{remark}
+The way from Proposition~\ref{prop:lower} to Theorem~\ref{thm:finite} follows \cite[4.5--4.7]{ABGHV95}, where the same scheme is used with the information that certain singular measures are supported by $E'_b$. A porous set is a null set and has positive porosity at all its points, so $E_*=\emptyset$, and Theorem~\ref{thm:finite} gives another proof that porous sets are in $S_3$.
+\end{remark}
+
+\begin{remark}\label{rem:Vy}
+Let $F_x^E$ be the function defined in Section~\ref{ss:known}. We show that $E_*=\{x\in E:F_x^E\in L^1(\T)\}$; this is not used in the proofs. If $x\in E\setminus E'_b$, then $x$ is an end point of a gap, so $M_E(x)=\infty$ and $F_x^E\notin L^1(\T)$. Let $x\in E'_b$. For a gap $\ell$ let $\delta=\dist(x,\ell)$; then $\delta>0$, and both $\int_\ell F_x^E\,d\theta$ and $\int_\ell\dist(\theta,E)\sin^{-2}((x-\theta)/2)\,d\theta$ are finite. We may omit the at most three gaps with $|\ell|>\pi/2$. For the others, $\int_\ell F_x^E\,d\theta$ is comparable to $|\ell|^2/(\delta(\delta+|\ell|))$. If $|\ell|\le\delta$, then both integrals are comparable to $|\ell|^2/\delta^2$. If $|\ell|>\delta$, then both integrals are bounded below by an absolute constant $c>0$. So if one of the two sums over $\ell$ is finite, then $|\ell|\le\delta$ for all but finitely many gaps, and the other sum is finite, too.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:onesided}(a) and (b)}\label{sec:ab}
+
+\subsection{A multiplier that is real near \texorpdfstring{$E$}{E}}\label{ss:mult}
+
+Let $E$ be as in Theorem~\ref{thm:onesided} and $E''=\{a_1,\dots,a_n\}$, $n\ge1$. The sets $E\setminus E'$ and $E'\setminus E''$ consist of isolated points of $E$ and of $E'$, so they are countable, and $E$ is countable. The limit point $a_i$ is an end point of exactly one gap $\ell_i$. Choose a closed arc $Y_i\subset\{a_i\}\cup\ell_i$ with end points $a_i$ and $a_i^*\in\ell_i$ so short that $Y_1,\dots,Y_n$ are pairwise disjoint. Let
+\[
+Y=Y_1\cup\dots\cup Y_n,\qquad I=\T\setminus Y.
+\]
+Then $Y\cap E=E''$.
+
+For a suitable constant $\varkappa_i$ with $|\varkappa_i|=1$ the M\"obius map $m_i(z)=\varkappa_i(z-e^{ia_i})/(z-e^{ia_i^*})$ maps $\T$ onto $\R\cup\{\infty\}$, $Y_i$ onto $[-\infty,0]$ and $\T\setminus Y_i$ onto $(0,\infty)$. Let $w_i=m_i^{1/2}$ be the principal branch. It maps $(\C\cup\{\infty\})\setminus Y_i$ conformally onto $\{\Ree w>0\}$, and it is positive on $\T\setminus Y_i$. On $\D$ it extends continuously to $\D\cup\T$ with values in $\{\Ree w\ge0\}\cup\{\infty\}$, $w_i(a_i)=0$ and $w_i(a_i^*)=\infty$. As $a_i^*\notin E$, there is a constant $C$ with $w_i(x)\le C|x-a_i|^{1/2}$ for $x\in E$.
+
+No point of $E''$ is in $E_*$ by \eqref{eq:Estar}, so $E_*\subset E'\setminus E''$, and all limit points of $E_*$ are in $E''$. Divide $E_*$ into sets $B_1,\dots,B_n$ such that $a_i$ is a nearest point of $E''$ for each $b\in B_i$. Then $B_i$ has at most one limit point, namely $a_i$. Let
+\begin{equation}\label{eq:F}
+F=\prod_{i=1}^n\bigg[\frac{w_i}{1+w_i}\prod_{b\in B_i}\frac{w_i-w_i(b)}{w_i+w_i(b)}\bigg].
+\end{equation}
+
+\begin{lemma}\label{lem:F}
+Suppose that $\sum_{b\in E_*}\dist(b,E'')^{1/2}<\infty$. Then $F\in\A$, $|F|\le1$ and $F(0)\ne0$. The function $F$ is real and real-analytic on $I$, it is $0$ on $E''$, and its zeros on $I$ are exactly the points of $E_*$.
+\end{lemma}
+
+\begin{proof}
+For $\sigma>0$ and $\Ree w\ge0$ we have $|w-\sigma|\le|w+\sigma|$ and $\big|1-\frac{w-\sigma}{w+\sigma}\big|=\frac{2\sigma}{|w+\sigma|}\le\frac{2\sigma}{|w|}$. By assumption $\sum_{b\in B_i}w_i(b)<\infty$. So the $i$-th product over $b$ converges uniformly on $\{\Ree w_i\ge0,\ |w_i|\ge\delta\}\cup\{w_i=\infty\}$ for each $\delta>0$, and it is bounded by $1$. The factor $w_i/(1+w_i)$ is bounded by $1$ and tends to $0$ as $w_i\to0$. So $F\in\A$, $|F|\le1$, and $F=0$ on $E''$. Each factor is analytic on $(\C\cup\{\infty\})\setminus Y_i$ and real on $\T\setminus Y_i$. Its zeros there are the points $b\in B_i$, because $w_i$ is injective and has no zeros there. In particular $F(0)\neq0$.
+\end{proof}
+
+\subsection{Local functions at the points with \texorpdfstring{$M_E=\infty$}{ME infinite}}
+
+\begin{lemma}\label{lem:local}
+There is an absolute constant $A_2$ with the following property. Let $F$ be as in Lemma~\ref{lem:F}, let $p\in E\cap I$ with $M_E(p)=\infty$, and let $0<\delta<1$. There is a real function $h\in C^\infty(\T)$ such that
+\begin{enumerate}
+\item[(i)] $\supp h$ is contained in $\{\theta:|\theta-p|<\delta\}\setminus E$;
+\item[(ii)] $\int_\ell Fh\,d\theta=0$ for every gap $\ell$ of $E$;
+\item[(iii)] $\tilde h(p)=1$;
+\item[(iv)] $|H[h]|\le A_2$ on $\D\cup\T$, and $|H[h](z)|\le\delta$ if $z\in\D\cup\T$ and $|z-e^{ip}|\ge\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $F(p)\ne0$, because $p\notin E_*$. Fix $r_0\in(0,\delta/2)$ such that the closure of $J_0=(p-2r_0,p+2r_0)$ is contained in $I$ and $|F|\ge|F(p)|/2$ on $J_0$. Let $g_1=F(p)/F-1$ on $J_0$ and let $C_F$ be a Lipschitz constant of $g_1$ on $J_0$. Let $0<r<r_0$. By Lemma~\ref{lem:whit} and Lemma~\ref{lem:sel}, applied to the arcs $W\in\Wh(E)$ with $W\subset(p-r,p+r)$, there is a finite family $\mathcal S_0$ of such arcs with
+\[
+\sum_{W\in\mathcal S_0}\frac{|W|^2}{\rho(p,W)^2}\ge\frac1{16},\qquad\sum_{W\in\mathcal S_0}\frac{|W|^2}{\rho(x,W)^2}\le44\quad(x\in\T).
+\]
+Let $v=\sum_{W\in\mathcal S_0}v_W$, and let $h_1=-F(p)v'/F$ on $J_0$ and $h_1=0$ on $\T\setminus J_0$. Then $\int_\ell Fh_1\,d\theta=-F(p)\int_\ell v'\,d\theta=0$ for every gap $\ell$. We have $h_1=-v'-k$ with $k=v'g_1$. By Lemma~\ref{lem:test} the function $R=-\widetilde{(v')}$ satisfies $|R|\le44A_1$ on $\T$ and $R(p)\ge a_1/16$, and $|v'|\le A_1$. We claim that $|\tilde k|\le C'r$ on $\T$ with a constant $C'$ that does not depend on $r$.
+
+Let $|x-p|<2r$. By \eqref{eq:conj}
+\[
+\tilde k(x)=g_1(x)\widetilde{(v')}(x)+\frac1{2\pi}\int_{p-r}^{p+r}v'(\theta)(g_1(\theta)-g_1(x))\kappa_x(\theta)\,d\theta .
+\]
+Here $|g_1(x)|\le2C_Fr$ since $g_1(p)=0$, and $|g_1(\theta)-g_1(x)||\kappa_x(\theta)|\le2C_F$. So $|\tilde k(x)|\le(88A_1C_F+2A_1C_F)r$. If $|x-p|\ge2r$, then $|\kappa_x|\le2/r$ on $(p-r,p+r)$, and $|k|\le A_1C_Fr$ there, so $|\tilde k(x)|\le\frac1{2\pi}\cdot2r\cdot A_1C_Fr\cdot\frac2r$. This proves the claim.
+
+As $\tilde h_1=R-\tilde k$, for small $r$ we have $\tilde h_1(p)\ge a_1/32$ and $|\tilde h_1|\le44A_1+1$; moreover $|h_1|\le2A_1$. Let $h=h_1/\tilde h_1(p)$. Then (i), (ii) and (iii) hold, and $|h|+|\tilde h|\le A_2:=(32/a_1)(46A_1+1)$. This gives the first part of (iv) by the maximum principle. If $|z-e^{ip}|\ge\delta$, then $|e^{i\theta}-z|\ge\delta/2$ for $\theta\in\supp h$, so $|H[h](z)|\le\frac1{2\pi}\cdot2r\cdot A_2\cdot\frac4\delta$. This is at most $\delta$ for small $r$.
+\end{proof}
+
+\subsection{Proof of (a)}
+
+Let $\sum_{b\in E_*}\dist(b,E'')^{1/2}<\infty$, and let $F$ be the function \eqref{eq:F}. We construct a function $\Phi=FK\in\J_E$ with $\Ree\Phi=0$ on $E$ and $\Phi\ne0$.
+
+\emph{The discs $\Delta_j$.} The set $\mathcal P=E\setminus(E_*\cup E'')$ is countable, $\mathcal P=\{p_1,p_2,\dots\}$. Its points lie in $I$, and $M_E(p_j)=\infty$, $F(p_j)\ne0$. Let $\mathcal P_0=E\setminus E'$ and $\mathcal P_1=\mathcal P\cap E'$. So $\mathcal P=\mathcal P_0\cup\mathcal P_1$; the points of $\mathcal P_0$ are isolated points of $E$, and those of $\mathcal P_1$ are isolated points of $E'$. Let $\eps_0=1/(4(1+A_2))$. For each $j$ let
+\[
+\Delta_j=\{z\in\D\cup\T:|z-e^{ip_j}|<\delta_j\},\qquad0<\delta_j\le\eps_02^{-j},
+\]
+where $\delta_j$ is so small that $\Delta_j\cap Y=\emptyset$ and
+\begin{itemize}
+\item if $p_j\in\mathcal P_0$, then $\delta_j$ is at most half the distance in $\C$ from $e^{ip_j}$ to the other points of $E$;
+\item if $p_j\in\mathcal P_1$, then $\delta_j$ is at most half the distance in $\C$ from $e^{ip_j}$ to the other points of $E'$.
+\end{itemize}
+So for $p_j\in\mathcal P_0$ we have $\Delta_j\cap E=\{p_j\}$, and these $\Delta_j$ are pairwise disjoint; for $p_j\in\mathcal P_1$ we have $\Delta_j\cap E'=\{p_j\}$, and these $\Delta_j$ are pairwise disjoint. Hence every point of $\D\cup\T$ lies in at most two of the sets $\Delta_j$.
+
+Let $h_j$ be the function of Lemma~\ref{lem:local} for $p=p_j$ and $\delta=\delta_j$, and let $m_{ij}=\tilde h_j(p_i)$. Then $m_{jj}=1$, $|m_{ij}|\le A_2$ for all $i,j$, and $|m_{ij}|\le\eps_02^{-j}$ if $p_i\notin\Delta_j$. If $p_i\in\Delta_j$ and $i\ne j$, then $p_j\in\mathcal P_1$ and $p_i\in\mathcal P_0$, and for given $i$ there is at most one such $j$.
+
+\emph{The matrix $(m_{ij})$ is invertible on $\ell^\infty$.} Write it as $\Id+N+R$, where $N$ contains the entries with $i\ne j$ and $p_i\in\Delta_j$. Then $\|N\|\le A_2$. Moreover $N^2=0$, because $(Nt)_i\ne0$ only if $p_i\in\mathcal P_0$, and $Nt$ depends only on the coordinates $t_j$ with $p_j\in\mathcal P_1$. Further $\|R\|\le\sum_j\eps_02^{-j}\le\eps_0$. So $(\Id+N)^{-1}=\Id-N$ and
+\[
+\Id+N+R=(\Id+N)(\Id+(\Id-N)R),\qquad\|(\Id-N)R\|\le(1+A_2)\eps_0=\tfrac14 .
+\]
+
+\emph{Definition of $K$.} Let $h_0\in C^\infty(\T)$ be real with support in the interior of $Y$. Let $t=(t_j)\in\ell^\infty$ be the solution of
+\begin{equation}\label{eq:system}
+\sum_jm_{ij}t_j=-\tilde h_0(p_i)\quad\text{for all }i,
+\end{equation}
+and let
+\[
+K=i\Big(H[h_0]+\sum_jt_jH[h_j]\Big),\qquad\Phi=FK .
+\]
+For $z\in\D\cup\T$ we have $|H[h_j](z)|\le2^{-j}$ if $z\notin\Delta_j$, and $z$ is in at most two of the $\Delta_j$. So the series converges at each point, and $|K|\le\max|H[h_0]|+\|t\|(2A_2+1)$.
+
+\emph{$K$ is continuous on $(\D\cup\T)\setminus(E_*\cup E'')$.} Let $z_0\in(\D\cup\T)\setminus E'$. Since $\delta_j\to0$ and the points $p_j$ accumulate only at $E'$, a neighbourhood of $z_0$ meets only finitely many $\Delta_j$. There the series converges uniformly, and $K$ is continuous at $z_0$. In particular $K$ is analytic in $\D$.
+
+The other points to consider are $z_0=e^{iy}$ with $y=p_l\in\mathcal P_1$. We first show that
+\begin{equation}\label{eq:tj}
+t_j\to0\quad\text{as }p_j\to y,\ p_j\in\mathcal P_0 .
+\end{equation}
+By \eqref{eq:system}, $t_j=-\tilde h_0(p_j)-\sum_{i\ne j}\tilde h_i(p_j)t_i$. If $p_j\in\mathcal P_0\cap\Delta_l$, then $p_j$ lies in no $\Delta_i$ with $i\ne j,l$, so $|\tilde h_i(p_j)|\le2^{-i}$ for these $i$. For each fixed $i$ we have $\tilde h_i(p_j)\to\tilde h_i(y)=m_{li}$ as $p_j\to y$. By dominated convergence $t_j\to-\tilde h_0(y)-\sum_im_{li}t_i$, and this is $0$ by \eqref{eq:system} for the index $l$.
+
+Now let $V$ be the intersection of $\D\cup\T$ with a disc with centre $z_0$ so small that $V\subset\Delta_l$ and $\cl V\cap E'=\{y\}$, and let $V'$ be the intersection of $\D\cup\T$ with the disc of half the radius. If $j\ne l$ is large and $\Delta_j$ meets $V'$, then $p_j\in V$, so $p_j\in\mathcal P_0$, and such $p_j$ tend to $y$ as $j\to\infty$. Every $z\in V'$ is in at most one $\Delta_j$ with $p_j\in\mathcal P_0$. So for large $J$
+\[
+\sup_{z\in V'}\sum_{j\ge J}|t_jH[h_j](z)|\le A_2\sup\{|t_j|:j\ge J,\ p_j\in V\cap\mathcal P_0\}+\|t\|\sum_{j\ge J}2^{-j}\to0\qquad(J\to\infty)
+\]
+by \eqref{eq:tj}. The series converges uniformly on $V'$, and $K$ is continuous at $z_0$.
+
+\emph{$\Phi\in\A$, and $\Ree\Phi=0$ on $E$.} The function $K$ is bounded, and it is continuous outside $E_*\cup E''$. The function $F$ is continuous and equal to $0$ on $E_*\cup E''$. So $\Phi\in\A$ and $\Phi=0$ on $E_*\cup E''$. At $p_i$ the number $F(p_i)$ is real, and $\Ree K(p_i)=-\tilde h_0(p_i)-\sum_jt_jm_{ij}=0$ by \eqref{eq:system}. So $\Ree\Phi(p_i)=0$.
+
+\emph{Gaps that do not meet $Y$.} Let $\ell\subset I$ be a gap. On $\ell$ the function $F$ is real and $\Imm K=h_0+\sum_jt_jh_j=\sum_jt_jh_j$. If $\supp h_j$ meets $\ell$, then the arc $\Delta_j\cap\T$ contains an end point of $\ell$, because its centre $p_j$ is not in $\ell$. Each end point is in at most two of the $\Delta_j$, so this happens for at most four $j$. By Lemma~\ref{lem:local}(ii) $\int_\ell\Imm\Phi\,d\theta=\sum_jt_j\int_\ell Fh_j\,d\theta=0$.
+
+\emph{Choice of $h_0$.} At most $n$ gaps meet $Y$. The map that sends $h_0$ to $\Phi(0)$ and to the integrals of $\Imm\Phi$ over these gaps is real linear, and its values are in a space of finite dimension, but the space of all $h_0$ has infinite dimension. So there is $h_0\ne0$ for which $\Phi(0)=0$ and all these integrals are $0$. Then $\Phi\in\J_E$ and $r\Phi=0$. On the interior of $Y$ we have $\Imm K=h_0$, because the supports of the $h_j$ do not meet $Y$. So $K$ is not identically $0$, and the same is true for $\Phi=FK$. By Lemma~\ref{lem:reform}(b) $E\notin U$. This proves Theorem~\ref{thm:onesided}(a). \qed
+
+\subsection{Proof of (b)}
+
+If $E_*$ is finite, use Theorem~\ref{thm:finite}. Let $E_*=\{b_1,b_2,\dots\}$ be infinite as in (b). We may assume that $a=0$ and that $E$ lies on the side $\theta>0$ near $0$. We use the notation of Section~\ref{ss:mult} with $n=1$ and write $w=w_1$. So $Y=[-y^*,0]$ with some $y^*\in(0,2\pi)$, and $I=(0,2\pi-y^*)$. The sum in (a) converges, because $|b_k|$ decreases geometrically for large $k$. So Lemma~\ref{lem:F} applies.
+
+We number the points of $E_*$ again, so that $b_1>b_2>\cdots$ as elements of the interval $I$. This changes the numbering only for finitely many points, because $b_k\to0$ and $|b_{k+1}|<|b_k|$ for large $k$. So the assumption in (b) still holds. Let $w_k=w(e^{ib_k})>0$. The function $w$ increases strictly on $I$, and $w(e^{i\theta})/\theta^{1/2}$ has a positive limit as $\theta\downarrow0$. So all quotients $w_{k+1}/w_k$ are less than $1$, and their upper limit is less than $1$. Hence $q:=\sup_kw_{k+1}/w_k<1$. For $\Ree w\ge0$ let
+\[
+f_k(w)=\frac{B_k(w)}{B_k(w_k)}\cdot\frac{4ww_k}{(w+w_k)^2},\qquad B_k(w)=\prod_{j\ne k}\frac{w-w_j}{w+w_j}.
+\]
+Then $f_k(w_k)=1$, $f_k(w_j)=0$ for $j\ne k$, and $f_k$ is real for $w>0$. We have $|B_k|\le1$ and $|B_k(w_k)|\ge\beta:=\prod_{i\ge1}\big(\frac{1-q^i}{1+q^i}\big)^2>0$. As $|w+w_k|^2\ge|w|^2+w_k^2$, we get $|f_k(w)|\le(4/\beta)\min(|w|/w_k,\,w_k/|w|)$ and hence
+\[
+\sum_k|f_k(w)|\le C_1:=\frac{8}{\beta(1-q)}\qquad(\Ree w\ge0).
+\]
+The functions $f_k\circ w$ are in $\A$ (they tend to $0$ where $w\to0$ and where $w\to\infty$), and they are real on $I$.
+
+\emph{Claim.} There is a constant $C_2$ such that for every finite set $\mathcal K$ of indices and all $\sigma_k\in[-1,1]$, $k\in\mathcal K$, there is $\Phi\in\J_E$ with $\|\Phi\|\le C_2$, $\Ree\Phi(b_k)=\sigma_k$ for $k\in\mathcal K$, and $\Ree\Phi(b_k)=0$ for $k\notin\mathcal K$.
+
+To prove this let $\Psi=\sum_{k\in\mathcal K}\sigma_kf_k\circ w$, so $|\Psi|\le C_1$. Let $\Theta=F\cdot(c_0+c_1w/(1+w))$ with real numbers $c_0,c_1$. This function is in $\A$, it is real on $I$, and it is $0$ on $E_*$. The value $w(0)$ at the centre of $\D$ is not real, because $w$ is positive only on $\T\setminus Y$ and $\Ree w>0$ in $\D$. So $w(0)/(1+w(0))$ is not real. Since $F(0)\ne0$, the map $(c_0,c_1)\mapsto\Theta(0)$ is an isomorphism $\R^2\to\C$, and we can choose $c_0,c_1$ with $\Theta(0)=\Psi(0)$ and $|c_0|+|c_1|\le C_3|\Psi(0)|$, where $C_3$ depends only on $E$ and $Y$. Let $\Phi=\Psi-\Theta$. Then $\Phi(0)=0$, $\|\Phi\|\le C_1+C_3C_1=:C_2$, and $\Ree\Phi(b_k)=\Psi(b_k)$ has the required values. As $\Phi$ is real on $I$, $\int_\ell\Imm\Phi\,d\theta=0$ for all gaps that do not meet $Y$. There is only one other gap. As $\int_\T\Imm\Phi\,d\theta=2\pi\Imm\Phi(0)=0$ and $|E|=0$, the integral over this gap is $0$, too. So $\Phi\in\J_E$, and the claim is proved.
+
+Let $\lambda$ be a real measure with $|\lambda|(E\setminus E_*)=0$. For a finite set $\mathcal K$ take $\sigma_k=\sgn\lambda(\{b_k\})$ and $\Phi$ from the claim. Then $C_2\|r^*\lambda\|\ge\int\Ree\Phi\,d\lambda=\sum_{k\in\mathcal K}|\lambda(\{b_k\})|$. Let $\mathcal K$ increase to the set of all indices: $\|\lambda\|\le C_2\|r^*\lambda\|$. By Corollary~\ref{cor:only} $E\in S_3$. \qed
+
+\section{Proof of Theorem~\ref{thm:onesided}(c)}\label{sec:c}
+
+Let $0<c<2\pi$, and let $b_k\in(0,c)$ decrease strictly to $0$. The function $\sin(t/2)/t$ decreases on $(0,2\pi)$. So with $s_c=\sin(c/2)/c>0$ we have
+\begin{equation}\label{eq:sc}
+|\sin((x-y)/2)|\ge s_c|x-y|\qquad(x,y\in[0,c]),
+\end{equation}
+where $|x-y|$ is the distance in the interval $[0,c]$.
+
+\subsection{Construction of the sets}
+
+Let $\zeta_0,\zeta_1,\dots$ be positive numbers. For $\tau>0$ and $\zeta>0$ define a sequence by
+\begin{equation}\label{eq:steps}
+t_0=\tau,\qquad t_{i+1}=t_i-\min(t_i/2,\,\zeta t_i^2/4)\qquad(i\ge0).
+\end{equation}
+It decreases strictly to $0$ (a positive limit is impossible). In the interval $(b_1,c]$ take the points $b_1+t_i$, $i\ge0$, with $\tau=c-b_1$ and $\zeta=\zeta_0$. In each interval $(b_{j+1},b_j)$ take the points $b_{j+1}+t_i$ and $b_j-t_i$, $i\ge0$, with $\tau=(b_j-b_{j+1})/2$ and $\zeta=\zeta_j$. Let $E$ consist of all these points, of $0$ and of all $b_k$.
+
+The set $E\subset[0,c]$ is closed and countable, $c\in E$, $E'=\{0\}\cup\{b_k:k\ge1\}$ and $E''=\{0\}$. If $\theta=b_1+t$ with $t_{i+1}\le t\le t_i$, then $t\ge t_i/2$, and $\dist(\theta,E)\le\frac12(t_i-t_{i+1})\le\zeta_0t_i^2/8\le\zeta_0t^2$. The same argument in $(b_{j+1},b_j)$ gives
+\begin{equation}\label{eq:zeta}
+\begin{aligned}
+\dist(\theta,E)&\le\zeta_j\min(\theta-b_{j+1},\,b_j-\theta)^2&&(b_{j+1}<\theta<b_j,\ j\ge1),\\
+\dist(\theta,E)&\le\zeta_0(\theta-b_1)^2&&(b_1<\theta<c).
+\end{aligned}
+\end{equation}
+With \eqref{eq:sc} it follows that for \emph{every} $k\ge1$
+\begin{equation}\label{eq:zeta2}
+\frac{\dist(\theta,E)}{\sin^2((b_k-\theta)/2)}\le\frac{\zeta_j}{s_c^2}\quad(b_{j+1}<\theta<b_j,\ j\ge1),\qquad\frac{\dist(\theta,E)}{\sin^2((b_k-\theta)/2)}\le\frac{\zeta_0}{s_c^2}\quad(b_1<\theta<c).
+\end{equation}
+
+We show that $E_*=\{b_k:k\ge1\}$. The integrand in $M_E(b_k)$ is bounded near $b_k$ by \eqref{eq:zeta2}, and it is bounded away from $b_k$, so $M_E(b_k)<\infty$. All other points of $E$ are isolated or equal to $0$, and $0$ is an end point of the gap $(c,2\pi)$. So they are not in $E_*$ by \eqref{eq:Estar}. Hence $E$ has all properties in \eqref{eq:given} for every choice of the numbers $\zeta_j$. We will now choose them.
+
+\subsection{Completeness of the kernels}
+
+\begin{lemma}\label{lem:akh}
+Let $\sum_kb_k^{1/2}=\infty$ and $0<\delta<2\pi$. The real linear span of the functions $\kappa_{b_k}$ with $b_k<\delta$ is dense in the real space $L^1([\delta,2\pi])$.
+\end{lemma}
+
+This is an $L^1$ version of a theorem of Akhieser: for distinct real numbers $a_n\notin[-1,1]$ the span of $1$ and the functions $1/(x-a_n)$ is dense in $C[-1,1]$ if and only if $\sum_n(a_n^2-1)^{1/2}=\infty$; see \cite{Er04}, where \cite[Corollary~4.3.4]{BE95} is given as a source. A M\"obius map takes the arc $[\delta,2\pi]$ to $[-1,1]$ and, for large $k$, the point $b_k$ to a point $a_k$ with $(a_k^2-1)^{1/2}$ comparable to $b_k^{1/2}$, and $\kappa_{b_k}$ becomes $A_k+C_k/(x-a_k)$. The following proof is complete without this theorem.
+
+\begin{proof}
+The functions are bounded on $[\delta,2\pi]$. Let $g\in L^\infty([\delta,2\pi])$ be real and orthogonal to all of them; we show $g=0$. We may assume $|g|\le1$, and we put $g=0$ on $(0,\delta)$. Let $\Omega$ be the complement of the arc $\{e^{i\theta}:\delta\le\theta\le2\pi\}$ in $\C\cup\{\infty\}$ and
+\[
+\mathcal F(z)=\frac1{2\pi}\int_\delta^{2\pi}g(\theta)\,\frac{e^{i\theta}+z}{e^{i\theta}-z}\,d\theta\qquad(z\in\Omega).
+\]
+In $\D$ the function $\Ree\mathcal F$ is the Poisson integral of $g$, so $|\Ree\mathcal F|\le1$ in $\D$. As $\mathcal F(1/\bar z)=-\overline{\mathcal F(z)}$, this holds in $\Omega$. For $0<x<\delta$ we have $\mathcal F(e^{ix})=\frac i{2\pi}\int_\delta^{2\pi}g\kappa_x\,d\theta$, so $\mathcal F(e^{ib_k})=0$ if $b_k<\delta$.
+
+Suppose that $\mathcal F$ is not constant. Then $|\Ree\mathcal F|<1$ in $\Omega$. The function $\tan$ maps the strip $\{|\Ree\zeta|<\pi/4\}$ into the unit disc, so $f=\tan(\pi\mathcal F/4)$ is analytic in $\Omega$ and $|f|<1$. For a suitable constant $\varkappa$ the function $w(z)=(\varkappa(z-1)/(z-e^{i\delta}))^{1/2}$ maps $\Omega$ conformally onto $\{\Ree w>0\}$, and
+\[
+w(e^{ib})=\Big(\frac{\sin(b/2)}{\sin((\delta-b)/2)}\Big)^{1/2}>0\qquad(0<b<\delta).
+\]
+So $f\circ w^{-1}$ is a bounded analytic function in the right half-plane that is not identically $0$ and has zeros at the points $w(e^{ib_k})$, $b_k<\delta$. These tend to $0$ and are comparable to $b_k^{1/2}$, so their sum is infinite. This contradicts the Blaschke condition. Hence $\mathcal F$ is constant, this constant is $\mathcal F(e^{ib_k})=0$, and $g=0$ almost everywhere, because $g$ is the boundary function of $\Ree\mathcal F$ in $\D$.
+\end{proof}
+
+\subsection{A set in \texorpdfstring{$U$}{U}}\label{ss:setU}
+
+Let $\sum_kb_k^{1/2}=\infty$. For $\alpha\in\D$ let $P_\alpha(\theta)=\Ree((e^{i\theta}+\alpha)/(e^{i\theta}-\alpha))$ be the Poisson kernel. Let $(\alpha_m)_{m\ge1}$ be a sequence in $\D$ that contains each point of a countable dense subset of $\D$ infinitely often. By Lemma~\ref{lem:akh} with $\delta=b_m$ there are finite sets $\mathcal K_m\subset\{k:k>m\}$ and real numbers $c_{m,k}$ with
+\begin{equation}\label{eq:approx}
+\int_{b_m}^{2\pi}\Big|P_{\alpha_m}-\sum_{k\in\mathcal K_m}c_{m,k}\kappa_{b_k}\Big|\,d\theta\le\frac1m .
+\end{equation}
+Let $C_m=1+\sum_{k\in\mathcal K_m}|c_{m,k}|$, let $\zeta_0=1$ and
+\[
+\zeta_j=\frac{s_c^2}c\,\min_{1\le m\le j}\frac1{mC_m}\qquad(j\ge1),
+\]
+and let $E$ be the set constructed above. We show that $E\in U$.
+
+Let $\Phi\in\J_E$ with $\Ree\Phi=0$ on $E$. We may assume that $|\Phi|\le1$. Let $g=\Imm\Phi$ and $m\ge1$, $k\in\mathcal K_m$. As $0,b_m\in E$, every gap of $E$ is contained in $(0,b_m)$ or in $(b_m,2\pi)$. We apply Lemma~\ref{lem:balanced} to $x=b_k\in(0,b_m)$, where $G_1$ is the union of the gaps in $(0,b_m)$. Since $\zeta_j\le s_c^2/(cmC_m)$ for $j\ge m$, \eqref{eq:zeta2} gives
+\[
+\Big|\frac1{2\pi}\int_{b_m}^{2\pi}g\,\kappa_{b_k}\,d\theta\Big|\le\frac1{4\pi}\int_0^{b_m}\frac{\dist(\theta,E)}{\sin^2((b_k-\theta)/2)}\,d\theta\le\frac1{4\pi}\cdot\frac{b_m}{cmC_m}\le\frac1{4\pi mC_m}.
+\]
+We multiply by $2\pi c_{m,k}$, sum over $k\in\mathcal K_m$ and use \eqref{eq:approx}:
+\[
+\Big|\int_{b_m}^{2\pi}gP_{\alpha_m}\,d\theta\Big|\le\frac1m+\sum_{k\in\mathcal K_m}\frac{|c_{m,k}|}{2mC_m}\le\frac2m,\qquad\Big|\int_\T gP_{\alpha_m}\,d\theta\Big|\le\frac2m+b_m\max P_{\alpha_m}.
+\]
+Let $\alpha$ be a point of the dense set. We let $m\to\infty$ through the indices with $\alpha_m=\alpha$ and get $2\pi\Imm\Phi(\alpha)=\int_\T gP_\alpha\,d\theta=0$. So $\Imm\Phi=0$ in $\D$, $\Phi$ is constant, and $\Phi=\Phi(0)=0$. By Lemma~\ref{lem:reform}(b) $E\in U$. \qed
+
+\subsection{A set outside \texorpdfstring{$S_3$}{S3}}\label{ss:notS}
+
+Let $\sup_kb_{k+1}/b_k=1$. We show that $E\notin S_3$ for \emph{every} set $E$ constructed above for which $\zeta_j\to0$ as $j\to\infty$. (The numbers $\zeta_j$ in Section~\ref{ss:setU} have this property, too.)
+
+Suppose that $E\in S_3$. By the open mapping theorem there is $C$ such that every $f\in C(E)$ with $|f|\le1$ is $\Ree\Phi|_E$ for some $\Phi\in\J_E$ with $\|\Phi\|\le C$. All quotients $b_{k+1}/b_k$ are less than $1$, so their upper limit is $1$. Hence for each $i\ge1$ there is $k_i\ge i$ such that $b=b_{k_i}$ and $b^*=b_{k_i+1}$ satisfy
+\[
+d:=b-b^*\le\frac{b^*}{8i}.
+\]
+Let $\Phi\in\J_E$, $\|\Phi\|\le C$, $\Ree\Phi(b)=1$, $\Ree\Phi(b^*)=0$, and $g=\Imm\Phi$. Let $G_1$ be the union of all gaps of $E$ that meet the interval $(b^*-id,\,b+id)\subset(\frac78b^*,\frac98b)$, and let $G_2$ be the union of the other gaps. For large $i$ we have $\frac98b<b_1$. Then each gap in $G_1$ is contained in some interval $(b_{j+1},b_j)$ with $b_{j+1}<\frac98b_{k_i}$. The smallest index $j$ with this property tends to $\infty$ as $i\to\infty$. So
+\[
+\zeta^{(i)}:=\sup\{\zeta_j:j\ge1,\ b_{j+1}<\tfrac98b_{k_i}\}\to0\qquad(i\to\infty).
+\]
+As $b,b^*\notin\cl{G_2}$, Lemma~\ref{lem:balanced} for $x=b$ and for $x=b^*$ and \eqref{eq:zeta2} give
+\[
+1=\Ree\Phi(b)-\Ree\Phi(b^*)\le\frac C{2\pi}\int_{G_2}|\kappa_b-\kappa_{b^*}|\,d\theta+\frac{2C}{4\pi}\cdot\frac{c\,\zeta^{(i)}}{s_c^2}.
+\]
+For $\theta\in G_2$ let $\tau(\theta)$ be the distance on $\T$ from $\theta$ to the arc $[b^*,b]$. Then $\tau(\theta)\ge id$. As $|\partial_x\kappa_x(\theta)|=\frac12\sin^{-2}((x-\theta)/2)\le\pi^2/(2\tau(\theta)^2)$ for $x\in[b^*,b]$, we get
+\[
+\int_{G_2}|\kappa_b-\kappa_{b^*}|\,d\theta\le2\int_{id}^\infty\frac{\pi^2d}{2\tau^2}\,d\tau=\frac{\pi^2}i .
+\]
+So the right side of the previous inequality tends to $0$ as $i\to\infty$, a contradiction. Hence $E\notin S_3$. This completes the proof of Theorem~\ref{thm:onesided}. \qed
+
+\subsection{Examples and a remark}
+
+We use the construction with $c=1$ and with $\zeta_j\le1$. Then $\zeta_jt_i\le1$ in \eqref{eq:steps}, so the gap between $t_{i+1}$ and $t_i$ has length $\zeta_jt_i^2/4$, and this is at least $\zeta_jt^2/4$ for all $t$ in this gap. Therefore, with $d_j=b_j-b_{j+1}$,
+\begin{equation}\label{eq:BCsum}
+\sum_{\ell\subset(b_{j+1},b_j)}|\ell|\log\frac1{|\ell|}\le2\int_0^{d_j/2}\log\frac4{\zeta_jt^2}\,dt=d_j\Big(2+\log\frac{16}{\zeta_jd_j^2}\Big),
+\end{equation}
+and similarly $\sum_{\ell\subset(b_1,1)}|\ell|\log(1/|\ell|)<\infty$. So $E$ is a Beurling--Carleson set if $\sum_jd_j\log(1/(\zeta_jd_j))<\infty$.
+
+\begin{example}\label{ex:lac}
+Let $b_k=2^{-k}$, $k\ge1$, and $\zeta_j=1$ for all $j$. Then $E$ is a countable closed set, $E_*=\{2^{-k}:k\ge1\}$ is infinite, and $E\in S_3$ by Theorem~\ref{thm:onesided}(b). As $d_j=2^{-j-1}$, $E$ is a Beurling--Carleson set. By \eqref{eq:Estar} $E$ has porosity $0$ at the infinitely many points $2^{-k}$. So the converse of Theorem~\ref{thm:finite} is false, and so is the converse of the theorem of Vymenets that was quoted in Section~\ref{ss:known}.
+\end{example}
+
+\begin{example}\label{ex:neither}
+Let $\{b_k:k\ge1\}$ consist of the numbers $2^{-i}$ and $2^{-i}(1-\frac1{8i})$, $i\ge1$, and let $\zeta_j=1/(j+1)$. Then $\sum_kb_k^{1/2}<\infty$, so $E\notin U$ by Theorem~\ref{thm:onesided}(a). As $\sup_kb_{k+1}/b_k=1$ and $\zeta_j\to0$, Section~\ref{ss:notS} shows that $E\notin S_3$. By \eqref{eq:BCsum} $E$ is a Beurling--Carleson set. So there are countable Beurling--Carleson sets outside $U\cup S_3$.
+\end{example}
+
+\begin{remark}\label{rem:twosided}
+If $0$ may be approached from both sides, no condition on $(b_k)$ is needed: for every sequence $b_k\in(0,\pi)$ that decreases strictly to $0$ there is a countable closed set $E\in U$ with $E'=\{0\}\cup\{b_k:k\ge1\}$ and $0\in E'_b$. This is a case of the theorem of Bourgain, see \cite[5.1 and p.~562]{ABGHV95}. In our notation the proof is as in Section~\ref{ss:setU} with $b_1<c<\pi$ and with the following changes. In Lemma~\ref{lem:akh} replace $[\delta,2\pi]$ by $[\delta,2\pi-\delta]$. Then $\Omega$ contains a neighbourhood of $1$, $\mathcal F$ is analytic there, and $\mathcal F(e^{ib_k})=0$, $e^{ib_k}\to1$ imply $\mathcal F=0$ by the identity theorem; the Blaschke condition does not appear. Add to $E$ all points $-b_m$ and, between $-b_m$ and $-b_{m+1}$, finitely many points such that $\dist(\theta,E)\le\zeta_m\theta^2$ there. Then replace the intervals $(0,b_m)$ and $(b_m,2\pi)$ by $(-b_m,b_m)$ and $(b_m,2\pi-b_m)$, and $s_c$ by a smaller constant.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:top}}\label{sec:top}
+
+A homeomorphism $h$ of $\T$ maps gaps of $E$ to gaps of $h(E)$, end points to end points, and limit points to limit points. So $h(E)'_b=h(E'_b)$.
+
+(i)$\Rightarrow$(ii). An uncountable closed set $E$ contains a non-empty perfect set $P$. All but countably many points of $P$ are bilateral limit points of $P$, and these are bilateral limit points of $E$. So if $E'_b$ is finite, then $E$ is countable. Then $h(E)$ is a null set, and $h(E)_*\subset h(E)'_b$ is finite by \eqref{eq:Estar}. So $h(E)\in S_3$ by Theorem~\ref{thm:finite}.
+
+(ii)$\Rightarrow$(iii). If $h(E)\in S_3$, then $|h(E)|=0$ by Lemma~\ref{lem:positive}, and $h(E)\notin U$ by Lemma~\ref{lem:reform}(d).
+
+(iii)$\Rightarrow$(i). Suppose that $E'_b$ is infinite. We look for $h$ with $h(E)\in U$.
+
+\emph{Case 1: $E$ is uncountable.} We find $h$ with $|h(E)|>0$; then $h(E)\in U$ by Lemma~\ref{lem:positive}. If $|E|>0$ take the identity. Let $|E|=0$ and let $P\subset E$ be a non-empty perfect set. After a rotation $0\in P$, so all gaps of $P$ are intervals in $(0,2\pi)$. There is a probability measure on $P$ without atoms. Let $\nu(t)$ be its mass on $[0,t]$, $0\le t\le2\pi$. Then $h(t)=t/2+\pi\nu(t)$ is an increasing homeomorphism of $[0,2\pi]$ onto itself, so it defines a homeomorphism of $\T$. The function $\nu$ is constant on each gap of $P$, so $|h(\T\setminus P)|=\frac12|\T\setminus P|=\pi$ and $|h(P)|=\pi$.
+
+\emph{Case 2: $E$ is countable.} The infinite set $E'_b$ has a limit point. After a rotation and, if necessary, the reflection $\theta\mapsto-\theta$ (both preserve $U$) there are points $y_k\in E'_b$ in $(0,2\pi)$ that decrease strictly to $0$. Then $0\in E$. Let $E_1\in U$ be the set constructed in Section~\ref{ss:setU} for $c=1$ and $b_k=(k+1)^{-2}$. By construction, $E_1\cap(b_{k+1},b_k)$ is the set of values of a strictly increasing two-sided sequence with limits $b_{k+1}$ and $b_k$, and $E_1\cap(b_1,1]$ is the set of values of a strictly decreasing sequence with limit $b_1$. Since the $y_k$ are bilateral limit points of $E$, the set $E$ contains a strictly increasing two-sided sequence in $(y_{k+1},y_k)$ with limits $y_{k+1}$ and $y_k$, for each $k$, and a strictly decreasing sequence in $(y_1,2\pi)$ with limit $y_1$. Let $E_0\subset E$ consist of $0$, the points $y_k$ and all points of these sequences. There is an increasing bijection $E_0\to E_1$ with $0\mapsto0$ and $y_k\mapsto b_k$. We extend it to an increasing bijection $h$ of $[0,2\pi]$ onto itself that is affine on the closure of each gap of $E_0$. As $h$ is monotone and onto, it is a homeomorphism, and it defines a homeomorphism of $\T$. Now $h(E)\supset E_1\in U$, so $h(E)\in U$. \qed
+
+\section{Symmetric Cantor sets: proof of Theorem~\ref{thm:cantor}}\label{sec:cantor}
+
+\subsection{Notation and proof of (a)}
+
+Let $E_j$ be the union of the $2^j$ closed arcs that remain after $j$ steps, and $L_j$ the length of each of them. So
+\[
+L_j=\tfrac12(1-\eps_j)L_{j-1}\le\tfrac12L_{j-1},\qquad|E_j|=2^jL_j=L_0P_j .
+\]
+We call these arcs the \emph{arcs of generation $j$}, and the open arcs of length $\eps_jL_{j-1}$ that are removed in step $j$ the \emph{gaps of generation $j$}. For $x\in E_j$ let $I_j(x)$ be the arc of generation $j$ that contains $x$, and for $x\in E_{j-1}$ let $\ell_j(x)$ be the gap of generation $j$ in $I_{j-1}(x)$.
+
+Let $\sum_j\eps_j^2=\infty$ and $x\in E$. For $\theta\in\ell_j(x)$ we have $|x-\theta|\le L_{j-1}$, so $\sin^{-2}((x-\theta)/2)\ge4/L_{j-1}^2$, and $\int_{\ell_j(x)}\dist(\theta,E)\,d\theta=|\ell_j(x)|^2/4=\eps_j^2L_{j-1}^2/4$. Hence $M_E(x)\ge\sum_j\eps_j^2=\infty$. So $E_*=\emptyset$, and $E\in S_3$ by Theorem~\ref{thm:finite}. This proves (a).
+
+\subsection{Proof of (b)}
+
+In this section $C$ denotes constants that depend only on $L_0$. Distances between points of the initial arc are measured along this arc; $|\sin((x-y)/2)|\ge C^{-1}|x-y|$ for such points, see \eqref{eq:sc}. Let $\Phi\in\J_E$ with $\Ree\Phi=0$ on $E$. We may assume that $|\Phi|\le1$. Let $g=\Imm\Phi$. We have to show that $\Phi=0$.
+
+Let $k$ be so large that $\eps_j\le1/8$ for $j>k$. Write $\eta=\eta_k$ and let
+\[
+q=\lceil\log_2(1/\eta)\rceil,\qquad\vartheta=\frac1{16(q+1)}.
+\]
+So $2^{-q}\le\eta$. As $\eta_k\to0$ for $k\to\infty$, we may assume that $k$ is so large that $q\ge1$ and $(q\eta)^{1/2}\le1/8$.
+
+\emph{Step 1: good points.} Let $S_k$ be the set of all $x\in E_{k+q}$ such that
+\begin{equation}\label{eq:good}
+\dist(x,\partial I_k(x))\ge\vartheta L_k\quad\text{and}\quad\dist(x,\ell_j(x))\ge\vartheta L_{j-1}\ \text{ for }k<j\le k+q .
+\end{equation}
+We have $|E_k\setminus E_{k+q}|\le|E_k|\sum_{k<j\le k+q}\eps_j\le|E_k|(q\eta)^{1/2}$. In each arc of generation $k$ the first condition fails on a set of length at most $2\vartheta L_k$, and in each arc of generation $j-1$ the second condition fails for this $j$ on a set of length at most $2\vartheta L_{j-1}$ outside the gap. Hence
+\begin{equation}\label{eq:Sk}
+|E_k\setminus S_k|\le|E_k|\big((q\eta)^{1/2}+2\vartheta(q+1)\big)\le\tfrac14|E_k|,\qquad|S_k|\ge\tfrac34L_0P_k .
+\end{equation}
+
+For $x\in S_k$ we choose a point $b=b(x)\in E$ as follows. Let $Q_0=I_{k+q}(x)$, let $Q_1$ be the left one of the two arcs of generation $k+q+1$ in $Q_0$, $Q_2$ the right one of the two arcs of the next generation in $Q_1$, $Q_3$ the left one in $Q_2$, and so on, alternately. Let $\{b\}=\bigcap_iQ_i$. We claim that with $\vartheta_1=\vartheta/24$
+\begin{equation}\label{eq:b}
+\dist(b,\partial I_k(b))\ge\vartheta_1L_k\quad\text{and}\quad\dist(b,\ell_j(b))\ge\vartheta_1L_{j-1}\ \text{ for all }j>k .
+\end{equation}
+
+First let $j>k+q$ and $j-1=k+q+i$. Let $L=|Q_i|=L_{j-1}$. Since the $\eps$'s are at most $1/8$, we have $|Q_{i+1}|\ge\frac7{16}L$ and $|Q_{i+2}|\ge(\frac7{16})^2L$. Let $i$ be even; the other case is symmetric. The gap $\ell_j(b)$ lies directly to the right of $Q_{i+1}$ and hence of $Q_{i+2}$, and $b$ lies in $Q_{i+3}$, the left part of $Q_{i+2}$. So $\dist(b,\ell_j(b))\ge|Q_{i+2}|-|Q_{i+3}|\ge\frac12|Q_{i+2}|\ge\frac1{12}L$. The left end point of $Q_i$ is the left end point of $Q_{i+1}$, and its distance from $b\in Q_{i+2}$ is at least $|Q_{i+1}|-|Q_{i+2}|\ge\frac12|Q_{i+1}|\ge\frac1{12}L$. The right end point of $Q_i$ lies to the right of $\ell_j(b)$. So
+\begin{equation}\label{eq:twelve}
+\dist(b,\ell_j(b))\ge\tfrac1{12}|Q_i|,\qquad\dist(b,\partial Q_i)\ge\tfrac1{12}|Q_i|\qquad(i\ge0).
+\end{equation}
+Now let $k<j\le k+q$. Then $\ell_j(b)=\ell_j(x)$, and $|x-b|\le L_{k+q}$. If $L_{k+q}\le\frac12\vartheta L_{j-1}$, then $\dist(b,\ell_j(b))\ge\vartheta L_{j-1}-L_{k+q}\ge\frac12\vartheta L_{j-1}$ by \eqref{eq:good}. Otherwise $\dist(b,\ell_j(b))\ge\dist(b,\partial Q_0)\ge\frac1{12}L_{k+q}\ge\frac1{24}\vartheta L_{j-1}$ by \eqref{eq:twelve}, because $\ell_j(b)$ does not meet $Q_0$. The same argument works for $\partial I_k(b)$. This proves \eqref{eq:b}.
+
+\emph{Step 2: the small gaps are invisible at $b$.} The gaps of generation larger than $k$ are the gaps of $E$ in $E_k$, and the union of the other gaps is $\T\setminus E_k$. For $y$ in the interior of $E_k$ let
+\[
+\varphi(y)=\frac1{2\pi}\int_{\T\setminus E_k}g\,\kappa_y\,d\theta .
+\]
+By \eqref{eq:b} $b$ is an interior point of $E_k$. As $\Ree\Phi(b)=0$, Lemma~\ref{lem:balanced} gives
+\begin{equation}\label{eq:phib}
+|\varphi(b)|\le\frac1{4\pi}\int_{E_k}\frac{\dist(\theta,E)}{\sin^2((b-\theta)/2)}\,d\theta\le C\sum_{i>k}\ \sum_{\ell\text{ of generation }i}\frac{|\ell|^2}{\dist(b,\ell)^2}.
+\end{equation}
+Fix $i>k$. Each arc $J$ of generation $i-1$ in $E_k$ contains exactly one gap of generation $i$. It has the length $\eps_iL_{i-1}$, and its distance from $\partial J$ is $L_i\ge\frac7{16}L_{i-1}$. For $J=I_{i-1}(b)$ its contribution to \eqref{eq:phib} is at most $\eps_i^2/\vartheta_1^2$ by \eqref{eq:b}. The $m$-th of the other arcs $J$ to the left of $I_{i-1}(b)$ has distance at least $(m-1)L_{i-1}$ from $b$, so the distance from $b$ to the gap in it is at least $(m-\frac9{16})L_{i-1}$; the same holds on the right. Together these gaps contribute at most $2\eps_i^2\sum_{m\ge1}(m-\frac9{16})^{-2}\le16\eps_i^2$. We sum over $i>k$ and get
+\begin{equation}\label{eq:step2}
+|\varphi(b)|\le C(\vartheta_1^{-2}+16)\,\eta\le C(q+1)^2\eta .
+\end{equation}
+
+\emph{Step 3: from $b$ to $x$.} The points $y$ between $x$ and $b$ have distance at least $\vartheta_1L_k$ from $\T\setminus E_k$, by \eqref{eq:good} and \eqref{eq:b}. So
+\[
+|\varphi'(y)|\le\frac1{2\pi}\int_{\T\setminus E_k}\frac{d\theta}{2\sin^2((y-\theta)/2)}\le\frac1{2\pi}\cdot2\int_{\vartheta_1L_k}^\infty\frac{\pi^2}{2s^2}\,ds=\frac\pi{2\vartheta_1L_k},
+\]
+and $|x-b|\le L_{k+q}\le2^{-q}L_k\le\eta L_k$. Hence $|\varphi(x)-\varphi(b)|\le C(q+1)\eta$. As $q\le1+\log_2(1/\eta)$, we get for all large $k$
+\begin{equation}\label{eq:phix}
+|\varphi(x)|\le C(q+1)^2\eta\le\eta^{1/2}\qquad(x\in S_k).
+\end{equation}
+
+\emph{Step 4: Jensen's inequality.} Let $g_k=g$ on $\T\setminus E_k$, $g_k=0$ on $E_k$, and $\Phi_k=iH[g_k]$. Then $\Phi_k\in H^2(\D)$ and $\int_\T|\Phi_k|^2\,d\theta\le2\int_\T g_k^2\,d\theta\le4\pi$. On the interior of $E_k$ the boundary values of $\Phi_k$ are $-\varphi$. Let $\alpha\in\D$ and $p=(1-|\alpha|)/(1+|\alpha|)$. Then $p\le P_\alpha\le1/p$ on $\T$. Jensen's inequality, \eqref{eq:phix}, the inequality $\log s\le s^2$ and \eqref{eq:Sk} give
+\begin{align*}
+\log|\Phi_k(\alpha)|&\le\frac1{2\pi}\int_\T P_\alpha\log|\Phi_k|\,d\theta\\
+&\le\frac1{2\pi}\Big(\frac{4\pi}p-p\,|S_k|\cdot\frac12\log\frac1{\eta_k}\Big)\le\frac2p-\frac{3pL_0}{16\pi}\,P_k\log\frac1{\eta_k}.
+\end{align*}
+By hypothesis the right side tends to $-\infty$ along a sequence of indices $k$, so $\Phi_k(\alpha)\to0$ along this sequence. On the other hand $\Phi=iH[g]$ (see the proof of Lemma~\ref{lem:balanced}), so
+\[
+|\Phi(\alpha)-\Phi_k(\alpha)|=\Big|\frac1{2\pi}\int_{E_k}g(\theta)\frac{e^{i\theta}+\alpha}{e^{i\theta}-\alpha}\,d\theta\Big|\le\frac{|E_k|}{\pi(1-|\alpha|)}\to0 .
+\]
+Hence $\Phi(\alpha)=0$ for all $\alpha\in\D$. By Lemma~\ref{lem:reform}(b) $E\in U$. \qed
+
+\subsection{Beurling--Carleson sets and examples}\label{ss:BC}
+
+\emph{The set $E$ is a Beurling--Carleson set if and only if $\sum_kP_k<\infty$.} The gaps of generation $j$ have total length $2^{j-1}\eps_jL_{j-1}=L_0(P_{j-1}-P_j)$, and each has length $\eps_jL_02^{-(j-1)}P_{j-1}$. So, up to a bounded term, $\sum_\ell|\ell|\log(1/|\ell|)$ is equal to $L_0$ times
+\[
+\sum_{j\ge1}(P_{j-1}-P_j)\Big((j-1)\log2+\log\frac1{P_{j-1}}+\log\frac1{\eps_j}\Big).
+\]
+The second part of this sum is at most $\int_0^1\log(1/s)\,ds=1$. In the third part, the terms with $\eps_j\ge2^{-j}$ are at most $j(P_{j-1}-P_j)\log2$, and the others are at most $j2^{-j}\log2$ if $j\ge2$, because $s\log(1/s)$ increases for $0<s<1/e$. So the whole sum is finite if and only if $\sum_j(j-1)(P_{j-1}-P_j)<\infty$. Finally $\sum_{j=1}^n(j-1)(P_{j-1}-P_j)=\sum_{j=1}^{n-1}(P_j-P_n)$, and as $n\to\infty$ this tends to $\sum_{j\ge1}P_j$ by monotone convergence.
+
+If $\sum_kP_k<\infty$, then $E\notin U$ by Carleson's theorem. This agrees with Theorem~\ref{thm:cantor}(b): if $\sum_j\eps_j^2<\infty$, then for large $k$ and $k<n\le k+1/\eta_k$ we have $\log(P_k/P_n)\le2\sum_{k<j\le n}\eps_j\le2((n-k)\eta_k)^{1/2}\le2$. So $\sum_nP_n\ge cP_k/\eta_k$ with an absolute constant $c>0$, and if $\sum_nP_n<\infty$, then $P_k\log(1/\eta_k)=O(\eta_k\log(1/\eta_k))\to0$.
+
+\begin{example}\label{ex:U}
+Let $\eps_j=1/(2(j+1)\log(j+1))$. Then $\sum_j\eps_j=\infty$, so $P_k\to0$; more precisely $\log(1/P_k)=\sum_{j\le k}\eps_j+O(1)=\frac12\log\log(k+1)+O(1)$, so $P_k\ge c(\log(k+1))^{-1/2}$ with some $c>0$. Moreover $\eta_k\le\sum_{j>k}(j+1)^{-2}\le1/(k+1)$. So $P_k\log(1/\eta_k)\ge c(\log(k+1))^{1/2}\to\infty$, and $E\in U$ by Theorem~\ref{thm:cantor}(b).
+\end{example}
+
+\begin{example}\label{ex:S3}
+Let $\eps_j=1/(2\sqrt i)$ if $j=4^i$ with $i\ge1$, and $\eps_j=2^{-j}$ for all other $j$. Then $\sum_j\eps_j^2=\infty$, so $E\in S_3$ by Theorem~\ref{thm:cantor}(a). This does not follow from the earlier results in Section~\ref{ss:known}, and also $E\notin U$ does not follow from them: $E$ is uncountable; there is $c>0$ with $P_k\ge c\exp(-c^{-1}(\log(k+1))^{1/2})$, so $\sum_kP_k=\infty$, and $E$ is not a Beurling--Carleson set; and $E$ is not porous, because it has porosity $0$ at some points. To see the last claim, let $x\in E$ be a point with an alternating address as the point $b$ in Step 1 above. By \eqref{eq:twelve} there is $j_0$ such that $\dist(x,\partial I_j(x))\ge L_j/12$ for $j\ge j_0$. Let $L_{j+1}/12\le s<L_j/12$, $j\ge j_0$. Then $\{\theta:|\theta-x|<s\}\subset I_j(x)$, and an arc in $I_j(x)\setminus E$ has length at most $L_j\max_{i>j}\eps_i$, which is at most $Cs\max_{i>j}\eps_i$.
+\end{example}
+
+\section{A correction to the literature}\label{sec:corr}
+
+Let $\pi>\beta_1>\beta_2>\cdots$ with $\beta_{n+1}\le\beta_n/2$, and let $E_1\subset\T$ consist of $1$, of the points $e^{i\beta_n}$, $n\ge1$, and, for each $n$, of a two-sided sequence between $e^{i\beta_{n+1}}$ and $e^{i\beta_n}$ that accumulates exactly at these two points. These are the sets in \cite[(3.1)--(3.4), p.~101]{Vy95a}. As printed, the Proposition on pp.~101--102 of that paper implies that $E_1\in U$ if the two-sided sequences are dense enough (condition (3.5) there; for all $\beta_n$ as above there are such sequences). On p.~102 an explicit set of this kind with $\beta_n=\pi/2^n$ is given as an example of a uniqueness set.
+
+\begin{corollary}\label{cor:vym}
+For every choice of the two-sided sequences, $E_1\in S_3$ and $E_1\notin U$.
+\end{corollary}
+
+\begin{proof}
+All points of $E_1$ lie in the closed upper half circle. We use angles. Then $E_1''=\{0\}$, and $0$ is an end point of the gap $(\beta_1,2\pi)$. By \eqref{eq:Estar} $(E_1)_*\subset\{\beta_n:n\ge1\}$. As $\beta_{n+1}\le\beta_n/2$, Theorem~\ref{thm:onesided}(b) gives $E_1\in S_3$, and $E_1\notin U$ by Lemma~\ref{lem:reform}(d).
+\end{proof}
+
+So, as printed, the Proposition on pp.~101--102 and the example on p.~102 are not correct. (A sentence on p.~108 refers to them.) The reason is that all points of $E_1$ lie on one side of the limit point $1$. In the notation of Section~\ref{ss:known}, the first display on p.~104 estimates the functions $F^{E_1}_{\beta_n}$, $n\ge j$, on the arc $\{|\theta|\le\beta_j\}$ by their values on the gaps between the points of the two-sided sequences. But the part $\{-\beta_j<\theta<0\}$ of this arc belongs to the gap $(\beta_1,2\pi)$, on which $F^{E_1}_{\beta_n}\ge1/\beta_n$ for $n\ge2$, and this is not bounded as $n\to\infty$. The same gap is left out on p.~120, where a set of this kind with $\beta_n=\pi/2^n$ is used to show that there are Beurling--Carleson sets outside $S_3$. By Corollary~\ref{cor:vym} that set is in $S_3$.
+
+\emph{What remains true.}
+\begin{enumerate}
+\item[(1)] The statement on p.~120 is true: by Example~\ref{ex:neither} there are Beurling--Carleson sets outside $S_3$, and hence null sets outside $U\cup S_3$.
+\item[(2)] The Proposition on pp.~101--102 becomes true if the complex conjugate points are added to $E_1$. The example on p.~102 satisfies (3.5), so it becomes a uniqueness set in this way.
+\item[(3)] The existence theorems that are deduced from the Proposition (Theorem~1 on p.~100, Theorem~$1'$ on p.~105, and the corollary on logarithmic potentials on p.~107) are true, with points on both sides of the limit point.
+\end{enumerate}
+We have checked (2) and (3), but here we only give the idea. Let $E$ be one of the sets in (2) or (3); it is countable. Let $\nu$ be a real measure on $\T$ with $\nu(\ell)=0$ for all gaps $\ell$ of $E$, and suppose that its conjugate function (the angular limit of the conjugate Poisson integral) has the constant value $\gamma$ on $E$. Let $\pm\delta\in E$, let $b\in E$ lie in $(-\delta,\delta)$, and let $F_b^E\le\omega$ on all gaps in $(-\delta,\delta)$. Then
+\[
+\Big|2\pi\gamma-\int_{[\delta,2\pi-\delta]}\kappa_b\,d\nu\Big|\le8\omega\|\nu\|;
+\]
+this takes the place of Lemma~\ref{lem:balanced}. For (3) one then proceeds as in Remark~\ref{rem:twosided}. For (2) one uses, as in \cite{Vy95a}, linear combinations of the functions $\kappa_{\beta_n}$ that are built from Chebyshev polynomials. This works because now (3.5) controls the gaps on both sides of $1$.
+
+The theorem of Bourgain \cite[Theorem~3]{ABGHV95} is not affected: in its proof points are added on both sides of each limit point. We have read the Russian original of \cite{Vy95a}; we have not seen the English translation.
+
+\section*{Provenance}
+
+The results of this paper were found by an AI system (Grok Bot using Grok Build). A second AI agent, which had no part in finding them, checked the complete proofs of an earlier version line by line and found no error in them. This check covered Theorems~\ref{thm:finite}--\ref{thm:cantor}, the examples of that version and the correction in Section~\ref{sec:corr}. The statements (2) and (3) in Section~\ref{sec:corr} are due to the second agent and were checked by the agent that found the other results. After the check, the condition in Theorem~\ref{thm:onesided}(b) was stated in a slightly more general form, which the proof already covered, and the description of the scope, the credits and the wording were changed. A third AI agent, which saw only the statements, proved Theorems~\ref{thm:finite}--\ref{thm:cantor} on its own. It was also asked whether a set as in Section~\ref{sec:corr} with $\beta_n=\pi/2^n$ is in $U$ for some choice of the two-sided sequences, and it proved that this is never the case.
+
+For the present paper some proofs were then replaced by simpler ones, which are in part taken from the work of the third agent: formula~\eqref{eq:conj} and Lemma~\ref{lem:balanced}, which replace the principal value integrals of the earlier version; Lemmas~\ref{lem:whit} and~\ref{lem:sel}, Proposition~\ref{prop:lower} and Corollary~\ref{cor:only}; the sets in Section~\ref{sec:c} and the arguments in Sections~\ref{ss:setU} and~\ref{ss:notS}, with Examples~\ref{ex:lac} and~\ref{ex:neither}; the uncountable case in the proof of Theorem~\ref{thm:top}; Step~2 in the proof of Theorem~\ref{thm:cantor}(b); and Section~\ref{ss:BC} with Example~\ref{ex:U}. The short arguments in Section~\ref{ss:results} (on porosity and on the set $\{0\}\cup\{1/\log(n+2)\}$) and Remark~\ref{rem:twosided} were also rewritten. The line-by-line check does not cover these passages in their present form. In other places only signs, constants and the wording were changed.
+
+The paper is unrefereed, and no human has checked it.
+
+\begin{thebibliography}{ABGHV95}
+
+\bibitem[ABGHV95]{ABGHV95} A.~Aleksandrov, J.~Bourgain, M.~Giesecke, V.~Havin, Yu.~Vymenets, \emph{Uniqueness and free interpolation for logarithmic potentials and the Cauchy problem for the Laplace equation in $\mathbb R^2$}, Geom. Funct. Anal. \textbf{5} (1995), no.~3, 529--571. \href{https://doi.org/10.1007/BF01895831}{doi:10.1007/BF01895831}.
+
+\bibitem[BBL16]{BBL16} L.~Baratchart, L.~Bourgeois, J.~Leblond, \emph{Uniqueness results for inverse Robin problems with bounded coefficient}, J. Funct. Anal. \textbf{270} (2016), no.~7, 2508--2542. \href{https://doi.org/10.1016/j.jfa.2016.01.011}{doi:10.1016/j.jfa.2016.01.011}.
+
+\bibitem[BE95]{BE95} P.~Borwein, T.~Erd\'elyi, \emph{Polynomials and polynomial inequalities}, Graduate Texts in Mathematics 161, Springer, New York, 1995.
+
+\bibitem[BW90]{BW90} J.~Bourgain, T.~Wolff, \emph{A remark on gradients of harmonic functions in dimension $\ge3$}, Colloq. Math. \textbf{60/61} (1990), no.~1, 253--260. \href{https://doi.org/10.4064/cm-60-61-1-253-260}{doi:10.4064/cm-60-61-1-253-260}.
+
+\bibitem[Ca52]{Ca52} L.~Carleson, \emph{Sets of uniqueness for functions regular in the unit circle}, Acta Math. \textbf{87} (1952), 325--345. \href{https://doi.org/10.1007/BF02392289}{doi:10.1007/BF02392289}.
+
+\bibitem[Er04]{Er04} T.~Erd\'elyi, \emph{The uniform closure of non-dense rational spaces on the unit interval}, J. Approx. Theory \textbf{131} (2004), no.~2, 149--156. \href{https://doi.org/10.1016/j.jat.2004.06.012}{doi:10.1016/j.jat.2004.06.012}.
+
+\bibitem[Mo26]{Mo26} R.~Motta, \emph{Uniqueness and non-uniqueness pairs for the fractional Laplacian}, arXiv:2604.12997v2, 11 July 2026.
+
+\bibitem[Ru91]{Ru91} W.~Rudin, \emph{Functional analysis}, 2nd ed., McGraw-Hill, New York, 1991.
+
+\bibitem[St70]{St70} E.~M.~Stein, \emph{Singular integrals and differentiability properties of functions}, Princeton Mathematical Series 30, Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem[Vy95a]{Vy95a} Yu.~Ya.~Vymenets, \emph{On sets of uniqueness for harmonic functions in the unit circle}, Zap. Nauchn. Sem. POMI \textbf{222} (1995), 78--123 (in Russian); English translation: J. Math. Sci. (New York) \textbf{87} (1997), no.~5, 3828--3858. \href{https://doi.org/10.1007/BF02355827}{doi:10.1007/BF02355827}. Page numbers refer to the Russian original.
+
+\bibitem[Vy95b]{Vy95b} Yu.~Ya.~Vymenets, \emph{On the uniqueness and free interpolation of harmonic functions in the unit disk}, Algebra i Analiz \textbf{7} (1995), no.~4, 123--156 (in Russian); English translation: St. Petersburg Math. J. \textbf{7} (1996), no.~4, 595--618. Page numbers refer to the Russian original.
+
+\end{thebibliography}
+
+\end{document}

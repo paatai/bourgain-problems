@@ -1,0 +1,27 @@
+seed 1, 300 random maps, 30884 circle comparisons
+(a) max relative error of u(0) = 4000 sqrt(delta) - s        : 0.00e+00
+(b) mean over smallest circle - u(centre), divided by the scale:
+      most negative value -5.06e-17 (quadrature error there 0.00e+00), median 6.81e-13, share above 1e-12: 0.430
+      cases with difference < -(5 * quadrature error + 1e-13): 0
+(b) mean over larger circle - mean over smaller, divided by the scale:
+      most negative value 0.00e+00 (quadrature error there 0.00e+00), median 3.66e-03, share above 1e-12: 0.978
+      cases with difference < -(5 * quadrature error + 1e-13): 0
+(c) largest int|h| / int dist(h, R_+^n)                       : 1.2292
+seed 2, 300 random maps, 30646 circle comparisons
+(a) max relative error of u(0) = 4000 sqrt(delta) - s        : 0.00e+00
+(b) mean over smallest circle - u(centre), divided by the scale:
+      most negative value -1.09e-16 (quadrature error there 0.00e+00), median 8.48e-13, share above 1e-12: 0.477
+      cases with difference < -(5 * quadrature error + 1e-13): 0
+(b) mean over larger circle - mean over smaller, divided by the scale:
+      most negative value 0.00e+00 (quadrature error there 0.00e+00), median 3.81e-03, share above 1e-12: 0.981
+      cases with difference < -(5 * quadrature error + 1e-13): 0
+(c) largest int|h| / int dist(h, R_+^n)                       : 1.2431
+seed 3, 300 random maps, 30961 circle comparisons
+(a) max relative error of u(0) = 4000 sqrt(delta) - s        : 0.00e+00
+(b) mean over smallest circle - u(centre), divided by the scale:
+      most negative value -2.03e-17 (quadrature error there 0.00e+00), median 8.32e-13, share above 1e-12: 0.467
+      cases with difference < -(5 * quadrature error + 1e-13): 0
+(b) mean over larger circle - mean over smaller, divided by the scale:
+      most negative value 0.00e+00 (quadrature error there 0.00e+00), median 4.19e-03, share above 1e-12: 0.980
+      cases with difference < -(5 * quadrature error + 1e-13): 0
+(c) largest int|h| / int dist(h, R_+^n)                       : 1.2589

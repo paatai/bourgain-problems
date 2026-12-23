@@ -1,0 +1,28 @@
+E = [ 0.8322 -0.3515 -0.249   0.4791  0.0473 -0.773 ] 
+psi^2 (rows = sites):
+ [[9.981e-01 1.100e-03 8.000e-04 0.000e+00 0.000e+00 0.000e+00]
+ [1.900e-03 6.153e-01 3.827e-01 0.000e+00 0.000e+00 0.000e+00]
+ [0.000e+00 3.821e-01 6.133e-01 4.200e-03 3.000e-04 0.000e+00]
+ [0.000e+00 1.400e-03 3.000e-03 9.823e-01 1.330e-02 0.000e+00]
+ [0.000e+00 0.000e+00 1.000e-04 1.350e-02 9.827e-01 3.700e-03]
+ [0.000e+00 0.000e+00 0.000e+00 0.000e+00 3.700e-03 9.963e-01]]
+|||K_4||| = 1.96e+03
+step j=2: 90 monomials, smallest divisor 0.0331, |||chi_j||| = 2.37e+03; |||K_4|||=1.07e+03 |||K_6|||=1.99e+04 |||K_8|||=1.27e+05
+step j=3: 380 monomials, smallest divisor 0.0331, |||chi_j||| = 2.24e+04; |||K_4|||=1.07e+03 |||K_6|||=1.34e+04 |||K_8|||=2.83e+05
+structure (a), reality, gauge invariance: True ; error in the formula for Z_4: 5.6e-17
+(b): number of terms of h_n, n = 0..5: [0, 936, 936, 936, 936, 0] ; |||h_{n,3}|||, |||h_{n,5}|||: [(1636.17, 23276.7), (1321.81, 22873.3), (548.69, 9491.5), (1238.78, 17803.6)]
+H o Phi^B - polynomial of degree <= 8, |q| = .08, .04, .02: ['5.5e-15', '5.2e-18', '1.5e-20'] orders 10.1, 8.4 (expected 10); q_n o Phi^B: ['6.0e-12', '1.2e-14', '2.7e-17']
+rho=0.001: Z_n/rho = [1.66571 1.52324 0.76273 0.0414 ], first order lam((2T-diag T)I^0)_n/rho = [1.66617 1.52233 0.7627  0.04152]
+   terms of P' of degree 0 in (y^(1/2),z), active only: 60 terms, largest coefficient 7.62e-12
+   terms of P' of degree 1 in (y^(1/2),z), active only: 96 terms, largest coefficient 1.95e-11
+   terms of P' of degree 1 in (y^(1/2),z), with a non-active variable: 192 terms, largest coefficient 1.94e-06
+   terms of P' of degree 2 in (y^(1/2),z), active only: 286 terms, largest coefficient 1.99e-08
+   terms of P' of degree 2 in (y^(1/2),z), with a non-active variable: 656 terms, largest coefficient 8.10e-06
+rho=0.0001: Z_n/rho = [1.66613 1.52242 0.7627  0.04151], first order lam((2T-diag T)I^0)_n/rho = [1.66617 1.52233 0.7627  0.04152]
+   terms of P' of degree 0 in (y^(1/2),z), active only: 60 terms, largest coefficient 7.62e-16
+   terms of P' of degree 1 in (y^(1/2),z), active only: 96 terms, largest coefficient 6.15e-15
+   terms of P' of degree 1 in (y^(1/2),z), with a non-active variable: 192 terms, largest coefficient 6.12e-08
+   terms of P' of degree 2 in (y^(1/2),z), active only: 286 terms, largest coefficient 1.99e-11
+   terms of P' of degree 2 in (y^(1/2),z), with a non-active variable: 656 terms, largest coefficient 8.08e-07
+(terms 'active only' of degree <= 2 come only from the tail i > J: they must scale like rho^4, rho^3 (deg 0, 1, 2) and not like rho)
+ALL OK

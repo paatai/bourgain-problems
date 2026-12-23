@@ -1,0 +1,17 @@
+# sums of exponentials exp(L w^j z), w = e^{2 pi i/k} (k = 3, 4, 5, 6), and exp(z^2)-type
+sum of 3 exponentials, L=10                                N=   8.53  K=    8.67 (coarser mesh     8.68)  length=  2.81  len/N=0.330  K/N= 1.017  K/(N log N)= 0.474  K/N^2=0.1192
+sum of 5 exponentials, L=10                                N=   8.36  K=   10.30 (coarser mesh    10.32)  length=  2.79  len/N=0.333  K/N= 1.233  K/(N log N)= 0.581  K/N^2=0.1475
+sum of 6 exponentials, L=10                                N=   8.31  K=   10.52 (coarser mesh    10.51)  length=  2.87  len/N=0.345  K/N= 1.266  K/(N log N)= 0.598  K/N^2=0.1523
+sum of 3 exponentials, L=20                                N=  16.00  K=   16.39 (coarser mesh    16.38)  length=  5.24  len/N=0.327  K/N= 1.024  K/(N log N)= 0.369  K/N^2=0.0640
+sum of 5 exponentials, L=20                                N=  15.97  K=   23.67 (coarser mesh    23.68)  length=  5.30  len/N=0.332  K/N= 1.483  K/(N log N)= 0.535  K/N^2=0.0929
+sum of 6 exponentials, L=20                                N=  15.93  K=   26.91 (coarser mesh    26.92)  length=  5.37  len/N=0.337  K/N= 1.689  K/(N log N)= 0.610  K/N^2=0.1060
+sum of 3 exponentials, L=40                                N=  31.00  K=   34.08 (coarser mesh    34.09)  length= 10.25  len/N=0.331  K/N= 1.099  K/(N log N)= 0.320  K/N^2=0.0355
+sum of 5 exponentials, L=40                                N=  31.00  K=   52.06 (coarser mesh    52.02)  length= 10.33  len/N=0.333  K/N= 1.679  K/(N log N)= 0.489  K/N^2=0.0542
+sum of 6 exponentials, L=40                                N=  31.00  K=   58.33 (coarser mesh    58.28)  length= 10.37  len/N=0.334  K/N= 1.882  K/(N log N)= 0.548  K/N^2=0.0607
+sum of 3 exponentials, L=80                                N=  61.00  K=   68.31 (coarser mesh    68.16)  length= 20.23  len/N=0.332  K/N= 1.120  K/(N log N)= 0.272  K/N^2=0.0184
+sum of 5 exponentials, L=80                                N=  61.00  K=  109.09 (coarser mesh   109.20)  length= 20.33  len/N=0.333  K/N= 1.788  K/(N log N)= 0.435  K/N^2=0.0293
+sum of 6 exponentials, L=80                                N=  61.00  K=  120.08 (coarser mesh   120.02)  length= 20.34  len/N=0.333  K/N= 1.969  K/(N log N)= 0.479  K/N^2=0.0323
+
+real	0m19.997s
+user	0m16.480s
+sys	0m3.097s

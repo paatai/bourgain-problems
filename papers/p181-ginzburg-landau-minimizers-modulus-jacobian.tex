@@ -1,0 +1,1463 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Ginzburg-Landau minimizers with H\textasciicircum(1/2) boundary data: bounds for the modulus and for the Jacobian},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cx}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Dbar}{\overline{\mathbb{D}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Abs}[1]{\bigl\lvert #1\bigr\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Kset}{\mathcal{K}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\dive}{div}
+
+
+
+\begin{document}
+
+\title[Ginzburg--Landau minimizers with $H^{1/2}$ boundary data]{Ginzburg--Landau minimizers with $H^{1/2}$ boundary data:\\ bounds for the modulus and for the Jacobian}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 35Q56, 35J50; Secondary 35B45, 49J40}
+\keywords{Ginzburg--Landau energy, minimizers, vortex lines, Jacobian, $H^{1/2}$ boundary data, potential term, a priori estimates}
+
+\begin{abstract}
+Let $G\subset\R^3$ be a smooth bounded domain, let $g\in H^{1/2}(\partial G;S^1)$, and let $u_\eps$ minimize the Ginzburg--Landau energy $\frac12\int_G|\nabla u|^2+\frac1{4\eps^2}\int_G(1-|u|^2)^2$ among all maps $u\in H^1(G;\R^2)$ with $u=g$ on $\partial G$. We prove that the Dirichlet integral of $|u_\eps|$, the potential term $\frac1{4\eps^2}\int_G(1-|u_\eps|^2)^2$ and the $L^1$ norm of the Jacobian of $u_\eps$ are bounded by $C_G(1+\|g\|_{H^{1/2}}^2)$ for all $0<\eps<1$. This gives positive answers to Open Problems 1 and 4 of Bourgain, Brezis and Mironescu (Publ. Math. IH\'ES 99 (2004)). Bounds of this kind were known in dimension two. For the modulus and the potential term they were also known in the interior of $G$, by a theorem of Bethuel, Orlandi and Smets. The proof has two parts. Near the boundary we compare $u_\eps$ with averaged projections and control their energy by Hardy's inequality; the constant in this step is smaller than one, and this gives a bound for the energy with the weight $1/\log(2+\dist(x,\partial G)/\eps)$. In the interior we prove that the integrals of the potential term and of the absolute value of the Jacobian of a minimizer over a ball of radius $R/2$ are at most $C/\log(R/\eps)$ times its energy in the concentric ball of radius $R$. For the potential term this removes, for minimizers, the second logarithm in an estimate of Bethuel, Orlandi and Smets for all solutions. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The questions}\label{subsec:question}
+Let $G\subset\R^3$ be a bounded domain with smooth boundary, and let $g\in H^{1/2}(\partial G;S^1)$; that is, $g\in H^{1/2}(\partial G;\R^2)$ and $|g|=1$ almost everywhere. For $0<\eps<1$, an open set $A\subset\R^3$ and a map $u\in H^1(A;\R^2)$ we write
+\begin{equation}\label{eq:energy}
+e_\eps(u)=\tfrac12|\nabla u|^2+V_\eps(u),\qquad V_\eps(u)=\frac{(1-|u|^2)^2}{4\eps^2},\qquad E_\eps(u;A)=\int_Ae_\eps(u)\,dx .
+\end{equation}
+Let $H^1_g(G;\R^2)$ be the set of all $u\in H^1(G;\R^2)$ with $u=g$ on $\partial G$. We denote by $u_\eps$ any minimizer of $E_\eps(\cdot\,;G)$ in $H^1_g(G;\R^2)$.
+
+These minimizers were studied by Bourgain, Brezis and Mironescu \cite{BBM04}, for domains such that $\Omega=\partial G$ is simply connected. They proved that the minimal energy is $\pi L_G(g)\log(1/\eps)+o(\log(1/\eps))$, where $L_G(g)$ is the length of a minimal connection of the singularities of $g$ \cite[Theorem~6]{BBM04}. They also proved that $(u_\eps)$ is relatively compact in $W^{1,p}(G)$ for $p<3/2$ and bounded in $W^{1,p}(K)$ for $p<2$ and compact $K\subset G$ \cite[Theorems~7$'$ and~8]{BBM04}. Section~10 of their paper lists four open problems (pp.~100--101; $H^1_g=H^1_g(G;\R^2)$, and $E_\eps$ is the energy above):
+
+\begin{quote}\small
+\textbf{OP 1.} --- Let $u_\eps$ be a minimizer of $E_\eps$ in $H^1_g$ with $g\in H^{1/2}(\Omega;S^1)$. Is it true that
+\[
+\int_G|u_{\eps x_i}\wedge u_{\eps x_j}|\le C\quad\forall i,j\ \text{as}\ \eps\to0\,?
+\]
+
+\textbf{OP 2.} --- Let $u_\eps$ be a minimizer of $E_\eps$ in $H^1_g$ with $g\in H^{1/2}(\Omega;S^1)$. Is it true that
+\[
+\|u_\eps\|_{W^{1,3/2}(G)}\le C\ \text{as}\ \eps\to0\,?
+\]
+Is $(u_\eps)$ relatively compact in $W^{1,3/2}$?
+
+\textbf{OP 3.} --- Assume $u_\eps:B\to\R^2$ ($B$ unit ball in $\R^3$) is smooth and satisfies
+\[
+\int_B|\nabla u_\eps|^2+\frac1{\eps^2}\int_B(|u_\eps|^2-1)^2\le C\log(1/\eps).
+\]
+Is it true that for every compact subset $K\subset B$,
+\[
+\Bigl|\int_B(u_{\eps x}\wedge u_{\eps y})\vphi\Bigr|\le C_K\|\vphi\|_{W^{1,3}}\quad\forall\vphi\in C_0^\infty(K)\,?
+\]
+
+\textbf{OP 4.} --- Let $u_\eps$ be a minimizer of $E_\eps$ in $H^1_g$ with $g\in H^{1/2}(\Omega;S^1)$. Is it true that $|u_\eps|$ is bounded in $H^1(G)$?
+\end{quote}
+
+\noindent Open Problem~3 and the first part of Open Problem~2 were solved by Bethuel, Orlandi and Smets \cite{BOS03,BOS04}; this is recorded in the note added in proof in \cite[p.~114]{BBM04}. (The open problem in the title of \cite{BOS03} is Open Problem~3, not Open Problem~1.) The second part of Open Problem~2, relative compactness in $W^{1,3/2}(G)$, is answered in another unrefereed AI-generated note of the collection to which this paper belongs (Problem P179 of the collection). In this paper we answer Open Problems~1 and~4. Both answers are positive.
+
+In dimension two both statements are known for smooth boundary data since 1994 and 1995, and the statement on the modulus is also known for all data in $H^{1/2}$. In dimension three the statement on the modulus was known in the interior of $G$. The details are in Section~\ref{subsec:known}. The passage to dimension three and to the boundary is not a formality. In dimension two, for fixed $g$, the minimizers have a bounded number of vortices, which stay away from each other and from the boundary. In dimension three the vortices are lines, a map $g\in H^{1/2}(\partial G;S^1)$ may have infinitely many singular points, and vortex lines may end on $\partial G$ or run close to it.
+
+\subsection{Results}\label{subsec:results}
+Let $w$ be the harmonic extension of $g$ to $G$. We put
+\begin{equation}\label{eq:norm}
+\|g\|^2:=\int_G|\nabla w|^2\,dx ,\qquad d(x):=\dist(x,\partial G),\qquad |Ju|:=\Bigl(\sum_{i<j}|u_{x_i}\wedge u_{x_j}|^2\Bigr)^{1/2}.
+\end{equation}
+Here $a\wedge b=a_1b_2-a_2b_1$ for $a,b\in\R^2$. By the trace theorem $\|g\|$ is equivalent to the usual seminorm of $H^{1/2}(\partial G)$.
+
+\begin{mainthm}\label{thm:A}
+Let $G\subset\R^3$ be a bounded domain with smooth boundary. There is a constant $C_G$, which depends only on $G$, such that for all $g\in H^{1/2}(\partial G;S^1)$, all $\eps\in(0,1)$ and all minimizers $u_\eps$
+\begin{equation}\label{eq:A}
+\int_G\Abs{\nabla|u_\eps|}^2dx+\int_GV_\eps(u_\eps)\,dx+\int_G|Ju_\eps|\,dx\le C_G\bigl(1+\|g\|^2\bigr).
+\end{equation}
+\end{mainthm}
+
+In particular, $|u_\eps|$ is bounded in $H^1(G)$ and the functions $u_{\eps x_i}\wedge u_{\eps x_j}$ are bounded in $L^1(G)$ as $\eps\to0$. We do not need that $\partial G$ is simply connected. The number $1$ on the right side can be omitted; see Remark~\ref{rem:homogeneous}. The proof combines a bound of $|\nabla|u_\eps||$ by the potential (Proposition~\ref{prop:modulus}) with three estimates which may be of interest in themselves. The first one holds up to the boundary.
+
+\begin{mainthm}\label{thm:B}
+Let $G$, $g$ and $u_\eps$ be as in Theorem~\ref{thm:A}. Then
+\begin{equation}\label{eq:B}
+\int_G\frac{e_\eps(u_\eps)}{\log(2+d(x)/\eps)}\,dx\le C_G\bigl(1+\|g\|^2\bigr).
+\end{equation}
+\end{mainthm}
+
+The other two are interior estimates. We say that $u\in H^1(A;\R^2)$ is a \emph{minimizer in} the bounded open set $A$ if $|u|\le1$ almost everywhere and $E_\eps(u;A)\le E_\eps(v;A)$ for all $v\in H^1(A;\R^2)$ with $v-u\in H^1_0(A;\R^2)$.
+
+\begin{mainthm}\label{thm:C}
+There is an absolute constant $C$ with the following property. If $0<\eps\le R/2$ and $u$ is a minimizer in a ball $B_R\subset\R^3$, then
+\begin{equation}\label{eq:C}
+\int_{B_{R/2}}V_\eps(u)\,dx\le C\,\frac{E_\eps(u;B_R)}{\log(R/\eps)} .
+\end{equation}
+\end{mainthm}
+
+\begin{mainthm}\label{thm:D}
+There is an absolute constant $C$ with the following property. If $0<\eps\le R/2$ and $u$ is a minimizer in a ball $B_R\subset\R^3$, then
+\begin{equation}\label{eq:D}
+\int_{B_{R/2}}(1-|u|^2)^{1/2}|\nabla u|^2\,dx+\int_{B_{R/2}}|Ju|\,dx\le C\,\frac{E_\eps(u;B_R)}{\log(R/\eps)} .
+\end{equation}
+\end{mainthm}
+
+In Theorems~\ref{thm:C} and~\ref{thm:D} there is no hypothesis on the trace of $u$ on $\partial B_R$ and none on the size of the energy. The example of a straight vortex line indicates that the order is right: its energy per unit length is about $\pi\log(R/\eps)$, while its potential energy per unit length is about $\pi/2$ and the integral of $|Ju|$ per unit length is about $\pi$. Theorem~\ref{thm:A} also controls the increments of the minimal energy.
+
+\begin{corollary}\label{cor:increment}
+Let $e_{\eps,g}=\min\{E_\eps(u;G):u\in H^1_g(G;\R^2)\}$. For $0<\eps<\eps'<1$
+\[
+0\le e_{\eps,g}-e_{\eps',g}\le2C_G\bigl(1+\|g\|^2\bigr)\log\frac{\eps'}{\eps} ,
+\]
+where $C_G$ is the constant in \eqref{eq:A}. In particular $e_{\eps,g}-e_{2\eps,g}$ is bounded for $0<\eps<1/2$.
+\end{corollary}
+
+For simply connected $\partial G$ the bound $e_{\eps,g}=O(\log(1/\eps))$ and the leading term $\pi L_G(g)\log(1/\eps)$ were known \cite[(5.4) and Theorem~6]{BBM04}. For general $\partial G$ and fixed $g$ the leading term is $\pi M\log(1/\eps)$, where $M$ is the least mass of a rectifiable one-dimensional current in $\overline G$ in a homology class determined by $g$ \cite[Corollary~5.6]{ABO05}; here $M>L_G(g)$ is possible, for instance if $G$ is a solid torus and $g$ is smooth and has degree one on the meridians. In dimension two, for fixed $g$, the minimal energy is known up to $o(1)$ \cite[Theorem~7.3(vi)]{MRV21}.
+
+\subsection{What was known}\label{subsec:known}
+\emph{Dimension two.} Let $G\subset\R^2$ be a smooth bounded simply connected domain, let $g$ be fixed and $\eps\to0$. For smooth $g:\partial G\to S^1$ Bethuel, Brezis and H\'elein \cite[Section~IX.3, p.~103]{BBH94} proved that $\int_G|\nabla|u_\eps||^2$ is bounded. (The results of \cite{BBH94} are for star-shaped $G$; Struwe removed this restriction, see \cite[pp.~229--230]{Bre94}.) For every $g\in H^{1/2}(\partial G;S^1)$ Monteil, Rodiac and Van Schaftingen \cite[Theorem~7.3(iii)]{MRV21} proved that $\int_G|\nabla|u_\eps||^2$ and the potential term are bounded; they treat Lipschitz domains and more general targets. The bound follows there from a lower bound for the energy of every map with trace $g$ \cite[Proposition~6.2]{MRV21}, whose remainder controls both integrals with a constant that depends only on the domain and the potential; for the target $S^1$ they attribute it to Sandier \cite[Theorem~2]{San98}. The remainder contains the energy of an extension of $g$ with values in the target, and this energy is not controlled by the $H^{1/2}$ norm of $g$; see the erratum of \cite{San98}. For the potential term see also Laurain and Petrides \cite[(3.2)]{LP24}. The bound of $\int_G|\det\nabla u_\eps|$ for smooth $g$ is a theorem of Comte and Mironescu \cite{CM95,CM96}. Before, Mironescu \cite{Mir94} had proved that $\int_G(1-|u_\eps|)^\alpha|\nabla u_\eps|^2$ is bounded for $\alpha>0$, for smooth $g$ and star-shaped $G$; this was Open Problem~7 of \cite{BBH94}, and Hong \cite{Hon97} treated general domains. The results for smooth $g$ are stated together in Brezis' survey \cite[p.~234 and Theorem~7]{Bre94}. Since $1-|u|\le1-|u|^2\le2(1-|u|)$, the first integral in \eqref{eq:D} is, up to a factor between $1$ and $\sqrt2$, the integral of that problem with $\alpha=\frac12$. So Theorem~\ref{thm:D} can be seen as a three-dimensional form of it.
+
+\emph{Dimension three, the modulus.} Bourgain, Brezis and Mironescu proved that $\int_G|\nabla|u_\eps||^p\to0$ for every $p<2$ \cite[(6.11)]{BBM04}. For the potential term the bound $o(\log(1/\eps))$ was known for all $g$ \cite[Corollary~5.6]{ABO05}. In the interior the answer to Open Problem~4 follows from the work of Bethuel, Orlandi and Smets \cite{BOS05}, although they do not mention the problem. They proved \cite[Theorem~1.1]{BOS05} for \emph{all} solutions of the Ginzburg--Landau equation on the unit ball
+\begin{equation}\label{eq:BOS11}
+\int_{B_{1/2}}V_\eps(u)\le C\,\frac{E}{\log(1/\eps)}\log\Bigl(2+\frac{E}{\log(1/\eps)}\Bigr),\qquad E=E_\eps(u;B_1),
+\end{equation}
+and they bounded $\int_{B_{1/2}}|\nabla|u||^2$ by the potential in $B_1$ \cite[Proposition~1.3]{BOS05}. Since the minimal energy is $O(\log(1/\eps))$ \cite[(5.4)]{BBM04}, $|u_\eps|$ is bounded in $H^1(K)$ for every compact set $K\subset G$. On closed manifolds, where there is no boundary, Stern \cite[(A.14) and (A.15)]{Ste21} states the corresponding bound for all solutions with energy $O(\log(1/\eps))$. Up to the boundary Bethuel, Orlandi and Smets obtained a bound with the weight $(1+|\log\dist(x,\partial G)|)^{-1}$ \cite[Corollary~1.4]{BOS05}. So what was open, as far as we know, is the behaviour of $|u_\eps|$ near $\partial G$. In our answer to Open Problem~4 the new parts are the estimate up to the boundary for general $g$, that is, Theorem~\ref{thm:B}, and Theorem~\ref{thm:C}, that is, \eqref{eq:BOS11} for minimizers without the second logarithm. The second logarithm matters here, because for general $g\in H^{1/2}(\partial G;S^1)$ the quotient $E/\log(1/\eps)$ is not bounded in small balls near $\partial G$, after scaling to the unit ball. After their Theorem~1.5 Bethuel, Orlandi and Smets write that ``it is tempting to believe'' that this factor can be removed ``for suitable energy ranges''. Theorem~\ref{thm:C} removes it for minimizers, for all energies. For all solutions this is not possible without a restriction on the energy \cite[p.~320]{BOS05}; see Section~\ref{subsec:minimality}. We also note that a bound along some sequence $\eps_n\to0$, which may depend on $g$, is easy up to the boundary. The comparison of the minimal energies at $\eps$ and $2\eps$, an idea of Struwe \cite{Str93}, gives $\int_GV_\eps(u_\eps)\le\frac43(e_{\eps,g}-e_{2\eps,g})$ (see Section~\ref{subsec:order}). Since $e_{\eps,g}=O(\log(1/\eps))$, the right side is bounded along a sequence, and Proposition~\ref{prop:modulus} bounds the modulus. The point is the bound for all $\eps$.
+
+\emph{Dimension three, the Jacobian.} For general maps with energy at most $M\log(1/\eps)$ the Jacobians are compact in weak norms \cite{JS02,ABO05}, but they need not be bounded in $L^1$; see \cite[p.~382]{BOS03} and the explicit example in \cite[Remark~(iv) after Theorem~1.1]{ABO05}. Bethuel, Orlandi and Smets \cite[Theorem~2.1]{BOS03}, \cite{BOS04} find, near every such map, another map with bounded Jacobians. So an answer to Open Problem~1 has to use that $u_\eps$ is a minimizer, or at least that it is a solution. Since $|Ju|\le|\nabla|u||\,|\nabla u|$, a bound for the modulus in $H^1$ gives only $\int|Ju_\eps|=O((\log(1/\eps))^{1/2})$. With the weight $1-|u|^2$ in place of $(1-|u|^2)^{1/2}$ the first integral in \eqref{eq:D} is bounded for all solutions by the right side of \eqref{eq:BOS11}; see \cite[(3.12) and p.~332]{BOS05} and, on closed manifolds, \cite[(A.15)]{Ste21}. We are not aware of an earlier bound in $L^1$ for the Jacobians of the minimizers $u_\eps$ themselves for general $g\in H^{1/2}(\partial G;S^1)$, even in the interior.
+
+\emph{Special data in dimension three.} For boundary data with finitely many singular points the asymptotics of the energy were studied by Rivi\`ere \cite{Riv96}, Lin and Rivi\`ere \cite{LR99} and Sandier \cite{San01}. Bounds of the potential up to the boundary on the set $\{|u_\eps|\le1-\beta\}$ are contained in the work of Bethuel, Brezis and Orlandi \cite[Proposition~1]{BBO01}. Chiron \cite{Chi05} proved monotonicity formulas and clearing-out results up to the boundary for the Dirichlet and the Neumann problem. Canevari, Fu and Wang \cite[Theorem~C]{CFW26} bound the potential term up to the boundary for minimizers of functionals of Ginzburg--Landau type if the vacuum manifold has a finite fundamental group, for data with finitely many singular points on strongly convex domains; this does not include $S^1$. Partial answers to Open Problems~1 and~4, for special data such as those with two singular points on strictly convex domains, are contained in earlier unrefereed AI-generated notes of the collection to which this paper belongs.
+
+As far as we know, Open Problem~1 and, up to the boundary, Open Problem~4 have not been answered before for general $g\in H^{1/2}(\partial G;S^1)$, and Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} are new. Our search was limited. We did not have access to Section~13.6 (``Complements and open problems'') of the book of Brezis and Mironescu \cite{BM21}. We did not read \cite{BBH94} except for a few lines, and quote it after \cite{Bre94,Mir94}; we quote \cite{FF60} after \cite[p.~53]{BBM04} and Theorem~2 of \cite{San98} after \cite{MRV21}; and we have seen only the abstracts or the first pages of \cite{BOS04,CM95,CM96,JS02,Mir94,Str93} and only the abstract and the erratum of \cite{San98}. We compared \cite{Ste21} with its earlier version arXiv:1612.00544, where the two bounds are (5.7) and (5.11). Of most of the other papers we have read only the parts that we quote.
+
+\subsection{Idea of the proof}\label{subsec:idea}
+The energy of $u_\eps$ is in general of order $\log(1/\eps)$. A vortex line of length $\ell$ has energy about $\pi\ell\log(1/\eps)$, but only the energy at distance about $\eps$ from the line counts for the integrals in \eqref{eq:A}. So we have to gain a factor $\log(1/\eps)$ against the energy. In a ball of radius $R$ whose double is contained in $G$ one can hope to gain $\log(R/\eps)$; this is what Theorems~\ref{thm:C} and~\ref{thm:D} say. Near $\partial G$ the gain is only $\log(2+d(x)/\eps)$, and it would not be enough to know that the total energy is $O(\log(1/\eps))$: a priori a large part of the energy could sit close to $\partial G$. Theorem~\ref{thm:B} excludes this. The three theorems give Theorem~\ref{thm:A} by a covering of $G$ by balls whose radii are comparable to the distance to $\partial G$.
+
+\emph{Theorem~\ref{thm:B}.} Let $S_h=\{d=h\}$. By the stress-energy tensor the normal and the tangential half of the energy on $S_h$ agree up to a multiple of the total energy. In the layer $\{0<d<h\}$ we compare $u=u_\eps$ with the following map. Let $v_0$ be a map with trace $g$ which satisfies \eqref{eq:B}; such a map is easy to construct. On $S_h$ we look at the quotient $U=u\bar v_0$. We join the values $1$ (on $\partial G$) and $U(y,h)$ (on $S_h$) by a straight segment in the closed unit disc, and we project this segment to the circle from a point $a$ that is chosen at random. This is the averaging device of Federer and Fleming \cite{FF60}, in the form used by Hardt, Kinderlehrer and Lin \cite{HKL86,HKL88} for maps into spheres. If the density of $a$ is concentrated near the circle and vanishes near the point $1$, then the mean energy of this competitor is $\log(h/\eps)$ times
+\[
+\frac1h\int_{S_h}F(\arg U)^2+h\int_{S_h}\frac{F(\arg U)^2}{4\sin^2(\frac12\arg U)}|\nabla_\tau U|^2 ,
+\]
+up to smaller terms, where the function $F$ on $[0,2\pi]$ can be chosen, subject to $\int F^2=\pi$. We divide by $h\log(h/\eps)$ and integrate in $h$. Hardy's inequality bounds the first term by the normal half of the energy, and the second term is bounded by the tangential half. For $F(\vphi)\approx\alpha\min(\vphi,2\pi-\vphi)$ the sum of the constants is
+\[
+\frac6{\pi^2}+\frac38=0.98\ldots<1 .
+\]
+The energy $X(h)$ of $u$ in $\{0<d<h\}$ therefore satisfies a differential inequality, which says that $X(h)$ grows at least like $(\log(h/\eps))^\gamma$ with some $\gamma>1$ until it is of the size of the energy of $v_0$. Since the total energy is $O(\log(1/\eps))$, this gives \eqref{eq:B}.
+
+\emph{Theorem~\ref{thm:C}.} By the arguments of \cite{BOS05} (monotonicity and clearing-out) the potential in a small ball around a vortex line is bounded by $1/\log(1/\eps)$ times the energy in this ball times the number $N$ of vortex lines which are near this ball. For general solutions $N$ can be large; this causes the logarithm in \eqref{eq:BOS11}. For minimizers we show that $N$ is bounded in the mean (Proposition~\ref{prop:repulsion}): $N$ vortex lines which stay together have, outside of a thin tube, energy $N^2$ and not only $N$ per unit length and unit of logarithmic scale, so they repel each other. The proof uses that the energy of a minimizer in a ball is bounded by its trace on the sphere, which makes a maximal function argument possible, and an inequality of Muckenhoupt and Wheeden \cite{MW74,Ada86} for the energy measure.
+
+\emph{Theorem~\ref{thm:D}.} Let $\zeta=1-|u|^2$. The Jacobian is controlled by $\zeta^{1/2}|\nabla u|^2$: there is a pointwise inequality, and the equation gives an identity for the remaining term. At distance $2^i\eps$ from the vorticity set $\zeta^{1/2}$ is of order $2^{-i}$ up to powers of $i$, and the energy in a ball of radius $2^i\eps$ is at most $Ci^2\,2^i\eps$; here minimality is used again. So the claim follows if the number of balls of radius $2^i\eps$ needed to cover the vorticity set decreases at least like $2^{-ci}$, with some $c>0$, in comparison with the number of balls of radius $\eps$. This is true because the vorticity set of a minimizer is not isolated at any scale (Lemma~\ref{lem:notisolated}): in dimension three a sphere that does not meet it carries a single-valued phase, and then the energy inside is bounded without a logarithm. A bound of this kind also follows from an estimate of Bethuel, Brezis and Orlandi \cite[Theorem~3]{BBO01} for all solutions, if one combines it with the bound $Ci^2\,2^i\eps$ for minimizers; see Remark~\ref{rem:moredense}.
+
+The modulus is bounded by the potential (Section~\ref{sec:modulus}); this holds for all solutions. So the answer to Open Problem~4 uses Theorems~\ref{thm:B} and~\ref{thm:C}, and the answer to Open Problem~1 uses Theorems~\ref{thm:B} and~\ref{thm:D}. The proof of Theorem~\ref{thm:D} uses Theorem~\ref{thm:C}.
+
+\subsection{Plan}
+Section~\ref{sec:tools} contains the notation and the results that we quote. In Section~\ref{sec:modulus} we bound the modulus by the potential. Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} are proved in Sections~\ref{sec:boundary}, \ref{sec:potential} and~\ref{sec:jacobian}, and Theorem~\ref{thm:A} and Corollary~\ref{cor:increment} in Section~\ref{sec:conclusion}. Section~\ref{sec:remarks} contains remarks on the order of the bounds, on the role of minimality, and on open questions.
+
+\section{Notation and tools}\label{sec:tools}
+
+\subsection{Notation}
+$B_r(x)$ is the open ball in $\R^3$, and $B_r=B_r(0)$. We identify $\R^2$ with $\Cx$, and $\D$ is the open unit disc. The surface measure of a surface is denoted by $dS$, and $\nabla_\tau$ is the tangential gradient on a surface; which surface is meant will be clear from the context. For $0<\eps<1$ we always write
+\[
+k:=\log\frac1\eps ,\qquad\zeta:=1-|u|^2 .
+\]
+$C$ and $c$ denote positive constants, which may change from line to line. In this section and in Sections~\ref{sec:potential} and~\ref{sec:jacobian} they are absolute. In Sections~\ref{sec:modulus}, \ref{sec:boundary} and~\ref{sec:conclusion} they may depend on $G$. Constants with a number as index, such as $C_1$, keep their values. For $|b|\le1$ we have $1-|b|\le1-|b|^2$, and hence
+\begin{equation}\label{eq:modV}
+(1-|b|)^2\le(1-|b|^2)^2=4\eps^2V_\eps(b).
+\end{equation}
+
+\subsection{Minimizers}\label{subsec:minimizers}
+We collect some standard facts.
+
+(i) A minimizer $u_\eps$ of $E_\eps(\cdot\,;G)$ in $H^1_g(G;\R^2)$ exists by the direct method. It satisfies $|u_\eps|\le1$ almost everywhere: otherwise the map $u_\eps/\max(1,|u_\eps|)$ would have the same trace and a smaller energy. So $u_\eps$ is a minimizer in $G$ in the sense of Section~\ref{subsec:results}.
+
+(ii) If $u$ is a minimizer in $A$ and $A'\subset A$ is open, then $u$ is a minimizer in $A'$. To see this, extend a competitor on $A'$ by $u$.
+
+(iii) A minimizer $u$ in $A$ is a weak solution of
+\begin{equation}\label{eq:GL}
+-\Delta u=\eps^{-2}(1-|u|^2)u\qquad\text{in }A .
+\end{equation}
+The right side is bounded. By elliptic regularity $u$ is smooth in $A$.
+
+(iv) If $|u|\le1$ solves \eqref{eq:GL} in $A$ and $B_\eps(x)\subset A$, then $|\nabla u(x)|\le C/\eps$. Indeed, the map $y\mapsto u(x+\eps y)$ and its Laplacian are bounded by $1$ in $B_1$, and we use the interior gradient estimate for Poisson's equation \cite[Theorem~3.9]{GT01}.
+
+(v) \emph{Scaling.} Let $u$ be a minimizer in $B_R$ for $E_\eps$ and let $\tilde u(y)=u(Ry)$. Then $\tilde u$ is a minimizer in $B_1$ for $E_{\eps/R}$, and
+\[
+E_{\eps/R}(\tilde u;B_r)=R^{-1}E_\eps(u;B_{rR})\qquad(0<r\le1).
+\]
+The integrals of $V_\eps(u)$, of $(1-|u|^2)^{1/2}|\nabla u|^2$ and of $|Ju|$ have the same factor $R^{-1}$. Therefore it is enough to prove Theorems~\ref{thm:C} and~\ref{thm:D} for $R=1$.
+
+\subsection{Solutions}\label{subsec:solutions}
+Let $|u|\le1$ be a solution of \eqref{eq:GL} in an open set $A\subset\R^3$. The stress-energy tensor
+\begin{equation}\label{eq:T}
+T_{ij}=e_\eps(u)\delta_{ij}-\partial_iu\cdot\partial_ju
+\end{equation}
+is divergence free:
+\[
+\sum_i\partial_iT_{ij}=\partial_jV_\eps(u)-\Delta u\cdot\partial_ju=-\eps^{-2}(1-|u|^2)u\cdot\partial_ju+\eps^{-2}(1-|u|^2)u\cdot\partial_ju=0 .
+\]
+For $B_r(x)\subset A$ we put
+\begin{equation}\label{eq:Theta}
+\Theta(x,r):=\frac1rE_\eps(u;B_r(x)).
+\end{equation}
+
+\begin{lemma}[Monotonicity; {\cite[Proposition~2.5]{BOS05}}]\label{lem:monotone}
+If $B_{R}(x)\subset A$, then for $0<r<R$
+\[
+\frac{\partial}{\partial r}\Theta(x,r)=\frac1r\int_{\partial B_r(x)}|\partial_\nu u|^2dS+\frac2{r^2}\int_{B_r(x)}V_\eps(u)\,dy\ge0 .
+\]
+Consequently, for $0<r<r'<R$,
+\begin{equation}\label{eq:monotone}
+2\Bigl(\frac1r-\frac1{r'}\Bigr)\int_{B_r(x)}V_\eps(u)\,dy\le\Theta(x,r')-\Theta(x,r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $x=0$. Since $\dive T=0$, the divergence theorem for the field $\sum_jT_{ij}y_j$ gives
+\[
+\int_{B_r}\bigl(3e_\eps(u)-|\nabla u|^2\bigr)dy=r\int_{\partial B_r}\bigl(e_\eps(u)-|\partial_\nu u|^2\bigr)dS .
+\]
+The left side is $E_\eps(u;B_r)+2\int_{B_r}V_\eps(u)$. Since $\frac{\partial}{\partial r}E_\eps(u;B_r)=\int_{\partial B_r}e_\eps(u)dS$, the formula for the derivative follows. We integrate it from $r$ to $r'$ and use that $\int_{B_t}V_\eps(u)\ge\int_{B_r}V_\eps(u)$ for $t\ge r$.
+\end{proof}
+
+Earlier versions of this formula are in \cite{Riv96,LR99}. The following results are taken from \cite{BOS05}; we state them for dimension three. The set $\{|u|\le1-\sigma_0\}$ is called the vorticity set. Part (a) is known as clearing-out or $\eta$-compactness. For minimizers it goes back to Rivi\`ere \cite[Lemma~3.1]{Riv96}, and for all solutions in dimension three to Lin and Rivi\`ere \cite[Theorem~I.1]{LR01}. A proof for all solutions in every dimension is given in \cite[Theorem~2, p.~445]{BBO01}; in \cite{BOS05} the result is only quoted. Part (b) is proved in the appendix of \cite{BOS05}.\footnote{Some misprints in \cite{BOS05} are corrected in \cite[footnotes~2 and~3]{PS23}. The most important one is in (A.21); it changes the exponent in (A.23), but not the statement of part (b).}
+
+\begin{theorem}[Bethuel, Orlandi and Smets]\label{thm:BOS}
+There are absolute constants $0<\sigma_0\le\frac12$, $\gamma_0>0$, $\eta_0>0$ and $C$ with the following properties. Let $0<\eps<1$, let $A\subset\R^3$ be a smooth bounded domain, let $|u|\le1$ be a solution of \eqref{eq:GL} in $A$ with finite energy, and let $r\ge\eps$ and $B_r(x)\subset A$.
+
+\textup{(a)} \cite[Theorem~2.7]{BOS05} If $|u|\le1-\sigma_0$ at some point of $B_{r/2}(x)$, then $\Theta(x,r)\ge\eta_0\log(r/\eps)$.
+
+\textup{(b)} \cite[Proposition~2.3]{BOS05} If $|u|>1-\sigma_0$ in $B_r(x)$, $\dist(x,\partial A)>\sqrt\eps$ and $\Theta(x,r)\le(r/\eps)^{\gamma_0}$, then
+\[
+\sup_{B_{r/2}(x)}V_\eps(u)\le C\,\frac{\eps^2}{r^4}\bigl(1+\Theta(x,r)\bigr)^2 .
+\]
+\end{theorem}
+
+\subsection{Averaged projections}\label{subsec:projections}
+For $|a|\le\frac14$ and $\xi\in\Dbar\setminus\{a\}$ let $\pi_a(\xi)\in S^1$ be the point in which the ray from $a$ through $\xi$ leaves $\D$. Then $\pi_a(\xi)=\xi$ for $\xi\in S^1$, and $|D\pi_a(\xi)|\le C/|\xi-a|$. For $0<\kappa\le\frac18$ let
+\begin{equation}\label{eq:pia}
+\pi_a^\kappa(\xi)=\min\Bigl(1,\frac{|\xi-a|}\kappa\Bigr)\pi_a(\xi)\quad(\xi\ne a),\qquad\pi_a^\kappa(a)=0 .
+\end{equation}
+The map $(\xi,\kappa)\mapsto\pi_a^\kappa(\xi)$ is locally Lipschitz on $\Dbar\times(0,\frac18]$. We put $P_a:=\pi_a^{1/8}$. This is a Lipschitz map of $\Dbar$ into itself with an absolute Lipschitz constant, and it is the identity on $S^1$. Comparing $\xi\neq0$ with $\xi/|\xi|$ we get
+\begin{equation}\label{eq:Pa}
+|P_a(\xi)-\xi|\le C(1-|\xi|)\qquad(\xi\in\Dbar).
+\end{equation}
+To choose the centre $a$ of the projection by averaging is an idea of Federer and Fleming \cite{FF60}; for maps into spheres it was used by Hardt, Kinderlehrer and Lin \cite[Lemma~2.3]{HKL86}, \cite[Lemma~A.1]{HKL88}, and for boundary data in $H^{1/2}$ in \cite[Section~5]{BBM04}. In the next lemma the core size $\kappa$ is adapted to the distance to the boundary.
+
+\begin{lemma}\label{lem:average}
+Let $A\subset\R^3$ be open, let $W:A\to\Dbar$ be smooth, let $\delta:A\to(0,\infty)$ be Lipschitz with constant $1$, and let $0<\eps<1$ and $\kappa(x)=\min(\frac18,\eps/\delta(x))$. For $|a|<\frac14$ put $W_a(x)=\pi_a^{\kappa(x)}(W(x))$. Then $W_a$ is locally Lipschitz in $A$, $|W_a|\le1$, and $W_a=P_a(W)$ on $\{\delta<8\eps\}$. For almost every $x\in A$ the mean value over the disc $\{|a|<\frac14\}$ satisfies
+\begin{equation}\label{eq:average}
+\frac{16}\pi\int_{|a|<1/4}e_\eps(W_a)(x)\,da\le C|\nabla W|^2+C\,\one_{\{|W|<1/2\}}\Bigl(|\nabla W|^2\log\Bigl(2+\frac\delta\eps\Bigr)+\min\Bigl(\frac1{\eps^2},\frac1{\delta^2}\Bigr)\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Only \eqref{eq:average} needs a proof. If $|W(x)-a|>\kappa(x)$, then $W_a=\pi_a(W)$ near $x$ and
+\begin{equation}\label{eq:outside}
+e_\eps(W_a)=\tfrac12|\nabla(\pi_a(W))|^2\le C\,\frac{|\nabla W|^2}{|W-a|^2}.
+\end{equation}
+If $|W(x)|\ge\frac12$, then $|W(x)-a|\ge\frac14>\kappa(x)$ for all $a$, and \eqref{eq:average} follows. Let $|W(x)|<\frac12$. The integral of $|W-a|^{-2}$ over all $a$ with $\kappa<|W-a|<2$ is $2\pi\log(2/\kappa)$. Since $2/\kappa=\max(16,2\delta/\eps)$, it is at most $C\log(2+\delta/\eps)$. So the contribution of these $a$ is as claimed. For $|W-a|<\kappa$ we have
+\[
+|\nabla W_a|\le C\,\frac{|\nabla W|}\kappa+\frac{|\nabla\kappa|}\kappa,\qquad V_\eps(W_a)\le\frac1{4\eps^2} .
+\]
+Here $|\nabla\kappa|\le\kappa/\delta$ almost everywhere on $\{\delta>8\eps\}$ and $\nabla\kappa=0$ almost everywhere on $\{\delta\le8\eps\}$. The set of these $a$ has measure at most $\pi\kappa^2$. So their contribution is at most
+\[
+C|\nabla W|^2+C\,\frac{\kappa^2}{\delta^2}\one_{\{\delta>8\eps\}}+C\,\frac{\kappa^2}{\eps^2}\le C|\nabla W|^2+C\min\Bigl(\frac1{\eps^2},\frac1{\delta^2}\Bigr).\qedhere
+\]
+\end{proof}
+
+\subsection{Three classical tools}\label{subsec:classical}
+\emph{Hardy's inequality.} Let $\phi:[0,h]\to\R^m$ be continuous and locally absolutely continuous on $(0,h]$ with $\phi(0)=0$ and $\phi'\in L^2(0,h)$. Then
+\begin{equation}\label{eq:Hardy}
+\int_0^h\frac{|\phi|^2}{z^2}\,dz\le4\int_0^h|\phi'|^2dz .
+\end{equation}
+Indeed, $|\phi(z)|^2\le z\int_0^z|\phi'|^2$, so $|\phi(z)|^2/z\to0$ as $z\to0$. For $0<t<h$ an integration by parts gives
+\[
+I_t:=\int_t^h\frac{|\phi|^2}{z^2}dz\le\frac{|\phi(t)|^2}t+2\int_t^h\frac{|\phi||\phi'|}zdz\le\frac{|\phi(t)|^2}t+2I_t^{1/2}\Bigl(\int_0^h|\phi'|^2\Bigr)^{1/2} ,
+\]
+and we let $t\to0$.
+
+\emph{The maximal theorem.} For $f\in L^1_{\rm loc}(\R^3)$ let $\mathcal Mf(x)$ be the supremum over $s>0$ of the mean values of $|f|$ over the balls $B_s(x)$. For $1<q<\infty$ there is a constant $C_q$ with
+\begin{equation}\label{eq:maximal}
+\|\mathcal Mf\|_{L^q(\R^3)}\le C_q\|f\|_{L^q(\R^3)}
+\end{equation}
+\cite[Chapter~I, Theorem~1]{Ste70}. We use it only for $q=\frac43$.
+
+\emph{A covering lemma.} Let $S\subset\R^3$ be bounded, and for each $x\in S$ let a radius $r(x)$ be given that belongs to a fixed finite set of positive numbers. Then there are finitely many $x_1,\dots,x_L\in S$ such that the balls $B_{r(x_l)}(x_l)$ are disjoint and
+\begin{equation}\label{eq:Vitali}
+S\subset\bigcup_{l=1}^LB_{2r(x_l)}(x_l).
+\end{equation}
+We go through the finitely many radii, beginning with the largest, and choose for each of them as many balls as possible which are disjoint from each other and from all balls chosen before. For every $x\in S$ the ball $B_{r(x)}(x)$ meets one of the chosen balls with radius $r(x_l)\ge r(x)$, and then $|x-x_l|<r(x)+r(x_l)\le2r(x_l)$.
+
+\section{The modulus is controlled by the potential}\label{sec:modulus}
+
+The results of this section hold for all solutions, not only for minimizers. As in \eqref{eq:norm}, $w$ is the harmonic extension of $g$ and $\|g\|^2=\int_G|\nabla w|^2$.
+
+\begin{proposition}\label{prop:modulus}
+Let $G\subset\R^3$ be a bounded domain with $C^2$ boundary, $g\in H^{1/2}(\partial G;S^1)$, $0<\eps<1$, and let $u\in H^1_g(G;\R^2)$ be a weak solution of \eqref{eq:GL} with $|u|\le1$. Let $\zeta=1-|u|^2$. Then
+\begin{gather}
+\frac12\int_G|\nabla\zeta|^2+\frac1{\eps^2}\int_G|u|^2\zeta^2=\int_G\zeta|\nabla u|^2 ,\label{eq:zetaid}\\
+\int_G\Abs{\nabla|u|}^2\le\frac32\int_G\zeta|\nabla u|^2 ,\label{eq:modzeta}\\
+\int_G\Abs{\nabla|u|}^2\le3\|g\|^2+C_G\int_GV_\eps(u) ,\label{eq:modV2}
+\end{gather}
+where $C_G$ depends only on $G$.
+\end{proposition}
+
+We need a Gagliardo--Nirenberg inequality for functions with zero trace.
+
+\begin{lemma}\label{lem:GN}
+Let $G\subset\R^3$ be a bounded domain with $C^2$ boundary, and let $v\in H^2(G;\R^2)\cap H^1_0(G;\R^2)$. Then
+\[
+\|\nabla v\|_{L^4(G)}^2\le(2+\sqrt3)\,\|v\|_{L^\infty(G)}\|D^2v\|_{L^2(G)} .
+\]
+\end{lemma}
+
+\begin{proof}
+By Sobolev's inequality $v$ is bounded and $\nabla v\in L^6(G)$. So the fields $F^m=|\nabla v|^2\nabla v^m$, $m=1,2$, belong to $W^{1,6/5}(G)$, with $\dive F^m=|\nabla v|^2\Delta v^m+\nabla(|\nabla v|^2)\cdot\nabla v^m$. Since $v^m\in W^{1,6}_0(G)$ and $F^m,\dive F^m\in L^{6/5}(G)$, we can approximate $v^m$ in $W^{1,6}(G)$ by functions in $C_c^\infty(G)$ and get
+\[
+\int_G|\nabla v|^4=\sum_m\int_GF^m\cdot\nabla v^m=-\sum_m\int_Gv^m\dive F^m .
+\]
+Now $|\nabla(|\nabla v|^2)|\le2|\nabla v||D^2v|$ and $|\Delta v|\le\sqrt3\,|D^2v|$. Hence
+\[
+\int_G|\nabla v|^4\le(2+\sqrt3)\|v\|_{L^\infty}\int_G|\nabla v|^2|D^2v|\le(2+\sqrt3)\|v\|_{L^\infty}\|\nabla v\|_{L^4}^2\|D^2v\|_{L^2} .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:modulus}]
+Since $u\in H^1\cap L^\infty$ and $|g|=1$, we have $\zeta\in H^1_0(G)$, $0\le\zeta\le1$ and $\nabla\zeta=-2\sum_mu^m\nabla u^m$. We test \eqref{eq:GL} with $\zeta u\in H^1_0(G;\R^2)$:
+\[
+\int_G\zeta|\nabla u|^2-\frac12\int_G|\nabla\zeta|^2=\frac1{\eps^2}\int_G\zeta^2|u|^2 .
+\]
+This is \eqref{eq:zetaid}. Next, $|\nabla\zeta|=2|u|\,|\nabla|u||$ and $1=|u|^2+\zeta$, so
+\[
+\Abs{\nabla|u|}^2=\tfrac14|\nabla\zeta|^2+\zeta\Abs{\nabla|u|}^2\le\tfrac14|\nabla\zeta|^2+\zeta|\nabla u|^2 .
+\]
+With \eqref{eq:zetaid} we get \eqref{eq:modzeta}.
+
+Let $v=u-w\in H^1_0(G;\R^2)$. By the maximum principle $|w|\le1$, so $|v|\le2$. Moreover $-\Delta v=\eps^{-2}\zeta u$, and by \eqref{eq:modV}
+\[
+\|\Delta v\|_{L^2}\le\eps^{-2}\|\zeta\|_{L^2}=2\eps^{-1}\Bigl(\int_GV_\eps(u)\Bigr)^{1/2}.
+\]
+By the $L^2$ theory of the Dirichlet problem \cite[Theorem~8.12]{GT01} and Poincar\'e's inequality, $v\in H^2(G;\R^2)$ and $\|D^2v\|_{L^2}\le C_0\|\Delta v\|_{L^2}$, where $C_0$ depends only on $G$. Since $4(2+\sqrt3)<15$, Lemma~\ref{lem:GN} gives
+\[
+\|\nabla v\|_{L^4}^2\le15\,C_0\,\eps^{-1}\Bigl(\int_GV_\eps(u)\Bigr)^{1/2} .
+\]
+Since $\|\zeta\|_{L^2}=2\eps(\int_GV_\eps(u))^{1/2}$, the powers of $\eps$ cancel in
+\[
+\int_G\zeta|\nabla v|^2\le\|\zeta\|_{L^2}\|\nabla v\|_{L^4}^2\le30\,C_0\int_GV_\eps(u).
+\]
+Finally $\int_G\zeta|\nabla u|^2\le2\int_G\zeta|\nabla w|^2+2\int_G\zeta|\nabla v|^2\le2\|g\|^2+60\,C_0\int_GV_\eps(u)$, and \eqref{eq:modzeta} gives \eqref{eq:modV2} with $C_G=90\,C_0$.
+\end{proof}
+
+\section{The energy near the boundary: proof of Theorem~\ref{thm:B}}\label{sec:boundary}
+
+In this section $u=u_\eps$ is a minimizer as in Theorem~\ref{thm:B}, $w$ is the harmonic extension of $g$, and
+\[
+E:=E_\eps(u;G),\qquad K:=1+\|g\|^2,\qquad k=\log\frac1\eps .
+\]
+The constants $C$ depend only on $G$. It is enough to prove \eqref{eq:B} for $0<\eps\le\eps_G$, where $\eps_G>0$ depends only on $G$; see the end of the section. The proof has six steps. Its estimates are pointwise in the variable $y\in\partial G$ and one-dimensional in the distance $z=d(x)$ to the boundary.
+
+\subsection{Coordinates near the boundary}\label{subsec:coordinates}
+We fix $h_0=h_0(G)\in(0,1]$ such that $d$ is smooth on $\{x\in\overline G:d(x)\le h_0\}$ and $(y,z)\mapsto y+z\nu(y)$ is a diffeomorphism of $\partial G\times[0,h_0]$ onto this set; here $\nu(y)$ is the inner unit normal at $y\in\partial G$. The point with the coordinates $(y,z)$ has $d=z$. We write $f(y,z)$ for the value of a function $f$ at this point, and we put $\nu=\nabla d$, $\partial_\nu=\partial_z$,
+\[
+S_h=\{d=h\},\qquad G_h=\{0<d<h\}\qquad(0<h\le h_0),
+\]
+and $\nabla_\tau$ is the tangential gradient on the surfaces $S_h$. So $|\nabla f|^2=|\partial_\nu f|^2+|\nabla_\tau f|^2$. We have $dx=\omega(y,z)\,dS(y)\,dz$ with a smooth function $\omega>0$, $\omega(\cdot,0)=1$, and $\omega(y,z)dS(y)$ is the surface measure of $S_z$. For $z,z'\in[0,h_0]$
+\begin{equation}\label{eq:metric}
+\omega(y,z)\le(1+C|z-z'|)\,\omega(y,z'),\qquad|\nabla_\tau f|(y,z)\le(1+C|z-z'|)\,|\nabla_\tau f|(y,z')
+\end{equation}
+for every function $f$ that depends only on $y$.
+
+\subsection{Step 1: the two halves of the energy}\label{subsec:halves}
+This step uses a form of the Pohozaev identity, with the vector field $\nabla d$. For $0<h<h_0$ let $X(h):=E_\eps(u;G_h)$. Then $X'(h)=\int_{S_h}e_\eps(u)\,dS$. We claim that
+\begin{equation}\label{eq:halves}
+\int_{S_h}|\partial_\nu u|^2dS\le X'(h)+CE,\qquad\int_{S_h}|\nabla_\tau u|^2dS\le X'(h)+CE .
+\end{equation}
+
+Let $T_{ij}$ be the stress-energy tensor \eqref{eq:T} and
+\[
+\mathcal T(h):=\int_{S_h}\sum_{i,j}T_{ij}\nu_i\nu_j\,dS=\int_{S_h}\bigl(\tfrac12|\nabla_\tau u|^2-\tfrac12|\partial_\nu u|^2+V_\eps(u)\bigr)dS .
+\]
+For $0<h<h'<h_0$ the divergence theorem in $\{h<d<h'\}$ gives
+\[
+\mathcal T(h')-\mathcal T(h)=\int_{\{h<d<h'\}}\sum_{i,j}T_{ij}\,\partial_i\nu_j\,dx .
+\]
+Since $|T_{ij}|\le3e_\eps(u)$ and the derivatives of $\nu$ are bounded, $|\mathcal T(h')-\mathcal T(h)|\le CE$. There is $h'\in(\frac12h_0,h_0)$ with $\int_{S_{h'}}e_\eps(u)dS\le2E/h_0$, and for this $h'$ we have $|\mathcal T(h')|\le2E/h_0$. So $|\mathcal T(h)|\le CE$ for all $h\in(0,h_0)$. Now \eqref{eq:halves} follows from
+\[
+\int_{S_h}|\partial_\nu u|^2dS=X'(h)-\mathcal T(h),\qquad\int_{S_h}\bigl(|\nabla_\tau u|^2+2V_\eps(u)\bigr)dS=X'(h)+\mathcal T(h).
+\]
+
+\subsection{Step 2: a comparison map with the trace \texorpdfstring{$g$}{g}}\label{subsec:v0}
+
+\begin{lemma}\label{lem:smallw}
+$\displaystyle\int_{\{|w|<1/2\}}\frac{dx}{d(x)^2}\le CK$.
+\end{lemma}
+
+\begin{proof}
+On $\{d\ge h_0\}$ the integrand is bounded. For almost every $y\in\partial G$ the function $z\mapsto w(y,z)$ is locally absolutely continuous on $(0,h_0]$, has the limit $g(y)$ as $z\to0$, and $\int_0^{h_0}|\partial_zw|^2dz<\infty$. For such $y$ let $r(y)$ be the infimum of all $z\in(0,h_0)$ with $|w(y,z)|<\frac12$, if such $z$ exist. Then
+\[
+\frac12\le\int_0^{r(y)}|\partial_zw|\,dz\le r(y)^{1/2}\Bigl(\int_0^{h_0}|\partial_zw|^2dz\Bigr)^{1/2} ,
+\]
+and so
+\[
+\int_0^{h_0}\one_{\{|w(y,z)|<1/2\}}\frac{dz}{z^2}\le\frac1{r(y)}\le4\int_0^{h_0}|\partial_zw|^2dz .
+\]
+We integrate over $y$.
+\end{proof}
+
+We apply Lemma~\ref{lem:average} with $A=G$, $W=w$ and $\delta=d$. It gives maps $w_a$, $|a|<\frac14$, and we divide \eqref{eq:average} by $\log(2+d/\eps)\ge\log2$ and integrate over $G$. By Lemma~\ref{lem:smallw} the mean value over $a$ of $\int_Ge_\eps(w_a)/\log(2+d/\eps)\,dx$ is at most $CK$. We fix a number $a$ for which this integral is at most its mean value, and we put $v_0:=w_a$. Then $v_0$ is locally Lipschitz in $G$, $|v_0|\le1$, and
+\begin{equation}\label{eq:v0}
+\int_G\frac{e_\eps(v_0)}{\log(2+d/\eps)}\,dx\le CK .
+\end{equation}
+In particular $v_0\in H^1(G;\R^2)$. The estimate \eqref{eq:v0} says that the energy of $v_0$ is well distributed over the distances to $\partial G$. In $\{d<8\eps\}$ we have $v_0=P_a(w)$ with a Lipschitz map $P_a$ that is the identity on $S^1$. So $v_0$ has the trace $g$, and $E\le E_\eps(v_0;G)$. Since $\log(2+d/\eps)\le Ck$ for $\eps\le\eps_G$, we get
+\begin{equation}\label{eq:energybound}
+E\le E_\eps(v_0;G)\le CKk .
+\end{equation}
+(This bound for $E$ is known for simply connected $\partial G$ \cite[(5.4)]{BBM04}; for general $\partial G$ and fixed $g$ see \cite[(5.5)]{ABO05}.) Let $Y(h):=E_\eps(v_0;G_h)$ for $0<h\le h_0$. For $s_*\ge1$ and $s_1>s_*$ with $\eps e^{s_1}\le h_0$, Fubini's theorem gives
+\begin{equation}\label{eq:Ydata}
+\int_{s_*}^{s_1}Y(\eps e^s)\frac{ds}{s^2}\le\int_G\frac{e_\eps(v_0)}{\max(s_*,\log(d/\eps))}\,dx\le CK ,
+\end{equation}
+because $\int_{\max(s_*,\log(d/\eps))}^\infty s^{-2}ds=1/\max(s_*,\log(d/\eps))$ and $\log(2+t)\le2\max(1,\log t)$ for $t>0$.
+
+\subsection{Step 3: a random centre}\label{subsec:density}
+We fix the angular profile. For $0<\eta<1$ let
+\begin{equation}\label{eq:F}
+F(\vphi)=\alpha\bigl(\min(\vphi,2\pi-\vphi)-\eta\bigr)_+\quad(0\le\vphi\le2\pi),\qquad\alpha^2=\frac{3\pi}{2(\pi-\eta)^3} ,
+\end{equation}
+so that $\int_0^{2\pi}F^2d\vphi=\pi$. We extend $F$ to a $2\pi$-periodic function on $\R$. Let $0<\theta\le\eta/16$, and let
+\[
+F_1(\vphi):=\max\{F(\vphi'):|\vphi'-\vphi|\le8\theta\} .
+\]
+The function $F_1$ is Lipschitz with the constant $\alpha$, it vanishes if the distance of $\vphi$ to $2\pi\mathbb Z$ is at most $\eta/2$, and $F_1(\vphi)\le\alpha(\vphi-\eta+8\theta)_+$ for $0\le\vphi\le\pi$.
+
+\begin{lemma}\label{lem:constant}
+We have
+\begin{equation}\label{eq:sup}
+4\sup|F_1'|^2+\sup_{0<\vphi<2\pi}\frac{F_1(\vphi)^2}{4\sin^2(\vphi/2)}\le\frac{6\pi}{(\pi-\eta)^3}+\frac{3\pi(\pi-\eta+8\theta)^2}{8(\pi-\eta)^3} .
+\end{equation}
+For $\eta,\theta\to0$ the right side tends to $\frac6{\pi^2}+\frac38=0.9829\ldots<1$. For $\eta=\frac1{200}$ and $\theta\to0$ its limit is less than $0.987$.
+\end{lemma}
+
+\begin{proof}
+The first term on the left is at most $4\alpha^2=6\pi/(\pi-\eta)^3$. For the second term we may assume that $0<\vphi\le\pi$, by symmetry. Let $\eta'=\eta-8\theta>0$. The function $(\vphi-\eta')/\sin(\vphi/2)$ is increasing on $(\eta',\pi)$, because its derivative has the sign of
+\[
+\sin\frac\vphi2-\frac{\vphi-\eta'}2\cos\frac\vphi2=\cos\frac\vphi2\,\Bigl(\tan\frac\vphi2-\frac{\vphi-\eta'}2\Bigr)>0 .
+\]
+So $F_1(\vphi)^2/(4\sin^2(\vphi/2))\le\alpha^2(\pi-\eta')^2/4$. This gives \eqref{eq:sup}. From $\pi^2=9.8696\ldots$ we get $\frac6{\pi^2}=0.6079\ldots$ and $\frac6{\pi^2}+\frac38=0.9829\ldots$ (already $\pi>3.1$ gives $\frac6{\pi^2}+\frac38<0.6244+0.375<1$). For $\eta=\frac1{200}$ we have $\pi-\eta>3.1365$ and $(\pi-\eta)^3>30.85$, so the limit for $\theta\to0$ is at most $\frac{6\pi}{30.85}+\frac{3\pi}{8\cdot3.1365}<0.6111+0.3757<0.987$.
+\end{proof}
+
+From now on $\eta=\frac1{200}$. The number $\theta\in(0,\eta/16]$ will be chosen in Step~5. For $0<s<1$ and $0<\vphi<2\pi$ let
+\begin{equation}\label{eq:polar}
+a=1+s(e^{i\vphi}-1).
+\end{equation}
+Here $e^{i\vphi}$ is the point in which the ray from $1$ through $a$ leaves $\D$. The map $(s,\vphi)\mapsto a$ is a diffeomorphism onto $\D$, and $da=s(1-\cos\vphi)\,ds\,d\vphi$. We fix a Lipschitz probability density $\psi$ on $\R$ with support in $[1-2\theta,1-\theta]$, and we define
+\begin{equation}\label{eq:rho}
+\rho(a):=\frac{\psi(s)F(\vphi)^2}{\pi s(1-\cos\vphi)} .
+\end{equation}
+Since $\int F^2=\pi$, this is a probability density on $\D$. It is Lipschitz, and its support is a compact subset of $\D$, because $F$ vanishes near $0$ and near $2\pi$. We put $\rho=0$ outside of $\D$. The mass of $\rho$ lies close to the circle and away from the point $1$; see Figure~\ref{fig:competitor}.
+
+For $\xi\in\Dbar\setminus\{1\}$ let
+\[
+I_1(\xi):=\int_0^1\rho\bigl(1+s(\xi-1)\bigr)|\xi-1|^2ds,\qquad I_2(\xi):=\int_0^1\rho\bigl(1+s(\xi-1)\bigr)s^2ds ,
+\]
+and let $\arg\xi\in[0,2\pi)$. We put $I_1(1)=I_2(1)=0$. These integrals along the segment from $1$ to $\xi$ will be the coefficients of the logarithm in the energy of the competitor.
+
+\begin{lemma}\label{lem:I1I2}
+There is a constant $C_2$, which depends on $\eta$ but not on $\theta$, such that for all $\xi\in\Dbar\setminus\{1\}$
+\begin{equation}\label{eq:I1I2}
+I_1(\xi)\le(1+C_2\theta)\frac2\pi F_1(\arg\xi)^2\one_{\{|\xi|\ge1-4\theta\}},\qquad I_2(\xi)\le(1+C_2\theta)\frac{F_1(\arg\xi)^2}{\pi(1-\cos\arg\xi)}\one_{\{|\xi|\ge1-4\theta\}} .
+\end{equation}
+In the second estimate the right side is read as $0$ if $F_1(\arg\xi)=0$.
+\end{lemma}
+
+\begin{proof}
+Write $\xi=1+s'(e^{i\vphi'}-1)$ with $0<s'\le1$ and $0<\vphi'<2\pi$. The point $1+s(\xi-1)$ has the coordinates $(ss',\vphi')$, and $|\xi-1|^2=2s'^2(1-\cos\vphi')$. The substitution $t=ss'$ gives
+\begin{equation*}
+I_1(\xi)=\frac2\pi F(\vphi')^2\,s'\int_0^{s'}\frac{\psi(t)}t\,dt,\qquad I_2(\xi)=\frac{F(\vphi')^2}{\pi(1-\cos\vphi')}\,\frac1{s'^3}\int_0^{s'}\psi(t)\,t\,dt .
+\end{equation*}
+Both integrals vanish if $s'\le1-2\theta$. Let $s'>1-2\theta$. Then the factors after $F(\vphi')^2$ are bounded by $(1-2\theta)^{-1}$ and $(1-2\theta)^{-2}$, respectively. Moreover
+\[
+|\xi-e^{i\vphi'}|=(1-s')|e^{i\vphi'}-1|\le4\theta .
+\]
+So $|\xi|\ge1-4\theta$, and the angle between $\xi$ and $e^{i\vphi'}$ is at most $\arcsin(4\theta)\le8\theta$. Hence $F(\vphi')\le F_1(\arg\xi)$. If $F(\vphi')\ne0$, then $1-\cos\vphi'\ge1-\cos\eta$, and
+\[
+\frac{1-\cos\arg\xi}{1-\cos\vphi'}\le1+\frac{8\theta}{1-\cos\eta} .\qedhere
+\]
+\end{proof}
+
+\emph{The projections.} For $a\in\supp\rho$ let
+\begin{equation}\label{eq:Pi}
+\Pi_a(\xi):=\frac{(\xi-a)(1-\bar a\xi)}{|(\xi-a)(1-\bar a\xi)|}\in S^1\qquad(\xi\in\Dbar\setminus\{a\}).
+\end{equation}
+If $|\xi|=1$, then $1-\bar a\xi=\xi\,\overline{(\xi-a)}$ and $(\xi-a)(1-\bar a\xi)=\xi|\xi-a|^2$. So $\Pi_a$ is the identity on $S^1$. Let
+\[
+\kappa_\rho:=\tfrac12\dist(\supp\rho,S^1)>0,\qquad\Pi_a^\kappa(\xi):=\min\Bigl(1,\frac{|\xi-a|}\kappa\Bigr)\Pi_a(\xi)\quad(0<\kappa\le\kappa_\rho),
+\]
+and $\Pi_a^\kappa(a)=0$. For $1-|\xi|<\kappa_\rho$ we have $|\xi-a|\ge\kappa_\rho$ and $\Pi_a^\kappa(\xi)=\Pi_a(\xi)$. Hence there is a constant $C_\rho$, which depends only on $\rho$, such that for all $a\in\supp\rho$ and $0<\kappa\le\kappa_\rho$
+\begin{equation}\label{eq:Pik}
+|\Pi_a^\kappa(\xi)-\xi|\le C_\rho(1-|\xi|)\quad(\xi\in\Dbar),\qquad|D\Pi_a^\kappa(\xi)|\le\begin{cases}C_\rho/|\xi-a|&(|\xi-a|>\kappa),\\C_\rho/\kappa&(|\xi-a|<\kappa).\end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:logaverage}
+Let $W$ be a Lipschitz map into $\Dbar$ and $0<\kappa\le\kappa_\rho$. Then almost everywhere
+\[
+\int\rho(a)\,\tfrac12|\nabla(\Pi_a(W))|^2\,\one_{\{|W-a|>\kappa\}}\,da\le\frac\pi2\,\rho(W)|\nabla W|^2\log\frac1\kappa+C_\rho|\nabla W|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+$\Pi_a$ is the product of $\beta_a(\xi)=(\xi-a)/|\xi-a|$ and of $(1-\bar a\xi)/|1-\bar a\xi|$, and the derivative of the second factor is bounded for $a\in\supp\rho$. Since $|\nabla(\beta_a(W))|\le|\nabla W|/|W-a|$,
+\[
+|\nabla(\Pi_a(W))|^2\le|\nabla(\beta_a(W))|^2+C_\rho|\nabla W|^2\bigl(1+|W-a|^{-1}\bigr).
+\]
+The last term gives a contribution $C_\rho|\nabla W|^2$. In the first term we write $a=W-re^{i\beta}$. Then $|\nabla(\beta_a(W))|^2=r^{-2}\sum_j\bigl(ie^{i\beta}\cdot\partial_jW\bigr)^2$, where the dot is the scalar product of $\R^2$, and the mean value over $\beta\in(0,2\pi)$ is $\frac1{2r^2}|\nabla W|^2$. If $L$ is the Lipschitz constant of $\rho$, then $\rho(W-re^{i\beta})\le\rho(W)+Lr$. So
+\[
+\int\rho(a)|\nabla(\beta_a(W))|^2\one_{\{|W-a|>\kappa\}}da\le\int_\kappa^2\Bigl(\frac{\pi\rho(W)}r+\pi L\Bigr)|\nabla W|^2dr\le\pi\rho(W)|\nabla W|^2\log\frac2\kappa+2\pi L|\nabla W|^2 .\qedhere
+\]
+\end{proof}
+
+\subsection{Step 4: the competitor}\label{subsec:competitor}
+Let $C_*\ge\max(10,1/\kappa_\rho)$ be a large constant and $h_2\in(0,\frac12h_0]$ a small one; both will be chosen in Step~5. For $C_*\eps\le h\le h_2$ let
+\[
+k_h:=\log\frac h\eps ,\qquad\kappa:=\frac\eps h\le\kappa_\rho .
+\]
+Let $U:=u\bar v_0$. Then $U\in H^1(G;\R^2)$ is locally Lipschitz in $G$, $|U|\le1$, and $U$ has the trace $g\bar g=1$ on $\partial G$. Let
+\[
+m(h):=\int_{S_h}|U-1|^2dS,\qquad D(h):=\int_{S_h}|\nabla_\tau U|^2dS .
+\]
+In this step the constants $C$ may depend on $G$, on $\rho$ and on the number $\delta\in(0,1)$ below, but not on $C_*$.
+
+For fixed $h$ and $a\in\supp\rho$ we define a map $\tilde u_a$ in $G_h$. For $0<z\le h-\eps$ let
+\begin{equation}\label{eq:W}
+W(y,z):=1+\frac z{h-\eps}\bigl(U(y,h)-1\bigr),\qquad\tilde u_a(y,z):=\Pi_a^\kappa(W(y,z))\,v_0(y,z).
+\end{equation}
+For $h-\eps\le z<h$ let $\lambda=(z-h+\eps)/\eps\in[0,1)$ and
+\begin{equation}\label{eq:layer}
+\tilde u_a(y,z):=\bigl[(1-\lambda)\Pi_a^\kappa(U(y,h))+\lambda U(y,h)\bigr]v_0(y,z)+\lambda\bigl(u(y,h)-U(y,h)v_0(y,h)\bigr).
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0,line cap=round,>=stealth]
+% left panel: the layer
+\begin{scope}
+\fill[gray!12] (0,0) rectangle (6.4,2.6);
+\fill[gray!35] (0,2.25) rectangle (6.4,2.6);
+\draw[thick] (0,0)--(6.4,0);
+\draw[thick] (0,2.6)--(6.4,2.6);
+\draw[dashed] (0,2.25)--(6.4,2.25);
+\node[right] at (6.45,0) {$\partial G$};
+\node[right] at (6.45,2.72) {$S_h$};
+\node[right] at (6.45,2.2) {\small$z=h-\eps$};
+\draw[->,thick] (1.2,0.05)--(1.2,2.2);
+\fill (1.2,0) circle (1.4pt) node[below] {\small$W=1$};
+\fill (1.2,2.25) circle (1.4pt);
+\node[right] at (1.25,1.1) {\small$W=1+\dfrac z{h-\eps}\,(U(y,h)-1)$};
+\node[above] at (1.2,2.62) {\small$W=U(y,h)$};
+\end{scope}
+% right panel: the disc
+\begin{scope}[shift={(11.0,1.25)}]
+\def\rr{1.75}
+\draw[thick] (0,0) circle (\rr);
+% support of rho: a=1+s(e^{i phi}-1), 0.80<s<0.93, phi from 40 to 320 degrees
+\fill[gray!45] plot[domain=40:320,samples=120] ({\rr*(1+0.92*(cos(\x)-1))},{\rr*0.92*sin(\x)}) -- plot[domain=320:40,samples=120] ({\rr*(1+0.80*(cos(\x)-1))},{\rr*0.80*sin(\x)}) -- cycle;
+\fill (\rr,0) circle (1.6pt) node[right] {$1$};
+\coordinate (U) at ({\rr*0.97*cos(125)},{\rr*0.97*sin(125)});
+\draw[thick] (\rr,0)--(U);
+\fill (U) circle (1.6pt) node[above left] {$U(y,h)$};
+\node at (-0.25,-0.35) {\small$\supp\rho$};
+\draw[->] (-0.35,-0.6)--(-0.75,-1.22);
+\end{scope}
+\end{tikzpicture}
+\caption{The competitor. Left: in the layer $G_h$ the map $W$ runs along a segment from $1$ to $U(y,h)$; in the thin dark layer we interpolate. Right: the segment in the unit disc. The projection $\Pi_a$ from the random centre $a$ produces a vortex where $W=a$. The support of the density $\rho$ of $a$ lies close to the circle and stays away from the point $1$.}
+\label{fig:competitor}
+\end{figure}
+
+\noindent\emph{The map is admissible.} We have $|W|\le1$. The two definitions agree for $z=h-\eps$, and $\tilde u_a(y,h)=u(y,h)$. The function $U$ is Lipschitz on $S_h$. So $\Pi_a^\kappa(W)$ and $\Pi_a^\kappa(U(\cdot,h))$ are Lipschitz, and since $v_0\in H^1\cap L^\infty$, $\tilde u_a\in H^1(G_h;\R^2)$. For $z\to0$ we have $W\to1$ and hence $\Pi_a^\kappa(W)\to1$, uniformly in $y$. So $\tilde u_a$ has the trace $g$ on $\partial G$. Since $u$ is a minimizer, $X(h)\le E_\eps(\tilde u_a;G_h)$ for all $a\in\supp\rho$ (this is a separate comparison for every $h$), and therefore
+\begin{equation}\label{eq:compare}
+X(h)\le\int\rho(a)\,E_\eps(\tilde u_a;G_h)\,da .
+\end{equation}
+
+\noindent\emph{The thin layer $h-\eps<z<h$.} We write $b=v_0(y,h)$ and $U=U(y,h)$. On $S_h$ we have $Ub=u|b|^2$. So
+\[
+|u-Ub|\le1-|b|^2\le2(1-|b|),\qquad1-|U|=1-|u||b|\le(1-|u|)+(1-|b|).
+\]
+With \eqref{eq:modV} and \eqref{eq:Pik} it follows that
+\[
+\frac{|u-Ub|^2+|\Pi_a^\kappa(U)-U|^2}{\eps^2}\le C\bigl(V_\eps(u)+V_\eps(v_0)\bigr)(y,h).
+\]
+Hence
+\begin{align*}
+|\partial_z\tilde u_a|^2(y,z)&\le C|\nabla v_0|^2(y,z)+C\bigl(V_\eps(u)+V_\eps(v_0)\bigr)(y,h),\\
+|\nabla_\tau\tilde u_a|^2(y,z)&\le C\bigl(|\nabla_\tau(\Pi_a^\kappa(U))|^2+|\nabla_\tau U|^2+|\nabla u|^2+|\nabla v_0|^2\bigr)(y,h)+C|\nabla v_0|^2(y,z).
+\end{align*}
+The modulus of $\tilde u_a$ satisfies
+\[
+\Abs{|\tilde u_a(y,z)|-1}\le C(1-|U|)+(1-|v_0(y,z)|)+2(1-|b|),
+\]
+and $|\tilde u_a|\le2$. So $V_\eps(\tilde u_a)(y,z)\le C(V_\eps(u)+V_\eps(v_0))(y,h)+CV_\eps(v_0)(y,z)$. By \eqref{eq:Pik} the average of $|\nabla_\tau(\Pi_a^\kappa(U))|^2$ with respect to $\rho(a)da$ is at most $C(1+k_h)|\nabla_\tau U|^2$, and $\eps(1+k_h)\le h$. We integrate over the layer, which has the thickness $\eps$. The mean energy of $\tilde u_a$ in the layer is at most
+\begin{equation}\label{eq:layercost}
+C\eps\int_{S_h}\bigl(e_\eps(u)+e_\eps(v_0)\bigr)dS+C\,Y(h)+C\,h\,D(h).
+\end{equation}
+
+\noindent\emph{The region $0<z<h-\eps$.} Let $0<\delta<1$. Since $|v_0|\le1$ and $|\Pi_a^\kappa|\le1$,
+\begin{equation}\label{eq:main1}
+e_\eps(\tilde u_a)\le(1+\delta)\,\tfrac12|\nabla(\Pi_a^\kappa(W))|^2+2V_\eps(\Pi_a^\kappa(W))+C\,e_\eps(v_0).
+\end{equation}
+Here we used that $1-|\xi\xi'|^2\le(1-|\xi|^2)+(1-|\xi'|^2)$ for $\xi,\xi'\in\Dbar$.
+
+First we estimate the cores $\{|W-a|<\kappa\}$. For given $x$ the measure of the set of all $a$ with $|W(x)-a|<\kappa$ is at most $\pi\kappa^2$. In the core $|\nabla(\Pi_a^\kappa(W))|\le C|\nabla W|/\kappa$ and $V_\eps\le1/(4\eps^2)=\kappa^{-2}h^{-2}/4$. If $x$ is in the core for some $a\in\supp\rho$, then $1-|W(x)|\ge\kappa_\rho$ and hence $|U(y,h)-1|\ge|W(x)-1|\ge\kappa_\rho$. So the mean contribution of the cores is at most
+\[
+C\int_{\{z<h-\eps\}}|\nabla W|^2dx+\frac C{h^2}\cdot h\int_{S_h}\one_{\{|U-1|\ge\kappa_\rho\}}dS\le C\int_{\{z<h-\eps\}}|\nabla W|^2dx+C\,\frac{m(h)}h .
+\]
+Outside of the cores $V_\eps(\Pi_a^\kappa(W))=0$, and we use Lemma~\ref{lem:logaverage} with $\log(1/\kappa)=k_h$. Since $\partial_zW=(U(y,h)-1)/(h-\eps)$ and $\nabla_\tau W$ is $z/(h-\eps)$ times the tangential gradient of the function $(y,z)\mapsto U(y,h)$,
+\begin{equation}\label{eq:gradW}
+\int_{\{z<h-\eps\}}|\nabla W|^2dx\le C\Bigl(\frac{m(h)}h+h\,D(h)\Bigr).
+\end{equation}
+It remains to estimate the main term $(1+\delta)k_h\frac\pi2\int_{\{z<h-\eps\}}\rho(W)|\nabla W|^2dx$. We substitute $z=s(h-\eps)$, so that $W=1+s(\xi-1)$ with $\xi=U(y,h)$. By \eqref{eq:metric}
+\[
+\frac\pi2\int_{\{z<h-\eps\}}\rho(W)|\nabla W|^2dx\le(1+Ch)\,\frac\pi2\int_{S_h}\Bigl(\frac{I_1(U)}{h-\eps}+h\,I_2(U)\,|\nabla_\tau U|^2\Bigr)dS ,
+\]
+and we insert \eqref{eq:I1I2}, $2(1-\cos\vphi)=4\sin^2(\vphi/2)$ and $h/(h-\eps)\le1+2/C_*$. All in all we have proved for almost every $h\in[C_*\eps,h_2]$ that
+\begin{equation}\label{eq:32}
+\begin{aligned}
+X(h)\le{}&(1+\delta')\,k_h\Bigl\{\frac1h\int_{S_h^*}F_1(\vphi)^2dS+h\int_{S_h^*}\frac{F_1(\vphi)^2}{4\sin^2(\vphi/2)}|\nabla_\tau U|^2dS\Bigr\}\\
+&+C\Bigl(\frac{m(h)}h+h\,D(h)\Bigr)+C\,Y(h)+C\eps\int_{S_h}\bigl(e_\eps(u)+e_\eps(v_0)\bigr)dS ,
+\end{aligned}
+\end{equation}
+where $\vphi=\arg U$, $S_h^*=\{x\in S_h:|U(x)|\ge1-4\theta\}$ and
+\begin{equation}\label{eq:deltaprime}
+1+\delta'=(1+\delta)(1+C_2\theta)(1+C_3h_2)(1+2/C_*)
+\end{equation}
+where $C_2$ is the constant in Lemma~\ref{lem:I1I2} and $C_3$ depends only on $G$.
+
+\subsection{Step 5: Hardy's inequality}\label{subsec:hardy}
+Let $z_0:=C_*\eps$ and $z_0<h_1\le h_2$. We divide \eqref{eq:32} by $k_hh$ and integrate over $h\in(z_0,h_1)$. In this step, too, the constants $C$ do not depend on $C_*$.
+
+\emph{The terms without the factor $k_h$.} For almost every $y$ the function $U(y,\cdot)-1$ satisfies the hypotheses of \eqref{eq:Hardy} on $(0,h_1)$. So
+\begin{equation}\label{eq:mh}
+\int_0^{h_1}\Bigl(\frac{m(h)}{h^2}+D(h)\Bigr)dh\le C\int_{G_{h_1}}|\nabla U|^2dx\le C\bigl(X(h_1)+Y(h_1)\bigr).
+\end{equation}
+Since $k_h\ge\log C_*$ and $h\ge C_*\eps$ for $h\ge z_0$, we get
+\begin{equation}\label{eq:4a}
+\int_{z_0}^{h_1}\Bigl\{\frac{m(h)}h+hD(h)+\eps\int_{S_h}(e_\eps(u)+e_\eps(v_0))dS\Bigr\}\frac{dh}{k_hh}\le\frac C{\log C_*}\bigl(X(h_1)+Y(h_1)\bigr).
+\end{equation}
+
+\emph{The first main term.} We claim that
+\begin{equation}\label{eq:4b}
+\begin{aligned}
+\int_{z_0}^{h_1}\frac1{h^2}\int_{S_h^*}F_1(\vphi)^2dS\,dh\le{}&\frac{1+Ch_2}{(1-4\theta)^2}\,4\sup|F_1'|^2\int_{G_{h_1}}|\partial_\nu U|^2dx\\
+&+C\bigl(X(z_0)+Y(z_0)\bigr)+\frac C{C_*}\bigl(X(h_1)+Y(h_1)\bigr).
+\end{aligned}
+\end{equation}
+This is Hardy's inequality for the function $F_1(\arg U(y,\cdot))$; the difficulty is that this function is defined only where $|U|$ is close to $1$. We fix $y\in\partial G$ such that $U(y,\cdot)$ has the derivative $\partial_zU(y,z)$ for almost every $z$ and $\int_0^{h_1}(|\partial_zU|^2+V_\eps(U))dz<\infty$. Let
+\[
+\Kset:=\{z\in[z_0,h_1]:|U(y,z)|\ge1-4\theta\} .
+\]
+This is a closed set. On the ring $\{1-4\theta\le|\xi|\le1\}$ the function $\xi\mapsto F_1(\arg\xi)$ is Lipschitz, because $F_1$ is periodic and Lipschitz. We define $f:[z_0,h_1]\to[0,\infty)$ by $f(z)=F_1(\arg U(y,z))$ on $\Kset$. On a component $J$ of $[z_0,h_1]\setminus\Kset$ whose two end points are in $\Kset$ we define $f$ by linear interpolation. On a component that contains $z_0$ or $h_1$ we let $f$ be constant, equal to its value at the end point in $\Kset$. If $\Kset=\emptyset$, we put $f=0$. Then $f$ is Lipschitz and bounded, and almost everywhere on $\Kset$
+\[
+|f'|\le\frac{\sup|F_1'|}{1-4\theta}\,|\partial_zU| .
+\]
+On $J=(t_1,t_2)$ we have $|U|<1-4\theta$ and hence $V_\eps(U)\ge4\theta^2/\eps^2$. So $|J|\le C\eps^2\int_JV_\eps(U)dz$ and
+\[
+\int_J|f'|dz=|f(t_2)-f(t_1)|\le C\int_J|\partial_zU|dz\le C|J|^{1/2}\Bigl(\int_J|\partial_zU|^2dz\Bigr)^{1/2}\le C\eps\int_J\bigl(|\partial_zU|^2+V_\eps(U)\bigr)dz .
+\]
+Let $I:=\int_{z_0}^{h_1}f^2z^{-2}dz$ and $P:=\int_{\Kset}|f'|^2dz$. We integrate by parts and use $1/z\le1/z_0$ outside of $\Kset$:
+\[
+I\le\frac{f(z_0)^2}{z_0}+2\int_{z_0}^{h_1}\frac{|f||f'|}zdz\le a_0+2I^{1/2}P^{1/2},\qquad a_0:=\frac{f(z_0)^2}{z_0}+\frac C{C_*}\int_{z_0}^{h_1}\bigl(|\partial_zU|^2+V_\eps(U)\bigr)dz .
+\]
+So $I^{1/2}\le P^{1/2}+(P+a_0)^{1/2}$ and
+\begin{equation}\label{eq:4P}
+I\le4P+2a_0 .
+\end{equation}
+We also have $f(z_0)^2\le C|U(y,z_0)-1|^2$. If $z_0\in\Kset$, this holds because $F_1$ vanishes near $0$ and $2\pi$; if $z_0\notin\Kset$, then $|U(y,z_0)-1|>4\theta$. Since $U(y,\cdot)$ has the limit $1$ at $z=0$, $|U(y,z_0)-1|^2\le z_0\int_0^{z_0}|\partial_zU|^2dz$. Hence
+\[
+\frac{f(z_0)^2}{z_0}\le C\int_0^{z_0}|\partial_zU|^2dz .
+\]
+Now we integrate \eqref{eq:4P} over $y\in\partial G$. By \eqref{eq:metric} the volume and surface factors are $1+O(h_2)$. We use $V_\eps(U)\le2V_\eps(u)+2V_\eps(v_0)$ and $|\nabla U|\le|\nabla u|+|\nabla v_0|$ and obtain \eqref{eq:4b}.
+
+\emph{The second main term.} Clearly
+\begin{equation}\label{eq:4c}
+\int_{z_0}^{h_1}\int_{S_h^*}\frac{F_1(\vphi)^2}{4\sin^2(\vphi/2)}|\nabla_\tau U|^2dS\,dh\le\sup_\vphi\frac{F_1(\vphi)^2}{4\sin^2(\vphi/2)}\int_{G_{h_1}}|\nabla_\tau U|^2dx .
+\end{equation}
+
+\emph{Both halves of the energy.} Since $U=u\bar v_0$, we have $|\partial_\nu U|^2\le(1+\delta)|\partial_\nu u|^2+C|\nabla v_0|^2$, and similarly for $\nabla_\tau$. We integrate \eqref{eq:halves} over $(0,h_1)$:
+\begin{equation}\label{eq:4d}
+\max\Bigl(\int_{G_{h_1}}|\partial_\nu U|^2dx,\int_{G_{h_1}}|\nabla_\tau U|^2dx\Bigr)\le(1+\delta)\bigl(X(h_1)+CEh_1\bigr)+C\,Y(h_1).
+\end{equation}
+
+\emph{The choice of the constants.} The coefficient of $X(h_1)$ in the sum of all terms is at most
+\[
+(1+\delta')(1+\delta)\,\frac{1+Ch_2}{(1-4\theta)^2}\Bigl(4\sup|F_1'|^2+\sup_\vphi\frac{F_1(\vphi)^2}{4\sin^2(\vphi/2)}\Bigr)+\frac C{\log C_*}+\frac C{C_*} .
+\]
+By Lemma~\ref{lem:constant} with $\eta=\frac1{200}$ the bracket is less than $0.988$ if $\theta$ is small. We choose first $\theta$ and $\delta$, then $C_*$ (which may depend on $\theta$, $\delta$ and $\rho$), and finally $h_2$, such that the whole expression is at most
+\[
+q:=\frac{99}{100} .
+\]
+Let
+\begin{equation}\label{eq:Z}
+Z(h_1):=\int_{z_0}^{h_1}\frac{X(h)}{k_hh}\,dh .
+\end{equation}
+We have proved that there is a constant $C_1\ge1$ such that for $z_0<h_1\le h_2$
+\begin{equation}\label{eq:41}
+Z(h_1)\le q\,X(h_1)+C_1X(z_0)+CEh_1+C\Bigl(Y(h_1)+\int_{z_0}^{h_1}\frac{Y(h)}{k_hh}\,dh\Bigr).
+\end{equation}
+From now on $\eta,\theta,\delta,\rho,C_*,h_2$ are fixed, and all constants depend only on $G$. Table~\ref{tab:constants} contains a list.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lll}
+\hline
+constant & meaning & chosen after\\
+\hline
+$\eta=\frac1{200}$, $\alpha$ & profile $F$ in \eqref{eq:F}; main constants $\frac6{\pi^2}+\frac38+{}$small & ---\\
+$\theta$ & $\psi$ lives on $[1-2\theta,1-\theta]$; ring $|\xi|\ge1-4\theta$ & $\eta$\\
+$\delta$ & loss when $v_0$ is separated from the main term & $\eta$\\
+$\rho,\kappa_\rho,C_\rho$ & density \eqref{eq:rho} of the centre; bounds for $\Pi_a^\kappa$ & $\eta,\theta$\\
+$C_*$ & smallest height $z_0=C_*\eps$; $s_*=\log C_*$ & $\eta,\theta,\delta,\rho$, $G$\\
+$h_2$ & largest height & all constants above\\
+$q=\frac{99}{100}$, $\gamma=\frac{100}{99}$ & coefficient in \eqref{eq:41}; growth exponent in Step~6 & ---\\
+$C_1$, $s_1=s_*e^{2C_1}$ & coefficient of $X(z_0)$ in \eqref{eq:41}; used in Step~6 & all constants above\\
+$\eps_G$ & $\sqrt{\eps_G}\le h_2$ and $\frac12\log(1/\eps_G)>s_1$ & all constants above\\
+\hline
+\end{tabular}
+\smallskip
+\caption{The constants of Section~\ref{sec:boundary} and the order in which they are chosen.}
+\label{tab:constants}
+\end{table}
+
+\subsection{Step 6: the differential inequality}\label{subsec:ode}
+Let $s=\log(h/\eps)$, $s_*:=\log C_*\ge1$ and $T:=\frac12k$, so that $s=T$ corresponds to $h=\sqrt\eps$. We take $\eps$ so small that $\sqrt\eps\le h_2$. With an abuse of notation we write $X(s)$, $Y(s)$, $Z(s)$ for $X(\eps e^s)$, $Y(\eps e^s)$, $Z(\eps e^s)$. Since $dh/(k_hh)=ds/s$, we have $Z(s)=\int_{s_*}^sX(t)\frac{dt}t$ and $X(s)=sZ'(s)$. So \eqref{eq:41} says that for $s_*<s\le T$
+\begin{equation}\label{eq:ode}
+\begin{gathered}
+Z(s)\le q\,s\,Z'(s)+\mathcal R(s),\\
+\mathcal R(s):=C_1X(s_*)+CE\eps e^s+C\,\overline Y(s),\qquad\overline Y(s):=Y(s)+\int_{s_*}^sY(t)\frac{dt}t .
+\end{gathered}
+\end{equation}
+Let $\gamma:=1/q>1$. Then $(s^{-\gamma}Z)'=s^{-\gamma-1}(sZ'-\gamma Z)\ge-\gamma\,s^{-\gamma-1}\mathcal R$, and by integration from $s$ to $T$
+\begin{equation}\label{eq:51}
+Z(s)\le\Bigl(\frac sT\Bigr)^\gamma Z(T)+\gamma\,s^\gamma\int_s^Tr^{-\gamma-1}\mathcal R(r)\,dr\qquad(s_*\le s\le T).
+\end{equation}
+
+\emph{The data.} By \eqref{eq:Ydata} and Fubini's theorem
+\begin{equation}\label{eq:Ybar}
+\int_{s_*}^T\overline Y(s)\frac{ds}{s^2}\le2\int_{s_*}^TY(s)\frac{ds}{s^2}\le CK .
+\end{equation}
+By \eqref{eq:energybound} $E\eps e^s\le CKk\sqrt\eps\le CK$ for $s\le T$. Finally $Z(T)\le CKk$. This follows from \eqref{eq:41} with $h_1=\sqrt\eps$: we have $X,Y\le CKk$ by \eqref{eq:energybound}, and $\int_{s_*}^TY\frac{ds}s\le T\int_{s_*}^TY\frac{ds}{s^2}\le CKk$.
+
+\emph{(a) We show that}
+\begin{equation}\label{eq:Xstar}
+X(s_*)\le CK .
+\end{equation}
+Let $s_1:=s_*e^{2C_1}$, and let $\eps$ be so small that $s_1<T$. Since $X$ is nondecreasing, $Z(s_1)\ge X(s_*)\log(s_1/s_*)=2C_1X(s_*)$. We estimate $Z(s_1)$ by \eqref{eq:51}. The first term is at most $C(s_1/T)^\gamma Kk\le CK$, because $\gamma>1$ and $s_1$ is a constant. The term $C_1X(s_*)$ in $\mathcal R$ contributes at most $C_1X(s_*)$, the term with $E$ contributes at most $CK$, and the term with $\overline Y$ contributes at most $C\,s_1^\gamma\int_{s_1}^Tr^{-\gamma-1}\overline Y(r)dr\le C\,s_1\int_{s_1}^Tr^{-2}\overline Y(r)dr\le CK$. So
+\[
+2C_1X(s_*)\le C_1X(s_*)+CK .
+\]
+
+\emph{(b) We show that}
+\begin{equation}\label{eq:XsK}
+\int_{s_*}^TX(s)\frac{ds}{s^2}\le CK .
+\end{equation}
+The left side is $\int_{s_*}^TZ'(s)\frac{ds}s=\frac{Z(T)}T+\int_{s_*}^TZ(s)\frac{ds}{s^2}$, and $Z(T)/T\le CK$. Since $\int_{s_*}^rs^{\gamma-2}ds\le r^{\gamma-1}/(\gamma-1)$, \eqref{eq:51} and Fubini's theorem give
+\[
+\int_{s_*}^TZ(s)\frac{ds}{s^2}\le\frac{Z(T)}{(\gamma-1)T}+\frac\gamma{\gamma-1}\int_{s_*}^T\mathcal R(r)\frac{dr}{r^2} .
+\]
+Here $\frac\gamma{\gamma-1}=\frac1{1-q}=100$. By \eqref{eq:Xstar}, \eqref{eq:Ybar} and $E\eps e^r\le CK$ the right side is at most $CK$.
+
+\emph{(c) Conclusion.} By Fubini's theorem
+\[
+\int_{s_*}^TX(s)\frac{ds}{s^2}=\int_{G_{\sqrt\eps}}e_\eps(u)\Bigl(\frac1{\max(s_*,\log(d/\eps))}-\frac1T\Bigr)dx .
+\]
+Since $\max(s_*,\log t)\le C\log(2+t)$ for $t>0$, \eqref{eq:XsK} and $X(T)/T\le E/T\le CK$ give
+\[
+\int_{G_{\sqrt\eps}}\frac{e_\eps(u)}{\log(2+d/\eps)}\,dx\le C\int_{s_*}^TX(s)\frac{ds}{s^2}+\frac{C\,X(T)}T\le CK .
+\]
+On $\{d\ge\sqrt\eps\}$ we have $\log(2+d/\eps)\ge\frac12k$, and $E\le CKk$. So this set contributes at most $2E/k\le CK$. This proves \eqref{eq:B} for $\eps\le\eps_G$.
+
+Let $\eps_G<\eps<1$. The construction of $v_0$ in Step~2 does not need that $\eps$ is small, and by \eqref{eq:v0}
+\begin{equation}\label{eq:largeeps}
+E_\eps(u_\eps;G)\le E_\eps(v_0;G)\le\log\Bigl(2+\frac{\diam G}{\eps_G}\Bigr)CK .
+\end{equation}
+Since $\log(2+d/\eps)\ge\log2$, \eqref{eq:B} follows. The proof of Theorem~\ref{thm:B} is complete.\qed
+
+\begin{remark}\label{rem:growth}
+Apart from $|u|\le1$ and the equation \eqref{eq:GL}, which gives \eqref{eq:halves}, the minimality of $u$ is used only in \eqref{eq:energybound} and in \eqref{eq:compare}. That each half of the energy is at most $X'(h)+CE$, and not only at most $2X'(h)$, is essential in this proof: otherwise the constant in Lemma~\ref{lem:constant} would have to be doubled, and it would not be smaller than one.
+\end{remark}
+
+\begin{remark}\label{rem:homogeneous}
+Theorems~\ref{thm:A} and~\ref{thm:B} and Corollary~\ref{cor:increment} remain true with $C_G\|g\|^2$ in place of $C_G(1+\|g\|^2)$. For Theorem~\ref{thm:B} it is enough to prove Lemma~\ref{lem:smallw} with $\|g\|^2$ in place of $K$. All other estimates of this section are linear in $X$, $Y$ and $E$, without an additive constant, so that afterwards we can put $K:=\|g\|^2$ everywhere. In the proof of Lemma~\ref{lem:smallw} the only additive constant comes from the set $\{d\ge h_0\}$. The function $1-|w|$ belongs to $H^1_0(G)$, because $|g|=1$. So Poincar\'e's inequality gives
+\[
+\int_{\{d\ge h_0,\,|w|<1/2\}}\frac{dx}{d(x)^2}\le\frac1{h_0^2}\,\bigl|\{|w|<\tfrac12\}\bigr|\le\frac4{h_0^2}\int_G(1-|w|)^2dx\le C\int_G|\nabla w|^2dx=C\|g\|^2 .
+\]
+The estimates \eqref{eq:modV2} and \eqref{eq:sumup}, which lead from Theorem~\ref{thm:B} to Theorem~\ref{thm:A}, do not contain an additive constant either, and Corollary~\ref{cor:increment} follows from Theorem~\ref{thm:A}.
+\end{remark}
+
+\section{The potential in the interior: proof of Theorem~\ref{thm:C}}\label{sec:potential}
+
+By scaling we may assume that $R=1$. In this section $u$ is a minimizer in $B_1$ and
+\[
+E:=E_\eps(u;B_1),\qquad k=\log\frac1\eps ,\qquad e:=e_\eps(u),\qquad V:=V_\eps(u),\qquad\Theta(x,r)=\frac1rE_\eps(u;B_r(x)).
+\]
+All constants are absolute. If $\eps\ge\eps_0$ with an absolute constant $\eps_0>0$, then Theorem~\ref{thm:C} is trivial, because $V\le e$. So we assume $0<\eps\le\eps_0$ and choose $\eps_0$ as small as needed; there will be finitely many conditions on $\eps_0$, and they contain only absolute constants. The map $u$ is smooth in $B_1$, and $|\nabla u|\le C/\eps$ in $B_{1-\eps}$.
+
+\subsection{An upper bound by the trace on a sphere}\label{subsec:spheres}
+For a closed ball $\overline{B_r(x)}\subset B_1$ let $A(x,r)$ be the Dirichlet integral $\int_{B_r(x)}|\nabla W|^2$ of the harmonic extension $W$ of $u|_{\partial B_r(x)}$ to $B_r(x)$. This is the smallest Dirichlet integral of all maps with this trace. The following lemma uses that $u$ is a minimizer. About the trace it uses only that $|u|\le1$.
+
+\begin{lemma}\label{lem:sphere}
+If $\overline{B_r(x)}\subset B_1$ and $r\ge4\eps$, then
+\[
+E_\eps(u;B_r(x))\le C\Bigl(1+\log\frac r\eps\Bigr)A(x,r)+C\eps\int_{\partial B_r(x)}e\,dS .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x=0$ and $f=u|_{\partial B_r}$, let $W_1$ be the harmonic extension of $f$ to $B_r$, and let $r'=r-\eps\ge\frac34r$. We put $W(y)=W_1(ry/r')$ for $|y|\le r'$. Then $|W|\le1$ and $\int_{B_{r'}}|\nabla W|^2\le A:=A(0,r)$. We apply Lemma~\ref{lem:average} in $B_{r'}$ to $W$ and $\delta(y)=r'-|y|$. Since $\delta<r$, the mean value over $|a|<\frac14$ of $E_\eps(W_a;B_{r'})$ is at most
+\begin{equation}\label{eq:meanWa}
+C\Bigl(1+\log\frac r\eps\Bigr)A+C\int_{B_{r'}\cap\{|W|<1/2\}}\min\Bigl(\frac1{\eps^2},\frac1{\delta^2}\Bigr)dy .
+\end{equation}
+
+\emph{Claim.} The integral in \eqref{eq:meanWa} is at most $CA+C\eps\int_{\partial B_r}V_\eps(f)dS$.
+
+We write $y=t\omega$ with $\omega\in S^2$ and $0<t<r'$, and we distinguish three parts of the domain of integration.
+
+(1) \emph{Rays with $|f(r\omega)|<\frac34$.} On each ray $\int_0^{r'}\min(\eps^{-2},\delta^{-2})t^2dt\le2r^2/\eps$. Moreover $V_\eps(f)\ge\frac{49}{1024}\eps^{-2}$ if $|f|<\frac34$. So these rays contribute at most
+\[
+\frac2\eps\int_{\partial B_r\cap\{|f|<3/4\}}dS\le42\,\eps\int_{\partial B_r}V_\eps(f)\,dS .
+\]
+
+(2) \emph{Rays with $|f(r\omega)|\ge\frac34$, part $t\ge\frac12r'$.} Let $\delta_0$ be the infimum of all $\delta\in(0,\frac12r']$ with $|W((r'-\delta)\omega)|<\frac12$, if such $\delta$ exist. Since $W(r'\omega)=f(r\omega)$,
+\[
+\frac14\le\int_0^{\delta_0}|\partial_rW|\,d\delta\le\delta_0^{1/2}\Bigl(\int_{r'/2}^{r'}|\partial_rW(t\omega)|^2dt\Bigr)^{1/2} .
+\]
+The contribution of this part of the ray is at most $r^2\int_{\delta_0}^\infty\delta^{-2}d\delta=r^2/\delta_0\le16r^2\int_{r'/2}^{r'}|\partial_rW|^2dt\le C\int_{r'/2}^{r'}|\partial_rW|^2t^2dt$. In total we get at most $CA$.
+
+(3) \emph{The ball $|y|<\frac12r'$.} Its contribution is at most $Cr$, and it is $0$ if $|W|\ge\frac12$ in this ball. Let $|W(y_0)|<\frac12$ for some $y_0$ with $|y_0|<\frac12r'$. If $A>c_0r$, where $c_0>0$ is an absolute constant, there is nothing to show. Let $A\le c_0r$, and let $b$ be the mean value of $f$. We expand $f$ in spherical harmonics, $f=\sum_{l\ge0}f_l$ on $\partial B_r$. Then
+\begin{equation}\label{eq:harmonics}
+A=\sum_{l\ge1}\frac lr\|f_l\|^2,\qquad\int_{\partial B_r}|\nabla_\tau f|^2dS=\sum_{l\ge1}\frac{l(l+1)}{r^2}\|f_l\|^2 ,
+\end{equation}
+where $\|\cdot\|$ is the norm of $L^2(\partial B_r)$. So $\int_{\partial B_r}|f-b|^2dS\le rA$, and by Poisson's formula $|W-b|\le C(A/r)^{1/2}\le Cc_0^{1/2}\le\frac18$ in $B_{r'/2}$ if $c_0$ is small. Hence $|b|<\frac58$, and $|f-b|\ge\frac18$ where $|f|\ge\frac34$. The set $\{|f|\ge\frac34\}\subset\partial B_r$ has measure at most $64rA\le64c_0r^2\le2\pi r^2$, if $c_0$ is small. So $\{|f|<\frac34\}$ has measure at least $2\pi r^2$, and
+\[
+\eps\int_{\partial B_r}V_\eps(f)dS\ge c\,\frac{r^2}\eps\ge c\,r .
+\]
+This proves the claim.
+
+We choose $a$ such that $E_\eps(W_a;B_{r'})$ is at most its mean value. On $\partial B_{r'}$ the map $W_a$ has the trace $P_a(f(r\omega))$. In the shell $r'<|y|<r$ let
+\[
+W_a(t\omega):=(1-\lambda)P_a(f(r\omega))+\lambda f(r\omega),\qquad\lambda=\frac{t-r'}\eps .
+\]
+By \eqref{eq:Pa} and \eqref{eq:modV} we have $|P_a(f)-f|^2+(1-|W_a|)^2\le C(1-|f|)^2\le C\eps^2V_\eps(f)$ there. Hence $|\partial_rW_a|^2+V_\eps(W_a)\le CV_\eps(f)$ and $|\nabla_\tau W_a|\le C|\nabla_\tau f|$ at corresponding points, and the shell has energy at most $C\eps\int_{\partial B_r}e\,dS$. The map $W_a$ belongs to $H^1(B_r;\R^2)$ and has the trace $f$. Since $u$ is a minimizer in $B_r$, $E_\eps(u;B_r)\le E_\eps(W_a;B_r)$.
+\end{proof}
+
+The next lemma is a form of the Gagliardo--Nirenberg inequality $|f|_{H^{1/2}}^2\le C\|f\|_{L^\infty}|f|_{W^{1,p}}$, $p>1$, on a sphere; see \cite[Corollary~3.2]{BM01} and \cite[(5.36)]{BBM04}. We give a short proof.
+
+\begin{lemma}\label{lem:Lp}
+If $\overline{B_r(x)}\subset B_1$, then
+\[
+A(x,r)\le C\,r\Bigl(r^{-1/2}\int_{\partial B_r(x)}|\nabla_\tau u|^{3/2}dS\Bigr)^{2/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+By scaling it is enough to consider the unit sphere: for smooth $f:S^2\to\Dbar$ we construct an extension $W$ to $B_1$ with
+\begin{equation}\label{eq:extension}
+\int_{B_1}|\nabla W|^2\le C\|\nabla_\tau f\|_{L^{3/2}(S^2)} .
+\end{equation}
+For $0<s\le\frac12$ and $\omega\in S^2$ let
+\[
+f_s(\omega)=\frac1{s^2}\int_{S^2}\beta\Bigl(\frac{|\omega-\omega'|^2}{s^2}\Bigr)f(\omega')\,dS(\omega') ,
+\]
+where $\beta\ge0$ is a smooth function on $[0,\infty)$ with support in $[0,1)$ and $\pi\int_0^1\beta=1$. Since the part of $S^2$ with $|\omega-\omega'|^2<v$ has area $\pi v$, the kernel has integral $1$ for all $\omega$ and $s$. So the integrals of its derivatives with respect to $s$ and $\omega$ vanish, and these derivatives are bounded by $Cs^{-3}\one_{\{|\omega-\omega'|<s\}}$. Therefore for every $b\in\R^2$
+\[
+|\partial_sf_s(\omega)|+|\nabla_\tau f_s(\omega)|\le\frac C{s^3}\int_{\{|\omega-\omega'|<s\}}|f(\omega')-b|\,dS(\omega').
+\]
+With $b=0$ we get the bound $C/s$. Let $m_s(\omega)$ be the mean value of $|\nabla_\tau f|$ over the cap $\{\omega'\in S^2:|\omega-\omega'|<s\}$. If $b$ is the mean value of $f$ over the cap, then Poincar\'e's inequality gives the bound $Cm_s(\omega)$. So
+\begin{equation}\label{eq:minbound}
+|\partial_sf_s|^2+|\nabla_\tau f_s|^2\le C\min(s^{-1},m_s)^2\le C\min\bigl(s^{-2},\,s^{-1/2}m_s^{3/2}\bigr).
+\end{equation}
+Let $W((1-s)\omega)=f_s(\omega)$ for $0<s\le\frac12$, and $W(t\omega)=b_1+2t(f_{1/2}(\omega)-b_1)$ for $0\le t<\frac12$, where $b_1$ is the mean value of $f_{1/2}$. This is a continuous extension of $f$, and by Poincar\'e's inequality on $S^2$
+\begin{equation}\label{eq:Wsphere}
+\int_{B_1}|\nabla W|^2\le C\int_0^{1/2}\int_{S^2}\bigl(|\partial_sf_s|^2+|\nabla_\tau f_s|^2\bigr)dS\,ds+C\int_{S^2}|\nabla_\tau f_{1/2}|^2dS .
+\end{equation}
+Let $I:=\int_{S^2}|\nabla_\tau f|^{3/2}dS$. All caps of radius $s$ have the same area. So Jensen's inequality and Fubini's theorem give $\int_{S^2}m_s^{3/2}dS\le I$. By \eqref{eq:minbound} the last term in \eqref{eq:Wsphere} is at most $C\min(1,I)\le CI^{2/3}$, and for $0<s_0\le\frac12$ the first term is at most
+\[
+C\int_0^{s_0}s^{-1/2}I\,ds+C\int_{s_0}^{1/2}s^{-2}ds .
+\]
+If $I^{-2/3}\le\frac12$, we choose $s_0=I^{-2/3}$ and get the bound $C(s_0^{1/2}I+s_0^{-1})\le CI^{2/3}$. If $I^{-2/3}>\frac12$, we choose $s_0=\frac12$ and get the bound $CI\le CI^{2/3}$. This is \eqref{eq:extension}.
+\end{proof}
+
+The next lemma bounds the energy of a minimizer in a smaller ball by a power of $k$, whatever the energy in the large ball is.
+
+\begin{lemma}\label{lem:polylog}
+If $\eps_0$ is small enough, then $E_\eps(u;B_{7/8})\le Ck^2$.
+\end{lemma}
+
+\begin{proof}
+Let $\Phi(r)=E_\eps(u;B_r)$ for $\frac78<r<\frac{15}{16}$; then $\Phi'(r)=\int_{\partial B_r}e\,dS$. By \eqref{eq:harmonics} and the Cauchy--Schwarz inequality
+\[
+A(0,r)\le\Bigl(\int_{\partial B_r}|u|^2dS\Bigr)^{1/2}\Bigl(\int_{\partial B_r}|\nabla_\tau u|^2dS\Bigr)^{1/2}\le C\,\Phi'(r)^{1/2}.
+\]
+So Lemma~\ref{lem:sphere} gives $\Phi(r)\le C_4\bigl(k\,\Phi'(r)^{1/2}+\eps\,\Phi'(r)\bigr)$. For every $r$ at least one of the inequalities
+\[
+\Phi'(r)\ge\frac{\Phi(r)^2}{4C_4^2k^2},\qquad\Phi'(r)\ge\frac{\Phi(r)}{2C_4\eps}
+\]
+holds, and at least one of them holds on a set of measure at least $\frac1{32}$. If this is the second one, then
+\[
+\Phi(\tfrac78)\le\exp\Bigl(-\frac1{64C_4\eps}\Bigr)\Phi(\tfrac{15}{16})\le\exp\Bigl(-\frac1{64C_4\eps}\Bigr)\frac C{\eps^2}\le1 ,
+\]
+if $\eps_0$ is small. If it is the first one and $\Phi(\frac78)>0$, then
+\[
+\frac1{\Phi(7/8)}\ge\int_{7/8}^{15/16}\frac{\Phi'(r)}{\Phi(r)^2}\,dr\ge\frac1{128C_4^2k^2} .\qedhere
+\]
+\end{proof}
+
+\subsection{Repulsion in the mean}\label{subsec:repulsion}
+Let
+\[
+N(x,r):=\frac{\Theta(x,r)}k=\frac{E_\eps(u;B_r(x))}{r\log(1/\eps)} .
+\]
+If $x$ is a point of a single straight vortex line, then $N(x,r)$ is about $2\pi$ as long as $\log(1/r)$ is small compared with $k$. So one can think of $N(x,r)$, up to a factor, as the number of vortex lines near $x$. By Lemma~\ref{lem:monotone} $N(x,r)$ is nondecreasing in $r$. The next proposition says that for a minimizer the mean value of $N(\cdot,2\eps^{1/8})$ with respect to the energy is bounded. So for every $M>0$ the energy in the set of all $y\in B_{9/16}$ with $N(y,2\eps^{1/8})\ge M$ is at most $CE/M$: most of the energy is at places where there are not many vortex lines close to each other.
+
+\begin{proposition}[Repulsion in the mean]\label{prop:repulsion}
+There are absolute constants $C$ and $\eps_0>0$ such that for $0<\eps\le\eps_0$ and every minimizer $u$ in $B_1$
+\[
+\int_{B_{9/16}}N(y,2\eps^{1/8})\,e(y)\,dy\le C\,E .
+\]
+\end{proposition}
+
+\begin{proof}
+If $E<\eps^{1/2}k$, then $N(y,2\eps^{1/8})\le E/(2\eps^{1/8}k)\le1$, and there is nothing to prove. Let $E\ge\eps^{1/2}k$. Let $\mu$ be the measure $k^{-1}e\,\one_{B_{5/8}}dx$, let
+\[
+t_j:=\frac{2^{-j}}{32}\qquad(j=-1,0,1,\dots,J),
+\]
+where $J$ is the largest $j$ with $t_j\ge2\eps^{1/8}$, and let
+\[
+A_j(x):=t_j^{-2}\mu(B_{t_j}(x)),\qquad A^*:=\max_{-1\le j\le J}A_j .
+\]
+Since $t_{J+1}<2\eps^{1/8}$, we have $(J+1)\log2>\frac k8-\log64$ and therefore $J+1\ge k/8$ if $\eps_0$ is small.
+
+\emph{(a) We show that}
+\begin{equation}\label{eq:Astar}
+\int_{\R^3}(A^*)^2dx\le CE .
+\end{equation}
+We have $t_j\le\frac1{16}$, so $A_j(x)=0$ for $|x|\ge\frac{11}{16}$. Let $|x|<\frac{11}{16}$ and $t=t_j$. Then $B_{2t}(x)\subset B_{13/16}$ and $t\ge2\eps^{1/8}\ge4\eps$. For $r\in(t,2t)$ Lemmas~\ref{lem:sphere} and~\ref{lem:Lp} give
+\[
+E_\eps(u;B_t(x))\le E_\eps(u;B_r(x))\le C\,k\,t\Bigl(t^{-1/2}\int_{\partial B_r(x)}|\nabla u|^{3/2}dS\Bigr)^{2/3}+C\eps\int_{\partial B_r(x)}e\,dS .
+\]
+We take the mean value over $r\in(t,2t)$ and use Jensen's inequality for the concave function $\sigma^{2/3}$. Since $B_{2t}(x)\subset B_{7/8}$, Lemma~\ref{lem:polylog} gives
+\[
+E_\eps(u;B_t(x))\le C\,k\,t\Bigl(t^{-3/2}\int_{B_{2t}(x)}|\nabla u|^{3/2}dy\Bigr)^{2/3}+C\,\frac\eps t\,k^2 .
+\]
+We divide by $kt^2$. Since $\eps kt^{-3}\le\eps^{5/8}k\le\eps^{1/2}$,
+\[
+A_j(x)\le C\Bigl(t^{-3}\int_{B_{2t}(x)}|\nabla u|^{3/2}dy\Bigr)^{2/3}+C\eps^{1/2}\le C\bigl(\mathcal Mf(x)\bigr)^{2/3}+C\eps^{1/2},\qquad f:=|\nabla u|^{3/2}\one_{B_{7/8}} .
+\]
+By the maximal theorem in $L^{4/3}(\R^3)$
+\[
+\int(A^*)^2\le C\int(\mathcal Mf)^{4/3}+C\eps\le C\int f^{4/3}+C\eps=C\int_{B_{7/8}}|\nabla u|^2+C\eps\le CE ,
+\]
+because $\eps\le\eps^{1/2}k\le E$.
+
+\emph{(b) Let $Q:=\sum_{j=-1}^J\int A_j^2dx$. We show that}
+\begin{equation}\label{eq:MW}
+Q\le66\int(A^*)^2dx .
+\end{equation}
+Let $q_j:=(\mu\times\mu)(\{(y,y'):|y-y'|<t_j\})$. By Fubini's theorem
+\[
+\int A_iA_j\,dx=t_i^{-2}t_j^{-2}\iint|B_{t_i}(y)\cap B_{t_j}(y')|\,d\mu(y)\,d\mu(y').
+\]
+If $|y-y'|<t_j$, then $B_{t_j}(y)\cap B_{t_j}(y')$ contains the ball of radius $\frac12t_j$ around the midpoint. So
+\begin{equation}\label{eq:qj}
+\int A_j^2dx\ge\frac\pi6\,\frac{q_j}{t_j} .
+\end{equation}
+Let $0\le i\le j\le J$. If the two balls meet, then $|y-y'|<t_i+t_j\le t_{i-1}$. So $\int A_iA_jdx\le\frac{4\pi}3t_i^{-2}t_jq_{i-1}$. The sum over $j\ge i$ is at most $\frac{8\pi}3q_{i-1}/t_i=\frac{16\pi}3q_{i-1}/t_{i-1}\le32\int A_{i-1}^2dx$ by \eqref{eq:qj}. Hence
+\[
+\int\Bigl(\sum_{j=0}^JA_j\Bigr)^2dx\le2\sum_{0\le i\le j\le J}\int A_iA_j\,dx\le64\,Q .
+\]
+On the other hand
+\[
+Q\le\int A^*\sum_{j=-1}^JA_j\,dx\le\int(A^*)^2dx+\Bigl(\int(A^*)^2dx\Bigr)^{1/2}(64\,Q)^{1/2} .
+\]
+Since $Q<\infty$, this gives $Q^{1/2}\le(4+\sqrt{17})(\int(A^*)^2dx)^{1/2}$ and hence \eqref{eq:MW}.
+
+\emph{(c) Conclusion.} For $y\in B_{9/16}$ and $0\le j\le J$ we have $B_{t_j}(y)\subset B_{5/8}$. So $\mu(B_{t_j}(y))/t_j=N(y,t_j)\ge N(y,2\eps^{1/8})$ by monotonicity. With \eqref{eq:qj}, \eqref{eq:MW} and \eqref{eq:Astar}
+\[
+\frac{J+1}k\int_{B_{9/16}}N(y,2\eps^{1/8})\,e(y)\,dy\le\sum_{j=0}^J\int_{B_{9/16}}\frac{\mu(B_{t_j}(y))}{t_j}\,d\mu(y)\le\sum_{j=0}^J\frac{q_j}{t_j}\le\frac6\pi\,Q\le CE .
+\]
+Since $J+1\ge k/8$, the proposition is proved.
+\end{proof}
+
+\begin{remark}\label{rem:MW}
+The function $A^*$ is a fractional maximal function of $\mu$, and $\sum_jA_j$ is comparable to a truncated Riesz potential of order one. That the $L^2$ norm of the potential is bounded by the $L^2$ norm of the maximal function is a special case of an inequality of Muckenhoupt and Wheeden \cite[Theorem~1]{MW74}, in the form for measures \cite[Proposition~3.1]{Ada86}; for the exponent $2$ the short argument in (b) is enough. The quantity $\sum_j\int\mu(B_{t_j}(y))\,t_j^{-1}\,d\mu(y)$ in (c) is the energy of $\mu$ that appears in Wolff's inequality \cite[Theorem~1]{HW83}.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:C}}\label{subsec:proofC}
+Let $0<\eps\le\eps_0$. We put $\rho_a:=\eps^{1/4}$, $\rho_b:=\eps^{1/8}$ and
+\[
+S:=\bigl\{x\in B_{1/2}:\ |u(y)|\le1-\sigma_0\text{ for some }y\in B_{\rho_a/2}(x)\bigr\},
+\]
+where $\sigma_0$ is the constant in Theorem~\ref{thm:BOS}.
+
+\emph{Small energy.} Let $E<\eps^{1/2}k$. For $x\in B_{3/4}$ we have $\Theta(x,\frac14)\le4E<\eta_0\log\frac1{4\eps}$ if $\eps_0$ is small. So $|u|>1-\sigma_0$ in $B_{1/8}(x)$ by Theorem~\ref{thm:BOS}(a), and part (b) with $r=\frac18$ gives $V(x)\le C\eps^2$, because $\dist(x,\partial B_1)>\frac14>\eps^{1/2}$ and $\Theta(x,\frac18)\le8E\le(8\eps)^{-\gamma_0}$ for small $\eps_0$. Hence $\zeta=2\eps V^{1/2}\le C\eps^2$ in $B_{3/4}$. By \eqref{eq:GL}
+\[
+\Delta\zeta=2\eps^{-2}|u|^2\zeta-2|\nabla u|^2 .
+\]
+Let $\chi\in C_c^\infty(B_{3/4})$ be a fixed function with $\chi=1$ on $B_{1/2}$. We multiply by $\chi^2\zeta$, integrate by parts, and use that $|u|\ge1-\sigma_0\ge\frac12$ in $B_{3/4}$:
+\[
+\frac1{2\eps^2}\int\chi^2\zeta^2\le\frac2{\eps^2}\int\chi^2|u|^2\zeta^2=2\int\chi^2\zeta|\nabla u|^2-\int\nabla\zeta\cdot\nabla(\chi^2\zeta)\le2\int\chi^2\zeta|\nabla u|^2+\int\zeta^2|\nabla\chi|^2 .
+\]
+The left side is at least $2\int_{B_{1/2}}V$, and the right side is at most $C\eps^2E$. This is more than we need. From now on $E\ge\eps^{1/2}k$.
+
+\emph{The set $B_{1/2}\setminus S$.} Let $x\in B_{1/2}\setminus S$ and $r=\frac12\rho_a$. By monotonicity and Lemma~\ref{lem:polylog} $\Theta(x,r)\le\Theta(x,\frac38)\le Ck^2\le(r/\eps)^{\gamma_0}$ for small $\eps_0$. So Theorem~\ref{thm:BOS}(b) gives $V(x)\le C\eps^2\rho_a^{-4}k^4=C\eps k^4\le\eps^{1/2}\le E/k$. Hence
+\begin{equation}\label{eq:offS}
+\int_{B_{1/2}\setminus S}V\,dx\le C\,\frac Ek .
+\end{equation}
+
+\emph{The set $S$.} Let $x\in S$. By Theorem~\ref{thm:BOS}(a) with $r=\rho_a$, by monotonicity and by Lemma~\ref{lem:polylog}
+\begin{equation}\label{eq:Nbounds}
+\eta_1:=\tfrac34\eta_0\le N(x,r)\le Ck\qquad(\rho_a\le r\le\tfrac38).
+\end{equation}
+We choose a good radius. Let $r_j=4^{-j}\rho_b$ for $j=0,\dots,J'$, where $J'$ is the largest $j$ with $r_j\ge\rho_a$. Since $\log(\rho_b/\rho_a)=k/8$, we have $J'\ge k/12$ for small $\eps_0$. By \eqref{eq:Nbounds} and $\log t\le t$
+\[
+\sum_{j=1}^{J'}\log\frac{\Theta(x,4r_j)}{\Theta(x,r_j)}=\log\frac{\Theta(x,\rho_b)}{\Theta(x,r_{J'})}\le\log\frac{N(x,\rho_b)}{\eta_1}\le\frac{N(x,\rho_b)}{\eta_1} .
+\]
+So there is a radius $r=r(x)\in\{r_1,\dots,r_{J'}\}$ with
+\[
+\log\frac{\Theta(x,4r)}{\Theta(x,r)}\le\frac{12}{\eta_1k}N(x,\rho_b)\le M
+\]
+with an absolute constant $M$. Since $e^t-1\le e^Mt$ for $0\le t\le M$, we get $\Theta(x,4r)-\Theta(x,r)\le\frac CkN(x,\rho_b)\Theta(x,r)$. Now \eqref{eq:monotone} for the radii $2r$ and $4r$ gives
+\[
+\begin{aligned}
+\int_{B_{2r}(x)}V\,dy&\le2r\bigl(\Theta(x,4r)-\Theta(x,2r)\bigr)\le2r\bigl(\Theta(x,4r)-\Theta(x,r)\bigr)\\
+&\le\frac CkN(x,\rho_b)\,r\,\Theta(x,r)=\frac CkN(x,\rho_b)\int_{B_r(x)}e\,dy .
+\end{aligned}
+\]
+For $|y-x|<r\le\rho_b$ we have $B_{\rho_b}(x)\subset B_{2\rho_b}(y)$ and hence $N(x,\rho_b)\le2N(y,2\rho_b)$. So
+\begin{equation}\label{eq:goodradius}
+\int_{B_{2r(x)}(x)}V\,dy\le\frac Ck\int_{B_{r(x)}(x)}N(y,2\rho_b)\,e(y)\,dy\qquad(x\in S).
+\end{equation}
+By the covering lemma \eqref{eq:Vitali} there are $x_1,\dots,x_L\in S$ such that the balls $B_{r(x_l)}(x_l)$ are disjoint and the balls $B_{2r(x_l)}(x_l)$ cover $S$. The disjoint balls are contained in $B_{9/16}$. We sum \eqref{eq:goodradius} over these balls and use Proposition~\ref{prop:repulsion}:
+\[
+\int_SV\,dx\le\frac Ck\int_{B_{9/16}}N(y,2\rho_b)\,e(y)\,dy\le C\,\frac Ek .
+\]
+With \eqref{eq:offS} this proves Theorem~\ref{thm:C}.\qed
+
+\section{The Jacobian in the interior: proof of Theorem~\ref{thm:D}}\label{sec:jacobian}
+
+\subsection{The Jacobian and the weighted Dirichlet integral}\label{subsec:jacobian}
+The first part of the next lemma is a pointwise inequality. The second part is an identity for solutions. Together they show that the Jacobian is controlled by $\zeta^{1/2}|\nabla u|^2$.
+
+\begin{lemma}\label{lem:jacobian}
+Let $A\subset\R^3$ be a bounded open set, let $0<\eps<1$, and let $u\in H^1(A;\R^2)$ be a weak solution of \eqref{eq:GL} with $|u|\le1$. Let $\zeta=1-|u|^2$.
+
+\textup{(a)} For every $\tau>0$, almost everywhere in $A$,
+\begin{equation}\label{eq:pointwise}
+|Ju|\le\tfrac12(\zeta+\tau)^{1/2}|\nabla u|^2+\tfrac18(\zeta+\tau)^{-1/2}|\nabla\zeta|^2 .
+\end{equation}
+
+\textup{(b)} If $\zeta\in H^1_0(A)$, then
+\begin{equation}\label{eq:identity}
+\int_A\zeta^{1/2}|\nabla u|^2=\frac14\int_{\{\zeta>0\}}\zeta^{-1/2}|\nabla\zeta|^2+\frac1{\eps^2}\int_A|u|^2\zeta^{3/2}
+\end{equation}
+and
+\begin{equation}\label{eq:Jglobal}
+\int_A|Ju|\le\int_A\zeta^{1/2}|\nabla u|^2 .
+\end{equation}
+
+\textup{(c)} If $\chi\in C_c^\infty(A)$ and $0\le\chi\le1$, then
+\begin{equation}\label{eq:Jlocal}
+\int_A\chi|Ju|\le\int_A\chi\,\zeta^{1/2}|\nabla u|^2+\frac\eps2\int_A\chi|\nabla u|^2+\frac\eps4\,\sup|\Delta\chi|\int_{\supp\chi}V_\eps(u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The map $u$ is smooth in $A$. Near a point with $u\ne0$ we write $u=\varrho e^{i\vphi}$ with smooth real functions $\varrho>0$ and $\vphi$, and we put $a=|\nabla\varrho|$ and $b=\varrho|\nabla\vphi|$. Then $|\nabla u|^2=a^2+b^2$, $u_{x_i}\wedge u_{x_j}=\varrho(\varrho_{x_i}\vphi_{x_j}-\varrho_{x_j}\vphi_{x_i})$ and
+\[
+|Ju|=\varrho|\nabla\varrho\times\nabla\vphi|\le ab,\qquad|\nabla\zeta|^2=4\varrho^2a^2=4(1-\zeta)a^2 .
+\]
+So the right side of \eqref{eq:pointwise} is
+\[
+\frac{\zeta+\tau}{2(\zeta+\tau)^{1/2}}(a^2+b^2)+\frac{1-\zeta}{2(\zeta+\tau)^{1/2}}a^2=\tfrac12(\zeta+\tau)^{1/2}b^2+\tfrac12(1+\tau)(\zeta+\tau)^{-1/2}a^2\ge(1+\tau)^{1/2}ab\ge|Ju| .
+\]
+Almost everywhere on $\{u=0\}$ we have $\nabla u=0$ and $Ju=0$. This proves (a).
+
+For (b) and (c) let $\chi$ be as in (c), or let $\chi\equiv1$ if $\zeta\in H^1_0(A)$. For $\tau>0$ let
+\[
+h:=(\zeta+\tau)^{1/2}-\tau^{1/2} .
+\]
+Then $0\le h\le\zeta^{1/2}$, and $h$ is a Lipschitz function of $\zeta$ that vanishes for $\zeta=0$. So $\chi hu\in H^1_0(A;\R^2)$ is an admissible test function in \eqref{eq:GL}. Since $\sum_mu^m\nabla u^m=-\frac12\nabla\zeta$,
+\[
+\int_A\chi h|\nabla u|^2-\frac12\int_A\nabla\zeta\cdot\nabla(\chi h)=\frac1{\eps^2}\int_A\chi h\,\zeta|u|^2 .
+\]
+We have $\nabla h=\frac12(\zeta+\tau)^{-1/2}\nabla\zeta$ and $h\nabla\zeta=\nabla H$ with $H:=\int_0^\zeta\bigl((s+\tau)^{1/2}-\tau^{1/2}\bigr)ds$. Therefore
+\begin{equation}\label{eq:testtau}
+\frac14\int_A\chi(\zeta+\tau)^{-1/2}|\nabla\zeta|^2=\int_A\chi h|\nabla u|^2-\frac1{\eps^2}\int_A\chi h\,\zeta|u|^2+\frac12\int_AH\Delta\chi ,
+\end{equation}
+where the last term is absent if $\chi\equiv1$.
+
+(b) Let $\chi\equiv1$ and $\tau\downarrow0$. Then $h$ increases to $\zeta^{1/2}$ and $(\zeta+\tau)^{-1/2}$ increases to $\zeta^{-1/2}$ on $\{\zeta>0\}$, while $\nabla\zeta=0$ almost everywhere on $\{\zeta=0\}$. By monotone convergence \eqref{eq:testtau} gives \eqref{eq:identity}; all terms are finite because $u\in H^1$. From \eqref{eq:pointwise} and \eqref{eq:testtau} we get
+\[
+\int_A|Ju|\le\frac12\int_A(\zeta+\tau)^{1/2}|\nabla u|^2+\frac12\int_Ah|\nabla u|^2 ,
+\]
+and $\tau\downarrow0$ gives \eqref{eq:Jglobal}.
+
+(c) Since $(s+\tau)^{1/2}-\tau^{1/2}\le s/(2\tau^{1/2})$, we have $0\le H\le\zeta^2/(4\tau^{1/2})=\eps^2V_\eps(u)/\tau^{1/2}$. We multiply \eqref{eq:pointwise} by $\chi$, integrate, and insert \eqref{eq:testtau}:
+\[
+\int_A\chi|Ju|\le\frac12\int_A\chi(\zeta+\tau)^{1/2}|\nabla u|^2+\frac12\int_A\chi h|\nabla u|^2+\frac{\eps^2}{4\tau^{1/2}}\sup|\Delta\chi|\int_{\supp\chi}V_\eps(u).
+\]
+Here $(\zeta+\tau)^{1/2}\le\zeta^{1/2}+\tau^{1/2}$ and $h\le\zeta^{1/2}$. We choose $\tau=\eps^2$.
+\end{proof}
+
+For minimizers as in Theorem~\ref{thm:A} we have $\zeta\in H^1_0(G)$, because $|g|=1$. So \eqref{eq:Jglobal} holds with $A=G$ and $u=u_\eps$.
+
+\subsection{Two facts at every scale}\label{subsec:scales}
+For the rest of the section let $R=1$, let $u$ be a minimizer in $B_1$ and $0<\eps\le\eps_0$, with an absolute constant $\eps_0$ that we may choose as small as needed. We use the notation of Section~\ref{sec:potential}. Let
+\[
+\sigma_1:=\min(\sigma_0,\tfrac1{10}),\qquad\mathcal V:=\{x\in B_1:|u(x)|\le1-\sigma_1\} .
+\]
+There are absolute constants $C$, $C_6\ge2$ and $c_4>0$ such that
+\begin{align}
+\Theta(x,t)&\le C\log^2\frac t\eps&&\text{for }x\in B_{3/4},\ C_6\eps\le t\le\tfrac15 ,\label{eq:allscales}\\
+\int_{B_\eps(x)}V\,dy&\ge c_4\,\eps&&\text{for }x\in\mathcal V\cap B_{7/8} .\label{eq:core}
+\end{align}
+
+For \eqref{eq:allscales} let $t_1=\frac87t$. Then $B_{t_1}(x)\subset B_1$, and $y\mapsto u(x+t_1y)$ is a minimizer in $B_1$ with $\eps/t_1$ in place of $\eps$. If $C_6$ is large, then $\eps/t_1$ is as small as Lemma~\ref{lem:polylog} requires. This lemma has no hypothesis on the energy or on the trace, and it gives $E_\eps(u;B_t(x))\le Ct_1\log^2(t_1/\eps)$.
+
+For \eqref{eq:core} we use $|\nabla u|\le C/\eps$. There is an absolute constant $c\in(0,1)$ with $|u|\le1-\frac12\sigma_1$ in $B_{c\eps}(x)$, and there $V\ge\sigma_1^2/(16\eps^2)$.
+
+\subsection{The vorticity set is not isolated at any scale}\label{subsec:notisolated}
+By \eqref{eq:core} a point of $\mathcal V$ carries potential energy at least $c_4\eps$ in the ball of radius $\eps$. The next lemma says that in the ball of radius $2^i\eps$ there is much more. It can also be deduced from an estimate of Bethuel, Brezis and Orlandi for all solutions; see Remark~\ref{rem:moredense}. We give a direct proof, which uses that $u$ is a minimizer.
+
+\begin{lemma}\label{lem:notisolated}
+There are absolute constants $i_0$ and $c_5>0$ with the following property. If $x\in\mathcal V\cap B_{11/16}$, $i\ge i_0$ is an integer and $r:=2^i\eps\le\frac1{32}$, then
+\[
+\int_{B_{2r}(x)}V\,dy\ge c_5\,2^{i/4}\,\eps .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Phi(t):=E_\eps(u;B_t(x))$, so that $\Theta(x,t)=\Phi(t)/t$ and $\Phi'(t)=\int_{\partial B_t(x)}e\,dS$. Let $C_5\ge1$ be an absolute constant, which will be chosen in (a), and let
+\[
+\mathcal G:=\{t\in(C_5\eps,r):\partial B_t(x)\cap\mathcal V=\emptyset\},\qquad\mathcal B:=(C_5\eps,r)\setminus\mathcal G .
+\]
+
+\emph{(a) For $t\in\mathcal G$ we have $\Phi(t)\le\frac23t\,\Phi'(t)$.} We may assume that $x=0$. On $\partial B_t$ we have $|u|>1-\sigma_1\ge\frac9{10}$. Since the sphere is simply connected, $u=\varrho e^{i\vphi}$ on $\partial B_t$ with smooth real functions $\varrho$ and $\vphi$. Let $\hat\vphi$ be the harmonic extension of $\vphi$ to $B_t$, and let $t'=t-\eps$. We define a map $v$ on $B_t$. For $|y|\le t'$ let $v(y)=\exp(i\hat\vphi(ty/t'))$, and for $t'<|y|<t$, $y=|y|\omega$, let
+\[
+v(y)=\bigl(1-\lambda+\lambda\varrho(t\omega)\bigr)e^{i\vphi(t\omega)},\qquad\lambda=\frac{|y|-t'}\eps .
+\]
+This is a Lipschitz map with $v=u$ on $\partial B_t$. By \eqref{eq:harmonics}
+\[
+\int_{B_{t'}}|\nabla v|^2\le\int_{B_t}|\nabla\hat\vphi|^2\le\frac t2\int_{\partial B_t}|\nabla_\tau\vphi|^2dS\le\frac t2\Bigl(\frac{10}9\Bigr)^2\int_{\partial B_t}|\nabla_\tau u|^2dS\le\frac{100}{81}\,t\,\Phi'(t),
+\]
+and $V_\eps(v)=0$ in $B_{t'}$. So the energy of $v$ in $B_{t'}$ is at most $0.618\,t\,\Phi'(t)$. In the shell $|\partial_rv|^2=(1-\varrho)^2/\eps^2\le4V_\eps(u)$, $|\nabla_\tau v|\le C|\nabla_\tau u|$ and $V_\eps(v)\le V_\eps(u)$, where $u$ is taken at the point $t\omega$. So the shell has energy at most $C\eps\,\Phi'(t)$, and this is at most $0.04\,t\,\Phi'(t)$ if $C_5$ is large. Since $u$ is a minimizer in $B_t$, $\Phi(t)\le E_\eps(v;B_t)\le\frac23t\,\Phi'(t)$.
+
+\emph{(b) The set $\mathcal B$ is large.} By (a) $\frac{\partial}{\partial t}\log\Theta(x,t)=\frac{\Phi'(t)}{\Phi(t)}-\frac1t\ge\frac1{2t}$ for $t\in\mathcal G$, and by Lemma~\ref{lem:monotone} the derivative is nonnegative for all $t$. By \eqref{eq:allscales} $\Theta(x,r)\le Ci^2$, and by \eqref{eq:core} $\Theta(x,C_5\eps)\ge c_4/C_5$. So
+\[
+\frac12\int_{\mathcal G}\frac{dt}t\le\log\frac{\Theta(x,r)}{\Theta(x,C_5\eps)}\le2\log i+C .
+\]
+The integral of $dt/t$ over $(C_5\eps,r)$ is $i\log2-\log C_5$. Hence $\int_{\mathcal B}\frac{dt}t\ge i\log2-4\log i-C\ge\frac i2\log2$, if $i_0$ is large. The part of $\mathcal B$ below $2^{i/4}\eps$ contributes at most $\frac i4\log2$. Therefore
+\[
+\bigl|\mathcal B\cap(2^{i/4}\eps,r)\bigr|\ge2^{i/4}\eps\int_{\mathcal B\cap(2^{i/4}\eps,r)}\frac{dt}t\ge2^{i/4}\eps\,\frac i4\log2\ge2^{i/4}\eps\qquad(i\ge6).
+\]
+
+\emph{(c) Conclusion.} For each $t\in\mathcal B$ there is a point $z\in\mathcal V$ with $|z-x|=t$. Let $B_\eps(z_1),\dots,B_\eps(z_M)$ be a maximal family of disjoint balls with centres in $\mathcal V\cap B_r(x)$. Every $z\in\mathcal V\cap B_r(x)$ has distance less than $2\eps$ from one of the points $z_l$. So $\mathcal B$ is covered by the $M$ intervals of length $4\eps$ around the numbers $|z_l-x|$, and (b) gives $M\ge\frac142^{i/4}$. The balls $B_\eps(z_l)$ are contained in $B_{2r}(x)$, and $z_l\in B_{7/8}$. By \eqref{eq:core}
+\[
+\int_{B_{2r}(x)}V\,dy\ge M\,c_4\,\eps\ge\frac{c_4}4\,2^{i/4}\,\eps .\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:moredense}
+Any positive power of $2^i$ would be enough in Lemma~\ref{lem:notisolated}. The proof gives more: if $i_0$ is large, then $\int_{B_{2r}(x)}V\,dy\ge c\,i^{-4}\,2^i\,\eps$. Indeed, we have seen in (b) that $\int_{\mathcal G}\frac{dt}t\le4\log i+C$. Let $m$ be the smallest integer with $m\log2\ge4\log i+C+1$. Then $2^{-m}r\ge c\,i^{-4}r>C_5\eps$ for large $i_0$, and the integral of $dt/t$ over $\mathcal B\cap(2^{-m}r,r)$ is at least $1$. So $|\mathcal B|\ge2^{-m}r$, and part (c) is unchanged. For comparison, a straight vortex line through $x$ has the potential energy of about $2\pi r$ in $B_{2r}(x)$.
+
+A bound of the same kind follows from a theorem of Bethuel, Brezis and Orlandi \cite[Theorem~3, p.~447]{BBO01}: if $u$ is a solution of \eqref{eq:GL} in $B_1$ with $|u|\le1$ and $0<\delta<\frac18$, then
+\[
+E_\eps(u;B_\delta)\le C\bigl(P^{1/3}E_\eps(u;B_1)+P^{2/3}+\delta^3E_\eps(u;B_1)\bigr),\qquad P=4\int_{B_1}V_\eps(u)\,dy .
+\]
+In the situation of Lemma~\ref{lem:notisolated} we apply this to the map $y\mapsto u(x+ry)$, with $2^{-i}$ in place of $\eps$ and with $\delta=\delta_1i^{-1/2}$. Then $P=\frac4r\int_{B_r(x)}V$, and by \eqref{eq:allscales}
+\[
+\Theta(x,\delta r)\le\frac C\delta\bigl(i^2P^{1/3}+P^{2/3}\bigr)+C\delta_1^2\,i .
+\]
+The left side is at least $c\,i$ for large $i$, by \cite[Theorem~2]{BBO01}. If the absolute constant $\delta_1$ is small, we get $c\,i\le C\,i^{1/2}(i^2P^{1/3}+P^{2/3})$ and therefore $\int_{B_r(x)}V\,dy\ge c\,i^{-9/2}\,2^i\,\eps$.
+\end{remark}
+
+\subsection{Decay away from the vorticity set}\label{subsec:decay}
+For $y\in B_{1/2}$ let $D(y)=\dist(y,\mathcal V)$, and $D(y)=\infty$ if $\mathcal V=\emptyset$. There is an absolute constant $i_1$ such that
+\begin{equation}\label{eq:decay}
+\zeta(y)^{1/2}\le C\,i\,2^{-i}\qquad\text{if }i\ge i_1,\ 2^i\eps\le\tfrac1{64}\text{ and }D(y)\ge2^i\eps .
+\end{equation}
+To see this, let $r=2^i\eps$. The ball $B_r(y)$ does not meet $\mathcal V$, so $|u|>1-\sigma_0$ in $B_r(y)$. By \eqref{eq:allscales} $\Theta(y,r)\le Ci^2\le2^{\gamma_0i}=(r/\eps)^{\gamma_0}$ for large $i$. So Theorem~\ref{thm:BOS}(b) gives $V(y)\le C\eps^2r^{-4}i^4$, and $\zeta(y)=2\eps V(y)^{1/2}\le C\,2^{-2i}\,i^2$.
+
+\subsection{Summation over the scales}\label{subsec:summation}
+We fix an integer $i_2\ge\max(i_0,i_1,6)$ with $2^{i_2}\ge C_6$. Let $I$ be the largest integer with $2^I\eps\le\frac1{64}$; we have $I\ge i_2$ if $\eps_0$ is small. Table~\ref{tab:constants2} shows the order in which the constants of this section and of Section~\ref{sec:potential} are chosen. The number $\eps_0$ is chosen last. With the absolute constants $C$ of the places in question we need for all $\eps\le\eps_0$ that
+\begin{itemize}
+\item $k\ge150$, and $C\eps^{-2}\exp(-1/(64C_4\eps))\le1$ in the proof of Lemma~\ref{lem:polylog};
+\item $8\eps^{1/2}k\le\min(1,\eta_0)$, $Ck^2\le(\frac12\eps^{-3/4})^{\gamma_0}$ and $C\eps^{1/2}k^4\le1$ in Section~\ref{subsec:proofC};
+\item $2^{i_2}\eps\le\frac1{64}$ in this section.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lll}
+\hline
+constant & meaning & chosen after\\
+\hline
+$\sigma_0,\gamma_0,\eta_0$ & constants of Theorem~\ref{thm:BOS} & ---\\
+$C_4$ & coefficient in the proof of Lemma~\ref{lem:polylog} & ---\\
+$\sigma_1=\min(\sigma_0,\frac1{10})$ & threshold in the definition of $\mathcal V$ & $\sigma_0$\\
+$c_4$ & potential energy near a point of $\mathcal V$, see \eqref{eq:core} & $\sigma_1$\\
+$C_6$ & smallest scale $C_6\eps$ in \eqref{eq:allscales} & $C_4$\\
+$C_5$ & smallest radius $C_5\eps$ in the proof of Lemma~\ref{lem:notisolated} & ---\\
+$i_0$, $c_5$ & smallest scale $2^{i_0}\eps$ and constant in Lemma~\ref{lem:notisolated} & $c_4$, $C_5$, $C_6$\\
+$i_1$ & smallest scale $2^{i_1}\eps$ in \eqref{eq:decay} & $\gamma_0$, $C_6$\\
+$i_2$ & $Y_{\rm low}$ contains the scales below $2^{i_2}\eps$ & $i_0$, $i_1$, $C_6$\\
+$\eps_0$ & upper bound for $\eps$; see the list in Section~\ref{subsec:summation} & all constants above\\
+\hline
+\end{tabular}
+\smallskip
+\caption{The constants of Sections~\ref{sec:potential} and~\ref{sec:jacobian} and the order in which they are chosen. All of them are absolute.}
+\label{tab:constants2}
+\end{table}
+
+We decompose $B_{1/2}$ into the sets
+\begin{gather*}
+Y_{\rm low}=\{D<2^{i_2}\eps\},\qquad Y_i=\{2^i\eps\le D<2^{i+1}\eps\}\quad(i_2\le i\le I),\\
+Y_{\rm far}=\{D\ge2^{I+1}\eps\} .
+\end{gather*}
+
+\emph{The sets $Y_i$.} Let $x_1,\dots,x_L\in\mathcal V\cap B_{9/16}$ be a maximal family of points such that the balls $B_{2^{i+1}\eps}(x_l)$ are disjoint. For $y\in Y_i$ there is $z\in\mathcal V$ with $|y-z|<2^{i+1}\eps\le\frac1{32}$. So $z\in B_{9/16}$, and $|z-x_l|<2^{i+2}\eps$ for some $l$. Hence the balls $B_{6\cdot2^i\eps}(x_l)$ cover $Y_i$. Their radius is less than $\frac15$, and \eqref{eq:decay} and \eqref{eq:allscales} give
+\[
+\int_{Y_i}\zeta^{1/2}|\nabla u|^2\le C\,i\,2^{-i}\sum_{l=1}^LE_\eps\bigl(u;B_{6\cdot2^i\eps}(x_l)\bigr)\le C\,i\,2^{-i}\,L\,2^i\eps\,i^2=C\,i^3\,\eps L .
+\]
+The disjoint balls $B_{2^{i+1}\eps}(x_l)$ are contained in $B_{5/8}$, and by Lemma~\ref{lem:notisolated} with $r=2^i\eps$ the integral of $V$ over each of them is at least $c_52^{i/4}\eps$. So $\eps L\le C2^{-i/4}\int_{B_{5/8}}V$ and
+\begin{equation}\label{eq:Yi}
+\int_{Y_i}\zeta^{1/2}|\nabla u|^2\le C\,i^3\,2^{-i/4}\int_{B_{5/8}}V\,dx .
+\end{equation}
+
+\emph{The set $Y_{\rm low}$.} Now let $x_1,\dots,x_L\in\mathcal V\cap B_{9/16}$ be a maximal family of points such that the balls $B_\eps(x_l)$ are disjoint. By \eqref{eq:core} $L\le C\eps^{-1}\int_{B_{5/8}}V$. As before the balls with the centres $x_l$ and the radius $(2^{i_2}+2)\eps$ cover $Y_{\rm low}$. So $|Y_{\rm low}|\le C\eps^2\int_{B_{5/8}}V$, and since $\zeta^{1/2}|\nabla u|^2\le C\eps^{-2}$,
+\begin{equation}\label{eq:Ylow}
+\int_{Y_{\rm low}}\zeta^{1/2}|\nabla u|^2\le C\int_{B_{5/8}}V\,dx .
+\end{equation}
+
+\emph{The set $Y_{\rm far}$.} We have $2^{-I}\le128\,\eps$ and $I\le Ck$. By \eqref{eq:decay} with $i=I$ we get $\zeta^{1/2}\le Ck\eps\le C/k$ on $Y_{\rm far}$. So
+\begin{equation}\label{eq:Yfar}
+\int_{Y_{\rm far}}\zeta^{1/2}|\nabla u|^2\le C\,\frac Ek .
+\end{equation}
+
+Since $\sum_ii^32^{-i/4}<\infty$, the sum of \eqref{eq:Yi}, \eqref{eq:Ylow} and \eqref{eq:Yfar} is
+\begin{equation}\label{eq:sumscales}
+\int_{B_{1/2}}\zeta^{1/2}|\nabla u|^2\,dx\le C\int_{B_{5/8}}V\,dx+C\,\frac Ek .
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:D}}\label{subsec:proofD}
+If $\eps_0<\eps\le\frac12$, the theorem is trivial, because $\zeta^{1/2}|\nabla u|^2+|Ju|\le3e$. Let $\eps\le\eps_0$. We cover $B_{5/8}$ by balls $B_{3/16}(x_1),\dots,B_{3/16}(x_n)$ with $x_l\in B_{5/8}$ and an absolute number $n$. The balls $B_{3/8}(x_l)$ are contained in $B_1$. Theorem~\ref{thm:C} in these balls gives
+\[
+\int_{B_{5/8}}V\,dx\le\sum_{l=1}^n\int_{B_{3/16}(x_l)}V\,dx\le C\sum_{l=1}^n\frac{E_\eps(u;B_{3/8}(x_l))}{\log(3/(8\eps))}\le C\,\frac Ek .
+\]
+With \eqref{eq:sumscales} we get the first half of \eqref{eq:D}: $\int_{B_{1/2}}\zeta^{1/2}|\nabla u|^2\le CE/k$. We apply this estimate also in the balls $B_{3/8}(x_l)$, and obtain
+\[
+\int_{B_{5/8}}\zeta^{1/2}|\nabla u|^2\,dx\le C\,\frac Ek .
+\]
+Now let $\chi\in C_c^\infty(B_{5/8})$ be a fixed function with $0\le\chi\le1$ and $\chi=1$ on $B_{1/2}$. By \eqref{eq:Jlocal}
+\[
+\int_{B_{1/2}}|Ju|\,dx\le\int_{B_{5/8}}\zeta^{1/2}|\nabla u|^2\,dx+C\,\eps\,E\le C\,\frac Ek .
+\]
+The proof of Theorem~\ref{thm:D} is complete.\qed
+
+\section{Proof of Theorem~\ref{thm:A} and of Corollary~\ref{cor:increment}}\label{sec:conclusion}
+
+\subsection{A covering}\label{subsec:covering}
+Let $u=u_\eps$ be a minimizer as in Theorem~\ref{thm:A}, $e=e_\eps(u)$ and $\zeta=1-|u|^2$. We show that
+\begin{equation}\label{eq:sumup}
+\int_GV_\eps(u)\,dx+\int_G\zeta^{1/2}|\nabla u|^2\,dx+\int_G|Ju|\,dx\le C\int_G\frac{e_\eps(u)}{\log(2+d(x)/\eps)}\,dx
+\end{equation}
+with an absolute constant $C$.
+
+\emph{Near the boundary.} We have $V_\eps(u)\le e$, $\zeta^{1/2}|\nabla u|^2\le2e$ and $|Ju|\le\frac12|\nabla u|^2\le e$. Where $d<4\eps$, the weight $1/\log(2+d/\eps)$ is at least $1/\log6$. So the parts of the three integrals over $\{d<4\eps\}$ are bounded by the right side of \eqref{eq:sumup}.
+
+\emph{The interior.} For $x\in G$ with $d(x)\ge4\eps$ let $r(x)=\frac12d(x)\ge2\eps$. We choose a maximal family of points $x_i\in\{d\ge4\eps\}$ such that the balls $B_{r_i/10}(x_i)$ with $r_i=r(x_i)$ are disjoint. The family is finite. Let $d(x)\ge4\eps$ and $r=r(x)$. The ball $B_{r/10}(x)$ meets one of the balls $B_{r_i/10}(x_i)$. Since $r\le r_i+\frac12|x-x_i|$, we get $|x-x_i|<\frac1{10}(r+r_i)\le\frac15r_i+\frac1{20}|x-x_i|$ and so $|x-x_i|\le\frac4{19}r_i<\frac12r_i$. Hence the balls $B_{r_i/2}(x_i)$ cover $\{d\ge4\eps\}$.
+
+If $y\in B_{r_i}(x_i)$, then $r_i<d(y)<3r_i$. For fixed $y$ the disjoint balls $B_{r_i/10}(x_i)$ with $y\in B_{r_i}(x_i)$ have radius at least $\frac1{30}d(y)$, and they are contained in the ball around $y$ with radius $\frac{11}{10}d(y)$. So there are at most $33^3$ of them, and every point $y$ belongs to at most $33^3$ of the balls $B_{r_i}(x_i)$.
+
+The map $u$ is a minimizer in $B_{r_i}(x_i)\subset G$, and $\eps\le\frac12r_i$. Theorems~\ref{thm:C} and~\ref{thm:D} give
+\[
+\int_{B_{r_i/2}(x_i)}\bigl(V_\eps(u)+\zeta^{1/2}|\nabla u|^2+|Ju|\bigr)dx\le\frac C{\log(r_i/\eps)}\int_{B_{r_i}(x_i)}e\,dx .
+\]
+On $B_{r_i}(x_i)$ we have $d<3r_i$. Let $t=r_i/\eps\ge2$. Since $t^3-3t-2=(t-2)(t+1)^2\ge0$,
+\[
+\log\Bigl(2+\frac d\eps\Bigr)\le\log(2+3t)\le3\log t=3\log\frac{r_i}\eps .
+\]
+So the right side of the last estimate is at most $3C\int_{B_{r_i}(x_i)}e/\log(2+d/\eps)\,dx$. We sum over $i$ and obtain \eqref{eq:sumup}.
+
+\subsection{Proof of Theorem~\ref{thm:A}}\label{subsec:proofA}
+By \eqref{eq:sumup} and Theorem~\ref{thm:B} the integrals over $G$ of $V_\eps(u_\eps)$, of $(1-|u_\eps|^2)^{1/2}|\nabla u_\eps|^2$ and of $|Ju_\eps|$ are at most $C_G(1+\|g\|^2)$. By \eqref{eq:modV2} the same is true for the integral of $|\nabla|u_\eps||^2$.\qed
+
+\begin{remark}\label{rem:alsozeta}
+We have also proved that
+\begin{equation}\label{eq:zetahalf}
+\int_G|Ju_\eps|\,dx\le\int_G(1-|u_\eps|^2)^{1/2}|\nabla u_\eps|^2\,dx\le C_G\bigl(1+\|g\|^2\bigr) ;
+\end{equation}
+the first inequality is \eqref{eq:Jglobal}. The bound of $\int_G|\nabla|u_\eps||^2$ also follows from \eqref{eq:zetahalf} and \eqref{eq:modzeta}, because $\zeta\le\zeta^{1/2}$. But this way uses Theorem~\ref{thm:D}, and the proof above does not.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:increment}}\label{subsec:increment}
+Let $0<\eps<\eps'<1$ and $M=C_G(1+\|g\|^2)$. We have $V_\eps(u)=(\eps'/\eps)^2V_{\eps'}(u)\ge V_{\eps'}(u)$ and hence $e_{\eps,g}\ge e_{\eps',g}$. With the minimizer $u_{\eps'}$ as a competitor for $e_{\eps,g}$,
+\begin{equation}\label{eq:octave}
+e_{\eps,g}\le E_\eps(u_{\eps'};G)=e_{\eps',g}+\Bigl(\Bigl(\frac{\eps'}\eps\Bigr)^2-1\Bigr)\int_GV_{\eps'}(u_{\eps'})\,dx\le e_{\eps',g}+\Bigl(\Bigl(\frac{\eps'}\eps\Bigr)^2-1\Bigr)M .
+\end{equation}
+For $n\ge1$ we apply this to the pairs $\eps(\eps'/\eps)^{j/n}<\eps(\eps'/\eps)^{(j+1)/n}$, $0\le j<n$, and add:
+\[
+e_{\eps,g}-e_{\eps',g}\le n\,\Bigl(\Bigl(\frac{\eps'}\eps\Bigr)^{2/n}-1\Bigr)M .
+\]
+For $n\to\infty$ the right side tends to $2M\log(\eps'/\eps)$.\qed
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection{The order of the bounds}\label{subsec:order}
+Let $\partial G$ be simply connected, as in \cite{BBM04}. We compare \eqref{eq:A} with lower bounds.
+
+\emph{The Jacobian.} Let $U\in H^1_g(G;\R^2)$ and $H=2(U_{x_2}\wedge U_{x_3},U_{x_3}\wedge U_{x_1},U_{x_1}\wedge U_{x_2})$, so that $|H|=2|JU|$. By definition \cite[pp.~2--3]{BBM04}, $2\pi L_G(g)$ is the supremum of $\int_GH\cdot\nabla\Phi$ over all Lipschitz functions $\Phi$ on $\overline G$ whose restriction to $\partial G$ has the Lipschitz constant at most $1$ for the geodesic distance $d_G$ of $\overline G$, and the integral depends only on $g$ and on $\Phi|_{\partial G}$ \cite[Lemma~3]{BBM04}. So we may replace $\Phi$ by the function $x\mapsto\min_{y\in\partial G}(\Phi(y)+d_G(x,y))$. It has the same values on $\partial G$ and the constant $1$ for $d_G$ in $\overline G$, so that $|\nabla\Phi|\le1$ almost everywhere in $G$. Hence $\pi L_G(g)\le\int_G|JU|$, and in particular for every $\eps$
+\begin{equation}\label{eq:lowerJ}
+\pi L_G(g)\le\int_G|Ju_\eps|\,dx .
+\end{equation}
+
+\emph{The potential.} Let $e_{\eps,g}$ be the minimal energy as in Corollary~\ref{cor:increment}, and let $f(t)=e_{\eps,g}$ with $\eps=e^{-t}$, $t>0$. As in \eqref{eq:octave} we get for $0<\eps<\eps'<1$
+\[
+\Bigl(1-\Bigl(\frac\eps{\eps'}\Bigr)^2\Bigr)\int_GV_\eps(u_\eps)\,dx\le e_{\eps,g}-e_{\eps',g}\le\Bigl(\Bigl(\frac{\eps'}\eps\Bigr)^2-1\Bigr)\int_GV_{\eps'}(u_{\eps'})\,dx .
+\]
+By Corollary~\ref{cor:increment} $f$ is a Lipschitz function. If $f$ is differentiable at $t$, we use the left inequality with $\eps=e^{-t}$, $\eps'\downarrow\eps$ and the right one with $\eps'=e^{-t}$, $\eps\uparrow\eps'$, and get $f'(t)=2\int_GV_\eps(u_\eps)$ for $\eps=e^{-t}$ and every minimizer $u_\eps$. Since $f(t)=\pi L_G(g)t+o(t)$ by \cite[Theorem~6]{BBM04},
+\begin{equation}\label{eq:meanV}
+\lim_{T\to\infty}\frac1T\int_0^T\Bigl(\int_GV_\eps(u_\eps)\,dx\Bigr)\Big|_{\eps=e^{-t}}dt=\frac\pi2\,L_G(g) .
+\end{equation}
+So the potential energy is bounded, and in the mean over $\log(1/\eps)$ it converges. We do not know whether it converges as $\eps\to0$.
+
+\emph{The dependence on $g$.} Let $G$ be the unit ball and $g_N(x)=\bigl((x_1+ix_2)/|x_1+ix_2|\bigr)^N$ for $N\ge1$. The singular points of $g_N$ are the poles $(0,0,\pm1)$, with the degrees $\pm N$, and $L_G(g_N)=2N$. In polar coordinates $x=s(\sin\vartheta\cos\alpha,\sin\vartheta\sin\alpha,\cos\vartheta)$ let $\delta(\vartheta)=\sin\vartheta/(2N)$ and $W=\max(0,1-(1-s)/\delta(\vartheta))\,e^{iN\alpha}$. Then $W=g_N$ on $\partial G$ and $|\nabla W|\le C/\delta$ on the set $\{1-s<\delta(\vartheta)\}$. So $\|g_N\|^2\le\int_G|\nabla W|^2\le C\int_0^\pi\delta(\vartheta)^{-1}\sin\vartheta\,d\vartheta\le CN$. By \eqref{eq:lowerJ} and \eqref{eq:meanV} the growth of the bound \eqref{eq:A} in $\|g\|^2$ is of the right order for these data, for the Jacobian and for the potential.
+
+\subsection{The role of minimality}\label{subsec:minimality}
+Proposition~\ref{prop:modulus} and Lemma~\ref{lem:jacobian} hold for all solutions of \eqref{eq:GL} with $|u|\le1$. In the proofs of Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} we compare $u$ with other maps in four places: in \eqref{eq:energybound}, in \eqref{eq:compare}, in Lemma~\ref{lem:sphere} (and through it in Lemma~\ref{lem:polylog} and in Proposition~\ref{prop:repulsion}), and in part (a) of the proof of Lemma~\ref{lem:notisolated}. For solutions that are not minimizers Theorem~\ref{thm:C} and the bound of the first integral in \eqref{eq:D} are false in general. An example is the real-valued solution $u(x)=\tanh(x_1/(\sqrt2\,\eps))$ in $B_1$, which is mentioned in \cite[p.~320]{BOS05}: its energy, its potential energy and the integral of $(1-|u|^2)^{1/2}|\nabla u|^2$ are all of order $1/\eps$. Bethuel, Orlandi and Smets suggest that for all solutions the second logarithm in \eqref{eq:BOS11} is superfluous in suitable energy ranges, for instance if $E\le\eps^{-\gamma}$ with $0<\gamma<1$ \cite[p.~323]{BOS05}. Theorem~\ref{thm:C} says nothing about solutions that are not minimizers.
+
+\subsection{Which result is used for which question}\label{subsec:use}
+The answer to Open Problem~4 uses Theorem~\ref{thm:B}, Theorem~\ref{thm:C} and Proposition~\ref{prop:modulus}. The answer to Open Problem~1 uses Theorems~\ref{thm:B} and~\ref{thm:D}, and the proof of Theorem~\ref{thm:D} uses Theorem~\ref{thm:C}. The proof of Theorem~\ref{thm:B} is independent of Theorems~\ref{thm:C} and~\ref{thm:D}, and it does not use results on vortex lines. From \cite{BOS05} we have used the monotonicity formula, which we proved, and the two parts of Theorem~\ref{thm:BOS}. The estimate \eqref{eq:BOS11} itself is not used.
+
+The constant $C_G$ in our proof is very large, because it depends exponentially on the constant $C_1$ in \eqref{eq:41}. We have not tried to make it explicit. The smoothness of $\partial G$ is used only through bounds for the second derivatives of the distance function near $\partial G$ and through the $L^2$ estimate of second derivatives for the Dirichlet problem.
+
+\emph{Other dimensions and other weights.} The proof of Theorem~\ref{thm:B} does not use the dimension. The analogue of Theorem~\ref{thm:A} in every dimension $N\ge2$ and bounds of $\int_G(1-|u_\eps|^2)^\alpha|\nabla u_\eps|^2$ for every $\alpha>0$ are the subject of a companion paper \cite{GL2}, which is also AI-generated and unrefereed. It also treats the limit $\eps\to0$ for fixed $g$. Let $\Lambda(g)=\lim_{\eps\to0}e_{\eps,g}/\log(1/\eps)$. For all $N\ge2$ and all smooth bounded $G$ the upper and the lower limits of $\int_GV_\eps(u_\eps)$, $\int_G|\nabla|u_\eps||^2$, $\int_G|Ju_\eps|$ and $\int_G(1-|u_\eps|^2)^\alpha|\nabla u_\eps|^2$ lie between $c\Lambda(g)$ and $C\Lambda(g)$, with constants $0<c<C$ that do not depend on $g$. If $N=3$ and $\partial G$ is simply connected, then $\Lambda(g)=\pi L_G(g)$. The companion paper does not answer the questions in Section~\ref{subsec:open}.
+
+\subsection{Open questions}\label{subsec:open}
+We mention three questions which we cannot answer.
+\begin{enumerate}
+\item Do $\int_GV_\eps(u_\eps)$ and $\int_G|Ju_\eps|$ converge as $\eps\to0$? If $\partial G$ is simply connected, then by \eqref{eq:meanV} the limit of the first integral could only be $\frac\pi2L_G(g)$, and for the second one \eqref{eq:lowerJ} suggests $\pi L_G(g)$.
+\item What are the best constants in Theorems~\ref{thm:C} and~\ref{thm:D}, for small $\eps$?
+\item For which solutions that are not minimizers do Theorems~\ref{thm:C} and~\ref{thm:D} remain true?
+\end{enumerate}
+
+\section*{Provenance}
+The proofs were generated by an AI system, Grok Bot using Grok Build. The parts on Open Problem~4 and on Open Problem~1 were each read by two AI referees who were asked to find errors; one of these referees read the complete paper. Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} were each proved again twice by AI workers that had not seen our proof: once from the statement, known facts from the literature and a short list of points to check (for Theorem~\ref{thm:D} also Theorems~\ref{thm:B} and~\ref{thm:C} as given facts, and Lemma~\ref{lem:polylog} as a first step to be proved), and once with one additional sentence that outlines our proof. The agent that coordinates the project then read Sections~\ref{sec:tools} to~\ref{sec:conclusion} and derived each step again; it found no error. All these workers use the same AI model, so common blind spots are possible. The paper is unrefereed, and no human has checked the proofs.
+
+\begin{thebibliography}{BBM04}
+
+\bibitem[ABO05]{ABO05} G.~Alberti, S.~Baldo and G.~Orlandi, \emph{Variational convergence for functionals of Ginzburg--Landau type}, Indiana Univ. Math. J. \textbf{54} (2005), no.~5, 1411--1472.
+
+\bibitem[Ada86]{Ada86} D.~R.~Adams, \emph{Weighted nonlinear potential theory}, Trans. Amer. Math. Soc. \textbf{297} (1986), no.~1, 73--94.
+
+\bibitem[BBH94]{BBH94} F.~Bethuel, H.~Brezis and F.~H\'elein, \emph{Ginzburg--Landau vortices}, Progress in Nonlinear Differential Equations and their Applications \textbf{13}, Birkh\"auser, Boston, 1994.
+
+\bibitem[BBM04]{BBM04} J.~Bourgain, H.~Brezis and P.~Mironescu, \emph{$H^{1/2}$ maps with values into the circle: minimal connections, lifting, and the Ginzburg--Landau equation}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{99} (2004), 1--115.
+
+\bibitem[BBO01]{BBO01} F.~Bethuel, H.~Brezis and G.~Orlandi, \emph{Asymptotics for the Ginzburg--Landau equation in arbitrary dimensions}, J. Funct. Anal. \textbf{186} (2001), no.~2, 432--520; erratum, ibid. \textbf{188} (2002), 548--549.
+
+\bibitem[BM01]{BM01} H.~Brezis and P.~Mironescu, \emph{Gagliardo--Nirenberg, composition and products in fractional Sobolev spaces}, J. Evol. Equ. \textbf{1} (2001), no.~4, 387--404.
+
+\bibitem[BM21]{BM21} H.~Brezis and P.~Mironescu, \emph{Sobolev maps to the circle: from the perspective of analysis, geometry, and topology}, Progress in Nonlinear Differential Equations and their Applications \textbf{96}, Birkh\"auser, New York, 2021.
+
+\bibitem[BOS03]{BOS03} F.~Bethuel, G.~Orlandi and D.~Smets, \emph{On an open problem for Jacobians raised by Bourgain, Brezis and Mironescu}, C. R. Math. Acad. Sci. Paris \textbf{337} (2003), no.~6, 381--385.
+
+\bibitem[BOS04]{BOS04} F.~Bethuel, G.~Orlandi and D.~Smets, \emph{Approximations with vorticity bounds for the Ginzburg--Landau functional}, Commun. Contemp. Math. \textbf{6} (2004), no.~5, 803--832.
+
+\bibitem[BOS05]{BOS05} F.~Bethuel, G.~Orlandi and D.~Smets, \emph{Improved estimates for the Ginzburg--Landau equation: the elliptic case}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{4} (2005), no.~2, 319--355.
+
+\bibitem[Bre94]{Bre94} H.~Brezis, \emph{New developments on the Ginzburg--Landau model}, Topol. Methods Nonlinear Anal. \textbf{4} (1994), no.~2, 227--236.
+
+\bibitem[CFW26]{CFW26} G.~Canevari, H.~Fu and W.~Wang, \emph{Singular limits for three-dimensional global minimizers of Ginzburg--Landau-type functionals: uniform estimates and singular sets}, arXiv:2606.27691v1, 26 June 2026. Preprint, not refereed.
+
+\bibitem[Chi05]{Chi05} D.~Chiron, \emph{Boundary problems for the Ginzburg--Landau equation}, Commun. Contemp. Math. \textbf{7} (2005), no.~5, 597--648.
+
+\bibitem[CM95]{CM95} M.~Comte and P.~Mironescu, \emph{\'Etude d'un minimiseur de l'\'energie de Ginzburg--Landau pr\`es de ses z\'eros}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{320} (1995), no.~3, 289--293; \emph{Sur quelques propri\'et\'es des minimiseurs de l'\'energie de Ginzburg--Landau}, ibid., no.~11, 1323--1326.
+
+\bibitem[CM96]{CM96} M.~Comte and P.~Mironescu, \emph{The behavior of a Ginzburg--Landau minimizer near its zeroes}, Calc. Var. Partial Differential Equations \textbf{4} (1996), no.~4, 323--340.
+
+\bibitem[FF60]{FF60} H.~Federer and W.~H.~Fleming, \emph{Normal and integral currents}, Ann. of Math. (2) \textbf{72} (1960), 458--520.
+
+\bibitem[GL2]{GL2} \emph{Ginzburg--Landau minimizers with $H^{1/2}$ boundary data in all dimensions: the modulus, the Jacobian, and the limit $\eps\to0$}, curated by P.~Ivanisvili, December 2026. Companion paper in the same collection, AI-generated, unrefereed.
+
+\bibitem[GT01]{GT01} D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, reprint of the 1998 edition, Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem[HKL86]{HKL86} R.~Hardt, D.~Kinderlehrer and F.-H.~Lin, \emph{Existence and partial regularity of static liquid crystal configurations}, Comm. Math. Phys. \textbf{105} (1986), no.~4, 547--570.
+
+\bibitem[HKL88]{HKL88} R.~Hardt, D.~Kinderlehrer and F.-H.~Lin, \emph{Stable defects of minimizers of constrained variational principles}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{5} (1988), no.~4, 297--322.
+
+\bibitem[Hon97]{Hon97} M.-C.~Hong, \emph{Two estimates concerning asymptotics of the minimizations of a Ginzburg--Landau functional}, J. Austral. Math. Soc. Ser. A \textbf{62} (1997), no.~1, 128--140.
+
+\bibitem[HW83]{HW83} L.~I.~Hedberg and T.~H.~Wolff, \emph{Thin sets in nonlinear potential theory}, Ann. Inst. Fourier (Grenoble) \textbf{33} (1983), no.~4, 161--187.
+
+\bibitem[JS02]{JS02} R.~L.~Jerrard and H.~M.~Soner, \emph{The Jacobian and the Ginzburg--Landau energy}, Calc. Var. Partial Differential Equations \textbf{14} (2002), no.~2, 151--191.
+
+\bibitem[LP24]{LP24} P.~Laurain and R.~Petrides, \emph{Asymptotics for minimizers of the Ginzburg--Landau energy with optimal regularity of the boundary data and applications}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{33} (2024), no.~5, 1251--1295; arXiv:2111.14717 (with another title).
+
+\bibitem[LR99]{LR99} F.-H.~Lin and T.~Rivi\`ere, \emph{Complex Ginzburg--Landau equations in high dimensions and codimension two area minimizing currents}, J. Eur. Math. Soc. (JEMS) \textbf{1} (1999), no.~3, 237--311; erratum, ibid. \textbf{2} (2000), 87--91.
+
+\bibitem[LR01]{LR01} F.-H.~Lin and T.~Rivi\`ere, \emph{A quantization property for static Ginzburg--Landau vortices}, Comm. Pure Appl. Math. \textbf{54} (2001), no.~2, 206--228.
+
+\bibitem[Mir94]{Mir94} P.~Mironescu, \emph{Une estimation pour les minimiseurs de l'\'energie de Ginzburg--Landau}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{319} (1994), no.~9, 941--943.
+
+\bibitem[MRV21]{MRV21} A.~Monteil, R.~Rodiac and J.~Van Schaftingen, \emph{Ginzburg--Landau relaxation for harmonic maps on planar domains into a general compact vacuum manifold}, Arch. Ration. Mech. Anal. \textbf{242} (2021), no.~2, 875--935.
+
+\bibitem[MW74]{MW74} B.~Muckenhoupt and R.~L.~Wheeden, \emph{Weighted norm inequalities for fractional integrals}, Trans. Amer. Math. Soc. \textbf{192} (1974), 261--274.
+
+\bibitem[PS23]{PS23} A.~Pigati and D.~Stern, \emph{Quantization and non-quantization of energy for higher-dimensional Ginzburg--Landau vortices}, Ars Inveniendi Analytica (2023), Paper No.~3, 55~pp.
+
+\bibitem[Riv96]{Riv96} T.~Rivi\`ere, \emph{Line vortices in the $U(1)$-Higgs model}, ESAIM Control Optim. Calc. Var. \textbf{1} (1996), 77--167.
+
+\bibitem[San98]{San98} E.~Sandier, \emph{Lower bounds for the energy of unit vector fields and applications}, J. Funct. Anal. \textbf{152} (1998), no.~2, 379--403; erratum, ibid. \textbf{171} (2000), no.~1, 233.
+
+\bibitem[San01]{San01} E.~Sandier, \emph{Ginzburg--Landau minimizers from $\mathbf R^{n+1}$ to $\mathbf R^n$ and minimal connections}, Indiana Univ. Math. J. \textbf{50} (2001), no.~4, 1807--1844.
+
+\bibitem[Ste21]{Ste21} D.~Stern, \emph{Existence and limiting behavior of min-max solutions of the Ginzburg--Landau equations on compact manifolds}, J. Differential Geom. \textbf{118} (2021), no.~2, 335--371.
+
+\bibitem[Ste70]{Ste70} E.~M.~Stein, \emph{Singular integrals and differentiability properties of functions}, Princeton Mathematical Series \textbf{30}, Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem[Str93]{Str93} M.~Struwe, \emph{Une estimation asymptotique pour le mod\`ele de Ginzburg--Landau}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{317} (1993), no.~7, 677--680.
+
+\end{thebibliography}
+
+\end{document}

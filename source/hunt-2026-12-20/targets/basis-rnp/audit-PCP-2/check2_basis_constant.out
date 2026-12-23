@@ -1,0 +1,25 @@
+D=4 h=8 2^(h/4)=4.00 N=l1       Hilbert part=True  max ratio found   2.389   ratio at 1_J(1,..,1):  1.276   [4s]
+D=8 h=12 2^(h/4)=8.00 N=l1       Hilbert part=True  max ratio found   2.197   ratio at 1_J(1,..,1):  1.655   [7s]
+D=4 h=8 2^(h/4)=4.00 N=l1       Hilbert part=False max ratio found   2.682   ratio at 1_J(1,..,1):  2.000   [10s]
+D=8 h=12 2^(h/4)=8.00 N=l1       Hilbert part=False max ratio found   4.000   ratio at 1_J(1,..,1):  4.000   [14s]
+D=4 h=8 2^(h/4)=4.00 N=l2       Hilbert part=True  max ratio found   1.750   ratio at 1_J(1,..,1):  1.048   [18s]
+D=8 h=12 2^(h/4)=8.00 N=l2       Hilbert part=True  max ratio found   1.739   ratio at 1_J(1,..,1):  1.190   [22s]
+D=4 h=8 2^(h/4)=4.00 N=l2       Hilbert part=False max ratio found   2.210   ratio at 1_J(1,..,1):  2.000   [25s]
+D=8 h=12 2^(h/4)=8.00 N=l2       Hilbert part=False max ratio found   4.000   ratio at 1_J(1,..,1):  4.000   [28s]
+D=4 h=8 2^(h/4)=4.00 N=linf     Hilbert part=True  max ratio found   1.601   ratio at 1_J(1,..,1):  0.974   [33s]
+D=8 h=12 2^(h/4)=8.00 N=linf     Hilbert part=True  max ratio found   1.603   ratio at 1_J(1,..,1):  1.066   [37s]
+D=4 h=8 2^(h/4)=4.00 N=linf     Hilbert part=False max ratio found   3.938   ratio at 1_J(1,..,1):  2.000   [41s]
+D=8 h=12 2^(h/4)=8.00 N=linf     Hilbert part=False max ratio found   4.611   ratio at 1_J(1,..,1):  4.000   [44s]
+D=4 h=8 2^(h/4)=4.00 N=garling  Hilbert part=True  max ratio found   2.043   ratio at 1_J(1,..,1):  1.081   [47s]
+
+closed form for a = 1_J (1,...,1), N = l_1-sum, partial sum = first half of the coordinates (||v|| = D/2, ||a(J)|| = 1):
+  D=   16 h=  4: with Hilbert part     4.967;  without       8.0
+  D=   16 h= 16: with Hilbert part     1.941;  without       8.0
+  D=  256 h=  4: with Hilbert part    75.054;  without     128.0
+  D=  256 h= 32: with Hilbert part     2.310;  without     128.0
+  D= 4096 h=  4: with Hilbert part  1196.458;  without    2048.0
+  D= 4096 h= 48: with Hilbert part     2.337;  without    2048.0
+
+real	0m47.157s
+user	0m44.270s
+sys	0m1.541s

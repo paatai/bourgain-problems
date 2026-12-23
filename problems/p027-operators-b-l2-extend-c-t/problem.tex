@@ -36,7 +36,7 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} as ZA-022 (b). Link: as ZA-022 (b)
+\paragraph{Paper.} {\sloppy J. Bourgain, "New Banach space properties of the disc algebra and \(H^\infty\)", Acta Math. 152 (1984), 1--48. Link: \url{https://doi.org/10.1007/BF02392189}\par}
 \paragraph{Location.} \S{}2, Remarks (4)
 \paragraph{Year.} 1984.
 \paragraph{How the text was read.} journal text (OCR via the DOI)
@@ -59,26 +59,47 @@ Do operators from the disc algebra into $B(\ell^2)$ extend to $C(\Pi)$?
 The catalog's one-line summary of the same question is: Do operators from the disc algebra into $B(\ell^2)$ extend to $C(\Pi)$?.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}.
+Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}; evidence updated on 22~December 2026.
 
 Pointer in the status table: Bourgain, Acta Math. 152 (1984); Pisier, Michigan Math. J. 39 (1992).
 
 \paragraph{Evidence}
 \begin{itemize}
-\item Question verified in Acta Math. 152 (1984), \S{}2, Remarks (4). No later paper answers it.
-\item Known: every rank-n operator on A extends with norm C log n. Pisier, Michigan Math. J. 39 (1992): "every rank n operator on A extends to the whole of C(T) with norm at most C Log n".
+\item Question verified in Acta Math. 152 (1984), \S{}2, Remark (4), p.~30. We found no later paper that answers it; not all relevant sources could be consulted (see ``Our progress'').
+\item Known: every rank-$n$ operator on \(A\), \(n\ge2\), extends with norm at most \(C\log n\) times its norm: Corollary 2.6(i), p.~20, of the source, for every target space. For general target spaces this is sharp (Remark (2), p.~30). See also Pisier, Michigan Math. J. 39 (1992): "every rank n operator on A extends to the whole of C(T) with norm at most C Log n".
 \item Haagerup--Pisier, Canad. J. Math. 41 (1989) do not answer it.
+\item Pisier, J. Amer. Math. Soc. 10 (1997), does not answer it: his homomorphism \(A\to B(H)\) is bounded and not completely bounded, but it has a bounded linear extension to \(C(\T)\) (see below).
 \end{itemize}
-\paragraph{Remark (ours, unaudited)}
+\paragraph{Remark (ours)}
 \begin{itemize}
-\item By w*-compactness the question is equivalent to uniform extension constants for operators A $\to{}$ M$_{n}$, i.e. to A $\otimes{}${}$_{\pi{}}$ S$_{1}${}$^{n}$ embedding uniformly into C(T) $\otimes{}${}$_{\pi{}}$ S$_{1}${}$^{n}$. The O(log n) bound above is the trivial bound.
-\item A natural test case: does the functional calculus $\rho{}${}$_{T}$: A $\to{}$ B($\ell{}${}$^{2}$) of Pisier's polynomially bounded, non-similar operator T (JAMS 1997) have a bounded linear extension to C(T)? (Bounded, not completely bounded.) A web-search synthesis conflated the two notions; ignored.
+\item By w*-compactness the question is equivalent to the question whether operators \(A\to M_n\) have extensions with constants that do not depend on \(n\), that is, whether \(A\mathbin{\widehat\otimes_\pi}S_1^n\) embeds into \(C(\T)\mathbin{\widehat\otimes_\pi}S_1^n\) uniformly in \(n\). Here \(S_1^n\) is the dual space of \(M_n\). The rank bound above gives \(O(\log n)\) for these constants. By the theorem under ``Our progress'' they are not bounded: they are at least \(c\,(\log n)^{1/2}(\log\log n)^{-3/2}\) for \(n\ge3\).
+\item A natural test case was the functional calculus \(A\to B(\ell^2)\) of Pisier's polynomially bounded operator that is not similar to a contraction (J. Amer. Math. Soc. 1997). It is not completely bounded, but it has a bounded linear extension to \(C(\T)\) (Corollary~14 of the paper named under ``Our progress''; this is implicit in Remark~3.1 of the arXiv version of Pisier's paper). So it does not answer the question.
 \end{itemize}
 \paragraph{What remains}
-the question.
+In the literature: the question as stated. It is answered in the section ``Our progress''. The general problem of the remark, to determine all spaces \(X\) for which every operator from \(A\) into \(X\) extends to \(C(\Pi)\), stays open.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+The answer to the question is no.
+
+\emph{Notation.} \(\T\) is the unit circle (\(\Pi\) in the quotation), \(A\subset C(\T)\) is the disc algebra, \(M_d\) is the space of complex \(d\times d\) matrices with the operator norm, and ``operator'' means bounded linear operator. An extension of \(u\colon A\to X\) is an operator \(C(\T)\to X\) that agrees with \(u\) on \(A\).
+
+\emph{Theorem.} (i) There is an operator \(u\colon A\to B(\ell^2)\) that has no extension \(C(\T)\to B(\ell^2)\). (ii) There is an absolute constant \(c>0\) such that for every \(d\ge3\) there is an operator \(u_d\colon A\to M_d\) with \(\|u_d\|\le1\) all of whose extensions \(C(\T)\to M_d\) have norm at least \(c\,(\log d)^{1/2}(\log\log d)^{-3/2}\).
+
+\emph{What it answers.} This is a negative answer to the case \(X=B(\ell^2,\ell^2)\) of the question in Remark~(4), p.~30, of the source. The general problem of the remark remains open (see below). The bound in (ii) is not optimised; the known upper bound is \(C\log d\).
+
+\emph{Pisier's theorem of 1997 is different.} His homomorphism from \(A\) into \(B(H)\) is bounded and not completely bounded, but it does have a bounded linear extension to \(C(\T)\). Conversely, \(u\) is not a homomorphism, and nothing follows for polynomially bounded operators or for the similarity problem.
+
+\emph{Idea of the proof.} Fix \(n\ge1\) and take on \(C(\T)\) the norm \(\max\{\|g\|_\infty,\,n^{1/2}\|g\|_2\}\). An average of Riesz products is a trigonometric polynomial \(\rho\) with \(\|\rho\|_1\le2\) whose Fourier coefficients at all \(k\ge0\) have modulus at most \(n^{-1/2}\), while those at \(-4,-4^2,\dots,-4^n\) are at least of order \(1/(1+\log n)\). For \(f\in A\) only the coefficients at \(k\ge0\) matter, so \(f\mapsto\rho*f\) has norm at most \(2\) on \(A\). For each of the two terms of the norm alone there is a good extension to \(C(\T)\), but none is good for both: it would have to nearly cancel the coefficients of \(\rho\) at \(-4^j\) by a function of small \(L^1\) norm, which is impossible by the theorem of F.~and M.~Riesz and Paley's inequality. To pass to matrices, one multiplies the rows of a fixed matrix, found by a random choice, by the values of \(\rho*f\) at roots of unity. With the norm above, the values form a well complemented subspace of a matrix space.
+
+\emph{Consequences.} The canonical map \(A\mathbin{\widehat\otimes_\pi}S_1\to C(\T)\mathbin{\widehat\otimes_\pi}S_1\), where \(S_1\) is the trace class on \(\ell^2\), is not an isomorphic embedding (by standard duality). There are operators without extension from \(A\) into the compact operators on \(\ell^2\), into dyadic \(\mathrm{BMO}\) (functions modulo constants) and into a dual Banach lattice, and there is an operator \(H^\infty\to B(\ell^2)\) without extension to \(L^\infty(\T)\).
+
+\emph{What was known.} Every operator from \(A\) into \(X\) extends if \(X=\ell^\infty\) or if \(X\) has finite cotype, and an operator of rank \(r\ge2\) into any \(X\) extends with norm at most \(C\log r\) times its norm (all in the source). We found no earlier answer for \(B(\ell^2)\), but we could not consult all relevant sources, for example Pisier's Lecture Notes in Math.~1618 and Bourgain's paper in Israel J. Math. 77 (1992).
+
+\emph{What stays open.} To describe all spaces \(X\) for which every operator from \(A\) into \(X\) extends to \(C(\T)\); the right order of growth in (ii); and whether the functional calculus of every polynomially bounded operator on a Hilbert space has a bounded extension to \(C(\T)\).
+
+{\sloppy The proofs are written up in the paper ``An operator from the disc algebra into \(B(\ell^2)\) that does not extend to \(C(\T)\)'' (12 pages, 2026, \texttt{papers/}\allowbreak\texttt{p027-disc-algebra-}\allowbreak\texttt{operators-into-b-l2.pdf}). They were generated by an AI system (Grok Bot using Grok Build). A first version (exponent \(1/4\)) passed a hostile audit and a blind reconstruction by other AI agents. The present form (exponent \(1/2\)) combines the two arguments. Two auditing agents, the second without knowing the first report, found no error in it. The paper is not refereed, and no human has checked it.\par}
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

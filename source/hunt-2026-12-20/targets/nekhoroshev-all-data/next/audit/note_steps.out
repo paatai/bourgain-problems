@@ -1,0 +1,48 @@
+
+q=2: (R0) True, (R1) True, (R2) True, matrix [[45, 6], [6, 45]]
+eta = rho/20 (the terms with eta^2 dominate in (6.4)):
+q=2 rho=0.3   eta=0.015      T=32.32    dt=0.001   kappa0=31 | y/eta 2.2369  E4a 3.1696  E4b 0.4745  E5 4.055e-02  E7 6.669e-02  |V1|/eta 0.99914 (W: 1.00000)  mass -2.8e-12
+q=2 rho=0.24  eta=0.012      T=78.91    dt=0.001   kappa0=31 | y/eta 1.7537  E4a 0.5985  E4b 0.8604  E5 9.365e-03  E7 1.748e-02  |V1|/eta 0.99984 (W: 1.00000)  mass -1.7e-11
+q=2 rho=0.19  eta=0.0095     T=200.9    dt=0.001   kappa0=31 | y/eta 1.5478  E4a 3.3601  E4b 1.3149  E5 1.601e-02  E7 1.662e-02  |V1|/eta 0.99996 (W: 1.00000)  mass 1.5e-11
+q=2 rho=0.15  eta=0.0075     T=517.1    dt=0.001   kappa0=31 | y/eta 1.4662  E4a 5.6519  E4b 1.6632  E5 2.024e-02  E7 2.224e-02  |V1|/eta 0.99998 (W: 1.00000)  mass -3.8e-11
+q=2 rho=0.12  eta=0.006      T=1263     dt=0.001   kappa0=31 | y/eta 1.4355  E4a 6.8619  E4b 1.8468  E5 2.183e-02  E7 2.454e-02  |V1|/eta 0.99998 (W: 1.00000)  mass -8.6e-11
+eta = rho^(q+1) (the terms with rho^(2q+1) are of the same size or larger in (6.4); all o(1) tend to 0):
+q=2 rho=0.3   eta=0.027      T=32.32    dt=0.001   kappa0=31 | y/eta 1.9031  E4a 1.3258  E4b 1.0003  E5 3.125e-02  E7 3.182e-02  |V1|/eta 0.99897 (W: 1.00000)  mass -2.8e-12
+q=2 rho=0.24  eta=0.01382    T=78.91    dt=0.001   kappa0=31 | y/eta 1.7127  E4a 1.3100  E4b 1.0007  E5 1.287e-02  E7 1.256e-02  |V1|/eta 0.99982 (W: 1.00000)  mass -1.7e-11
+q=2 rho=0.19  eta=0.006859   T=200.9    dt=0.001   kappa0=31 | y/eta 1.5948  E4a 1.3017  E4b 1.0004  E5 5.060e-03  E7 4.848e-03  |V1|/eta 0.99997 (W: 1.00000)  mass 1.5e-11
+q=2 rho=0.15  eta=0.003375   T=517.1    dt=0.001   kappa0=31 | y/eta 1.5242  E4a 1.2991  E4b 1.0002  E5 1.967e-03  E7 1.877e-03  |V1|/eta 1.00000 (W: 1.00000)  mass -3.8e-11
+q=2 rho=0.12  eta=0.001728   T=1263     dt=0.001   kappa0=31 | y/eta 1.4836  E4a 1.2979  E4b 1.0001  E5 8.059e-04  E7 7.699e-04  |V1|/eta 1.00000 (W: 1.00000)  mass -8.7e-11
+
+q=3: (R0) True, (R1) True, (R2) True, matrix [[372, 96], [96, 372]]
+eta = rho/20 (the terms with eta^2 dominate in (6.4)):
+q=3 rho=0.36  eta=0.018      T=7.517    dt=0.001   kappa0=213 | y/eta 3.4254  E4a 16.3218  E4b 1.0820  E5 8.110e-02  E7 2.973e-01  |V1|/eta 0.98731 (W: 1.00000)  mass -1.4e-12
+q=3 rho=0.3   eta=0.015      T=22.45    dt=0.001   kappa0=213 | y/eta 2.1054  E4a 5.3010  E4b 1.5520  E5 2.055e-02  E7 9.425e-02  |V1|/eta 0.99863 (W: 1.00000)  mass 2.0e-13
+q=3 rho=0.25  eta=0.0125     T=67.02    dt=0.001   kappa0=213 | y/eta 1.6491  E4a 2.0620  E4b 1.8225  E5 7.246e-03  E7 1.974e-02  |V1|/eta 0.99986 (W: 1.00000)  mass 8.3e-12
+q=3 rho=0.2   eta=0.01       T=255.7    dt=0.001   kappa0=213 | y/eta 1.4760  E4a 4.9649  E4b 1.9502  E5 1.437e-02  E7 1.188e-02  |V1|/eta 0.99999 (W: 1.00000)  mass 8.4e-13
+q=3 rho=0.17  eta=0.0085     T=677.9    dt=0.001   kappa0=213 | y/eta 1.4375  E4a 5.6931  E4b 1.9809  E5 1.596e-02  E7 1.722e-02  |V1|/eta 0.99999 (W: 1.00000)  mass -1.6e-10
+eta = rho^(q+1) (the terms with rho^(2q+1) are of the same size or larger in (6.4); all o(1) tend to 0):
+q=3 rho=0.36  eta=0.0168     T=7.517    dt=0.001   kappa0=213 | y/eta 3.5515  E4a 17.9405  E4b 1.0170  E5 8.247e-02  E7 2.994e-01  |V1|/eta 0.98728 (W: 1.00000)  mass -1.4e-12
+q=3 rho=0.3   eta=0.0081     T=22.45    dt=0.001   kappa0=213 | y/eta 2.6341  E4a 18.7705  E4b 1.0133  E5 2.852e-02  E7 1.068e-01  |V1|/eta 0.99861 (W: 1.00000)  mass 2.2e-13
+q=3 rho=0.25  eta=0.003906   T=67.02    dt=0.001   kappa0=213 | y/eta 2.1025  E4a 19.0582  E4b 1.0054  E5 9.651e-03  E7 3.556e-02  |V1|/eta 0.99987 (W: 1.00000)  mass 8.4e-12
+q=3 rho=0.2   eta=0.0016     T=255.7    dt=0.001   kappa0=213 | y/eta 1.7589  E4a 19.1614  E4b 1.0019  E5 2.539e-03  E7 9.356e-03  |V1|/eta 1.00001 (W: 1.00000)  mass 1.0e-12
+q=3 rho=0.17  eta=0.0008352  T=677.9    dt=0.001   kappa0=213 | y/eta 1.6239  E4a 19.1863  E4b 1.0008  E5 9.584e-04  E7 3.539e-03  |V1|/eta 1.00001 (W: 1.00000)  mass -1.6e-10
+
+q=4: (R0) False, (R1) True, (R2) True, matrix [[3195, 1140], [1140, 3195]]
+eta = rho/20 (the terms with eta^2 dominate in (6.4)):
+q=4 rho=0.4   eta=0.02       T=2.102    dt=0.001   kappa0=1551 | y/eta 6.4827  E4a 54.2848  E4b 1.3371  E5 1.801e-01  E7 1.035e+00  |V1|/eta 0.79529 (W: 1.00000)  mass -6.5e-13
+q=4 rho=0.35  eta=0.0175     T=6.119    dt=0.001   kappa0=1551 | y/eta 3.3012  E4a 21.5268  E4b 1.8173  E5 6.167e-02  E7 3.951e-01  |V1|/eta 0.97999 (W: 1.00000)  mass -1.9e-12
+q=4 rho=0.3   eta=0.015      T=21       dt=0.001   kappa0=1551 | y/eta 1.9909  E4a 3.2379  E4b 1.9491  E5 1.048e-02  E7 9.660e-02  |V1|/eta 0.99825 (W: 1.00000)  mass -3.4e-13
+q=4 rho=0.26  eta=0.013      T=65.98    dt=0.001   kappa0=1551 | y/eta 1.6001  E4a 3.1743  E4b 1.9842  E5 9.065e-03  E7 1.684e-02  |V1|/eta 0.99988 (W: 1.00000)  mass -1.3e-11
+eta = rho^(q+1) (the terms with rho^(2q+1) are of the same size or larger in (6.4); all o(1) tend to 0):
+q=4 rho=0.4   eta=0.01024    T=2.102    dt=0.001   kappa0=1551 | y/eta 10.7017  E4a 136.0855  E4b 2.2401  E5 1.864e-01  E7 1.047e+00  |V1|/eta 0.79166 (W: 1.00000)  mass -6.5e-13
+q=4 rho=0.35  eta=0.005252   T=6.119    dt=0.001   kappa0=1551 | y/eta 7.1634  E4a 155.4180  E4b 1.3427  E5 7.121e-02  E7 4.135e-01  |V1|/eta 0.97943 (W: 1.00000)  mass -1.9e-12
+q=4 rho=0.3   eta=0.00243    T=21       dt=0.001   kappa0=1551 | y/eta 4.5446  E4a 164.4595  E4b 1.1213  E5 2.173e-02  E7 1.170e-01  |V1|/eta 0.99845 (W: 1.00000)  mass -3.7e-13
+q=4 rho=0.26  eta=0.001188   T=65.98    dt=0.001   kappa0=1551 | y/eta 3.1667  E4a 167.1701  E4b 1.0547  E5 7.010e-03  E7 3.814e-02  |V1|/eta 1.00022 (W: 1.00000)  mass -1.3e-11
+
+time step halved:
+q=3 rho=0.3   eta=0.0081     T=22.45    dt=0.0005  kappa0=213 | y/eta 2.6342  E4a 18.7705  E4b 1.0133  E5 2.852e-02  E7 1.068e-01  |V1|/eta 0.99861 (W: 1.00000)  mass -5.7e-12
+q=3 rho=0.2   eta=0.0016     T=255.7    dt=0.0005  kappa0=213 | y/eta 1.7589  E4a 19.1614  E4b 1.0019  E5 2.539e-03  E7 9.356e-03  |V1|/eta 1.00001 (W: 1.00000)  mass 2.4e-11
+
+real	2m36.980s
+user	2m12.202s
+sys	0m0.129s

@@ -1,0 +1,63 @@
+(1) constants
+  ok  (g2): 1 + sqrt 2 <= 3
+  ok  (g3): golden ratio < 1.62 and sqrt(1.62) <= 1.3
+  ok  Poisson: (1+r)/(4r) <= 1 for r >= 1/2
+  ok  (7.7): 1.3/4 <= 1/3 and 1/3 + 4/16 <= 1
+  ok  (7.6): 1/(1 - sum 2^(-k-2)) = 4/3 <= 2
+  ok  (7.5): 8/(2 pi) <= 2
+  ok  (7.4): 4/(2 pi) <= 1
+  ok  (3.10): 2 pi/(32 pi) = 1/16; 1/16 + 1/8 < 1/4
+  ok  4.1: prod(1+2^-k) = 2.38423 <= e
+  ok  4.1: i log 2 >= log(i+1)
+(2) elementary inequalities
+  ok  theta(x) >= (1/2) min(sqrt x, 1)
+  ok  0 <= f(x) <= min(x, x^2/2)
+  ok  d(x) >= 0.48 min(x,1) (used only in my own remark): minimum of the quotient = 0.4866
+(3), (4) irregular sequences with sup i e_i < infinity
+  critical     C=4    d_0=0.250: exponent of s at the end =  0.0000; sum R: end/middle =      1.994; max log(R_i/tau_i) in the 2nd half =      1.4
+  alternating  C=4    d_0=0.050: exponent of s at the end =  2.1000; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =   -340.6
+  critical     C=1.5  d_0=0.667: exponent of s at the end =  0.0000; sum R: end/middle =      1.994; max log(R_i/tau_i) in the 2nd half =      2.4
+  const        C=1.5  d_0=0.557: exponent of s at the end =  0.0000; sum R: end/middle =    1.2e+22; max log(R_i/tau_i) in the 2nd half =    102.1
+  runs         C=1    d_0=0.100: exponent of s at the end =  0.0000; sum R: end/middle =   1.26e+18; max log(R_i/tau_i) in the 2nd half =    214.3
+  alternating  C=2    d_0=0.050: exponent of s at the end =  1.0500; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =    -13.1
+  runs         C=2    d_0=0.100: exponent of s at the end =  0.0000; sum R: end/middle =  1.671e+14; max log(R_i/tau_i) in the 2nd half =     73.0
+  const        C=4    d_0=0.646: exponent of s at the end =  2.5831; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =   -491.2
+  const        C=1    d_0=0.333: exponent of s at the end =  0.0000; sum R: end/middle =  4.862e+89; max log(R_i/tau_i) in the 2nd half =    408.1
+  runs         C=1.5  d_0=0.100: exponent of s at the end =  0.0000; sum R: end/middle =  1.871e+15; max log(R_i/tau_i) in the 2nd half =    143.5
+  runs         C=2    d_0=0.100: exponent of s at the end =  0.0000; sum R: end/middle =  1.671e+14; max log(R_i/tau_i) in the 2nd half =     73.0
+  const        C=1    d_0=0.491: exponent of s at the end =  0.0000; sum R: end/middle =  2.731e+68; max log(R_i/tau_i) in the 2nd half =    311.9
+  alternating  C=4    d_0=0.050: exponent of s at the end =  2.1000; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =   -340.6
+  runs         C=4    d_0=0.100: exponent of s at the end =  4.0000; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =   -208.1
+  const        C=2    d_0=0.985: exponent of s at the end =  1.9695; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =   -299.7
+  critical     C=1    d_0=1.000: exponent of s at the end =  0.0000; sum R: end/middle =      1.994; max log(R_i/tau_i) in the 2nd half =      2.8
+  runs         C=1    d_0=0.100: exponent of s at the end =  0.0000; sum R: end/middle =   1.26e+18; max log(R_i/tau_i) in the 2nd half =    214.3
+  const        C=1    d_0=0.660: exponent of s at the end =  0.0000; sum R: end/middle =  5.536e+45; max log(R_i/tau_i) in the 2nd half =    209.4
+  alternating  C=1    d_0=0.050: exponent of s at the end =  0.0000; sum R: end/middle =  8.214e+63; max log(R_i/tau_i) in the 2nd half =    291.6
+  const        C=1    d_0=0.905: exponent of s at the end =  0.0000; sum R: end/middle =  6.783e+12; max log(R_i/tau_i) in the 2nd half =     60.7
+  runs         C=2    d_0=0.100: exponent of s at the end =  0.0000; sum R: end/middle =  1.671e+14; max log(R_i/tau_i) in the 2nd half =     73.0
+  alternating  C=1    d_0=0.050: exponent of s at the end =  0.0000; sum R: end/middle =  8.214e+63; max log(R_i/tau_i) in the 2nd half =    291.6
+  const        C=1    d_0=0.551: exponent of s at the end =  0.0000; sum R: end/middle =  2.781e+60; max log(R_i/tau_i) in the 2nd half =    275.8
+  alternating  C=1.5  d_0=0.050: exponent of s at the end =  0.0000; sum R: end/middle =  3.919e+28; max log(R_i/tau_i) in the 2nd half =    131.7
+  runs         C=4    d_0=0.100: exponent of s at the end =  4.0000; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =   -208.1
+  runs         C=4    d_0=0.100: exponent of s at the end =  4.0000; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =   -208.1
+  alternating  C=1.5  d_0=0.050: exponent of s at the end =  0.0000; sum R: end/middle =  3.919e+28; max log(R_i/tau_i) in the 2nd half =    131.7
+  critical     C=2    d_0=0.500: exponent of s at the end =  0.0000; sum R: end/middle =      1.994; max log(R_i/tau_i) in the 2nd half =      2.1
+  runs         C=4    d_0=0.100: exponent of s at the end =  4.0000; sum R: end/middle =          1; max log(R_i/tau_i) in the 2nd half =   -208.1
+  alternating  C=1    d_0=0.050: exponent of s at the end =  0.0000; sum R: end/middle =  8.214e+63; max log(R_i/tau_i) in the 2nd half =    291.6
+  critical     C=2    d_0=0.500: exponent of s at the end =  0.0000; sum R: end/middle =      1.994; max log(R_i/tau_i) in the 2nd half =      2.1
+  critical     C=4    d_0=0.250: exponent of s at the end =  0.0000; sum R: end/middle =      1.994; max log(R_i/tau_i) in the 2nd half =      1.4
+  const        C=2    d_0=0.402: exponent of s at the end =  0.0000; sum R: end/middle =  2.441e+26; max log(R_i/tau_i) in the 2nd half =    121.2
+  const        C=1    d_0=0.217: exponent of s at the end =  0.0000; sum R: end/middle = 1.977e+105; max log(R_i/tau_i) in the 2nd half =    478.9
+  const        C=2    d_0=0.363: exponent of s at the end =  0.0000; sum R: end/middle =  5.753e+36; max log(R_i/tau_i) in the 2nd half =    168.1
+  critical     C=1.5  d_0=0.667: exponent of s at the end =  0.0000; sum R: end/middle =      1.994; max log(R_i/tau_i) in the 2nd half =      2.4
+  alternating  C=1.5  d_0=0.050: exponent of s at the end =  0.0000; sum R: end/middle =  3.919e+28; max log(R_i/tau_i) in the 2nd half =    131.7
+  critical     C=4    d_0=0.250: exponent of s at the end =  0.0000; sum R: end/middle =      1.994; max log(R_i/tau_i) in the 2nd half =      1.4
+  runs         C=1.5  d_0=0.100: exponent of s at the end =  0.0000; sum R: end/middle =  1.871e+15; max log(R_i/tau_i) in the 2nd half =    143.5
+  runs         C=1.5  d_0=0.100: exponent of s at the end =  0.0000; sum R: end/middle =  1.871e+15; max log(R_i/tau_i) in the 2nd half =    143.5
+  ok  s unbounded exactly if sum R_i converges
+  ok  s unbounded only if R_i/tau_i stays bounded
+all checks passed
+
+real	0m2.620s
+user	0m2.347s
+sys	0m0.195s

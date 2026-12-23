@@ -1,0 +1,21 @@
+alpha   n  (5/4)^n/2^alpha   v_m (m=1..6)                          sum of 3n sigma / s_q
+0.05   4    2.358         2.00 3.60 5.15 6.65 8.09 9.49  limit 49.05   0.197
+0.10   4    2.278         2.00 3.48 4.86 6.15 7.35 8.47  limit 24.10   0.197
+0.25   4    2.053         2.00 3.14 4.09 4.90 5.57 6.14  limit 9.14   0.197
+0.50   5    2.158         2.00 3.16 3.97 4.55 4.96 5.25  limit 5.94   0.247
+0.75   6    2.268         2.00 3.20 3.91 4.33 4.58 4.73  limit 4.95   0.296
+0.90   6    2.044         2.00 2.88 3.35 3.61 3.74 3.82  limit 3.90   0.296
+0.95   7    2.468         2.00 3.38 4.09 4.46 4.65 4.75  limit 4.85   0.345
+0.99   7    2.401         2.00 3.28 3.93 4.26 4.42 4.50  limit 4.59   0.345
+
+Lemma 8: log L_m against R_m^(alpha/2), all sites of the box taken as excited
+d=1 alpha=0.5 L=1e+20: first m with log L_m > 0: 71; stages m <= 120 where the bound fails: [71, 72, 73, 74, 75, 76] (worst ratio 5.2e+11)
+d=1 alpha=0.5 L=1e+27: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none
+d=1 alpha=0.5 L=1e+30: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none
+d=1 alpha=0.8 L=1e+14: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none
+d=1 alpha=0.8 L=1e+17: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none
+d=1 alpha=0.8 L=1e+20: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none
+d=2 alpha=0.5 L=1e+27: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none
+d=2 alpha=0.5 L=1e+33: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none
+d=2 alpha=0.8 L=1e+17: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none
+d=2 alpha=0.8 L=1e+21: first m with log L_m > 0: None; stages m <= 120 where the bound fails: none

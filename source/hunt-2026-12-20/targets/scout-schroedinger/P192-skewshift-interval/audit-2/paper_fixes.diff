@@ -1,0 +1,38 @@
+--- a/papers/p192-many-gaps-skew-shift.tex
++++ b/papers/p192-many-gaps-skew-shift.tex
+@@ -96,7 +96,7 @@
+ \textup{(d)} For every $N$ there are $c_N',\lambda_N>0$ such that for every fixed $\lambda\in(0,\lambda_N]$ the set of all irrational $\alpha\in(0,1)$ with $G(\alpha,\lambda)\ge N$ has measure at least $c_N'$.
+ \end{corollary}
+ 
+-The proof depends on a computer calculation in ball arithmetic (Proposition~\ref{prop:arc}). The constants are not explicit.
++The proof depends on a computer calculation in ball arithmetic (Proposition~\ref{prop:arc}). The constants $\kappa$, $C$ and $c_N$ are not explicit. The proof gives $c=\min\frac\nu{10\pi}$ with $\nu=\sqrt{\mu^2/8-1/4}$, where the minimum is over $|\mu-\mu_0|\le\kappa$. So one more gap costs a factor $e^{10\pi/\nu}$ in $\frac1\eta$; this is about $2\cdot10^{27}$ for $\mu=2$ and about $10^9$ for $\mu=\frac92$. The theorem is a statement about the limit $\eta\to0$.
+ 
+ \subsection{The idea of the proof}\label{subsec:idea}
+ Let $\eps=|\alpha-\frac pq|$. As in \cite{SG}, the operator $H$ near the edge $-2$ is glued from copies of $\pi\eps\,h_{\mu,\vphi}$, where
+@@ -109,7 +109,7 @@
+ \begin{equation}\label{eq:nu}
+ \nu=\nu(\mu)=\sqrt{\frac{\mu^2}8-\frac14} .
+ \end{equation}
+-Up to a small error, the position of the small eigenvalues on the logarithmic scale is determined by two numbers modulo $\pi$. They describe the directions of the even and of the odd solution of $h_{\mu,\vphi}u=0$ at a point $S$. Both numbers depend on $\vphi$. If all of them together leave free an arc of $\R/\pi\Z$ that is longer than the error, then all operators $h_{\mu,\vphi}$ have infinitely many gaps in common. For $\mu=2,3,4,\frac92$ this is checked with a computer; the free arc is seen in Figure~\ref{fig:arc}.
++Up to a small error, the position of the small eigenvalues on the logarithmic scale is determined by two numbers modulo $\pi$. They describe the directions of the even and of the odd solution of $h_{\mu,\vphi}u=0$ at a point $S$. Both numbers depend on $\vphi$. If all of them together leave free an arc of $\R/\pi\Z$ whose half-length is larger than the error, then all operators $h_{\mu,\vphi}$ have infinitely many gaps in common. For $\mu=2,3,4,\frac92$ this is checked with a computer; the free arc is seen in Figure~\ref{fig:arc}.
+ 
+ \begin{figure}[t]
+ \centering
+@@ -148,7 +148,7 @@
+ \subsection{What was known and what stays open}\label{subsec:known}
+ As far as we know, no gap was known for the operators \eqref{eq:H} with irrational $\alpha$ before \cite{SG}. For the literature, in particular for related results of Bourgain and of Kr\"uger, we refer to \cite[Section~1.5]{SG}. The new points of this note are the number of the gaps and the rate.
+ 
+-The operators $h_{\mu,\vphi}$ belong to a class that is well studied. Read \cite[Theorem~1]{Re25} proved for potentials that are asymptotic to $\mu\sin(s^2)$, up to a small error, that the number of eigenvalues below $-E$ is $\frac\nu\pi\log\frac1E+O(1)$ for $E\to0$; this is the analogue of a theorem of Kirsch and Simon on inverse square potentials, see the references there. So it is known, at least for this phase, that the negative eigenvalues form a geometric progression up to bounded factors \cite[Corollary~2]{Re25}. We need their position up to small factors, uniformly in $\vphi$. This is the content of Section~\ref{sec:model}.
++The operators $h_{\mu,\vphi}$ belong to a class that is well studied. Read \cite[Theorem~1]{Re25} proved for potentials that are asymptotic to $\mu\sin(s^2)$, up to a small error, that the number of eigenvalues below $-E$ is $\frac\nu\pi\log\frac1E+O(1)$ for $E\to0$; this is the analogue of a theorem of Kirsch and Simon on inverse square potentials. Earlier results on such oscillating potentials are due to Willett, Wong, Sasaki and Raikov; see the references there. So it is known, at least for this phase, that the negative eigenvalues form a geometric progression up to bounded factors \cite[Corollary~2]{Re25}. We need their position up to small factors, uniformly in $\vphi$. This is the content of Section~\ref{sec:model}.
+ 
+ The results do not say anything about the following questions.
+ 
+@@ -692,7 +692,7 @@
+ So the second gap is seen for $\eta=10^{-6}$, although $\eta^{1/5}\approx0.06$ is much larger than $3\cdot10^{-4}$. The condition \eqref{eq:cond} is convenient for the proof, and we have not tried to find the best power of $\eta$.
+ 
+ \section*{Provenance}
+-The proof was generated using Grok Bot using Grok Build. It has not been audited yet, and there is no independent reconstruction of the proof. The computer-assisted step, Proposition~\ref{prop:arc}, was done with one program; the angles were compared with a floating point integration by a different method, which is not a proof. The note uses statements from the companion paper \cite{SG}. That paper was generated in the same way; it passed one hostile audit by another AI agent and is unrefereed too. No human has checked the proofs.
++The proof was generated using Grok Bot using Grok Build. It was checked in one hostile audit by another AI agent. The audit derived every step of the proof again and proved Proposition~\ref{prop:arc} a second time, for all rows of Table~\ref{tab:arc}, with its own program and a different method. In floating point computations with $H$ on large finite boxes it saw the predicted gaps, two for $\mu=4$ and three for $\mu=\frac92$. It found no error and no missing step in the proof. The corrections that it asked for concerned the text and have been made. There is no independent reconstruction of the proof from the statement. The note uses statements from the companion paper \cite{SG}. That paper was generated in the same way; it passed one hostile audit by another AI agent and is unrefereed too. No human has checked the proofs.
+ 
+ \begin{thebibliography}{99}
+ 

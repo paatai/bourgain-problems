@@ -1,0 +1,72 @@
+[
+ [
+  "1",
+  "New, as far as we know, is the way in which the smoothness of $V$ is used: we truncate $V$ at a small power of the frequency of the data. For this we need an induction hypothesis that is uniform also in the potential. (For $d=2$ compare \\cite[Proposition~5.1]{BBZ13}.)",
+  "The way in which we use the smoothness of $V$ is close to the proof of \\cite[Theorem~8.1]{BGSZ26}. There the frequencies of an eigenfunction lie on a sphere of radius $\\rho$, and a density is truncated at a small power of $\\rho$; the smooth part is treated by clusters and an induction on the dimension, and the rest by the decoupling theorem of \\cite{BD15}, whose loss $\\rho^\\eps$ is compensated by the smoothness of the density. As far as we know, this argument has not been used before for a rough potential in an observability estimate. It needs an induction hypothesis that is uniform also in the potential. (For $d=2$ compare the remark on continuous potentials in the introduction of \\cite{BZ12}, and \\cite[Proposition~5.1]{BBZ13}.)"
+ ],
+ [
+  "2",
+  "The class contains indicator functions of closed sets that belong neither to the class of potentials of Anantharaman and Maci\\`a (2014) nor to the algebra of Burq and Zhu (2025).",
+  "For $d\\ge3$ our class of potentials contains indicator functions of closed sets that belong neither to the class of Anantharaman and Maci\\`a (2014) nor to the algebra of Burq and Zhu (2025)."
+ ],
+ [
+  "3a",
+  "the proof of case~(ii) there was shortened later.",
+  "the proof of case~(ii) there was shortened later, and the second agent accepted the shorter proof too."
+ ],
+ [
+  "3b",
+  "Of this proof the second agent checked only Lemmas~\\ref{lem:glue}, \\ref{lem:ucp} and~\\ref{lem:invisible}; it also confirmed the uniformity of the constant by a different compactness argument. The first agent read the whole proof and found no gap, and an AI agent checked every step again when this paper was written.",
+  "The first agent read the whole proof and found no gap, and an AI agent checked every step again when this paper was written. Then the second agent checked the first complete version of the paper line by line, including this proof. It found no error in the proofs and asked for corrections of wording and credit, which are made here. Earlier it had confirmed the uniformity of the constant by a different compactness argument."
+ ],
+ [
+  "4",
+  "let $\\Om'\\subset(-\\pi,\\pi)\\times\\T^d$ be measurable, $|\\Om'|>0$.",
+  "let $\\Om'\\subset(-3,3)\\times\\T^d$ be measurable, $|\\Om'|>0$."
+ ],
+ [
+  "5a",
+  "that contains all locally Riemann integrable functions of $(t,x)$ and all bounded measurable functions",
+  "that contains all bounded locally Riemann integrable functions of $(t,x)$ and all bounded measurable functions"
+ ],
+ [
+  "5b",
+  "prove observability for real $V\\in\\cA$.",
+  "prove observability for all real potentials $V=V(x)$ that belong to $\\cA$ as functions of $(t,x)$."
+ ],
+ [
+  "6",
+  "For $d\\ge4$ it is new as far as we know, and the case of all bounded potentials stays open.",
+  "For $d\\ge4$ it is new as far as we know, although it can also be deduced from a trace inequality of Burq, Germain, Sorella and Zhu (2026) and an unrefereed criterion of Burq and Zhu (2025). The case of all bounded potentials stays open."
+ ],
+ [
+  "7",
+  "For $d\\ge4$ our set $E$ has finite perimeter.\n\\end{theorem}\n\nThe last theorem is conditional.",
+  "For $d\\ge4$ our set $E$ has finite perimeter.\n\\end{theorem}\n\nFor $V=1_E$ itself the estimate \\eqref{eq:obs} also follows from the more general criterion \\cite[Theorem~1.8]{BZ25} alone, see the remark at the end of Section~\\ref{sec:example}.\n\nThe last theorem is conditional."
+ ],
+ [
+  "8",
+  "proved \\eqref{eq:obs} for $d=2$ and $V\\in C^\\infty(\\T^2)$ and conjectured it for bounded $V$.",
+  "proved \\eqref{eq:obs} for $d=2$ and $V\\in C^\\infty(\\T^2)$, remarked that the method extends to continuous $V$, and conjectured the estimate for bounded $V$."
+ ],
+ [
+  "9",
+  "In this section $\\T^{1+d}=\\T_t\\times\\T^d$ with $\\T_t=\\R/2\\pi\\Z$.",
+  "In this section $\\T^{1+d}=\\T_t\\times\\T^d$ with $\\T_t=\\R/2\\pi\\Z$. From here on $b$ is an exponent and $\\theta,\\theta_1,\\theta_2$ are numbers in $[0,1]$; the functions $b$ and $\\theta$ of Section~\\ref{sec:prep} do not occur any more."
+ ],
+ [
+  "10",
+  "This proves \\eqref{eq:nf2}.",
+  "This proves \\eqref{eq:nf2} for these $f$, and by density for all $f$."
+ ],
+ [
+  "11",
+  "(By \\eqref{eq:schur} the operator $(1+H_0)S(1+H_0)^{-1}$ is bounded, so $S$ preserves the domain of $H_0$.)",
+  "(Since $1+|P_\\La n|^2\\le2(1+|n-n'|^2)(1+|P_\\La n'|^2)$, the operator $(1+H_0)S(1+H_0)^{-1}$ is bounded by \\eqref{eq:schur}, and so $S$ preserves the domain of $H_0$.)"
+ ],
+ [
+  "12",
+  "If $V$ is not bounded, then $-\\Delta+V$ is defined as a form sum.",
+  "If $V$ is not bounded, then $-\\Delta+V$ is defined as a form sum. (For $d\\ge2$ or $r\\ge2$ this is the closure of $-\\Delta+V$ on $C^\\infty(\\T^d)$, the operator in \\cite{BZ25}.)"
+ ]
+]

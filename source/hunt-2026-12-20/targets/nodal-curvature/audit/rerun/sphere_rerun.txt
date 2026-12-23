@@ -1,0 +1,23 @@
+round sphere, E = l(l+1), r = 1/sqrt(E); K on two meshes (second = finer)
+random                             l=  4 K=    29.53     29.53  K/E= 1.477 len/sqrtE= 4.651 intN= 21.34 intN2=  39.65 maxN=  4.26 K/(E intN2)= 0.03724 amb=0 t=1s
+random                             l=  4 K=    25.76     25.76  K/E= 1.288 len/sqrtE= 4.375 intN= 20.62 intN2=  37.01 maxN=  3.65 K/(E intN2)= 0.03480 amb=0 t=1s
+random                             l=  8 K=   106.48    106.48  K/E= 1.479 len/sqrtE= 4.454 intN= 21.13 intN2=  38.79 maxN=  3.88 K/(E intN2)= 0.03813 amb=0 t=2s
+random                             l=  8 K=   114.55    114.55  K/E= 1.591 len/sqrtE= 4.544 intN= 21.18 intN2=  39.06 maxN=  4.31 K/(E intN2)= 0.04073 amb=0 t=2s
+random                             l= 12 K=   209.83    209.83  K/E= 1.345 len/sqrtE= 4.432 intN= 21.02 intN2=  38.47 maxN=  4.38 K/(E intN2)= 0.03496 amb=0 t=3s
+random                             l= 12 K=   241.20    241.20  K/E= 1.546 len/sqrtE= 4.441 intN= 20.82 intN2=  37.85 maxN=  3.78 K/(E intN2)= 0.04085 amb=0 t=3s
+random                             l= 16 K=   358.76    358.84  K/E= 1.319 len/sqrtE= 4.383 intN= 20.75 intN2=  37.40 maxN=  3.67 K/(E intN2)= 0.03527 amb=0 t=4s
+random                             l= 16 K=   353.77    353.81  K/E= 1.301 len/sqrtE= 4.363 intN= 20.68 intN2=  37.11 maxN=  3.67 K/(E intN2)= 0.03505 amb=0 t=4s
+random                             l= 24 K=   822.13    822.39  K/E= 1.371 len/sqrtE= 4.424 intN= 20.78 intN2=  37.57 maxN=  3.86 K/(E intN2)= 0.03649 amb=0 t=9s
+random                             l= 24 K=   857.82    858.05  K/E= 1.430 len/sqrtE= 4.441 intN= 20.99 intN2=  38.36 maxN=  3.67 K/(E intN2)= 0.03728 amb=0 t=10s
+random                             l= 32 K=  1532.37   1532.91  K/E= 1.452 len/sqrtE= 4.472 intN= 20.98 intN2=  38.42 maxN=  4.62 K/(E intN2)= 0.03778 amb=0 t=18s
+random                             l= 32 K=  1475.74   1476.27  K/E= 1.398 len/sqrtE= 4.444 intN= 20.84 intN2=  37.79 maxN=  3.93 K/(E intN2)= 0.03700 amb=0 t=18s
+Re(x+iy)^l                         l=  8 K=     0.00      0.00  K/E= 0.000 len/sqrtE= 5.924 intN= 25.03 intN2=  59.78 maxN= 14.78 K/(E intN2)= 0.00000 amb=0 t=0s
+Re(x+iy)^l                         l= 16 K=     0.00      0.00  K/E= 0.000 len/sqrtE= 6.096 intN= 25.92 intN2=  67.31 maxN= 24.69 K/(E intN2)= 0.00000 amb=0 t=1s
+Re(x+iy)^l                         l= 32 K=     0.00      0.00  K/E= 0.000 len/sqrtE= 6.187 intN= 26.58 intN2=  75.12 maxN= 39.44 K/(E intN2)= 0.00000 amb=0 t=2s
+Re(x+iy)^l                         l= 64 K=     0.02      0.02  K/E= 0.000 len/sqrtE= 6.235 intN= 27.02 intN2=  80.64 maxN= 47.77 K/(E intN2)= 0.00000 amb=0 t=12s
+zonal P_l                          l=  8 K=    30.99     30.99  K/E= 0.430 len/sqrtE= 4.024 intN= 18.15 intN2=  29.28 maxN=  3.15 K/(E intN2)= 0.01470 amb=0 t=0s
+zonal P_l                          l= 16 K=    62.93     62.93  K/E= 0.231 len/sqrtE= 4.008 intN= 17.98 intN2=  28.63 maxN=  3.16 K/(E intN2)= 0.00808 amb=0 t=1s
+zonal P_l                          l= 32 K=   126.89    126.89  K/E= 0.120 len/sqrtE= 4.002 intN= 17.97 intN2=  28.61 maxN=  3.14 K/(E intN2)= 0.00420 amb=0 t=2s
+Re(x+iy)^l + 1e-3 random           l=  8 K=    44.09     44.09  K/E= 0.612 len/sqrtE= 4.694 intN= 22.41 intN2=  43.17 maxN=  3.95 K/(E intN2)= 0.01419 amb=0 t=1s
+Re(x+iy)^l + 1e-3 random           l= 16 K=   186.47    186.50  K/E= 0.686 len/sqrtE= 4.464 intN= 21.35 intN2=  39.17 maxN=  3.78 K/(E intN2)= 0.01751 amb=0 t=4s
+Re(x+iy)^l + 1e-3 random           l= 32 K=   832.37    832.57  K/E= 0.788 len/sqrtE= 4.339 intN= 20.60 intN2=  36.63 maxN=  3.83 K/(E intN2)= 0.02153 amb=0 t=15s

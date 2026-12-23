@@ -1,0 +1,174 @@
+p = 1: P_0 = 6, b_0 = 10, M = 600, J = 3000, tuples of length 2J+2 = 6002, A^beta >= 600020000
+   J = 500p^2(p+1)(p+2)                                                           margin            0 
+   r_f >= rho_{m+1}^{1/(10^4 p)}                                                  margin            0 
+   gam^{-p-1} = eh^{-1/50}: eh^{1-1/50} <= eh^0.9 with slack                      margin        0.079 
+   del^2 = rho_m^{2p-0.1} <= rho_m^{p+0.8} with slack                             margin        0.099 
+   |delta_m(n)|^* <= R^C rho_m^{p-0.05} <= rho_m^0.9                              margin        0.049 
+   K_old at r_0: rho_m^0.1 R^C <= 1                                               margin        0.099 
+   K_new at r_0: r_0^{2p} R^C <= 1                                                margin        2.199 
+   (13.8) chi_D, D = 3: b0(D-2)-P0-0.1 >= 3.5                                     margin        0.399 
+   (13.8) chi_D, D = 4: b0(D-2)-P0-0.1 >= 3.5                                     margin         10.4 
+   (13.8) chi_D, D = 3: b0(D-2)-P0-0.1 >= 3.5                                     margin        0.399 
+   (13.8) chi_D, D = 4: b0(D-2)-P0-0.1 >= 3.5                                     margin         10.4 
+   (13.8) chi_D, D = 6002: b0(D-2)-P0-0.1 >= 3.5                                  margin    5.999e+04 
+   rhob_{2J+3} >= r_f (loss (7/8))                                                margin        0.899 
+   kap_4 <= rho^{M/2-(D-3)(P0+1)-0.1}                                             margin        0.599 
+   |chi_3|_{rhob'} <= rho^{M/2-2p(P0+1)}                                          margin        7.799 
+   rhob' >= rho_m^{2pb0} for D <= 2p+1                                            margin        8.899 
+   (c): M/2-2p(P0+1)-2pb0 >= M/4                                                  margin          116 
+   (e): kap_{2p+2} rhob^{-2p} <= rho_m                                            margin        269.7 
+   e^{-ell_m} terms: only L >= L_0                                                margin            0 
+   q_*/r_f <= rho^0.39                                                            margin       0.0089 
+   (A),(B): (rho/r_f)^2 <= rho^1.9                                                margin       0.0988 
+   (E): 0.38(2J-2p) >= 3.7M                                                       margin        59.24 
+   (E) at r_{m+1}: 3.7M-2(M+10) >= M+60                                           margin          340 
+   (E) at rho: 3.7M-2 >= 3M                                                       margin          418 
+   P^sm,1 : loss r_f^{-3}: 4M-1/2-3t >= 4M-1                                      margin       0.4987 
+   P^sm,1 at r_{m+1}: 4M-1-2(M+10) >= M+60                                        margin          519 
+   P^sm,1 at rho: 4M-3 >= 3M                                                      margin          597 
+   (c) |d_n| <= rho^0.96                                                          margin       0.0388 
+   (c) out: rho^{p-0.04}                                                          margin       0.0388 
+   (c) |gam| >= p+1: rho^{p+0.9}                                                  margin       0.0986 
+   (c2) rho r_f^{-2p-2} <= rho^0.9                                                margin       0.0986 
+   (c3) nu >= 2: r_f^{-2p}(q_*/r_f)^2 <= rho^0.76                                 margin       0.0188 
+   (C),(E),P^sm in (c2),(c3): 2M-2p >= 1                                          margin         1197 
+   r_{m+1} <= e_{m+1} rhob_0                                                      margin            9 
+   P^low°: rho^{M+50} <= e_{m+1}                                                  margin           50 
+   (E)(a): (6/5)^N >= 10 A^beta gives rho_{m+2}^{9M} (factor 2^{10ab} absorbed)   margin            1 
+   coefficients change by rho^{0.84M-2p-1} <= rho                                 margin          500 
+   out: rho^{p-0.04}+2rho^M <= rho^{p-0.05}                                       margin        0.009 
+   (13.5): rho^{0.9} <= rho_m^{0.6} (rel.)                                        margin      5.4e+08 
+   (13.5): rho_m^{0.6} <= rho_m^{0.55} with slack                                 margin        0.049 
+   (13.5) at Rot: 0.55 -> 1/2                                                     margin    8.333e-11 
+   A^beta >= 10(p+1)                                                              margin        6e+08 
+   rho_{q''}^{0.4} <= rho_q^{p+1}                                                 margin      2.4e+08 
+   thr: M/(50(p+1)) >= p+2                                                        margin            3 
+   |[...]| >= 0.48 kap |B|^-p                                                     margin     0.007179 
+   0.48 - small >= 1/3                                                            margin       0.1467 
+   (r_*/r_f)^{2p} <= rho_m^{M/5}rho_{m+1}^{1/2}                                   margin    2.999e+08 
+   rho_m^{M/4} -> rho_m^{M/5}                                                     margin           30 
+   M/2 >= 300, M/5 >= 120                                                         margin            0 
+   y moves by r_*^2 chi_* <= rho^{1.4}                                            margin        0.099 
+   Independence: 0.9 ab > p+2                                                     margin      5.4e+08 
+p = 2: P_0 = 12, b_0 = 16, M = 4800, J = 24000, tuples of length 2J+2 = 48002, A^beta >= 15360040000
+   J = 500p^2(p+1)(p+2)                                                           margin            0 
+   r_f >= rho_{m+1}^{1/(10^4 p)}                                                  margin            0 
+   gam^{-p-1} = eh^{-1/50}: eh^{1-1/50} <= eh^0.9 with slack                      margin        0.079 
+   del^2 = rho_m^{2p-0.1} <= rho_m^{p+0.8} with slack                             margin        1.099 
+   |delta_m(n)|^* <= R^C rho_m^{p-0.05} <= rho_m^0.9                              margin        1.049 
+   K_old at r_0: rho_m^0.1 R^C <= 1                                               margin        0.099 
+   K_new at r_0: r_0^{2p} R^C <= 1                                                margin        4.399 
+   (13.8) chi_D, D = 3: b0(D-2)-P0-0.1 >= 3.5                                     margin        0.399 
+   (13.8) chi_D, D = 4: b0(D-2)-P0-0.1 >= 3.5                                     margin         16.4 
+   (13.8) chi_D, D = 5: b0(D-2)-P0-0.1 >= 3.5                                     margin         32.4 
+   (13.8) chi_D, D = 6: b0(D-2)-P0-0.1 >= 3.5                                     margin         48.4 
+   (13.8) chi_D, D = 48002: b0(D-2)-P0-0.1 >= 3.5                                 margin     7.68e+05 
+   rhob_{2J+3} >= r_f (loss (7/8))                                                margin        0.899 
+   kap_4 <= rho^{M/2-(D-3)(P0+1)-0.1}                                             margin        0.599 
+   kap_6 <= rho^{M/2-(D-3)(P0+1)-0.1}                                             margin        0.599 
+   |chi_5|_{rhob'} <= rho^{M/2-2p(P0+1)}                                          margin         13.8 
+   rhob' >= rho_m^{2pb0} for D <= 2p+1                                            margin         14.9 
+   (c): M/2-2p(P0+1)-2pb0 >= M/4                                                  margin         1084 
+   (e): kap_{2p+2} rhob^{-2p} <= rho_m                                            margin         2163 
+   e^{-ell_m} terms: only L >= L_0                                                margin            0 
+   q_*/r_f <= rho^0.39                                                            margin      0.00895 
+   (A),(B): (rho/r_f)^2 <= rho^1.9                                                margin       0.0989 
+   (E): 0.38(2J-2p) >= 3.7M                                                       margin        478.5 
+   (E) at r_{m+1}: 3.7M-2(M+10) >= M+60                                           margin         3280 
+   (E) at rho: 3.7M-2 >= 3M                                                       margin         3358 
+   P^sm,1 : loss r_f^{-3}: 4M-1/2-3t >= 4M-1                                      margin       0.4989 
+   P^sm,1 at r_{m+1}: 4M-1-2(M+10) >= M+60                                        margin         4719 
+   P^sm,1 at rho: 4M-3 >= 3M                                                      margin         4797 
+   (c) |d_n| <= rho^0.96                                                          margin       0.0389 
+   (c) out: rho^{p-0.04}                                                          margin       0.0388 
+   (c) |gam| >= p+1: rho^{p+0.9}                                                  margin       0.0987 
+   (c2) rho r_f^{-2p-2} <= rho^0.9                                                margin       0.0987 
+   (c3) nu >= 2: r_f^{-2p}(q_*/r_f)^2 <= rho^0.76                                 margin       0.0188 
+   (C),(E),P^sm in (c2),(c3): 2M-2p >= 1                                          margin         9595 
+   r_{m+1} <= e_{m+1} rhob_0                                                      margin            9 
+   P^low°: rho^{M+50} <= e_{m+1}                                                  margin           50 
+   (E)(a): (6/5)^N >= 10 A^beta gives rho_{m+2}^{9M} (factor 2^{10ab} absorbed)   margin            1 
+   coefficients change by rho^{0.84M-2p-1} <= rho                                 margin         4026 
+   out: rho^{p-0.04}+2rho^M <= rho^{p-0.05}                                       margin        0.009 
+   (13.5): rho^{0.9} <= rho_m^{0.6} (rel.)                                        margin    1.382e+10 
+   (13.5): rho_m^{0.6} <= rho_m^{0.55} with slack                                 margin        0.049 
+   (13.5) at Rot: 0.55 -> 1/2                                                     margin    3.255e-12 
+   A^beta >= 10(p+1)                                                              margin    1.536e+10 
+   rho_{q''}^{0.4} <= rho_q^{p+1}                                                 margin    6.144e+09 
+   thr: M/(50(p+1)) >= p+2                                                        margin           28 
+   |[...]| >= 0.48 kap |B|^-p                                                     margin       0.7508 
+   0.48 - small >= 1/3                                                            margin       0.1467 
+   (r_*/r_f)^{2p} <= rho_m^{M/5}rho_{m+1}^{1/2}                                   margin    2.304e+10 
+   rho_m^{M/4} -> rho_m^{M/5}                                                     margin          240 
+   M/2 >= 300, M/5 >= 120                                                         margin          840 
+   y moves by r_*^2 chi_* <= rho^{1.4}                                            margin        0.099 
+   Independence: 0.9 ab > p+2                                                     margin    1.382e+10 
+p = 3: P_0 = 20, b_0 = 24, M = 18000, J = 90000, tuples of length 2J+2 = 180002, A^beta >= 129600060000
+   J = 500p^2(p+1)(p+2)                                                           margin            0 
+   r_f >= rho_{m+1}^{1/(10^4 p)}                                                  margin            0 
+   gam^{-p-1} = eh^{-1/50}: eh^{1-1/50} <= eh^0.9 with slack                      margin        0.079 
+   del^2 = rho_m^{2p-0.1} <= rho_m^{p+0.8} with slack                             margin        2.099 
+   |delta_m(n)|^* <= R^C rho_m^{p-0.05} <= rho_m^0.9                              margin        2.049 
+   K_old at r_0: rho_m^0.1 R^C <= 1                                               margin        0.099 
+   K_new at r_0: r_0^{2p} R^C <= 1                                                margin        6.599 
+   (13.8) chi_D, D = 3: b0(D-2)-P0-0.1 >= 3.5                                     margin        0.399 
+   (13.8) chi_D, D = 4: b0(D-2)-P0-0.1 >= 3.5                                     margin         24.4 
+   (13.8) chi_D, D = 7: b0(D-2)-P0-0.1 >= 3.5                                     margin         96.4 
+   (13.8) chi_D, D = 8: b0(D-2)-P0-0.1 >= 3.5                                     margin        120.4 
+   (13.8) chi_D, D = 180002: b0(D-2)-P0-0.1 >= 3.5                                margin     4.32e+06 
+   rhob_{2J+3} >= r_f (loss (7/8))                                                margin        0.899 
+   kap_4 <= rho^{M/2-(D-3)(P0+1)-0.1}                                             margin        0.599 
+   kap_8 <= rho^{M/2-(D-3)(P0+1)-0.1}                                             margin        0.599 
+   |chi_7|_{rhob'} <= rho^{M/2-2p(P0+1)}                                          margin         21.8 
+   rhob' >= rho_m^{2pb0} for D <= 2p+1                                            margin         22.9 
+   (c): M/2-2p(P0+1)-2pb0 >= M/4                                                  margin         4230 
+   (e): kap_{2p+2} rhob^{-2p} <= rho_m                                            margin         8167 
+   e^{-ell_m} terms: only L >= L_0                                                margin            0 
+   q_*/r_f <= rho^0.39                                                            margin     0.008967 
+   (A),(B): (rho/r_f)^2 <= rho^1.9                                                margin      0.09893 
+   (E): 0.38(2J-2p) >= 3.7M                                                       margin         1798 
+   (E) at r_{m+1}: 3.7M-2(M+10) >= M+60                                           margin    1.252e+04 
+   (E) at rho: 3.7M-2 >= 3M                                                       margin     1.26e+04 
+   P^sm,1 : loss r_f^{-3}: 4M-1/2-3t >= 4M-1                                      margin       0.4989 
+   P^sm,1 at r_{m+1}: 4M-1-2(M+10) >= M+60                                        margin    1.792e+04 
+   P^sm,1 at rho: 4M-3 >= 3M                                                      margin      1.8e+04 
+   (c) |d_n| <= rho^0.96                                                          margin      0.03893 
+   (c) out: rho^{p-0.04}                                                          margin       0.0388 
+   (c) |gam| >= p+1: rho^{p+0.9}                                                  margin      0.09873 
+   (c2) rho r_f^{-2p-2} <= rho^0.9                                                margin      0.09873 
+   (c3) nu >= 2: r_f^{-2p}(q_*/r_f)^2 <= rho^0.76                                 margin       0.0188 
+   (C),(E),P^sm in (c2),(c3): 2M-2p >= 1                                          margin    3.599e+04 
+   r_{m+1} <= e_{m+1} rhob_0                                                      margin            9 
+   P^low°: rho^{M+50} <= e_{m+1}                                                  margin           50 
+   (E)(a): (6/5)^N >= 10 A^beta gives rho_{m+2}^{9M} (factor 2^{10ab} absorbed)   margin            1 
+   coefficients change by rho^{0.84M-2p-1} <= rho                                 margin    1.511e+04 
+   out: rho^{p-0.04}+2rho^M <= rho^{p-0.05}                                       margin        0.009 
+   (13.5): rho^{0.9} <= rho_m^{0.6} (rel.)                                        margin    1.166e+11 
+   (13.5): rho_m^{0.6} <= rho_m^{0.55} with slack                                 margin        0.049 
+   (13.5) at Rot: 0.55 -> 1/2                                                     margin    3.858e-13 
+   A^beta >= 10(p+1)                                                              margin    1.296e+11 
+   rho_{q''}^{0.4} <= rho_q^{p+1}                                                 margin    5.184e+10 
+   thr: M/(50(p+1)) >= p+2                                                        margin           85 
+   |[...]| >= 0.48 kap |B|^-p                                                     margin        1.494 
+   0.48 - small >= 1/3                                                            margin       0.1467 
+   (r_*/r_f)^{2p} <= rho_m^{M/5}rho_{m+1}^{1/2}                                   margin     3.24e+11 
+   rho_m^{M/4} -> rho_m^{M/5}                                                     margin          900 
+   M/2 >= 300, M/5 >= 120                                                         margin         3480 
+   y moves by r_*^2 chi_* <= rho^{1.4}                                            margin        0.099 
+   Independence: 0.9 ab > p+2                                                     margin    1.166e+11 
+p = 1..60: number of inequalities that fail: 0 []
+smallest margins over p = 1..60:
+   J = 500p^2(p+1)(p+2)                                                                    0 at p = 1
+   r_f >= rho_{m+1}^{1/(10^4 p)}                                                           0 at p = 1
+   e^{-ell_m} terms: only L >= L_0                                                         0 at p = 1
+   M/2 >= 300, M/5 >= 120                                                                  0 at p = 1
+   (13.5) at Rot: 0.55 -> 1/2                                                      1.617e-21 at p = 60
+   |[...]| >= 0.48 kap |B|^-p                                                       0.007179 at p = 1
+   q_*/r_f <= rho^0.39                                                                0.0089 at p = 1
+   out: rho^{p-0.04}+2rho^M <= rho^{p-0.05}                                            0.009 at p = 1
+   (c3) nu >= 2: r_f^{-2p}(q_*/r_f)^2 <= rho^0.76                                     0.0188 at p = 1
+   (c) |d_n| <= rho^0.96                                                              0.0388 at p = 1
+   (c) out: rho^{p-0.04}                                                              0.0388 at p = 1
+   |delta_m(n)|^* <= R^C rho_m^{p-0.05} <= rho_m^0.9                                   0.049 at p = 1
+   (13.5): rho_m^{0.6} <= rho_m^{0.55} with slack                                      0.049 at p = 1
+   gam^{-p-1} = eh^{-1/50}: eh^{1-1/50} <= eh^0.9 with slack                           0.079 at p = 1

@@ -1,0 +1,22 @@
+nested cells: n=2 points per cell, q=0.25, gap 0.6, subcell fraction 0.9, 6 functions per gap
+levels points gaps  delta  4pi/delta | LP 1/s: alternating in space, by level*index, random (best of 5), greedy | overshoot, time
+  1      2     1   0.812   15.48  |  102.15  102.15  102.15  102.15  | 1.08  0s
+  2      4     2   0.237   52.93  |  288.80  9.19  330.49  330.49  | 1.10  0s
+  4      8     4   0.263   47.79  |  402.09  8.19  399.60  423.95  | 1.13  0s
+  8     16     8   0.265   47.39  |  441.78  8.11  111.03  442.67  | 1.13  0s
+ 12     24    12   0.265   47.39  |  443.10  8.11  137.59  443.23  | 1.14  0s
+ 16     32    16   0.265   47.39  |  443.15  8.10  276.17  443.16  | 1.43  1s
+nested cells: n=3 points per cell, q=0.4, gap 0.6, subcell fraction 0.95, 6 functions per gap
+levels points gaps  delta  4pi/delta | LP 1/s: alternating in space, by level*index, random (best of 5), greedy | overshoot, time
+  1      3     1   0.702   17.90  |  859.17  859.17  859.17  859.17  | 1.10  0s
+  2      9     3   0.089  141.11  |  1957.78  1966.53  283.26  2001.59  | 1.32  0s
+  3     21     7   0.092  136.46  |  1949.83  2029.09  871.47  2246.70  | 1.36  0s
+  4     45    15   0.093  135.06  |  2156.15  2141.95  1846.22  2450.69  | 1.40  1s
+  5     93    31   0.093  134.98  |  2092.73  2103.26  1838.55  2604.63  | 1.41  17s
+nested cells: n=3 points per cell, q=0.25, gap 0.6, subcell fraction 0.7, 6 functions per gap
+levels points gaps  delta  4pi/delta | LP 1/s: alternating in space, by level*index, random (best of 5), greedy | overshoot, time
+  6    189    63   0.845   14.88  |  113.29  132.36  219.93  411.98  | 1.42  186s
+
+real	3m27.688s
+user	3m14.376s
+sys	0m0.261s

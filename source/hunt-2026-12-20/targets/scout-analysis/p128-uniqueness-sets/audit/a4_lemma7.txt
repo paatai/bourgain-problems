@@ -1,0 +1,41 @@
+A4. L^1(Y)-distance of P_alpha, alpha = 0.3 e^{2i}, to the span of n kernels cot((b_k - .)/2)
+  one-sided, delta = 1, b_k = (k+1)^(-2)  [sum of the square roots infinite]
+     n =    1:  d_n = 5.15547 (LP);   d_n' = 5.39260 (LP), 5.39260 (dual formula)
+     n =    2:  d_n = 4.90052 (LP);   d_n' = 5.07455 (LP), 5.07456 (dual formula)
+     n =    4:  d_n = 3.53480 (LP);   d_n' = 4.02039 (LP), 4.02040 (dual formula)
+     n =    6:  d_n = 3.03399 (LP);   d_n' = 3.34368 (LP), 3.34366 (dual formula)
+     n =   12:                         d_n' = 2.87201 (dual formula)
+     n =   50:                         d_n' = 1.6276 (dual formula)
+     n =  200:                         d_n' = 1.05752 (dual formula)
+     n = 1000:                         d_n' = 0.611729 (dual formula)
+     n = 4000:                         d_n' = 0.350013 (dual formula)
+  one-sided, delta = 1, b_k = 2^(-k)      [sum finite]
+     n =    1:  d_n = 5.39260 (LP);   d_n' = 5.39260 (LP), 5.39260 (dual formula)
+     n =    2:  d_n = 3.83922 (LP);   d_n' = 4.27338 (LP), 4.27337 (dual formula)
+     n =    4:  d_n = 3.13998 (LP);   d_n' = 3.25000 (LP), 3.25002 (dual formula)
+     n =    6:  d_n = 3.08894 (LP);   d_n' = 3.14100 (LP), 3.14104 (dual formula)
+     n =   10:  d_n = 2.80887 (LP);   d_n' = 3.13073 (LP), 3.13072 (dual formula)
+     n =   12:                         d_n' = 3.13047 (dual formula)
+     n =   50:                         d_n' = 3.12397 (dual formula)
+     n =  200:                         d_n' = 3.12397 (dual formula)
+  one-sided, delta = 1, b_k = (k+1)^(-4)  [sum finite]
+     n =    1:  d_n = 5.16185 (LP);   d_n' = 5.39260 (LP), 5.39260 (dual formula)
+     n =    2:  d_n = 5.10605 (LP);   d_n' = 5.35269 (LP), 5.35269 (dual formula)
+     n =    4:  d_n = 5.07414 (LP);   d_n' = 5.30514 (LP), 5.30515 (dual formula)
+     n =   12:                         d_n' = 5.2414 (dual formula)
+     n =   50:                         d_n' = 5.20225 (dual formula)
+     n =  200:                         d_n' = 5.19102 (dual formula)
+     n = 1000:                         d_n' = 5.18787 (dual formula)
+     n = 4000:                         d_n' = 5.18727 (dual formula)
+  two-sided, delta = 1, b_k = 2^(-k)
+     n =    1:  d_n = 3.88009 (LP);   d_n' = 4.80318 (LP), 4.80318 (dual formula)
+     n =    2:  d_n = 2.58244 (LP);   d_n' = 2.63263 (LP), 2.63264 (dual formula)
+     n =    4:  d_n = 0.89169 (LP);   d_n' = 1.23037 (LP), 1.23040 (dual formula)
+     n =    6:  d_n = 0.23984 (LP);   d_n' = 0.59489 (LP), 0.59496 (dual formula)
+     n =   12:                         d_n' = 0.092077 (dual formula)
+     n =   20:                         d_n' = 0.00325725 (dual formula)
+     n =   30:                         d_n' = 0.000101557 (dual formula)
+
+real	0m12.960s
+user	0m4.811s
+sys	0m0.975s

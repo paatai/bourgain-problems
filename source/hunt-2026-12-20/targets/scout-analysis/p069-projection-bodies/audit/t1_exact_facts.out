@@ -1,0 +1,15 @@
+body                 facets |K|      F1(direct proj)  Lemma1(vertices of Pi K)  V(K,K,Pi2K)=|PiK|   P(K)        P(PiK)
+octahedron              8  4/3      True             True                      True                 9.000000    8.000000    P(PiK)<P(K)
+box 1x2x3               6  48       True             True                      True                 8.000000    8.000000    equal
+prism over hexagon      8  24       True             True                      True                 8.000000    8.000000    equal
+cut cube                8  191/3    True             True                      True                 8.060799    8.000000    P(PiK)<P(K)
+random 1               12  473/3    True             True                      True                 8.993202    7.997355    P(PiK)<P(K)
+random 2               12  548/3    True             True                      True                 8.835886    7.999307    P(PiK)<P(K)
+(F3) Pi(TK) = |det T| T^{-t} Pi K, exact: True
+(1.1) inverse of T -> |det T|T^{-t} is R -> |det R|^{1/(n-1)} R^{-t}: True  |det R| = |det T|^{n-1}: True
+n=4, octahedron: P(K x W)/P(K) = 2 (claimed 2^j = 2);  h_Pi(e_4) = 4/3, |K|2^(j-1) = 4/3
+n=5, octahedron: P(K x W)/P(K) = 4 (claimed 2^j = 4);  h_Pi(e_4) = 8/3, |K|2^(j-1) = 8/3
+n=4, cut cube  : P(K x W)/P(K) = 2 (claimed 2^j = 2);  h_Pi(e_4) = 191/3, |K|2^(j-1) = 191/3
+n=5, cut cube  : P(K x W)/P(K) = 4 (claimed 2^j = 4);  h_Pi(e_4) = 382/3, |K|2^(j-1) = 382/3
+n=4, random 1  : P(K x W)/P(K) = 2 (claimed 2^j = 2);  h_Pi(e_4) = 473/3, |K|2^(j-1) = 473/3
+n=5, random 1  : P(K x W)/P(K) = 4 (claimed 2^j = 4);  h_Pi(e_4) = 946/3, |K|2^(j-1) = 946/3

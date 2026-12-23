@@ -1,0 +1,9 @@
+A. certificate on the circle T
+   eps=0.16, D=1536, d=3072, grid 153607: ||w|| <= 1.00198, every extension >= 1.39260, quotient >= 1.38985
+   (L1 norm <= 1.00198, max|m_k|/eps = 0.99997, sup norm of g <= 1.00601)
+B. exact numbers for w_n (kernel of Lemma 6)
+   n=100: nu=4, log ||P_+ rho||_2 = 13.0343, log rank(w_n) = 106.125
+   n=400: nu=5, log ||P_+ rho||_2 = 75.3544, log rank(w_n) = 435.034
+   n=800: nu=5, log ||P_+ rho||_2 = 155.9864, log rank(w_n) = 874.135
+C. longer version of Fix 1: first n with (2 n^(1/3) - 4)/(42 (1+log n)^(1/2)) > 1
+   n = 533368: f(n-1) = 0.99999998, f(n) = 1.00000056, log(n 4^(n+1)) = 739419.6

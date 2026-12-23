@@ -1,0 +1,244 @@
+def P003.RNP.{u v} (X : Type u) :
+  forall [inst._@.RNPMart.830881065._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.RNPMart.830881065._hygCtx._hyg.6 : NormedSpace Real X],
+  Prop :=
+  fun [inst._@.RNPMart.830881065._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.RNPMart.830881065._hygCtx._hyg.6 : NormedSpace Real X] =>
+  forall («Ω» : Type v) [inst._@.RNPMart.830881065._hygCtx._hyg.16 : MeasurableSpace «Ω»]
+    (μ : MeasureTheory.Measure «Ω») [inst._@.RNPMart.830881065._hygCtx._hyg.21 : MeasureTheory.IsFiniteMeasure μ]
+    (G : MeasureTheory.VectorMeasure «Ω» X),
+  MeasureTheory.VectorMeasure.AbsolutelyContinuous G (MeasureTheory.Measure.toENNRealVectorMeasure μ) → Ne
+      (DFunLike.coe (MeasureTheory.VectorMeasure.variation G) Set.univ) Top.top →
+  Exists
+    (fun (g : «Ω» → X) =>
+    And (MeasureTheory.Integrable g μ)
+      (forall (A : Set «Ω»),
+      MeasurableSet A → Eq (DFunLike.coe G A)
+        (MeasureTheory.integral (MeasureTheory.Measure.restrict μ A) (fun (i : «Ω») => g i))))
+
+def P003.IsBasic.{u} :
+  forall {X : Type u} [inst._@.Final.1269068678._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Final.1269068678._hygCtx._hyg.6 : NormedSpace Real X],
+  Real → (Nat → X) → Prop :=
+  fun {X : Type u} [inst._@.Final.1269068678._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Final.1269068678._hygCtx._hyg.6 : NormedSpace Real X] (C : Real) (e : Nat → X) =>
+  And (forall (i : Nat), Ne (e i) (OfNat.ofNat 0))
+    (forall (a : Nat → Real) (m n : Nat),
+    LE.le m n → LE.le (Norm.norm (Finset.sum (Finset.range m) (fun (i : Nat) => HSMul.hSMul (a i) (e i))))
+      (HMul.hMul C (Norm.norm (Finset.sum (Finset.range n) (fun (i : Nat) => HSMul.hSMul (a i) (e i))))))
+
+def P003.WeakOpen.{u} :
+  forall {X : Type u} [inst._@.Final.1176656650._hygCtx._hyg.13 : NormedAddCommGroup X]
+    [inst._@.Final.1176656650._hygCtx._hyg.16 : NormedSpace Real X],
+  Set X → Prop :=
+  fun {X : Type u} [inst._@.Final.1176656650._hygCtx._hyg.13 : NormedAddCommGroup X]
+    [inst._@.Final.1176656650._hygCtx._hyg.16 : NormedSpace Real X] (U : Set X) =>
+  IsOpen (Set.preimage (DFunLike.coe (LinearEquiv.symm (toWeakSpace Real X))) U)
+
+def P003.PCP.{u} (X : Type u) :
+  forall [inst._@.RNPMart.830881065._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.RNPMart.830881065._hygCtx._hyg.6 : NormedSpace Real X],
+  Prop :=
+  fun [inst._@.Final.402939437._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Final.402939437._hygCtx._hyg.6 : NormedSpace Real X] =>
+  forall (A : Set X),
+  Set.Nonempty A → Bornology.IsBounded A → (forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (U : Set X) =>
+    And (P003.WeakOpen U) (And (Set.Nonempty (Min.min U A)) (LT.lt (Metric.diam (Min.min U A)) ε))))
+
+def P003.CPCP.{u} (X : Type u) :
+  forall [inst._@.RNPMart.830881065._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.RNPMart.830881065._hygCtx._hyg.6 : NormedSpace Real X],
+  Prop :=
+  fun [inst._@.Final.2533328549._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Final.2533328549._hygCtx._hyg.6 : NormedSpace Real X] =>
+  forall (A : Set X),
+  Convex Real A → Set.Nonempty A → Bornology.IsBounded A → (forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (U : Set X) =>
+    And (P003.WeakOpen U) (And (Set.Nonempty (Min.min U A)) (LT.lt (Metric.diam (Min.min U A)) ε))))
+
+def P003.SmallSlices.{u} (X : Type u) :
+  forall [inst._@.RNPMart.830881065._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.RNPMart.830881065._hygCtx._hyg.6 : NormedSpace Real X],
+  Prop :=
+  fun [inst._@.Final2.1616383408._hygCtx._hyg.13 : NormedAddCommGroup X]
+    [inst._@.Final2.1616383408._hygCtx._hyg.16 : NormedSpace Real X] =>
+  forall (A : Set X),
+  Set.Nonempty A → Bornology.IsBounded A → (forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (f : ContinuousLinearMap (RingHom.id Real) X Real) =>
+    Exists
+      (fun (a : Real) =>
+      And (LT.lt (OfNat.ofNat 0) a)
+        (LT.lt
+          (Metric.diam
+            (Set.ofPred
+              (fun (x : X) =>
+              And (Membership.mem A x)
+                (LT.lt (HSub.hSub (SupSet.sSup (Set.image (DFunLike.coe f) A)) a) (DFunLike.coe f x))))) ε))))
+
+def P003.HasL1n.{u_2} (X : Type u_2) :
+  forall [inst._@.Sec5d.708883773._hygCtx._hyg.13 : NormedAddCommGroup X]
+    [inst._@.Sec5d.708883773._hygCtx._hyg.16 : NormedSpace Real X],
+  Prop :=
+  fun [inst._@.Sec5d.708883773._hygCtx._hyg.13 : NormedAddCommGroup X]
+    [inst._@.Sec5d.708883773._hygCtx._hyg.16 : NormedSpace Real X] =>
+  forall (n : Nat),
+  Exists
+    (fun (e : Nat → X) =>
+    forall (a : Nat → Real),
+    And
+      (LE.le
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+          (Finset.sum (Finset.range n) (fun (i : Nat) => abs (a i))))
+        (Norm.norm (Finset.sum (Finset.range n) (fun (i : Nat) => HSMul.hSMul (a i) (e i)))))
+      (LE.le (Norm.norm (Finset.sum (Finset.range n) (fun (i : Nat) => HSMul.hSMul (a i) (e i))))
+        (Finset.sum (Finset.range n) (fun (i : Nat) => abs (a i)))))
+
+theorem P003.theorem1_first.{u v w} :
+  forall {X : Type u} [inst._@.Theorem1.1448742104._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Theorem1.1448742104._hygCtx._hyg.6 : NormedSpace Real X]
+    [inst._@.Theorem1.1448742104._hygCtx._hyg.12 : CompleteSpace X],
+  (forall (Y : Submodule Real X),
+    IsClosed (SetLike.coe Y) → Nonempty (SchauderBasis Real (Subtype (fun (x : X) => Membership.mem Y x))) →
+    P003.RNP (Subtype (fun (x : X) => Membership.mem Y x))) →
+  P003.RNP X :=
+  _
+
+theorem P003.theorem1.{u v w} :
+  forall {X : Type u} [inst._@.Theorem1.3124509120._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Theorem1.3124509120._hygCtx._hyg.6 : NormedSpace Real X]
+    [inst._@.Theorem1.3124509120._hygCtx._hyg.12 : CompleteSpace X],
+  Not (P003.RNP X) → Exists
+    (fun (Y : Submodule Real X) =>
+    Exists
+      (fun (b : SchauderBasis Real (Subtype (fun (x : X) => Membership.mem Y x))) =>
+      And (IsClosed (SetLike.coe Y))
+        (And (forall (n : Nat), LE.le (Norm.norm (SchauderBasis.proj b n)) (OfNat.ofNat 58))
+          (Not (P003.RNP (Subtype (fun (x : X) => Membership.mem Y x))))))) :=
+  _
+
+theorem P003.theorem1_basic.{u v w} :
+  forall {X : Type u} [inst._@.Theorem1.2932940284._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Theorem1.2932940284._hygCtx._hyg.6 : NormedSpace Real X]
+    [inst._@.Theorem1.2932940284._hygCtx._hyg.12 : CompleteSpace X],
+  Not (P003.RNP X) → Exists
+    (fun (e : Nat → X) =>
+    And (P003.IsBasic (OfNat.ofNat 58) e)
+      (Not
+        (P003.RNP
+          (Subtype
+            (fun (x : X) => Membership.mem (Submodule.topologicalClosure (Submodule.span Real (Set.range e))) x))))) :=
+  _
+
+theorem P003.theorem1_iff.{u v} :
+  forall {X : Type u} [inst._@.Remarks.4120683084._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Remarks.4120683084._hygCtx._hyg.6 : NormedSpace Real X]
+    [inst._@.Remarks.4120683084._hygCtx._hyg.12 : CompleteSpace X],
+  Iff (P003.RNP X)
+    (forall (Y : Submodule Real X),
+    IsClosed (SetLike.coe Y) → Nonempty (SchauderBasis Real (Subtype (fun (x : X) => Membership.mem Y x))) →
+    P003.RNP (Subtype (fun (x : X) => Membership.mem Y x))) :=
+  _
+
+theorem P003.theorem2_unconditional.{u} :
+  forall {X : Type u} [inst._@.Final3.4073498720._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Final3.4073498720._hygCtx._hyg.6 : NormedSpace Real X]
+    [inst._@.Final3.4073498720._hygCtx._hyg.12 : CompleteSpace X],
+  Not (P003.CPCP X) → Exists
+    (fun (Y : Submodule Real X) =>
+    Exists
+      (fun (b : SchauderBasis Real (Subtype (fun (x : X) => Membership.mem Y x))) =>
+      And (IsClosed (SetLike.coe Y))
+        (And (forall (n : Nat), LE.le (Norm.norm (SchauderBasis.proj b n)) (OfNat.ofNat 58))
+          (And (Not (P003.PCP (Subtype (fun (x : X) => Membership.mem Y x))))
+            (Not (P003.SmallSlices (Subtype (fun (x : X) => Membership.mem Y x)))))))) :=
+  _
+
+theorem P003.theorem2_RNP.{u v} :
+  forall {X : Type u} [inst._@.Remarks.3607547121._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Remarks.3607547121._hygCtx._hyg.6 : NormedSpace Real X]
+    [inst._@.Remarks.3607547121._hygCtx._hyg.12 : CompleteSpace X],
+  Not (P003.CPCP X) → Exists
+    (fun (Y : Submodule Real X) =>
+    Exists
+      (fun (b : SchauderBasis Real (Subtype (fun (x : X) => Membership.mem Y x))) =>
+      And (IsClosed (SetLike.coe Y))
+        (And (forall (n : Nat), LE.le (Norm.norm (SchauderBasis.proj b n)) (OfNat.ofNat 58))
+          (And (Not (P003.PCP (Subtype (fun (x : X) => Membership.mem Y x))))
+            (Not (P003.RNP (Subtype (fun (x : X) => Membership.mem Y x)))))))) :=
+  _
+
+theorem P003.no_l1n_unconditional.{u} :
+  forall {X : Type u} [inst._@.Final3.486581236._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Final3.486581236._hygCtx._hyg.6 : NormedSpace Real X]
+    [inst._@.Final3.486581236._hygCtx._hyg.12 : CompleteSpace X],
+  Not (P003.HasL1n X) → Not (P003.PCP X) → Exists
+    (fun (Y : Submodule Real X) =>
+    Exists
+      (fun (b : SchauderBasis Real (Subtype (fun (x : X) => Membership.mem Y x))) =>
+      And (IsClosed (SetLike.coe Y))
+        (And (forall (n : Nat), LE.le (Norm.norm (SchauderBasis.proj b n)) (OfNat.ofNat 58))
+          (Not (P003.PCP (Subtype (fun (x : X) => Membership.mem Y x))))))) :=
+  _
+
+theorem P003.RNP_iff.{u v} :
+  forall {X : Type u} [inst._@.Remarks.817253026._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Remarks.817253026._hygCtx._hyg.6 : NormedSpace Real X],
+  Iff (P003.RNP X)
+    (forall («Ω» : Type v) [inst._@.Remarks.817253026._hygCtx._hyg.20 : MeasurableSpace «Ω»]
+      (μ : MeasureTheory.Measure «Ω») [inst._@.Remarks.817253026._hygCtx._hyg.25 : MeasureTheory.IsFiniteMeasure μ]
+      (G : Set «Ω» → X),
+    (forall (A : Nat → Set «Ω»),
+      (forall (n : Nat), MeasurableSet (A n)) → (forall (m n : Nat), Ne m n → Disjoint (A m) (A n)) → HasSum
+        (fun (i : Nat) => G (A i))
+        (G
+          (Set.iUnion
+            (fun (n._@.Init.Prelude.2408276648._hygCtx._hyg.83 : Nat) =>
+            A n._@.Init.Prelude.2408276648._hygCtx._hyg.83))) (SummationFilter.unconditional Nat)) →
+    (forall (ε : Real),
+      GT.gt ε (OfNat.ofNat 0) → Exists
+        (fun (δ : Real) =>
+        And (GT.gt δ (OfNat.ofNat 0))
+          (forall (A : Set «Ω»),
+          MeasurableSet A → LT.lt (MeasureTheory.Measure.real μ A) δ → LT.lt (Norm.norm (G A)) ε))) →
+    Exists
+        (fun (C : Real) =>
+        forall (P : Finset (Set «Ω»)),
+        (forall (A : Set «Ω»), Membership.mem P A → MeasurableSet A) → (forall (A : Set «Ω»)
+            (a._@._internal._hyg.0 : Membership.mem P A) (B : Set «Ω»),
+          Membership.mem P B → Ne A B → Disjoint A B) →
+        LE.le (Finset.sum P (fun (A : Set «Ω») => Norm.norm (G A))) C) →
+    Exists
+      (fun (g : «Ω» → X) =>
+      And (MeasureTheory.Integrable g μ)
+        (forall (A : Set «Ω»),
+        MeasurableSet A → Eq (G A)
+          (MeasureTheory.integral (MeasureTheory.Measure.restrict μ A) (fun (i : «Ω») => g i))))) :=
+  _
+
+theorem P003.RNP_real.{v} : P003.RNP Real := _
+
+theorem P003.not_RNP_linfty :
+  Not
+    (P003.RNP
+      (Subtype
+        (fun (x : PreLp (fun (a._@._internal._hyg.0 : Nat) => Real)) =>
+        Membership.mem (lp (fun (a._@._internal._hyg.0 : Nat) => Real) Top.top) x))) :=
+  _
+
+theorem P003.RNP.subspace.{u v} :
+  forall {X : Type u} [inst._@.Remarks.4036991687._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Remarks.4036991687._hygCtx._hyg.6 : NormedSpace Real X]
+    [inst._@.Remarks.4036991687._hygCtx._hyg.12 : CompleteSpace X] (h : P003.RNP X) (Y : Submodule Real X),
+  IsClosed (SetLike.coe Y) → P003.RNP (Subtype (fun (x : X) => Membership.mem Y x)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

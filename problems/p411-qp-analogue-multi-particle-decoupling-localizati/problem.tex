@@ -62,7 +62,7 @@ Quasiperiodic analogue of the multi-particle "decoupling" localization result
 The catalog's one-line summary of the same question is: Quasiperiodic analogue of the multi-particle "decoupling" localization result.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
 Pointer in the status table: source.
 
@@ -70,12 +70,22 @@ Pointer in the status table: source.
 \begin{itemize}
 \item Source (Bourgain-Kachkovskiy, two interacting quasiperiodic particles): "a similar question in the quasiperiodic case remains largely open".
 \item No later paper proves localization for small interaction U throughout the single-particle localization regime for analytic quasiperiodic potentials.
+\item Added on 22~December 2026: a theorem for specially built potentials (refereed). V.~Chulaevsky, "Uniform decay of unimodal states and non-local Minami estimates for a class of Fermionic Anderson models with deterministic potentials", J. Spectr. Theory 14 (2024), 891--931, doi:10.4171/jst/491, Theorem~2.1. The model is $-\varepsilon\Delta+U+V$ for two fermions on Z with a finite-range interaction $U$ that need not be small. The potential is $v(T^x\omega;\vartheta)$ over a Diophantine rotation $T$, where $v$ is a series of step functions on dyadic intervals with infinitely many free parameters $\vartheta$. For $\varepsilon<\varepsilon_*$ and all $\vartheta$ outside a set of measure $O(\varepsilon^{1/4})$ the spectrum is simple and pure point, with uniformly localized eigenfunctions, for every phase $\omega$. This is the regime of strong disorder. The function $v$ is not continuous, so the analytic potentials of the source are not covered, and neither is the whole single-particle localization regime.
 \end{itemize}
 \paragraph{Most recent source confirming openness}
 none newer than the source found.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: a negative partial result for special phases, verified (passed hostile audit and blind reconstruction). The question stays open.}
+
+\emph{Setting.} As in the paper, let
+\[H(\theta_1,\theta_2)=\Delta+\lambda\big(v(n_1\omega+\theta_1)+v(n_2\omega+\theta_2)\big)+U(n_1,n_2)\qquad\text{on }\ell^2(\Z^2).\] Let \(v(\theta)=\cos2\pi\theta\), \(\lambda>2\), \(\omega\) Diophantine, \(U=u\,\mathbf 1_{n_1=n_2}\) and \(\theta_2=\theta_1+1/2\), so that the two particles see opposite potentials.
+
+\emph{Theorem.} For \(u=0\) and almost every \(\theta_1\) the system is dynamically localized. This is known (F.~Germinet, S.~Jitomirskaya, Rev. Math. Phys. 13 (2001) 755--765; S.~Jitomirskaya, H.~Kr\"uger, Comm. Math. Phys. 322 (2013) 877--882). There is a countable set \(E_*\), which depends on \(\lambda\) and \(\omega\), such that for every \(u\) outside \(E_*\), hence for arbitrarily small \(u\), for almost every \(\theta_1\) and every \(k\), all moments of order \(p>1\) of the wave packet that starts at \(n_1=n_2=k\) are unbounded in time.
+
+So at these phases, which have measure zero, a small interaction does destroy localization if localization is understood dynamically. The idea of the proof and the sources are on the sheet of problem P412. The theorem on random potentials to which the question refers is about particles in the same potential; the example is about opposite potentials, and it exists for random potentials as well.
+
+\emph{What stays open.} The question itself: almost every pair of phases; equal phases, the analogue of the random case; potentials without the symmetry \(v(\theta+1/2)=-v(\theta)\); and, even at these special phases, Anderson localization in the spectral sense.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

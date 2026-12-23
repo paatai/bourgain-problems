@@ -1,0 +1,204 @@
+gradient test (relative error): 1.0943420103978343e-05
+discretisation error of (4.1) for one mass: ['3.1e-10', '5.9e-08', '3.1e-10', '1.5e-07']
+kernel 1 r=1.02  min A=1.69 max A=3.36
+   N=  5 families: max S=   0.466 max e_j/R_j=  0.575 max sum R_j/bound(4.6)=0.014 | adversary: S=   1.058 e_j/R_j= 1.546 sumR/bound=0.013 | 1.05A, equal aligned masses:    1.168
+   N= 10 families: max S=   0.524 max e_j/R_j=  0.636 max sum R_j/bound(4.6)=0.019 | adversary: S=   1.203 e_j/R_j= 1.834 sumR/bound=0.016 | 1.05A, equal aligned masses:    1.387
+   N= 20 families: max S=   0.492 max e_j/R_j=  0.573 max sum R_j/bound(4.6)=0.023 | adversary: S=   1.530 e_j/R_j= 1.293 sumR/bound=0.020 | 1.05A, equal aligned masses:    1.713
+   N= 40 families: max S=   0.657 max e_j/R_j=  0.690 max sum R_j/bound(4.6)=0.026 | adversary: S=   1.954 e_j/R_j= 0.884 sumR/bound=0.025 | 1.05A, equal aligned masses:    2.259
+   N= 80 families: max S=   0.623 max e_j/R_j=  0.534 max sum R_j/bound(4.6)=0.028 | adversary: S=   2.385 e_j/R_j= 0.883 sumR/bound=0.028 | 1.05A, equal aligned masses:    3.258
+   N=160 families: max S=   0.667 max e_j/R_j=  0.479 max sum R_j/bound(4.6)=0.030 | 1.05A, equal aligned masses:    5.181
+kernel 1 r=1.10  min A=1.75 max A=3.64
+   N=  5 families: max S=   0.362 max e_j/R_j=  0.441 max sum R_j/bound(4.6)=0.068 | adversary: S=   0.977 e_j/R_j= 1.323 sumR/bound=0.052 | 1.05A, equal aligned masses:    1.116
+   N= 10 families: max S=   0.452 max e_j/R_j=  0.432 max sum R_j/bound(4.6)=0.089 | adversary: S=   1.177 e_j/R_j= 1.327 sumR/bound=0.073 | 1.05A, equal aligned masses:    1.302
+   N= 20 families: max S=   0.434 max e_j/R_j=  0.509 max sum R_j/bound(4.6)=0.107 | adversary: S=   1.333 e_j/R_j= 0.810 sumR/bound=0.092 | 1.05A, equal aligned masses:    1.583
+   N= 40 families: max S=   0.483 max e_j/R_j=  0.421 max sum R_j/bound(4.6)=0.121 | adversary: S=   1.772 e_j/R_j= 0.828 sumR/bound=0.113 | 1.05A, equal aligned masses:    2.066
+   N= 80 families: max S=   0.516 max e_j/R_j=  0.444 max sum R_j/bound(4.6)=0.130 | adversary: S=   2.098 e_j/R_j= 0.796 sumR/bound=0.124 | 1.05A, equal aligned masses:    2.970
+   N=160 families: max S=   0.536 max e_j/R_j=  0.415 max sum R_j/bound(4.6)=0.136 | 1.05A, equal aligned masses:    4.736
+time 493 s
+gradient test (relative error): 1.0943420103978343e-05
+discretisation error of (4.1) for one mass: ['3.1e-10', '5.9e-08', '3.1e-10', '1.5e-07']
+kernel 1 r=1.25  min A=1.87 max A=4.21
+   N=  5 families: max S=   0.414 max e_j/R_j=  0.551 max sum R_j/bound(4.6)=0.164 | adversary: S=   0.902 e_j/R_j= 1.104 sumR/bound=0.130 | 1.05A, equal aligned masses:    1.034
+   N= 10 families: max S=   0.366 max e_j/R_j=  0.530 max sum R_j/bound(4.6)=0.208 | adversary: S=   1.068 e_j/R_j= 1.618 sumR/bound=0.169 | 1.05A, equal aligned masses:    1.171
+   N= 20 families: max S=   0.356 max e_j/R_j=  0.440 max sum R_j/bound(4.6)=0.244 | adversary: S=   1.212 e_j/R_j= 1.654 sumR/bound=0.200 | 1.05A, equal aligned masses:    1.391
+   N= 40 families: max S=   0.410 max e_j/R_j=  0.476 max sum R_j/bound(4.6)=0.270 | adversary: S=   1.514 e_j/R_j= 0.773 sumR/bound=0.269 | 1.05A, equal aligned masses:    1.791
+   N= 80 families: max S=   0.387 max e_j/R_j=  0.433 max sum R_j/bound(4.6)=0.286 | adversary: S=   1.721 e_j/R_j= 1.136 sumR/bound=0.266 | 1.05A, equal aligned masses:    2.564
+   N=160 families: max S=   0.387 max e_j/R_j=  0.431 max sum R_j/bound(4.6)=0.296 | 1.05A, equal aligned masses:    4.102
+kernel 1 r=1.60  min A=2.18 max A=5.86
+   N=  5 families: max S=   0.474 max e_j/R_j=  0.525 max sum R_j/bound(4.6)=0.362 | adversary: S=   0.831 e_j/R_j= 0.966 sumR/bound=0.316 | 1.05A, equal aligned masses:    0.891
+   N= 10 families: max S=   0.276 max e_j/R_j=  0.464 max sum R_j/bound(4.6)=0.435 | adversary: S=   0.984 e_j/R_j= 0.970 sumR/bound=0.393 | 1.05A, equal aligned masses:    0.966
+   N= 20 families: max S=   0.262 max e_j/R_j=  0.458 max sum R_j/bound(4.6)=0.488 | adversary: S=   1.086 e_j/R_j= 0.973 sumR/bound=0.447 | 1.05A, equal aligned masses:    1.113
+   N= 40 families: max S=   0.265 max e_j/R_j=  0.455 max sum R_j/bound(4.6)=0.522 | adversary: S=   1.200 e_j/R_j= 0.944 sumR/bound=0.485 | 1.05A, equal aligned masses:    1.405
+   N= 80 families: max S=   0.265 max e_j/R_j=  0.452 max sum R_j/bound(4.6)=0.542 | adversary: S=   1.265 e_j/R_j= 0.940 sumR/bound=0.508 | 1.05A, equal aligned masses:    1.995
+   N=160 families: max S=   0.265 max e_j/R_j=  0.450 max sum R_j/bound(4.6)=0.553 | 1.05A, equal aligned masses:    3.180
+time 458 s
+gradient test (relative error): 1.0943420103978343e-05
+discretisation error of (4.1) for one mass: ['3.1e-10', '5.9e-08', '3.1e-10', '1.5e-07']
+kernel 1 r=2.00  min A=2.58 max A=8.51
+   N=  5 families: max S=   0.294 max e_j/R_j=  0.487 max sum R_j/bound(4.6)=0.557 | adversary: S=   0.905 e_j/R_j= 0.776 sumR/bound=0.558 | 1.05A, equal aligned masses:    0.783
+   N= 10 families: max S=   0.230 max e_j/R_j=  0.475 max sum R_j/bound(4.6)=0.640 | adversary: S=   1.026 e_j/R_j= 0.736 sumR/bound=0.641 | 1.05A, equal aligned masses:    0.830
+   N= 20 families: max S=   0.229 max e_j/R_j=  0.468 max sum R_j/bound(4.6)=0.691 | adversary: S=   1.091 e_j/R_j= 0.717 sumR/bound=0.692 | 1.05A, equal aligned masses:    0.940
+   N= 40 families: max S=   0.229 max e_j/R_j=  0.464 max sum R_j/bound(4.6)=0.720 | adversary: S=   1.125 e_j/R_j= 0.708 sumR/bound=0.720 | 1.05A, equal aligned masses:    1.169
+   N= 80 families: max S=   0.228 max e_j/R_j=  0.462 max sum R_j/bound(4.6)=0.735 | adversary: S=   1.142 e_j/R_j= 0.704 sumR/bound=0.735 | 1.05A, equal aligned masses:    1.633
+   N=160 families: max S=   0.228 max e_j/R_j=  0.460 max sum R_j/bound(4.6)=0.742 | 1.05A, equal aligned masses:    2.561
+kernel 1 r=3.00  min A=3.87 max A=21.8
+   N=  5 families: max S=   0.860 max e_j/R_j=  1.382 max sum R_j/bound(4.6)=0.484 | adversary: S=   1.368 e_j/R_j= 1.748 sumR/bound=0.479 | 1.05A, equal aligned masses:    0.640
+   N= 10 families: max S=   0.203 max e_j/R_j=  0.496 max sum R_j/bound(4.6)=0.519 | adversary: S=   1.431 e_j/R_j= 1.738 sumR/bound=0.515 | 1.05A, equal aligned masses:    0.665
+   N= 20 families: max S=   0.205 max e_j/R_j=  0.490 max sum R_j/bound(4.6)=0.525 | adversary: S=   1.456 e_j/R_j= 1.730 sumR/bound=0.520 | 1.05A, equal aligned masses:    0.735
+   N= 40 families: max S=   0.206 max e_j/R_j=  0.501 max sum R_j/bound(4.6)=0.523 | adversary: S=   1.464 e_j/R_j= 1.658 sumR/bound=0.517 | 1.05A, equal aligned masses:    0.881
+   N= 80 families: max S=   0.206 max e_j/R_j=  0.509 max sum R_j/bound(4.6)=0.522 | adversary: S=   1.622 e_j/R_j= 2.903 sumR/bound=0.512 | 1.05A, equal aligned masses:    1.170
+   N=160 families: max S=   0.206 max e_j/R_j=  0.515 max sum R_j/bound(4.6)=0.522 | 1.05A, equal aligned masses:    1.746
+time 465 s
+gradient test (relative error): 1.0943420103978343e-05
+discretisation error of (4.1) for one mass: ['3.1e-10', '5.9e-08', '3.1e-10', '1.5e-07']
+kernel 1 r=6.00  min A=12.5 max A=440
+   N=  5 families: max S=   0.194 max e_j/R_j=  0.629 max sum R_j/bound(4.6)=0.410 | adversary: S=   9.080 e_j/R_j=28.293 sumR/bound=0.334 | 1.05A, equal aligned masses:    0.509
+   N= 10 families: max S=   0.194 max e_j/R_j=  0.673 max sum R_j/bound(4.6)=0.434 | adversary: S=   9.097 e_j/R_j=28.941 sumR/bound=0.342 | 1.05A, equal aligned masses:    0.519
+   N= 20 families: max S=   0.196 max e_j/R_j=  0.714 max sum R_j/bound(4.6)=0.427 | adversary: S=   8.985 e_j/R_j=29.457 sumR/bound=0.338 | 1.05A, equal aligned masses:    0.546
+   N= 40 families: max S=   0.196 max e_j/R_j=  0.749 max sum R_j/bound(4.6)=0.410 | adversary: S=   8.499 e_j/R_j=28.379 sumR/bound=0.360 | 1.05A, equal aligned masses:    0.604
+   N= 80 families: max S=   0.195 max e_j/R_j=  0.791 max sum R_j/bound(4.6)=0.391 | adversary: S=   7.590 e_j/R_j=28.568 sumR/bound=0.286 | 1.05A, equal aligned masses:    0.725
+   N=160 families: max S=   0.193 max e_j/R_j=  0.814 max sum R_j/bound(4.6)=0.374 | 1.05A, equal aligned masses:    0.971
+kernel 1 r=12.00  min A=119 max A=2.42e+05
+   N=  5 families: max S=  14.089 max e_j/R_j= 60.068 max sum R_j/bound(4.6)=0.401 | adversary: S= 378.093 e_j/R_j=1973.444 sumR/bound=0.232 | 1.05A, equal aligned masses:    0.519
+   N= 10 families: max S=   0.232 max e_j/R_j=  1.168 max sum R_j/bound(4.6)=0.420 | adversary: S= 371.457 e_j/R_j=1929.185 sumR/bound=0.246 | 1.05A, equal aligned masses:    0.529
+   N= 20 families: max S=   0.232 max e_j/R_j=  1.341 max sum R_j/bound(4.6)=0.404 | adversary: S= 368.597 e_j/R_j=1903.004 sumR/bound=0.226 | 1.05A, equal aligned masses:    0.537
+   N= 40 families: max S=   0.230 max e_j/R_j=  1.471 max sum R_j/bound(4.6)=0.378 | adversary: S= 366.362 e_j/R_j=2041.297 sumR/bound=0.220 | 1.05A, equal aligned masses:    0.558
+   N= 80 families: max S=   0.232 max e_j/R_j=  1.549 max sum R_j/bound(4.6)=0.352 | adversary: S= 400.751 e_j/R_j=2571.528 sumR/bound=0.169 | 1.05A, equal aligned masses:    0.612
+   N=160 families: max S=   0.233 max e_j/R_j=  1.669 max sum R_j/bound(4.6)=0.328 | 1.05A, equal aligned masses:    0.734
+kernel 1 r=20.00  min A=2.33e+03 max A=1.15e+09
+   N=  5 families: max S= 214.743 max e_j/R_j=1317.682 max sum R_j/bound(4.6)=0.400 | adversary: S=61943.530 e_j/R_j=468951.809 sumR/bound=0.192 | 1.05A, equal aligned masses:    0.696
+   N= 10 families: max S=   1.689 max e_j/R_j= 15.384 max sum R_j/bound(4.6)=0.419 | adversary: S=59351.612 e_j/R_j=428592.816 sumR/bound=0.236 | 1.05A, equal aligned masses:    0.715
+   N= 20 families: max S=   0.336 max e_j/R_j=  2.662 max sum R_j/bound(4.6)=0.402 | adversary: S=62858.559 e_j/R_j=533759.504 sumR/bound=0.150 | 1.05A, equal aligned masses:    0.730
+   N= 40 families: max S=   0.336 max e_j/R_j=  3.138 max sum R_j/bound(4.6)=0.374 | adversary: S=57389.013 e_j/R_j=440057.611 sumR/bound=0.129 | 1.05A, equal aligned masses:    0.741
+   N= 80 families: max S=   0.336 max e_j/R_j=  3.443 max sum R_j/bound(4.6)=0.345 | adversary: S=60067.610 e_j/R_j=583297.875 sumR/bound=0.139 | 1.05A, equal aligned masses:    0.775
+   N=160 families: max S=   0.336 max e_j/R_j=  3.646 max sum R_j/bound(4.6)=0.319 | 1.05A, equal aligned masses:    0.866
+time 936 s
+gradient test (relative error): 1.0943420103978343e-05
+discretisation error of (4.1) for one mass: ['3.1e-10', '5.9e-08', '3.1e-10', '1.5e-07']
+kernel 2 r=1.02  min A=0.782 max A=1.11
+   N=  5 families: max S=   0.481 max e_j/R_j=  0.507 max sum R_j/bound(4.6)=0.014 | 1.05A, equal aligned masses:    1.660
+   N= 10 families: max S=   0.729 max e_j/R_j=  1.034 max sum R_j/bound(4.6)=0.019 | 1.05A, equal aligned masses:    2.060
+   N= 20 families: max S=   0.986 max e_j/R_j=  0.684 max sum R_j/bound(4.6)=0.023 | 1.05A, equal aligned masses:    2.624
+   N= 40 families: max S=   1.204 max e_j/R_j=  1.047 max sum R_j/bound(4.6)=0.026 | 1.05A, equal aligned masses:    3.456
+   N= 80 families: max S=   1.362 max e_j/R_j=  0.476 max sum R_j/bound(4.6)=0.028 | 1.05A, equal aligned masses:    4.845
+   N=160 families: max S=   1.467 max e_j/R_j=  0.661 max sum R_j/bound(4.6)=0.030 | 1.05A, equal aligned masses:    7.415
+kernel 2 r=1.10  min A=0.757 max A=1.12
+   N=  5 families: max S=   0.691 max e_j/R_j=  1.390 max sum R_j/bound(4.6)=0.068 | 1.05A, equal aligned masses:    1.645
+   N= 10 families: max S=   0.703 max e_j/R_j=  0.656 max sum R_j/bound(4.6)=0.089 | 1.05A, equal aligned masses:    2.006
+   N= 20 families: max S=   0.915 max e_j/R_j=  0.805 max sum R_j/bound(4.6)=0.107 | 1.05A, equal aligned masses:    2.506
+   N= 40 families: max S=   1.079 max e_j/R_j=  0.646 max sum R_j/bound(4.6)=0.121 | 1.05A, equal aligned masses:    3.256
+   N= 80 families: max S=   1.184 max e_j/R_j=  0.574 max sum R_j/bound(4.6)=0.130 | 1.05A, equal aligned masses:    4.542
+   N=160 families: max S=   1.240 max e_j/R_j=  0.902 max sum R_j/bound(4.6)=0.136 | 1.05A, equal aligned masses:    6.967
+kernel 2 r=1.25  min A=0.71 max A=1.15
+   N=  5 families: max S=   0.483 max e_j/R_j=  0.945 max sum R_j/bound(4.6)=0.164 | 1.05A, equal aligned masses:    1.626
+   N= 10 families: max S=   0.684 max e_j/R_j=  0.821 max sum R_j/bound(4.6)=0.208 | 1.05A, equal aligned masses:    1.923
+   N= 20 families: max S=   0.805 max e_j/R_j=  0.451 max sum R_j/bound(4.6)=0.244 | 1.05A, equal aligned masses:    2.333
+   N= 40 families: max S=   0.899 max e_j/R_j=  0.462 max sum R_j/bound(4.6)=0.270 | 1.05A, equal aligned masses:    2.974
+   N= 80 families: max S=   0.944 max e_j/R_j=  0.695 max sum R_j/bound(4.6)=0.286 | 1.05A, equal aligned masses:    4.126
+   N=160 families: max S=   0.954 max e_j/R_j=  0.481 max sum R_j/bound(4.6)=0.296 | 1.05A, equal aligned masses:    6.364
+kernel 2 r=1.60  min A=0.604 max A=1.21
+   N=  5 families: max S=   0.485 max e_j/R_j=  0.699 max sum R_j/bound(4.6)=0.362 | 1.05A, equal aligned masses:    1.624
+   N= 10 families: max S=   0.588 max e_j/R_j=  0.540 max sum R_j/bound(4.6)=0.435 | 1.05A, equal aligned masses:    1.825
+   N= 20 families: max S=   0.649 max e_j/R_j=  0.498 max sum R_j/bound(4.6)=0.488 | 1.05A, equal aligned masses:    2.119
+   N= 40 families: max S=   0.676 max e_j/R_j=  0.501 max sum R_j/bound(4.6)=0.522 | 1.05A, equal aligned masses:    2.639
+   N= 80 families: max S=   0.691 max e_j/R_j=  0.559 max sum R_j/bound(4.6)=0.542 | 1.05A, equal aligned masses:    3.648
+   N=160 families: max S=   0.700 max e_j/R_j=  0.505 max sum R_j/bound(4.6)=0.553 | 1.05A, equal aligned masses:    5.663
+kernel 2 r=2.00  min A=0.495 max A=1.29
+   N=  5 families: max S=   0.789 max e_j/R_j=  1.252 max sum R_j/bound(4.6)=0.557 | 1.05A, equal aligned masses:    1.693
+   N= 10 families: max S=   0.663 max e_j/R_j=  0.687 max sum R_j/bound(4.6)=0.640 | 1.05A, equal aligned masses:    1.842
+   N= 20 families: max S=   0.595 max e_j/R_j=  0.581 max sum R_j/bound(4.6)=0.691 | 1.05A, equal aligned masses:    2.091
+   N= 40 families: max S=   0.609 max e_j/R_j=  0.580 max sum R_j/bound(4.6)=0.720 | 1.05A, equal aligned masses:    2.574
+   N= 80 families: max S=   0.616 max e_j/R_j=  0.579 max sum R_j/bound(4.6)=0.735 | 1.05A, equal aligned masses:    3.531
+   N=160 families: max S=   0.620 max e_j/R_j=  0.578 max sum R_j/bound(4.6)=0.742 | 1.05A, equal aligned masses:    5.444
+kernel 2 r=3.00  min A=0.292 max A=1.53
+   N=  5 families: max S=   0.894 max e_j/R_j=  2.815 max sum R_j/bound(4.6)=0.484 | 1.05A, equal aligned masses:    2.144
+   N= 10 families: max S=   0.684 max e_j/R_j=  0.949 max sum R_j/bound(4.6)=0.519 | 1.05A, equal aligned masses:    2.281
+   N= 20 families: max S=   0.722 max e_j/R_j=  0.955 max sum R_j/bound(4.6)=0.525 | 1.05A, equal aligned masses:    2.548
+   N= 40 families: max S=   0.751 max e_j/R_j=  0.965 max sum R_j/bound(4.6)=0.523 | 1.05A, equal aligned masses:    3.054
+   N= 80 families: max S=   0.769 max e_j/R_j=  0.974 max sum R_j/bound(4.6)=0.522 | 1.05A, equal aligned masses:    4.037
+   N=160 families: max S=   0.780 max e_j/R_j=  0.983 max sum R_j/bound(4.6)=0.522 | 1.05A, equal aligned masses:    5.977
+kernel 2 r=6.00  min A=0.057 max A=2.68
+   N=  5 families: max S=   1.987 max e_j/R_j=  4.641 max sum R_j/bound(4.6)=0.410 | 1.05A, equal aligned masses:    6.547
+   N= 10 families: max S=   2.217 max e_j/R_j=  5.061 max sum R_j/bound(4.6)=0.434 | 1.05A, equal aligned masses:    6.952
+   N= 20 families: max S=   2.405 max e_j/R_j=  5.644 max sum R_j/bound(4.6)=0.427 | 1.05A, equal aligned masses:    7.578
+   N= 40 families: max S=   2.520 max e_j/R_j=  6.055 max sum R_j/bound(4.6)=0.410 | 1.05A, equal aligned masses:    8.585
+   N= 80 families: max S=   2.584 max e_j/R_j=  6.290 max sum R_j/bound(4.6)=0.391 | 1.05A, equal aligned masses:   10.433
+   N=160 families: max S=   2.617 max e_j/R_j=  6.416 max sum R_j/bound(4.6)=0.374 | 1.05A, equal aligned masses:   14.031
+kernel 2 r=12.00  min A=0.00218 max A=8.51
+   N=  5 families: max S=  28.295 max e_j/R_j=106.818 max sum R_j/bound(4.6)=0.401 | 1.05A, equal aligned masses:   91.528
+   N= 10 families: max S=  31.514 max e_j/R_j=119.221 max sum R_j/bound(4.6)=0.420 | 1.05A, equal aligned masses:   96.243
+   N= 20 families: max S=  34.721 max e_j/R_j=132.738 max sum R_j/bound(4.6)=0.404 | 1.05A, equal aligned masses:  103.193
+   N= 40 families: max S=  37.077 max e_j/R_j=158.724 max sum R_j/bound(4.6)=0.378 | 1.05A, equal aligned masses:  112.778
+   N= 80 families: max S=  38.517 max e_j/R_j=177.629 max sum R_j/bound(4.6)=0.352 | 1.05A, equal aligned masses:  128.321
+   N=160 families: max S=  39.316 max e_j/R_j=188.218 max sum R_j/bound(4.6)=0.328 | 1.05A, equal aligned masses:  157.079
+kernel 2 r=20.00  min A=2.89e-05 max A=40
+   N=  5 families: max S=1189.900 max e_j/R_j=5997.629 max sum R_j/bound(4.6)=0.400 | 1.05A, equal aligned masses: 3835.369
+   N= 10 families: max S=1303.397 max e_j/R_j=7111.403 max sum R_j/bound(4.6)=0.419 | 1.05A, equal aligned masses: 3997.078
+   N= 20 families: max S=1443.032 max e_j/R_j=8625.518 max sum R_j/bound(4.6)=0.402 | 1.05A, equal aligned masses: 4253.599
+   N= 40 families: max S=1568.365 max e_j/R_j=9797.280 max sum R_j/bound(4.6)=0.374 | 1.05A, equal aligned masses: 4586.461
+   N= 80 families: max S=1655.685 max e_j/R_j=11719.037 max sum R_j/bound(4.6)=0.345 | 1.05A, equal aligned masses: 5059.704
+   N=160 families: max S=1707.727 max e_j/R_j=13080.450 max sum R_j/bound(4.6)=0.319 | 1.05A, equal aligned masses: 5863.452
+kernel 3 r=1.02  min A=1.12 max A=2.14
+   N=  5 families: max S=   0.584 max e_j/R_j=  0.721 max sum R_j/bound(4.6)=0.014 | 1.05A, equal aligned masses:    1.097
+   N= 10 families: max S=   0.828 max e_j/R_j=  0.772 max sum R_j/bound(4.6)=0.019 | 1.05A, equal aligned masses:    1.110
+   N= 20 families: max S=   1.051 max e_j/R_j=  0.770 max sum R_j/bound(4.6)=0.023 | 1.05A, equal aligned masses:    1.268
+   N= 40 families: max S=   1.123 max e_j/R_j=  0.742 max sum R_j/bound(4.6)=0.026 | 1.05A, equal aligned masses:    1.926
+   N= 80 families: max S=   1.126 max e_j/R_j=  0.734 max sum R_j/bound(4.6)=0.028 | 1.05A, equal aligned masses:    3.274
+   N=160 families: max S=   1.124 max e_j/R_j=  0.770 max sum R_j/bound(4.6)=0.030 | 1.05A, equal aligned masses:    5.888
+kernel 3 r=1.10  min A=1.11 max A=2.22
+   N=  5 families: max S=   0.550 max e_j/R_j=  0.631 max sum R_j/bound(4.6)=0.068 | 1.05A, equal aligned masses:    1.107
+   N= 10 families: max S=   0.779 max e_j/R_j=  0.686 max sum R_j/bound(4.6)=0.089 | 1.05A, equal aligned masses:    1.132
+   N= 20 families: max S=   0.963 max e_j/R_j=  0.681 max sum R_j/bound(4.6)=0.107 | 1.05A, equal aligned masses:    1.223
+   N= 40 families: max S=   1.016 max e_j/R_j=  0.655 max sum R_j/bound(4.6)=0.121 | 1.05A, equal aligned masses:    1.797
+   N= 80 families: max S=   1.015 max e_j/R_j=  0.647 max sum R_j/bound(4.6)=0.130 | 1.05A, equal aligned masses:    3.045
+   N=160 families: max S=   1.014 max e_j/R_j=  0.694 max sum R_j/bound(4.6)=0.136 | 1.05A, equal aligned masses:    5.517
+kernel 3 r=1.25  min A=1.09 max A=2.37
+   N=  5 families: max S=   0.493 max e_j/R_j=  0.468 max sum R_j/bound(4.6)=0.164 | 1.05A, equal aligned masses:    1.145
+   N= 10 families: max S=   0.690 max e_j/R_j=  0.538 max sum R_j/bound(4.6)=0.208 | 1.05A, equal aligned masses:    1.178
+   N= 20 families: max S=   0.819 max e_j/R_j=  0.527 max sum R_j/bound(4.6)=0.244 | 1.05A, equal aligned masses:    1.176
+   N= 40 families: max S=   0.849 max e_j/R_j=  0.504 max sum R_j/bound(4.6)=0.270 | 1.05A, equal aligned masses:    1.633
+   N= 80 families: max S=   0.846 max e_j/R_j=  0.514 max sum R_j/bound(4.6)=0.286 | 1.05A, equal aligned masses:    2.747
+   N=160 families: max S=   0.845 max e_j/R_j=  0.560 max sum R_j/bound(4.6)=0.296 | 1.05A, equal aligned masses:    5.026
+kernel 3 r=1.60  min A=1.05 max A=2.71
+   N=  5 families: max S=   0.429 max e_j/R_j=  0.422 max sum R_j/bound(4.6)=0.362 | 1.05A, equal aligned masses:    1.259
+   N= 10 families: max S=   0.519 max e_j/R_j=  0.385 max sum R_j/bound(4.6)=0.435 | 1.05A, equal aligned masses:    1.261
+   N= 20 families: max S=   0.577 max e_j/R_j=  0.313 max sum R_j/bound(4.6)=0.488 | 1.05A, equal aligned masses:    1.158
+   N= 40 families: max S=   0.590 max e_j/R_j=  0.313 max sum R_j/bound(4.6)=0.522 | 1.05A, equal aligned masses:    1.478
+   N= 80 families: max S=   0.590 max e_j/R_j=  0.323 max sum R_j/bound(4.6)=0.542 | 1.05A, equal aligned masses:    2.432
+   N=160 families: max S=   0.590 max e_j/R_j=  0.302 max sum R_j/bound(4.6)=0.553 | 1.05A, equal aligned masses:    4.447
+kernel 3 r=2.00  min A=0.984 max A=3.12
+   N=  5 families: max S=   0.453 max e_j/R_j=  0.372 max sum R_j/bound(4.6)=0.557 | 1.05A, equal aligned masses:    1.382
+   N= 10 families: max S=   0.479 max e_j/R_j=  0.377 max sum R_j/bound(4.6)=0.640 | 1.05A, equal aligned masses:    1.327
+   N= 20 families: max S=   0.498 max e_j/R_j=  0.375 max sum R_j/bound(4.6)=0.691 | 1.05A, equal aligned masses:    1.189
+   N= 40 families: max S=   0.506 max e_j/R_j=  0.374 max sum R_j/bound(4.6)=0.720 | 1.05A, equal aligned masses:    1.476
+   N= 80 families: max S=   0.509 max e_j/R_j=  0.373 max sum R_j/bound(4.6)=0.735 | 1.05A, equal aligned masses:    2.358
+   N=160 families: max S=   0.509 max e_j/R_j=  0.373 max sum R_j/bound(4.6)=0.742 | 1.05A, equal aligned masses:    4.210
+kernel 3 r=3.00  min A=0.796 max A=4.47
+   N=  5 families: max S=   0.625 max e_j/R_j=  0.781 max sum R_j/bound(4.6)=0.484 | 1.05A, equal aligned masses:    1.696
+   N= 10 families: max S=   0.592 max e_j/R_j=  0.795 max sum R_j/bound(4.6)=0.519 | 1.05A, equal aligned masses:    1.527
+   N= 20 families: max S=   0.574 max e_j/R_j=  0.817 max sum R_j/bound(4.6)=0.525 | 1.05A, equal aligned masses:    1.432
+   N= 40 families: max S=   0.610 max e_j/R_j=  0.830 max sum R_j/bound(4.6)=0.523 | 1.05A, equal aligned masses:    1.775
+   N= 80 families: max S=   0.626 max e_j/R_j=  0.837 max sum R_j/bound(4.6)=0.522 | 1.05A, equal aligned masses:    2.613
+   N=160 families: max S=   0.631 max e_j/R_j=  0.843 max sum R_j/bound(4.6)=0.522 | 1.05A, equal aligned masses:    4.340
+kernel 3 r=6.00  min A=0.359 max A=14.9
+   N=  5 families: max S=   1.181 max e_j/R_j=  3.258 max sum R_j/bound(4.6)=0.410 | 1.05A, equal aligned masses:    4.031
+   N= 10 families: max S=   1.229 max e_j/R_j=  3.287 max sum R_j/bound(4.6)=0.434 | 1.05A, equal aligned masses:    3.884
+   N= 20 families: max S=   1.433 max e_j/R_j=  3.523 max sum R_j/bound(4.6)=0.427 | 1.05A, equal aligned masses:    4.103
+   N= 40 families: max S=   1.556 max e_j/R_j=  3.653 max sum R_j/bound(4.6)=0.410 | 1.05A, equal aligned masses:    4.699
+   N= 80 families: max S=   1.623 max e_j/R_j=  3.721 max sum R_j/bound(4.6)=0.391 | 1.05A, equal aligned masses:    5.998
+   N=160 families: max S=   1.689 max e_j/R_j=  3.756 max sum R_j/bound(4.6)=0.374 | 1.05A, equal aligned masses:    8.656
+kernel 3 r=12.00  min A=0.0724 max A=211
+   N=  5 families: max S=   9.801 max e_j/R_j= 52.011 max sum R_j/bound(4.6)=0.401 | 1.05A, equal aligned masses:   48.301
+   N= 10 families: max S=  12.121 max e_j/R_j= 54.725 max sum R_j/bound(4.6)=0.420 | 1.05A, equal aligned masses:   48.406
+   N= 20 families: max S=  16.813 max e_j/R_j= 65.515 max sum R_j/bound(4.6)=0.404 | 1.05A, equal aligned masses:   50.392
+   N= 40 families: max S=  21.164 max e_j/R_j= 74.473 max sum R_j/bound(4.6)=0.378 | 1.05A, equal aligned masses:   55.297
+   N= 80 families: max S=  24.095 max e_j/R_j= 80.884 max sum R_j/bound(4.6)=0.352 | 1.05A, equal aligned masses:   64.842
+   N=160 families: max S=  25.793 max e_j/R_j= 93.769 max sum R_j/bound(4.6)=0.328 | 1.05A, equal aligned masses:   83.283
+kernel 3 r=20.00  min A=0.00868 max A=8e+03
+   N=  5 families: max S= 370.254 max e_j/R_j=2602.428 max sum R_j/bound(4.6)=0.400 | 1.05A, equal aligned masses: 1848.654
+   N= 10 families: max S= 393.124 max e_j/R_j=2886.072 max sum R_j/bound(4.6)=0.419 | 1.05A, equal aligned masses: 1850.700
+   N= 20 families: max S= 523.278 max e_j/R_j=3335.330 max sum R_j/bound(4.6)=0.402 | 1.05A, equal aligned masses: 1887.078
+   N= 40 families: max S= 721.537 max e_j/R_j=4217.255 max sum R_j/bound(4.6)=0.374 | 1.05A, equal aligned masses: 2010.965
+   N= 80 families: max S= 889.831 max e_j/R_j=4790.079 max sum R_j/bound(4.6)=0.345 | 1.05A, equal aligned masses: 2262.910
+   N=160 families: max S= 999.120 max e_j/R_j=5562.039 max sum R_j/bound(4.6)=0.319 | 1.05A, equal aligned masses: 2728.413
+time 174 s

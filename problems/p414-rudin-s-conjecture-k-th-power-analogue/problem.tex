@@ -37,7 +37,7 @@
 \section{Statement}
 \subsection{Citation}
 \paragraph{Paper.} J. Bourgain, C. Demeter, "On the number of kth powers inside arithmetic progressions", arXiv:1811.11919, 2018. Link:  \url{https://arxiv.org/abs/1811.11919} 
-\paragraph{Location.} \S{}1 (l.73--78)
+\paragraph{Location.} p.~1, inequality (1)
 \paragraph{Year.} 2018.
 \paragraph{How the text was read.} arXiv full text (TeX)
 \paragraph{Catalog heading.} Jean Bourgain, Ciprian Demeter, "On the number of $k$th powers inside arithmetic progressions"; arXiv:1811.11919v2 (2018-11-29)
@@ -45,7 +45,7 @@
 
 \subsection{Verbatim quotation}
 \begin{quote}
-"Rudin [\texttt{Ru}] has conjectured that $\textbackslash Qc _2(N)\sim N^{\frac12}$. We may similarly conjecture that  for each $k\ge 2$ \textbackslash begin {equation} \label{ucuycfiedoie} \textbackslash Qc $_{k}$(N)\textbackslash les  N$^{\frac1k}$, \textbackslash end {equation} where $\textbackslash les $ denotes logarithmic losses of the form $(\log N)^{O(1)}$. The logarithmic loss here is added for extra safety, it is not clear whether it is really needed."
+"Rudin [\texttt{Ru}] has conjectured that $\mathcal Q_2(N)\sim N^{\frac12}$. We may similarly conjecture that for each $k\ge 2$ \[ \mathcal Q_k(N)\lessapprox N^{\frac1k},\tag{1} \] where $\lessapprox$ denotes logarithmic losses of the form $(\log N)^{O(1)}$. The logarithmic loss here is added for extra safety, it is not clear whether it is really needed."
 \end{quote}
 
 
@@ -53,7 +53,7 @@
 The quotation is the statement as recorded. Cross-references inside the quotation are printed as the labels used in the source file. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
 \paragraph{Definitions in the quotation.}
 \begin{itemize}
-\item We may similarly conjecture that for each $k\ge 2$ \textbackslash begin {equation} \label{ucuycfiedoie} \textbackslash Qc $_{k}$(N)\textbackslash les  N$^{\frac1k}$, \textbackslash end {equation} where $\textbackslash les $ denotes logarithmic losses of the form $(\log N)^{O(1)}$.
+\item We may similarly conjecture that for each $k\ge 2$ \[ \mathcal Q_k(N)\lessapprox N^{\frac1k}, \] where $\lessapprox$ denotes logarithmic losses of the form $(\log N)^{O(1)}$.
 \end{itemize}
 \paragraph{Question.}
 \begin{question}
@@ -64,20 +64,19 @@ The catalog's one-line summary of the same question is: Rudin's conjecture and i
 \section{Previous results}
 Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
 
-Pointer in the status table: targets/kth-powers-ap/STATUS.md; Croot-Mao-Yip arXiv:2603.14654.
+Pointer in the status table: Croot-Mao-Yip, arXiv:2603.14654.
 
 \paragraph{Evidence}
-from targets/kth-powers-ap/STATUS.md, Sections 3.6 and 3.9.
 \begin{itemize}
 \item Unconditionally, Bombieri-Zannier N$^{3/5+o(1)}$ (k = 2) is the best uniform bound.
 \item Conditional on abc:
 \item Kravatskiy, arXiv:2611.37753 (Nov 2026): Q$_{2}$(N) << sqrt N;
 \item Croot-Mao-Yip, arXiv:2603.14654: Q$_{k}$(N) <= N$^{1/k}$ exp(C k log N/log log N) for k >= 4;
-\item Zenodo preprint 10.5281/zenodo.24711079 (Dec 2026; unrefereed): exact maxima for k >= 4.
-\item An unaudited argument of ours (Theorem A of the status notes) gives Q$_{2}$ <= 32(sqrt N + omega(q)).
+\item\sloppy GeWu SciLab, "Arithmetic progressions with the most kth powers", Zenodo, doi:10.5281/zenodo.24711079 (Dec 2026; AI-assisted, unrefereed): exact maxima for k >= 4.
+\item This project (verified; see the sheet of problem P416): a progression of N terms with difference q >= 2 contains at most 4 sqrt N + 8 omega(q) squares, where omega(q) is the number of distinct prime factors of q.
 \end{itemize}
 \paragraph{Most recent source confirming openness}
-Croot-Mao-Yip 2026, as quoted in the deep-status file: "It is widely believed that Q$_{k}$(N) $\ll{}$ N$^{1/k+o(1)}$ for each fixed k $\ge{}$ 2, however this conjecture is widely open."
+Croot-Mao-Yip 2026, p.~7: "It is widely believed that Q$_{k}$(N) $\ll{}$ N$^{1/k+o(1)}$ for each fixed k $\ge{}$ 2, however this conjecture is widely open."
 
 \section{Our progress}
 No progress yet.

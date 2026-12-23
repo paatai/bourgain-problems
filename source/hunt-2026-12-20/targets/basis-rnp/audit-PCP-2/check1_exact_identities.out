@@ -1,0 +1,14 @@
+h = 1 entries checked, max c_j^2/(bound^2), max q^2/(bound^2): (2, 1.0, 0.0)
+h = 2 entries checked, max c_j^2/(bound^2), max q^2/(bound^2): (36, 1.0, 1.0)
+h = 3 entries checked, max c_j^2/(bound^2), max q^2/(bound^2): (392, 1.0, 1.0)
+h = 4 entries checked, max c_j^2/(bound^2), max q^2/(bound^2): (3600, 1.0, 1.0)
+h = 5 entries checked, max c_j^2/(bound^2), max q^2/(bound^2): (30752, 1.0, 1.0)
+h = 6 entries checked, max c_j^2/(bound^2), max q^2/(bound^2): (254016, 1.0, 1.0)
+sum 2^{-j/2}, j>=0      = 3.4142135623730945 < 3.42
+sum 2^{-d/2}, d>=1      = 2.4142135623730945 < 2.42
+sum 2^{-d/4}, d>=1      = 5.285213507883244 < 5.29
+sum 2^{-3d/4}, d>=1     = 1.4667212021806433 < 1.47
+sum_{j<h} 2^{j/2}/2^{h/2} < 2.4142135623730945 < 2.42; sqrt(2.42) = 1.5556349186104046
+fourth vector: sqrt(3.42/4) = 0.9246621004453465 <= 1
+N(b') coefficient: 2+8*2.42 = 21.36 <= 22; first+second/third H: 1+3.38 = 4.38
+(A) total: a_0: 2+4C <= 6C; N: 7+22 = 29; H: 5.  (B): 18C+10 <= 28C. Sum 57C; 34*57 = 1938

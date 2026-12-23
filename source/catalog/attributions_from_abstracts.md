@@ -61,7 +61,7 @@ Conventions
 | LD-040 | Bourgain-Burq-Zworski observability on T^n, n >= 3, V in L^infinity | control / spectral | OPEN | niche/hard |
 | LD-041 | Bourgain-Spencer conjecture | stochastic homogenization | OPEN | niche/hard |
 | LD-042 | Bourgain-Wolff boundary unique continuation (smooth case) | harmonic functions | DISPROVED | - |
-| LD-043 | Bourgain-Brezis conjecture for Hodge systems | function spaces / PDE | PARTIAL; OPEN for 2 < p <= n - l | concrete / niche |
+| LD-043 | Bourgain-Brezis conjecture for Hodge systems | function spaces / PDE | PARTIAL (refereed); the whole range is claimed in arXiv:2608.07845 (corrected 22 December 2026, see P210) | - |
 | LD-044 | Bourgain-Brezis sum-space estimate (Brezis Open Problem 7.1) | function spaces | DISPROVED | - |
 | LD-045 | Bourgain-Brezis optimal Lorentz estimate for div-curl | function spaces | SOLVED | - |
 | LD-046 | Bourgain-Brezis 2003 question on spaces X between W^{1,n} and BMO | function spaces | PARTIAL | niche |
@@ -511,10 +511,16 @@ Conventions
   - PARTIAL: Maz'ya, the case Ẇ^{n/2,2}Λ^1.
   - PARTIAL: arXiv:2608.04237 (Arsénio, 2026-08-04): "complete the Hilbertian case of the Bourgain--Brezis conjecture in every dimension and for every form degree" and "the Sobolev Bourgain--Brezis conjecture in $\dot W^{\frac np,p}$ holds for $p=\frac{2k}{2k-1}$, $k\geq1$" (abs).
   - PARTIAL: arXiv:2609.33876 (Arsénio, 2026-09-27): selection maps "in Besov spaces $\dot B^{n/p}_{p,q}(\mathbb{R}^n)$ for every $1\leq q\leq p\leq 2$, and in Triebel--Lizorkin spaces $\dot F^{n/p}_{p,q}(\mathbb{R}^n)$ for every $1<p\leq q\leq 2$" (abs). Since 2609.33876 §1 identifies Ẇ^{n/p,p} = Ḟ^{n/p}_{p,2}, this gives the Sobolev case for all 1 < p ≤ 2 (our deduction).
-  - OPEN: the Sobolev case 2 < p ≤ n − l (our deduction from the above). The range is non-empty only when n − l >= 3; the smallest case is n = 4, l = 1, p ∈ (2, 3].
+  - CLAIMED in full: X. Dai, W. Deng, Y. Shi, T. Wu, Y. Yang, arXiv:2608.07845 (2026-08-08, unrefereed, AI-assisted), Theorem 1.1: the statement on R^n for the homogeneous Bessel potential spaces Ḣ^{n/p,p} = Ḟ^{n/p}_{p,2}, for all 1 < p < ∞ and 1 ≤ l ≤ n − 1.
+  - Corrected 22 December 2026: this entry had missed that preprint and listed the Sobolev case 2 < p ≤ n − l as open. Credit, as on sheet P210 (the same question for W^{s,p}, s = n/p, with the Gagliardo space B^s_{p,p} for non-integer s):
+    - integer s, and the scale H^{n/p,p} on R^n: Dai, Deng, Shi, Wu and Yang, arXiv:2608.07845 (unrefereed, AI-assisted);
+    - p ≤ 2: Arsénio, arXiv:2609.33876 (preprint);
+    - l > n − p: Bousquet, Russ, Wang and Yung (2019);
+    - non-integer s with 2 < p ≤ n − l: this project (verified: passed hostile audit and blind reconstruction). On R^n this case also follows from the theorem of Dai et al., applied in R^{n+1} and restricted to a hyperplane.
+  - Remarks in arXiv:2608.04237 (4 August 2026, before that preprint):
     - "This complementarity raises a natural interpolation problem. Any such interpolation argument would need to account for the intrinsic nonlinearity of Bourgain–Brezis selections" (arXiv:2608.04237 §1).
     - Bounded selections cannot be linear except at the Besov endpoint (2608.04237 abs).
-- Attackability: **concrete / niche**. The gap is sharp and well delimited. The duality method (estimates for Hodge components of L^1-type data) now reaches all p ≤ 2, and the approximation method works for p > n − l. The first test case n = 4, l = 1, 2 < p ≤ 3 is specific; extending the duality method a little beyond p = 2 is a natural first attempt.
+- Attackability: none (corrected 22 December 2026). No case of the question is left, see P210.
 
 ### LD-044 Bourgain-Brezis sum-space estimate (Brezis Open Problem 7.1)
 - Posed in: J. Bourgain, H. Brezis, "On the equation div Y = f and application to control of phases", JAMS 16 (2003) 393-426, display (1.16). Restated as Open Problem 7.1 by Brezis. References verified in arXiv:2610.35882.
@@ -635,7 +641,7 @@ Conventions
 
 1. **LD-001**, BDFKK max-convolution inequality for m = 3. Finite-dimensional, computer-searchable, with a single missing reduction step (Hosle, 2026-06-06).
 2. **LD-017**, Bourgain-Rudnick restriction for S^3 ⊂ T^4 (and P^4 ⊂ T^5). Demeter (2026-11-22) proves P^3 ⊂ T^4 and names the missing ingredients.
-3. **LD-043**, Bourgain-Brezis Hodge conjecture in the Sobolev range 2 < p ≤ n − l; first case n = 4, l = 1, p ∈ (2, 3]. Duality now covers p ≤ 2 (Arsénio, 2026-09-27).
+3. **LD-043**, taken off the list on 22 December 2026: the Bourgain-Brezis Hodge conjecture in the Sobolev range 2 < p ≤ n − l is not open (claimed in arXiv:2608.07845, unrefereed; see the entry and P210).
 4. **LD-008**, Bourgain-Demeter energy on lattice points of S^3. Improve Mudgal's exponent 1/1392; and (17) on S^3 for arbitrary finite sets, in the style of Jing-Wu.
 5. **LD-004**, Bourgain's uniform bound on T^2. Explicit or improved δ in [J_4(P_n) ≤ C|P_n|^{5−δ}], which Xie-Zhang (2026-10-27) did not optimize, or strong-type L^6 in special cases.
 6. **LD-003**, BCK sign-uncertainty constants. Rigorous computer-assisted bounds for A_+(1) and small d; an exact value is known only for d = 12.

@@ -1,0 +1,16 @@
+status 0  f'(0) = 0.5831894944024537
+int V = 1.570796 (pi/2 = 1.570796);  int|Ju| = 3.141592 (pi = 3.141593);  int|grad|u||^2 = 1.753580
+ratios: V/M = 0.8958, J/V = 2.0000
+(3.2) identity int z|Du|^2 - (1/2) int|Dz|^2 - int f^2 z^2 = -2.17e-08;  int|D|u||^2 / int z|Du|^2 = 0.4570 (<= 3/2)
+(6.3): int z^(-1/2)|Dz|^2 = 4.0523 <= 4A = 26.9318;  (6.2): |J| <= A: 3.1416 <= 6.7329
+al = 0.1: int z^al|Du|^2 = 31.0775   (tail beyond R: 5.98e+00);  al * integral = 3.1077  (pi expected as al -> 0)
+al = 0.25: int z^al|Du|^2 = 12.6421   (tail beyond R: 1.99e-01);  al * integral = 3.1605  (pi expected as al -> 0)
+al = 0.375: int z^al|Du|^2 = 8.6770   (tail beyond R: 1.67e-02);  al * integral = 3.2539  (pi expected as al -> 0)
+al = 0.5: int z^al|Du|^2 = 6.7345   (tail beyond R: 1.57e-03);  al * integral = 3.3673  (pi expected as al -> 0)
+al = 1: int z^al|Du|^2 = 3.8373   (tail beyond R: 1.96e-07);  al * integral = 3.8373  (pi expected as al -> 0)
+al = 2: int z^al|Du|^2 = 2.2523   (tail beyond R: 6.14e-15);  al * integral = 4.5046  (pi expected as al -> 0)
+p = 2.1: int|Du|^p = 62.0779;  (p-2)*integral = 6.2078  (2 pi expected as p -> 2)
+p = 2.5: int|Du|^p = 11.7976;  (p-2)*integral = 5.8988  (2 pi expected as p -> 2)
+p = 3: int|Du|^p = 5.5069;  (p-2)*integral = 5.5069  (2 pi expected as p -> 2)
+p = 4: int|Du|^p = 2.3719;  (p-2)*integral = 4.7437  (2 pi expected as p -> 2)
+p = 6: int|Du|^p = 0.8540;  (p-2)*integral = 3.4159  (2 pi expected as p -> 2)

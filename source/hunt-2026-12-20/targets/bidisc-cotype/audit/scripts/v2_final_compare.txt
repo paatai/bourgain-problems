@@ -1,0 +1,59 @@
+022b565f796a611e audit/draft-1615/p047-v2.tex
+584f2c16dc6ae027 audit/final-1750/p047-v2-final.tex
+5943ec5fd6dab56c audit/final-1750/p047-v2-final.pdf
+e9e63e36a2ee2c14 audit/final-1750/CHANGES-V2-FINAL.md
+2ed0c75bda69a4f7 audit/final-1750/SHEET-TEXT-2.md
+ok       D1: old text once in the old version, new text once in the final version, old text gone
+ok       D2: old text once in the old version, new text once in the final version, old text gone
+ok       D3: old text once in the old version, new text once in the final version, old text gone
+ok       D4: old text once in the old version, new text once in the final version, old text gone
+ok       D5: old text once in the old version, new text once in the final version, old text gone
+ok       D6a: old text once in the old version, new text once in the final version, old text gone
+ok       D6b: old text once in the old version, new text once in the final version, old text gone
+ok       D6c: old text once in the old version, new text once in the final version, old text gone
+ok       D6d: old text once in the old version, new text once in the final version, old text gone
+ok       D7: old text once in the old version, new text once in the final version, old text gone
+         entered: D1 D2 D3 D4 D5 D6a D6b D6c D6d D7
+ok       E1: the same
+ok       E2: the same
+ok       E3: the same
+ok       E5: the same
+ok       text before Section 7.5 is identical
+ok       text after Section 7.5 is identical
+         Section 7.5: 24 lines before, 54 lines now
+
+places with 1985 in the final version:
+  line    55: ...'ojective tensor product, Riesz projection, outer functions}\n\n\\begin{abstract}\nIn 1984 and 1985 Bourgain asked whether the dual $A(\\D^2'
+  line    55: ...'for the tensors $e^{-imx}\\otimes b_m$ with arbitrary $b_m\\in L^1(\\T)$ (Bourgain, 1984 and 1985). With an additional factor $C_\\kappa n'
+  line    67: ...'premum norm. Bourgain \\cite{Bo84a} proved that $A(\\D)^*$ has cotype $2$. In \\cite[p.~285]{Bo85} he writes:\n\\begin{quote}\\small\nThis pr'
+  line   196: ...'$W$ of $E$, because $W$ is isomorphic to a subspace of $L^1(\\T)$ by \\cite[Proposition~13]{Bo85}, so it has type $p>1$ by a theorem of '
+  line   198: ...'{Ki81}. Bourgain gave another proof in \\cite[Section~6]{Bo84b}; see also \\cite[Section~2]{Bo85}. He also considered the elementary ten'
+  line   198: ...'t g(x,y)e^{-imx}\\,dx$. By \\cite[Corollary~6.2]{Bo84b}, which is also \\cite[Proposition~7]{Bo85} and \\cite[Corollaire~1.8]{DG85}, the m'
+  line   200: ...' for product measures \\cite[Proposition~4.4]{Bo84b}, stated again as \\cite[Proposition~9]{Bo85}, implies\n\\[\n\\Bigl(\\sum_j\\|f_j\\|^2\\Bigr'
+  line   204: ...'(\\D^2)^*}\\qquad\\text{for every }\\kappa>0 .\n\\]\nThis is not stated in \\cite{Bo84b} or \\cite{Bo85}, so we give the argument; its first pa'
+  line   271: ...' next lemma is a dual form of the fact that $L^1/H^1_0$ has cotype $2$; see \\cite[p.~284]{Bo85}. We give a proof from Lemma~\\ref{lem:B'
+  line  1080: ...'lytic functions}, Trans. Amer. Math. Soc. \\textbf{286} (1984), no.~1, 313--337.\n\n\\bibitem[Bo85]{Bo85} J.~Bourgain, \\emph{Some results '
+  line  1080: ...'functions}, Trans. Amer. Math. Soc. \\textbf{286} (1984), no.~1, 313--337.\n\n\\bibitem[Bo85]{Bo85} J.~Bourgain, \\emph{Some results on the'
+  line  1080: ..."c algebra}, Colloque en l'honneur de Laurent Schwartz, vol.~1, Ast\\'erisque \\textbf{131} (1985), 279--298.\n\n\\bibitem[DG85]{DG85} M.~D\\"
+  line  1082: ..."Bourgain)}, S\\'eminaire Bourbaki, vol.~1983/84, exp.~623, Ast\\'erisque \\textbf{121--122} (1985), 171--195.\n\n\\bibitem[Ki81]{Ki81} S.~V."
+
+sheet texts
+ok       Z1: old text once in problem.tex, new text not there yet
+ok       Z2: old text once in problem.tex, new text not there yet
+ok       Z3: old text once in problem.tex, new text not there yet
+ok       Z4: old text once in problem.tex, new text not there yet
+ok       Z5: old text once in problem.tex, new text not there yet
+ok       Z6: old text once in problem.tex, new text not there yet
+ok       Z7: old text once in problem.tex, new text not there yet
+ok       Z8: old text once in problem.tex, new text not there yet
+ok       W1: old text once in project_status.yaml, new text not there yet
+ok       W2: old text once in problems.yaml, new text not there yet
+ok       target_pages: old text once in target_pages.py, new text not there yet
+         problem.tex: "inequality of Bourgain (1984)"
+         project_status.yaml: "inequality of Bourgain (1984)"
+         problems.yaml: "inequality of Bourgain (1984)"
+         target_pages.py: "inequality of Bourgain (1984)"
+         both YAML files parse
+ok       P047 in target_pages.py and in problems.yaml: the same text
+
+no problem

@@ -1,0 +1,470 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Local bases far out in Banach spaces, and the complete continuity property},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\sK}{(*\text{-}K)}
+\newcommand{\ssK}{(**\text{-}K)}
+\DeclareMathOperator{\bc}{bc}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[Local bases and the complete continuity property]{Local bases far out in Banach spaces,\\ and the complete continuity property}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46B15; Secondary 46B07, 46B20, 46B22}
+\keywords{complete continuity property, Schauder basis, basis constant, local basis property, Haar functions, point of continuity property}
+
+\begin{abstract}
+A Banach space has the complete continuity property (CCP) if every bounded linear operator from $L_1[0,1]$ into it maps weakly convergent sequences to norm convergent sequences. Girardi and Johnson asked in 1995 whether a space has the CCP if all its subspaces with a basis have it. We give a proof that the answer is yes: every real or complex Banach space that fails the CCP has a subspace with a Schauder basis that fails the CCP. The main step is a statement about an arbitrary infinite-dimensional Banach space. For every $n$, each finite-codimensional subspace contains a finite-codimensional subspace $V$ such that every $n$-dimensional subspace of $V$ lies in a finite-dimensional subspace of $V$ that has a basis with constant at most $25$. Girardi and Johnson had proved that such a local property is sufficient. We also prove a result of this kind on the point of continuity property (PCP), for spaces whose finite-dimensional subspaces embed uniformly in all finite-codimensional subspaces. For the PCP the general question stays open. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+In this paper $X$ is a real or complex Banach space, and a subspace is always a closed linear subspace. The space $X$ has the \emph{complete continuity property} (CCP) if every bounded linear operator from $L_1=L_1[0,1]$ to $X$ maps weakly convergent sequences to norm convergent sequences. The Radon--Nikod\'ym property (RNP) implies the CCP. In 1995 Girardi and Johnson wrote \cite[p.~207]{GJ95}:
+
+\begin{quote}\small
+It is open whether a space has the RNP (respectively, CCP) if every subspace with a basis has the RNP (respectively, CCP).
+\end{quote}
+
+\noindent For the RNP this is an older question of Diestel and Uhl. The paper \cite{RNP26} gives a proof that the answer is yes. Like the present paper, it is AI-generated and unrefereed. Here we treat the CCP.
+
+Every space that fails the CCP has a subspace with a finite-dimensional decomposition that fails the CCP. This was proved by Girardi and Johnson \cite[Corollary~3]{GJ95}; see also Petrakis \cite[Theorem~7]{Pet96}. By a theorem of Wessel, quoted in \cite[p.~207]{GJ95}, such a space also has a subspace with a basis that fails the RNP. To pass from a decomposition to a basis, Girardi and Johnson used local properties. For a finite-dimensional space $G$ we write $\bc(G)\le K$ if $G$ has a basis for which all partial sum projections have norm at most~$K$. The space $\{0\}$ has the empty basis. Let $K\ge1$. The following definitions are from \cite[p.~211]{GJ95}.
+\begin{itemize}
+\item $X$ has the \emph{$(K,n)$-local basis property} if every $n$-dimensional subspace of $X$ is contained in a finite-dimensional subspace $G$ of $X$ with $\bc(G)\le K$.
+\item $X$ has the \emph{$\ssK$-property} if, for each $n$, every finite-codimensional subspace of $X$ contains a finite-codimensional subspace (depending on $n$) with the $(K,n)$-local basis property.
+\item $X$ has the \emph{$\sK$-property} if every finite-codimensional subspace of $X$ contains a finite-codimensional subspace that has the $(K,n)$-local basis property for all~$n$.
+\end{itemize}
+
+\noindent The larger space $G$ has to lie in $X$. This is not said in \cite{GJ95}, but it is used there. If $X$ fails the CCP and has the $\ssK$-property for some $K$, then $X$ has a subspace with a basis that fails the CCP \cite[Corollary~4]{GJ95}. On p.~211 they add: ``We do not know any example of a space which fails the $\ssK$-property for all $K$.'' Our main result says that there is no such space. (We quote the published version of \cite{GJ95}. The older version arXiv:math/9302204 contains neither the $\ssK$-property nor this form of Corollary~4.)
+
+\subsection{Results}\label{subsec:results}
+
+\begin{theorem}\label{thm:local}
+Every infinite-dimensional real or complex Banach space $X$ has the $\ssK$-property with $K=25$. In other words: let $n\in\N$, and let $Z$ be a finite-codimensional subspace of $X$. Then $Z$ contains a finite-codimensional subspace $V$ of $X$ such that every $n$-dimensional subspace of $V$ is contained in a finite-dimensional subspace $G$ of $V$ with $\bc(G)\le25$.
+\end{theorem}
+
+\begin{theorem}\label{thm:ccp}
+Let $X$ be a real or complex Banach space. If every subspace of $X$ with a Schauder basis has the CCP, then $X$ has the CCP. More precisely, if $X$ fails the CCP, then $X$ has a subspace that fails the CCP and has a Schauder basis with constant at most~$52$.
+\end{theorem}
+
+Theorem~\ref{thm:ccp} follows from Theorem~\ref{thm:local} and \cite[Corollary~4]{GJ95}. The proof of that corollary is a short list of changes in another proof, and that proof is for real scalars. So we write out a complete proof of Theorem~\ref{thm:ccp} in Section~\ref{sec:ccp}. Since the CCP passes to subspaces, a space has the CCP if and only if all its subspaces with a Schauder basis have it.
+
+The next result is on the \emph{point of continuity property} (PCP). The space $X$ has the PCP if for every nonempty bounded set $A\subset X$ and every $\eps>0$ there is a weakly open set $U$ with $U\cap A\ne\emptyset$ and $\diam(U\cap A)<\eps$. Let $C\ge1$. We say that a finite-dimensional normed space $F$ \emph{$C$-embeds} in a Banach space $Z$ if there is a linear map $J\colon F\to Z$ with
+\[
+\|x\|\le\|Jx\|\le C\|x\|\qquad(x\in F).
+\]
+Such a map $J$ is called a \emph{$C$-embedding}.
+
+\begin{theorem}\label{thm:pcp}
+Let $X$ be an infinite-dimensional real or complex Banach space and $C\ge1$. Suppose that every finite-dimensional subspace of $X$ $C$-embeds in every finite-codimensional subspace of~$X$.
+\begin{enumerate}
+\item[(a)] Let $Z$ be a finite-codimensional subspace of $X$. Then every finite-dimensional subspace of $Z$ is contained in a finite-dimensional subspace $G$ of $Z$ with $\bc(G)\le24C$. In particular, $X$ has the $\sK$-property with $K=24C$.
+\item[(b)] If $X$ fails the PCP, then $X$ has a subspace that fails the PCP and has a Schauder basis with constant at most $50C$.
+\end{enumerate}
+\end{theorem}
+
+Part (b) follows from (a) by a theorem of Girardi and Johnson: if $X$ fails the PCP and has the $\sK$-property for some $K$, then $X$ has a subspace with a basis that fails the PCP \cite[Proposition~5]{GJ95}. We include a proof. For $1\le p\le\infty$ let $\ell_p^n(F)$ be the space $F^n$ with the norm $\|(\|w_i\|)_{i\le n}\|_{\ell_p^n}$.
+
+\begin{corollary}\label{cor:pcp}
+Suppose that $X$ fails the PCP and that at least one of the following conditions holds.
+\begin{enumerate}
+\item[(a)] There are $p\in[1,\infty]$ and $C\ge1$ such that $\ell_p^n(F)$ $C$-embeds in $X$ for every finite-dimensional subspace $F$ of $X$ and every $n$.
+\item[(b)] $X$ does not have finite cotype.
+\item[(c)] $X$ is isomorphic to a subspace of $L_1(\mu)$ for some measure $\mu$.
+\end{enumerate}
+Then $X$ has a subspace with a Schauder basis that fails the PCP. Moreover, an arbitrary Banach space $X$ has the PCP if and only if every subspace of $\ell_2(X)$ with a Schauder basis has the PCP.
+\end{corollary}
+
+\subsection{What was known, and what is new}\label{subsec:known}
+The following parts are due to others.
+\begin{itemize}
+\item \emph{From the local property to the subspace.} This is the work of Girardi and Johnson quoted above. They proved the $\sK$-property for spaces without finite cotype and for Banach lattices \cite[pp.~211--212]{GJ95}. So case~(b) of Corollary~\ref{cor:pcp} is theirs. Case~(c) is not new either, if one uses \cite{RNP26}: for subspaces of $L_1(\mu)$ the RNP and the PCP are equivalent, by a theorem of Bourgain and Rosenthal (quoted in \cite[p.~176]{MOP05}).
+\item \emph{Larger spaces with a good basis.} Pe\l czy\'nski \cite{Pe71} and Johnson, Rosenthal and Zippin \cite{JRZ71} put a finite-dimensional space into a larger finite-dimensional space with a good basis. There the larger space is an abstract space. Szarek found such a space inside a given space \cite[Proposition~5.5 and Corollary~5.6]{Sz87}: every finite-dimensional subspace $Y$ of an infinite-dimensional Banach space $X$ is contained in a subspace $Y_1$ of $X$ with $\bc(Y_1)\le d(Y,\ell_2^{\dim Y})^{1/2}$, where $d$ is the Banach--Mazur distance. The proof uses copies of Hilbert spaces and a Walsh matrix. This bound depends on~$Y$.
+\item \emph{Compactness.} Lemma~\ref{lem:stab} below is a compactness argument of a well-known kind; see the paper of Maurey, Milman and Tomczak-Jaegermann \cite{MMT95} on asymptotic structure.
+\end{itemize}
+
+We found no earlier proof of Theorems~\ref{thm:local} and~\ref{thm:ccp}, of Theorem~\ref{thm:pcp}(a), and of Corollary~\ref{cor:pcp} in the case~(a) and for $\ell_2(X)$. As far as we know, they are new. The new tool is Proposition~\ref{prop:haar}. It is a variant of the constructions of Pe\l czy\'nski and Szarek. In place of the Walsh matrix we use the Haar functions, and besides a copy of a Hilbert space we use copies of the given space. In this way the bound becomes absolute. We looked for earlier work on the web, in the arXiv, and in lists of papers that cite \cite{GJ95,JRZ71,Pe71,Sz87}. We had no access to MathSciNet and to the chapter of Casazza on approximation properties in the \emph{Handbook of the Geometry of Banach Spaces}. We know \cite{FLM77,JRZ71,KP62} only from quotations and \cite{LS12} only from a review and from the thesis \cite{SA12}. The theorem that we quote from \cite{MP76} was checked in the audits of \cite{RNP26}.
+
+\subsection{Ideas of the proofs}\label{subsec:ideas}
+\emph{Proposition~\ref{prop:haar}.} Let $F$ be a $D$-dimensional subspace of $X$ that embeds uniformly in all finite-codimensional subspaces. Then there are copies $J_1F,J_2F,\dots$ of $F$ in $X$, each one far out with respect to the previous ones. Let $N$ be a large power of $2$. Consider the functions $f\colon[0,1)\to F$ that are constant on the $N$ dyadic intervals of length $1/N$. We map them to $X$: the mean value of $f$ goes to $F$ itself, and the Haar coefficients of $f$ go to different copies of $F$. So $F$ is the image of the constant functions. Let $e_1,\dots,e_D$ be a basis of~$F$. The functions $\one_Qe_l$, where $Q$ is one of the $N$ intervals, form a basis, ordered first by $Q$ and then by $l$. A partial sum of $f$ consists of a truncation $\one_{[0,t)}f$ and of a part of one single value of $f$. The truncations are bounded by an absolute constant, because their matrix in Haar coefficients decays exponentially away from the diagonal. For the single value the basis $e_1,\dots,e_D$ may be bad. But with a suitable normalization of the Haar functions the image of $\one_Qx$ is much smaller than $N^{-1/2}\|x\|$. So we add to the map a copy of a Hilbert space with a small factor of the order $N^{-1/2}$. In this Hilbert space the functions $\one_Qe_l$ are orthogonal, and its norm controls the single values.
+
+Why do we need copies of $F$? Here is a heuristic reason. Suppose that $G=F\oplus W$ has a good basis. We write its partial sum projections as matrices $P=(P_{ij})$ with respect to $F\oplus W$. Suppose also that $F$ has so few operators that each $P_{11}$ is close to a multiple $\lambda I$ of the identity. Two consecutive projections differ by an operator of rank one. So the numbers $\lambda$ go from $0$ to $1$ in small steps, and $\lambda\approx\frac12$ for some $P$. Then $P^2=P$ gives $P_{12}P_{21}=P_{11}-P_{11}^2\approx\frac14I$. So $W$ contains a copy of~$F$.
+
+\emph{Theorem~\ref{thm:local}.} In general a finite-dimensional subspace does not embed uniformly in all finite-codimensional subspaces. But up to a factor $1+\eps$ there are only finitely many $n$-dimensional normed spaces. So if $V$ is far enough out, then every $n$-dimensional subspace of $V$ has almost isometric copies in all finite-codimensional subspaces. The space $V$ depends on~$n$.
+
+\emph{Theorem~\ref{thm:ccp}.} If $X$ fails the CCP, then one constructs step by step a subspace that fails it. In step $n$ there are $2^{n-1}$ new vectors. They lie in a finite-codimensional subspace that is chosen before these vectors. Since their number is known in advance, Theorem~\ref{thm:local} applies.
+
+\subsection{What stays open}\label{subsec:open}
+We do not know whether every Banach space that fails the PCP has a subspace with a Schauder basis that fails the PCP. Ghoussoub and Maurey proved that this is so for spaces that do not contain $\ell_1$ (see \cite[Section~1.4]{RNP26}). L\'opez P\'erez and Soler Arias proved more \cite[Theorem~2.4]{LS12}: it is enough that the condition in the definition of the PCP is violated by a subset $A$ of a closed bounded set that contains no sequence equivalent to the unit vector basis of $\ell_1$. In the known construction for the PCP the number of new vectors depends on the finite-codimensional subspace in which they have to lie. So Theorem~\ref{thm:local} does not apply, but see Remark~\ref{rem:known}. By \cite[Proposition~5]{GJ95} a counterexample $X$ fails the $\sK$-property for every $K$. So, by Theorem~\ref{thm:pcp}(a), for every $C$ it has a finite-dimensional subspace that does not $C$-embed in some finite-codimensional subspace. For other conditions on a counterexample see \cite[Section~1.6]{RNP26}.
+
+\subsection{Conventions}\label{subsec:conv}
+We fix $\eta=\frac1{100}$. Let $B_X$ be the closed unit ball of $X$, and let $X^*$ be the dual space. For a finite set $\Ga\subset X^*$ let $\ker\Ga$ be the set of all $x\in X$ with $\gamma(x)=0$ for all $\gamma\in\Ga$. Let $E$ be a finite-dimensional subspace of $X$. We say that a finite set $\Ga\subset B_{X^*}$ \emph{norms} $E$ if $\|y\|\le(1+\eta)\max_{\gamma\in\Ga}|\gamma(y)|$ for all $y\in E$. Since the unit sphere of $E$ is compact, there is such a set. If $\Ga$ norms $E$, then
+\begin{equation}\label{eq:mazur}
+\|y\|\le(1+\eta)\|y+z\|\qquad(y\in E,\ z\in\ker\Ga).
+\end{equation}
+
+\section{The main step: a space of step functions}\label{sec:haar}
+
+\begin{proposition}\label{prop:haar}
+Let $X$ be an infinite-dimensional Banach space, $Z$ a finite-codimensional subspace of $X$, $F$ a finite-dimensional subspace of $Z$, and $C\ge1$. Suppose that $F$ $C$-embeds in every finite-codimensional subspace of $X$. Then there is a finite-dimensional subspace $G$ with $F\subset G\subset Z$ and $\bc(G)\le24C$.
+\end{proposition}
+
+The rest of this section is the proof. We may assume $D=\dim F\ge1$. We fix an integer $r\ge1$ with
+\begin{equation}\label{eq:r}
+\Bigl(\frac{2\sqrt2}3\Bigr)^r\le\frac1{600\,CD}
+\end{equation}
+and put $N=2^r$ and $m=N-1$. This is possible because $2\sqrt2<3$.
+
+\subsection{Copies of \texorpdfstring{$F$}{F}}\label{subsec:copies}
+We choose finite sets $\Ga_0\subset\Ga_1\subset\dots\subset B_{X^*}$ and $C$-embeddings $J_1,J_2,\dots\colon F\to Z$, one after the other, such that for all $i\ge0$ the set $\Ga_i$ norms $F+J_1F+\dots+J_iF$, and $J_{i+1}F\subset\ker\Ga_i$. By \eqref{eq:mazur},
+\begin{equation}\label{eq:far}
+\|y\|\le(1+\eta)\Bigl\|y+\sum_{k>i}J_kx_k\Bigr\|\qquad(y\in F+J_1F+\dots+J_iF)
+\end{equation}
+for all $x_k\in F$, only finitely many of them different from $0$. This stays true if we pass to a subsequence of $(J_i)$.
+
+For a set $s=\{s_1<\dots<s_{2m}\}\subset\N$ and $x=(x_0,\dots,x_{2m})\in F^{2m+1}$ let $\nu_s(x)=\|x_0+\sum_{k=1}^{2m}J_{s_k}x_k\|$. By \eqref{eq:far} each partial sum of this sum has norm at most $(1+\eta)\nu_s(x)$. Hence
+\begin{equation}\label{eq:lower}
+\|x_k\|\le2(1+\eta)\,\nu_s(x)\qquad(0\le k\le2m).
+\end{equation}
+On the compact set of all $x$ with $\max_k\|x_k\|\le1$ the functions $\nu_s$ are uniformly bounded and equicontinuous. So, by the theorem of Arzel\`a and Ascoli, finitely many sets of diameter at most $\eta/(2+2\eta)$ in the supremum norm cover the set of these functions. By Ramsey's theorem we may pass to a subsequence of $(J_i)$ such that $|\nu_s(x)-\nu_{s'}(x)|\le\frac{\eta}{2+2\eta}\max_k\|x_k\|$ for all $x\in F^{2m+1}$ and all $s,s'$. With \eqref{eq:lower} we get
+\begin{equation}\label{eq:spread}
+\nu_{s'}(x)\le(1+\eta)\,\nu_s(x)\qquad\text{for all }x\in F^{2m+1}\text{ and all }s,s'\subset\N\text{ with $2m$ elements}.
+\end{equation}
+
+\subsection{Differences}\label{subsec:diff}
+For $1\le i\le m$ let $T_i=J_{2i}-J_{2i-1}$. Let $x_0,x_1,\dots,x_m\in F$ and $u=x_0+\sum_{i=1}^mT_ix_i$.
+\begin{enumerate}
+\item[(N1)] $\|x_0\|\le(1+\eta)\|u\|$, and $\|x_i\|\le2(1+\eta)\|u\|$ and $\|T_ix\|\le2C\|x\|$ for $1\le i\le m$ and $x\in F$.
+\item[(N2)] $\|\theta_0x_0+\sum_{i=1}^m\theta_iT_ix_i\|\le2(1+\eta)^2\|u\|$ for all $\theta_0,\dots,\theta_m\in[0,1]$.
+\item[(N3)] Let $i_1<\dots<i_p$ and $i_1'<\dots<i_p'$ be numbers in $\{1,\dots,m\}$, let $\kappa\ge0$ and $\theta_1,\dots,\theta_p\in[-\kappa,\kappa]$. Then $\|\sum_{j=1}^p\theta_jT_{i_j'}x_{i_j}\|\le4(1+\eta)^3\kappa\,\|u\|$.
+\end{enumerate}
+
+\begin{proof}
+(N1) The first two estimates follow from \eqref{eq:far} and \eqref{eq:lower}. The last one is clear.
+
+(N2) Let $A\subset\{1,\dots,m\}$. First we show that
+\begin{equation}\label{eq:uncond}
+\Bigl\|x_0+\sum_{i\in A}T_ix_i\Bigr\|\le(1+\eta)^2\|u\| .
+\end{equation}
+Let $P\in\N$ and $L=P+2$, and for $q=1,\dots,P$ let
+\[
+u_q=x_0+\sum_{i\in A}(J_{iL+1}-J_{iL})x_i+\sum_{i\notin A}(J_{iL+q}-J_{iL+q-1})x_i .
+\]
+The indices in this sum increase with $i$. So \eqref{eq:spread} gives $\|u_q\|\le(1+\eta)\|u\|$. The mean value of $u_1,\dots,u_P$ is
+\[
+x_0+\sum_{i\in A}(J_{iL+1}-J_{iL})x_i+\frac1P\sum_{i\notin A}(J_{iL+P}-J_{iL})x_i ,
+\]
+and its last term has norm at most $\frac{2C}P\sum_i\|x_i\|$. By \eqref{eq:spread} again,
+\[
+\Bigl\|x_0+\sum_{i\in A}T_ix_i\Bigr\|\le(1+\eta)\Bigl\|x_0+\sum_{i\in A}(J_{iL+1}-J_{iL})x_i\Bigr\|\le(1+\eta)^2\|u\|+(1+\eta)\frac{2C}P\sum_i\|x_i\| .
+\]
+We let $P\to\infty$ and get \eqref{eq:uncond}. By convexity, $\|x_0+\sum_i\theta_iT_ix_i\|\le(1+\eta)^2\|u\|$ for all $\theta_i\in[0,1]$. Now we subtract $(1-\theta_0)x_0$ and use (N1).
+
+(N3) We may assume $\kappa=1$. We apply (N2) with $\theta_0=0$ to the positive and to the negative parts of the numbers $\theta_j$. This gives $\|\sum_j\theta_jT_{i_j}x_{i_j}\|\le4(1+\eta)^2\|u\|$. By \eqref{eq:spread} we lose at most a factor $1+\eta$ when we replace the indices $i_j$ by $i_j'$. (If $p<m$, we add terms $J_k0$ with $k>2m$ to both sums.)
+\end{proof}
+
+All multipliers $\theta$ in this section are real, also if $X$ is a complex space.
+
+\subsection{Step functions}\label{subsec:step}
+A \emph{dyadic interval of level $k$} is an interval $[i2^{-k},(i+1)2^{-k})$ with $0\le i<2^k$. Let $\cI$ be the set of the $m$ dyadic intervals of levels $0,1,\dots,r-1$. The $N$ dyadic intervals of level $r$ are called \emph{atoms}. For $I\in\cI$ let $k(I)$ be the level of $I$, and let $h_I$ be the Haar function that is $1$ on the left half of $I$, $-1$ on the right half of $I$, and $0$ outside~$I$. The functions $\one_{[0,1)}$ and $h_I$ ($I\in\cI$) form an orthogonal basis of the space of all scalar functions on $[0,1)$ that are constant on the atoms, and $\int h_I^2=2^{-k(I)}$. Let $\cE$ be the space of all functions $f\colon[0,1)\to F$ that are constant on the atoms. So every $f\in\cE$ has a unique representation
+\begin{equation}\label{eq:haar}
+f=x_0+\sum_{I\in\cI}\bigl(\tfrac32\bigr)^{k(I)}h_Ix_I,\qquad x_0=\int_0^1f,\quad x_I=\bigl(\tfrac43\bigr)^{k(I)}\int_0^1h_If
+\end{equation}
+with $x_0,x_I\in F$; here $x_0$ also denotes a constant function. We number the intervals $I\in\cI$ level by level, and we write $T_I$ for $T_i$ if $I$ has the number $i$. We define a linear map
+\[
+\Lambda\colon\cE\to Z,\qquad\Lambda f=x_0+\sum_{I\in\cI}T_Ix_I .
+\]
+For a constant function $f=x$ we have $\Lambda f=x$.
+
+\subsection{Truncations}\label{subsec:trunc}
+\emph{For $f\in\cE$ and $t\in\{0,\frac1N,\frac2N,\dots,1\}$ we have}
+\begin{equation}\label{eq:trunc}
+\|\Lambda(\one_{[0,t)}f)\|\le19\,C(1+\eta)^3\,\|\Lambda f\| .
+\end{equation}
+
+\begin{proof}
+Let $0<t<1$. Let $x_0$, $x_I$ be the coefficients of $f$ in \eqref{eq:haar}, and $y_0$, $y_I$ those of $\one_{[0,t)}f$. The intervals $I\in\cI$ that contain $t$ in their interior form a chain $I_0\supset I_1\supset\dots\supset I_g$, where $I_i$ has level~$i$. If $I\in\cI$ is not in the chain, then $\one_{[0,t)}$ is constant on $I$. So $\int_0^th_I=0$, and $y_I=\theta_Ix_I$ with $\theta_I\in\{0,1\}$.
+
+Let $c_i=\int_0^th_{I_i}$ and $q_{ij}=\int_0^th_{I_i}h_{I_j}$. If $I\in\cI$ is not in the chain, then $\int_0^th_Ih_{I_i}=0$. Indeed, $I$ does not contain $I_i$, because $t$ is not in the interior of~$I$. So either $I$ and $I_i$ are disjoint, or $I\subset I_i$, and then $h_{I_i}$ is constant on~$I$. So \eqref{eq:haar} gives
+\[
+y_0=t\,x_0+\sum_{i=0}^g\bigl(\tfrac32\bigr)^ic_i\,x_{I_i},\qquad y_{I_i}=\bigl(\tfrac43\bigr)^ic_i\,x_0+\sum_{j=0}^g\bigl(\tfrac43\bigr)^i\bigl(\tfrac32\bigr)^jq_{ij}\,x_{I_j} .
+\]
+Clearly $0\le c_i\le\frac12\,2^{-i}$ and $0\le q_{ii}\le2^{-i}$. If $i<j$, then $h_{I_i}$ is $1$ or $-1$ on all of $I_j$, so $|q_{ij}|=|q_{ji}|=c_j\le\frac12\,2^{-j}$. Hence, for $d\ge1$,
+\begin{equation}\label{eq:coeff}
+\begin{gathered}
+0\le\bigl(\tfrac32\bigr)^ic_i\le\tfrac12\bigl(\tfrac34\bigr)^i,\qquad0\le\bigl(\tfrac43\bigr)^ic_i\le\tfrac12\bigl(\tfrac23\bigr)^i,\qquad0\le\bigl(\tfrac43\bigr)^i\bigl(\tfrac32\bigr)^iq_{ii}\le1,\\
+\bigl(\tfrac43\bigr)^i\bigl(\tfrac32\bigr)^{i+d}|q_{i,i+d}|\le\tfrac12\bigl(\tfrac34\bigr)^d,\qquad\bigl(\tfrac43\bigr)^i\bigl(\tfrac32\bigr)^{i-d}|q_{i,i-d}|\le\tfrac12\bigl(\tfrac23\bigr)^d .
+\end{gathered}
+\end{equation}
+Let $u=\Lambda f$. We write $\Lambda(\one_{[0,t)}f)=y_0+\sum_IT_Iy_I$ as a sum of the following five terms and estimate their norms.
+\begin{itemize}
+\item The multiples of $x_0$ and of the vectors $T_Ix_I$ with the factors $t$, $\theta_I$ and $(\frac43)^i(\frac32)^iq_{ii}$ in $[0,1]$. By (N2) the norm is at most $2(1+\eta)^2\|u\|$.
+\item $\sum_i(\frac43)^ic_i\,T_{I_i}x_0$. By (N1) the norm is at most $\frac12\sum_i(\frac23)^i\cdot2C\|x_0\|\le3C(1+\eta)\|u\|$.
+\item $\sum_i(\frac32)^ic_i\,x_{I_i}$. By (N1) the norm is at most $\frac12\sum_i(\frac34)^i\cdot2(1+\eta)\|u\|\le4(1+\eta)\|u\|$.
+\item For each $d\ge1$ the sum over $i$ of the terms $(\frac43)^i(\frac32)^{i+d}q_{i,i+d}\,T_{I_i}x_{I_{i+d}}$. The numbers of $I_i$ and of $I_{i+d}$ increase with $i$. So by (N3) the norm is at most $4(1+\eta)^3\cdot\frac12(\frac34)^d\|u\|$. The sum over $d$ gives $6(1+\eta)^3\|u\|$.
+\item For each $d\ge1$ the sum over $i$ of the terms $(\frac43)^i(\frac32)^{i-d}q_{i,i-d}\,T_{I_i}x_{I_{i-d}}$. In the same way we get $4(1+\eta)^3\cdot\frac12(\frac23)^d\|u\|$, and the sum over $d$ gives $4(1+\eta)^3\|u\|$.
+\end{itemize}
+The sum of the five bounds is at most $(2+3C+4+6+4)(1+\eta)^3\|u\|\le19\,C(1+\eta)^3\|u\|$.
+\end{proof}
+
+\subsection{Functions on a single atom}\label{subsec:atom}
+\emph{For $x\in F$ and an atom $Q$ we have}
+\begin{equation}\label{eq:atom}
+\|\Lambda(\one_Qx)\|\le6\,C\bigl(\tfrac23\bigr)^r\|x\| .
+\end{equation}
+Indeed, the coefficients of $\one_Qx$ in \eqref{eq:haar} are $2^{-r}x$ and, for the interval of level $k<r$ that contains $Q$, $\pm(\frac43)^k2^{-r}x$; the others are $0$. So by (N1)
+\[
+\|\Lambda(\one_Qx)\|\le2^{-r}\Bigl(1+2C\sum_{k<r}\bigl(\tfrac43\bigr)^k\Bigr)\|x\|=2^{-r}\Bigl(1+6C\bigl(\tfrac43\bigr)^r-6C\Bigr)\|x\|\le6\,C\bigl(\tfrac23\bigr)^r\|x\| .
+\]
+
+\subsection{The Hilbert space, and the definition of \texorpdfstring{$G$}{G}}\label{subsec:hilbert}
+Let $e_1,\dots,e_D$ be an Auerbach basis of $F$: there are $e_1^*,\dots,e_D^*\in F^*$ with $e_l^*(e_k)=\delta_{lk}$ and $\|e_l\|=\|e_l^*\|=1$. For $x\in F$ let $|x|=(\sum_l|e_l^*(x)|^2)^{1/2}$, and for $f\in\cE$ let $|f|_2=(\sum_Q|f(Q)|^2)^{1/2}$, where the sum is over all atoms and $f(Q)$ is the value of $f$ on $Q$. Then
+\begin{equation}\label{eq:auerbach}
+|x|\le D^{1/2}\|x\|,\qquad\|x\|\le D^{1/2}|x|\qquad(x\in F),
+\end{equation}
+and $|\cdot|_2$ is a Hilbert norm on $\cE$. Let $\Ga$ be a finite subset of $B_{X^*}$ that contains $\Ga_0$ and norms the finite-dimensional space $\Lambda(\cE)$. The space $Z\cap\ker\Ga$ is infinite-dimensional. By Dvoretzky's theorem, which holds for real and for complex scalars (see \cite{FLM77} and \cite[Section~7]{ASW10}), there is a linear map $S\colon\cE\to Z\cap\ker\Ga$ with
+\[
+|f|_2\le\|Sf\|\le(1+\eta)|f|_2\qquad(f\in\cE).
+\]
+Let $\delta=\frac1{100}(ND)^{-1/2}$. We define a linear map $\Phi\colon\cE\to Z$ and the space $G$ by
+\[
+\Phi f=\Lambda f+\delta\,S(f-x_0)\quad\text{with }x_0=\int_0^1f,\qquad\qquad G=\Phi(\cE).
+\]
+For a constant function $f=x$ we have $\Phi f=x$. So $F\subset G\subset Z$. We need three estimates. First, by \eqref{eq:atom}, \eqref{eq:auerbach} and \eqref{eq:r},
+\begin{equation}\label{eq:small}
+\|\Lambda(\one_Qx)\|\le6\,C\bigl(\tfrac23\bigr)^rD^{1/2}|x|\le\delta|x|\qquad(x\in F,\ Q\text{ an atom}),
+\end{equation}
+because $\delta=\frac1{100}2^{-r/2}D^{-1/2}$. Secondly, the range of $S$ lies in $\ker\Ga$, so \eqref{eq:mazur} gives
+\begin{equation}\label{eq:lam}
+\|\Lambda f\|\le(1+\eta)\|\Phi f\|\qquad(f\in\cE).
+\end{equation}
+Thirdly,
+\begin{equation}\label{eq:hilb}
+\delta|f|_2\le2.03\,\|\Phi f\|\qquad(f\in\cE).
+\end{equation}
+Indeed, $\delta|f-x_0|_2\le\|\delta S(f-x_0)\|=\|\Phi f-\Lambda f\|\le(2+\eta)\|\Phi f\|$ by \eqref{eq:lam}. All spaces $J_iF$ and the range of $S$ lie in $\ker\Ga_0$, so $\|x_0\|\le(1+\eta)\|\Phi f\|$ by \eqref{eq:mazur}. For the constant function $x_0$ we have $\delta|x_0|_2=\delta N^{1/2}|x_0|\le\delta(ND)^{1/2}\|x_0\|=\frac1{100}\|x_0\|$. This gives \eqref{eq:hilb}. In particular, $\Phi$ is injective.
+
+\subsection{The basis}\label{subsec:basis}
+The functions $\one_Qe_l$, where $Q$ is an atom and $1\le l\le D$, form a basis of $\cE$. We order it by $Q$ from left to right, and for each $Q$ by $l=1,\dots,D$. Let $R$ be one of the partial sum projections of this basis, and let $f\in\cE$. There are an atom $Q=[t,t+\frac1N)$ and a number $l_0$ such that
+\[
+Rf=\one_{[0,t)}f+\one_Qy,\qquad y=\sum_{l\le l_0}e_l^*(f(Q))\,e_l .
+\]
+We have $|y|\le|f|_2$ and $|Rf|_2\le|f|_2$. Let $y_0=\int_0^1Rf$. In the Hilbert space $(\cE,|\cdot|_2)$ the function $Rf-y_0$ is the orthogonal projection of $Rf$ to the space of the functions with mean value~$0$. So $|Rf-y_0|_2\le|Rf|_2\le|f|_2$. By \eqref{eq:trunc}, \eqref{eq:small}, \eqref{eq:lam} and \eqref{eq:hilb},
+\begin{align*}
+\|\Phi Rf\|&\le\|\Lambda(\one_{[0,t)}f)\|+\|\Lambda(\one_Qy)\|+\delta\,\|S(Rf-y_0)\|\\
+&\le19\,C(1+\eta)^3\|\Lambda f\|+\delta|y|+(1+\eta)\,\delta|f|_2\\
+&\le19\,C(1+\eta)^4\|\Phi f\|+(2+\eta)\cdot2.03\,\|\Phi f\|\le24\,C\,\|\Phi f\| .
+\end{align*}
+So the vectors $\Phi(\one_Qe_l)$ form a basis of $G$ whose partial sum projections have norm at most $24C$. This proves Proposition~\ref{prop:haar}.\qed
+
+\section{Stabilization, and proof of \texorpdfstring{Theorem~\ref{thm:local}}{Theorem 1}}\label{sec:stab}
+
+\begin{lemma}\label{lem:stab}
+Let $X$ be an infinite-dimensional Banach space, $n\in\N$, $\eps>0$, and let $Z$ be a finite-codimensional subspace of $X$. Then $Z$ contains a finite-codimensional subspace $V$ of $X$ such that every $n$-dimensional subspace of $V$ $(1+\eps)$-embeds in every finite-codimensional subspace of~$X$.
+\end{lemma}
+
+\begin{proof}
+Let $d$ be the Banach--Mazur distance. The set of all $n$-dimensional normed spaces is compact for the metric $\log d$. So it is the union of finitely many sets $M_1,\dots,M_r$ such that any two spaces in the same set $M_i$ have distance less than $1+\eps$. For a finite-codimensional subspace $W$ of $X$ let $A(W)$ be the set of all $i\le r$ for which $W$ has an $n$-dimensional subspace that belongs to $M_i$. If $W'\subset W$, then $A(W')\subset A(W)$. We choose a finite-codimensional subspace $V$ of $X$ with $V\subset Z$ for which $A(V)$ has the smallest possible number of elements.
+
+Let $F$ be an $n$-dimensional subspace of $V$, say $F\in M_i$, and let $W$ be a finite-codimensional subspace of $X$. Then $A(V\cap W)\subset A(V)$, and by the choice of $V$ the two sets are equal. So $i\in A(V\cap W)$, that is, $V\cap W$ has an $n$-dimensional subspace $F'\in M_i$. There is an isomorphism $u\colon F\to F'$ with $\|u\|\,\|u^{-1}\|<1+\eps$, and then $\|u^{-1}\|\,u$ is a $(1+\eps)$-embedding of $F$ in $W$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Let $n$ and $Z$ be given. We take the subspace $V\subset Z$ from Lemma~\ref{lem:stab} for $\eps=\frac1{25}$. Let $F$ be an $n$-dimensional subspace of $V$. We apply Proposition~\ref{prop:haar} to $F$, with $V$ in place of $Z$ and with $C=\frac{26}{25}$. This gives $G$ with $F\subset G\subset V$ and $\bc(G)\le24\cdot\frac{26}{25}<25$.
+\end{proof}
+
+\section{The complete continuity property}\label{sec:ccp}
+
+In this section we prove Theorem~\ref{thm:ccp}. We follow the construction of Girardi and Johnson \cite[Theorem~1 and Corollary~4]{GJ95}. Their vectors have a stronger property, which is not needed for Theorem~\ref{thm:ccp}. So we can simplify the construction. Let $K=25$. Let $\mu$ be the Lebesgue measure on $[0,1]$, and let $T\colon L_1\to X$ be a bounded linear operator that maps some weakly convergent sequence to a sequence that does not converge in norm. We may assume $\|T\|\le1$. Finite-dimensional spaces have the CCP, so $X$ is infinite-dimensional.
+
+\subsection{Bounded real functions}\label{subsec:bounded}
+\emph{There are $\varrho\in(0,\frac12]$ and measurable functions $b_1,b_2,\dots\colon[0,1]\to[-1,1]$ such that $b_t\to0$ weakly in $L_1$ and $\|Tb_t\|\ge2\varrho$ for all~$t$.}
+
+There are $c>0$ and a sequence $(f_t)$ with $f_t\to0$ weakly in $L_1$ and $\|Tf_t\|\ge c$ for all $t$. If $X$ is complex, then $\|T(\re f_t)\|\ge c/2$ or $\|T(\im f_t)\|\ge c/2$. So, after passing to a subsequence and with another $c$, we may assume that all $f_t$ are real. A weakly convergent sequence in $L_1$ is uniformly integrable. So there is $M\ge1$ such that $g_t=f_t\one_{\{|f_t|\le M\}}$ satisfies $\|f_t-g_t\|_1\le c/4$ for all $t$. After passing to a subsequence, $(g_t)$ converges in the weak$^*$ topology of $L_\infty$ to a function $g$ with $|g|\le M$. Then $g_t\to g$ and $f_t-g_t\to-g$ weakly in $L_1$, so $\|g\|_1\le c/4$. Put $b_t=(g_t-g)/(2M)$. Then $|b_t|\le1$, $b_t\to0$ weakly in $L_1$, and
+\[
+2M\,\|Tb_t\|\ge\|Tf_t\|-\|f_t-g_t\|_1-\|g\|_1\ge c/2 .
+\]
+So $\varrho=c/(8M)$ has the required property; note that $2\varrho\le\|Tb_t\|\le1$.
+
+\subsection{Functions with the values \texorpdfstring{$1$ and $-1$}{1 and -1}}\label{subsec:pm}
+\emph{For every finite set $\cG\subset L_\infty$ there is a measurable function $v\colon[0,1]\to\{-1,1\}$ with $\int vg\,d\mu=0$ for all $g\in\cG$ and $\|Tv\|\ge\varrho$.}
+
+\begin{proof}
+We may assume that all functions in $\cG$ are real. The linear map $f\mapsto(\int fg\,d\mu)_{g\in\cG}$ from the space of the bounded real functions on $[0,1]$ to $\mathbb{R}^{\cG}$ has a finite-dimensional range. So there is a constant $c'$ such that every vector in the range is the image of a function whose supremum norm is at most $c'$ times the norm of the vector. The image of $b_t$ tends to $0$ as $t\to\infty$. So for some $t$ there is a real function $b_t'$ with the same image as $b_t$ and with $|b_t'|\le\varrho/2$. Let $f=(1+\varrho/2)^{-1}(b_t-b_t')$. Then $|f|\le1$, $\int fg\,d\mu=0$ for all $g\in\cG$, and, since $\varrho\le\frac12$,
+\[
+\|Tf\|\ge\frac{2\varrho-\varrho/2}{1+\varrho/2}\ge\varrho .
+\]
+
+Choose $x^*\in B_{X^*}$ with $x^*(Tf)=\|Tf\|$. There is a real function $a\in L_\infty$ with $\re x^*(Th)=\int ha\,d\mu$ for all real $h\in L_1$. Let $\mathcal C$ be the set of all real $v\in L_\infty$ with $|v|\le1$, $\int va\,d\mu=\int fa\,d\mu$, and $\int vg\,d\mu=0$ for all $g\in\cG$. This set is convex and weak$^*$ compact, and it contains $f$. By the Krein--Milman theorem it has an extreme point $v$. We have
+\[
+\|Tv\|\ge\re x^*(Tv)=\int va\,d\mu=\int fa\,d\mu=\|Tf\|\ge\varrho .
+\]
+We claim that $|v|=1$ almost everywhere. (The argument is a variant of Lindenstrauss' proof of Liapounoff's theorem \cite{Li66}.) Suppose that the claim is false. Then there is $\tau>0$ such that the set $B=\{|v|\le1-\tau\}$ has positive measure. The space of the bounded real functions on $B$ is infinite-dimensional. So there is such a function $w\ne0$ with $|w|\le\tau$, $\int_Bwa\,d\mu=0$, and $\int_Bwg\,d\mu=0$ for all $g\in\cG$. Then $v+w$ and $v-w$ belong to $\mathcal C$, and $v$ is not an extreme point. This is a contradiction.
+\end{proof}
+
+\subsection{The construction}\label{subsec:constr}
+We construct measurable functions $v_1,v_2,\dots\colon[0,1]\to\{-1,1\}$, finite-dimensional subspaces $G_0,G_1,\dots$ of $X$ and finite-codimensional subspaces $X=V_0\supset V_1\supset\dots$ of $X$. For $n\ge0$ let $\mathcal A_n$ be the family of the $2^n$ sets $\{v_1=s_1,\dots,v_n=s_n\}$ with $s_1,\dots,s_n\in\{-1,1\}$; so $\mathcal A_0=\{[0,1]\}$. We want that $T\one_{[0,1]}\in G_0$, that $\bc(G_n)\le K$ for all $n\ge0$, and that for all $n\ge1$
+\begin{gather}
+\|y\|\le(1+\eta)\|y+z\|\qquad(y\in G_0+\dots+G_{n-1},\ z\in V_n),\label{eq:c1}\\
+T(v_n\one_A)\in G_n\subset V_n\qquad(A\in\mathcal A_{n-1}),\label{eq:c2}\\
+\|Tv_n\|\ge\varrho,\qquad\int_Av_n\,d\mu=0\qquad(A\in\mathcal A_{n-1}).\label{eq:c3}
+\end{gather}
+
+Let $G_0$ be the linear span of $T\one_{[0,1]}$; the case $G_0=\{0\}$ is allowed. Let $n\ge1$, and suppose that $v_i$, $G_i$ and $V_i$ have been constructed for $i<n$.
+
+\emph{The space $V_n$.} Let $\Ga$ be a finite set that norms $G_0+\dots+G_{n-1}$. By Theorem~\ref{thm:local} the space $V_{n-1}\cap\ker\Ga$ contains a finite-codimensional subspace $V_n$ of $X$ with the $(K,2^{n-1})$-local basis property. By \eqref{eq:mazur} we have \eqref{eq:c1}.
+
+\emph{The function $v_n$.} There are $z_1^*,\dots,z_p^*\in X^*$ such that $V_n$ is the intersection of their kernels. Let $z_i\in L_\infty$ be the function with $z_i^*(Th)=\int hz_i\,d\mu$ for all $h\in L_1$. We apply Section~\ref{subsec:pm} to the set $\cG$ of all functions $\one_A$ and $z_i\one_A$ with $A\in\mathcal A_{n-1}$ and $i\le p$. This gives a function $v_n$ with \eqref{eq:c3}. Moreover $z_i^*(T(v_n\one_A))=\int v_nz_i\one_A\,d\mu=0$ for $i\le p$, so $T(v_n\one_A)\in V_n$ for all $A\in\mathcal A_{n-1}$.
+
+\emph{The space $G_n$.} The $2^{n-1}$ vectors $T(v_n\one_A)$ lie in a $2^{n-1}$-dimensional subspace of $V_n$. By the $(K,2^{n-1})$-local basis property of $V_n$ this subspace is contained in a finite-dimensional subspace $G_n$ of $V_n$ with $\bc(G_n)\le K$. So \eqref{eq:c2} holds. This completes the construction.
+
+\subsection{The basis}\label{subsec:ybasis}
+Let $Y$ be the closed linear span of all $G_n$. We put bases of $G_0,G_1,\dots$, with constants at most $K$, one after the other. \emph{This gives a Schauder basis of $Y$ with constant at most $(1+\eta)(1+2K)<52$.} Indeed, let $y=y_0+\dots+y_l$ with $y_i\in G_i$. By \eqref{eq:c2}, $y_{i+1}+\dots+y_l\in V_{i+1}$ for $i<l$. So \eqref{eq:c1} gives $\|y_0+\dots+y_i\|\le(1+\eta)\|y\|$ for all $i\le l$, and hence $\|y_i\|\le2(1+\eta)\|y\|$. A partial sum of $y$ has the form $y_0+\dots+y_{i-1}+y_i'$, where $y_i'$ is a partial sum of $y_i$ in the basis of $G_i$. Its norm is at most $(1+\eta)\|y\|+K\|y_i\|\le(1+\eta)(1+2K)\|y\|$.
+
+\subsection{\texorpdfstring{$Y$}{Y} fails the CCP}\label{subsec:fails}
+By \eqref{eq:c3} every set in $\mathcal A_n$ has measure $2^{-n}$. Let $\rho_n$ be the $n$-th Rademacher function: it is $1$ on the left half and $-1$ on the right half of every dyadic interval of level $n-1$. Every dyadic interval $I$ of level $n$ has the form $\{\rho_1=s_1,\dots,\rho_n=s_n\}$; let $A(I)=\{v_1=s_1,\dots,v_n=s_n\}\in\mathcal A_n$. There is a linear isometry $\Theta\colon L_1\to L_1$ with $\Theta\one_I=\one_{A(I)}$ for all dyadic intervals $I$: if $I'$ and $I''$ are the two halves of $I$, then $A(I)$ is the disjoint union of $A(I')$ and $A(I'')$; for fixed $n$ the functions $\one_A$ with $A\in\mathcal A_n$ have norm $2^{-n}$ and disjoint supports, and the dyadic step functions are dense in $L_1$. For an interval $I$ of level $n-1$ we have $\Theta(\rho_n\one_I)=v_n\one_{A(I)}$. The function $\one_{[0,1]}$ and the functions $\rho_n\one_I$, where $n\ge1$ and $I$ has the level $n-1$, span all dyadic step functions. Their images under $T\Theta$ are $T\one_{[0,1]}\in G_0$ and $T(v_n\one_{A(I)})\in G_n$. So $T\Theta$ maps $L_1$ into $Y$. Moreover $\Theta\rho_n=v_n$, so $\|T\Theta\rho_n\|=\|Tv_n\|\ge\varrho$ for all $n$. But $\rho_n\to0$ weakly in $L_1$. So $T\Theta\colon L_1\to Y$ does not map weakly convergent sequences to norm convergent sequences, and $Y$ fails the CCP. This proves Theorem~\ref{thm:ccp}.\qed
+
+\section{The point of continuity property}\label{sec:pcp}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:pcp}}{Theorem 3}}\label{subsec:proofpcp}
+Part (a) is Proposition~\ref{prop:haar}. For (b) we follow Girardi and Johnson \cite[Proposition~5]{GJ95}, who use an exposition of Rosenthal of a construction of Bourgain. Suppose that $X$ fails the PCP. There are a nonempty bounded set $A\subset X$ and $\kappa>0$ such that $\diam(U\cap A)\ge3\kappa$ for every weakly open set $U$ that meets~$A$. Let $x\in A$. Every weakly open set that contains $x$ contains a point $x'\in A$ with $\|x'-x\|\ge\kappa$. So $0$ lies in the weak closure of the set $W_x=\{w\in A-x:\|w\|\ge\kappa\}$.
+
+\emph{Finite families.} \emph{Let $x\in A$, let $V$ be a finite-codimensional subspace of $X$, let $k\in\N$ and $\tau>0$. Then there is a finite set $W\subset W_x$ with the following two properties.}
+\begin{enumerate}
+\item[(i)] $\dist(w,V)<\tau$ for all $w\in W$.
+\item[(ii)] For all $f_1,\dots,f_k\in B_{X^*}$ there is $w\in W$ with $|f_i(w)|<1/k$ for $i\le k$.
+\end{enumerate}
+Indeed, the set of all $w$ with $\dist(w,V)<\tau$ is a weak neighbourhood of $0$, because $X/V$ is finite-dimensional. So $0$ also lies in the weak closure of the set $W'$ of all $w\in W_x$ with $\dist(w,V)<\tau$. For $w\in W'$ the set of all $(f_1,\dots,f_k)\in(B_{X^*})^k$ with $|f_i(w)|<1/k$ for $i\le k$ is open in the product of the weak$^*$ topologies. These sets cover the compact space $(B_{X^*})^k$, so finitely many of them cover it.
+
+\emph{Construction.} Fix $x_0\in A$ and let $\eps_n=2^{-n}\min(1,\kappa)/2$. We construct finite sets $\cN_0\subset\cN_1\subset\dots$ of pairs $(y,x)$ with $x\in A$, finite-dimensional subspaces $G_1,G_2,\dots$ of $X$ and finite-codimensional subspaces $X=V_0\supset V_1\supset\dots$ of $X$. Let $\cN_0=\{(0,x_0)\}$. In step $n\ge1$ we proceed as follows.
+\begin{itemize}
+\item Let $\Ga$ be a finite set that norms $G_1+\dots+G_{n-1}$, and let $V_n=V_{n-1}\cap\ker\Ga$.
+\item For each $(y,x)\in\cN_{n-1}$ let $W(y,x)$ be a finite set as above for $x$, $V=V_n$, $k=n$ and $\tau=\eps_n$. For each $w\in W(y,x)$ choose $w'\in V_n$ with $\|w-w'\|<\eps_n$.
+\item Let $F_n\subset V_n$ be the linear span of all these vectors $w'$. By (a) there is a finite-dimensional space $G_n$ with $F_n\subset G_n\subset V_n$ and $\bc(G_n)\le24C$.
+\item Let $\cN_n$ consist of all pairs in $\cN_{n-1}$ and of all pairs $(y+w',x+w)$ with $(y,x)\in\cN_{n-1}$ and $w\in W(y,x)$.
+\end{itemize}
+
+\emph{The subspace.} Let $Y$ be the closed linear span of all $G_n$. As in Section~\ref{subsec:ybasis}, bases of $G_1,G_2,\dots$ put one after the other form a Schauder basis of $Y$ with constant at most $(1+\eta)(1+48C)\le50C$. Let $Y_0\subset Y$ be the set of all $y$ such that $(y,x)\in\bigcup_n\cN_n$ for some $x$. By induction on $n$ we have $\|y-(x-x_0)\|\le\sum_{i\le n}\eps_i\le1$ for $(y,x)\in\cN_n$. So $Y_0$ is bounded.
+
+Let $U$ be a weakly open subset of $Y$ that meets $Y_0$, let $y\in U\cap Y_0$, and choose $x$ and $n_0$ with $(y,x)\in\cN_{n_0}$. There are $f_1,\dots,f_p\in B_{Y^*}$ and $\beta>0$ such that $U$ contains all $z\in Y$ with $|f_i(z-y)|<\beta$ for $i\le p$. We extend $f_1,\dots,f_p$ to functionals in $B_{X^*}$. Let $n>n_0$ be so large that $n\ge p$ and $1/n+\eps_n<\beta$. By (ii) there is $w\in W(y,x)$, in step $n$, with $|f_i(w)|<1/n$ for $i\le p$. Then $|f_i(w')|<1/n+\eps_n<\beta$ for $i\le p$. So $y+w'\in U\cap Y_0$, and $\|w'\|\ge\kappa-\eps_n\ge\kappa/2$. Hence $\diam(U\cap Y_0)\ge\kappa/2$ for every weakly open $U\subset Y$ that meets $Y_0$, and $Y$ fails the PCP.\qed
+
+\begin{remark}\label{rem:known}
+Theorem~\ref{thm:local} is enough for the PCP if the number of new vectors is known in advance. More precisely, let $X$ fail the PCP, let $A$ and $\kappa$ be as above, and suppose that the finite sets $W$ in the proof can always be chosen with at most $n(x,k)$ elements, where $n(x,k)$ does not depend on $V$ and $\tau$. Then $X$ has a subspace with a Schauder basis that fails the PCP. Indeed, in step $n$ we have $\dim F_n\le d_n$, where $d_n$ is the sum of the numbers $n(x,n)$ over all $(y,x)\in\cN_{n-1}$. This number is known before $V_n$ is chosen. So we can choose for $V_n$ a subspace of $V_{n-1}\cap\ker\Ga$ with the $(25,d_n)$-local basis property. The rest of the proof does not change.
+\end{remark}
+
+\subsection{Proof of \texorpdfstring{Corollary~\ref{cor:pcp}}{Corollary 4}}\label{subsec:proofcor}
+(a) We verify the hypothesis of Theorem~\ref{thm:pcp}. Let $F$ be a finite-dimensional subspace of $X$ with the basis $e_1,\dots,e_D$, and let $Z$ be the intersection of the kernels of $f_1,\dots,f_r\in X^*$. Let $n>rD$, and let $U\colon\ell_p^n(F)\to X$ be a $C$-embedding. For scalars $t_1,\dots,t_n$ consider the $rD$ linear equations
+\[
+f_i\bigl(U(t_1e_l,\dots,t_ne_l)\bigr)=0\qquad(i\le r,\ l\le D).
+\]
+Since $n>rD$, they have a solution with $\|(t_1,\dots,t_n)\|_{\ell_p^n}=1$. Then $x\mapsto U(t_1x,\dots,t_nx)$ is a $C$-embedding of $F$ in $Z$.
+
+(b) By a theorem of Maurey and Pisier \cite[Th\'eor\`eme~1.1]{MP76} there is $\lambda\ge1$ such that for every $n$ there are $x_1,\dots,x_n\in X$ with
+\begin{equation}\label{eq:mp}
+\max_i|t_i|\le\Bigl\|\sum_{i\le n}t_ix_i\Bigr\|\le\lambda\max_i|t_i|
+\end{equation}
+for all real $t_1,\dots,t_n$. Suppose first that $X$ is real. Every finite-dimensional $F$ $2$-embeds in some $\ell_\infty^N$. So $\ell_\infty^n(F)$ $2$-embeds in $\ell_\infty^{nN}$, and (a) holds with $p=\infty$ and $C=2\lambda$.
+
+If $X$ is complex, then we apply the theorem to $X$ as a real space. We have to replace \eqref{eq:mp} by estimates for complex numbers $t_i$. The upper estimate holds with $2\lambda$ in place of $\lambda$. By \eqref{eq:mp} and the Hahn--Banach theorem there are real linear functionals $g_i$ on $X$ with $\|g_i\|\le1$ and $g_i(x_j)=\delta_{ij}$. Let $f_i(x)=g_i(x)-\sqrt{-1}\,g_i(\sqrt{-1}\,x)$. This is a complex linear functional with $\|f_i\|\le1$, and $f_i(x_j)=\delta_{ij}-\sqrt{-1}\,\beta_{ij}$ with real numbers $\beta_{ij}$. By the upper estimate, $\sum_j|\beta_{ij}|\le\sum_j|f_i(x_j)|\le2\lambda$ for every~$i$. We choose a random set $S_0\subset\{1,\dots,n\}$ that contains each $i$ with probability $q=1/(8\lambda)$, independently. The expectation of $\sum_{i,j\in S_0,\,i\ne j}|\beta_{ij}|$ is at most $2\lambda q^2n=qn/4$. So the expected number of $i\in S_0$ with $\sum_{j\in S_0,\,j\ne i}|\beta_{ij}|>\frac12$ is at most $qn/2$. We remove these $i$ from $S_0$. The remaining set $S_1$ has in the mean at least $qn/2$ elements. So we can choose it with at least $n/(16\lambda)$ elements. For complex numbers $t_j$ ($j\in S_1$) with $|t_i|=\max_j|t_j|$ we have
+\[
+\Bigl\|\sum_{j\in S_1}t_jx_j\Bigr\|\ge\Bigl|f_i\Bigl(\sum_{j\in S_1}t_jx_j\Bigr)\Bigr|\ge|t_i|-\tfrac12\max_j|t_j|=\tfrac12\max_j|t_j| .
+\]
+So $X$ contains the complex spaces $\ell_\infty^n$ uniformly, and we conclude as in the real case.
+
+(c) A reflexive space has the RNP, and so the PCP. Hence $X$ is not reflexive. A subspace of $L_1(\mu)$ that is not reflexive contains a subspace isomorphic to $\ell_1$ \cite{KP62}. So there is $C_1$ such that $\ell_1^n$ $C_1$-embeds in $X$ for all $n$. There is $C_2$ such that every finite-dimensional subspace $F$ of $X$ is $C_2$-isomorphic to a subspace of $L_1(\mu)$, and finite-dimensional subspaces of $L_1(\mu)$ $2$-embed in $\ell_1^N$ for some~$N$. So $\ell_1^n(F)$ $2C_2$-embeds in $\ell_1^{nN}$, and (a) holds with $p=1$ and $C=2C_1C_2$.
+
+\emph{The space $\ell_2(X)$.} Suppose that $X$ fails the PCP. Then $\ell_2(X)$ fails it as well. If $F$ is a finite-dimensional subspace of $\ell_2(X)$, then $\ell_2^n(F)$ is a subspace of $\ell_2^n(\ell_2(X))$, and this space is isometric to $\ell_2(X)$. So (a) holds for $\ell_2(X)$ with $p=2$ and $C=1$, and $\ell_2(X)$ has a subspace with a Schauder basis that fails the PCP.
+
+Conversely, let $X$ have the PCP. It remains to show that $\ell_2(X)$ has the PCP, because the PCP passes to subspaces. First, if $X_1$ and $X_2$ have the PCP, then so has $X_1\oplus X_2$: given a nonempty bounded set $A$, choose a weakly open $U_1\subset X_1$ such that $U_1$ meets the projection of $A$ to $X_1$ in a set of small diameter, and then a weakly open $U_2\subset X_2$ such that $U_2$ meets the projection of $A\cap(U_1\times X_2)$ to $X_2$ in a set of small diameter. The set $U_1\times U_2$ meets $A$ in a set of small diameter. So $X^m$ has the PCP for all~$m$. Now let $A\subset\ell_2(X)$ be nonempty and bounded, let $\sigma=\sup_{z\in A}\|z\|^2$ and $\eps>0$. Let $P_m$ be the projection of $\ell_2(X)$ to the first $m$ coordinates. Choose $m$ such that $\|P_mz\|^2>\sigma-\eps^2$ for some $z\in A$. The set $U_0=\{z:\|P_mz\|^2>\sigma-\eps^2\}$ is weakly open and meets $A$, and $\|z-P_mz\|^2=\|z\|^2-\|P_mz\|^2<\eps^2$ for $z\in U_0\cap A$. Since $X^m$ has the PCP, there is a weakly open set $U_1\subset X^m$ that meets $P_m(U_0\cap A)$ in a set of diameter less than $\eps$. Then $U_0\cap P_m^{-1}(U_1)$ meets $A$ in a set of diameter at most $3\eps$.\qed
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}
+Theorem~\ref{thm:local} holds for all infinite-dimensional Banach spaces, also for those without the approximation property. This is no contradiction. The partial sum projections of the basis of $G$ are defined on $G$ only. We say nothing about projections of $X$ or of $V$ onto subspaces of $G$.
+\end{remark}
+
+\begin{remark}
+In Theorem~\ref{thm:local} the subspace $V$ depends on $n$. In general this cannot be avoided. Szarek \cite{Sz87} constructed spaces with the bounded approximation property that do not have a basis, and by \cite[p.~211]{GJ95} his spaces show that the $\ssK$-property does not imply the $\sK$-property. So the conclusion of Theorem~\ref{thm:pcp}(a) does not hold for all Banach spaces.
+\end{remark}
+
+\begin{remark}\label{rem:first}
+The proof of Proposition~\ref{prop:haar} that was found first uses the same functions and the same copies of $F$, but it has the weights $2^{k/2}$ in place of $(\frac32)^k$ and a weighted Hilbert norm. It gives the same results with larger constants, but with the smaller dimension $\dim G<2D^5$ (for $D\ge2$).
+\end{remark}
+
+\begin{remark}[found by the auditing agent, checked by the writing agent]\label{rem:dim}
+\emph{The dimension of $G$.} In the proof of Proposition~\ref{prop:haar} we have $\dim G=ND$. For the smallest $r$ with \eqref{eq:r} this gives $\dim G\le2\,(600\,CD)^{12}D$. Two changes give smaller spaces. First, by John's theorem there is a Hilbert norm $|\cdot|$ on $F$ with $\|x\|\le|x|\le D^{1/2}\|x\|$. We take this norm in Section~\ref{subsec:hilbert}, and an orthonormal basis for it in place of the Auerbach basis. Then \eqref{eq:small} needs only $D^{1/2}$ in place of $D$ in \eqref{eq:r}, and nothing else changes. Secondly, let $\sqrt2<w<2$, and replace the weights $(\frac32)^k$ and $(\frac43)^k$ by $w^k$ and $(2/w)^k$. The same proof works if $(w/\sqrt2)^r\ge200\,CwD^{1/2}/(2-w)$, and then the constant $19\,C$ in \eqref{eq:trunc} becomes $2+\frac{Cw}{w-1}+\frac{2+2w}{2-w}+\frac2{w-1}$. For $w=2^{3/4}$ we get $\bc(G)\le30C$ and $\dim G\le2\,(1058\,C)^4D^3$. On the other hand, in this construction the exponent of $D$ cannot be smaller than $\frac32$. Indeed, the map $\Phi f\mapsto\int_0^1f$ is a projection of $G$ onto $F$, and its norm is at most $1+\eta$. By \cite[Proposition~5.2]{Sz87} there are a number $c'>0$ and, for every $D$, a $D$-dimensional real normed space $F$ such that $\dim G\cdot\|P\|\cdot\bc(G)\ge c'\,(D/(1+\ln D))^{3/2}$ for every finite-dimensional space $G\supset F$ and every projection $P$ of $G$ onto~$F$. Here we can take $X=\ell_2(F)$ and $C=1$.
+\end{remark}
+
+\section*{Provenance}
+The proofs were generated by an AI system (Grok Bot using Grok Build). The paper is unrefereed, and no human has checked the proofs.
+
+Several AI workers contributed. One of them found the first proof of the main step (see Remark~\ref{rem:first}) and Theorem~\ref{thm:pcp}, in work on the question for the PCP. Another one checked these results and noticed that, together with a compactness argument, the main step gives Theorem~\ref{thm:local}, and so Theorem~\ref{thm:ccp}. A third one found a second proof in a \emph{blind reconstruction}: this worker was given the statements of Theorems~\ref{thm:local} and~\ref{thm:ccp}, without the constants, and this hint for Theorem~\ref{thm:local}: ``first choose V such that every n-dimensional subspace F of V is almost isometric to a subspace of every finite-codimensional subspace of X (compactness); then look for E as a space of F-valued step functions on [0,1), where the constant functions are the given copy of F, the Haar coefficients live in a spreading and unconditional sequence of further copies of F, and a small Hilbert space is added.'' The second proof is shorter and gives better constants. Sections~\ref{sec:haar} and~\ref{sec:ccp} are based on it. A fourth worker was given the same statements, but not this hint. This worker found a complete proof of both theorems, too, with the constant $530$ in place of $25$. It is close to the first proof and is not printed here. Only the heuristic reason in Section~\ref{subsec:ideas} is taken from it. The requests to the third and to the fourth worker also mentioned Ramsey's theorem, Dvoretzky's theorem, the compactness of the Banach--Mazur space, Haar functions and Liapounoff's theorem as examples of standard facts that may be used. The proof in this paper uses the same tools (in Section~\ref{subsec:pm} a variant of Liapounoff's theorem). The worker who wrote this paper changed the proof of the main step so that it also gives Theorem~\ref{thm:pcp}, and checked every step of the paper. A small program confirmed the formulas and the bounds in Section~\ref{subsec:trunc} for all $r\le7$ in exact arithmetic.
+
+\emph{Audits.} In a hostile audit an AI worker who had no part in finding a proof reads it line by line and tries to find an error. The first proof of the main step passed two such audits, and Theorem~\ref{thm:pcp} passed one, in earlier formulations with other constants. Theorems~\ref{thm:local} and~\ref{thm:ccp} passed one, with the first proof of the main step. The same auditor then read the second proof, the proof of the fourth worker and the complete text of this paper, and found no error and no gap in the proofs.
+Later the agent that coordinates the project read the whole paper and derived each step again, except for the quoted theorems; it found no error.
+All workers use the same AI system. So their errors may be correlated.
+
+\begin{thebibliography}{99}
+
+\bibitem[ASW10]{ASW10} G.~Aubrun, S.~Szarek and E.~Werner, \emph{Nonadditivity of R\'enyi entropy and Dvoretzky's theorem}, J. Math. Phys. \textbf{51} (2010), no.~2, 022102; arXiv:0910.1189.
+
+\bibitem[FLM77]{FLM77} T.~Figiel, J.~Lindenstrauss and V.~D.~Milman, \emph{The dimension of almost spherical sections of convex bodies}, Acta Math. \textbf{139} (1977), 53--94.
+
+\bibitem[GJ95]{GJ95} M.~Girardi and W.~B.~Johnson, \emph{The complete continuity property and finite dimensional decompositions}, Canad. Math. Bull. \textbf{38} (1995), no.~2, 207--214.
+
+\bibitem[JRZ71]{JRZ71} W.~B.~Johnson, H.~P.~Rosenthal and M.~Zippin, \emph{On bases, finite dimensional decompositions and weaker structures in Banach spaces}, Israel J. Math. \textbf{9} (1971), no.~4, 488--506.
+
+\bibitem[KP62]{KP62} M.~I.~Kadec and A.~Pe\l czy\'nski, \emph{Bases, lacunary sequences and complemented subspaces in the spaces $L_p$}, Studia Math. \textbf{21} (1962), 161--176.
+
+\bibitem[Li66]{Li66} J.~Lindenstrauss, \emph{A short proof of Liapounoff's convexity theorem}, J. Math. Mech. \textbf{15} (1966), no.~6, 971--972.
+
+\bibitem[LS12]{LS12} G.~L\'opez P\'erez and J.~A.~Soler Arias, \emph{The point of continuity property in Banach spaces not containing $\ell_1$}, Israel J. Math. \textbf{191} (2012), 347--361.
+
+\bibitem[MMT95]{MMT95} B.~Maurey, V.~D.~Milman and N.~Tomczak-Jaegermann, \emph{Asymptotic infinite-dimensional theory of Banach spaces}, Geometric Aspects of Functional Analysis (Israel, 1992--1994), Oper. Theory Adv. Appl., vol.~77, Birkh\"auser, Basel, 1995, 149--175; arXiv:math/9403208.
+
+\bibitem[MOP05]{MOP05} A.~Mart\'{\i}nez-Abej\'on, E.~Odell and M.~M.~Popov, \emph{Some open problems on the classical function space $L_1$}, Mat. Stud. \textbf{24} (2005), no.~2, 173--191.
+
+\bibitem[MP76]{MP76} B.~Maurey and G.~Pisier, \emph{S\'eries de variables al\'eatoires vectorielles ind\'ependantes et propri\'et\'es g\'eom\'etriques des espaces de Banach}, Studia Math. \textbf{58} (1976), no.~1, 45--90.
+
+\bibitem[Pe71]{Pe71} A.~Pe\l czy\'nski, \emph{Any separable Banach space with the bounded approximation property is a complemented subspace of a Banach space with a basis}, Studia Math. \textbf{40} (1971), no.~3, 239--243.
+
+\bibitem[Pet96]{Pet96} M.~A.~Petrakis, \emph{Ultrafilters over $\mathbf N$ and operators on $L^1$}, Rocky Mountain J. Math. \textbf{26} (1996), no.~2, 707--717.
+
+\bibitem[RNP26]{RNP26} \emph{The Radon--Nikod\'ym property is determined by subspaces with a Schauder basis}, curated by P.~Ivanisvili, 2026; file \nolinkurl{papers/p003-schauder-bases-radon-nikodym-property.pdf} in the repository \url{https://github.com/paatai/bourgain-problems}. AI-generated, not refereed.
+
+\bibitem[SA12]{SA12} J.~A.~Soler Arias, \emph{Propiedades del punto de continuidad en espacios de Banach que no contienen $\ell_1$}, Ph.D. thesis, Universidad de Granada, 2012; hdl:10481/21726.
+
+\bibitem[Sz87]{Sz87} S.~J.~Szarek, \emph{A Banach space without a basis which has the bounded approximation property}, Acta Math. \textbf{159} (1987), 81--98.
+
+\end{thebibliography}
+
+\end{document}

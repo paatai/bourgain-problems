@@ -1,0 +1,52 @@
+n=4 s=1.50 p=2.667 r=1.6000  l=1 <= n-p=1.33  A(e1)=0.29760 >= (1/n)^r=0.10882  rel. discretisation error of (4.1) 3.6e-06
+   N= 5 families: S=  0.620 e_j/R_j= 1.552 sumR/bound=0.362 | adversary: S=  0.734 | 1.05A: S=  1.218
+   N=10 families: S=  0.782 e_j/R_j= 1.162 sumR/bound=0.435 | adversary: S=  0.869 | 1.05A: S=  1.443
+   N=20 families: S=  0.875 e_j/R_j= 0.977 sumR/bound=0.488 | adversary: S=  0.877 | 1.05A: S=  1.713
+   N=40 families: S=  0.928 e_j/R_j= 0.986 sumR/bound=0.522 | adversary: S=  0.929 | 1.05A: S=  2.139
+   N=80 families: S=  0.956 e_j/R_j= 0.993 sumR/bound=0.542 | 1.05A: S=  2.929
+n=6 s=2.00 p=3.000 r=1.5000  l=1 <= n-p=3.00  A(e1)=0.23567 >= (1/n)^r=0.06804  rel. discretisation error of (4.1) -6.7e-06
+   N= 5 families: S=  0.663 e_j/R_j= 1.805 sumR/bound=0.309 | adversary: S=  0.725 | 1.05A: S=  1.279
+   N=10 families: S=  0.839 e_j/R_j= 0.956 sumR/bound=0.376 | adversary: S=  0.840 | 1.05A: S=  1.525
+   N=20 families: S=  0.932 e_j/R_j= 0.810 sumR/bound=0.426 | adversary: S=  0.935 | 1.05A: S=  1.800
+   N=40 families: S=  0.980 e_j/R_j= 0.824 sumR/bound=0.460 | adversary: S=  0.984 | 1.05A: S=  2.236
+   N=80 families: S=  1.005 e_j/R_j= 0.835 sumR/bound=0.480 | 1.05A: S=  3.052
+time 383 s
+n=5 s=1.50 p=3.333 r=1.4286  l=1 <= n-p=1.67  A(e1)=0.28028 >= (1/n)^r=0.10034  rel. discretisation error of (4.1) 4.0e-05
+   N= 5 families: S=  0.571 e_j/R_j= 1.642 sumR/bound=0.269 | adversary: S=  0.807 | 1.05A: S=  1.188
+   N=10 families: S=  0.745 e_j/R_j= 1.210 sumR/bound=0.331 | adversary: S=  0.789 | 1.05A: S=  1.442
+   N=20 families: S=  0.854 e_j/R_j= 0.702 sumR/bound=0.379 | adversary: S=  0.857 | 1.05A: S=  1.736
+   N=40 families: S=  0.912 e_j/R_j= 0.718 sumR/bound=0.411 | adversary: S=  0.918 | 1.05A: S=  2.195
+   N=80 families: S=  0.945 e_j/R_j= 0.906 sumR/bound=0.431 | 1.05A: S=  3.041
+n=6 s=2.50 p=2.400 r=1.7143  l=1 <= n-p=3.60  A(e1)=0.20132 >= (1/n)^r=0.04635  rel. discretisation error of (4.1) -2.6e-06
+   N= 5 families: S=  0.792 e_j/R_j= 1.714 sumR/bound=0.421 | adversary: S=  0.793 | 1.05A: S=  1.393
+   N=10 families: S=  0.947 e_j/R_j= 1.226 sumR/bound=0.498 | adversary: S=  0.948 | 1.05A: S=  1.608
+   N=20 families: S=  1.027 e_j/R_j= 1.229 sumR/bound=0.552 | adversary: S=  1.029 | 1.05A: S=  1.854
+   N=40 families: S=  1.068 e_j/R_j= 1.234 sumR/bound=0.586 | adversary: S=  1.069 | 1.05A: S=  2.251
+   N=80 families: S=  1.088 e_j/R_j= 1.238 sumR/bound=0.605 | 1.05A: S=  3.001
+time 353 s
+n=10 s=1.20 p=8.333 r=1.1364  l=1 <= n-p=1.67  A(e1)=0.25588 >= (1/n)^r=0.07305  rel. discretisation error of (4.1) 5.3e-05
+   N= 5 families: S=  0.692 e_j/R_j= 1.719 sumR/bound=0.092 | adversary: S=  0.936 | 1.05A: S=  1.308
+   N=10 families: S=  0.871 e_j/R_j= 1.223 sumR/bound=0.119 | adversary: S=  1.110 | 1.05A: S=  1.623
+   N=20 families: S=  0.991 e_j/R_j= 0.595 sumR/bound=0.142 | adversary: S=  1.003 | 1.05A: S=  1.950
+   N=40 families: S=  1.034 e_j/R_j= 0.561 sumR/bound=0.160 | adversary: S=  1.039 | 1.05A: S=  2.458
+   N=80 families: S=  1.045 e_j/R_j= 1.308 sumR/bound=0.172 | 1.05A: S=  3.407
+n=3 s=1.00 p=3.000 r=1.5000  l=1 > n-p=0.00  A(e1)=0.39003 >= (1/n)^r=0.19245  rel. discretisation error of (4.1) -1.7e-05
+   N= 5 families: S=  0.509 e_j/R_j= 1.746 sumR/bound=0.309 | adversary: S=  0.551 | 1.05A: S=  1.067
+   N=10 families: S=  0.639 e_j/R_j= 0.928 sumR/bound=0.376 | adversary: S=  0.787 | 1.05A: S=  1.294
+   N=20 families: S=  0.741 e_j/R_j= 0.758 sumR/bound=0.426 | adversary: S=  0.869 | 1.05A: S=  1.582
+   N=40 families: S=  0.797 e_j/R_j= 0.771 sumR/bound=0.460 | adversary: S=  0.800 | 1.05A: S=  2.032
+   N=80 families: S=  0.827 e_j/R_j= 0.826 sumR/bound=0.480 | 1.05A: S=  2.858
+time 497 s
+n=4 s=3.00 p=1.333 r=4.0000  l=1 <= n-p=2.67  A(e1)=0.17448 >= (1/n)^r=0.00391  rel. discretisation error of (4.1) 1.4e-08
+   N= 5 families: S=  1.325 e_j/R_j= 6.659 sumR/bound=0.445 | adversary: S=  1.369 | 1.05A: S=  1.813
+   N=10 families: S=  1.334 e_j/R_j= 6.548 sumR/bound=0.462 | adversary: S=  1.375 | 1.05A: S=  1.839
+   N=20 families: S=  1.344 e_j/R_j= 6.515 sumR/bound=0.466 | adversary: S=  1.378 | 1.05A: S=  1.927
+   N=40 families: S=  1.346 e_j/R_j= 6.510 sumR/bound=0.459 | adversary: S=  1.376 | 1.05A: S=  2.116
+   N=80 families: S=  1.344 e_j/R_j= 6.515 sumR/bound=0.449 | 1.05A: S=  2.507
+n=3 s=2.70 p=1.111 r=10.0000  l=1 <= n-p=1.89  A(e1)=0.23353 >= (1/n)^r=0.00002  rel. discretisation error of (4.1) -7.8e-05
+   N= 5 families: S=  1.025 e_j/R_j=12.318 sumR/bound=0.402 | adversary: S=  1.079 | 1.05A: S=  1.416
+   N=10 families: S=  1.024 e_j/R_j=13.169 sumR/bound=0.421 | adversary: S=  1.086 | 1.05A: S=  1.429
+   N=20 families: S=  1.025 e_j/R_j=14.552 sumR/bound=0.407 | adversary: S=  1.090 | 1.05A: S=  1.476
+   N=40 families: S=  1.026 e_j/R_j=15.716 sumR/bound=0.383 | adversary: S=  1.083 | 1.05A: S=  1.564
+   N=80 families: S=  1.026 e_j/R_j=16.361 sumR/bound=0.358 | 1.05A: S=  1.737
+time 729 s

@@ -1,0 +1,72 @@
+% MESSAGE 33 (an addition which you did not ask for, but it closes the last gap in the inputs). Two LaTeX subsections for the end of Section 12: (A) "The eigenfunctions of H on Z^d": the facts (P2), (P3) and (P4) for pairs are DERIVED from (Loc) for cubes and from \eqref{eq:wegner} (= (P5)) for c = (1,-1), with complete proof. (B) Lemma 35 = lem:basis in final form (with ν and with the correction of the audit) and the proof of (i); it uses (A) instead of (P2)-(P4) and replaces my 12.8. So the ONLY quoted input of the whole paper is \eqref{eq:wegner}; all statements are for every d, and for every ε for which (Loc) holds. Notation: γ_V, K, a_V, \mathsf m_{xy}, \Lambda^{(R)} occur only here. Both parts are reread.
+
+=== (A) ===
+
+\subsection{The eigenfunctions of $H$ on $\mathbb Z^d$}\label{sec:Zd}
+For the statement (i) of the theorems we need some facts about the eigenfunctions of $H$ on $\ell^2(\mathbb Z^d)$. They follow from \eqref{eq:Loc} for cubes and from \eqref{eq:wegner} for pairs of eigenvalues. The argument for the simplicity of the spectrum is that of Klein and Molchanov \cite{KM}. Let $\Lambda^{(R)}:=\{|x|_\infty\le R\}$.
+
+\begin{lem}\label{lem:Zd}
+Assume \eqref{eq:Loc} for the cubes. For almost every $V$ the following holds.
+\begin{itemize}
+\item[(a)] $H$ has a complete orthonormal system of real eigenfunctions $\phi_j$, $j\in\mathbb N$; the eigenvalues $\mu_j$ satisfy $\mu_i\ne\mu_j$ for $i\ne j$.
+\item[(b)] Let $x_j$ be a point at which $|\phi_j|$ is maximal. There is a $C_V$ such that for all $j$, $x$ and all $R\ge1$
+\[
+|\phi_j(x)|\le C_V(1+|x_j|_\infty)^de^{-\mu|x-x_j|/4},\qquad\#\{j:|x_j|_\infty\le R\}\le C_VR^d .
+\]
+\item[(c)] There are $\gamma_V>0$ and a constant $K$, which does not depend on $V$, such that $|\mu_i-\mu_j|\ge\gamma_V(1+\max(|x_i|_\infty,|x_j|_\infty))^{-K}$ for $i\ne j$.
+\end{itemize}
+\end{lem}
+\begin{proof}
+\emph{Step 1.} For $x,y\in\mathbb Z^d$ let $\mathsf m_{xy}$ be the real measure $\mathsf m_{xy}(B):=\langle\delta_x,1_B(H)\delta_y\rangle$ and let $|\mathsf m_{xy}|$ be its total variation, i.e.\ the supremum of $\langle\delta_x,f(H)\delta_y\rangle$ over all real continuous $f$ with $|f|\le1$. For such $f$ we have $f(H_{\Lambda^{(R)}})\delta_y\to f(H)\delta_y$ for $R\to\infty$, because the operators $H_{\Lambda^{(R)}}$, extended by $0$, are uniformly bounded and converge strongly to $H$. So $|\mathsf m_{xy}|\le\liminf_{R\to\infty}\sum_n|\psi_n^{\Lambda^{(R)}}(x)||\psi_n^{\Lambda^{(R)}}(y)|$, and \eqref{eq:Loc} and Fatou's lemma give $\mathbb E|\mathsf m_{xy}|\le Ce^{-\mu|x-y|}$. Hence $\sum_{x,y}(1+|y|_\infty)^{-d-1}e^{\mu|x-y|/2}|\mathsf m_{xy}|$ has a finite expectation, and almost surely there is an $a_V$ with
+\begin{equation}\label{eq:tv}
+|\mathsf m_{xy}|\le a_V(1+|y|_\infty)^{d+1}e^{-\mu|x-y|/2}\qquad(x,y\in\mathbb Z^d).
+\end{equation}
+
+\emph{Step 2: the spectrum is pure point.} Let $P_c$ be the projection onto the orthogonal complement of all eigenfunctions. $\langle\delta_x,e^{-itH}P_c\delta_y\rangle$ is the Fourier transform of the non-atomic part of $\mathsf m_{xy}$. So its absolute value is $\le|\mathsf m_{xy}|$, and by Wiener's theorem the mean value of its square over $t\in[0,T]$ tends to $0$ for $T\to\infty$. For all $t$ we have $\|P_c\delta_y\|^2=\sum_x|\langle\delta_x,e^{-itH}P_c\delta_y\rangle|^2$, and $\sum_x|\mathsf m_{xy}|^2<\infty$ by \eqref{eq:tv}. So $P_c\delta_y=0$ for all $y$ by dominated convergence.
+
+\emph{Step 3.} Let $\phi,\phi'$ be orthonormal real eigenfunctions of $H$ with the eigenvalues $E,E'$, let $t^2:=\sum_{|x|_\infty>R}(\phi(x)^2+\phi'(x)^2)$ and $t\le1/2$. We claim that $H_{\Lambda^{(R)}}$ has two eigenvalues (counted with multiplicity) at a distance $\le2\delta$, where $\delta:=2|E-E'|+8d|\varepsilon|t$. Suppose that this is false. Then $H_{\Lambda^{(R)}}$ has at most one eigenvalue in $[E-\delta,E+\delta]$, and there are $a^2+b^2=1$ such that the restriction $w$ of $a\phi+b\phi'$ to $\Lambda^{(R)}$ is orthogonal to its eigenvector. As $\|w\|\ge1-t\ge1/2$, we get $\|(H_{\Lambda^{(R)}}-E)w\|>\delta\|w\|\ge\delta/2$. But on $\Lambda^{(R)}$ the function $(H_{\Lambda^{(R)}}-E)w$ is equal to $b(E'-E)\phi'$ minus the hopping terms from the complement of $\Lambda^{(R)}$; so its norm is $\le|E-E'|+2d|\varepsilon|t\le\delta/2$, a contradiction.
+
+Almost surely the spectra of all $H_{\Lambda^{(R)}}$ are simple. So by \eqref{eq:wegner} with $c=(1,-1)$ the probability that $H_{\Lambda^{(R)}}$ has two eigenvalues at a distance $\le R^{-K}$ is $\le CR^{-1}$, if $K$ is large. By the Borel--Cantelli lemma almost surely there is an $R_V$ such that
+\begin{equation}\label{eq:gaps}
+\text{for }R=2^k\ge R_V\text{ all distances between eigenvalues of }H_{\Lambda^{(R)}}\text{ are }>R^{-K}.
+\end{equation}
+
+\emph{Step 4: the eigenvalues are simple.} Let $P_E$ be the projection onto the eigenspace of an eigenvalue $E$. Then $|\langle\delta_x,P_E\delta_y\rangle|=|\mathsf m_{xy}(\{E\})|\le|\mathsf m_{xy}|$. If the dimension of the eigenspace is at least $2$, then $P_E\delta_y$, $P_E\delta_{y'}$ are linearly independent for some $y,y'$. By \eqref{eq:tv} both functions of $x$ are $O(e^{-\mu|x|/2})$. So there are orthonormal $\phi,\phi'$ in this eigenspace for which $t=O(e^{-\mu R/4})$, and by Step 3 (with $E'=E$) the operator $H_{\Lambda^{(R)}}$ has two eigenvalues at a distance $O(e^{-\mu R/4})$ for all large $R$. This contradicts \eqref{eq:gaps}. So (a) is proved.
+
+\emph{Step 5: proof of} (b). Now $\langle\delta_x,P_{\mu_j}\delta_y\rangle=\phi_j(x)\phi_j(y)$, and since $|\phi_j(x)|\le|\phi_j(x_j)|$,
+\[
+\phi_j(x)^2\le|\phi_j(x)\phi_j(x_j)|\le|\mathsf m_{xx_j}|\le a_V(1+|x_j|_\infty)^{d+1}e^{-\mu|x-x_j|/2} .
+\]
+This gives the first bound. If $|x_j|_\infty\le R$ and $|x|_\infty\ge2R$, then $|x-x_j|\ge|x|_\infty/2$. So there is a $C'_V$ with $\sum_{|x|_\infty>C'_VR}\phi_j(x)^2\le1/2$ for all $R\ge1$ and all $j$ with $|x_j|_\infty\le R$. As $\sum_j\phi_j(x)^2=1$ for every $x$, the number of these $j$ is at most twice the number of all $x$ with $|x|_\infty\le C'_VR$.
+
+\emph{Step 6: proof of} (c). Let $i\ne j$, $R=2^k\ge R_V$ and $|x_i|_\infty,|x_j|_\infty\le R/2$. We use Step 3 for $\phi=\phi_i$, $\phi'=\phi_j$. As $|x-x_i|,|x-x_j|\ge|x|_\infty/2$ for $|x|_\infty>R$, the first bound in (b) gives $16d|\varepsilon|t\le R^{-K}/2$, if $R$ is larger than a number $R_V'$. So $R^{-K}<4|\mu_i-\mu_j|+R^{-K}/2$ by Step 3 and \eqref{eq:gaps}, i.e.\ $|\mu_i-\mu_j|>R^{-K}/8$. The least $R$ with these properties is $\le C_V(1+\max(|x_i|_\infty,|x_j|_\infty))$, and (c) follows.
+\end{proof}
+
+=== (B) ===
+
+\subsection{The basis $(\psi_n)$ and the eigenfunctions of $H$: proof of \textup{(i)}}\label{sec:basis}
+\begin{lem}\label{lem:basis}
+\textup{(a)} Let $V$ be good and $L\ge L_0$. Then $\|(H-E_n)\psi_n\|\le e^{-2\nu\ell_{m-1}}$ for $n\in S^{(m)}$, $m\ge2$, and $\|(H-E_n)\psi_n\|\le e^{-\nu\ell_1}$ for $n\in S^{(1)}$. \textup{(b)} For almost every $V$ there is an $L_1(V)$ with the following property. If $V$ is good and $L\ge L_1(V)$, then there is a bijection $n\mapsto j(n)$ of $S$ onto the set of all $j$ in Lemma~\ref{lem:Zd} such that, with the right sign of $\phi_{j(n)}$, $\|\psi_n-\phi_{j(n)}\|\le e^{-\nu\ell_{m-1}/2}$ for $n\in S^{(m)}$, $m\ge2$, and $\|\psi_n-\phi_{j(n)}\|\le e^{-\nu\ell_1/4}$ for $n\in S^{(1)}$.
+\end{lem}
+\begin{proof}
+(a) If $n\in\mathcal N_m$, then $(H-E_n)\psi_n$ consists only of the hopping terms from $B_m$ to its complement; as $d^\pm(n)>\ell_m$ (only $d^+(n)$ if $m=1$), its norm is $\le R_m^Ce^{-4\nu\ell_m}$. Let $n=(m,c)^*$. By the proof of Lemma~\ref{lem:shell}(a), $\|(H_{\hat B_m}-E_n)\psi_n\|\le R_m^Ce^{-4\nu\ell_{m-1}}$. It remains to estimate the hopping terms from $\hat B_m$ to its complement. $\psi_n$ is a combination of the $\psi_a$ with $a\in\mathrm{out}_{m-1}\cup\mathrm{in}_m$. If $a\in\mathrm{out}_{m-1}$, then $\psi_a$ is supported in $B_{m-1}$, its centre has a distance $\le\ell_{m-1}$ from $B_m$, and so a distance $\ge R_{m-1}/2$ from $\Lambda_{m-2}$. If $a\in\mathrm{in}_m$, then $\psi_a$ is supported in $B_m$, its centre has a distance $\le\ell_m$ from $B_{m-1}$, and so a distance $\ge R_m/2$ from the complement of $\Lambda_m$. So these hopping terms are $\le R_m^Ce^{-\nu R_{m-1}}$.
+
+(b) Let $V$ be as in Lemma~\ref{lem:Zd}, $n\in S^{(m)}$, let $\delta$ be the bound in (a) and $c_j:=\langle\phi_j,\psi_n\rangle$. As $\sum_j(\mu_j-E_n)^2c_j^2\le\delta^2$, the $j$ with $|\mu_j-E_n|\ge\delta^{1/2}$ contribute at most $\delta$ to $\sum_jc_j^2=1$. Let $|x_j|_\infty\ge4R_m$. As $\psi_n$ is supported in $\Lambda_m$, and $|x-x_j|\ge\frac34|x_j|_\infty$ for $x\in\Lambda_m$, Lemma~\ref{lem:Zd}(b) gives $c_j^2\le\sum_{x\in\Lambda_m}\phi_j(x)^2\le R_m^CC_V^2(1+|x_j|_\infty)^{2d}e^{-3\mu|x_j|_\infty/8}$; by the bound for the number of the $x_j$ all these $j$ together contribute at most $e^{-\mu R_m}\le\delta$, if $L\ge L_1(V)$. If two different $i,j$ with $|x_i|_\infty,|x_j|_\infty<4R_m$ satisfied $|\mu_i-E_n|,|\mu_j-E_n|<\delta^{1/2}$, then $\gamma_V(1+4R_m)^{-K}\le2\delta^{1/2}$ by Lemma~\ref{lem:Zd}(c), which is impossible for $L\ge L_1(V)$. So there is exactly one $j=j(n)$ with $c_j^2\ge1-2\delta$, and with the right sign of $\phi_{j(n)}$
+\[
+\|\psi_n-\phi_{j(n)}\|^2=2-2c_{j(n)}\le2(1-c_{j(n)}^2)\le4\delta .
+\]
+This gives the bounds. If $j(n)=j(n')=j$ with $n\ne n'$, then $1\ge\langle\phi_j,\psi_n\rangle^2+\langle\phi_j,\psi_{n'}\rangle^2>1$; so the map is injective. Suppose that $j$ is not in its image. Then $\langle\phi_j,\psi_n\rangle=\langle\phi_j,\psi_n-\phi_{j(n)}\rangle$ for all $n$, and since $(\psi_n)$ is an orthonormal basis,
+\[
+1=\sum_n\langle\phi_j,\psi_n\rangle^2\le\sum_n\|\psi_n-\phi_{j(n)}\|^2\le|S^{(1)}|e^{-\nu\ell_1/2}+\sum_{m\ge2}|S^{(m)}|e^{-\nu\ell_{m-1}}<1 ,
+\]
+a contradiction.
+\end{proof}
+
+With $\phi_n:=\phi_{j(n)}$ this is (i), because $\ell_1/4\ge\ell_0/3$. Moreover $|\langle\phi_n-\psi_n,u(t)\rangle|\le\|\psi_n-\phi_n\|\,\|u(t)\|\le\rho_n^{1/2}/200$, since $\rho_m^{-1}\le e^{\nu\ell_{m-1}/10}$ for $m\ge1$. So (v) for $\phi_n$ follows from (v) for $\psi_n$, because $\frac1{100}+\frac1{200}\le\frac1{50}$.
+
+=== end ===
+
+\bibitem{KM} A.~Klein, S.~Molchanov, \emph{Simplicity of eigenvalues in the Anderson model}, J. Stat. Phys. \textbf{122} (2006), 95--99 (arXiv:math-ph/0503061; volume and pages from memory).
+(Checked now on arXiv: the data of \bibitem{DG} and \bibitem{HSS} in Message 32 are right, and the title of \cite{GK} is "Non-stationary Anderson Localization".)
+
+Next: Message 34 = "Other rates of decay".

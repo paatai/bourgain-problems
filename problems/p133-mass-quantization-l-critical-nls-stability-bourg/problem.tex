@@ -48,9 +48,9 @@
 "However, a mathematically rigorous understanding of the blowup is largely open." / "Among the several conjectures (based in particular on numerics), one believes that the L2-mass going into the blowup is quantized and the blowup solution looks like a superposition of finitely many solutions blowing up at single points and outside which it remains smooth." / "There is no doubt that elaborating the techniques presented here and an appropriate scattering theory should also lead to general stability of solutions of (1.1) nearby R, provided we restrict data to appropriate finite codimensional spaces."
 \end{quote}
 
-\paragraph{Further quotation (PL-029).} Location: unknown section (presumably Section 4, singularity formation).
+\paragraph{Further quotation.} Source: V. Barbu, M. R{\"{o}}ckner, D. Zhang, "Recent progress on multi-bubble blow-ups and multi-solitons to (stochastic) focusing nonlinear Schr{\"{o}}dinger equations", Vietnam J. Math. 52 (2024), 567--596, arXiv:2210.17010, p.~3. Their [10] is J. Bourgain, "Problems in Hamiltonian PDE's", Geom. Funct. Anal., Special Volume GAFA 2000, Part~I, 32--56 (not read); their [11] is the paper cited above.
 \begin{quote}
-SECONDARY. V. Barbu, M. R{\"{o}}ckner and D. Zhang (survey), arXiv:2210.17010: "In [10], Bourgain raised an open problem on the quantization property of blow-up solutions, namely, whether the concentration of mass is of the form $k\|Q\|^2_{L^2}$, $k \in \mathbb{Z}^+$. See also [11]."
+"In [10], Bourgain raised an open problem on the quantization property of blow-up solutions, namely, whether the concentration of mass is of the form $k\|Q\|^2_{L^2}$, $k \in \mathbb{Z}^+$. See also [11]."
 \end{quote}
 
 
@@ -64,16 +64,24 @@ Mass quantization at blow-up for L$^{2}$-critical NLS (concentrated mass k||Q||$
 The catalog's one-line summary of the same question is: Mass quantization at blow-up for L$^{2}$-critical NLS (concentrated mass k||Q||$_{2}${}$^{2}$), and stability of the constructed blow-up solutions.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence updated on 22~December 2026.
 
-Pointer in the status table: Krieger-Schlag, JEMS 11 (2009); Merle-Raphael-Szeftel, Amer. J. Math. 135 (2013).
+{\sloppy Pointer in the status table: Krieger-Schlag, JEMS 11 (2009); Merle-Raphael-Szeftel, Amer. J. Math. 135 (2013); Merle-Raphael, Comm. Math. Phys. 253 (2005); Zhang arXiv:2612.14629.\par}
 
 \paragraph{Evidence}
 stability part: J. Krieger, W. Schlag, "Non-generic blow-up solutions for the critical focusing NLS in 1-d", JEMS 11 (2009), arXiv:math/0508576 (codimension-one stable manifolds, "albeit only in the measurable category"); F. Merle, P. Raphael, J. Szeftel, "The instability of Bourgain-Wang solutions for the L$^{2}$ critical NLS", Amer. J. Math. 135 (2013), arXiv:1010.5168 (BW solutions lie on the boundary between blow-up and scattering). Multi-bubble BW-type solutions: Roeckner-Su-Zhang arXiv:2110.04107.
+
+Added on 22~December 2026: results on the quantization itself. Here \(Q\) is the ground state and \(T<\infty\) is the blow-up time of an \(H^1\) solution \(u\).
+\begin{itemize}
+\item\sloppy Mass slightly above the ground state (refereed): the conjecture is a theorem. F.~Merle, P.~Rapha\"el, "Profiles and quantization of the blow up mass for critical nonlinear Schr\"odinger equation", Comm. Math. Phys. 253 (2005), 675--704. There is \(\alpha^*>0\) such that, if \(\|Q\|_2<\|u_0\|_2<\|Q\|_2+\alpha^*\) and \(u\) blows up at \(T\), then \(|u(t)|^2\rightharpoonup\|Q\|_2^2\,\delta_{x(T)}+|u^*|^2\) with some \(u^*\in L^2\). (We read the abstract of the paper, and the statement in the survey of Martel, Merle, Rapha\"el and Szeftel, Russian Math. Surveys 69 (2014), 261--290, arXiv:1412.2375, Theorem~4 and comment~3, for \(d\le5\). For \(d\ge2\) the proof uses a coercivity property that was checked numerically, comment~1.)
+\item\sloppy Regularity outside the blow-up point (refereed): J.~Holmer, S.~Roudenko, "Blow-up solutions on a sphere for the 3d quintic NLS in the energy space", Anal. PDE 5 (2012), 475--512, arXiv:1007.1217, Theorem~1.1. For \(d=1,2\), and for data as in the first item that also have negative energy and zero momentum, \(\nabla u(t)\) stays bounded in \(L^2\) outside every ball around the blow-up point, up to the time \(T\).
+\item\sloppy Several quanta at one point (refereed): Y.~Martel, P.~Rapha\"el, "Strongly interacting blow up bubbles for the mass critical nonlinear Schr\"odinger equation", Ann. Sci. \'Ec. Norm. Sup\'er. 51 (2018), 701--737, arXiv:1512.00900, Corollary~2. For \(d=2\) and every \(K\ge2\) there is a solution with \(|u(t)|^2\rightharpoonup K\|Q\|_2^2\,\delta_0\).
+\item\sloppy General mass (claimed): L.~Zhang, "Mass decomposition at finite-time blow-up for the focusing mass-critical nonlinear Schr\"odinger equation", arXiv:2612.14629v2 (11~December 2026; unrefereed; the author used OpenAI Codex "in developing and checking parts of the mathematical arguments"), Theorem~1.2. For every \(d\ge1\) and every \(H^1\) solution that blows up at \(T<\infty\) there are finitely many points \(a_j\) and a function \(u^*\in L^2\) such that \(|u(t)|^2\rightharpoonup|u^*|^2+\sum_jm_j\delta_{a_j}\), with \(m_j\ge\|Q\|_2^2\), and \(u(t)\to u^*\) in \(L^2\) outside every neighbourhood of these points. This gives the picture of finitely many blow-up points, but not the quantization of the masses \(m_j\).
+\end{itemize}
 \paragraph{What remains}
-the quantization conjecture itself (mass concentrating at blow-up equals k||Q||$_{2}${}$^{2}$) for general solutions.
+the quantization conjecture itself (mass concentrating at blow-up equals k||Q||$_{2}${}$^{2}$) for general solutions. Revised on 22~December 2026: for mass slightly above \(\|Q\|_2^2\) the conjecture is a theorem (see above). For general mass the following remains: the masses \(m_j\) in Zhang's decomposition are integer multiples of \(\|Q\|_2^2\); the solution is smooth outside the points \(a_j\) for smooth data; and an independent check of Zhang's theorem.
 \paragraph{Most recent source confirming openness}
-Barbu-Roeckner-Zhang survey arXiv:2210.17010 (2022): BW-type multi-bubbles "provide new examples for the mass quantization conjecture"; no 2023-2026 resolution found.
+Zhang arXiv:2612.14629v2 (December 2026) writes about his theorem: "The mass condition is only the lower bound \(m_j\ge\mathcal M_Q\) for each atom; it is not an integer-multiple quantization statement" (\(\mathcal M_Q=\|Q\|_2^2\)). Martel and Rapha\"el (2018), Section~1.3, state the quantization for larger mass as a conjecture. Barbu-Roeckner-Zhang survey arXiv:2210.17010 (2022): BW-type multi-bubbles "provide new examples for the mass quantization conjecture"; no 2023-2026 resolution found.
 
 \section{Our progress}
 No progress yet.

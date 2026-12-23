@@ -1,0 +1,5 @@
+J3 rho=0.100 scheme=2 N=256 h=2.0e-04 T=4500 (100s) sign=+1 relations=11821: max_t,n | |u_n|/rho-|a_n| | = 0.0042 (high modes: 0.0042)
+   max over t of l1 norm of the other modes / rho = 3.27e-02 ; mass drift 3.4e-10
+   final |z_j| PDE  : [0.0197 0.0101 0.0308 0.0926]
+   final |z_j| pred.: [0.0197 0.0102 0.0265 0.0938]
+   ||u(T)||/||u(0)||: H^2: 1.039 (pred 1.040; max over t 1.039); H^4: 2.336 (pred 2.355; max over t 2.336); H^6: 11.604 (pred 11.738; max over t 11.604); H^8: 46.119 (pred 46.697; max over t 46.119); H^10: 142.961 (pred 144.772; max over t 142.961)

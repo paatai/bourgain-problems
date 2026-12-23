@@ -1,0 +1,32 @@
+q=3 J=1 L u -L R=1: b=8 s1=6/8 t1=1/8 | d=64 M: 64 89 (alpha,beta,g): (88,53,58) | relations 2330
+q=3 J=1 L u -L R=1: b=8 s1=7/8 t1=11/8 | d=64 M: 64 80 (alpha,beta,g): (-41,31,-13) | relations 2330
+q=3 J=1 L u -L R=1: b=8 s1=11/8 t1=7/8 | d=64 M: 64 80 (alpha,beta,g): (31,-41,-13) | relations 2330
+q=3 J=1 L u -L R=1: b=9 s1=7/9 t1=1/9 | d=81 M: 81 117 (alpha,beta,g): (116,68,74) | relations 2330
+# q=3 J=1 sym=1 R=1: tested 180 candidates, passed 4
+q=3 J=1 L u -L R=2: b=8 s1=7/8 t1=10/8 | d=64 M: 64 73 (alpha,beta,g): (-27,24,-6) | relations 2330
+q=3 J=1 L u -L R=2: b=8 s1=7/8 t1=11/8 | d=64 M: 64 80 (alpha,beta,g): (-41,31,-13) | relations 2330
+q=3 J=1 L u -L R=2: b=8 s1=10/8 t1=7/8 | d=64 M: 64 73 (alpha,beta,g): (24,-27,-6) | relations 2330
+q=3 J=1 L u -L R=2: b=8 s1=11/8 t1=7/8 | d=64 M: 64 80 (alpha,beta,g): (31,-41,-13) | relations 2330
+# q=3 J=1 sym=1 R=2: tested 76 candidates, passed 4
+q=3 J=1 L R=2: b=4 s1=4/4 t1=5/4 | d=16 M: 16 17 (alpha,beta,g): (-8,1,-4) | relations 205
+q=3 J=1 L R=2: b=4 s1=5/4 t1=4/4 | d=16 M: 16 17 (alpha,beta,g): (1,-8,-4) | relations 205
+q=3 J=1 L R=2: b=5 s1=4/5 t1=7/5 | d=25 M: 25 34 (alpha,beta,g): (-15,18,-3) | relations 205
+# q=3 J=1 sym=0 R=2: tested 15 candidates, passed 3
+q=4 J=1 L R=2: b=4 s1=4/4 t1=5/4 | d=16 M: 16 17 (alpha,beta,g): (-8,1,-4) | relations 450
+q=4 J=1 L R=2: b=4 s1=5/4 t1=4/4 | d=16 M: 16 17 (alpha,beta,g): (1,-8,-4) | relations 450
+q=4 J=1 L R=2: b=5 s1=4/5 t1=7/5 | d=25 M: 25 34 (alpha,beta,g): (-15,18,-3) | relations 450
+# q=4 J=1 sym=0 R=2: tested 15 candidates, passed 3
+q=3 J=2 L R=1: b=5 s1=6/5 t1=1/5 s2=8/5 t2=10/5 | d=25 M: 25 50 54 (alpha,beta,g): (49,14,19) (-46,-10,-30) | relations 1601
+q=3 J=2 L R=1: b=5 s1=6/5 t1=1/5 s2=10/5 t2=8/5 | d=25 M: 25 50 54 (alpha,beta,g): (49,14,19) (-10,-46,-30) | relations 1601
+q=3 J=2 L R=1: b=6 s1=5/6 t1=1/6 s2=6/6 t2=13/6 | d=36 M: 36 52 101 (alpha,beta,g): (51,27,31) (-68,65,-26) | relations 1601
+# q=3 J=2 sym=0 R=1: tested 1069 candidates, passed 3
+q=3 J=2 L R=2: b=7 s1=5/7 t1=9/7 s2=8/7 t2=11/7 | d=49 M: 49 65 74 (alpha,beta,g): (-16,40,4) (-47,10,-23) | relations 1601
+q=3 J=2 L R=2: b=7 s1=5/7 t1=9/7 s2=11/7 t2=8/7 | d=49 M: 49 65 74 (alpha,beta,g): (-16,40,4) (10,-47,-23) | relations 1601
+q=3 J=2 L R=2: b=7 s1=6/7 t1=11/7 s2=7/7 t2=8/7 | d=49 M: 49 74 75 (alpha,beta,g): (-47,38,-17) (11,26,18) | relations 1601
+# q=3 J=2 sym=0 R=2: tested 602 candidates, passed 3
+q=3 J=2 L u -L R=2: b=16 s1=20/16 t1=11/16 s2=19/16 t2=12/16 | d=256 M: 256 337 386 (alpha,beta,g): (216,-63,36) (242,25,109) | relations 21004
+q=3 J=2 L u -L R=2: b=18 s1=16/18 t1=11/18 s2=28/18 t2=15/18 | d=324 M: 324 349 518 (alpha,beta,g): (228,93,148) (293,-266,-71) | relations 21004
+# q=3 J=2 sym=1 R=2: tested 52365 candidates, passed 2
+q=4 J=2 L R=2: b=8 s1=7/8 t1=11/8 s2=10/8 t2=12/8 | d=64 M: 64 80 84 (alpha,beta,g): (-41,31,-13) (-60,-16,-40) | relations 5147
+q=4 J=2 L R=2: b=8 s1=7/8 t1=11/8 s2=12/8 t2=10/8 | d=64 M: 64 80 84 (alpha,beta,g): (-41,31,-13) (-16,-60,-40) | relations 5147
+# q=4 J=2 sym=0 R=2: tested 1362 candidates, passed 2

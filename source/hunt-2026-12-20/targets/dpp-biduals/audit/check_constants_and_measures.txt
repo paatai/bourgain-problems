@@ -1,0 +1,33 @@
+1. (4.1): max over a grid of sigma{|1-<z,zeta>|<t}/t^d
+   d=1: 0.5000
+   d=2: 0.4988
+   d=3: 0.8438
+   d=4: 1.4848
+2. L^1 distance of k_z and k_e1 for z = (1-s) e_1 and for tangential z -> e_1 (d = 1, 2), kernel index j = 1
+   d=1: total mass of the quadrature 1.0000 (1 expected)
+      s=0.3    radial 0.5524   along the sphere 0.2989
+      s=0.1    radial 0.2441   along the sphere 0.1000
+      s=0.03   radial 0.0946   along the sphere 0.0300
+      s=0.01   radial 0.0383   along the sphere 0.0100
+      s=0.003  radial 0.0138   along the sphere 0.0030
+      s=0.001  radial 0.0053   along the sphere 0.0010
+   d=2: total mass of the quadrature 1.0001 (1 expected)
+      s=0.3    radial 0.9650   along the sphere 1.0266
+      s=0.1    radial 0.5326   along the sphere 0.3763
+      s=0.03   radial 0.2465   along the sphere 0.1177
+      s=0.01   radial 0.1119   along the sphere 0.0398
+      s=0.003  radial 0.0439   along the sphere 0.0120
+      s=0.001  radial 0.0179   along the sphere 0.0040
+3. 5.7 with L = 32
+   sup over P of sum_j |e_j|, two-sided index set: 2.257821; 4(1+1/L)/(1-1/L) = 4.258065; text: 16
+   max row sum of |ST-id|: 0.243127; text: 8/31 = 0.258065
+4. test measures for d = 2 (exact moments int zeta1^a zeta2^b dnu, 0 <= a, b <= 6)
+   zeta1 dm on the diagonal {(zeta,zeta)} annihilates A(D^2); its marginals are abs. continuous, it is singular to m x m
+   graph {(zeta, conj zeta)}: every zeta^n dm, |n| <= 6, has a nonzero moment against some z1^a z2^b
+   (1+z1 z2)/2 peaks exactly on the graph z2 = conj z1; every trigonometric polynomial restricted to it is
+   a restriction of an element of A(D^2) (zeta^n = z1^n, zeta^-n = z2^n): peak-interpolation set, so the measure lies in e_{12}
+5. division step and composition of evaluations, random polynomials in 3 variables
+   ok
+6. norm of G^r (V = {2}, W = {1}), L = l_inf^3
+   ok
+all checks passed

@@ -1,0 +1,422 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A second proof that three is the tensor threshold for Rademacher-Sidon systems},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}}
+\DeclareMathOperator{\sgn}{sgn}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[The tensor threshold for Rademacher--Sidon systems]{A second proof that three is the tensor threshold\\ for Rademacher--Sidon systems}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 43A46; Secondary 42C05, 46B09}
+\keywords{Sidon systems, Rademacher--Sidon systems, bounded orthonormal systems, tensor products, Riesz products, Walsh functions}
+
+\begin{abstract}
+L.~Eriksson proved, in a working paper of 15 December 2026 that has not been peer reviewed, that the three-fold tensor of a uniformly bounded orthonormal Rademacher--Sidon system is Sidon and that its two-fold tensor need not be. This answers a question of Bourgain and Lewko. We give another proof of both statements, with weaker constants, which was found on 21 December 2026 without knowledge of his paper. Suppose that the functions $\psi_1,\dots,\psi_N$ on a probability space are bounded by $C$, have a biorthogonal system bounded by $1$, and are Rademacher--Sidon with constant $\alpha$. We show that the functions $\psi_n\otimes\psi_n\otimes\psi_n$ are Sidon with constant $8\alpha^4C^3$, and we prove a version for three different systems, one of which need not be Rademacher--Sidon. For two factors and every $N=2^L-1$ we construct a real orthonormal system of $2N$ functions, bounded by $\sqrt2$, which is Rademacher--Sidon with constant $8\sqrt2$, while the Sidon constant of its two-fold tensor is at least $\sqrt{N/(2\log(4N+4))}$. The proofs use a separation argument with Riesz products over the fourth roots of unity, and sign vectors with a small Walsh transform. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Definitions and the question}\label{subsec:defs}
+Let $(T,m)$ be a probability space. Functions and coefficients are complex unless stated otherwise, $\|F\|_\infty$ is the essential supremum of $|F|$, and $\log$ is the natural logarithm. We write $\eps=(\eps_n)$ for a family of independent, uniformly distributed random signs and $\E_\eps$ for the expectation over it. For a function $\psi$ on $T$ let $\psi^{\otimes k}(t_1,\dots,t_k)=\psi(t_1)\cdots\psi(t_k)$, a function on $(T^k,m^{\otimes k})$. A family $(\psi_n)$ in $L_\infty(T,m)$ is called \emph{Sidon} with constant $K$, respectively \emph{Rademacher--Sidon} (RS) with constant $\alpha$, if
+\[
+\sum|a_n|\le K\,\Bigl\|\sum a_n\psi_n\Bigr\|_\infty,\qquad\text{respectively}\qquad\sum|a_n|\le\alpha\,\E_\eps\Bigl\|\sum\eps_na_n\psi_n\Bigr\|_\infty,
+\]
+for every finitely supported family $(a_n)$ of complex numbers. It is called \emph{$\otimes^k$-Sidon} with constant $K$ if $(\psi_n^{\otimes k})$ is Sidon with constant $K$, as a family in $L_\infty(T^k,m^{\otimes k})$. A family has one of these properties if it has it with some finite constant, and ``the'' constant is the smallest admissible one. If the inequality is required only for real $a_n$, we say that the property holds \emph{for real coefficients}. A family of real functions that is RS with constant $\alpha$ for real coefficients is RS with constant $2\alpha$, because
+\begin{equation}\label{eq:realcomplex}
+\E_\eps\Bigl\|\sum\eps_na_n\psi_n\Bigr\|_\infty\ \ge\ \frac1\alpha\max\Bigl(\sum|\Re a_n|,\ \sum|\Im a_n|\Bigr)\ \ge\ \frac1{2\alpha}\sum|a_n| .
+\end{equation}
+A Sidon family is RS with the same constant: apply the Sidon inequality to $(\eps_na_n)$ and average over $\eps$. Pisier calls RS systems \emph{randomly Sidon}.
+
+Bourgain and Lewko \cite{BL17} study these properties for uniformly bounded orthonormal systems. Their constants are the reciprocals of ours, and they take suprema over all points of the space instead of essential suprema; by Remark~\ref{rem:sup} this difference does not affect the answers below. In the ``Note added'' at the end of Section~10 of \cite{BL17} (p.~1349) they write:
+
+\begin{quote}\small
+In addition, Pisier has shown that that weaker hypothesis of Rademacher--Sidonicity implies that the four-fold tensor is Sidon. This raises the problem of deciding if Rademacher--Sidonicity implies that the three or two-fold tensor is Sidon.
+\end{quote}
+
+\noindent The answer is yes for three factors and no for two.
+
+\subsection{Relation to Eriksson's paper}\label{subsec:eriksson}
+Both answers are due to L.~Eriksson \cite{Er26}, in a working paper (version~1, not peer reviewed) deposited on 15 December 2026. Let $(\psi_n)$ be an orthonormal system with $\|\psi_n\|_\infty\le M$ that is RS with constant $1/\gamma$, and for a finitely supported family $a=(a_n)$ put $A=\sum|a_n|$ and $S_k(a)=\|\sum a_n\psi_n^{\otimes k}\|_\infty$. Theorem~1 of \cite{Er26} proves that
+\[
+S_k(a)\ \ge\ \frac{\gamma^3A}{8M^k}\qquad\text{for every }k\ge3,
+\]
+and that there is one orthonormal system with values in $\{-1,1\}$ and with $\gamma=7/64$ whose two-fold tensor is not Sidon: for $n=2^m$ it contains a block of $2n$ functions with $(2n)^{-1/2}\le\inf_aS_2(a)/A\le72\,n^{-1/2}$, where $a\ne0$ is supported on the block. The proof given in this note was found on 21 December 2026, six days later, without knowledge of \cite{Er26}. Priority is Eriksson's. His constants are better than ours: with $\alpha=1/\gamma$, his constant for three factors is $8\alpha^3M^3$ and ours is $8\alpha^4M^5$, and for two factors his lower bound for the $\otimes^2$-Sidon constant has the optimal order $n^{1/2}$, whereas ours loses a factor of order $\sqrt{\log n}$.
+
+Below we state our results in full, including the setting in which they are proved. We do not claim that any part of them is new relative to \cite{Er26}.
+
+\subsection{Results}\label{subsec:results}
+For $f\in L_1(T,m)$ and $g\in L_\infty(T,m)$ put $\langle f,g\rangle=\int_Tfg\,dm$, without conjugation.
+
+\begin{theorem}\label{thm:three}
+Let $\psi_1,\dots,\psi_N$ and $\vphi_1,\dots,\vphi_N$ be functions in $L_\infty(T,m)$ such that
+\begin{enumerate}
+\item[(1)] $\|\vphi_n\|_\infty\le1$ for all $n$;
+\item[(2)] $\langle\vphi_n,\psi_k\rangle=\delta_{nk}$ for all $n,k$;
+\item[(3)] $\|\psi_n\|_\infty\le C$ for all $n$;
+\item[(4)] $(\psi_n)$ is RS with constant $\alpha$.
+\end{enumerate}
+Then, for every $a\in\C^N$,
+\[
+\sum_{k=1}^N|a_k|\ \le\ 8\,\alpha^4C^3\,\Bigl\|\sum_{k=1}^Na_k\,\psi_k\otimes\psi_k\otimes\psi_k\Bigr\|_{L_\infty(T^3,m^{\otimes3})}.
+\]
+\end{theorem}
+
+The constant depends on $\alpha$ and $C$ only, and not on $N$. We have not tried to optimise it.
+
+\begin{corollary}\label{cor:equiv}
+Let $(\psi_n)_{n\ge1}$ be an orthonormal system in $L_2(T,m)$ with $\sup_n\|\psi_n\|_\infty\le M<\infty$. The following are equivalent: \textup{(i)}~$(\psi_n)$ is RS; \textup{(ii)}~$(\psi_n)$ is $\otimes^3$-Sidon; \textup{(iii)}~$(\psi_n)$ is $\otimes^k$-Sidon for every $k\ge3$; \textup{(iv)}~$(\psi_n)$ is $\otimes^k$-Sidon for some $k\ge3$. If $(\psi_n)$ is RS with constant $\alpha$, then it is $\otimes^3$-Sidon with constant $8\alpha^4M^5$.
+
+The same equivalences hold for every uniformly bounded system that has a uniformly bounded biorthogonal system. More precisely, if $\|\psi_n\|_\infty\le C$, $\|\vphi_n\|_\infty\le B$ and $\langle\vphi_n,\psi_k\rangle=\delta_{nk}$ for all $n,k$, and if $(\psi_n)$ is RS with constant $\alpha$, then $(\psi_n)$ is $\otimes^3$-Sidon with constant $8\alpha^4B^2C^3$.
+\end{corollary}
+
+\begin{corollary}\label{cor:fourthree}
+Let $(\psi_n)$ be a uniformly bounded system that has a uniformly bounded biorthogonal system. If $(\psi_n)$ is $\otimes^4$-Sidon, then it is $\otimes^3$-Sidon.
+\end{corollary}
+
+Theorem~\ref{thm:three} is a special case of a statement about three different systems. The first of them need not be RS; it only needs a bounded biorthogonal system.
+
+\begin{theorem}\label{thm:mixed}
+Let $(T_j,m_j)$, $j=0,1,2$, be probability spaces. Let $\xi_n,\vphi_n\in L_\infty(T_0,m_0)$, $1\le n\le N$, satisfy $\|\vphi_n\|_\infty\le1$, $\|\xi_n\|_\infty\le C_0$ and $\langle\vphi_n,\xi_k\rangle=\delta_{nk}$ for all $n,k$. For $j=1,2$ let $\psi^j_1,\dots,\psi^j_N\in L_\infty(T_j,m_j)$ satisfy $\|\psi^j_n\|_\infty\le C_j$ for all $n$, and suppose that $(\psi^j_n)_{n\le N}$ is RS with constant $\alpha_j$. Then, for every $a\in\C^N$,
+\[
+\sum_{k=1}^N|a_k|\ \le\ 8\,\alpha_1^2\alpha_2^2\,C_0C_1C_2\,\Bigl\|\sum_{k=1}^Na_k\,\xi_k\otimes\psi^1_k\otimes\psi^2_k\Bigr\|_{L_\infty(T_0\times T_1\times T_2)}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:three} is the case $\xi_n=\psi^1_n=\psi^2_n=\psi_n$. By the next theorem, two factors do not suffice.
+
+\begin{theorem}\label{thm:two}
+For every $L\ge1$, with $N=2^L-1$, there are a finite probability space $X_L$, whose points all have positive mass, and a real orthonormal system $\psi^{(L)}=(\psi_1,\dots,\psi_{2N})$ on $X_L$ with the following properties:
+\begin{enumerate}
+\item[(a)] $|\psi_i|\le\sqrt2$ everywhere, for $1\le i\le2N$;
+\item[(b)] $\psi^{(L)}$ is RS, with constant $4\sqrt2$ for real and $8\sqrt2$ for complex coefficients;
+\item[(c)] the $\otimes^2$-Sidon constant of $\psi^{(L)}$ is at least $\sqrt{N/(2\log(4N+4))}$.
+\end{enumerate}
+If the systems $\psi^{(1)},\psi^{(2)},\dots$ are placed on independent coordinates of $\prod_{L\ge1}X_L$, they form one real orthonormal system $\psi^{(\infty)}$. All its members are bounded by $\sqrt2$, it is RS, with constant $8\sqrt2$ for real and $16\sqrt2$ for complex coefficients, and it is not $\otimes^2$-Sidon.
+\end{theorem}
+
+\begin{corollary}\label{cor:chain}
+For uniformly bounded orthonormal systems,
+\[
+\text{Sidon}\ \Longrightarrow\ \otimes^2\text{-Sidon}\ \Longrightarrow\ \otimes^3\text{-Sidon}\ \Longleftrightarrow\ \otimes^k\text{-Sidon for every }k\ge3\ \Longleftrightarrow\ \text{RS},
+\]
+and neither of the first two implications can be reversed. In particular, RS implies $\otimes^3$-Sidon but not $\otimes^2$-Sidon, and neither $\otimes^3$-Sidon nor $\otimes^4$-Sidon implies $\otimes^2$-Sidon.
+\end{corollary}
+
+The proofs of Theorems~\ref{thm:three}, \ref{thm:mixed} and~\ref{thm:two} below are complete. Two known facts are only quoted: the implication (iv)$\Rightarrow$(i) in Corollary~\ref{cor:equiv} and, for Corollary~\ref{cor:chain}, that $\otimes^2$-Sidon does not imply Sidon.
+
+\subsection{What was known, and what is not settled here}\label{subsec:known}
+Bourgain and Lewko proved that a uniformly bounded orthonormal system is RS whenever its $k$-fold tensor is RS for some $k$ \cite[Theorem~1.4]{BL17}. Pisier proved, for uniformly bounded systems with a uniformly bounded biorthogonal system, that RS is equivalent to $\otimes^k$-Sidon for some, and also for every, $k\ge4$ (\cite[Theorem~2.7]{Pi17}; we use the numbering of the published version). This left the cases $k=2$ and $k=3$. They are recorded as open in Pisier's survey of December 2016 (\cite[Remark~10.5]{Pi16}: ``Here, the cases $k=2$ and $k=3$ remain open'') and in the slides of his talks of June 2016 and October 2018 \cite{PiS}, and they are answered in \cite{Er26}.
+
+This note does not settle the following. First, Pisier asks in \cite[Remark~2.9]{Pi17} whether the union of two Sidon systems is $\otimes^2$-Sidon, in the setting of Corollary~\ref{cor:fourthree}; Theorem~\ref{thm:two} does not answer this question (see Section~\ref{sec:chain}). Secondly, we do not treat the matrix-valued systems of \cite[Sections~3 and~5]{Pi17}. Thirdly, we make no claim about optimal constants.
+
+\section{\texorpdfstring{Three factors: proof of Theorems~\ref{thm:three} and~\ref{thm:mixed}}{Three factors: proof of Theorems 1 and 4}}\label{sec:three}
+
+Fix $N\ge1$, let $\mu_4=\{1,i,-1,-i\}$, and let $G=\mu_4^N$ carry the uniform probability. We write $\E_z$ for the average over $z=(z_1,\dots,z_N)\in G$, $\E_{z,z'}$ for the average over $(z,z')\in G\times G$, and $\|A\|_2=(\E_z|A(z)|^2)^{1/2}$ for $A\colon G\to\C$.
+
+The plan is as follows. By duality, the RS property of $(\psi_n)$ provides functions $h_z\in L_1$, $z\in G$, with controlled norms and with $\E_z[z_n\langle h_z,\psi_n\rangle]=1$ for all $n$ (Lemma~\ref{lem:diag}), but no information on $\E_z[z_n\langle h_z,\psi_k\rangle]$ for $n\ne k$. We use such families in two variables and combine them by a Riesz product (Lemma~\ref{lem:riesz}). The biorthogonal system in the third variable removes the terms with $n\ne k$.
+
+\begin{lemma}\label{lem:mu4}
+Let $\psi_1,\dots,\psi_N\in L_\infty(T,m)$ be RS with constant $\alpha$. Then $\sum|b_n|\le\alpha\,\E_z\bigl\|\sum z_nb_n\psi_n\bigr\|_\infty$ for every $b\in\C^N$.
+\end{lemma}
+
+\begin{proof}
+Every element of $\mu_4$ can be written in exactly one way as $\eps\zeta$ with $\eps\in\{1,-1\}$ and $\zeta\in\{1,i\}$. Hence, if $\eps$ and $\zeta$ are independent and uniformly distributed on $\{1,-1\}^N$ and $\{1,i\}^N$, then $(\eps_n\zeta_n)_n$ is uniformly distributed on $G$. For each fixed $\zeta$ we apply the RS property to the coefficients $\zeta_nb_n$ and obtain
+\[
+\E_z\Bigl\|\sum z_nb_n\psi_n\Bigr\|_\infty=\E_\zeta\,\E_\eps\Bigl\|\sum\eps_n(\zeta_nb_n)\psi_n\Bigr\|_\infty\ \ge\ \E_\zeta\,\frac1\alpha\sum|\zeta_nb_n|=\frac1\alpha\sum|b_n| .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:diag}
+Let $\psi_1,\dots,\psi_N\in L_\infty(T,m)$ be RS with constant $\alpha$, and let $\kappa>\alpha$. There are functions $h_z\in L_1(T,m)$, $z\in G$, with $\|h_z\|_1\le\kappa$ for all $z$ and $\E_z\bigl[z_n\langle h_z,\psi_n\rangle\bigr]=1$ for $1\le n\le N$.
+\end{lemma}
+
+\begin{proof}
+Let $\cH$ be the convex set of all families $h=(h_z)_{z\in G}$ in $L_1(T,m)$ with $\|h_z\|_1\le1$ for every $z$. Let $\Lambda h=\bigl(\E_z[z_n\langle h_z,\psi_n\rangle]\bigr)_{n\le N}\in\C^N$, which is linear in $h$, and let $\cC=\Lambda(\cH)$. This is a convex subset of $\C^N$.
+
+(a) \emph{For some $r>0$ the set $\cC$ contains every $y\in\C^N$ with $\sum|y_n|\le r$.} Let $e_1,\dots,e_N$ be the unit vectors of $\C^N$. The RS property with $a=e_n$ gives $\|\psi_n\|_\infty\ge1/\alpha>0$. So the set $A_n=\{|\psi_n|>\|\psi_n\|_\infty/2\}$ has positive measure, and with $\sgn w=w/|w|$ the function $g_n=\bigl(\int_{A_n}|\psi_n|\,dm\bigr)^{-1}\,\one_{A_n}\,\overline{\sgn\psi_n}$ is in $L_1(T,m)$ and satisfies $\langle g_n,\psi_n\rangle=1$. Let $r=\min_n\|g_n\|_1^{-1}$. For $\lambda\in\C$ with $|\lambda|\le r$ put $h_z=\lambda\bar z_ng_n$. Then $\|h_z\|_1\le1$, and since $\E_z[z_k\bar z_n]=\delta_{kn}$, the $k$-th coordinate of $\Lambda h$ is $\lambda\,\E_z[z_k\bar z_n]\langle g_n,\psi_k\rangle=\lambda\delta_{kn}$. Hence $\lambda e_n\in\cC$ for all $n$ and all $|\lambda|\le r$. Every $y$ with $\sum|y_n|\le r$ is a convex combination of such points, so $y\in\cC$.
+
+(b) \emph{The point $p=\alpha^{-1}(1,\dots,1)$ lies in the closure of $\cC$.} Suppose not. Every real-linear functional on $\C^N$ has the form $x\mapsto\Re\sum c_nx_n$, so the separation theorem gives $c\in\C^N$ with $\Re\sum c_np_n>\sup_{x\in\cC}\Re\sum c_nx_n$. Put $F_z=\sum c_nz_n\psi_n$. For $h\in\cH$ we have $\Re\sum_nc_n(\Lambda h)_n=\E_z\Re\langle h_z,F_z\rangle$. The functions $h_z$, $z\in G$, can be chosen independently of each other in the unit ball of $L_1(T,m)$, and $\sup\{\Re\langle f,F\rangle:\|f\|_1\le1\}=\|F\|_\infty$ for $F\in L_\infty(T,m)$. Therefore the supremum above equals $\E_z\|F_z\|_\infty$. By Lemma~\ref{lem:mu4} this is at least $\alpha^{-1}\sum|c_n|\ge\alpha^{-1}\Re\sum c_n=\Re\sum c_np_n$, a contradiction.
+
+(c) \emph{Conclusion.} Let $\lambda=\alpha/\kappa\in(0,1)$. By (b) there is $p'\in\cC$ with $\sum|p_n-p'_n|\le r(1-\lambda)/\lambda$. By (a) the point $q=\frac\lambda{1-\lambda}(p-p')$ belongs to $\cC$, and by convexity so does $\lambda p'+(1-\lambda)q=\lambda p$. Thus there is $h\in\cH$ with $\Lambda h=\lambda p=\kappa^{-1}(1,\dots,1)$, and the family $(\kappa h_z)_{z\in G}$ has the required properties.
+\end{proof}
+
+\begin{lemma}\label{lem:riesz}
+Let $c\in\C^N$ with $|c_n|\le1$ for all $n$, let $0<\eta\le1$, and put $D_c(z,z')=\sum_nc_nz_nz'_n$ for $z,z'\in G$. There are functions $\tau_c,\rho_c\colon G\times G\to\C$ such that
+\begin{enumerate}
+\item[(i)] $D_c=\tau_c+\rho_c$;
+\item[(ii)] $\E_{z,z'}|\tau_c(z,z')|\le4/\eta$;
+\item[(iii)] $\bigl|\E_{z,z'}[\rho_c(z,z')A(z)B(z')]\bigr|\le\frac\eta2\|A\|_2\|B\|_2$ for all $A,B\colon G\to\C$;
+\item[(iv)] for fixed $z,z'$ and $\eta$, both $\tau_c(z,z')$ and $\rho_c(z,z')$ are the values at $c$ of polynomials in $c_1,\dots,c_N,\bar c_1,\dots,\bar c_N$ that do not depend on $c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For disjoint sets $P,Q\subseteq\{1,\dots,N\}$ put
+\[
+\chi_{P,Q}(z)=\prod_{n\in P}z_n\prod_{n\in Q}\bar z_n,\qquad c_{P,Q}=\prod_{n\in P}c_n\prod_{n\in Q}\bar c_n .
+\]
+Since $\bar z_n=z_n^3$, the function $\chi_{P,Q}$ is the character $\prod_nz_n^{\ell_n}$ of $G$ with $\ell_n=1$ on $P$, $\ell_n=3$ on $Q$ and $\ell_n=0$ elsewhere. Different pairs $(P,Q)$ give different characters. So the functions $\chi_{P,Q}$ are orthonormal in $L_2(G)$, and all of them except $\chi_{\emptyset,\emptyset}=1$ have mean zero.
+
+Let $w_n=c_nz_nz'_n$ and $\nu(z,z')=\prod_{n=1}^N(1+\eta\Re w_n)$. Since $|\eta\Re w_n|\le1$, we have $\nu\ge0$. Writing $\Re w_n=\frac12(w_n+\bar w_n)$ and expanding the product, we get
+\begin{equation}\label{eq:expansion}
+\nu(z,z')=\sum_{(P,Q)}\Bigl(\frac\eta2\Bigr)^{|P|+|Q|}c_{P,Q}\,\chi_{P,Q}(z)\chi_{P,Q}(z'),
+\end{equation}
+where the sum is over all ordered pairs of disjoint subsets of $\{1,\dots,N\}$. Every term except the one with $P=Q=\emptyset$ has mean $0$, so $\E_{z,z'}|\nu|=\E_{z,z'}\nu=1$. The terms with $|P|+|Q|=1$ add up to $\eta\sum_n\Re w_n$. Put $\tau'=(\nu-1)/\eta$ and $\rho'=\sum_n\Re w_n-\tau'$. Then $\E_{z,z'}|\tau'|\le2/\eta$, and by \eqref{eq:expansion}
+\[
+\rho'(z,z')=-\sum_{|P|+|Q|\ge2}\lambda_{P,Q}\,\chi_{P,Q}(z)\chi_{P,Q}(z'),\qquad\lambda_{P,Q}=\eta^{|P|+|Q|-1}2^{-|P|-|Q|}c_{P,Q},\qquad|\lambda_{P,Q}|\le\frac\eta4,
+\]
+because $\eta\le1$ and $|c_{P,Q}|\le1$. For $A\colon G\to\C$ let $\hat A_{P,Q}=\E_z[\chi_{P,Q}(z)A(z)]$. This is the inner product of $A$ with the unit vector $\overline{\chi_{P,Q}}$, so Bessel's inequality gives $\sum|\hat A_{P,Q}|^2\le\|A\|_2^2$. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:rhoprime}
+\bigl|\E_{z,z'}[\rho'(z,z')A(z)B(z')]\bigr|=\Bigl|\sum_{|P|+|Q|\ge2}\lambda_{P,Q}\hat A_{P,Q}\hat B_{P,Q}\Bigr|\le\frac\eta4\|A\|_2\|B\|_2 .
+\end{equation}
+
+So far we have decomposed $\Re D_c=\tau'+\rho'$. To pass to $D_c$, for $\omega\in\mu_4$ let $\omega z=(\omega z_n)_n$ and put
+\[
+\tau_c(z,z')=\frac12\sum_{\omega\in\mu_4}\bar\omega\,\tau'(\omega z,z'),\qquad\rho_c(z,z')=\frac12\sum_{\omega\in\mu_4}\bar\omega\,\rho'(\omega z,z') .
+\]
+Since $\Re D_c(\omega z,z')=\frac12\bigl(\omega D_c(z,z')+\bar\omega\,\overline{D_c(z,z')}\bigr)$, we have
+\[
+\tau_c+\rho_c=\frac14\Bigl(\sum_{\omega\in\mu_4}1\Bigr)D_c+\frac14\Bigl(\sum_{\omega\in\mu_4}\bar\omega^2\Bigr)\overline{D_c}=D_c ,
+\]
+because $\sum_{\omega\in\mu_4}\bar\omega^2=1-1+1-1=0$. This is (i). For each $\omega$ the map $z\mapsto\omega z$ preserves the uniform probability of $G$. Hence $\E_{z,z'}|\tau_c|\le\frac12\cdot4\cdot\frac2\eta=\frac4\eta$, which is (ii). In the same way
+\[
+\E_{z,z'}[\rho'(\omega z,z')A(z)B(z')]=\E_{z,z'}[\rho'(z,z')A(\bar\omega z)B(z')],
+\]
+and the function $z\mapsto A(\bar\omega z)$ has the same norm in $L_2(G)$ as $A$, so \eqref{eq:rhoprime} gives (iii) with the constant $\frac12\cdot4\cdot\frac\eta4=\frac\eta2$. Finally, (iv) is clear from the formulas.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+We change each $\vphi_n$ on a null set so that $|\vphi_n(s)|\le1$ for \emph{every} $s\in T_0$; the hypotheses are not affected. Fix $a\in\C^N$, choose numbers $\theta_n$ with $|\theta_n|=1$ and $\theta_na_n=|a_n|$, and put $\Psi=\sum_ka_k\,\xi_k\otimes\psi^1_k\otimes\psi^2_k$.
+
+\emph{Choice of parameters.} Let $\kappa_1>\alpha_1$ and $\kappa_2>\alpha_2$. For $j=1,2$ let $(h^j_z)_{z\in G}\subset L_1(T_j,m_j)$ be the family given by Lemma~\ref{lem:diag} for the system $(\psi^j_n)_n$ and $\kappa_j$, and put $H^j_k(z)=\langle h^j_z,\psi^j_k\rangle$ and $\beta^j_{nk}=\E_z[z_nH^j_k(z)]$. Then
+\begin{equation}\label{eq:Hbeta}
+|H^j_k(z)|\le\kappa_jC_j\quad\text{for all }z\in G,\qquad\beta^j_{kk}=1 .
+\end{equation}
+In particular $\kappa_jC_j\ge|\beta^j_{kk}|=1$. Moreover $C_0\ge\|\vphi_k\|_1\|\xi_k\|_\infty\ge\langle\vphi_k,\xi_k\rangle=1$. Therefore $\eta=(\kappa_1\kappa_2C_0C_1C_2)^{-1}$ is in $(0,1]$.
+
+\emph{The function $\Gamma$.} For $s\in T_0$ let $c(s)=(\theta_n\vphi_n(s))_{n\le N}$. Then $|c_n(s)|\le1$, and Lemma~\ref{lem:riesz} with this $\eta$ gives functions $\tau_{c(s)}$ and $\rho_{c(s)}$. Define
+\[
+\Gamma(s,t_1,t_2)=\E_{z,z'}\bigl[\tau_{c(s)}(z,z')\,h^1_z(t_1)\,h^2_{z'}(t_2)\bigr]\qquad(s\in T_0,\ t_1\in T_1,\ t_2\in T_2).
+\]
+By Lemma~\ref{lem:riesz}(iv), for each of the finitely many pairs $(z,z')$ the function $s\mapsto\tau_{c(s)}(z,z')$ is bounded and measurable. So $\Gamma$ is a finite sum of products of a bounded measurable function of $s$, an integrable function of $t_1$ and an integrable function of $t_2$. By Tonelli's theorem and Lemma~\ref{lem:riesz}(ii),
+\begin{equation}\label{eq:Gammanorm}
+\|\Gamma\|_{L_1(T_0\times T_1\times T_2)}\le\int_{T_0}\E_{z,z'}\bigl[|\tau_{c(s)}(z,z')|\,\|h^1_z\|_1\|h^2_{z'}\|_1\bigr]\,dm_0(s)\le\frac{4\kappa_1\kappa_2}\eta .
+\end{equation}
+
+\emph{Pairing with $\Psi$.} By Fubini's theorem,
+\[
+\int\Gamma\,\Psi=\sum_ka_k\int_{T_0}\xi_k(s)\,\E_{z,z'}\bigl[\tau_{c(s)}(z,z')H^1_k(z)H^2_k(z')\bigr]\,dm_0(s),
+\]
+and here $\tau_{c(s)}=D_{c(s)}-\rho_{c(s)}$ by Lemma~\ref{lem:riesz}(i). For the first part, the average over $G\times G$ factorises:
+\[
+\E_{z,z'}\bigl[D_{c(s)}(z,z')H^1_k(z)H^2_k(z')\bigr]=\sum_n\theta_n\vphi_n(s)\,\beta^1_{nk}\beta^2_{nk} .
+\]
+We multiply by $\xi_k(s)$, integrate, and use $\langle\vphi_n,\xi_k\rangle=\delta_{nk}$ and $\beta^j_{kk}=1$. The result is
+\[
+\sum_n\theta_n\beta^1_{nk}\beta^2_{nk}\langle\vphi_n,\xi_k\rangle=\theta_k .
+\]
+This is the point where the first factor is needed: the RS property controls $\beta^j_{nk}$ only for $n=k$, and the terms with $n\ne k$ disappear because $\langle\vphi_n,\xi_k\rangle=0$. For the second part, put
+\[
+e_k=\int_{T_0}\xi_k(s)\,\E_{z,z'}\bigl[\rho_{c(s)}(z,z')H^1_k(z)H^2_k(z')\bigr]\,dm_0(s) .
+\]
+By Lemma~\ref{lem:riesz}(iii) and \eqref{eq:Hbeta}, $|e_k|\le C_0\cdot\frac\eta2\cdot\kappa_1C_1\cdot\kappa_2C_2=\frac12$. Altogether
+\[
+\int\Gamma\,\Psi=\sum_ka_k(\theta_k-e_k)=\sum_k|a_k|-\sum_ka_ke_k ,
+\]
+and with \eqref{eq:Gammanorm} we obtain
+\[
+\frac12\sum_k|a_k|\le\Bigl|\int\Gamma\,\Psi\Bigr|\le\|\Gamma\|_1\|\Psi\|_\infty\le\frac{4\kappa_1\kappa_2}\eta\|\Psi\|_\infty=4\kappa_1^2\kappa_2^2\,C_0C_1C_2\,\|\Psi\|_\infty .
+\]
+Hence $\sum|a_k|\le8\kappa_1^2\kappa_2^2C_0C_1C_2\|\Psi\|_\infty$ for all $\kappa_1>\alpha_1$ and $\kappa_2>\alpha_2$. Letting $\kappa_1\to\alpha_1$ and $\kappa_2\to\alpha_2$ proves the theorem.
+\end{proof}
+
+This also proves Theorem~\ref{thm:three}: take $T_j=T$, $C_j=C$, $\xi_n=\psi^1_n=\psi^2_n=\psi_n$ and $\alpha_1=\alpha_2=\alpha$.
+
+\begin{remark}\label{rem:leak}
+With two factors the same construction gives less. Let $(h_z)$, $H_k$ and $\beta_{nk}$ belong to one RS system $(\psi_n)$, use the constant vector $c=(\theta_n)_n$ in Lemma~\ref{lem:riesz}, and put $\Gamma_2(t_1,t_2)=\E_{z,z'}[\tau_c(z,z')h_z(t_1)h_{z'}(t_2)]$. Then $\int\Gamma_2\,(\psi_k\otimes\psi_k)=\theta_k+\sum_{n\ne k}\theta_n\beta_{nk}^2-e_k$, where $e_k$ is small if $\eta$ is small, and the RS property does not control the sum over $n\ne k$. By Theorem~\ref{thm:two} this is not only a weakness of the method.
+\end{remark}
+
+\section{\texorpdfstring{Proof of Corollaries~\ref{cor:equiv} and~\ref{cor:fourthree}, and pointwise suprema}{Proof of Corollaries 2 and 3, and pointwise suprema}}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:equiv}]
+Let $\|\psi_n\|_\infty\le C$, $\|\vphi_n\|_\infty\le B$ and $\langle\vphi_n,\psi_k\rangle=\delta_{nk}$ for all $n,k$. An orthonormal system with $\|\psi_n\|_\infty\le M$ is the case $\vphi_n=\bar\psi_n$, $B=C=M$.
+
+(i)$\Rightarrow$(ii). Let $(\psi_n)$ be RS with constant $\alpha$, and let $F$ be a finite set of indices. The functions $\vphi_n/B$ and $B\psi_n$, $n\in F$, satisfy hypotheses (1) and (2) of Theorem~\ref{thm:three}, $\|B\psi_n\|_\infty\le BC$, and $(B\psi_n)_{n\in F}$ is RS with constant $\alpha/B$. Hence
+\[
+\sum_{n\in F}|a_n|\le8\Bigl(\frac\alpha B\Bigr)^4(BC)^3\,\Bigl\|\sum_{n\in F}a_nB^3\psi_n^{\otimes3}\Bigr\|_\infty=8\alpha^4B^2C^3\,\Bigl\|\sum_{n\in F}a_n\psi_n^{\otimes3}\Bigr\|_\infty .
+\]
+In the orthonormal case the constant is $8\alpha^4M^5$.
+
+(ii)$\Rightarrow$(iii). This is \cite[Remark~1.17]{Pi17}. Suppose that $(\psi_n)$ is $\otimes^k$-Sidon with constant $K$ for some $k\ge1$. For a finitely supported family $(a_n)$ and almost every $t\in T$,
+\[
+\sum|a_n\psi_n(t)|\le K\,\Bigl\|\sum a_n\psi_n(t)\,\psi_n^{\otimes k}\Bigr\|_{L_\infty(T^k)}\le K\,\Bigl\|\sum a_n\psi_n^{\otimes(k+1)}\Bigr\|_{L_\infty(T^{k+1})} .
+\]
+We integrate over $t$ and use $1=\langle\vphi_n,\psi_n\rangle\le B\|\psi_n\|_1$. It follows that $(\psi_n)$ is $\otimes^{k+1}$-Sidon with constant $BK$. Induction on $k$, starting from $k=3$, gives (iii).
+
+(iii)$\Rightarrow$(iv) is trivial.
+
+(iv)$\Rightarrow$(i). If $(\psi_n^{\otimes k})$ is Sidon, then it is RS, as noted in Section~\ref{subsec:defs}. That $(\psi_n)$ is then RS was proved by Bourgain and Lewko for orthonormal systems, with a version of Slepian's lemma \cite[Theorem~1.4 and Proposition~7.1]{BL17}, and by Pisier for all uniformly bounded systems, with an inequality of Chevet \cite[Remark~2.6]{Pi17}. Pisier uses Gaussian variables in place of signs; by \cite[Section~2]{Pi17} the two versions of the RS property are equivalent for uniformly bounded systems.
+\end{proof}
+
+Corollary~\ref{cor:fourthree} is the implication (iv)$\Rightarrow$(ii) of Corollary~\ref{cor:equiv}.
+
+\begin{remark}[Suprema over all points]\label{rem:sup}
+Bourgain and Lewko define the Sidon and RS properties with the supremum over all points of the space. Theorem~\ref{thm:three} holds in that form with the same constant. Let $\psi_1,\dots,\psi_N$ be measurable functions that are defined everywhere on $T$ and satisfy $|\psi_n|\le C$ everywhere, let $\vphi_1,\dots,\vphi_N$ satisfy (1) and (2) of Theorem~\ref{thm:three}, and suppose that $\sum|a_n|\le\alpha\,\E_\eps\sup_{t\in T}|\sum\eps_na_n\psi_n(t)|$ for all $a\in\C^N$. Let $0<\delta<1/\alpha$. The vectors $(\psi_n(t))_{n\le N}$, $t\in T$, form a bounded subset of $\C^N$. So there is a finite set $T_\delta\subset T$ such that for every $t\in T$ there is $t'\in T_\delta$ with $\max_n|\psi_n(t)-\psi_n(t')|\le\delta$. Then
+\[
+\sup_{t\in T}\Bigl|\sum\eps_na_n\psi_n(t)\Bigr|\le\max_{t\in T_\delta}\Bigl|\sum\eps_na_n\psi_n(t)\Bigr|+\delta\sum|a_n| ,
+\]
+and therefore the restrictions of $\psi_1,\dots,\psi_N$ to $T_\delta$, equipped with the uniform probability, are RS with constant $\alpha/(1-\alpha\delta)$. We apply Theorem~\ref{thm:mixed} with $T_0=T$, $\xi_n=\psi_n$ and $T_1=T_2=T_\delta$, where $\psi^1_n=\psi^2_n$ is the restriction of $\psi_n$ to $T_\delta$. This gives
+\[
+\sum|a_k|\le\frac{8\alpha^4C^3}{(1-\alpha\delta)^4}\,\sup_{t_1,t_2,t_3\in T}\Bigl|\sum a_k\psi_k(t_1)\psi_k(t_2)\psi_k(t_3)\Bigr| ,
+\]
+and we let $\delta\to0$. For orthonormal systems with $|\psi_n|\le M$ everywhere, the normalisation used in the proof of Corollary~\ref{cor:equiv} again gives the constant $8\alpha^4M^5$.
+
+For the systems of Theorem~\ref{thm:two} the two suprema are equal, since all points of $X_L$ have positive mass and a finite linear combination of members of $\psi^{(\infty)}$ depends on finitely many coordinates only. So with the definitions of \cite{BL17} the answers for three and for two factors are the same.
+\end{remark}
+
+\section{\texorpdfstring{Two factors: proof of Theorem~\ref{thm:two}}{Two factors: proof of Theorem 5}}\label{sec:two}
+
+Fix $L\ge1$ and $N=2^L-1$, and let $Y=\Z_2^L$ with the uniform probability. We index $n\in\{1,\dots,N\}$ by the non-zero elements of $\Z_2^L$ and let $w_n(y)=(-1)^{n\cdot y}$ be the non-trivial characters of $Y$. Thus $w_n(y+y')=w_n(y)w_n(y')$ and $\E_yw_n=0$, and for $n\ne k$ the product $w_nw_k$ is again a non-trivial character. For $x\in\{-1,1\}^N$ put $S_x(y)=\sum_{n=1}^Nx_nw_n(y)$, and let
+\[
+t=\sqrt{2N\log(4N+4)},\qquad U=\Bigl\{x\in\{-1,1\}^N:\ \max_{y\in Y}|S_x(y)|\le t\Bigr\},\qquad p=2^{-N}|U| .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+\emph{Step 1: $p\ge\frac12$.} Let $x$ be uniformly distributed on $\{-1,1\}^N$. For fixed $y$ the numbers $x_nw_n(y)$ are independent uniform signs, so Hoeffding's inequality \cite{Ho63} gives $\P(|S_x(y)|>t)\le2e^{-t^2/(2N)}=\frac2{4N+4}$. Summing over the $N+1$ points $y\in Y$ we get $\P(x\notin U)\le\frac12$.
+
+\emph{Step 2: symmetries of $U$.} We have $S_{-x}=-S_x$. For $z\in Y$ put $x\cdot w(z)=(x_nw_n(z))_n$; then $S_{x\cdot w(z)}(y)=S_x(y+z)$. Hence the maps $x\mapsto-x$ and $x\mapsto x\cdot w(z)$ are bijections of $U$ onto itself.
+
+\emph{Step 3: the system, and \textup{(a)}.} Let $X_L=U\times Y$ with the uniform probability, and let
+\[
+u_n(x,y)=x_n,\qquad v_n(x,y)=w_n(y)\qquad(1\le n\le N).
+\]
+These functions take values in $\{-1,1\}$. We claim that $u_1,\dots,u_N,v_1,\dots,v_N$ are orthonormal and have mean zero. By Step~2, $\E_{x\in U}[x_n]=0$, so $u_n$ has mean zero; so has $v_n$. Next, $\int v_nv_k=\E_y[w_nw_k]=\delta_{nk}$ and $\int u_nv_k=\E_{x\in U}[x_n]\,\E_y[w_k]=0$. Finally, for $n\ne k$ choose $z\in Y$ with $w_n(z)w_k(z)=-1$. The bijection $x\mapsto x\cdot w(z)$ of $U$ changes the sign of $x_nx_k$, so $\int u_nu_k=\E_{x\in U}[x_nx_k]=0$. This proves the claim. Now let
+\[
+f_n=\frac{u_n+v_n}{\sqrt2},\qquad g_n=\frac{u_n-v_n}{\sqrt2}\qquad(1\le n\le N),
+\]
+and let $\psi^{(L)}=(f_1,\dots,f_N,g_1,\dots,g_N)$. For each $n$ the pair $(f_n,g_n)$ arises from $(u_n,v_n)$ by an orthogonal transformation. So $\psi^{(L)}$ is a real orthonormal system of functions with mean zero, and $|f_n|,|g_n|\le\sqrt2$ everywhere.
+
+\emph{Step 4: \textup{(b)}.} Let $a,b\in\R^N$, let $\eps,\eps'$ be independent and uniformly distributed on $\{-1,1\}^N$, and put
+\[
+F=\sum_n(\eps_na_nf_n+\eps'_nb_ng_n)=\frac1{\sqrt2}\bigl(A(x)+B(y)\bigr),\qquad A(x)=\sum_nA_nx_n,\quad B(y)=\sum_nB_nw_n(y),
+\]
+where $A_n=\eps_na_n+\eps'_nb_n$ and $B_n=\eps_na_n-\eps'_nb_n$. The variables $x\in U$ and $y\in Y$ range independently of each other, and all points of $X_L$ have positive mass. Hence
+\[
+\|F\|_\infty\ \ge\ \max F=\frac1{\sqrt2}\Bigl(\max_{x\in U}A(x)+\max_{y\in Y}B(y)\Bigr)\ \ge\ \frac1{\sqrt2}\max_{x\in U}A(x),
+\]
+because $B$ has mean zero on $Y$. Also $\max_UA\ge0$, because $A$ has mean zero on $U$ by Step~2. Put $\delta_n=\eps_n\eps'_n$. Then $\eps$ and $\delta$ are independent and uniformly distributed on $\{-1,1\}^N$, and $A_n=\eps_n(a_n+\delta_nb_n)$. Let $\sigma_n=1$ if $a_n+\delta_nb_n\ge0$ and $\sigma_n=-1$ otherwise, and let $x^*_n=\eps_n\sigma_n$. Then $A(x^*)=\sum_n|a_n+\delta_nb_n|$, and therefore
+\[
+\|F\|_\infty\ \ge\ \frac1{\sqrt2}\,\one[x^*\in U]\,\sum_n|a_n+\delta_nb_n| .
+\]
+Here $\sigma$ depends only on $\delta$. So, conditionally on $\delta$, the vector $x^*$ is uniformly distributed on $\{-1,1\}^N$, and the conditional probability of $x^*\in U$ is $p$. Taking expectations we obtain
+\begin{align*}
+\E\|F\|_\infty&\ge\frac p{\sqrt2}\,\E_\delta\sum_n|a_n+\delta_nb_n|=\frac p{\sqrt2}\sum_n\frac{|a_n+b_n|+|a_n-b_n|}2\\
+&=\frac p{\sqrt2}\sum_n\max(|a_n|,|b_n|)\ \ge\ \frac p{2\sqrt2}\sum_n(|a_n|+|b_n|) .
+\end{align*}
+Since $p\ge\frac12$, the system $\psi^{(L)}$ is RS with constant $4\sqrt2$ for real coefficients. By \eqref{eq:realcomplex} it is RS with constant $8\sqrt2$ for complex coefficients.
+
+\emph{Step 5: \textup{(c)}.} For $s=(x,y)$ and $s'=(x',y')$ in $X_L$ we have
+\[
+f_n(s)f_n(s')-g_n(s)g_n(s')=u_n(s)v_n(s')+v_n(s)u_n(s')=x_nw_n(y')+w_n(y)x'_n .
+\]
+Give each $f_n$ the coefficient $\frac1{2N}$ and each $g_n$ the coefficient $-\frac1{2N}$. The sum of the absolute values of these $2N$ coefficients is $1$, and
+\[
+\frac1{2N}\sum_{n=1}^N\bigl(f_n(s)f_n(s')-g_n(s)g_n(s')\bigr)=\frac1{2N}\bigl(S_x(y')+S_{x'}(y)\bigr).
+\]
+Since $x,x'\in U$, the right-hand side is at most $t/N$ in absolute value, for all $s,s'\in X_L$. So the $\otimes^2$-Sidon constant $K$ of $\psi^{(L)}$ satisfies $1\le Kt/N$, that is, $K\ge N/t=\sqrt{N/(2\log(4N+4))}$.
+
+\emph{Step 6: one infinite system.} Let $X=\prod_{L\ge1}X_L$ with the product probability, and let $\psi^{(\infty)}$ consist of the functions of $\psi^{(L)}$ composed with the $L$-th coordinate projection, for $L=1,2,\dots$. These functions are real, bounded by $\sqrt2$ and of mean zero, and functions from different blocks depend on independent coordinates. So $\psi^{(\infty)}$ is orthonormal.
+
+\emph{RS property.} Let $(c_i)$ be a finitely supported real family, and fix the signs. The signed sum is $\sum_LF_L$, where $F_L$ is a real function of mean zero of the $L$-th coordinate and only finitely many $F_L$ are non-zero. This is a function of finitely many coordinates, each of which ranges over a finite space whose points have positive mass. Therefore its essential supremum and infimum are a maximum and a minimum, and since the coordinates can be chosen independently, $\max\sum F_L=\sum\max F_L$ and $\min\sum F_L=\sum\min F_L$. As $F_L$ has mean zero, $\max F_L\ge0\ge\min F_L$. Hence
+\[
+\Bigl\|\sum_LF_L\Bigr\|_\infty\ge\frac12\Bigl(\max\sum_LF_L-\min\sum_LF_L\Bigr)=\frac12\sum_L(\max F_L-\min F_L)\ge\frac12\sum_L\|F_L\|_\infty .
+\]
+Averaging over the signs and applying Step~4 to each block, we see that $\psi^{(\infty)}$ is RS with constant $8\sqrt2$ for real coefficients, and by \eqref{eq:realcomplex} with constant $16\sqrt2$ for complex coefficients.
+
+\emph{The two-fold tensor.} If the coefficients are supported on the $L$-th block, then the corresponding combination of the functions $\psi\otimes\psi$, $\psi\in\psi^{(\infty)}$, depends only on the two $L$-th coordinates, and its norm is the one computed on $X_L\times X_L$. By (c) the $\otimes^2$-Sidon constant of $\psi^{(\infty)}$ is at least $\sqrt{N/(2\log(4N+4))}$ with $N=2^L-1$, for every $L$. So $\psi^{(\infty)}$ is not $\otimes^2$-Sidon.
+\end{proof}
+
+For $L=1,2,3$ the assertions about $\psi^{(L)}$ were also checked exactly, in integer arithmetic.
+
+\begin{remark}[The bound in (c)]\label{rem:order}
+If $\psi_1,\dots,\psi_n$ is any orthonormal system of bounded functions on $T$, then the functions $\psi_i\otimes\psi_i$ are orthonormal in $L_2(T\times T)$. Hence $\sum|a_i|\le\sqrt n\,(\sum|a_i|^2)^{1/2}=\sqrt n\,\|\sum a_i\,\psi_i\otimes\psi_i\|_2\le\sqrt n\,\|\sum a_i\,\psi_i\otimes\psi_i\|_\infty$. So the $\otimes^2$-Sidon constant of an orthonormal system of $2N$ functions is at most $\sqrt{2N}$, and the bound in (c) is optimal up to a factor of order $\sqrt{\log N}$.
+
+In accordance with Theorem~\ref{thm:three}, the three-fold sum with the coefficients of Step~5 is not small: it equals $\sqrt2$ at $(s,s,s)$ for every $s=(x,0)$, since $f_n(s)^3-g_n(s)^3=2^{-3/2}\bigl((x_n+1)^3-(x_n-1)^3\bigr)=2^{3/2}$.
+\end{remark}
+
+\begin{remark}[The two halves of $\psi^{(L)}$]\label{rem:halves}
+The systems $(f_n)_{n\le N}$ and $(g_n)_{n\le N}$ are not Sidon with a constant independent of $L$. To see this, let $e_1,\dots,e_L$ be the standard basis of $\Z_2^L$ and put $a_n=\sum_{i=1}^Lw_n(e_i)$. Since $\sum_{n=1}^Nw_n(y)$ equals $N$ for $y=0$ and $-1$ for $y\ne0$, the sum $\sum_na_nw_n(y)=\sum_i\sum_nw_n(y+e_i)$ equals $N+1-L$ for $y\in\{e_1,\dots,e_L\}$ and $-L$ for all other $y$; it is at most $N+1$ in absolute value. For $x\in U$ we have $|\sum_na_nx_n|=|\sum_iS_x(e_i)|\le Lt$. Hence $\|\sum_na_nf_n\|_\infty\le(Lt+N+1)/\sqrt2$. On the other hand, if $n$ is uniformly distributed on $\Z_2^L$, then the signs $(-1)^{n\cdot e_i}$, $i\le L$, are independent and uniformly distributed, so by Khintchine's inequality the mean of $|\sum_i(-1)^{n\cdot e_i}|$ is at least $c\sqrt L$ with an absolute constant $c>0$. The element $n=0$, which does not occur in our system, contributes $L/(N+1)$ to this mean. Therefore $\sum_{n=1}^N|a_n|\ge c\sqrt L\,(N+1)-L$. Since $L/N\to0$ and $Lt/N\to0$, the Sidon constant of $(f_n)_{n\le N}$ is at least of order $\sqrt L$ as $L\to\infty$. The bijection $(x,y)\mapsto(-x,y)$ of $X_L$ transforms $g_n$ into $-f_n$, so $(g_n)_{n\le N}$ has the same constant.
+\end{remark}
+
+\section{\texorpdfstring{Proof of Corollary~\ref{cor:chain}, and questions of Pisier}{Proof of Corollary 6, and questions of Pisier}}\label{sec:chain}
+
+\begin{proof}[Proof of Corollary~\ref{cor:chain}]
+The first two implications are contained in the proof of (ii)$\Rightarrow$(iii) in Corollary~\ref{cor:equiv}, for $k=1$ and $k=2$, and the equivalences are Corollary~\ref{cor:equiv}. The property $\otimes^2$-Sidon does not imply Sidon: by \cite[Theorem~1]{Pi19} there is a uniformly bounded real orthonormal system that is subgaussian but not Sidon, and by \cite[Theorem~1.1]{Pi17} every uniformly bounded orthonormal system that is subgaussian is $\otimes^2$-Sidon. The property $\otimes^3$-Sidon does not imply $\otimes^2$-Sidon: the system $\psi^{(\infty)}$ of Theorem~\ref{thm:two} is RS, hence $\otimes^k$-Sidon for every $k\ge3$ by Corollary~\ref{cor:equiv}, but it is not $\otimes^2$-Sidon. The remaining assertions follow.
+\end{proof}
+
+The last assertion of Corollary~\ref{cor:chain} answers negatively the question in Remark~2.8 of the preprint version arXiv:1602.02430v6 of \cite{Pi17}: ``We do not know whether, in the situation of Theorem~2.7, $\otimes^4$-Sidon already implies $\otimes^2$-Sidon.'' This negative answer already follows from Eriksson's theorem.
+
+The published version of \cite{Pi17} does not contain that remark. Its Corollary~2.8 states that the union of two Sidon systems, in the setting of Corollary~\ref{cor:fourthree}, is $\otimes^4$-Sidon, and its Remark~2.9 asks whether such a union is already $\otimes^2$-Sidon. The sentence ``While we cannot decide this for $k=2$ or $k=3$'' in the introduction of \cite{Pi19} is also about unions of two (mutually orthogonal) Sidon systems, and not about RS systems. If two systems are Sidon with constant $K$, then their union is RS with constant $2K$, since averaging first over the signs attached to one of them shows that $\E_\eps\|\sum\eps_na_n\psi_n\|_\infty$ is at least $K^{-1}$ times the sum of $|a_n|$ over the other one. So for $k=3$ the answer is affirmative, by Eriksson's theorem for uniformly bounded orthonormal systems and by Corollary~\ref{cor:equiv} in the setting of Corollary~\ref{cor:fourthree}. For $k=2$ the question is not settled by Theorem~\ref{thm:two}: the system $\psi^{(\infty)}$ is the union of the family of all $f_n$ and that of all $g_n$, but by Remark~\ref{rem:halves} neither family is Sidon.
+
+\section{Credit and earlier work}\label{sec:credit}
+
+Both answers to the question of Bourgain and Lewko are due to Eriksson \cite{Er26}; see Section~\ref{subsec:eriksson}. We now relate our proof to earlier work of Pisier.
+
+The implication (i)$\Rightarrow$(ii) of Corollary~\ref{cor:equiv} is a short consequence of Remarks~1.13 and~2.5 of \cite{Pi17}. Let $(\gamma_n)$ be independent standard complex Gaussian variables on a probability space $(\Omega,\P)$. A sequence is said to be dominated by $(\gamma_n)$ if it has the form $(u(\gamma_n))$ for a bounded operator $u$ from $L_1(\Omega,\P)$ to $L_1$ of some probability space. Corollary~1.12 of \cite{Pi17} says that $(\psi^1_n\otimes\psi^2_n)$ is Sidon if $(\psi^1_n)$ and $(\psi^2_n)$ are uniformly bounded and have biorthogonal systems $(\vphi^1_n)$ and $(\vphi^2_n)$ that are dominated by $(\gamma_n)$. By Remark~2.5, $(\psi_n\otimes\psi_n)$ has such a biorthogonal system if $(\psi_n)$ is RS and has a uniformly bounded biorthogonal system. With $\psi^1_n=\psi^2_n=\psi_n\otimes\psi_n$ this gives Pisier's theorem on four factors. For three factors one takes $\psi^1_n=\psi_n\otimes\psi_n$ and $\psi^2_n=\psi_n$ and uses Remark~1.13: in Corollary~1.12 ``it suffices to have $(\psi^1_n)$ biorthogonal to $(\vphi^1_n)$ and to have $\int\vphi^2_n\psi^2_n=1$ for all $n$''.
+
+In detail, let $(\psi_n)$ and $(\vphi_n)$ be as in Theorem~\ref{thm:three}. The sequences $(\eps_n\gamma_n)$ and $(\gamma_n)$ have the same distribution, so the RS property for the coefficients $\gamma_na_n$ gives $\sum|a_n|\le c\,\alpha\,\E\|\sum\gamma_na_n\psi_n\|_\infty$ with $c=1/\E|\gamma_1|$. By the Hahn--Banach theorem, as in the proof of \cite[Proposition~2.3]{Pi17}, there is an operator $u\colon L_1(\Omega,\P)\to L_1(T,m)$ of norm at most $2c\alpha$ with $\langle u(\gamma_n),\psi_n\rangle=1$ for all $n$. Take $\vphi^1_n=\vphi_n\otimes u(\gamma_n)$ and $\vphi^2_n=u(\gamma_n)$. Then $(\vphi^1_n)$ is biorthogonal to $(\psi_n\otimes\psi_n)$, and it is dominated by $(\gamma_n)$ because $|\vphi_n|\le1$; this is the idea of Remark~2.5. So $(\psi_n\otimes\psi_n\otimes\psi_n)$ is Sidon, with a constant that depends only on $\alpha$ and $C$. In the same way, with two operators $u_1,u_2$, one obtains Theorem~\ref{thm:mixed} without explicit constants.
+
+The proof in Section~\ref{sec:three} is a self-contained and finite-dimensional version of this argument. Lemma~\ref{lem:diag} takes the place of the operator $u$, and Lemma~\ref{lem:riesz} takes the place of the decomposition theorem \cite[Theorem~1.10]{Pi17}, which is proved with the Mehler semigroup. Lemma~\ref{lem:riesz} is the analogue for $\mu_4^N$ of the decomposition by Riesz products on $\T^N\times\T^N$ in the proof of \cite[Lemma~14]{Pi19}.
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. It passed a hostile audit and two independent blind reconstructions by separate AI agents (December 2026). It has not been refereed by a human.
+
+\begin{thebibliography}{99}
+
+\bibitem[BL17]{BL17} J.~Bourgain and M.~Lewko, \emph{Sidonicity and variants of Kaczmarz's problem}, Ann. Inst. Fourier (Grenoble) \textbf{67} (2017), no.~3, 1321--1352; arXiv:1504.05290.
+
+\bibitem[Er26]{Er26} L.~Eriksson, \emph{Three Is the Sharp Tensor Threshold for Rademacher-Sidon Systems (Bourgain-Lewko Note p.~1349)}, AIRR working paper ARR-2026-7PS6KN0T34826TC6, version~1, 15 December 2026, not peer reviewed; \url{https://airr.science/papers/ARR-2026-7PS6KN0T34826TC6/}.
+
+\bibitem[Ho63]{Ho63} W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem[Pi16]{Pi16} G.~Pisier, \emph{Subgaussian sequences in probability and Fourier analysis}, arXiv:1607.01053v3, December 2016.
+
+\bibitem[Pi17]{Pi17} G.~Pisier, \emph{On uniformly bounded orthonormal Sidon systems}, Math. Res. Lett. \textbf{24} (2017), no.~3, 893--932; arXiv:1602.02430.
+
+\bibitem[Pi19]{Pi19} G.~Pisier, \emph{A note on Sidon sets in bounded orthonormal systems}, J. Fourier Anal. Appl. \textbf{25} (2019), no.~3, 995--1007; arXiv:1704.02969.
+
+\bibitem[PiS]{PiS} G.~Pisier, slides of two talks: \emph{Sidon sets in bounded orthonormal systems}, Euler Mathematical Institute, June 2016; \emph{Sidon sets in uniformly bounded orthonormal systems}, conference ``Recent Advances in Functional Analysis'', October 2018, \url{https://www.math.kent.edu/~zvavitch/RAFA2018/info_about_talks_files/Pisier.pdf}.
+
+\end{thebibliography}
+
+\end{document}

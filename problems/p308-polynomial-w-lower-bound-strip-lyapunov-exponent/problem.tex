@@ -48,7 +48,7 @@
 "We settle here for the modest goal of establishing an explicit upper bound on the localization length for random $SO$ on a $W$-strip, assuming for simplicity that the site distribution of the potential has a bounded density. It is possible to adjust the argument to treat other (continuous) densities, but definitively the Bernoulli model is not captured (mainly due to the lack of a quantitative Wegner estimate in the Bernoulli-setting). Our estimate is roughly exponential in $W$ (while one could again conjecture that a powerlike behavior is the true answer)."
 \end{quote}
 
-\paragraph{Further quotation (AX3-003).} Location: \S{}1, "Comment" paragraph (l.140--150).
+\paragraph{Further quotation.} Source: J. Bourgain, "On random walks in large compact Lie groups", Lecture Notes in Math. 2169 (2017), 55--63, arXiv:1501.01597. Location: Section~1, "Comment" (p.~3 of the arXiv version).
 \begin{quote}
 "The issue here is how the localization length (or equivalently, the Lyapounov exponents in the transfer matrix approach) depend on $d$ when $d\to\infty$." [...] "In fact, the first explicit lower bound on Lyapounov exponents seems to appear in [\texttt{B}] (using different techniques based on Green's function analysis), with, roughly speaking exponential dependence on $d$ (while the true' behaviour is believed to be rather of the form $d^{-C}$)."
 \end{quote}
@@ -67,9 +67,9 @@ Polynomial-in-W lower bound for Lyapunov exponents of the Anderson model on a st
 The catalog's one-line summary of the same question is: Polynomial-in-W lower bound for Lyapunov exponents of the Anderson model on a strip.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
-Pointer in the status table: Binder-Goldstein-Voda arXiv:1408.0538.
+Pointer in the status table: Shmalo-Sodin, Zenodo 25156700 (announcement, Gaussian case, no public proof); Binder-Goldstein-Voda arXiv:1408.0538.
 
 \paragraph{Evidence}
 \begin{itemize}
@@ -77,9 +77,12 @@ Pointer in the status table: Binder-Goldstein-Voda arXiv:1408.0538.
 \item Binder-Goldstein-Voda arXiv:1408.0538 bound the sum of the non-negative exponents, not the smallest one.
 \item Localization-length results for random band matrices (P309) do not cover the strip Anderson model at fixed disorder.
 \item The Bernoulli case has no explicit bound.
+\item\sloppy Added on 22~December 2026, announcement for Gaussian potentials: Y.~Shmalo, S.~Sodin, "An inverse-width lower bound for the least Lyapunov exponent of the Gaussian Anderson strip", Zenodo, doi:10.5281/zenodo.25156700 (13~December 2026). The file has restricted access, and we found no arXiv version, so only the abstract can be read (checked on 22~December 2026): "For the Anderson model on a strip of width W with independent Gaussian site potentials, we give a lower bound c/W for the smallest nonnegative Lyapunov exponent. The constant is uniform in the energy and depends only on the variance and the fixed nonzero transverse hopping." The proof cannot be checked, so the status is unchanged. If it is correct, it settles the Gaussian case.
+\item\sloppy Added on 22~December 2026, small coupling: H.~Schulz-Baldes, "Perturbation theory for Lyapunov exponents of an Anderson model on a strip", Geom. Funct. Anal. 14 (2004), 1089--1117, arXiv:math-ph/0405018 (refereed), Theorem 1(i): for a strip of width \(L\), coupling \(\lambda\) and all energies in the free spectrum that are not exceptional, \(\gamma_L\ge\lambda^2/(8L)+O(\lambda^3)\). The error is not uniform in \(L\), so this gives no bound at fixed coupling.
+\item\sloppy Added on 22~December 2026, a neighbouring model: R.~Drogin, "Quantitative Furstenberg theory for large random matrices", arXiv:2608.22543 (August 2026, unrefereed), Theorem 1.2: for the block Anderson model, whose potential blocks are full GOE matrices, all gaps between consecutive exponents are at least \(c(E)/W\). So the smallest non-negative exponent is at least \(c(E)/(2W)\) there. The strip model of the question has diagonal blocks.
 \end{itemize}
 \paragraph{Most recent source confirming openness}
-none states it explicitly. The newest relevant result found (BGV 2014) concerns sums only.
+none states it explicitly for general densities. I.~Binder, M.~Goldstein, M.~Voda, arXiv:1408.0538 (2014), Introduction: "The best known lower bound for \(\gamma_W^E\), due to Bourgain [...] is \(\exp(-CW(\log W)^4)\); however, it is expected that it should be of the order of \(W^{-1}\)."
 
 \section{Our progress}
 No progress yet.

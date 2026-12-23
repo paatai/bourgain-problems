@@ -1,0 +1,24 @@
+e=min(1/2,1/i)         C=  70 K=     10: all conditions hold for i >= 2 
+e=min(1/2,1/i)         C=  70 K=  10000: all conditions hold for i >= 2 
+e=min(1/2,1/i)         C= 100 K=     10: all conditions hold for i >= 2 
+e=min(1/2,1/i)         C= 100 K=  10000: all conditions hold for i >= 2 
+e=min(1/2,0.6/i)       C=  70 K=     10: all conditions hold for i >= 2 
+e=min(1/2,0.6/i)       C=  70 K=  10000: all conditions hold for i >= 2 
+e=min(1/2,0.6/i)       C= 100 K=     10: all conditions hold for i >= 2 
+e=min(1/2,0.6/i)       C= 100 K=  10000: all conditions hold for i >= 2 
+e=min(1/2,3/i)         C=  70 K=     10: all conditions hold for i >= 2 
+e=min(1/2,3/i)         C=  70 K=  10000: all conditions hold for i >= 2 
+e=min(1/2,3/i)         C= 100 K=     10: all conditions hold for i >= 2 
+e=min(1/2,3/i)         C= 100 K=  10000: all conditions hold for i >= 2 
+e=1/((i+1)log(i+2))    C=  70 K=     10: all conditions hold for i >= 2 
+e=1/((i+1)log(i+2))    C=  70 K=  10000: all conditions hold for i >= 2 
+e=1/((i+1)log(i+2))    C= 100 K=     10: all conditions hold for i >= 2 
+e=1/((i+1)log(i+2))    C= 100 K=  10000: all conditions hold for i >= 2 
+e=random O(1/i)        C=  70 K=     10: all conditions hold for i >= 2 
+e=random O(1/i)        C=  70 K=  10000: all conditions hold for i >= 2 
+e=random O(1/i)        C= 100 K=     10: all conditions hold for i >= 2 
+e=random O(1/i)        C= 100 K=  10000: all conditions hold for i >= 2 
+with C=40 (too small), last failure: {}
+recounted: sum of R over all steps up to i=10^3,10^4,10^5,2*10^5: [np.float64(23.2), np.float64(51.3), np.float64(111.5), np.float64(140.7)]; sum of R over the original large steps: 1.8469; max i e_i up to the same i: [np.float64(68.7), np.float64(344.5), np.float64(1615.7), np.float64(2586.5)]
+recounted, C=70, K=10^4: all conditions hold for i >= 3
+j_i=i^4, eps_j=2^-j otherwise, e_i=min(1/2,1/i): size condition holds from i = 19 , spacing condition from i = 37

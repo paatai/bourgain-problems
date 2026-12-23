@@ -1,0 +1,8 @@
+L7  min of the exact formula for Delta v: -0.0025 (bound -k^2 = -0.0025); max 7.81e+03; |finite difference - formula| d^2/(n+1): median 2.2e-07, 99% quantile 1.7e-03, max 3.2e-02 (119941 points)
+L8  max n/(1+nu)             {'uniform': 0.0792, 'cluster': 0.0792, 'geom': 0.0792, 'power': 0.0792, 'outer': 0.0382}
+L9  max int|grad v|/(1+N)    {'uniform': 2.5519, 'cluster': 5.1347, 'geom': 4.4937, 'power': 5.3185, 'outer': 1.5206}
+L12 max N/(1+|Z cap D_11|)   {'uniform': 0.0891, 'cluster': 0.1037, 'geom': 0.1011, 'power': 0.1037, 'outer': 0.0916}
+
+real	1m11.933s
+user	0m41.087s
+sys	0m0.458s

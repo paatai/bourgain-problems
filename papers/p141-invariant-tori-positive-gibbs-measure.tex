@@ -1,0 +1,714 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Infinite-dimensional invariant tori filling a set of positive Gibbs measure for nonlinear Schr\"odinger equations with a smoothed nonlinearity},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\makeatletter\@beginparpenalty=10000 \makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bm}{\mathbf{m}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fe}{\mathfrak{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\st}[1]{|#1|_*}
+\newcommand{\nuq}{^{(\nu)}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Invariant tori and positive Gibbs measure]{Infinite-dimensional invariant tori filling a set of\\ positive Gibbs measure for nonlinear Schr\"odinger\\ equations with a smoothed nonlinearity}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 37K55; Secondary 35Q55, 37L40, 35B15}
+\keywords{Nonlinear Schr\"odinger equation, Gibbs measure, ergodicity, KAM theory, infinite-dimensional invariant tori, almost periodic solutions}
+
+\begin{abstract}
+Bourgain (1998) suggested that for the equation $iu_t+Au+V*[(\partial H/\partial\overline u)(u*V)]=0$ on a torus, with a typical Fourier multiplier $A$, $A_n\sim|n|^2$, and with $\widehat V(n)\ne0$ decaying very rapidly, infinite-dimensional invariant tori fill a part of phase space of positive Gibbs measure, so that ergodicity fails. We prove a theorem of this kind on $\T^d$ for every $d\ge1$. The multiplier is $A_n=a_n+w_n\xi_n$ with $a_n\sim|n|^2$, with weights $0<w_n\le1$ that may decay like any power of $|n|$, and with independent $\xi_n$ that are uniformly distributed in $[0,1]$. The numbers $\widehat V(n)$ are real and $|\widehat V(n)|\le C\exp(-c(\log(2+|n|))^\gamma)$ for some $\gamma>2$. The function $H$ is a real polynomial that is bounded from below and has no terms of degree less than three. For almost every multiplier the tori fill a compact set of positive Gibbs measure. No smallness is assumed, but the set that we construct then lies in a region where finitely many modes are very small, and its measure is positive but extremely small. For weak coupling, and if $H\ge0$ also for low temperature, its measure is close to one, with probability close to one; this is a statement about typical data, which have low regularity. Non-ergodicity alone is trivial for $d=1$, because of the momentum, and for $d\le3$ and $H=Q(|u|^2)$, because of a renormalized mass. For $d=1$ and $H=Q(|u|^2)$ we show that ergodicity fails also on the level sets of mass and momentum, for a set of levels of positive measure. The method is a KAM iteration, combined with a lemma on the measure of limits of canonical maps. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Bourgain's suggestion}\label{subsec:suggestion}
+The last part of Bourgain's article \cite{Bo98} is about invariant tori for equations of nonlinear Schr\"odinger type (NLS). On p.~19 he gives two examples for the linear part $A$ of such an equation. The first one is ``$A$ = Fourier multiplier with $A_n\sim|n|^2$ for $n\to\infty$'', formula (3.2) there. On p.~20 he writes about tori of infinite dimension:
+
+\begin{quote}\small
+One of the applications of the present work we believe is to produce new examples of NLS in which (inf.\ dimensional) invariant tori fill a part of phase space of positive Gibbs measure, hence failing ergodicity properties. Roughly, such examples may be produced considering an equation
+\begin{equation*}
+iu_t+Au+V*\Bigl[\Bigl(\frac{\partial H}{\partial\overline u}\Bigr)(u*V)\Bigr]=0\tag{3.9}
+\end{equation*}
+with $A$ a typical multiplier as in (3.2) and where $\widehat V(n)\ne0$ decays very rapidly.
+\end{quote}
+
+\noindent No proof is given there. In this paper we prove a theorem of this kind in every space dimension. We read ``typical'' as ``for almost every choice of the random numbers $\xi_n$ in the multiplier''; see assumption (A) below. Bourgain also uses random multipliers in \cite[Section~4]{Bo06}.
+
+\subsection{The equation and its Gibbs measure}\label{subsec:setting}
+Let $\T=\R/2\pi\Z$, let $d\ge1$, and let $dx$ be the normalized Lebesgue measure on $\T^d$. For $n\in\Z^d$ put $|n|=\max_i|n_i|$ and $\ang n=1+|n|$. We write $u=\sum_nu_ne^{in\cdot x}$ and $v_n=\widehat V(n)$, so $V*u$ has the Fourier coefficients $v_nu_n$. We make three assumptions.
+\begin{itemize}
+\item[(A)] $A$ is the Fourier multiplier with the symbol $\lambda_n=a_n+w_n\xi_n$, $n\in\Z^d$. Here $a_n\ge1$ and $w_n$ are fixed real numbers such that $C_a^{-1}\ang n^2\le a_n\le C_a\ang n^2$ and $C_a^{-1}\ang n^{-m}\le w_n\le1$ for some $C_a\ge1$ and $m\ge0$. The $\xi_n$ are independent random variables, uniformly distributed in $[0,1]$. Let $\PP$ be the law of $\xi=(\xi_n)$.
+\item[(V)] The numbers $v_n$ are real, and $|v_n|\le C_V\exp\bigl(-c_V(\log(2+|n|))^\gamma\bigr)$ for some $\gamma>2$ and $C_V,c_V>0$.
+\item[(H)] $H(z,\bar z)=\sum_{3\le j+l\le p}H_{jl}z^j\bar z^l$ is a real-valued polynomial on $\C$, and $H\ge-C_H$ for some $C_H\ge0$.
+\end{itemize}
+We study the equation
+\begin{equation}\label{eq:main}
+iu_t+Au+V*\bigl[(\partial_{\bar z}H)(V*u)\bigr]=0,\qquad x\in\T^d .
+\end{equation}
+In terms of the Fourier coefficients it is the system
+\begin{equation}\label{eq:modes}
+\dot u_n=i\lambda_nu_n+i\cN_n(u),\qquad \cN_n(u)=v_n\bigl[(\partial_{\bar z}H)(V*u)\bigr]^\wedge(n),\qquad n\in\Z^d .
+\end{equation}
+Since the $v_n$ are real, this is the Hamiltonian system $\dot u_n=i\,\partial\cH/\partial\overline{u_n}$ with
+\begin{equation}\label{eq:Ham}
+\cH(u)=\sum_n\lambda_n|u_n|^2+F(V*u),\qquad F(\phi)=\int_{\T^d}H(\phi,\overline\phi)\,dx .
+\end{equation}
+Let $d^2u_n$ be the Lebesgue measure on $\C$. The Gibbs measure of \eqref{eq:main} is
+\begin{equation}\label{eq:gibbs}
+\mu=Z^{-1}e^{-F(V*u)}g,\qquad g=\bigotimes_{n\in\Z^d}\frac{\lambda_n}{\pi}e^{-\lambda_n|u_n|^2}d^2u_n ,
+\end{equation}
+where $Z$ normalizes the total mass to one; formally $\mu=Z^{-1}e^{-\cH(u)}\prod_nd^2u_n$. We write $g_\lambda$ and $\mu_\lambda$ if we have to show the dependence on $\lambda=(\lambda_n)$.
+
+Fix $s<1-d/2$. Then $\int\|u\|_{H^s}^2\,dg=\sum_n\ang n^{2s}/\lambda_n<\infty$, so $g(H^s(\T^d))=1$. For $u\in H^s(\T^d)$ the function $V*u$ is smooth. So $0<e^{-F(V*u)}\le e^{C_H}$, and $\mu$ is a well-defined probability measure with the same null sets as $g$. On the other hand $\mu(H^{1-d/2}(\T^d))=0$. Thus typical data for the Gibbs measure are rough. This is also the regularity of the solutions that we construct: in this paper only $\widehat V$ decays fast, and $\widehat u$ does not.
+
+\smallskip
+\noindent\emph{On the assumptions.} No smallness is assumed. The functions $V$ and $H$ are fixed before $\xi$ is chosen, so the exceptional sets of $\xi$ below depend on them. The interesting case is $v_n\ne0$ for all $n$; if $v_n=0$, then $|u_n|^2$ is conserved. In (A) the numbers $\lambda_n$ and $\lambda_{-n}$ are independent; even multipliers are not covered.
+
+\smallskip
+\noindent\emph{Example.} Let $d=1$, $H=\frac12|z|^4$, $\lambda_n=1+n^2+\ang n^{-100}\xi_n$ and $v_n=e^{-|n|}$. Then \eqref{eq:main} is the cubic equation $iu_t+Au+V*(|V*u|^2\,V*u)=0$ on the circle, where $V$ is a Poisson kernel and $A$ is $1-\partial_x^2$ plus a random smoothing operator. Typical data for the Gibbs measure have the regularity of Brownian paths: they are in $H^s(\T)$ for $s<1/2$, but not in $H^{1/2}(\T)$.
+
+\subsection{Results}\label{subsec:results}
+Let $\T^{\Z^d}$ carry the product topology and the Haar probability measure. An \emph{infinite-dimensional Kronecker torus} of a flow $S_t$ on $H^s(\T^d)$ is a set $U(\T^{\Z^d})$, where $U\colon\T^{\Z^d}\to H^s(\T^d)$ is continuous and injective and
+\[
+S_tU(\theta)=U(\theta+t\Omega)\qquad(t\in\R,\ \theta\in\T^{\Z^d})
+\]
+for a vector $\Omega=(\Omega_n)_{n\in\Z^d}$ of real numbers that is \emph{rationally independent}: $\sum_nk_n\Omega_n\ne0$ for every integer vector $k\ne0$ with finite support. Such a set is compact and homeomorphic to $\T^{\Z^d}$, every orbit in it is dense in it, and $t\mapsto S_tU(\theta)$ is almost periodic with values in $H^s(\T^d)$. The name is taken from \cite[Definition~1.1]{BGR24}.
+
+\begin{theorem}\label{thm:main}
+Assume \textup{(A)}, \textup{(V)}, \textup{(H)} and let $s<1-d/2$.
+\begin{enumerate}
+\item[\textup{(a)}] For every $\xi$ equation \eqref{eq:main} has a unique global flow $S_t$ on $H^s(\T^d)$. It is continuous and preserves the Gibbs measure $\mu$.
+\item[\textup{(b)}] For $\PP$-almost every $\xi$ there is a compact $S_t$-invariant set $\cT\subset H^s(\T^d)$ with $\mu(\cT)>0$ which is a disjoint union of infinite-dimensional Kronecker tori.
+\item[\textup{(c)}] Let $0<\tau\le1$. Replace $V$ by $\tau V$ or, if $H\ge0$, replace $H(z,\bar z)$ by $\tau^{-2}H(\tau z,\tau\bar z)$, and let $\mu$ be the Gibbs measure of the new equation. For every $\eta\in(0,1)$ there is $\tau_0\in(0,1]$ such that for every $\tau\in(0,\tau_0]$ there is, with probability at least $1-\eta$, a set $\cT$ as in \textup{(b)} with $\mu(\cT)\ge1-\eta$.
+\item[\textup{(d)}] If $u(0)\in\cT$, then $\frac12|u_n(0)|^2\le|u_n(t)|^2\le2|u_n(0)|^2$ for all $n\in\Z^d$ and all $t\in\R$. In \textup{(c)} even $(1-\eta)|u_n(0)|^2\le|u_n(t)|^2\le(1+\eta)|u_n(0)|^2$.
+\item[\textup{(e)}] The normalized restriction of $\mu$ to $\cT$ is an average of the images of the Haar measure on the tori in $\cT$, and this is its ergodic decomposition. In particular $(S_t,\mu)$ is not ergodic.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Comments.} (1) In (b) no smallness is assumed. But the set $\cT$ that we construct there lies in a region where finitely many modes are very small: up to a factor close to one, $\lambda_n|u_n|^2$ is in $[\delta,2\delta]$ for all $|n|\le R_0$, with a very small $\delta$ and a very large $R_0$. So $\mu(\cT)$ is positive but extremely small. Only (c) is a statement about typical data.
+
+(2) In low dimensions the last sentence of (e) is trivial. If $d=1$, the momentum $\bp$ in \eqref{eq:massmom} is conserved for every $H$; it is finite almost everywhere and not constant. The same is true for the renormalized mass $\sum_n(|u_n|^2-\lambda_n^{-1})$ if $d\le3$ and $H=Q(|z|^2)$. No random multiplier is needed for this. So, as far as we see, the last sentence of (e) has content only for $d\ge4$ and, if $H$ is not a function of $|z|^2$, for $d=2,3$. In the other cases the content of Theorem~\ref{thm:main} is the existence of the tori, and one has to ask for ergodicity on the level sets of these quantities; compare \cite[Section~1]{OQ13}.
+
+(3) The second variant in (c) is the original equation at low temperature. If $u=\beta^{-1/2}\tilde u$ with $\beta>0$, the measure proportional to $e^{-\beta\cH(u)}\prod_nd^2u_n$ becomes the measure \eqref{eq:gibbs} for the polynomial $\beta H(\beta^{-1/2}z,\beta^{-1/2}\bar z)$, and $\tilde u$ solves \eqref{eq:main} with this polynomial. So $\tau^2=\beta^{-1}$ is the temperature, and (b) holds at every temperature.
+
+\smallskip
+For $d=1$ and $H=Q(|z|^2)$ we have two conserved quantities, the mass and the momentum,
+\begin{equation}\label{eq:massmom}
+\bm(u)=\sum_{n\in\Z}|u_n|^2,\qquad \bp(u)=\lim_{R\to\infty}\sum_{|n|\le R}n\Bigl(|u_n|^2-\frac1{\lambda_n}\Bigr).
+\end{equation}
+
+\begin{theorem}\label{thm:levels}
+Let $d=1$, assume \textup{(A)}, \textup{(V)}, \textup{(H)}, and let $H(z,\bar z)=Q(|z|^2)$ with a real polynomial $Q$. Then $\bm$ and $\bp$ exist and are finite $\mu$-almost everywhere, and they are invariant under $S_t$. Let $\varrho$ be the law of $(\bm,\bp)$ under $\mu$, and let $\mu=\int_{\R^2}\mu_b\,d\varrho(b)$ be the disintegration of $\mu$ along $(\bm,\bp)$. For $\varrho$-almost every $b$ the measure $\mu_b$ is invariant under $S_t$. Let $\cT$ be the set that is constructed in the proof of Theorem~\textup{\ref{thm:main}(b)}, for $\PP$-almost every $\xi$, or, for the new equation, in the proof of Theorem~\textup{\ref{thm:main}(c)}, with probability at least $1-\eta$. Then $\mu_b(\cT)<1$ for $\varrho$-almost every $b$, and the set of all $b$ with $\mu_b(\cT)>0$ has $\varrho$-measure at least $\mu(\cT)>0$. For $\varrho$-almost every $b$ in this set $\mu_b$ is not ergodic.
+\end{theorem}
+
+In (c) we have $\mu(\cT)\ge1-\eta$. Remark~\ref{rem:levels} contains the corresponding statements for the level sets of $\bp$ alone ($d=1$, every $H$) and of the renormalized mass ($d\le3$).
+
+\subsection{What was known}\label{subsec:known}
+\emph{Integrable equations.} For the defocusing cubic equation on $\T$, McKean and Vaninsky \cite{MV97} wrote the Gibbs measure in global action--angle variables; see \cite[Section~2]{Va97}. So there the invariant tori have full measure. Equation \eqref{eq:main} is not known to be integrable.
+
+\emph{Lattices.} In the theorem of Fr\"ohlich, Spencer and Wayne \cite{FSW86} on lattices of coupled oscillators the probability is on the random frequencies and not on the initial data, and the motions have finite total energy. P\"oschel's general theorems \cite[Theorems~A and~B]{Po90} give, for most frequencies, an invariant torus near one given sequence of actions, also for ``arbitrary couplings'' with a decay as in (V) \cite[Section~3]{Po90}. For one fixed typical sequence of actions this comes close to a torus of \eqref{eq:main}. These theorems do not treat the measure of the union of the tori; this is the step that we add. For identical rotators with nearest neighbour couplings, \cite[Section~4]{Po90} announces tori with localized actions, ``filling a set of positive measure''.
+
+Vittot and Bellissard \cite{VB85} treat localized motions of identical rotators; ``such invariant tori have zero probability with respect to the Gibbs measure'' \cite[p.~2]{VB85}. But on p.~6 they also report a theorem from the thesis of Vittot \cite{Vi85}: ``some nearly integrable hamiltonians with infinitely many degrees of freedom were shown to have invariant tori, the measure of which being positive'' with respect to a product of Gaussian laws in the actions $A_x$ and of uniform laws in the angles $\theta_x$. The example there is $\sum_xA_x^2/2+\sum_{x,y}E_{x,y}(A)\cos(\theta_x-\theta_y)$ with $|E_{x,y}|\le\alpha e^{-B(\log z)^a}$, $z=\max(x,y)$, $a>2$. We could not find a copy of this thesis. The preprint does not say whether all these Gaussian laws may be equal. If they may, the thesis contains a theorem on tori of positive Gibbs measure for an infinite system of rotators, with the same condition on the exponent as in (V). So for lattice systems the priority is unresolved. For later results with product measures on decaying frequencies or actions see \cite[Theorem~2.6]{CGP24} and \cite[Theorem~2.21]{BC26}; for couplings of long range see \cite[Theorem~1]{DFP26}.
+
+\emph{Almost periodic solutions of NLS.} For a nonlinear wave equation and for NLS on an interval with a typical potential, almost periodic solutions with infinitely many frequencies were constructed in \cite[Prop.~6.104]{Bo96} and \cite{Po02}. The nonlinearity in \cite{Po02} is $\Psi(f(|\Psi u|^2)\Psi u)$ with a smoothing convolution operator $\Psi$, so it has the form (3.9). The radii of the tori ``shrink to zero very rapidly'' \cite[Section~5]{Po02}. For the local NLS on $\T$ with suitable Fourier multipliers there are tori on which all $|u_n|^2$ are positive and of size $e^{-|n|^\alpha}$ with $0<\alpha\le1$ (\cite{Bo05}, \cite[Theorem~4.1]{Bo06}), $e^{-2(\log|n|)^a}$ with $a>2$ \cite[Theorem~1.1]{Co24}, and $|n|^{-M}$ with $M>4$ \cite[Theorem~1.2]{TL26}. See also \cite[Theorem~1]{BMP23} for solutions of Sobolev regularity that live mainly on sparse sets of modes, and \cite{BGR24,BP26} for NLS without external parameters. All these solutions lie in sets of Gibbs measure zero; for $d=1$ typical data have $|u_n|^2$ of size $|n|^{-2}$.
+
+\emph{Measures on the initial data.} Biasco, Corsi, Gentile and Procesi \cite[Theorem~2.3]{BCGP24} consider the quintic NLS on $\T$ with a convolution potential. They prove that for most potentials the initial data of almost periodic solutions have positive, and asymptotically full, product measure in a ball of Gevrey functions. Their proof also uses Fubini's theorem for the pair of the potential and the initial datum \cite[Section~6.2]{BCGP24}. The difference to Theorem~\ref{thm:main} is the set of data: Gevrey functions form a set of Gibbs measure zero. For the defocusing NLS on $\T$ and data distributed according to the Gibbs measure at inverse temperature $\beta$, Bambusi, Maiocchi and Turri \cite[Theorem~1.1]{BMT19} proved that with high probability each action $|u_n|^2$ is almost constant for times of order $\beta^{2+1/10}$. In Theorem~\ref{thm:main}(c),(d) the time is infinite, but the equation is a different one.
+
+\emph{What is new.} We found no theorem on invariant tori of positive Gibbs measure for equations of the type (3.9), or for another NLS that is not known to be integrable. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:levels} are new; this refers only to equations of the type (3.9). The method is mostly known: the iteration in Sections~\ref{sec:coord}--\ref{sec:survive} and the condition $\gamma>2$ are those of \cite{Po90}. Part (a) of Theorem~\ref{thm:main} is routine, since $V*u$ is smooth; for the local equation on $\T$ the Gibbs measure was constructed in \cite{LRS88}, and its invariance was proved in \cite{Bo94}. Specific to the present problem are the choice of the variables $y_n$ in Section~\ref{subsec:idea}, which makes Fubini's theorem applicable to the Gibbs measure, and Lemma~\ref{lem:measure}.
+
+\subsection{Idea of the proof}\label{subsec:idea}
+We work with the \emph{normalized actions} $y_n=\lambda_n|u_n|^2$. Under $g_\lambda$ they are independent with the law $e^{-y}dy$, whatever $\lambda$ is. So we can run a KAM iteration on the set of all pairs $(\lambda,y)$ with a fixed product measure. The small divisor conditions remove a set of pairs of small measure, and by Fubini's theorem most multipliers $\lambda$ then have a large set of good actions $y$. No regularity of the tori with respect to $y$ is needed.
+
+In step $\nu$ of the iteration only the modes $|n|\le R_\nu$ are coupled; the error is small because $\widehat V$ decays fast. The action $y_n$ varies in an interval $[c_n,C_n]$ of measure close to one, with $c_n$ of size $\ang n^{-d-1}$ and $C_n$ of size $\log(2+|n|)$. Such losses are harmless, since $\widehat V$ decays faster than every power. For Theorem~\ref{thm:main}(b), where nothing is small, the finitely many actions $y_n$ with $|n|\le R_0$ are taken very small; this makes the perturbation small in the first step. The condition $\gamma>2$ is used to count the small divisors, as in the example of ``arbitrary couplings'' in \cite[Section~3]{Po90}.
+
+One more step is needed. In infinite dimensions the statement ``for most $y$ there is a torus'' does not imply that the union of the tori has positive measure; in \cite[Remark~2.16]{BCGP24} this is the reason for stating the theorem in terms of initial data, not of actions. We use that the approximating canonical maps preserve the reference measure up to a factor close to one and converge uniformly on compact sets. By Lemma~\ref{lem:measure} the measure of a compact set cannot drop in such a limit.
+
+For Theorem~\ref{thm:levels} we show that for almost every level of mass and momentum the set $\cT$ does not have full measure in the level set. On $\cT$ we have $y_n\le2C_n$ for all $n$. This bound can be violated by a shift of three coordinates of $y$ that changes neither the mass nor the momentum.
+
+\subsection{What stays open}\label{subsec:open}
+(1) A fixed nonrandom multiplier, for example $A=-\Delta$, or random even multipliers, $\lambda_n=\lambda_{-n}$. In these examples there are exact resonances, and one needs information on $F$.
+(2) The local equation, where $V$ is the Dirac measure. Then all high modes are strongly coupled, and we claim nothing.
+(3) Functions $V$ whose Fourier coefficients decay more slowly than in (V).
+(4) Whether the tori can have full measure. We say nothing about the dynamics outside $\cT$.
+
+\section{The flow and the invariance of the Gibbs measure}\label{sec:flow}
+
+For a function $\phi=\sum_n\phi_ne^{in\cdot x}$ on $\T^d$ put $|\phi|_1=\sum_n|\phi_n|$; then $|\phi\psi|_1\le|\phi|_1|\psi|_1$. Let $\|u\|_{H^s}^2=\sum_n\ang n^{2s}|u_n|^2$. For $\cA\subset\Z^d$ let $V_\cA=\sum_{n\in\cA}v_ne^{in\cdot x}$, and let $\cN^\cA$ be the nonlinear term in \eqref{eq:modes} with $V_\cA$ in place of $V$. So $\cN^\cA_n=0$ for $n\notin\cA$.
+
+\begin{lemma}\label{lem:flow}
+\textup{(i)} For every $\cA\subset\Z^d$ equation \eqref{eq:modes} with $\cN^\cA$ in place of $\cN$ has a unique global flow $S^\cA_t$ on $H^s(\T^d)$, and $(t,u)\mapsto S_t^\cA u$ is continuous. Let $S_t=S_t^{\Z^d}$.
+
+\textup{(ii)} Let $\cA_1\subset\cA_2\subset\cdots$ be finite sets with union $\Z^d$, and let $u^j\to u$ in $H^s(\T^d)$. Then $S_t^{\cA_j}u^j\to S_tu$ in $H^s(\T^d)$ for every $t\in\R$.
+
+\textup{(iii)} $S_t$ preserves $\mu$.
+\end{lemma}
+
+\begin{proof}
+(i) Since $v_n$ decays faster than every power of $|n|$, we have $|V_\cA*u|_1\le C\|u\|_{H^s}$ and
+\begin{equation}\label{eq:Nbound}
+|\cN^\cA_n(u)|\le C|v_n|(1+|V_\cA*u|_1)^{p-1},
+\end{equation}
+and $\cN^\cA$ is Lipschitz on bounded subsets of $H^s$. Here and below all constants are independent of $\cA$. So the integral equation
+\begin{equation}\label{eq:duhamel}
+u_n(t)=e^{i\lambda_nt}u_n(0)+i\int_0^te^{i\lambda_n(t-t')}\cN^\cA_n(u(t'))\,dt'
+\end{equation}
+has a unique local solution in $C(I;H^s)$, and its life span is bounded from below in terms of $\|u(0)\|_{H^s}$. We need an a priori bound. We write it for $\cA=\Z^d$; the general case is the same.
+
+Let $u$ be a solution. Each $u_n$ is $C^1$ in time, and $d|u_n|^2/dt=-2\Im(\overline{u_n}\cN_n)$. The function $V*u$ is $C^1$ in time in the norm $|\cdot|_1$, because $\lambda_n|v_n|$ decays faster than every power. As $H$ is real,
+\[
+\frac d{dt}F(V*u)=2\Re\sum_n\overline{\dot u_n}\,\cN_n=2\sum_n\lambda_n\Im(\overline{u_n}\cN_n).
+\]
+Hence for every $R\ge1$
+\begin{equation}\label{eq:energy}
+\frac d{dt}\Bigl[\sum_{|n|\le R}\lambda_n|u_n|^2+F(V*u)\Bigr]=2\sum_{|n|>R}\lambda_n\Im(\overline{u_n}\cN_n).
+\end{equation}
+Fix $T>0$ and a bound for $\|u(0)\|_{H^s}$. Let $u$ be a solution on $[0,T']$, $T'\le T$, and let $M=\sup_{[0,T']}|V*u|_1$. Constants may now depend on $T$ and on the bound for $\|u(0)\|_{H^s}$, and $\delta_R$ denotes numbers that depend on the same data and tend to zero faster than every power of $R$. By \eqref{eq:duhamel} and \eqref{eq:Nbound}, $|u_n(t)|\le|u_n(0)|+C|v_n|(1+M)^{p-1}$. So the right side of \eqref{eq:energy} is at most $\delta_R(1+M)^{2p-2}$. Since $F\ge-C_H$, we get $\sum_{|n|\le R}\lambda_n|u_n(t)|^2\le CR^{2+2|s|}+\delta_R(1+M)^{2p-2}$. The Cauchy--Schwarz inequality for $|n|\le R$ and the bound for $|u_n(t)|$ for $|n|>R$ give
+\[
+M\le C_0R^{1+|s|}+\delta_R(1+M)^{p-1}
+\]
+with a constant $C_0$. Put $M_0=C_0R^{1+|s|}+1$, and fix $R$ so large that $\delta_R(1+2M_0)^{p-1}<1$ and $|V*u(0)|_1\le M_0$. The number $M$ is a continuous function of $T'$, it is at most $M_0$ for $T'=0$, and it can never be equal to $2M_0$, since this would give $2M_0<M_0$. So $M<2M_0$, and $\|u(t)\|_{H^s}$ is bounded on $[0,T']$ by a constant. Hence the solution exists on $[0,T]$. Negative times are treated in the same way. The continuity follows from Gronwall's inequality.
+
+(ii) By (i) all the solutions are bounded in $H^s$ on $[0,t]$ by one constant. On bounded sets of $H^s$ the maps $\cN^{\cA_j}$ have a common Lipschitz constant and converge uniformly to $\cN$. Now use Gronwall's inequality.
+
+(iii) Let $\cA$ be finite. The modes in $\cA$ form a finite Hamiltonian system with the Hamiltonian $\sum_{n\in\cA}\lambda_n|u_n|^2+F(V_\cA*u)$, and the other modes rotate, $u_n(t)=e^{i\lambda_nt}u_n(0)$. By Liouville's theorem and conservation of energy $S^\cA_t$ preserves $e^{-F(V_\cA*u)}g$. So for bounded continuous $f\colon H^s\to\R$ we have $\int f(S^\cA_tu)e^{-F(V_\cA*u)}\,dg=\int f(u)e^{-F(V_\cA*u)}\,dg$. Let $\cA$ run through the cubes $|n|\le j$, $j\to\infty$. The integrands are bounded by $e^{C_H}\sup|f|$ and converge pointwise by (ii). So $S_t$ preserves $\mu$.
+\end{proof}
+
+\section{Normalized actions and a lemma on measures}\label{sec:measure}
+
+Let $X=(0,\infty)^{\Z^d}\times\T^{\Z^d}$ with the product topology; this is a metrizable space. We write its points as $(y,\theta)$. Consider the probability measures
+\[
+\fm=\bigotimes_n\Bigl(e^{-y_n}dy_n\otimes\frac{d\theta_n}{2\pi}\Bigr)\ \text{ on }X,\qquad \fe=\bigotimes_ne^{-y_n}dy_n\ \text{ on }(0,\infty)^{\Z^d}.
+\]
+For $\lambda=(\lambda_n)$ with $\lambda_n>0$ let
+\begin{equation}\label{eq:E}
+E_\lambda\colon X\to\C^{\Z^d},\qquad E_\lambda(y,\theta)_n=(y_n/\lambda_n)^{1/2}e^{i\theta_n}.
+\end{equation}
+So $y_n=\lambda_n|u_n|^2$ for $u=E_\lambda(y,\theta)$. Functions and maps of finitely many modes are extended to more modes without a change of notation: an extended function does not depend on the additional modes, and an extended map does not change them.
+
+\begin{lemma}\label{lem:measure}
+\textup{(i)} $E_\lambda$ is a homeomorphism of $X$ onto $(\C\setminus\{0\})^{\Z^d}$, and $(E_\lambda)_*\fm=g_\lambda$. The measure $\fm$ does not depend on $\lambda$.
+
+\textup{(ii)} Let $\cA\subset\Z^d$ be finite, let $D\subset(0,\infty)^\cA\times\T^\cA$ be open, and let $\Phi\colon D\to(0,\infty)^\cA\times\T^\cA$ be an injective $C^1$ map that preserves the measure $\prod_{n\in\cA}dy_nd\theta_n$. Suppose that $\sum_{n\in\cA}(y_n\circ\Phi-y_n)\le\kappa$ on $D$. Then $\fm(\Phi(\bK))\ge e^{-\kappa}\fm(\bK)$ for every compact $\bK\subset X$ whose restriction to the modes in $\cA$ is contained in $D$.
+
+\textup{(iii)} Let $\bK\subset X$ be compact, and let $\Psi_\nu,\Psi\colon\bK\to X$ be continuous maps such that every coordinate of $\Psi_\nu$ converges to the same coordinate of $\Psi$, uniformly on $\bK$. If $\fm(\Psi_\nu(\bK))\ge c$ for all $\nu$, then $\fm(\Psi(\bK))\ge c$.
+\end{lemma}
+
+\begin{proof}
+(i) The first statement is clear. In one mode, $d^2u_n=\frac12d(|u_n|^2)\,d\theta_n=(2\lambda_n)^{-1}dy_nd\theta_n$, so $\frac{\lambda_n}\pi e^{-\lambda_n|u_n|^2}d^2u_n=e^{-y_n}dy_n\frac{d\theta_n}{2\pi}$.
+
+(ii) By the change of variables formula in the modes in $\cA$ and Fubini's theorem $\fm(\Phi(\bK))$ is the integral of $\exp(-\sum_{n\in\cA}(y_n\circ\Phi-y_n))$ over $\bK$ with respect to $\fm$.
+
+(iii) Let $\cG\subset X$ be an open set that contains the compact set $\Psi(\bK)$. We claim that $\Psi_\nu(\bK)\subset\cG$ for all large $\nu$. Otherwise there are $\nu_i\to\infty$ and $x_i\in\bK$ with $\Psi_{\nu_i}(x_i)\notin\cG$. Since $\bK$ is compact and metrizable, we may assume that $x_i\to x\in\bK$. By the uniform convergence and the continuity of $\Psi$, $\Psi_{\nu_i}(x_i)\to\Psi(x)$ in $X$. As $X\setminus\cG$ is closed, $\Psi(x)\notin\cG$, a contradiction. So $\fm(\cG)\ge c$ for every such $\cG$. A finite Borel measure on a metrizable space is outer regular, so $\fm(\Psi(\bK))\ge c$.
+\end{proof}
+
+\section{Coordinates, domains and the number of small divisors}\label{sec:coord}
+
+\subsection{Hamiltonian equations}
+From now on $\lambda_n\in[a_n,a_n+w_n]$ for all $n$. Let $G$ be a real function of finitely many modes. In the coordinates $(y,\theta)$ of \eqref{eq:E} the system $\dot u_n=i\,\partial G/\partial\overline{u_n}$ is
+\begin{equation}\label{eq:hameq}
+\dot\theta_n=\lambda_n\,\partial G/\partial y_n,\qquad\dot y_n=-\lambda_n\,\partial G/\partial\theta_n .
+\end{equation}
+(For $I_n=|u_n|^2$ one has $\dot\theta_n=\partial G/\partial I_n$ and $\dot I_n=-\partial G/\partial\theta_n$.) Put
+\[
+\{f,G\}=\sum_n\lambda_n\bigl(\partial_{\theta_n}f\,\partial_{y_n}G-\partial_{y_n}f\,\partial_{\theta_n}G\bigr).
+\]
+If $\Phi^t$ is the flow of \eqref{eq:hameq}, then $\frac d{dt}f\circ\Phi^t=\{f,G\}\circ\Phi^t$. For fixed $\lambda$ the maps $\Phi^t$ are \emph{canonical}, that is, they preserve the bracket. They also preserve $\prod dy_nd\theta_n$, because the vector field in \eqref{eq:hameq} has divergence zero. If $\Phi$ is canonical and $x(t)$ solves \eqref{eq:hameq} with the Hamiltonian $G\circ\Phi$, then $\Phi(x(t))$ solves \eqref{eq:hameq} with the Hamiltonian $G$.
+
+\subsection{Weights and domains}
+Put
+\[
+s_n=1+\tfrac12c_V(\log(2+|n|))^\gamma ,\qquad |k|_s=\sum_ns_n|k_n|\ \ge\ |k|_1=\sum_n|k_n|
+\]
+for $k\in\Z^{\Z^d}$ with finite support. (The weights $s_n$ have nothing to do with the exponent $s$ of $H^s$.) For each $n$ let $Y_n=[c_n,C_n]$ be an interval with $0<c_n\le1$ and $c_n<C_n$, which is chosen in Section~\ref{sec:param}. Let $\bB=\prod_n[a_n,a_n+w_n]\times\prod_nY_n$, and for finite $\cA\subset\Z^d$ let $\bB_\cA$ be the projection of $\bB$ to the coordinates $(\lambda_n,y_n)_{n\in\cA}$. We use the norm
+\[
+\st{(\lambda,y,\theta)}=\sup_n\max\bigl(|\lambda_n|,\ |y_n|/c_n,\ |\theta_n|\bigr)
+\]
+and in the same way $\st{(\lambda,y)}$, also for finitely many modes. For two angles in $\C/2\pi\Z$ the expression $|\theta_n-\theta_n'|$ means their distance in $\C/2\pi\Z$. For a compact set $O\subset\R^\cA\times\R^\cA$ of pairs $(\lambda,y)$ let
+\begin{align*}
+\cU_r(O)&=\{z\in\C^\cA\times\C^\cA:\ \st{z-z'}<r\text{ for some }z'\in O\},\\
+\cD(O,r,\varsigma)&=\{(\lambda,y,\theta):\ (\lambda,y)\in\cU_r(O),\ \theta\in(\C/2\pi\Z)^\cA,\ |\Im\theta_n|<\varsigma s_n\text{ for }n\in\cA\}.
+\end{align*}
+These sets need not be connected, and they may be empty; this plays no role. A function or a map is called \emph{real} if it is real for real arguments.
+
+On $\cD(\bB_\cA,\frac12,1)$ the number $\lambda_n$ lies in a disc of radius $\frac12$ around a point of $[a_n,a_n+w_n]\subset[1,\infty)$, and $y_n$ lies in a disc of radius $\frac12c_n$ around a point of $[c_n,C_n]$. So $|\arg\lambda_n|,|\arg y_n|<\pi/6$ and $\frac12\le|\lambda_n|\le a_n+2$, $|y_n|\le\frac32C_n$. Hence $(y_n/\lambda_n)^{1/2}$ is holomorphic there and has modulus at most $(3C_n)^{1/2}$. The functions $u_n=(y_n/\lambda_n)^{1/2}e^{i\theta_n}$ and $u_n^\#=(y_n/\lambda_n)^{1/2}e^{-i\theta_n}$ satisfy
+\begin{equation}\label{eq:bn}
+|v_nu_n|,\ |v_nu_n^\#|\le b_n:=2C_n^{1/2}e^{s_n}|v_n| .
+\end{equation}
+For real arguments $u_n^\#=\overline{u_n}$. Let
+\[
+F_\cA(\lambda,y,\theta)=\sum_{j,l}H_{jl}\sum\ \prod_{i=1}^jv_{n_i}u_{n_i}\prod_{i=1}^lv_{m_i}u^\#_{m_i},
+\]
+where the inner sum is over all $n_i,m_i\in\cA$ with $\sum n_i=\sum m_i$. This is a holomorphic real function on $\cD(\bB_\cA,\frac12,1)$. For real arguments it is equal to $F(V_\cA*u)$ with $u=E_\lambda(y,\theta)$. By \eqref{eq:bn}, for $\cA\subset\cA'$,
+\begin{equation}\label{eq:Fbounds}
+|F_\cA|\le\sum_{j,l}|H_{jl}|\Bigl(\sum_\cA b_n\Bigr)^{j+l},\qquad |F_{\cA'}-F_\cA|\le\sum_{j,l}|H_{jl}|(j+l)\Bigl(\sum_{\cA'}b_n\Bigr)^{j+l-1}\sum_{\cA'\setminus\cA}b_n .
+\end{equation}
+
+\subsection{Counting}
+For $0<\vartheta\le1$ let $\Theta(\vartheta)=\sum_ke^{-\vartheta|k|_s}$, where $k$ runs through all vectors in $\Z^{\Z^d}$ with finite support.
+
+\begin{lemma}\label{lem:count}
+There is a constant $C_\Theta\ge1$, depending only on $d,c_V,\gamma$, such that
+\begin{align}
+\log\Theta(\vartheta)&\le\exp\bigl(C_\Theta\vartheta^{-1/(\gamma-1)}\bigr)\qquad(0<\vartheta\le1),\label{eq:count1}\\
+\log\#\{k:|k|_s\le M\}&\le(2C_\Theta)^{\gamma-1}\frac M{(\log M)^{\gamma-1}}+M^{1/2}\qquad(\log M\ge2C_\Theta).\label{eq:count2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We have $\Theta(\vartheta)=\prod_n\coth(\vartheta s_n/2)$, and $\log\coth(x/2)=2\operatorname{artanh}(e^{-x})\le2e^{-x}/(1-e^{-x})$ for $x>0$. For $x=\vartheta s_n\ge\vartheta$ we have $1-e^{-x}\ge\vartheta/2$. Hence $\log\Theta(\vartheta)\le\frac4\vartheta\sum_ne^{-\vartheta s_n}$. Let $t=\log(2+|n|)$ and $b=\vartheta c_V/2$. Then $(d+2)t-bt^\gamma\le Cb^{-1/(\gamma-1)}$ for all $t\ge0$. So $e^{-\vartheta s_n}\le\exp(C\vartheta^{-1/(\gamma-1)})(2+|n|)^{-d-2}$. We sum over $n$ and absorb the factor $4/\vartheta$ and the constants into the exponential. This proves \eqref{eq:count1}.
+
+For $0<\vartheta\le1$ we have $\#\{k:|k|_s\le M\}\le e^{\vartheta M}\Theta(\vartheta)$. Take $\vartheta=(2C_\Theta/\log M)^{\gamma-1}$. Then $C_\Theta\vartheta^{-1/(\gamma-1)}=\frac12\log M$, so $\log\Theta(\vartheta)\le M^{1/2}$, and \eqref{eq:count2} follows.
+\end{proof}
+
+\section{Parameters}\label{sec:param}
+
+Fix $0<\eta<1$. A \emph{constant} is a number that depends only on $\eta$, $d$ and the constants and coefficients in (A), (V), (H). The letter $C$ denotes constants that may change from line to line. There is one large parameter $L_0$; it is at least $e$ and so large that $R_0\ge1$ below. The other parameters are defined for $\nu=0,1,2,\dots$ by Table~\ref{tab:param}. There $\sigma_*>0$ is the number for which $3\sum_{\nu\ge0}\sigma_\nu=\frac12$; it exists since $\gamma/2>1$.
+
+\begin{table}[ht]
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lll}
+\hline
+symbol & definition & meaning\\
+\hline
+$L_\nu,\ \eps_\nu$ & $L_\nu=(6/5)^\nu L_0$,\quad $\eps_\nu=e^{-L_\nu}$ & size of the perturbation\\
+$R_\nu,\ \cA_\nu$ & $\log(2+R_\nu)=(6L_\nu/c_V)^{1/\gamma}$,\quad $\cA_\nu=\{n:|n|\le R_\nu\}$ & modes in step $\nu$\\
+$N_\nu,\ \Lambda_\nu$ & $N_\nu=\#\cA_\nu$,\quad $\Lambda_\nu=\max\{a_n+2:n\in\cA_\nu\}$ & number and size of $\lambda_n$\\
+$w\nuq,\ c\nuq$ & $w\nuq=\min\{w_n:n\in\cA_\nu\}$,\quad $c\nuq=\min\{c_n:n\in\cA_\nu\}$ & smallest $w_n$ and $c_n$\\
+$\sigma_\nu,\ \varsigma_\nu$ & $\sigma_\nu=\sigma_*(\nu+1)^{-\gamma/2}$,\quad $\varsigma_\nu=1-3\sum_{j<\nu}\sigma_j\in(\frac12,1]$ & width in $\theta$\\
+$K_\nu,\ \cK_\nu$ & $K_\nu=2L_\nu/\sigma_\nu$,\quad $\cK_\nu=\{k\in\Z^{\cA_\nu}:0<|k|_s\le K_\nu\}$ & cut-off in $k$\\
+$\alpha_\nu$ & $\alpha_\nu=\eta\,16^{-\nu-1}\,w\nuq/(1+\#\cK_\nu)$ & bound for small divisors\\
+$\rho_\nu,\ r_\nu$ & $\rho_\nu=\alpha_\nu/(4K_\nu)$,\quad $r_0=\frac12$,\quad $r_{\nu+1}=\rho_\nu/4$ & radii in $(\lambda,y)$\\
+$\Gamma_\nu,\ \kappa_\nu$ & $\Gamma_\nu=32\,N_\nu\Lambda_\nu\,\Theta(\sigma_\nu/2)^2\big/\bigl(\alpha_\nu\,\rho_\nu^2\,\sigma_{\nu+1}^2\,c\nuq\bigr)$,\quad $\kappa_\nu=\eps_\nu\Gamma_\nu$ & loss; size of the $\nu$-th map\\
+\hline
+\end{tabular}
+\medskip
+\caption{The parameters of the iteration.}\label{tab:param}
+\end{table}
+
+In $\nu$ the numbers $N_\nu,\Lambda_\nu,K_\nu,\#\cK_\nu$ do not decrease, and $w\nuq,c\nuq,\sigma_\nu,\alpha_\nu,\rho_\nu$ do not increase. We have $\rho_0\le\frac18$ and, because of the factor $16^{-\nu-1}$, $\rho_{\nu+1}\le\rho_\nu/16$. Hence
+\begin{equation}\label{eq:rho}
+\rho_\nu\le r_\nu/4\qquad\text{for all }\nu\ge0 .
+\end{equation}
+
+\subsection{The intervals \texorpdfstring{$Y_n$}{Yn}}
+Put $\eta_n=\eta\ang n^{-d-1}\big/\bigl(4\sum_m\ang m^{-d-1}\bigr)$. Then $\eta_n\le\frac14$ and $\sum_n\eta_n=\eta/4$. We treat two cases.
+
+\emph{Case \textup{I} \textup{(}for Theorem~\textup{\ref{thm:main}(b))}.} $Y_n=[\eta_n,\log(1/\eta_n)]$ for $|n|>R_0$, and $Y_n=[\delta,2\delta]$ for $|n|\le R_0$, where $\delta=e^{-3L_0/4}$.
+
+\emph{Case \textup{II} \textup{(}for Theorem~\textup{\ref{thm:main}(c))}.} $Y_n=[\eta_n,\log(1/\eta_n)]$ for all $n$. Moreover $H$ is replaced everywhere, also in \eqref{eq:main}, by $H_\tau=H(\tau\,\cdot)$ or, if $H\ge0$, by $H_\tau=\tau^{-2}H(\tau\,\cdot)$, with $0<\tau\le1$. Replacing $V$ by $\tau V$ is the same as replacing $H$ by $H(\tau\,\cdot)$. Since $j+l\ge3$, the coefficients of $H_\tau$ are bounded by $\tau|H_{jl}|$.
+
+By (V), $e^{s_n}|v_n|\le C\exp(-\frac12c_V(\log(2+|n|))^\gamma)$. So the constant $B=2\sum_n(\log(1/\eta_n))^{1/2}e^{s_n}|v_n|$ is finite. In both cases $C_n\le\log(1/\eta_n)$, hence $\sum_nb_n\le B$. If $|n|>R_\nu$, then $\frac12c_V(\log(2+|n|))^\gamma\ge3L_\nu$. We use one half of this exponent for the size and the other half for the convergence of the sum:
+\begin{equation}\label{eq:tail}
+\sum_{|n|>R_\nu}b_n\le Ce^{-3L_\nu/2}.
+\end{equation}
+Let $F_\nu=F_{\cA_\nu}$, with $H_\tau$ in place of $H$ in Case II. By \eqref{eq:Fbounds} and \eqref{eq:tail}, with a constant $C_1$,
+\begin{equation}\label{eq:Fdiff}
+|F_{\nu+1}-F_\nu|\le C_1e^{-3L_\nu/2}\qquad\text{on }\cD(\bB_{\cA_{\nu+1}},\tfrac12,1).
+\end{equation}
+Let $C_2=1+\sum_{j,l}|H_{jl}|B^{j+l}$. We claim that for large $L_0$, and in Case II for $0<\tau\le\tau(L_0):=e^{-L_0}/C_2$,
+\begin{equation}\label{eq:F0}
+|F_0|\le\eps_0\qquad\text{on }\cD(\bB_{\cA_0},\tfrac12,1).
+\end{equation}
+In Case I we have $C_n=2\delta$ for $n\in\cA_0$, so $\sum_{\cA_0}b_n\le C\delta^{1/2}$ and $|F_0|\le C\delta^{3/2}=Ce^{-9L_0/8}\le e^{-L_0}$. In Case II we have $|F_0|\le\tau C_2\le\eps_0$.
+
+\subsection{Smallness conditions}
+
+\begin{lemma}\label{lem:param}
+There is a constant $L_*$ such that for all $L_0\ge L_*$, in both cases, \eqref{eq:F0} and the following hold:
+\begin{enumerate}
+\item[\textup{(P1)}] $\eps_\nu^2\Gamma_\nu\le\frac12\eps_{\nu+1}$ and $C_1e^{-3L_\nu/2}\le\frac12\eps_{\nu+1}$ for all $\nu\ge0$;
+\item[\textup{(P2)}] $\sum_{\nu\ge0}\kappa_\nu\le\eta/8$;
+\item[\textup{(P3)}] $\alpha_\nu^{-1}\sum_{j\ge\nu}\kappa_j\to0$ as $\nu\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For numbers $\beta_\nu\ge0$ that may depend on $L_0$ we write $\beta_\nu=o(L_\nu)$ if $\sup\{\beta_\nu/L_\nu:\nu\ge0,\,L_0\ge L\}$ tends to zero as $L\to\infty$. Since $L_\nu\ge L_0$, it is enough that $\beta_\nu\le\psi(L_\nu)$ with a fixed function $\psi$ such that $\psi(x)/x\to0$ as $x\to\infty$. Note that $\nu+1\le C\log L_\nu$. We go through the factors of $\Gamma_\nu$.
+
+(1) The numbers $\log N_\nu$, $\log\Lambda_\nu$, $\log(1/w\nuq)$ and $\max_{\cA_\nu}\log(1/\eta_n)$ are at most $C\log(2+R_\nu)=C(6L_\nu/c_V)^{1/\gamma}$. The numbers $\log(1/\sigma_\nu)$, $\log(1/\sigma_{\nu+1})$ and $\log K_\nu$ are at most $C\log L_\nu$. So all of them are $o(L_\nu)$.
+
+(2) By \eqref{eq:count1}, $\log\Theta(\sigma_\nu/2)\le\exp\bigl(C(\nu+1)^{\gamma/(2\gamma-2)}\bigr)\le\exp\bigl(C(\log L_\nu)^{\gamma/(2\gamma-2)}\bigr)$. Since $\gamma>2$, we have $\gamma/(2\gamma-2)<1$. So $\log\Theta(\sigma_\nu/2)=o(L_\nu)$.
+
+(3) The definition of $K_\nu$ gives $2L_\nu\le K_\nu\le CL_\nu(\log L_\nu)^{\gamma/2}$. By \eqref{eq:count2}, for large $L_0$,
+\[
+\log(1+\#\cK_\nu)\le C\frac{L_\nu(\log L_\nu)^{\gamma/2}}{(\log L_\nu)^{\gamma-1}}+CL_\nu^{1/2}(\log L_\nu)^{\gamma/4}=CL_\nu(\log L_\nu)^{1-\gamma/2}+CL_\nu^{1/2}(\log L_\nu)^{\gamma/4}.
+\]
+Since $\gamma>2$, this is $o(L_\nu)$.
+
+(4) From (1), (3) and $\nu+1\le C\log L_\nu$ we get $\log(1/\alpha_\nu)=o(L_\nu)$ and $\log(1/\rho_\nu)=o(L_\nu)$.
+
+(5) $c\nuq$ is the minimum of numbers $\eta_n$ with $n\in\cA_\nu$ and, in Case I, of $\delta=e^{-3L_0/4}$. By (1), $\log(1/c\nuq)\le\frac34L_\nu+o(L_\nu)$.
+
+Together, $\log\Gamma_\nu\le\frac34L_\nu+o(L_\nu)$. Hence for large $L_0$
+\[
+\log(2\eps_\nu^2\Gamma_\nu)\le-\tfrac54L_\nu+o(L_\nu)\le-\tfrac65L_\nu=\log\eps_{\nu+1}.
+\]
+This is the first part of (P1). The second part is clear since $\frac32>\frac65$. Moreover $\kappa_\nu=\eps_\nu\Gamma_\nu\le\exp(-\frac14L_\nu+o(L_\nu))\le e^{-L_\nu/5}$ for large $L_0$. Since $L_\nu\ge(1+\nu/5)L_0$, the sum over $\nu$ tends to zero as $L_0\to\infty$. This gives (P2). Finally $\alpha_\nu^{-1}\le e^{L_\nu/10}$ for large $L_0$, and $\sum_{j\ge\nu}\kappa_j\le Ce^{-L_\nu/5}$. This gives (P3).
+\end{proof}
+
+From now on $L_0\ge L_*$, and in Case II also $0<\tau\le\tau(L_0)$.
+
+\section{The iteration}\label{sec:iter}
+
+We write $\pi_\nu$ for the restriction of a point to the modes in $\cA_\nu$, $\bB_\nu=\bB_{\cA_\nu}$, and $[P]$ for the mean value of a function $P$ over $\theta$.
+
+\begin{proposition}\label{prop:iter}
+There are compact sets $O_\nu\subset\bB_\nu$ with $O_0=\bB_0$ and $\pi_\nu O_{\nu+1}\subset O_\nu$ and, with $\cD_\nu=\cD(O_\nu,r_\nu,\varsigma_\nu)$, holomorphic, injective, real maps
+\[
+\Psi_\nu\colon\cD_\nu\to\cD(\bB_\nu,\tfrac12,1),\qquad\Psi_\nu(\lambda,y,\theta)=(\lambda,\Psi_\nu^\lambda(y,\theta)),\qquad\Psi_0=\mathrm{id},
+\]
+that are canonical for fixed $\lambda$ and satisfy on $\cD_\nu$
+\begin{equation}\label{eq:normal}
+\cH_\nu:=\Bigl(\sum_{n\in\cA_\nu}y_n+F_\nu\Bigr)\circ\Psi_\nu=h_\nu+P_\nu,\qquad h_\nu=\sum_{n\in\cA_\nu}y_n+\sum_{j<\nu}[P_j]\circ\pi_j,\qquad|P_\nu|\le\eps_\nu .
+\end{equation}
+Moreover $\Psi_{\nu+1}=\Psi_\nu\circ\Phi_\nu$, where $\Phi_\nu$ acts on the modes in $\cA_\nu$ and satisfies \eqref{eq:Phi1} and \eqref{eq:Phi2} below.
+\end{proposition}
+
+\begin{proof}
+For $\nu=0$ this is \eqref{eq:F0} with $P_0=F_0$. Suppose that everything has been constructed up to the index $\nu$.
+
+\emph{Step 1: frequencies.} For $j\le\nu$ and $n\in\cA_j$ let $f_{j,n}=\lambda_n\partial_{y_n}[P_j]$; for $n\notin\cA_j$ let $f_{j,n}=0$. Put $\ell_j=16\Lambda_j\eps_j/(r_j^2c^{(j)})$. Since $r_j\ge4\rho_j$, we have $N_j\ell_j\le\kappa_j$. We claim that
+\begin{equation}\label{eq:lip}
+|f_{j,n}|\le\ell_j\ \text{ on }\cU_{r_j/2}(O_j),\qquad|f_{j,n}(z)-f_{j,n}(z')|\le\ell_j\st{z-z'}\ \text{ for all }z,z'\in\cU_{r_j/4}(O_j).
+\end{equation}
+By Cauchy's estimate $|f_{j,n}|\le m_j:=2\Lambda_j\eps_j/(r_jc^{(j)})\le\ell_j$ on $\cU_{r_j/2}(O_j)$. If $\st{z-z'}<r_j/4$, we apply Schwarz's lemma to $f_{j,n}$ on the complex line through $z$ and $z'$; the disc of radius $r_j/4$ around $z$ lies in $\cU_{r_j/2}(O_j)$, and we get the Lipschitz constant $2m_j\cdot4/r_j=\ell_j$. If $\st{z-z'}\ge r_j/4$, then $|f_{j,n}(z)-f_{j,n}(z')|\le2m_j\le\ell_j\st{z-z'}$.
+
+The frequencies of $h_\nu$ are
+\begin{equation}\label{eq:freq}
+\omega_{\nu,n}=\lambda_n\partial_{y_n}h_\nu=\lambda_n+\sum_{j<\nu}f_{j,n}\circ\pi_j\qquad(n\in\cA_\nu).
+\end{equation}
+They are defined on $\cU_{r_\nu}(O_\nu)$, because $r_\nu\le r_j/16$ for $j<\nu$. By \eqref{eq:lip} and (P2),
+\begin{equation}\label{eq:freqlip}
+|\omega_{\nu,n}(z)-\omega_{\nu,n}(z')|\le\tfrac32\st{z-z'}\qquad(z,z'\in\cU_{r_\nu}(O_\nu)).
+\end{equation}
+
+\emph{Step 2: small divisors.} Let
+\begin{equation}\label{eq:O}
+O_{\nu+1}=\bigl\{z\in\bB_{\nu+1}:\ \pi_\nu z\in O_\nu\text{ and }|k\cdot\omega_\nu(\pi_\nu z)|\ge\alpha_\nu\text{ for all }k\in\cK_\nu\bigr\}.
+\end{equation}
+This set is compact. If $z\in\cU_{\rho_\nu}(\pi_\nu O_{\nu+1})$, then there is $z'\in\pi_\nu O_{\nu+1}$ with $\st{z-z'}<\rho_\nu$, and for $k\in\cK_\nu$ we have $|k\cdot(\omega_\nu(z)-\omega_\nu(z'))|\le\frac32|k|_1\rho_\nu\le\frac32K_\nu\rho_\nu=\frac38\alpha_\nu$. So
+\begin{equation}\label{eq:sd}
+|k\cdot\omega_\nu|\ge\tfrac12\alpha_\nu\quad\text{on }\cU_{\rho_\nu}(\pi_\nu O_{\nu+1})\text{ for all }k\in\cK_\nu .
+\end{equation}
+
+\emph{Step 3: the map $\Phi_\nu$.} Consider the sets
+\begin{gather*}
+W_\nu=\cD(\pi_\nu O_{\nu+1},\rho_\nu,\varsigma_\nu-\sigma_\nu),\qquad\cD^1_\nu=\cD(\pi_\nu O_{\nu+1},\tfrac12\rho_\nu,\varsigma_\nu-2\sigma_\nu),\\
+\cD^2_\nu=\cD(\pi_\nu O_{\nu+1},\tfrac14\rho_\nu,\varsigma_\nu-3\sigma_\nu),\qquad\cD^2_\nu\subset\cD^1_\nu\subset W_\nu\subset\cD_\nu .
+\end{gather*}
+Let $P_\nu=\sum_kP_{\nu,k}(\lambda,y)e^{ik\cdot\theta}$. A shift of the contour gives $|P_{\nu,k}|\le\eps_\nu e^{-\varsigma_\nu|k|_s}$. Put
+\[
+P_\nu^{\le}=\sum_{k\in\cK_\nu}P_{\nu,k}e^{ik\cdot\theta},\qquad P_\nu^{>}=\sum_{|k|_s>K_\nu}P_{\nu,k}e^{ik\cdot\theta},\qquad\chi_\nu=\sum_{k\in\cK_\nu}\frac{P_{\nu,k}}{ik\cdot\omega_\nu}e^{ik\cdot\theta}.
+\]
+So $P_\nu=[P_\nu]+P_\nu^{\le}+P_\nu^{>}$. The function $\chi_\nu$ is real, and $\{h_\nu,\chi_\nu\}=-\sum_n\omega_{\nu,n}\partial_{\theta_n}\chi_\nu=-P_\nu^{\le}$. By \eqref{eq:sd}, on $W_\nu$
+\begin{equation}\label{eq:chi}
+|\chi_\nu|\le2\eps_\nu\Theta(\sigma_\nu)/\alpha_\nu,\qquad|P^{\le}_\nu|\le\eps_\nu\Theta(\sigma_\nu).
+\end{equation}
+Consider the system \eqref{eq:hameq} with $G=\chi_\nu$ and $\dot\lambda=0$. The distance from $\cD^1_\nu$ to the boundary of $W_\nu$ is at least $\frac12\rho_\nu c_n$ in the variable $y_n$ and at least $\sigma_\nu s_n\ge\sigma_\nu$ in $\theta_n$. So by Cauchy's estimate, on $\cD^1_\nu$,
+\[
+\frac{|\lambda_n\partial_{\theta_n}\chi_\nu|}{c_n}\le\frac{2\Lambda_\nu\eps_\nu\Theta(\sigma_\nu)}{\alpha_\nu\sigma_\nu c\nuq},\qquad|\lambda_n\partial_{y_n}\chi_\nu|\le\frac{4\Lambda_\nu\eps_\nu\Theta(\sigma_\nu)}{\alpha_\nu\rho_\nu c\nuq}.
+\]
+Both numbers are at most
+\[
+\frac{4\Lambda_\nu\eps_\nu\Theta(\sigma_\nu/2)^2}{\alpha_\nu\rho_\nu\sigma_{\nu+1}c\nuq}=\frac{\kappa_\nu}{8N_\nu}\,\rho_\nu\sigma_{\nu+1}<\min\bigl(\tfrac14\rho_\nu,\sigma_\nu\bigr).
+\]
+Therefore the flow of $\chi_\nu$ maps $\cD^2_\nu$ into $\cD^1_\nu$ for times $|t|\le1$. Let $\Phi_\nu$ be its time-one map. Then
+\begin{gather}
+\st{\Phi_\nu(x)-x}\le\frac{\kappa_\nu}{8N_\nu}\,\rho_\nu\sigma_{\nu+1}\le\kappa_\nu\quad(x\in\cD^2_\nu),\qquad\sum_{n\in\cA_\nu}|y_n\circ\Phi_\nu-y_n|\le\kappa_\nu\ \text{ on }\cD^2_\nu,\label{eq:Phi1}\\
+\Phi_\nu\colon\cD^2_\nu\to\cD^1_\nu\text{ is holomorphic, injective and real, and it does not change }\lambda.\label{eq:Phi2}
+\end{gather}
+It is injective because one can go back along the flow in $\cD^1_\nu$. For fixed real $\lambda$ it is canonical and preserves $\prod_{n\in\cA_\nu}dy_nd\theta_n$.
+
+\emph{Step 4: the new Hamiltonian.} Let $\Phi^t$ be the flow of $\chi_\nu$. By Taylor's formula and $\{h_\nu,\chi_\nu\}=-P_\nu^{\le}$ we have on $\cD^2_\nu$
+\begin{align*}
+h_\nu\circ\Phi_\nu&=h_\nu-P^{\le}_\nu-\int_0^1(1-t)\{P^{\le}_\nu,\chi_\nu\}\circ\Phi^t\,dt,\qquad P_\nu\circ\Phi_\nu=P_\nu+\int_0^1\{P_\nu,\chi_\nu\}\circ\Phi^t\,dt,\\
+\cH_\nu\circ\Phi_\nu&=h_\nu+[P_\nu]+P^{>}_\nu+\int_0^1\{P_\nu-(1-t)P_\nu^{\le},\chi_\nu\}\circ\Phi^t\,dt .
+\end{align*}
+On $W_\nu$ we have $|P_\nu^{>}|\le\eps_\nu e^{-\sigma_\nu K_\nu/2}\Theta(\sigma_\nu/2)=\eps_\nu^2\Theta(\sigma_\nu/2)$. If $|f|\le M$ on $W_\nu$, then Cauchy's estimates for $f$ and $\chi_\nu$ give on $\cD^1_\nu$
+\[
+|\{f,\chi_\nu\}|\le2N_\nu\Lambda_\nu\cdot\frac{M}{\sigma_\nu}\cdot\frac{2}{\rho_\nu c\nuq}\cdot\frac{2\eps_\nu\Theta(\sigma_\nu)}{\alpha_\nu}.
+\]
+With $M=2\eps_\nu\Theta(\sigma_\nu)$ we see that the last two terms in $\cH_\nu\circ\Phi_\nu$ are together at most
+\begin{equation}\label{eq:newerror}
+\eps_\nu^2\Theta(\sigma_\nu/2)+\frac{16N_\nu\Lambda_\nu\eps_\nu^2\Theta(\sigma_\nu)^2}{\alpha_\nu\rho_\nu\sigma_\nu c\nuq}\le\eps_\nu^2\Gamma_\nu\le\tfrac12\eps_{\nu+1}.
+\end{equation}
+
+\emph{Step 5: new modes.} Since $r_{\nu+1}=\frac14\rho_\nu$ and $\varsigma_{\nu+1}=\varsigma_\nu-3\sigma_\nu$, we have $\pi_\nu\cD_{\nu+1}\subset\cD^2_\nu$. Put $\Psi_{\nu+1}=\Psi_\nu\circ\Phi_\nu$ on $\cD_{\nu+1}$; this map does not change the modes in $\cA_{\nu+1}\setminus\cA_\nu$. By \eqref{eq:Phi2} and the assumption on $\Psi_\nu$, the restriction of $\Psi_{\nu+1}(x)$ to $\cA_\nu$ lies in $\cD(\bB_\nu,\frac12,1)$. For the new modes, $(\lambda_n,y_n)$ has distance less than $r_{\nu+1}<\frac12$ from $\bB_{\nu+1}$, and $|\Im\theta_n|<s_n$. As $\bB_{\nu+1}$ is a product and $\st\cdot$ is a supremum, $\Psi_{\nu+1}$ maps $\cD_{\nu+1}$ into $\cD(\bB_{\nu+1},\frac12,1)$. It is injective, and canonical for fixed $\lambda$. We have
+\[
+\cH_{\nu+1}=\cH_\nu\circ\Phi_\nu+\sum_{\cA_{\nu+1}\setminus\cA_\nu}y_n+(F_{\nu+1}-F_\nu)\circ\Psi_{\nu+1}=h_{\nu+1}+P_{\nu+1},
+\]
+where $P_{\nu+1}$ is the sum of the last two terms in $\cH_\nu\circ\Phi_\nu$ and of $(F_{\nu+1}-F_\nu)\circ\Psi_{\nu+1}$. By \eqref{eq:newerror}, \eqref{eq:Fdiff} and (P1), $|P_{\nu+1}|\le\eps_{\nu+1}$.
+\end{proof}
+
+\section{Most pairs survive}\label{sec:survive}
+
+Let $O_\infty=\{z\in\bB:\pi_\nu z\in O_\nu\text{ for all }\nu\ge0\}$. This is a compact subset of $\bB$. Let $\bY=\prod_nY_n$. In both cases $\fe(\bY)>0$; see \eqref{eq:eY} below. Let $\fe_\bY$ be the normalized restriction of $\fe$ to $\bY$; this is a product measure. Let $\QQ$ be the product of the uniform distribution on $\prod_n[a_n,a_n+w_n]$ and of $\fe_\bY$. So $\QQ$ is a probability measure on $\bB$, and its $\lambda$-marginal is the law of $\lambda$ under $\PP$.
+
+\begin{lemma}\label{lem:survive}
+$\QQ(O_\infty)\ge1-\eta$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:O}, $\bB\setminus O_\infty$ is the union of the sets
+\[
+\mathcal Z_\nu=\bigl\{z\in\bB:\ \pi_\nu z\in O_\nu,\ |k\cdot\omega_\nu(\pi_\nu z)|<\alpha_\nu\text{ for some }k\in\cK_\nu\bigr\},\qquad\nu\ge0 .
+\]
+Fix $\nu$ and $k\in\cK_\nu$, and choose $i\in\cA_\nu$ with $|k_i|=\max_n|k_n|\ge1$. Fix $y$ and all $\lambda_n$ with $n\ne i$. Let $z,z'$ be two points of this line with $\pi_\nu z,\pi_\nu z'\in O_\nu$, let $\lambda_i,\lambda_i'$ be their coordinates, and let $t=\lambda_i-\lambda_i'$. Then $\pi_jz,\pi_jz'\in O_j$ for $j\le\nu$. By \eqref{eq:freq}, \eqref{eq:lip}, $N_j\ell_j\le\kappa_j$ and (P2),
+\[
+\bigl|k\cdot\omega_\nu(\pi_\nu z)-k\cdot\omega_\nu(\pi_\nu z')-k_it\bigr|\le\sum_{j<\nu}\sum_{n\in\cA_j}|k_n|\ell_j|t|\le|k_i||t|\sum_{j<\nu}N_j\ell_j\le\tfrac12|k_i||t| .
+\]
+So $|k\cdot\omega_\nu(\pi_\nu z)-k\cdot\omega_\nu(\pi_\nu z')|\ge\frac12|t|$. Therefore the set of all $\lambda_i$ for which $\pi_\nu z\in O_\nu$ and $|k\cdot\omega_\nu(\pi_\nu z)|<\alpha_\nu$ has diameter at most $4\alpha_\nu$, hence probability at most $4\alpha_\nu/w\nuq$. By Fubini's theorem and summation over $k$, $\QQ(\mathcal Z_\nu)\le4\,\#\cK_\nu\,\alpha_\nu/w\nuq\le4\eta\,16^{-\nu-1}$, and the sum over $\nu$ is less than $\eta$.
+\end{proof}
+
+\section{The limit map}\label{sec:limit}
+
+For $\lambda\in\prod_n[a_n,a_n+w_n]$ let $\cY_\lambda=\{y:(\lambda,y)\in O_\infty\}$. This is a compact subset of $\bY$. We write the points of $O_\infty\times\T^{\Z^d}$ as $x=(\lambda,y,\theta)$. By \eqref{eq:O}, $\pi_\nu x\in\cD^2_\nu$ for all $\nu$.
+
+\emph{A Lipschitz bound.} Let $\nu\ge1$. On $\cD_\nu$ the map $\Phi_{\nu-1}-\mathrm{id}$ is holomorphic, and by \eqref{eq:Phi1} its $\st\cdot$-norm is at most $\frac18\kappa_{\nu-1}\rho_{\nu-1}\sigma_\nu$. The $\st\cdot$-ball around a point of $\cD^1_\nu$ with the radius $\min(\frac12r_\nu,\sigma_\nu)=\min(\frac18\rho_{\nu-1},\sigma_\nu)\ge\frac18\rho_{\nu-1}\sigma_\nu$ lies in $\cD_\nu$, since $\frac12\rho_\nu\le\frac18r_\nu$ and $s_n\ge1$. By Cauchy's estimate the derivative of $\Phi_{\nu-1}-\mathrm{id}$ on $\cD^1_\nu$ has $\st\cdot$-operator norm at most $\kappa_{\nu-1}$. So $\Phi_{\nu-1}$ maps a $C^1$ curve in $\cD^1_\nu$ of $\st\cdot$-length $l$ to a curve of length at most $(1+\kappa_{\nu-1})l$, and by \eqref{eq:Phi2} the restriction of the new curve to the modes in $\cA_{\nu-1}$ lies in $\cD^1_{\nu-1}$. We repeat this for $\nu-1,\nu-2,\dots$. Since $\prod_j(1+\kappa_j)\le2$ by (P2), we get for $0\le j\le\nu$:
+\begin{equation}\label{eq:chain}
+\parbox{0.86\textwidth}{if the segment between $x$ and $x'$, restricted to the modes in $\cA_\nu$, lies in $\cD^1_\nu$, then $\st{\Phi_j\circ\cdots\circ\Phi_{\nu-1}(x)-\Phi_j\circ\cdots\circ\Phi_{\nu-1}(x')}\le2\st{x-x'}$.}
+\end{equation}
+There is no condition on the modes outside $\cA_\nu$. For $j=0$ the map is $\Psi_\nu$.
+
+\begin{lemma}\label{lem:limit}
+Let $e_\nu=2\sum_{j\ge\nu}\kappa_j$; so $e_0\le\eta/4$ and $e_\nu\to0$. For $0\le\nu\le j$ let $\Upsilon_{\nu,j}=\Phi_\nu\circ\cdots\circ\Phi_{j-1}$, $\Upsilon_{\nu,\nu}=\mathrm{id}$.
+
+\textup{(i)} For every $\nu\ge0$ the maps $\Upsilon_{\nu,j}$ converge on $O_\infty\times\T^{\Z^d}$ to a continuous map $\Upsilon_\nu$ as $j\to\infty$, and $\st{\Upsilon_\nu-\Upsilon_{\nu,j}}\le e_j$ for $j\ge\nu$. We write $\Upsilon_0(\lambda,y,\theta)=\Psi(\lambda,y,\theta)=(\lambda,\Psi^\lambda(y,\theta))$; this is the limit of the maps $\Psi_j=\Upsilon_{0,j}$.
+
+\textup{(ii)} For every $\lambda$ the map $\Psi^\lambda$ is injective on $\cY_\lambda\times\T^{\Z^d}$.
+
+\textup{(iii)} The $y_n$-components of $\Psi_\nu(x)$ and of $\Psi(x)$, $x=(\lambda,y,\theta)$, differ from $y_n$ by at most $e_0c_n\le\frac\eta4y_n$. In particular they are positive.
+\end{lemma}
+
+\begin{proof}
+(i) By \eqref{eq:Phi1} the segment from $x$ to $\Phi_j(x)$, restricted to $\cA_j$, lies in $\cD^1_j$. So by \eqref{eq:chain}, $\st{\Upsilon_{\nu,j+1}(x)-\Upsilon_{\nu,j}(x)}=\st{\Upsilon_{\nu,j}(\Phi_j(x))-\Upsilon_{\nu,j}(x)}\le2\kappa_j$. Hence $\Upsilon_{\nu,j}$ converges uniformly as $j\to\infty$. The maps $\Upsilon_{\nu,j}$ act on finitely many modes. So they are continuous in the product topology, and so is the limit.
+
+(ii) For $j>\nu$ the point $\pi_\nu\Upsilon_{\nu,j}(x)$ is a real point of $\cD^1_\nu$ by \eqref{eq:Phi2}. So $\pi_\nu\Upsilon_\nu(x)$ lies in the closure of the set of real points of $\cD^1_\nu$, and this closure is contained in $\cD_\nu$. As $\Psi_\nu$ is continuous on $\cD_\nu$, we can let $j\to\infty$ in $\Psi_j(x)=\Psi_\nu(\Upsilon_{\nu,j}(x))$ and get $\Psi(x)=\Psi_\nu(\Upsilon_\nu(x))$. Now let $\Psi(x)=\Psi(x')$. Since $\Psi_\nu$ is injective, $\Upsilon_\nu(x)=\Upsilon_\nu(x')$ for every $\nu$. By (i) with $j=\nu$, $\st{\Upsilon_\nu(x)-x}\le e_\nu\to0$, and the same is true for $x'$. So $x=x'$.
+
+(iii) By the proof of (i) both maps differ from the identity by at most $e_0$ in the norm $\st\cdot$, and $c_n\le y_n$.
+\end{proof}
+
+\section{The measure of the image and the dynamics on it}\label{sec:image}
+
+\begin{lemma}\label{lem:image}
+For every $\lambda\in\prod_n[a_n,a_n+w_n]$ we have $\fm\bigl(\Psi^\lambda(\cY_\lambda\times\T^{\Z^d})\bigr)\ge e^{-\eta/8}\fe(\cY_\lambda)$.
+\end{lemma}
+
+\begin{proof}
+The set $\bK=\cY_\lambda\times\T^{\Z^d}\subset X$ is compact, and $\fm(\bK)=\fe(\cY_\lambda)$. We write $\Phi_j^\lambda$ for the map $\Phi_j$ at the fixed value $\lambda$. Let $D_j$ be the set of all real $(y,\theta)$ in the modes of $\cA_j$ with $(\lambda,y,\theta)\in\cD^2_j$. This is an open set, and on it, and on the real points of $\cD^1_j$, all $y_n$ are positive. By \eqref{eq:Phi1} and \eqref{eq:Phi2}, Lemma~\ref{lem:measure}(ii) applies to $\Phi_j^\lambda$ on $D_j$ with $\kappa=\kappa_j$.
+
+Fix $\nu\ge1$. For $j<\nu$ let $\bK_j=\Phi^\lambda_{j+1}\circ\cdots\circ\Phi^\lambda_{\nu-1}(\bK)$, $\bK_{\nu-1}=\bK$. The restriction of $\bK_j$ to $\cA_j$ lies in $D_j$: for $j=\nu-1$ this was noted at the beginning of Section~\ref{sec:limit}, and for $j<\nu-1$ the restriction of $\bK_j$ to $\cA_{j+1}$ consists of real points of $\cD^1_{j+1}\subset\cD_{j+1}$ by \eqref{eq:Phi2}, and $\pi_j\cD_{j+1}\subset\cD_j^2$. So $\fm(\Phi_j^\lambda(\bK_j))\ge e^{-\kappa_j}\fm(\bK_j)$ for all $j<\nu$. By induction and (P2), $\fm(\Psi^\lambda_\nu(\bK))\ge\exp\bigl(-\sum_{j<\nu}\kappa_j\bigr)\fm(\bK)\ge e^{-\eta/8}\fe(\cY_\lambda)$ for every $\nu$. By Lemma~\ref{lem:limit}(i) and Lemma~\ref{lem:measure}(iii) the same bound holds for $\Psi^\lambda$.
+\end{proof}
+
+For $(\lambda,y)\in O_\infty$ let
+\begin{equation}\label{eq:Omega}
+\Omega_n=\lambda_n+\sum_{j\ge0}f_{j,n}(\pi_j(\lambda,y))\qquad(n\in\Z^d).
+\end{equation}
+By \eqref{eq:lip} and $\ell_j\le\kappa_j$ the series converges, and $|\Omega_n-\omega_{\nu,n}(\pi_\nu(\lambda,y))|\le\sum_{j\ge\nu}\kappa_j$ for $n\in\cA_\nu$.
+
+\begin{lemma}\label{lem:dyn}
+For every $\lambda$ the map $E_\lambda\circ\Psi^\lambda\colon\cY_\lambda\times\T^{\Z^d}\to H^s(\T^d)$ is continuous and injective. Let $y\in\cY_\lambda$, $U_y(\theta)=E_\lambda(\Psi^\lambda(y,\theta))$ and $\Omega=\Omega(\lambda,y)$. Then $\Omega$ is rationally independent, and $S_tU_y(\theta)=U_y(\theta+t\Omega)$ for all $t\in\R$ and $\theta\in\T^{\Z^d}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Continuity.} By Lemma~\ref{lem:limit}(iii) the $n$-th coordinates of $E_\lambda(\Psi^\lambda(y,\theta))$ and $E_\lambda(\Psi_\nu^\lambda(y,\theta))$ have modulus at most $(2C_n/\lambda_n)^{1/2}$. We have $\sum_n\ang n^{2s}C_n/\lambda_n<\infty$, since $C_n\le C\log(2+|n|)$ and $2s-2<-d$. By dominated convergence the coordinatewise continuity implies continuity into $H^s$. The map is injective by Lemma~\ref{lem:limit}(ii).
+
+\emph{Independence.} Let $k\ne0$ be an integer vector with finite support. For large $\nu$ we have $k\in\cK_\nu$, so $|k\cdot\omega_\nu(\pi_\nu(\lambda,y))|\ge\alpha_\nu$ by \eqref{eq:O}. On the other hand $|k\cdot(\Omega-\omega_\nu(\pi_\nu(\lambda,y)))|\le|k|_1\sum_{j\ge\nu}\kappa_j<\alpha_\nu$ for large $\nu$ by (P3). So $k\cdot\Omega\ne0$.
+
+\emph{Dynamics.} Fix $\theta$ and $T>0$, and let $x=(\lambda,y,\theta)$. Let $x_\nu(t)=(\lambda,y^\nu(t),\theta^\nu(t))$ be the solution, in the modes in $\cA_\nu$, of \eqref{eq:hameq} with the Hamiltonian $\cH_\nu=h_\nu+P_\nu$ and with $x_\nu(0)=\pi_\nu x$. As long as $\st{y^\nu(t)-\pi_\nu y}<\frac14\rho_\nu$, the point $x_\nu(t)$ is a real point of $\cD^2_\nu$, and Cauchy's estimate for $P_\nu$ in $\cD_\nu$ gives
+\[
+\frac{|\dot y^\nu_n|}{c_n}=\frac{|\lambda_n\partial_{\theta_n}P_\nu|}{c_n}\le\frac{2\Lambda_\nu\eps_\nu}{c\nuq}\le\kappa_\nu\rho_\nu,\qquad|\dot\theta^\nu_n-\omega_{\nu,n}(\lambda,y^\nu(t))|=|\lambda_n\partial_{y_n}P_\nu|\le\frac{2\Lambda_\nu\eps_\nu}{r_\nu c\nuq}\le\kappa_\nu .
+\]
+If $\nu$ is so large that $T\kappa_\nu<\frac14$, then the solution exists for $|t|\le T$, and $\st{y^\nu(t)-\pi_\nu y}\le T\kappa_\nu\rho_\nu$. By \eqref{eq:freqlip},
+\[
+|\theta^\nu_n(t)-\theta_n-t\,\omega_{\nu,n}(\pi_\nu(\lambda,y))|\le T(\tfrac32T\kappa_\nu\rho_\nu+\kappa_\nu)\qquad(n\in\cA_\nu).
+\]
+Together with the bound after \eqref{eq:Omega} we see that $\st{x_\nu(t)-\pi_\nu(\lambda,y,\theta+t\Omega)}\to0$ as $\nu\to\infty$, for $|t|\le T$. The segments between these points lie in $\cD^2_\nu$. By \eqref{eq:chain} and Lemma~\ref{lem:limit}(i),
+\begin{equation}\label{eq:conv}
+\text{every coordinate of }\Psi_\nu(x_\nu(t))\text{ converges to the same coordinate of }\Psi(\lambda,y,\theta+t\Omega).
+\end{equation}
+
+Let $u^\nu=E_\lambda(\Psi^\lambda_\nu(y,\theta))$, with all modes. As in the proof of continuity, $u^\nu\to U_y(\theta)$ in $H^s$. The map $\Psi_\nu^\lambda$ is canonical. So by \eqref{eq:normal} the curve $t\mapsto\Psi_\nu(x_\nu(t))$ solves \eqref{eq:hameq} with the Hamiltonian $\sum_{\cA_\nu}y_n+F_\nu$. This means that for $n\in\cA_\nu$ the $n$-th coordinate of $S_t^{\cA_\nu}u^\nu$ is the $n$-th coordinate of $E_\lambda(\Psi_\nu(x_\nu(t)))$. By \eqref{eq:conv} it converges to $U_y(\theta+t\Omega)_n$. On the other hand $S_t^{\cA_\nu}u^\nu\to S_tU_y(\theta)$ in $H^s$ by Lemma~\ref{lem:flow}(ii). Hence $S_tU_y(\theta)=U_y(\theta+t\Omega)$.
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1}}\label{sec:proof}
+
+Part (a) is Lemma~\ref{lem:flow}. For $\lambda\in\prod_n[a_n,a_n+w_n]$ let $\cT_\lambda=E_\lambda(\Psi^\lambda(\cY_\lambda\times\T^{\Z^d}))$; this is the union of the sets $U_y(\T^{\Z^d})$, $y\in\cY_\lambda$. By Lemma~\ref{lem:dyn}, $\cT_\lambda$ is a compact subset of $H^s(\T^d)$, the union is disjoint, each $U_y(\T^{\Z^d})$ is an infinite-dimensional Kronecker torus of $S_t$, and $\cT_\lambda$ is invariant. By Lemma~\ref{lem:measure}(i) and Lemma~\ref{lem:image}
+\begin{equation}\label{eq:lower}
+g_\lambda(\cT_\lambda)\ge e^{-\eta/8}\fe(\cY_\lambda).
+\end{equation}
+
+By Lemma~\ref{lem:survive} and Fubini's theorem the function $1-\fe_\bY(\cY_\lambda)$ of $\lambda$ is measurable, and its mean value under $\PP$ is at most $\eta$. So by Markov's inequality
+\begin{equation}\label{eq:markov}
+\fe(\cY_\lambda)=\fe(\bY)\,\fe_\bY(\cY_\lambda)\ge\fe(\bY)(1-\eta^{1/2})\qquad\text{with probability at least }1-\eta^{1/2}.
+\end{equation}
+If $Y_n=[\eta_n,\log(1/\eta_n)]$, then $\int_{Y_n}e^{-y}dy=e^{-\eta_n}-\eta_n\ge1-2\eta_n$. Since $\sum_n\eta_n=\eta/4$, we have
+\begin{equation}\label{eq:eY}
+\fe(\bY)\ge1-\tfrac\eta2\ \text{ in Case II},\qquad\fe(\bY)\ge(1-\tfrac\eta2)\prod_{|n|\le R_0}\int_\delta^{2\delta}e^{-y}dy>0\ \text{ in Case I}.
+\end{equation}
+
+\emph{Part} (b). In Case I, the event in \eqref{eq:markov} has probability at least $1-\eta^{1/2}$. If it happens, then $\fe(\cY_\lambda)>0$ by \eqref{eq:eY}, $g_\lambda(\cT_\lambda)>0$ by \eqref{eq:lower}, and hence $\mu_\lambda(\cT_\lambda)>0$. We use this for $\eta=4^{-i}$, $i=1,2,\dots$, each time with a suitable $L_0$. The probability that none of these events happens is at most $\inf_i2^{-i}=0$. Let $\cT$ be the set $\cT_\lambda$ for the first $i$ for which the event happens.
+
+\emph{Part} (c). We use Case II with a small number $\eta'\le\eta^2$ in place of $\eta$. By \eqref{eq:lower}, \eqref{eq:markov} and \eqref{eq:eY}, with probability at least $1-\eta'^{1/2}\ge1-\eta$ we have $g_\lambda(\cT_\lambda)\ge e^{-\eta'/8}(1-\frac12\eta')(1-\eta'^{1/2})\ge1-2\eta'^{1/2}$. By Lemma~\ref{lem:limit}(iii) all $u\in\cT_\lambda$ satisfy $|v_nu_n|\le b_n$. So $|F(V*u)|\le\tau C_2\le1$ on $\cT_\lambda$, where $F$ is the function in \eqref{eq:Ham} for $H_\tau$. Moreover $H_\tau\ge-C_H$. Hence
+\[
+\mu_\lambda(H^s\setminus\cT_\lambda)\le\frac{e^{C_H}g_\lambda(H^s\setminus\cT_\lambda)}{e^{-1}g_\lambda(\cT_\lambda)}\le e^{C_H+1}\,\frac{2\eta'^{1/2}}{1-2\eta'^{1/2}}.
+\]
+This is at most $\eta$ if $\eta'$ is small. Then we fix $L_0=L_*(\eta')$ and $\tau_0=\tau(L_0)$, and put $\cT=\cT_\lambda$.
+
+\emph{Part} (d). Let $u(0)=U_y(\theta)\in\cT$. By Lemma~\ref{lem:dyn} the number $\lambda_n|u_n(t)|^2$ is the $y_n$-component of $\Psi^\lambda(y,\theta+t\Omega)$. By Lemma~\ref{lem:limit}(iii) it lies in $[(1-\frac\eta4)y_n,(1+\frac\eta4)y_n]$ for all $t$. The quotient of two such numbers lies in $[1-\eta,1+\eta]$ and in $[\frac12,2]$. In part (c) this holds with $\eta'\le\eta$ in place of $\eta$.
+
+\emph{Part} (e). Let $\cT=\cT_\lambda$, and let $\by\colon\cT\to\cY_\lambda$ be the map with $\by=y$ on $U_y(\T^{\Z^d})$. It is continuous, because the inverse of an injective continuous map on a compact set is continuous. Let $\mu'$ be the normalized restriction of $\mu$ to $\cT$, and let $\mu'=\int\mu'_y\,d(\by_*\mu')(y)$ be its disintegration along $\by$; so $\mu'_y$ lives on $U_y(\T^{\Z^d})$. The map $S_t$ preserves $\mu'$ and $\by$. By the uniqueness of the disintegration, for almost every $y$ the measure $\mu'_y$ is invariant under $S_t$ for all rational $t$, hence for all $t$. So the measure $\mu''_y=(U_y^{-1})_*\mu'_y$ on $\T^{\Z^d}$ is invariant under $\theta\mapsto\theta+t\Omega$ for all $t$. Its Fourier coefficients satisfy $\widehat{\mu''_y}(k)(1-e^{-itk\cdot\Omega})=0$ for all $t$, so they vanish for $k\ne0$, and $\mu''_y$ is the Haar measure. The same argument shows that the Haar measure is the only invariant probability measure of this flow, so it is ergodic. This proves the first statement.
+
+For the second one, note that $\lambda_0|u_0|^2\le2C_0$ on $\cT$ by Lemma~\ref{lem:limit}(iii). The set of all $u$ that violate this inequality has positive $\mu$-measure. So $0<\mu(\cT)<1$. As $\cT$ is invariant, $(S_t,\mu)$ is not ergodic.\qed
+
+\begin{remark}
+The quadratic growth of $a_n$ is not important for Theorem~\ref{thm:main}. If $C^{-1}\ang n^{q}\le a_n\le C\ang n^{q'}$ with $0<q\le q'$, the same proof works for $s<(q-d)/2$.
+\end{remark}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:levels}}{2}}\label{sec:levels}
+
+Let $d=1$ and $H(z,\bar z)=Q(|z|^2)$; so $\partial_{\bar z}H(z,\bar z)=Q'(|z|^2)z$. For $n\in\Z$ the variables $|u_n|^2$ are independent under $g$ and have mean $\lambda_n^{-1}$ and variance $\lambda_n^{-2}$. Since $\sum\lambda_n^{-1}<\infty$ and $\sum n^2\lambda_n^{-2}<\infty$, the sum and the limit in \eqref{eq:massmom} exist and are finite $g$-almost everywhere, hence $\mu$-almost everywhere.
+
+\emph{Conservation.} Let $u(t)=S_tu(0)$ with $u(0)\in H^s(\T)$, and let $\phi=V*u(t)$, a smooth function. By \eqref{eq:modes}, for $R\to\infty$,
+\begin{align*}
+\frac d{dt}\sum_{|n|\le R}|u_n|^2&=-2\Im\sum_{|n|\le R}\overline{u_n}\cN_n\ \longrightarrow\ -2\Im\int\overline\phi\,Q'(|\phi|^2)\phi\,dx=0,\\
+\frac d{dt}\sum_{|n|\le R}n|u_n|^2&=-2\Im\sum_{|n|\le R}n\,\overline{u_n}\cN_n\ \longrightarrow\ -2\Im\int i\,\overline{\partial_x\phi}\,(\partial_{\bar z}H)(\phi)\,dx=-\int\partial_x\bigl(H(\phi,\overline\phi)\bigr)dx=0,
+\end{align*}
+uniformly for $t$ in bounded intervals. So if $\bm(u(0))$ exists, then $\bm(u(t))$ exists and has the same value. The same is true for $\bp$.
+
+\emph{The level sets.} Since $S_t$ preserves $\mu$ and $(\bm,\bp)$, the measure $\mu_b$ is invariant under $S_t$ for $\varrho$-almost every $b$; this follows as in part (e) above. Let $\cC$ be the closed set of all $u\in H^s(\T)$ with $\lambda_n|u_n|^2\le2C_n$ for all $n\in\Z$. By Lemma~\ref{lem:limit}(iii) we have $\cT\subset\cC$. We claim that
+\begin{equation}\label{eq:C}
+\mu_b(\cC)<1\qquad\text{for }\varrho\text{-almost every }b .
+\end{equation}
+
+Let $\cB$ be the Borel set of all $b\in\R^2$ with $\mu_b(\cC)=1$. We use the variables $y_n=\lambda_n|u_n|^2$. By Lemma~\ref{lem:measure}(i) the law of $y=(y_n)$ under $g$ is $\fe$. We have $\bm(u)=\bm^\circ(y)$ and $\bp(u)=\bp^\circ(y)$, where
+\[
+\bm^\circ(y)=\sum_n\frac{y_n}{\lambda_n},\qquad\bp^\circ(y)=\lim_{R\to\infty}\sum_{|n|\le R}\frac{n(y_n-1)}{\lambda_n}.
+\]
+Let $\cY_*$ be the set of all $y\in(0,\infty)^\Z$ for which both limits exist and are finite and $(\bm^\circ(y),\bp^\circ(y))\in\cB$. The measures $\mu$ and $g$ have the same null sets. So $\varrho(\cB)=0$ if and only if $\fe(\cY_*)=0$. The set of all $u\notin\cC$ with $(\bm(u),\bp(u))\in\cB$ has the $\mu$-measure $\int_\cB\mu_b(H^s\setminus\cC)\,d\varrho(b)=0$. Hence
+\begin{equation}\label{eq:null}
+\fe\bigl(\{y\in\cY_*:\ y_n>2C_n\text{ for some }n\}\bigr)=0 .
+\end{equation}
+
+Suppose that $\fe(\cY_*)>0$. Then there is $q>0$ such that the set $\cY'=\{y\in\cY_*:y_0>2\lambda_0q\}$ has positive $\fe$-measure. Since $C_N\le C\log(2+N)$ and $\lambda_N\ge C_a^{-1}N^2$, there is $N\ge1$ with $\lambda_Nq>2C_N$. Let $\zeta\in\R^\Z$ be the vector with $\zeta_N=\lambda_N$, $\zeta_{-N}=\lambda_{-N}$, $\zeta_0=-2\lambda_0$ and $\zeta_n=0$ for all other $n$. For $y\in\cY'$ all coordinates of $y+q\zeta$ are positive, and
+\[
+\bm^\circ(y+q\zeta)=\bm^\circ(y)+q(1+1-2)=\bm^\circ(y),\qquad\bp^\circ(y+q\zeta)=\bp^\circ(y)+q(N-N)=\bp^\circ(y).
+\]
+So $y+q\zeta\in\cY_*$, and the $N$-th coordinate of $y+q\zeta$ is larger than $\lambda_Nq>2C_N$. By \eqref{eq:null}, $\fe(\cY'+q\zeta)=0$. But only three coordinates are shifted, so $\fe(\cY'+q\zeta)=\exp(-q\sum_n\zeta_n)\,\fe(\cY')>0$. This is a contradiction, and \eqref{eq:C} is proved.
+
+For $\varrho$-almost every $b$ we have $\mu_b(\cT)\le\mu_b(\cC)<1$. If also $\mu_b(\cT)>0$, then $\cT$ is an invariant set with $0<\mu_b(\cT)<1$, so $\mu_b$ is not ergodic. Finally $\mu(\cT)=\int\mu_b(\cT)\,d\varrho(b)\le\varrho(\{b:\mu_b(\cT)>0\})$.\qed
+
+\begin{remark}\label{rem:levels}
+The same proof gives two more statements. (1) Let $d=1$ and let $H$ be any polynomial as in (H). Then Theorem~\ref{thm:levels} holds with $\bp$ in place of $(\bm,\bp)$. Here one takes $\zeta_0=\lambda_0$, $\zeta_n=0$ for $n\ne0$, and $q$ with $\lambda_0q>2C_0$. (2) Let $d\le3$ and $H=Q(|z|^2)$. Then Theorem~\ref{thm:levels} holds with the renormalized mass $\lim_{R\to\infty}\sum_{|n|\le R}(|u_n|^2-\lambda_n^{-1})$ in place of $(\bm,\bp)$; the limit exists $\mu$-almost everywhere, since $\sum_n\lambda_n^{-2}<\infty$. Here one takes $\zeta_N=\lambda_N$ for one $N\in\Z^d$ with large $|N|$, $\zeta_0=-\lambda_0$, and all other coordinates equal to zero.
+\end{remark}
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human. It was found by an AI agent and first written down as a set of notes. This text was written from the notes by an AI agent, which derived every step again.
+
+\emph{Audit.} A second AI agent, which had no part in finding the proof, checked the notes line by line and found no error. Its audit covered all parts of Theorem~\ref{thm:main} and a weaker form of Theorem~\ref{thm:levels}, namely that it is not true that almost every $\mu_b$ is ergodic. The corrections concern the scope, the credit and the description of earlier work; they are included here. The report on \cite{Vi85}, comments (1) and (2) after Theorem~\ref{thm:main} and Remark~\ref{rem:levels} go back to this audit. The second agent then read this paper from the beginning to the end, including the changes listed below, and found no error. After that only the wording was changed, as it had proposed: in the abstract, in Theorem~\ref{thm:levels} and in this section.
+
+\emph{Blind reconstruction.} A third AI agent saw only the statement of parts (a), (b), (e) of Theorem~\ref{thm:main} and of part (c) for the polynomial $H(\tau z,\tau\bar z)$. It found a complete proof of its own. This proof works in the variables $u_n$, with another norm and with other small divisor conditions, which do not need Lemma~\ref{lem:count}. Theorem~\ref{thm:levels}, part (d) and the case of low temperature in (c) were not part of it.
+
+\emph{Second audit.} A fourth AI agent, which had no part in the earlier work on this problem, checked this paper line by line before it had read the notes or the first audit, and found no error in the mathematics. It also read the blind reconstruction and found no error in it. Its only correction concerns the entry \cite{Vi85} of the bibliography. The credit for part (a) of Theorem~\ref{thm:main} was added on its suggestion. Later the agent that coordinates the project read the whole paper and derived each step again, except for the quoted results; it found no error.
+
+\emph{Changes after the first audit.} The parameters in Table~\ref{tab:param} and the conditions in Lemma~\ref{lem:param} were simplified. Lemma~\ref{lem:measure} is stated separately and for general maps. In Lemma~\ref{lem:dyn} the dynamics on the tori is obtained from the convergence of the truncated flows in Lemma~\ref{lem:flow}(ii). The idea of the proof of the last statement in (e) is taken from the blind reconstruction. Theorem~\ref{thm:levels} is stronger than in the notes and has a new proof.
+
+Two numerical tests were made; the proof does not depend on them. For the three modes $0,1,-1$ and the cubic nonlinearity, the vector field \eqref{eq:hameq} was compared with the one in the variables $u_n$, and one averaging step as in Section~\ref{sec:iter} was carried out; this tests the signs. The second agent evaluated the conditions (P1)--(P3) with a program of its own, in logarithmic form, for the five choices $(1,3,1,\frac1{10},0)$, $(1,4,1,\frac1{10},100)$, $(2,4,1,\frac1{100},2)$, $(3,6,\frac12,\frac1{10},0)$, $(1,\frac52,1,\frac1{10},1)$ of $(d,\gamma,c_V,\eta,m)$ and for values of $\log L_0$ from $10$ to $10^{12}$; the program (\texttt{audit/final\_params.py}) and its output are stored with the audit. The conditions fail for small $L_0$. They hold for all tested values with $\log L_0\ge3\cdot10^4$ in the four examples with $\gamma\ge3$, and with $\log L_0\ge10^{11}$ in the example with $\gamma=5/2$.
+
+\begin{thebibliography}{99}
+
+\bibitem[BC26]{BC26} R.~Bottini and L.~Corsi, \emph{Almost-periodic solutions for quasi-integrable Hamiltonian systems on an infinite lattice}, arXiv:2612.20670v1, 13 December 2026. Preprint, not refereed.
+
+\bibitem[BCGP24]{BCGP24} L.~Biasco, L.~Corsi, G.~Gentile and M.~Procesi, \emph{Asymptotically full measure sets of almost-periodic solutions for the NLS equation}, arXiv:2412.02648v2, 25 January 2025. Preprint, not refereed.
+
+\bibitem[BGR24]{BGR24} J.~Bernier, B.~Gr\'ebert and T.~Robert, \emph{Infinite dimensional invariant tori for nonlinear Schr\"odinger equations}, arXiv:2412.11845v2, 12 February 2025. Preprint, not refereed.
+
+\bibitem[BMP23]{BMP23} L.~Biasco, J.~E.~Massetti and M.~Procesi, \emph{Small amplitude weak almost periodic solutions for the 1D NLS}, Duke Math. J. \textbf{172} (2023), no.~14, 2643--2714. Numbering of arXiv:2106.00499v3.
+
+\bibitem[BMT19]{BMT19} D.~Bambusi, A.~Maiocchi and L.~Turri, \emph{A large probability averaging theorem for the defocusing NLS}, Nonlinearity \textbf{32} (2019), no.~10, 3661--3694. Numbering of arXiv:1805.10072.
+
+\bibitem[Bo94]{Bo94} J.~Bourgain, \emph{Periodic nonlinear Schr\"odinger equation and invariant measures}, Comm. Math. Phys. \textbf{166} (1994), no.~1, 1--26.
+
+\bibitem[Bo96]{Bo96} J.~Bourgain, \emph{Construction of approximative and almost periodic solutions of perturbed linear Schr\"odinger and wave equations}, Geom. Funct. Anal. \textbf{6} (1996), no.~2, 201--230. We read the preprint IHES/M/95/80.
+
+\bibitem[Bo98]{Bo98} J.~Bourgain, \emph{On nonlinear Schr\"odinger equations}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{S88} (1998), 11--21.
+
+\bibitem[Bo05]{Bo05} J.~Bourgain, \emph{On invariant tori of full dimension for 1D periodic NLS}, J. Funct. Anal. \textbf{229} (2005), no.~1, 62--94. We read the abstract only; the decay rate is quoted from \cite[(1.2)]{Co24}.
+
+\bibitem[Bo06]{Bo06} J.~Bourgain, \emph{Nonlinear Schr\"odinger equation with a random potential}, Illinois J. Math. \textbf{50} (2006), no.~1--4, 183--188. We read it as an automatic text extraction only.
+
+\bibitem[BP26]{BP26} J.~Bernier and M.~Procesi, \emph{Lagrangian invariant tori for completely resonant nonlinear Schr\"odinger equations}, arXiv:2610.26044, 19 October 2026. Preprint, not refereed. We read the introduction.
+
+\bibitem[CGP24]{CGP24} L.~Corsi, G.~Gentile and M.~Procesi, \emph{Maximal tori in infinite-dimensional Hamiltonian systems: a renormalisation group approach}, Regul. Chaotic Dyn. \textbf{29} (2024), no.~4, 677--715. Numbering of arXiv:2404.09025.
+
+\bibitem[Co24]{Co24} H.~Cong, \emph{The existence of full dimensional KAM tori for nonlinear Schr\"odinger equation}, Math. Ann. \textbf{390} (2024), no.~1, 671--719. We read the introduction of arXiv:2103.14777.
+
+\bibitem[DFP26]{DFP26} D.~Dolgopyat, B.~Fayad and J.~Paradela, \emph{Kolmogorov invariant torus theorem for weakly interacting particles I: Full dimensional tori}, arXiv:2605.15928v1, 15 May 2026. Preprint, not refereed.
+
+\bibitem[FSW86]{FSW86} J.~Fr\"ohlich, T.~Spencer and C.~E.~Wayne, \emph{Localization in disordered, nonlinear dynamical systems}, J. Stat. Phys. \textbf{42} (1986), no.~3--4, 247--274. We could read only the abstract and the first two pages; the theorem is restated in X.~Yuan, arXiv:1212.4559, Theorem~1.
+
+\bibitem[LRS88]{LRS88} J.~L.~Lebowitz, H.~A.~Rose and E.~R.~Speer, \emph{Statistical mechanics of the nonlinear Schr\"odinger equation}, J. Stat. Phys. \textbf{50} (1988), no.~3--4, 657--687.
+
+\bibitem[MV97]{MV97} H.~P.~McKean and K.~L.~Vaninsky, \emph{Cubic Schr\"odinger: the petit canonical ensemble in action-angle variables}, Comm. Pure Appl. Math. \textbf{50} (1997), no.~7, 593--622. We could read only the summary in \cite{Va97}.
+
+\bibitem[OQ13]{OQ13} T.~Oh and J.~Quastel, \emph{On invariant Gibbs measures conditioned on mass and momentum}, J. Math. Soc. Japan \textbf{65} (2013), no.~1, 13--35; arXiv:1012.3432.
+
+\bibitem[Po90]{Po90} J.~P\"oschel, \emph{Small divisors with spatial structure in infinite dimensional Hamiltonian systems}, Comm. Math. Phys. \textbf{127} (1990), no.~2, 351--393. Numbering of the author's preprint version.
+
+\bibitem[Po02]{Po02} J.~P\"oschel, \emph{On the construction of almost periodic solutions for a nonlinear Schr\"odinger equation}, Ergodic Theory Dynam. Systems \textbf{22} (2002), no.~5, 1537--1549. Numbering of the author's preprint version.
+
+\bibitem[TL26]{TL26} Z.~Tong and Y.~Li, \emph{What is the fate of full-dimensional tori with polynomial decay in nonlinear Schr\"odinger equations?}, arXiv:2610.22072v4, 20 December 2026. Preprint, not refereed. We read the introduction.
+
+\bibitem[Va97]{Va97} K.~L.~Vaninsky, \emph{Gibbs' states for Moser--Calogero potentials}, Internat. J. Modern Phys. B \textbf{11} (1997), no.~1--2, 203--211; arXiv:solv-int/9607008.
+
+\bibitem[VB85]{VB85} M.~Vittot and J.~Bellissard, \emph{Invariant tori for an infinite lattice of coupled classical rotators}, preprint CPT-85/P.1796, Centre de Physique Th\'eorique, Marseille, July 1985. Not published in a journal, as far as we know.
+
+\bibitem[Vi85]{Vi85} M.~Vittot, \emph{Th\'eorie classique des perturbations et grand nombre de degr\'es de libert\'e}, thesis, Universit\'e de Provence, Marseille, 1985. We could not find a copy. The title is taken from the references of \cite{Po90}; \cite{VB85} cites the thesis without a title, as preprint CPT-85/P.1775, in preparation.
+
+\end{thebibliography}
+
+\end{document}

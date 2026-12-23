@@ -126,6 +126,10 @@ Counts: SOLVED 11, PARTIALLY SOLVED 15, STILL OPEN 39, UNCLEAR 1, EXCLUDED-OWNER
 - Attackability: 2 (an intermediate class, e.g. sum |f^(k)|^2 (log log k)^c < infinity via GCD-sum bounds, is a plausible partial target, but the GCD-sum route is already exploited by Weber and Aistleitner-Berkes-Seip; novelty must be checked against those papers).
 
 ### P089 Riesz-Raikov a.e. theorem (1/N) sum f(theta^n x) -> int f for non-algebraic theta (ZB-020) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (AI-generated proof; one hostile audit by AI, no
+  complete independent reconstruction, not checked by a human): for every real theta > 1 the averages converge almost
+  everywhere for all f in L^2 with sum_k |f^(k)|^2 (1 + log+ log+ log+ |k|)^2 < infinity. The question for all f in
+  L^2 stays open. See the sheet.
 - Evidence: Bourgain proves the L^2 statement for algebraic theta (Israel Math. Conf. Proc. 3 (1990)); extended to algebraic endomorphisms of R^p by J.-C. Lootgieter, Ann. Inst. Fourier 57 (2007) (doi 10.5802/aif.2252). For a FIXED f in L^1 the convergence holds for almost every theta > 1: E. Rio, "Lois fortes des grands nombres presque sures pour les sommes de Riesz-Raikov", Probab. Theory Relat. Fields 118 (2000), doi 10.1007/PL00008745, Theorem 1 (exceptional theta-set depends on f); K. Fukuyama, Colloq. Math. 90 (2001) (doi 10.4064/cm90-2-9) generalizes to lambda_k = mu_k^t for a.e. t.
 - What remains: Bourgain's actual question: is algebraicity needed, i.e. does a.e. convergence hold for all f in L^2 for every (or some explicit) transcendental theta, or is there a transcendental theta and f in L^2 with divergence? Undecided. Bourgain's companion theorem (a.e. convergence of f * mu_j for all f in L^infty iff theta algebraic, same paper) suggests algebraicity may matter.
 - Searches done: arXiv API abs:"Riesz-Raikov" OR abs:"Raikov" (no relevant hits); web "almost everywhere convergence (1/N) sum f(theta^n x) transcendental theta Bourgain algebraic theta Riesz-Raikov L^2 question"; web "Riesz-Raikov sums transcendental theta counterexample almost everywhere divergence ... Liouville number" (no counterexample reported).
@@ -184,7 +188,13 @@ Counts: SOLVED 11, PARTIALLY SOLVED 15, STILL OPEN 39, UNCLEAR 1, EXCLUDED-OWNER
 - Attackability: 4 (per deep status: a concrete, elementary CONDITIONAL counterexample already exists and needs audit; verifying/refining it is a checkable new result).
 
 ### P128 Structure of the uniqueness classes U and S_3 (ABGHV, GAFA 1995) (ZB-057) -- STATUS: STILL OPEN
-- Evidence: ABGHV: "The structure of sets of classes U and S3 remains rather unclear. There is a large gap between the known necessary condition ... and the sufficient one ... (E' is finite)." Partial progress: Yu. Ya. Vymenets, "On sets of uniqueness for harmonic functions in the unit circle", Zap. Nauchn. Sem. POMI 222 (1995) 78-123 (J. Math. Sci. 87:5 (1997) 3828-3858, doi 10.1007/BF02355827): there exist countable closed uniqueness sets for the logarithmic potential (f in C(T), f|_E = 0, U^f|_E = 0 => f = 0), while every countable porous closed subset of T is a non-uniqueness set. No later work (the translation has 0 recorded citations).
+- Update of 22 December 2026: Partial results of this project (AI-generated proofs, audited by AI, not refereed, not
+  checked by a human), 22 December 2026: see the sheet and papers/p128-null-sets-uniqueness-harmonic-functions.pdf. A
+  closed set E of length zero is in S_3 if only finitely many of its points have a finite Marcinkiewicz integral, and
+  it is not in S_3 if uncountably many have; a symmetric Cantor set of length zero is in S_3 if and only if the sum of
+  the squares of its ratios is infinite. As printed, the Proposition on p. 101 and the examples on pp. 102 and 120 of
+  Vymenets (Zap. Nauchn. Sem. POMI 222) are not correct; his existence theorems remain true. The question stays open.
+- Evidence: ABGHV: "The structure of sets of classes U and S3 remains rather unclear. There is a large gap between the known necessary condition for E not in U (m(E) = 0) and the sufficient one ... (E' is finite)." Partial progress: Yu. Ya. Vymenets, "On sets of uniqueness for harmonic functions in the unit circle", Zap. Nauchn. Sem. POMI 222 (1995) 78-123 (J. Math. Sci. 87:5 (1997) 3828-3858, doi 10.1007/BF02355827): there exist countable closed uniqueness sets for the logarithmic potential (f in C(T), f|_E = 0, U^f|_E = 0 => f = 0), while every countable porous closed subset of T is a non-uniqueness set. By a theorem of Carleson (1952) every Beurling-Carleson set (closed, null, sum |I| log(1/|I|) < infinity over the complementary arcs) is a non-uniqueness set (Vymenets, pp. 119-120; added 22 December 2026). No later work (the translation has 0 recorded citations).
 - What remains: a characterization (or sharp necessary/sufficient metric conditions) of U and S_3; the question is open-ended.
 - Searches done: web "Vymenets uniqueness sets Cauchy problem Laplace equation logarithmic potential Zap. Nauchn. Sem. POMI 222 1995"; arXiv queries listed in targets/abghv-interp/STATUS.md Sec. 1.7 (all:"free interpolation" AND all:porous, all:"logarithmic potentials" AND all:uniqueness ..., au:Havin: nothing relevant).
 - Most recent source confirming openness: Vymenets 1995 (abstract): "the structure of sets mentioned in the title is not trivial"; nothing later.
@@ -339,6 +349,11 @@ Counts: SOLVED 11, PARTIALLY SOLVED 15, STILL OPEN 39, UNCLEAR 1, EXCLUDED-OWNER
 - Attackability: 2 (the 2/3 barrier is now proved for absolute-value methods; going beyond needs genuinely new cancellation input).
 
 ### P256 Width of regular nodal arcs on T^2 is at most lambda^{-1+eps} (Bourgain-Rudnick Conjecture 1) (AX1-037) -- STATUS: STILL OPEN
+- Update of 22 December 2026: if A. Radomskii, arXiv:2612.26799v1 (Corollary 1.2, the Cilleruelo-Granville conjecture;
+  unrefereed, see P232) is correct, Theorem 2 of Bourgain and Rudnick holds with the exponent 1 in place of 1/2 (their
+  own remark after Theorem 2; the deduction was written out in lit-checks/P256.md). This concerns all arcs outside a
+  negligible part of the nodal set. For every regular arc the best bound is still lambda^{-1/3+eps}; the conjecture
+  stays open.
 - Evidence: Bourgain-Rudnick, Ann. Henri Poincare 12 (2011) 1027-1053, arXiv:1012.3843: w(C) << lambda^{-1/3+eps} for every regular arc (Thm 1, via Jarnik: arcs of length about lambda^{1/3} carry at most 2 lattice points; the authors note this step can be saturated); exponent 1/2 off a lambda^{1-delta} portion of the nodal length (Thm 2; exponent 1 there under Cilleruelo-Granville); exponent 1 on a positive proportion of the nodal length (Thm 3); the conjecture holds for almost all E. No later improvement of the uniform exponent 1/3 found.
 - Searches done: arXiv API abs:nodal AND (abs:width OR abs:thickness) AND (abs:torus OR abs:toral) (only 1012.3843 itself); Semantic Scholar citations of arXiv:1012.3843 (37 citing works; none studies arc width); full-text grep ("width", "1/3", "Bourgain-Rudnick") of the newest related works Xie-Zhang arXiv:2610.37423 (Oct 2026, L^p bounds for toral eigenfunctions), Cherubini-Laaksonen arXiv:2007.12143, Sartori arXiv:1911.06247 (no width result).
 - Most recent source confirming openness: no explicit restatement found; the evidence is that none of the 37 citing works (through Oct 2026) improves Theorem 1.

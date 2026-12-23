@@ -1,0 +1,18 @@
+c = 1/2; columns: set, |F|, max over random signs of L(eps) (upper and lower bound), R, largest ratio of Theorem A, seconds
+box 2 grid 12^3 Lambda_c  |F|=  20  L in [3.732,3.763]  R <= 1.198 (>= 1.188 for these signs)  A=1.053  0s
+box 2 grid 12^3 one pair  |F|=  12  L in [2.985,3.016]  R <= 1.161 (>= 1.148 for these signs)  A=1.028  0s
+box 2 grid 12^3 n1=n2     |F|=   6  L in [2.145,2.153]  R <= 1.142 (>= 1.138 for these signs)  A=1.020  0s
+box 2 grid 12^3 full box  |F|=  27  L in [4.046,4.078]  R <= 1.284 (>= 1.274 for these signs)  A=1.068  0s
+box 4 grid 20^3 Lambda_c  |F|= 100  L in [7.882,7.964]  R <= 1.269 (>= 1.256 for these signs)  A=1.054  1s
+box 4 grid 20^3 one pair  |F|=  60  L in [6.233,6.292]  R <= 1.243 (>= 1.231 for these signs)  A=1.036  1s
+box 4 grid 20^3 n1=n2     |F|=  20  L in [3.784,3.799]  R <= 1.182 (>= 1.177 for these signs)  A=1.023  1s
+box 4 grid 20^3 full box  |F|= 125  L in [8.592,8.696]  R <= 1.301 (>= 1.286 for these signs)  A=1.066  1s
+box 8 grid 36^3 Lambda_c  |F|= 620  L in [18.949,19.274]  R <= 1.314 (>= 1.292 for these signs)  A=1.056  2s
+box 8 grid 36^3 one pair  |F|= 360  L in [15.067,15.283]  R <= 1.259 (>= 1.241 for these signs)  A=1.034  2s
+box 8 grid 36^3 n1=n2     |F|=  72  L in [6.817,6.875]  R <= 1.245 (>= 1.234 for these signs)  A=1.033  2s
+box 8 grid 36^3 Sigma_c   |F|=  12  L in [2.367,2.427]  R <= 1.463 (>= 1.428 for these signs)  A=1.132  2s
+box 8 grid 36^3 full box  |F|= 729  L in [20.134,20.507]  R <= 1.341 (>= 1.316 for these signs)  A=1.066  2s
+
+real	0m15.676s
+user	0m14.720s
+sys	0m0.694s

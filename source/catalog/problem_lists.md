@@ -291,6 +291,11 @@ Total entries: 49 (PL-001 .. PL-049), of which 2 are placeholders for problem li
   bound like $(\log t)^C$). Needs the printed PDF or the related CMP 1999 / J. Anal. Math. 1999 papers to state
   it. Status: UNKNOWN. Remark (iii) in the same section says power-like growth can occur when the time
   dependence has limited smoothness.
+- Corrected 22 December 2026: display (10.3), read from the image in the HTML, is $\|S(t)\phi\|_{H^s}\le
+  C_{\varepsilon,s}|t|^\varepsilon\|\phi\|_{H^s}$, not a logarithmic bound. The question is solved. The bound holds
+  for every smooth real potential whose derivatives are all bounded, with no other condition on the time dependence:
+  Bourgain, J. Anal. Math. 77 (1999), 315-348, Proposition 1; Delort, IMRN 2010, 2305-2328, Theorem 1.1. See
+  `hunt-2026-12-20/lit-checks/P162.md`.
 
 ### PL-022  Nonlinear analogues of the linear time-dependent results
 - Paper: as PL-020. Link: as PL-020

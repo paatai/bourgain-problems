@@ -40,7 +40,7 @@
 \paragraph{Location.} Section 5 ("Further comments"), last paragraphs.
 \paragraph{Year.} 2013.
 \paragraph{How the text was read.} arXiv full text (TeX)
-\paragraph{Catalog heading.} Jean Bourgain, "On toral eigenfunctions and the random wave model"; arXiv:1303.2881v1 (2013-03-12)
+\paragraph{Catalog heading.} {\sloppy Jean Bourgain, "On toral eigenfunctions and the random wave model"; arXiv:1303.2881v1 (2013-03-12)\par}
 \paragraph{Link.} \url{https://arxiv.org/abs/1303.2881}
 
 \subsection{Verbatim quotation}
@@ -62,7 +62,7 @@ Deterministic implementation of the random wave model beyond flat tori
 The catalog's one-line summary of the same question is: Deterministic implementation of the random wave model beyond flat tori.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
 Pointer in the status table: Abert-Bergeron-Le Masson arXiv:1810.05601.
 
@@ -73,12 +73,36 @@ the deterministic results are on T$^{2}$ or are not eigenfunctions of a compact 
 \item Romaniega-Sartori, arXiv:2011.03467: deterministic Helmholtz solutions on R$^{m}$.
 \item Ingremeau-Rivera, arXiv:2011.02943: evolved Lagrangian states, not eigenfunctions.
 \item Abert-Bergeron-Le Masson, arXiv:1810.05601: weak versions only.
+\item A. Enciso, A. Garc{\'{i}}a-Ruiz, D. Peralta-Salas, "Local limits of high energy eigenfunctions on integrable billiards", arXiv:2502.01291v1 (2025, unrefereed), Lemmas A.17 and A.18: for the Dirichlet and the Neumann problem on the unit square, explicit eigenfunctions \(u_{n_j}\), with \((n_j)\) of density one, whose only local limit is Berry's Gaussian field. After reflection these are eigenfunctions of a flat torus, and the proof uses the first item above.
+\item For the arithmetic hyperbolic case, which Bourgain mentions, one Gaussian moment is known for an explicit thin sequence: P. Humphries, R. Khan, "On the random wave conjecture for dihedral Maa{\ss} forms", Geom. Funct. Anal. 30 (2020) 34--125, arXiv:1904.05235, Theorem 1.9: the fourth moment of dihedral Maa{\ss} newforms on \(\Gamma_0(D)\backslash\mathbb H\) tends to the Gaussian value \(3/\mathrm{vol}\).
 \end{itemize}
+\paragraph{What remains}
+In the literature: an explicit sequence of eigenfunctions with Gaussian local limits on a closed manifold that is not flat. (For flat quotients of tori, such as the flat Klein bottle, Bourgain's construction applies at once.) Round spheres are settled in the section ``Our progress''; the arithmetic hyperbolic case, natural bases of eigenfunctions, and manifolds without large multiplicities stay open.
 \paragraph{Most recent source confirming openness}
 Abert-Bergeron-Le Masson (v2 2022): "We prove some weak versions of these conjectures."
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audits and two blind reconstructions by AI agents; not checked by a human).}
+
+In the literal reading of the question (some closed manifold that is not flat) the answer is yes: on every round sphere there are explicit sequences of eigenfunctions that satisfy the random wave model.
+
+\emph{Notation.} Let \(d\ge2\), and let \(F\) be the stationary Gaussian field on \(\R^d\) whose spectral measure is uniform on the unit sphere. Eigenfunctions \(f_n\) on a closed \(d\)-dimensional manifold \(M\), \(-\Delta f_n=\lambda_n^2f_n\) with \(\lambda_n\to\infty\), \emph{satisfy the random wave model} if, for \(x\) uniformly distributed in any fixed set of positive measure, the functions \(z\mapsto f_n(\exp_x(z/\lambda_n))\) converge in law to \(F\), in \(C^k\) on every ball and for every \(k\). This implies the requirement that Bourgain puts on the vectors \(J_x\). On \(S^d\) let \(\sigma\) be the normalized measure, \(M_l\) the dimension of the space of spherical harmonics of degree \(l\), and \(p_l(\langle x,y\rangle)\) the zonal harmonic of degree \(l\) with pole \(y\) and value \(1\) at \(y\); for \(d=2\) this is the Legendre polynomial \(P_l\).
+
+\emph{Theorem 1.} For infinitely many \(l\) let \(y_1,\dots,y_N\in S^d\), where \(N=l^{o(1)}\), be such that the points \(\pm y_1,\dots,\pm y_N\) have mutual distances at least \(l^{-o(1)}\), and let \(c_1,\dots,c_N\) be real with \(\sum c_j^2=1\). For \(\psi_l(x)=M_l^{1/2}\sum_{j\le N}c_j\,p_l(\langle x,y_j\rangle)\) the following are equivalent: (i) the functions \(\psi_l\) satisfy the random wave model; (ii) for \(x\) uniformly distributed in \(S^d\) the values \(\psi_l(x)\) converge in law to a standard normal variable; (iii) the measures \(\frac12\sum_jc_j^2(\delta_{y_j}+\delta_{-y_j})\) converge weakly to \(\sigma\).
+
+\emph{Theorem 2.} If eigenfunctions \(f_n\) on a closed Riemannian manifold \(M\) of dimension \(d\ge2\) satisfy the random wave model, then \(f_n\) has \((|M|\,\nu_d+o(1))\,\lambda_n^d\) nodal domains, where \(\nu_d>0\) is the constant of Nazarov and Sodin for \(F\).
+
+\emph{Explicit sequences.} For \(d=2\) let \(y_j\) be the point with third coordinate \(2\{j\sqrt3\}-1\) and longitude \(2\pi j\sqrt2\). If \(N=N(l)\to\infty\) and \(\log N=o(\log l)\), for example \(N=[(\log l)^2]\), then \(\psi_l(x)=((2l+1)/N)^{1/2}\sum_{j\le N}P_l(\langle x,y_j\rangle)\) satisfies the random wave model and has \((4\pi\nu_2+o(1))\,l^2\) nodal domains. For \(d\ge3\) one can take the points \((\{j\sqrt2\},\{j\sqrt3\},\{j\sqrt5\},\dots)\in[0,1]^d\) in spherical coordinates that transform \(\sigma\) into the Lebesgue measure.
+
+\emph{Idea of the proof.} Near a typical point each zonal harmonic is a plane wave in the direction of its pole. By a transversality estimate for these directions the phases for different poles are asymptotically independent, and a central limit theorem applies. For Theorem~2 one marks in every nodal domain a maximum point of \(|f_n|\); by a mean value inequality a ball of radius \(R/\lambda_n\) contains at most \(CR^d\) of these points, so the domains can be counted locally.
+
+\emph{Scope.} The examples use the large multiplicity of the eigenvalues of the sphere. They are Gaussian at typical points only: at the poles they are large, and their moments of order \(p>2d/(d-1)\) tend to infinity. Nothing is proved about most spherical harmonics or about a basis of them.
+
+\emph{Credit and what was known.} The proof follows Bourgain's derandomization and uses Szeg\H{o}'s asymptotics for Jacobi polynomials and the theorem of F.~Nazarov and M.~Sodin (2016). For domains in \(\R^d\) and flat tori the lower bound in Theorem~2 is due to M.~Ingremeau (2021), who also has the upper bound for \(d=2\) if the nodal sets have length \(O(\lambda_n)\); on real analytic surfaces such as \(S^2\) this is true. Before, deterministic examples were known only on flat tori and on domains that reduce to them (Bourgain 2014; J.~Buckley and I.~Wigman 2016; Ingremeau 2021; A.~Enciso, A.~Garc\'{\i}a-Ruiz and D.~Peralta-Salas 2025).
+
+\emph{What stays open.} The arithmetic hyperbolic case, which Bourgain mentions, and all other surfaces of negative curvature; Hecke eigenfunctions on \(S^2\) and other natural bases; closed manifolds without large multiplicities.
+
+The proofs are written up in the paper ``Explicit sums of zonal harmonics and the random wave model on round spheres'' (14 pages, 2026, \texttt{papers/}\allowbreak\texttt{p306-random-wave-}\allowbreak\texttt{model-zonal-sums.pdf}). They were generated by an AI system (Grok Bot using Grok Build). A first version (Theorem~1 with \(\max|c_j|\to0\) and without (ii), Theorem~2 for round spheres) passed a hostile audit and a blind reconstruction by other AI agents. The stronger form goes back to remarks of the auditor, who then audited the paper; for the new parts this audit is not independent. Later another AI agent proved Theorems~1 and~2 and the explicit example for \(d=2\) again in the stronger form, from the statements alone (it was allowed to use the theorem of Nazarov and Sodin). A further AI agent, which had no part in the earlier work, audited the paper and found no error. The paper is not refereed, and no human has checked it.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

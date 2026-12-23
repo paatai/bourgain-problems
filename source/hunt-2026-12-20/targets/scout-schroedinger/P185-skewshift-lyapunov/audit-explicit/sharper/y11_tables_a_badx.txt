@@ -1,0 +1,26 @@
+Table 1  0/1 A=30 eps=1e-07 E=1.7820 | s^2/4 272.916 | author 273.132 (0.064) | own 272.962 (0.188) | z = -0.9 | own dev +0.046, bound (5.3) 0.261, own ratio 1.0002   14 s
+Table 1  0/1 A=30 eps=1e-07 E=1.4142 | s^2/4 112.500 | author 112.567 (0.064) | own 112.548 (0.201) | z = -0.1 | own dev +0.048, bound (5.3) 0.326, own ratio 1.0004   28 s
+Table 1  0/1 A=30 eps=1e-07 E=0.9080 | s^2/4 70.853 | author 70.842 (0.097) | own 70.797 (0.167) | z = -0.2 | own dev -0.056, bound (5.3) 0.366, own ratio 0.9992   42 s
+Traceback (most recent call last):
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P185-skewshift-lyapunov/audit-explicit/sharper/y11_tables.py", line 23, in <module>
+    for p, q, t in T1: row('Table 1', p, q, 30, 1e-7, t, 60)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P185-skewshift-lyapunov/audit-explicit/sharper/y11_tables.py", line 18, in row
+    r = [grow(q, p, eps, t, A, x, N, sd) for x, sd in ((.2718, 21), (.5772, 22))]; m = .5 * (r[0][0] + r[1][0]); e = .5 * sqrt(r[0][1]**2 + r[1][1]**2); s = A / (2 * sin(pi * t)); a = auth[(p, q, float(A), eps, round(t, 3))]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-schroedinger/P185-skewshift-lyapunov/audit-explicit/sharper/y11_tables.py", line 7, in grow
+    o = subprocess.run(['../x5_operator', 'grow', str(q), str(p), repr(eps), repr(t / 2), str(A), '0.0', repr(x), str(N), str(seed)], capture_output=True, text=True).stdout.split(); return float(o[3]), float(o[5])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2115, in _communicate
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

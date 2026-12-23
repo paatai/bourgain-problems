@@ -1,0 +1,11 @@
+d=2 l=100 N=4: ||psi||^2 1.1462  4th 3.63 (Gauss 3)  6th 42.3 (Gauss 15)  max|psi| 8.3
+d=2 l=200 N=5: ||psi||^2 1.0498  4th 3.30 (Gauss 3)  6th 39.0 (Gauss 15)  max|psi| 9.7
+d=2 l=400 N=5: ||psi||^2 0.9472  4th 3.27 (Gauss 3)  6th 52.8 (Gauss 15)  max|psi| 12.6
+d=2 l=800 N=6: ||psi||^2 0.9862  4th 3.32 (Gauss 3)  6th 73.6 (Gauss 15)  max|psi| 16.9
+d=3 l=3: (2/pi) int_0^pi sin^4((l+1)t)/sin^2 t dt = 4, l+1 = 4
+d=3 l=10: (2/pi) int_0^pi sin^4((l+1)t)/sin^2 t dt = 11, l+1 = 11
+d=3 l=40: (2/pi) int_0^pi sin^4((l+1)t)/sin^2 t dt = 41, l+1 = 41
+
+real	0m23.203s
+user	0m8.364s
+sys	0m0.286s

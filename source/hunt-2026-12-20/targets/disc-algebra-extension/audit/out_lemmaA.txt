@@ -1,0 +1,31 @@
+exhaustive n=2 N=3 m=6: max_F lambda_max/(1+|F|/N) = 1.503 at |F|=5; random weights 1.476; L_n=134.2
+exhaustive n=2 N=5 m=10: max_F lambda_max/(1+|F|/N) = 1.481 at |F|=3; random weights 1.354; L_n=134.2
+exhaustive n=2 N=8 m=16: max_F lambda_max/(1+|F|/N) = 1.871 at |F|=6; random weights 1.550; L_n=134.2
+exhaustive n=3 N=4 m=12: max_F lambda_max/(1+|F|/N) = 1.748 at |F|=9; random weights 1.634; L_n=140.7
+exhaustive n=3 N=6 m=18: max_F lambda_max/(1+|F|/N) = 2.104 at |F|=9; random weights 1.682; L_n=140.7
+exhaustive n=4 N=4 m=16: max_F lambda_max/(1+|F|/N) = 1.639 at |F|=5; random weights 1.456; L_n=145.3
+exhaustive n=6 N=3 m=18: max_F lambda_max/(1+|F|/N) = 1.691 at |F|=6; random weights 1.412; L_n=151.8
+exhaustive n=9 N=2 m=18: max_F lambda_max/(1+|F|/N) = 1.364 at |F|=6; random weights 1.167; L_n=158.2
+time 11
+dependence on N (n fixed), alternating search:
+  n=4 N=15: 2.741 at |F|=15 (L_n=145)
+  n=4 N=30: 2.857 at |F|=30 (L_n=145)
+  n=4 N=60: 2.898 at |F|=60 (L_n=145)
+  n=4 N=120: 2.959 at |F|=120 (L_n=145)
+  n=4 N=240: 2.945 at |F|=240 (L_n=145)
+  n=16 N=15: 3.212 at |F|=30 (L_n=167)
+  n=16 N=30: 3.412 at |F|=60 (L_n=167)
+  n=16 N=60: 3.650 at |F|=60 (L_n=167)
+  n=16 N=120: 3.679 at |F|=120 (L_n=167)
+  n=16 N=240: 3.647 at |F|=240 (L_n=167)
+dependence on n (N = 30):
+  n=2: 2.456 at |F|=15, ratio to 1+log n: 1.451
+  n=4: 2.722 at |F|=15, ratio to 1+log n: 1.141
+  n=8: 3.177 at |F|=30, ratio to 1+log n: 1.032
+  n=16: 3.279 at |F|=60, ratio to 1+log n: 0.869
+  n=32: 3.798 at |F|=60, ratio to 1+log n: 0.850
+  n=64: 4.148 at |F|=60, ratio to 1+log n: 0.804
+  n=128: 4.555 at |F|=60, ratio to 1+log n: 0.778
+  n=256: 5.145 at |F|=120, ratio to 1+log n: 0.786
+  n=512: 5.442 at |F|=120, ratio to 1+log n: 0.752
+time 210

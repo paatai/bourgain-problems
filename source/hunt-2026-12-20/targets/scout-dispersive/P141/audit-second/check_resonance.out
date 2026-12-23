@@ -1,0 +1,17 @@
+test of the range formula against integration (g = 1):
+   D=  0.2784  s-range exact [-0.05238, 0.15648]   integrated [-0.05236, 0.15646]
+   D= -0.2392  s-range exact [-0.13805, 0.01597]   integrated [-0.13805, 0.01599]
+   D=  0.0100  s-range exact [-0.00839, 0.00055]   integrated [-0.00838, 0.00055]
+   D=  0.0100  s-range exact [-0.36759, 0.01657]   integrated [-0.36756, 0.01657]
+fraction of (xi, Gibbs data) for which all |u_n(t)|^2 stay within the factor, all t in R:
+      g      factor 2     factor 1.1
+   10.0000   0.0493       0.0017
+    1.0000   0.1322       0.0013
+    0.1000   0.6664       0.0985
+    0.0100   0.9567       0.7502
+    0.0010   0.9950       0.9648
+    0.0001   1.0000       0.9968
+
+real	1m24.003s
+user	1m8.004s
+sys	0m14.650s

@@ -1,0 +1,20 @@
+deg 0: steps +-2pi, width 0.5, distance 2
+  eps=0.10000 E without zeros   8.109 (|u|>=0.049), E of the dipole branch   8.110 -> minimizer WITHOUT zeros | branch without zeros: V  0.8049 M  6.0137 J  6.1361 z.25 11.8001 z.5  9.6669 p4  0.2103 B   9.534 L1  7.527 L4  8.242 it 48
+  eps=0.05000 E without zeros  34.433 (|u|>=0.762), E of the dipole branch   9.841 -> minimizer with a dipole | branch without zeros: V  2.2536 M  1.0038 J  3.6613 z.25 36.1385 z.5 21.4427 p4  5.3083 B  22.954 L1  7.276 L4 18.852 it 46
+  eps=0.02500 E without zeros  36.365 (|u|>=0.927), E of the dipole branch  12.594 -> minimizer with a dipole | branch without zeros: V  0.7358 M  0.1763 J  1.3631 z.25 29.7131 z.5 13.2177 p4  2.4400 B  20.009 L1  4.522 L4 13.102 it 72
+  eps=0.01250 E without zeros  36.967 (|u|>=0.979), E of the dipole branch  16.371 -> minimizer with a dipole | branch without zeros: V  0.2165 M  0.0270 J  0.4363 z.25 22.2276 z.5  7.2149 p4  0.8148 B  16.561 L1  2.478 L4  7.920 it 167
+  eps=0.00625 E without zeros  37.138 (|u|>=0.994), E of the dipole branch     nan -> minimizer WITHOUT zeros | branch without zeros: V  0.0592 M  0.0038 J  0.1268 z.25 16.0519 z.5  3.7422 p4  0.2322 B  13.568 L1  1.288 L4  4.386 it 286
+deg 0: exp(4i cos th)
+  eps=0.10000 E without zeros  23.373 (|u|>=0.914), E of the dipole branch  14.370 -> minimizer with a dipole | branch without zeros: V  1.6309 M  0.2569 J  1.2043 z.25 26.1424 z.5 15.9000 p4  4.6855 B  16.321 L1  4.822 L4 15.179 it 17
+  eps=0.05000 E without zeros  24.662 (|u|>=0.980), E of the dipole branch  18.397 -> minimizer with a dipole | branch without zeros: V  0.4510 M  0.0339 J  0.3104 z.25 21.1257 z.5  9.2676 p4  1.6595 B  13.929 L1  2.677 L4  9.101 it 22
+  eps=0.02500 E without zeros  25.011 (|u|>=0.995), E of the dipole branch  22.753 -> minimizer with a dipole | branch without zeros: V  0.1190 M  0.0044 J  0.0792 z.25 15.5508 z.5  4.8709 p4  0.4656 B  11.357 L1  1.384 L4  4.889 it 33
+  eps=0.01250 E without zeros  25.102 (|u|>=0.999), E of the dipole branch  27.120 -> minimizer WITHOUT zeros | branch without zeros: V  0.0306 M  0.0006 J  0.0200 z.25 11.1437 z.5  2.4800 p4  0.1216 B   9.232 L1  0.701 L4  2.521 it 53
+  eps=0.00625 E without zeros  25.125 (|u|>=1.000), E of the dipole branch     nan -> minimizer WITHOUT zeros | branch without zeros: V  0.0077 M  0.0001 J  0.0050 z.25  7.9185 z.5  1.2491 p4  0.0309 B   7.595 L1  0.352 L4  1.279 it 21
+deg 0: exp(6i loglog(1/th))
+  eps=0.10000 E without zeros  12.329 (|u|>=0.198), E of the dipole branch  12.330 -> minimizer WITHOUT zeros | branch without zeros: V  0.7635 M  3.8664 J  3.5655 z.25 15.3896 z.5 10.4819 p4  0.9193 B  12.266 L1  6.869 L4 10.854 it 33
+  eps=0.05000 E without zeros  13.565 (|u|>=0.317), E of the dipole branch  13.565 -> minimizer with a dipole | branch without zeros: V  0.5470 M  2.4457 J  2.8463 z.25 14.0444 z.5  8.5221 p4  0.6928 B  11.319 L1  5.517 L4  8.994 it 53
+  eps=0.02500 E without zeros  14.286 (|u|>=0.501), E of the dipole branch  14.287 -> minimizer WITHOUT zeros | branch without zeros: V  0.3601 M  1.2685 J  1.9698 z.25 11.8113 z.5  6.2423 p4  0.5026 B   9.856 L1  4.129 L4  6.967 it 94
+  eps=0.01250 E without zeros  14.747 (|u|>=0.659), E of the dipole branch  14.746 -> minimizer with a dipole | branch without zeros: V  0.2260 M  0.6161 J  1.2161 z.25  9.5553 z.5  4.3500 p4  0.3566 B   8.425 L1  3.005 L4  5.279 it 167
+  eps=0.00625 E without zeros  15.309 (|u|>=0.720), E of the dipole branch     nan -> minimizer WITHOUT zeros | branch without zeros: V  0.1517 M  0.4162 J  0.9030 z.25  8.0524 z.5  3.3281 p4  0.2465 B   7.601 L1  2.476 L4  4.293 it 454
+time 513
+note: at eps = 0.00625 the dipole branch was not computed (nan), so the words 'minimizer WITHOUT zeros' have no meaning in these lines; where the two energies agree to three digits both starts lead to the same map.

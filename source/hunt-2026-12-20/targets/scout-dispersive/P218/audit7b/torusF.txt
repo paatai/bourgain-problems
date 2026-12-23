@@ -1,0 +1,67 @@
+
+### near resonance V_3 = V_4+0.004 in the shell, eps = 0.02, V = [0.93, -0.52, 0.214, 0.21, -0.95, 0.63]
+modes 1,2: S^(1); 3,4: shell; 5,6: ring 2.  psi_n^2 (columns = modes):
+ [[1.8986e-04 9.9981e-01 2.5881e-07 3.1920e-07 0.0000e+00 0.0000e+00]
+ [9.9907e-01 1.9029e-04 3.3120e-04 4.0848e-04 0.0000e+00 0.0000e+00]
+ [7.4011e-04 1.4836e-07 4.4743e-01 5.5183e-01 0.0000e+00 0.0000e+00]
+ [0.0000e+00 0.0000e+00 5.5207e-01 4.4763e-01 2.9682e-04 3.6316e-07]
+ [0.0000e+00 0.0000e+00 1.6375e-04 1.3277e-04 9.9954e-01 1.6035e-04]
+ [0.0000e+00 0.0000e+00 3.7191e-07 3.0156e-07 1.6004e-04 9.9984e-01]]
+max |E_n(ring/shell) - E_n(chain)| = 4.0e-07, max ||psi_n - phi_n|| = 7.5e-04
+amplitudes old 0.040, new 0.008: 8 iterations, last change 7.9e-18, |I_n/p_n^2 - 1| <= 2.3e-07;  max |d omega/dI - lam(2T-diag T)| = 4.41e-04 (all), 4.41e-04 (columns of the shell modes); asymmetry of d omega/dI 1.8e-06
+amplitudes old 0.020, new 0.004: 4 iterations, last change 2.8e-16, |I_n/p_n^2 - 1| <= 1.5e-08;  max |d omega/dI - lam(2T-diag T)| = 1.29e-04 (all), 1.29e-04 (columns of the shell modes); asymmetry of d omega/dI 4.5e-07
+amplitudes old 0.010, new 0.002: 3 iterations, last change 5.8e-17, |I_n/p_n^2 - 1| <= 9.2e-10;  max |d omega/dI - lam(2T-diag T)| = 5.13e-05 (all), 5.13e-05 (columns of the shell modes); asymmetry of d omega/dI 1.1e-07
+d omega/dI at the smallest amplitudes:
+ [[ 9.9814e-01  7.5978e-04  1.3681e-03  1.5969e-03  3.0840e-09  7.1373e-19]
+ [ 7.5978e-04  9.9962e-01  7.8479e-07  9.5229e-07  9.2448e-19  3.8673e-22]
+ [ 1.3681e-03  7.8486e-07  5.0493e-01  9.8806e-01  6.6576e-04  1.1633e-06]
+ [ 1.5969e-03  9.5223e-07  9.8806e-01  5.0493e-01  5.2153e-04  1.0158e-06]
+ [ 3.2030e-09 -4.1463e-18  6.6576e-04  5.2153e-04  9.9909e-01  6.4056e-04]
+ [ 5.5511e-12 -7.5463e-21  1.1634e-06  1.0158e-06  6.4056e-04  9.9968e-01]] 
+lam(2T-diag T):
+ [[9.9814e-01 7.5987e-04 1.3241e-03 1.6330e-03 0.0000e+00 0.0000e+00]
+ [7.5987e-04 9.9962e-01 7.7633e-07 9.5747e-07 0.0000e+00 0.0000e+00]
+ [1.3241e-03 7.7633e-07 5.0498e-01 9.8806e-01 6.5508e-04 1.1972e-06]
+ [1.6330e-03 9.5747e-07 9.8806e-01 5.0489e-01 5.3115e-04 9.7071e-07]
+ [0.0000e+00 0.0000e+00 6.5508e-04 5.3115e-04 9.9909e-01 6.4057e-04]
+ [0.0000e+00 0.0000e+00 1.1972e-06 9.7071e-07 6.4057e-04 9.9968e-01]]
+tiny new amplitudes 1.5e-6 .. 3e-6 (last change 1.1e-16):
+  mode 3 (shell): rho_n^{1/2} = I_n^{1/2} = 2.0000e-06, coefficient at e^{-i theta_n}: 2.0000e-06, ratio - 1 = -2.3e-07; forced part g_n (l^1 of coefficients, old angles only) = 2.48e-05 = 12.4 rho_n^{1/2}; rest h_n: 3.5e-04 rho_n^{1/2}
+  mode 4 (shell): rho_n^{1/2} = I_n^{1/2} = 3.0000e-06, coefficient at e^{-i theta_n}: 3.0000e-06, ratio - 1 = -1.0e-07; forced part g_n (l^1 of coefficients, old angles only) = 1.80e-05 = 6.0 rho_n^{1/2}; rest h_n: 2.3e-04 rho_n^{1/2}
+  mode 5 (ring 2): rho_n^{1/2} = I_n^{1/2} = 2.5000e-06, coefficient at e^{-i theta_n}: 2.5000e-06, ratio - 1 = -4.4e-08; forced part g_n (l^1 of coefficients, old angles only) = 8.75e-07 = 0.4 rho_n^{1/2}; rest h_n: 4.2e-04 rho_n^{1/2}
+  mode 6 (ring 2): rho_n^{1/2} = I_n^{1/2} = 1.5000e-06, coefficient at e^{-i theta_n}: 1.5000e-06, ratio - 1 = -4.2e-10; forced part g_n (l^1 of coefficients, old angles only) = 1.22e-08 = 0.0 rho_n^{1/2}; rest h_n: 7.0e-05 rho_n^{1/2}
+direct integration, new amplitudes 3e-3 .. 6e-3: |u(t) - U(theta+omega t)| at t = [np.float64(750.0), np.float64(1500.0), np.float64(3000.0)]: [3.1e-10, 1.9e-10, 3.2e-10]  (5 s)
+
+### no resonance in the shell, eps = 0.05, V = [0.93, -0.52, 0.3, -0.13, -1.05, 0.63]
+modes 1,2: S^(1); 3,4: shell; 5,6: ring 2.  psi_n^2 (columns = modes):
+ [[1.1756e-03 9.9880e-01 2.9867e-07 2.2862e-05 0.0000e+00 0.0000e+00]
+ [9.9517e-01 1.1913e-03 4.6962e-05 3.5949e-03 0.0000e+00 0.0000e+00]
+ [3.6576e-03 7.4628e-06 1.2848e-02 9.8349e-01 0.0000e+00 0.0000e+00]
+ [0.0000e+00 0.0000e+00 9.8422e-01 1.2858e-02 2.9159e-03 3.8236e-06]
+ [0.0000e+00 0.0000e+00 2.8695e-03 3.7487e-05 9.9621e-01 8.8687e-04]
+ [0.0000e+00 0.0000e+00 1.2509e-05 1.6341e-07 8.7803e-04 9.9911e-01]]
+max |E_n(ring/shell) - E_n(chain)| = 2.3e-05, max ||psi_n - phi_n|| = 7.7e-03
+amplitudes old 0.040, new 0.008: 5 iterations, last change 6.3e-17, |I_n/p_n^2 - 1| <= 3.9e-08;  max |d omega/dI - lam(2T-diag T)| = 4.48e-04 (all), 4.48e-04 (columns of the shell modes); asymmetry of d omega/dI 2.6e-07
+amplitudes old 0.020, new 0.004: 4 iterations, last change 1.1e-18, |I_n/p_n^2 - 1| <= 2.4e-09;  max |d omega/dI - lam(2T-diag T)| = 4.42e-04 (all), 4.42e-04 (columns of the shell modes); asymmetry of d omega/dI 6.3e-08
+amplitudes old 0.010, new 0.002: 3 iterations, last change 4.7e-19, |I_n/p_n^2 - 1| <= 1.5e-10;  max |d omega/dI - lam(2T-diag T)| = 4.40e-04 (all), 4.40e-04 (columns of the shell modes); asymmetry of d omega/dI 1.6e-08
+d omega/dI at the smallest amplitudes:
+ [[9.9014e-01 4.7184e-03 6.2777e-04 1.4367e-02 1.4834e-06 4.3522e-09]
+ [4.7184e-03 9.9760e-01 1.6553e-06 6.9106e-05 1.7133e-10 8.2117e-11]
+ [6.2777e-04 1.6554e-06 9.6868e-01 5.0422e-02 1.1550e-02 3.7762e-05]
+ [1.4367e-02 6.9106e-05 5.0422e-02 9.6751e-01 1.1769e-04 1.1427e-06]
+ [1.4834e-06 3.1610e-10 1.1550e-02 1.1769e-04 9.9240e-01 3.5215e-03]
+ [4.3410e-09 1.1565e-11 3.7762e-05 1.1427e-06 3.5215e-03 9.9822e-01]] 
+lam(2T-diag T):
+ [[9.9037e-01 4.7195e-03 1.8746e-04 1.4349e-02 0.0000e+00 0.0000e+00]
+ [4.7195e-03 9.9761e-01 9.0027e-07 6.8914e-05 0.0000e+00 0.0000e+00]
+ [1.8746e-04 9.0027e-07 9.6887e-01 5.0581e-02 1.1457e-02 3.7612e-05]
+ [1.4349e-02 6.8914e-05 5.0581e-02 9.6743e-01 1.4967e-04 4.9135e-07]
+ [0.0000e+00 0.0000e+00 1.1457e-02 1.4967e-04 9.9244e-01 3.5215e-03]
+ [0.0000e+00 0.0000e+00 3.7612e-05 4.9135e-07 3.5215e-03 9.9822e-01]]
+tiny new amplitudes 1.5e-6 .. 3e-6 (last change 1.5e-17):
+  mode 3 (shell): rho_n^{1/2} = I_n^{1/2} = 2.0000e-06, coefficient at e^{-i theta_n}: 1.9999e-06, ratio - 1 = -3.0e-05; forced part g_n (l^1 of coefficients, old angles only) = 3.15e-04 = 157.5 rho_n^{1/2}; rest h_n: 4.4e-04 rho_n^{1/2}
+  mode 4 (shell): rho_n^{1/2} = I_n^{1/2} = 3.0000e-06, coefficient at e^{-i theta_n}: 3.0000e-06, ratio - 1 = -2.0e-06; forced part g_n (l^1 of coefficients, old angles only) = 1.28e-05 = 4.3 rho_n^{1/2}; rest h_n: 1.8e-03 rho_n^{1/2}
+  mode 5 (ring 2): rho_n^{1/2} = I_n^{1/2} = 2.5000e-06, coefficient at e^{-i theta_n}: 2.5000e-06, ratio - 1 = -2.0e-06; forced part g_n (l^1 of coefficients, old angles only) = 1.26e-05 = 5.0 rho_n^{1/2}; rest h_n: 2.6e-03 rho_n^{1/2}
+  mode 6 (ring 2): rho_n^{1/2} = I_n^{1/2} = 1.5000e-06, coefficient at e^{-i theta_n}: 1.5000e-06, ratio - 1 = -4.5e-08; forced part g_n (l^1 of coefficients, old angles only) = 2.51e-07 = 0.2 rho_n^{1/2}; rest h_n: 6.2e-04 rho_n^{1/2}
+direct integration, new amplitudes 3e-3 .. 6e-3: |u(t) - U(theta+omega t)| at t = [np.float64(750.0), np.float64(1500.0), np.float64(3000.0)]: [5.1e-12, 7.1e-12, 1.5e-11]  (9 s)
+Tue Dec 22 05:50:35 PM UTC 2026

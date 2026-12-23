@@ -1,0 +1,18 @@
+Part A: Theorem 3
+  q=2: 256 sets D;  (3) holds for 8;  predicted quasi-Cohen 90
+    (3) holds : max I_N over N in [12, 24, 48, 96, 192] = 2.0000
+    (3) fails : min over D of I_N, N in [12, 24, 48, 96, 192]: 2.707, 3.868, 5.499, 7.797, 11.041;  min of I_192/I_96 = 1.363
+    not quasi-Cohen : min over D of the lower bound for qc_N, N in [12, 24, 48]: 2.707, 3.868, 5.499;  min of qc_48/qc_24 = 1.214
+    quasi-Cohen : max qc_48 lower bound = 76.23;  explicit measures give a bound valid for ALL N for each of the 90 sets (largest such bound 36658), never contradicted by a lower bound
+    quasi-Cohen and not Cohen: 82 sets, all with a missing level d' >= 1 in a cofinite class: True
+Part B: Theorem 9
+  q=3: 128 sets D;  (3) holds for 4;  predicted quasi-Cohen 34
+    (3) holds : max I_N over N in [12, 24, 48, 96] = 2.0000
+    (3) fails : min over D of I_N, N in [12, 24, 48, 96]: 3.815, 5.461, 7.770, 11.022;  min of I_96/I_48 = 1.363
+    not quasi-Cohen : min over D of the lower bound for qc_N, N in [6, 12, 24]: 2.634, 3.815, 5.461;  min of qc_24/qc_12 = 1.393
+    quasi-Cohen : max qc_24 lower bound = 58.86;  explicit measures give a bound valid for ALL N for each of the 34 sets (largest such bound 22530206), never contradicted by a lower bound
+    quasi-Cohen and not Cohen: 30 sets, all with a missing level d' >= 1 in a cofinite class: True
+Part C: Theorem 8 and Remark 8.1
+  p=2: E finite or cofinite (256 sets): max I_N = 3.7812;  E infinite and co-infinite (256 sets): min I_N, N in [12, 24, 48, 96]: 2.125, 6.111, 14.111, 30.111
+  p=3: E finite or cofinite (256 sets): max I_N = 4.8752;  E infinite and co-infinite (256 sets): min I_N, N in [12, 24, 48, 96]: 2.877, 8.875, 20.875, 44.875
+DONE

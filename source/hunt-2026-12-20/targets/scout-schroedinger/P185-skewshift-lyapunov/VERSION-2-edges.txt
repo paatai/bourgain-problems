@@ -1,0 +1,11 @@
+CONSTRUCTOR-2-edges.md, final version for the audit, frozen 22 December 2026, 15:47 UTC
+sha256 db390ca91c52260ce76c05948957f56a67a0f067893164a85d6295256ef57638
+Changes against the version of 15:43 UTC (read by the coordinator): Sections 10 to 12 added (15:46 UTC); wording of Corollary B(e)
+and of its proof (E_N, mu_1 = 5) made precise; status of [N] (audited once); one sentence in Section 9 on the bands of the model
+operator; wording of the entry on Krueger 2011 in Section 11. No change in Theorem A, Corollary B(a) to (d), or their proofs.
+Programs: edges/lyap.c, edges/lyapc.c, output edges/out.txt (floating point, not part of the proof).
+Version after the audit, 22 December 2026, 17:16 UTC, sha256 188923d6ddd35374b8956f5d3735c26d05f331bb4bfb6714e2ece1611277ff77
+Changes: exactly the required fixes F1 to F6 of AUDIT-2-edges.md, and a new Section 13 that lists them. Theorem A, Corollary B and Sections 3 to 8
+unchanged except for the wording of the proof of Corollary B(e). The audited text is kept in audit-edges/CONSTRUCTOR-2-edges_frozen_1600.md.
+Paper: papers/p185-lyapunov-exponent-skew-shift-edges.tex, sha256 dc249a2bdb5fce3d7de0d42ae0ae28a8c93237d728d862e78d0e052bd7d67d00
+       papers/p185-lyapunov-exponent-skew-shift-edges.pdf, sha256 d15bbf48e10d08fd7610cb9f3a11f9dc589ce983ce74bf64e61bc606812da9ce, 15 pages

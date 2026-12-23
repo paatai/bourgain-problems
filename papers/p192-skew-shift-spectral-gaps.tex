@@ -1,0 +1,682 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Spectral gaps of the skew-shift Schr\"odinger operator at small coupling},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\Em}{E_-}
+\newcommand{\Ep}{E_+}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\begin{document}
+
+\title[Spectral gaps of the skew-shift operator]{Spectral gaps of the skew-shift Schr\"odinger operator\\ at small coupling}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 47B36; Secondary 81Q10, 34L15, 11L05, 65G20}
+\keywords{Skew-shift, Schr\"odinger operator, spectral gap, interval spectrum, Gauss sums, computer-assisted proof}
+
+\begin{abstract}
+Consider the skew-shift Schr\"odinger operator on $\ell^2(\Z)$ with potential $\lambda\cos(2\pi(y+nx+\frac{n(n-1)}2\alpha))$ and Diophantine $\alpha$. At the end of Chapter~15 of his book on Green's function estimates Bourgain describes its expected behavior for $\lambda\ne0$. One of the three items is that there are no gaps in the spectrum. We show that this expectation is false as stated: for almost every $\alpha$ there are arbitrarily small $\lambda>0$ for which the spectrum has a gap. There is an absolute constant $\eta_0>0$ such that the spectrum has a gap near $-2$, of length at least $|\alpha-\frac pq|/100$, whenever $0<|\alpha-\frac pq|\le\eta_0/q^2$ and $\lambda=\frac{9\pi}2\sqrt q\,|\alpha-\frac pq|$. As a consequence, for every sufficiently small fixed $\lambda>0$ there is a gap for all $\alpha$ in an open subset of $[0,1]$ whose measure is bounded from below by an absolute constant. We obtain no gap for couplings that are not small, and none for the golden mean or other frequencies with small partial quotients. Positivity of the Lyapunov exponent and localization, the other two items, are not touched. In the proof the operator near the bottom of its spectrum is decomposed into pieces around the points where the phase is stationary. After rescaling they converge to the operators $-\frac{d^2}{ds^2}+\frac92\cos(s^2+\vphi)$ on $L^2(\R)$, and these have a gap in common for all $\vphi$. The last fact is proved with a computer in ball arithmetic. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $\T=\R/\Z$ and $e(t)=e^{2\pi it}$. For real $\alpha,\lambda$ and $(x,y)\in\T^2$ let $H=H_{\alpha,\lambda,x,y}$ be the operator
+\begin{equation}\label{eq:H}
+(H\psi)(n)=\psi(n+1)+\psi(n-1)+\lambda\cos\Bigl(2\pi\bigl(y+nx+\tfrac{n(n-1)}2\alpha\bigr)\Bigr)\,\psi(n)
+\end{equation}
+on $\ell^2(\Z)$. The number $y+nx+\frac{n(n-1)}2\alpha$ is the second coordinate of $T^n(x,y)$, where $T(x,y)=(x+\alpha,y+x)$ is the skew-shift on $\T^2$. If $\alpha$ is irrational, then $T$ is minimal, and the spectrum of $H$ does not depend on $(x,y)$. We denote it by $\Sigma(\alpha,\lambda)$. The potential is deterministic and looks similar to a quasi-periodic one, but $H$ is expected to behave like a Schr\"odinger operator with a random potential, for all $\lambda\ne0$. The source of this expectation is Remark~3 at the end of Chapter~15 of Bourgain's book \cite[p.~114]{Bo05}. There $\Delta$ is the sum of the two shifts, and the operator
+\[
+\lambda\cos\Bigl(x_1+nx_2+\frac{n(n-1)}2\omega\Bigr)\delta_{nn'}+\Delta\tag{15.53}
+\]
+is compared with the almost Mathieu operator, for Diophantine $\omega$ and almost every $x$. In our notation $x_1=2\pi y$, $x_2=2\pi x$ and $\omega=2\pi\alpha$. Bourgain writes:
+
+\begin{quote}\small
+[\dots] the ``conjectured'' behavior for (15.53) is as follows
+
+(i) If $\lambda\ne0$, then $L(E)>0$ for all energies
+
+(ii) For all $\lambda\ne0$, (15.41) has p.p.\ spectrum with Anderson localization
+
+(iii) There are no gaps in the spectrum.
+
+\noindent Based on the weakly mixing properties of the skew shift, the expected behavior is thus that of the random case.
+\end{quote}
+
+\noindent The printed book was not accessible to us. We read this page in a machine-made text of the book, in which the signs $\ne$ are lost; we restored them from the context. In (ii) that text has the number (15.41), but (15.53) must be meant. The quotation should be compared with the printed page. The Diophantine condition of the chapter, (15.0), has the form $\|k\omega\|>c|k|^{-2}$ for all $k\in\Z\setminus\{0\}$; it holds with some $c>0$ for almost every $\omega$.
+
+Later papers repeat this expectation, often as a conjecture. Boshernitzan and Damanik \cite[Section~1]{BD08} recall it from the same page: ``one expects that for every $\lambda\ne0$, Diophantine $\alpha\in\T$, and Lebesgue almost every $\omega\in\T^2$, the operator [\dots] has positive Lyapunov exponents, pure point spectrum with exponentially decaying eigenfunctions, and its spectrum has no gaps''. Kr\"uger \cite[Section~1]{Kr09} states it for every irrational $\alpha$: ``Bourgain conjectured in [4], that if one considers the potential [\dots] with $\lambda>0$, $\alpha\notin\mathbb Q$, the spectrum [\dots] is an interval''; there [4] is the book \cite{Bo05}, and the operators act on $\ell^2(\N)$. In Section~9.1 of his survey \cite{Da17} Damanik calls this an ``expected result'' which is ``currently believed to be extremely difficult to prove'', and gives it the following form.
+
+\begin{quote}\small
+\textbf{Skew-Shift-Problem.} Consider the skew-shift Schr\"odinger operator with the sampling function $f(\omega_1,\omega_2)=g(\omega_2)=2\lambda\cos(2\pi\omega_2)$. Show the following statements for every $\lambda>0$:
+
+\ $\bullet$ The spectrum is an interval.
+
+\ $\bullet$ The Lyapunov exponent is positive at all energies.
+
+\ $\bullet$ The operator is spectrally and dynamically localized.
+\end{quote}
+
+\noindent Kr\"uger \cite[Section~1]{Kr12} writes, for Diophantine $\alpha$ and the operators $h\Delta+f(\alpha n^2)$ with a real-analytic function $f$ of period one: ``It is expected that for all $h>0$ the spectrum of the operator $H_h$ is an interval''. The absence of gaps for \eqref{eq:H} is also called a conjecture in \cite[Section~2]{BC14}, where small $\lambda$ is mentioned explicitly, in \cite[Remark~1.2(2)]{Ta19}, \cite[Section~1]{KL20}, \cite[Remark~1.2(e)]{DF22} and \cite[Section~1]{Ya25}, and most recently in \cite[Section~1]{DS26}.
+
+In this paper we show that item (iii), read like (i) and (ii) for all $\lambda\ne0$, is false as stated, and that the first item of the Skew-Shift-Problem has a negative answer, for almost every $\alpha$. The other two items are not touched.
+
+\subsection{Results}\label{subsec:results}
+We say that $H$ \emph{has a gap} if its spectrum is not an interval.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $\eta_0\in(0,\frac1{16}]$ and $\kappa\in(0,\frac12]$ with the following property. Let $p/q$ be a reduced fraction, $q\ge1$, let $\alpha$ be a real number with
+\[
+0<\eps:=\Bigl|\alpha-\frac pq\Bigr|\le\frac{\eta_0}{q^2},
+\]
+and let
+\begin{equation}\label{eq:lambda}
+\lambda=\pi\mu\sqrt q\,\eps\qquad\text{with}\quad\Bigl|\mu-\frac92\Bigr|\le\kappa .
+\end{equation}
+Then for every $(x,y)\in\T^2$ the spectrum of $H_{\alpha,\lambda,x,y}$ contains no point of the interval
+\begin{equation}\label{eq:gap}
+\Bigl[-2-\frac{77\pi}{1000}\,\eps\,,\ -2-\frac{73\pi}{1000}\,\eps\Bigr],
+\end{equation}
+but it contains points on both sides of this interval. So $H_{\alpha,\lambda,x,y}$ has a gap.
+\end{theorem}
+
+The proof depends on a computer calculation in ball arithmetic (Proposition~\ref{prop:limit}). We do not know explicit values of $\eta_0$ and $\kappa$; see Remark~\ref{rem:constants}. The gap is short: \eqref{eq:gap} has length $\frac{4\pi}{1000}\eps$, while $\lambda$ is about $14\sqrt q\,\eps$. For irrational $\alpha$ there is a second gap near $+2$, because $\Sigma(\alpha,\lambda)=-\Sigma(\alpha,\lambda)$: the shift $y\mapsto y+\frac12$ changes the sign of the potential, and conjugation with $(-1)^n$ changes the sign of the rest of $H$.
+
+For real $\alpha$ let $\Lambda(\alpha)$ be the set of all $\lambda>0$ such that $H_{\alpha,\lambda,x,y}$ has a gap for every $(x,y)\in\T^2$.
+
+\begin{corollary}\label{cor:main}
+\textup{(a)} Let $\alpha$ be irrational, and suppose that infinitely many partial quotients of $\alpha$ are at least $1/\eta_0$. Then $\Lambda(\alpha)$ contains a sequence of open intervals that converges to $0$. The assumption holds for all $\alpha$ with unbounded partial quotients, hence for almost every $\alpha$. Moreover, for almost every $\alpha$
+\begin{equation}\label{eq:logdensity}
+\liminf_{t\to0}\ \frac1{\log(1/t)}\int_{\Lambda(\alpha)\cap(t,1)}\frac{d\lambda}\lambda\ \ge\ c_1
+\end{equation}
+with an absolute constant $c_1>0$.
+
+\textup{(b)} There are absolute constants $c_0>0$ and $\lambda_0>0$ such that for every fixed $\lambda\in(0,\lambda_0]$ the set $\{\alpha\in[0,1]:\lambda\in\Lambda(\alpha)\}$ contains an open set of measure at least $c_0$.
+
+\textup{(c)} The set of all $\alpha$ with $\Lambda(\alpha)\ne\emptyset$ contains a dense open subset of $\R$. It contains all $\alpha$ with $0<|\alpha|\le\eta_0$.
+\end{corollary}
+
+\subsection{What is refuted and what is not}\label{subsec:scope}
+\emph{Refuted.} By part~(a), the statement ``for every $\lambda\ne0$ there are no gaps in the spectrum'' is false for almost every $\alpha$. In particular it is false for almost every Diophantine $\alpha$, for each of the usual Diophantine conditions that hold almost everywhere, such as $\|k\alpha\|\ge c/k^2$ for all $k\ge1$ with some $c=c(\alpha)>0$. Here $\|\cdot\|$ is the distance to $\Z$. By part~(c) it is also false for some badly approximable $\alpha$, for example for $\alpha=[0;N,1,1,1,\dots]$ with $N\ge1/\eta_0$. The couplings $\lambda$ in part~(a) tend to zero, but they are not exceptional in the logarithmic scale, by \eqref{eq:logdensity}. If one fixes a small $\lambda>0$ first, then by part~(b) it is also false that the spectrum is an interval for every, or for almost every, Diophantine $\alpha$.
+
+\emph{Not refuted.} We obtain no gap for couplings that are not small, and the spectrum may well be an interval for all large $\lambda$. We obtain no gap for a frequency all of whose partial quotients are small, such as the golden mean, for any $\lambda$. For a single pair $(\alpha,\lambda)$ that is not of the form \eqref{eq:lambda} the theorem gives no information. We do not claim that gaps occur for most small couplings, and we do not know how large the set of all pairs with a gap is; it is possible that for most pairs $(\alpha,\lambda)$ there are no gaps. We consider only the cosine. Nothing in this paper contradicts items (i) and (ii) in the quotation from \cite{Bo05}, on the positivity of the Lyapunov exponent and on localization.
+
+\subsection{The idea of the proof}\label{subsec:idea}
+Conjugation with $(-1)^n$ turns $H+2$ into $L+V$, where $L\ge0$ is the discrete Laplacian, $(L\psi)(n)=2\psi(n)-\psi(n+1)-\psi(n-1)$, and $V$ is the potential. We look at energies of order $\eps$. There the kinetic energy sees only the slowly varying part of $V$. Write $\alpha=\frac pq+\eps$. For $q=1$ the phase $nx+\frac{n(n-1)}2\eps$ of the cosine changes by about $x+n\eps$ from $n$ to $n+1$. If this number is not close to an integer, then $V$ oscillates fast and averages out. Near the points $n=c$ where it is an integer the phase is stationary, and $V(n)=\lambda\cos(\pi\eps(n-c)^2+\vphi)$ with some $\vphi$. For general $q$ the periodic part $e(nx+\frac{n(n-1)}{2q}p)$ is a sum of $q$ exponentials whose frequencies are spaced by $\frac1q$. All coefficients of this sum have the same modulus $q^{-1/2}$, because they are Gauss sums. So the stationary points are now at distance $\ell=\frac1{q\eps}$ from each other, and near each of them the slowly varying part of $V$ is $\lambda q^{-1/2}\cos(\pi\eps(n-c)^2+\vphi)$. With the new variable $s=\sqrt{\pi\eps}\,(n-c)$ the operator $(\pi\eps)^{-1}(L+V)$ looks near a stationary point like
+\[
+h_{\mu,\vphi}=-\frac{d^2}{ds^2}+\mu\cos(s^2+\vphi)\quad\text{on }L^2(\R),\qquad \mu=\frac{\lambda}{\pi\eps\sqrt q}.
+\]
+The phase $\vphi$ takes different values at different stationary points. Hence $H$ should have a gap if all operators $h_{\mu,\vphi}$, $\vphi\in[0,2\pi]$, have a gap in common. For $\mu=\frac92$ this is the case: each of them has exactly two eigenvalues below $-0.077$ and no spectrum in $[-0.077,-0.073]$; see Figure~\ref{fig:branches} and Proposition~\ref{prop:limit}.
+
+The natural length of the problem is $(\pi\eps)^{-1/2}$, and the stationary points are at distance $\frac1{q\eps}$. The quotient of the two lengths is $\sqrt{\pi/\eta}$ with $\eta=q^2\eps=q^2|\alpha-\frac pq|$. So if $\eta$ is small, then the pieces are far apart, uniformly in $q$, and one can glue their resolvents. That the remaining oscillating part of $V$ is negligible, also uniformly in $q$, is proved by summation by parts in Section~\ref{sec:estimates}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.47\textwidth,height=6.2cm,xmin=0,xmax=6.2832,ymin=-3.6,ymax=0.15,
+ xtick={0,1.5708,3.1416,4.7124,6.2832},xticklabels={$0$,$\frac\pi2$,$\pi$,$\frac{3\pi}2$,$2\pi$},
+ ytick={-3,-2,-1,0},xlabel={$\varphi$},tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[thick,solid] coordinates {(0.000,-0.500) (0.150,-0.563) (0.299,-0.634) (0.449,-0.713) (0.598,-0.803) (0.748,-0.905) (0.898,-1.022) (1.047,-1.157) (1.197,-1.313) (1.346,-1.493) (1.496,-1.699) (1.646,-1.930) (1.795,-2.178) (1.945,-2.435) (2.094,-2.687) (2.244,-2.920) (2.394,-3.117) (2.543,-3.267) (2.693,-3.357) (2.842,-3.378) (2.992,-3.325) (3.067,-3.268) (3.133,-3.201) (3.142,-3.192) (3.167,-3.162) (3.233,-3.071) (3.291,-2.979) (3.333,-2.905) (3.400,-2.774) (3.441,-2.687) (3.500,-2.550) (3.567,-2.383) (3.590,-2.320) (3.600,-2.294) (3.667,-2.105) (3.733,-1.905) (3.740,-1.884) (3.767,-1.799) (3.833,-1.581) (3.890,-1.389) (3.933,-1.236) (4.000,-0.996) (4.039,-0.852) (4.100,-0.630) (4.167,-0.397) (4.189,-0.327) (4.200,-0.295) (4.267,-0.173) (4.333,-0.141) (4.338,-0.140) (4.367,-0.136) (4.433,-0.132) (4.488,-0.133) (4.638,-0.142) (4.787,-0.156) (4.937,-0.173) (5.086,-0.193) (5.236,-0.216) (5.386,-0.243) (5.535,-0.274) (5.685,-0.309) (5.834,-0.349) (5.984,-0.394) (6.134,-0.444) (6.283,-0.500)};
+\addplot[thick,dashed] coordinates {(0.000,-0.485) (0.150,-0.543) (0.299,-0.606) (0.449,-0.674) (0.598,-0.747) (0.748,-0.825) (0.898,-0.906) (1.047,-0.989) (1.197,-1.073) (1.346,-1.153) (1.496,-1.228) (1.646,-1.291) (1.795,-1.338) (1.945,-1.361) (2.094,-1.356) (2.244,-1.316) (2.394,-1.233) (2.543,-1.105) (2.693,-0.929) (2.842,-0.706) (2.992,-0.448) (3.067,-0.320) (3.133,-0.221) (3.142,-0.210) (3.167,-0.181) (3.233,-0.129) (3.291,-0.105) (3.333,-0.095) (3.400,-0.086) (3.441,-0.083) (3.500,-0.081) (3.567,-0.080) (3.590,-0.080) (3.600,-0.080) (3.667,-0.080) (3.733,-0.081) (3.740,-0.081) (3.767,-0.082) (3.833,-0.084) (3.890,-0.086) (3.933,-0.087) (4.000,-0.090) (4.039,-0.092) (4.100,-0.095) (4.167,-0.099) (4.189,-0.100) (4.200,-0.101) (4.267,-0.105) (4.333,-0.109) (4.338,-0.110) (4.367,-0.112) (4.433,-0.117) (4.488,-0.121) (4.638,-0.134) (4.787,-0.150) (4.937,-0.168) (5.086,-0.188) (5.236,-0.212) (5.386,-0.239) (5.535,-0.269) (5.685,-0.303) (5.834,-0.342) (5.984,-0.385) (6.134,-0.432) (6.283,-0.485)};
+\addplot[thick,solid] coordinates {(0.000,-0.007) (0.598,-0.011) (1.197,-0.018) (1.795,-0.028) (2.394,-0.039) (2.900,-0.047) (3.000,-0.048) (3.133,-0.051) (3.233,-0.053) (3.333,-0.055) (3.441,-0.058) (3.567,-0.061) (3.667,-0.064) (3.767,-0.067) (3.890,-0.070) (4.000,-0.071) (4.100,-0.067) (4.200,-0.038) (4.333,-0.002) (4.433,-0.002) (4.533,-0.002) (4.787,-0.002) (5.386,-0.003) (5.984,-0.006) (6.283,-0.007)};
+\addplot[thick,dashed] coordinates {(0.000,-0.007) (0.598,-0.010) (1.197,-0.015) (1.795,-0.021) (2.394,-0.026) (2.900,-0.024) (3.000,-0.019) (3.133,-0.007) (3.233,-0.002) (3.333,-0.001) (3.441,-0.001) (3.567,-0.001) (3.667,-0.001) (3.767,-0.001) (3.890,-0.001) (4.000,-0.001) (4.100,-0.001) (4.200,-0.001) (4.333,-0.001) (4.433,-0.001) (4.533,-0.002) (4.787,-0.002) (5.386,-0.003) (5.984,-0.006) (6.283,-0.007)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.47\textwidth,height=6.2cm,xmin=2.8,xmax=5.2,ymin=-0.16,ymax=0.004,
+ xtick={3,3.5,4,4.5,5},ytick={-0.15,-0.1,-0.05,0},yticklabels={$-0.15$,$-0.10$,$-0.05$,$0$},scaled y ticks=false,
+ xlabel={$\varphi$},tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[draw=none,fill=black!25] coordinates {(2.8,-0.077) (5.2,-0.077) (5.2,-0.073) (2.8,-0.073)} \closedcycle;
+\addplot[thick,solid] coordinates {(4.067,-0.7515) (4.100,-0.6299) (4.133,-0.5106) (4.167,-0.3966) (4.189,-0.3274) (4.200,-0.2955) (4.233,-0.2187) (4.267,-0.1733) (4.300,-0.1512) (4.333,-0.1407) (4.338,-0.1396) (4.367,-0.1355) (4.400,-0.1332) (4.433,-0.1325) (4.467,-0.1328) (4.488,-0.1333) (4.500,-0.1338) (4.533,-0.1352) (4.567,-0.1371) (4.600,-0.1393) (4.638,-0.1420) (4.787,-0.1556) (4.937,-0.1726) (5.086,-0.1928) (5.236,-0.2163)};
+\addplot[thick,dashed] coordinates {(2.842,-0.7057) (2.900,-0.6093) (2.933,-0.5517) (2.967,-0.4930) (2.992,-0.4484) (3.000,-0.4343) (3.033,-0.3763) (3.067,-0.3200) (3.100,-0.2676) (3.133,-0.2208) (3.142,-0.2102) (3.167,-0.1815) (3.200,-0.1510) (3.233,-0.1288) (3.267,-0.1132) (3.291,-0.1050) (3.300,-0.1026) (3.333,-0.0952) (3.367,-0.0900) (3.400,-0.0864) (3.433,-0.0838) (3.441,-0.0834) (3.467,-0.0821) (3.500,-0.0809) (3.533,-0.0802) (3.567,-0.0798) (3.590,-0.0797) (3.600,-0.0797) (3.633,-0.0798) (3.667,-0.0801) (3.700,-0.0806) (3.733,-0.0813) (3.740,-0.0814) (3.767,-0.0820) (3.800,-0.0829) (3.833,-0.0839) (3.867,-0.0850) (3.890,-0.0858) (3.900,-0.0862) (3.933,-0.0874) (3.967,-0.0888) (4.000,-0.0903) (4.033,-0.0918) (4.039,-0.0921) (4.067,-0.0934) (4.100,-0.0951) (4.133,-0.0969) (4.167,-0.0987) (4.189,-0.1000) (4.200,-0.1007) (4.233,-0.1027) (4.267,-0.1048) (4.300,-0.1070) (4.333,-0.1093) (4.338,-0.1096) (4.367,-0.1116) (4.400,-0.1141) (4.433,-0.1166) (4.467,-0.1193) (4.488,-0.1210) (4.500,-0.1220) (4.533,-0.1248) (4.567,-0.1278) (4.600,-0.1308) (4.638,-0.1343) (4.787,-0.1498) (4.937,-0.1677) (5.086,-0.1883) (5.236,-0.2118)};
+\addplot[thick,solid] coordinates {(2.842,-0.0456) (2.900,-0.0466) (2.933,-0.0472) (2.967,-0.0477) (2.992,-0.0482) (3.000,-0.0484) (3.033,-0.0490) (3.067,-0.0496) (3.100,-0.0503) (3.133,-0.0509) (3.142,-0.0511) (3.167,-0.0516) (3.200,-0.0523) (3.233,-0.0531) (3.267,-0.0538) (3.291,-0.0544) (3.300,-0.0546) (3.333,-0.0554) (3.367,-0.0562) (3.400,-0.0570) (3.433,-0.0578) (3.441,-0.0580) (3.467,-0.0587) (3.500,-0.0596) (3.533,-0.0605) (3.567,-0.0614) (3.590,-0.0620) (3.600,-0.0623) (3.633,-0.0632) (3.667,-0.0641) (3.700,-0.0651) (3.733,-0.0660) (3.740,-0.0662) (3.767,-0.0669) (3.800,-0.0678) (3.833,-0.0686) (3.867,-0.0694) (3.890,-0.0699) (3.900,-0.0701) (3.933,-0.0706) (3.967,-0.0709) (4.000,-0.0709) (4.033,-0.0705) (4.039,-0.0703) (4.067,-0.0693) (4.100,-0.0668) (4.133,-0.0622) (4.167,-0.0536) (4.189,-0.0441) (4.200,-0.0377) (4.233,-0.0151) (4.267,-0.0043) (4.300,-0.0026) (4.333,-0.0021) (4.338,-0.0020) (4.367,-0.0019) (4.400,-0.0018) (4.433,-0.0017) (4.467,-0.0017) (4.488,-0.0017) (4.500,-0.0017) (4.533,-0.0018) (4.567,-0.0018) (4.600,-0.0018) (4.638,-0.0019) (4.787,-0.0021) (4.937,-0.0024) (5.086,-0.0027) (5.236,-0.0031)};
+\addplot[thick,dashed] coordinates {(2.842,-0.0257) (2.900,-0.0242) (2.933,-0.0230) (2.967,-0.0214) (2.992,-0.0200) (3.000,-0.0194) (3.033,-0.0170) (3.067,-0.0140) (3.100,-0.0107) (3.133,-0.0075) (3.142,-0.0067) (3.167,-0.0049) (3.200,-0.0033) (3.233,-0.0023) (3.267,-0.0017) (3.291,-0.0014) (3.300,-0.0013) (3.333,-0.0011) (3.367,-0.0009) (3.400,-0.0008) (3.433,-0.0007) (3.441,-0.0007) (3.467,-0.0007) (3.500,-0.0006) (3.533,-0.0006) (3.567,-0.0006) (3.590,-0.0006) (3.600,-0.0006) (3.633,-0.0006) (3.667,-0.0006) (3.700,-0.0006) (3.733,-0.0006) (3.740,-0.0006) (3.767,-0.0006) (3.800,-0.0007) (3.833,-0.0007) (3.867,-0.0007) (3.890,-0.0007) (3.900,-0.0007) (3.933,-0.0008) (3.967,-0.0008) (4.000,-0.0008) (4.033,-0.0009) (4.039,-0.0009) (4.067,-0.0009) (4.100,-0.0009) (4.133,-0.0010) (4.167,-0.0010) (4.189,-0.0010) (4.200,-0.0011) (4.233,-0.0011) (4.267,-0.0011) (4.300,-0.0012) (4.333,-0.0012) (4.338,-0.0012) (4.367,-0.0013) (4.400,-0.0013) (4.433,-0.0014) (4.467,-0.0014) (4.488,-0.0015) (4.500,-0.0015) (4.533,-0.0015) (4.567,-0.0016) (4.600,-0.0017) (4.638,-0.0017) (4.787,-0.0020) (4.937,-0.0023) (5.086,-0.0026) (5.236,-0.0030)};
+\end{axis}
+\end{tikzpicture}
+\caption{Illustration (floating point computation, not used in the proof). The four lowest eigenvalues of $h_\vphi=-\frac{d^2}{ds^2}+\frac92\cos(s^2+\vphi)$ as functions of $\vphi$; even eigenfunctions are drawn solid, odd ones dashed. Right: detail with the interval $[-0.077,-0.073]$ in grey. The maximum of the second eigenvalue is $-0.07969$, at $\vphi\approx3.597$, and the minimum of the third one is $-0.07098$, at $\vphi\approx3.985$. Further eigenvalues, between the fourth one and $0$, are not shown.}\label{fig:branches}
+\end{figure}
+
+\subsection{What was known}\label{subsec:known}
+\emph{Gaps.} Avila, Bochi and Damanik \cite{ABD09} proved that for irrational $\alpha$ and for generic continuous functions $f$ on $\T^2$ the operator with potential $f(T^n(x,y))$ has a Cantor spectrum; we quote this from \cite[Theorem~3.13 and Section~9.1]{Da17} and \cite[Section~1]{Kr12}. Kr\"uger \cite[Section~2.1]{Kr12} notes that gaps exist for $f(x,y)=2\cos(2\pi x)+\kappa'\cos(2\pi y)$ with small $\kappa'>0$, because they exist for the almost Mathieu operator ($\kappa'=0$), and that they exist for some real-analytic $f$ near every continuous function. In these examples $f$ depends on $x$, or its form is not known. The expectation concerns functions $f(x,y)=g(y)$ with a regular $g$. For $g=2\lambda\cos(2\pi\,\cdot)$ and $\alpha=2a/p$, $p$ prime, and for special values of $x$ the potential is $p$-periodic. For this case Kr\"uger \cite{Kr11} computed the gaps to first order for $\lambda\to0$, with the same Gauss sums. He showed that they are open for phases $y$ in a set of measure at least $\frac1{10}$, and applied this to the Lyapunov exponent for $\alpha$ near $2a/p$. These are gaps for special phases at a rational frequency. They are not gaps of the union of the spectra over all phases, and gaps for irrational $\alpha$ are not claimed. As far as we know, Theorem~\ref{thm:main} gives the first examples of gaps for the potentials \eqref{eq:H} with irrational $\alpha$; see also the remark on \cite{Bo02a} below.
+
+\emph{Intervals.} If $f$ is continuous on $\T$, $\alpha\ne0$, and $\rho>0$ is not an integer, then the operator on $\ell^2(\N)$ with the potential $f(\alpha n^\rho+\theta)$ has the spectrum $[\min f-2,\max f+2]$ \cite[Theorem~1.1]{Kr09}. The same paper asks what happens for integers $\rho\ge2$; for $x=\alpha/2$ the potentials \eqref{eq:H} have this form with $\rho=2$. For this $x$, irrational $\alpha$ and $\lambda\in\Lambda(\alpha)$ the spectrum of the operator on $\ell^2(\N)$ with the potential \eqref{eq:H} is not an interval either: the skew-shift is minimal, so the essential spectrum of this operator is $\Sigma(\alpha,\lambda)$, and in a gap of $\Sigma(\alpha,\lambda)$ it has only isolated eigenvalues. For Diophantine $\alpha$, real-analytic $g$ and large $\lambda$ the spectrum contains large intervals \cite[Theorem~2.2]{Kr12}, \cite[Theorem~2(I)]{Ta19}. For large $\lambda$ it is not known whether there are gaps. Yang \cite{Ya25} proves the absence of gaps for certain CMV matrices that are generated by the skew-shift.
+
+\emph{Bourgain's gaps for two frequencies.} The closest earlier idea that we know is due to Bourgain. In \cite{Bo02} he proved that quasi-periodic operators with two frequencies, with the potential $\lambda\cos(x_1+n\omega_1)+\lambda\cos(x_2+n\omega_2)$, can have gaps for small $\lambda>0$. The result is described as ``existence of gaps for small potential and atypical frequencies'' in \cite[Section~1]{GSV16}, and as gaps ``for arbitrary $h>0$ but extreme frequencies'' in \cite[Section~1]{Kr12}. According to \cite[Section~1, item~(e)]{Tk21} he establishes that ``for fixed small coupling'' the operator ``has gaps in its spectrum for some (positive measure) Diophantine frequencies''. Corollary~\ref{cor:main}(b) is a statement of the same kind for the skew-shift. Of \cite{Bo02} we read only the first two pages; for the rest we rely on these remarks and on its review in zbMATH (Zbl~1058.47002). In Theorem~\ref{thm:main} the frequency is extreme only relative to the coupling: almost every $\alpha$ satisfies $0<|\alpha-\frac pq|\le\eta_0/q^2$ for infinitely many $\frac pq$.
+
+\emph{Bourgain's result for small frequencies.} For the skew-shift with the cosine and small coupling there is an earlier theorem of Bourgain, on the type of the spectrum \cite[Theorem~2]{Bo02a}: for every $\lambda>0$ there is a set of frequencies $\omega$ of positive measure for which the operator with the potential $\lambda\cos(\frac{n(n-1)}2\omega)$ has some point spectrum, whose closure has positive measure. The introduction of \cite{Bo02a} also contains a remark on gaps. It follows some sentences on the Cantor structure of the spectrum of the almost Mathieu operator, and it says that ``some of the results below (assuming $\omega$ small) do imply the presence of gaps in the spectrum (see Section 6)'' \cite[p.~37]{Bo02a}. We read only the first two pages of this paper, not its Section~6. By the context the remark seems to concern the almost Mathieu operator. This agrees with \cite[Theorem~1.3]{Tk21}, where the following is quoted from \cite{Bo02a}: separable operators on $\ell^2(\Z^d)$ that are built from almost Mathieu operators have gaps for small frequencies in certain sets of positive measure; see also \cite[Remark~1.2(3)]{HLQZ26}. Also \cite[Section~1]{Kr12}, which compares its method with both papers of Bourgain, quotes only \cite{Bo02} for gaps, and only for two frequencies. In the later book \cite[p.~114]{Bo05} the absence of gaps is still the expected behavior for the skew-shift.
+
+\emph{Numerical work.} In \cite[Appendix~A]{Kr12} and \cite{BC14} the potential $2\cos(2\pi\omega n^2)$ was studied with $\omega=\sqrt2$ and with $\omega$ the golden mean. No gaps were seen, and \cite{BC14} obtains the bound $5.708\cdot10^{-4}$ for the length of the gaps. This does not contradict Theorem~\ref{thm:main}: the coupling is not small there, and the partial quotients are small.
+
+\subsection{Notation}
+We write $\|\cdot\|$ for the norms of $\ell^2(\Z)$ and $L^2(\R)$ and for operator norms. The letter $C$ denotes positive absolute constants; its value may change from line to line. In particular, $C$ does not depend on $\alpha,p,q,\eps,\lambda,x,y$ and, later, on the index $K$ of a stationary point. ``$\eta$ is small'' means that $\eta\le1/C$ for a suitable $C$.
+
+\section{The limit operators}\label{sec:limit}
+
+\subsection{Statement}\label{subsec:limit}
+For $\mu\ge0$ and $\vphi\in\R$ let $v_{\mu,\vphi}(s)=\mu\cos(s^2+\vphi)$ and
+\[
+h_{\mu,\vphi}=-\frac{d^2}{ds^2}+v_{\mu,\vphi}\qquad\text{on }L^2(\R),\text{ with domain }H^2(\R).
+\]
+We fix the numbers $\Em=-\frac{77}{1000}$ and $\Ep=-\frac{73}{1000}$.
+
+\begin{proposition}[computer-assisted]\label{prop:limit}
+For every $\vphi\in\R$ the operator $h_{9/2,\vphi}$ has exactly two eigenvalues below $\Em$, and its spectrum does not meet $[\Em,\Ep]$.
+\end{proposition}
+
+The proof occupies the rest of this section. First we note what we shall use later.
+
+\begin{lemma}\label{lem:ess}
+The essential spectrum of $h_{\mu,\vphi}$ is $[0,\infty)$.
+\end{lemma}
+
+This is known, see \cite{Sa07} and \cite[Proposition~7]{Re25}. We include a proof, because we need \eqref{eq:w}.
+
+\begin{proof}
+For $s>0$ put $w(s)=-\int_s^\infty v_{\mu,\vphi}(r)\,dr$. The substitution $z=r^2$, one integration by parts and the second mean value theorem give
+\begin{equation}\label{eq:w}
+\Bigl|\int_s^\infty\cos(r^2+\vphi)\,dr+\frac{\sin(s^2+\vphi)}{2s}\Bigr|\le\frac1{2s^3},\qquad\text{so}\quad |w(s)|\le\sigma(s):=\frac\mu{2s}+\frac\mu{2s^3}.
+\end{equation}
+Let $R\ge1$, and let $\theta_R$ be a smooth even function with values in $[0,1]$ that is $0$ on $[-R,R]$, is $1$ outside $[-2R,2R]$, and has $|\theta_R'|\le2/R$. Since $w'=v_{\mu,\vphi}$ on $(0,\infty)$ and $v_{\mu,\vphi}$ is even, integration by parts shows that $|\int\theta_Rv_{\mu,\vphi}|f|^2\,ds|\le\frac{C\mu}R\|f\|_{H^1(\R)}^2$ for all $f\in H^1(\R)$. The function $(1-\theta_R)v_{\mu,\vphi}$ is bounded and has compact support. So $v_{\mu,\vphi}$ is a relatively form compact perturbation of $-\frac{d^2}{ds^2}$, and the claim follows from Weyl's theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:robust}
+There are absolute constants $\kappa\in(0,\frac12]$ and $\rho>0$ with $\Ep+\rho<0$ such that for all $\vphi\in\R$ and all $\mu$ with $|\mu-\frac92|\le\kappa$ the operator $h_{\mu,\vphi}$ has exactly two eigenvalues below $\Em-\rho$, and its spectrum does not meet the interval
+\[
+I:=[\Em-\rho,\,\Ep+\rho].
+\]
+\end{corollary}
+
+\begin{proof}
+For $j=2,3$ let $e_j(\mu,\vphi)$ be the $j$-th eigenvalue of $h_{\mu,\vphi}$, counted from below, if there are at least $j$ negative eigenvalues, and $0$ otherwise. By Lemma~\ref{lem:ess} this is the $j$-th value of the min-max principle. Since
+\begin{equation}\label{eq:lip}
+\|h_{\mu,\vphi}-h_{\mu',\vphi'}\|\le|\mu-\mu'|+\min(\mu,\mu')\,|\vphi-\vphi'|,
+\end{equation}
+$e_2$ and $e_3$ are continuous. They are $2\pi$-periodic in $\vphi$. By Proposition~\ref{prop:limit}, $e_2(\frac92,\vphi)<\Em$ and $e_3(\frac92,\vphi)>\Ep$ for all $\vphi$. By compactness there is a $\rho\in(0,\frac1{100}]$ with $e_2(\frac92,\vphi)<\Em-2\rho$ and $e_3(\frac92,\vphi)>\Ep+2\rho$ for all $\vphi$. By \eqref{eq:lip} the claim holds with this $\rho$ and with $\kappa=\rho$.
+\end{proof}
+
+From now on $\kappa$, $\rho$ and $I$ are fixed.
+
+\subsection{Counting eigenvalues}\label{subsec:count}
+Fix $\mu>0$ and $\vphi$, and write $v=v_{\mu,\vphi}$ and $h=h_{\mu,\vphi}$. Let $e<0$. Since $v$ is bounded and $e$ is below the essential spectrum, the equation
+\begin{equation}\label{eq:ode}
+-u''+vu=eu\qquad\text{on }[0,\infty)
+\end{equation}
+has a real solution $u\ne0$ in $L^2(0,\infty)$, unique up to a factor. It decays exponentially together with $u'$. We call it the \emph{decaying solution}.
+
+\begin{lemma}\label{lem:count}
+Let $u$ be the decaying solution for the energy $e<0$, and suppose that $u(0)\ne0$ and $u'(0)\ne0$. Let $Z$ be the number of zeros of $u$ in $(0,\infty)$. Then $e$ is not an eigenvalue of $h$, and the number of eigenvalues of $h$ below $e$ is
+\[
+\mathcal N(\vphi,e)=\begin{cases}2Z+1&\text{if }u(0)u'(0)>0,\\ 2Z&\text{if }u(0)u'(0)<0.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+This is Sturm's oscillation theory; we include the short argument. The function $v$ is even, so the eigenfunctions of $h$ are even or odd, and $e$ is an eigenvalue if and only if $u'(0)=0$ or $u(0)=0$. By Weyl--Titchmarsh theory the decaying solution can be chosen such that it depends analytically on $e$ near every given point of $(-\infty,0)$. Let $M(e)=u'(0)/u(0)$. This is a meromorphic function near $(-\infty,0)$, its zeros in $(-\infty,0)$ are the eigenvalues with even eigenfunctions, and its poles are those with odd eigenfunctions. We integrate the identity $(u'\partial_eu-u\,\partial_eu')'=u^2$ over $[0,\infty)$ and get $M'(e)=u(0)^{-2}\int_0^\infty u^2\,ds>0$. So zeros and poles of $M$ alternate, $M$ goes to $+\infty$ on the left of a pole, and it comes from $-\infty$ on the right of it. If $e<-\mu$, then $v-e>0$, so $(u^2)''>0$ and $u^2$ is convex and tends to $0$; hence $u$ has no zero, and $M(e)<0$. Therefore the lowest of the zeros and poles is a zero, and if $e$ is not an eigenvalue, then the number of eigenvalues below $e$ is twice the number of poles below $e$, plus $1$ if $M(e)>0$.
+
+It remains to show that $Z$ is the number of poles below $e$. Let $t=t(e)>0$ be a zero of $u$. We integrate the same identity over $[t,\infty)$ and get $t'(e)=u'(t)^{-2}\int_t^\infty u^2\,ds>0$. So the zeros move to the right when $e$ grows, and by Lemma~\ref{lem:tail} below they stay in a bounded set as long as $e$ stays in a compact subset of $(-\infty,0)$. Hence $Z$ changes only when a zero passes through $s=0$, that is, at a pole of $M$, and then it grows by $1$. Since $Z=0$ for $e<-\mu$, the claim follows.
+\end{proof}
+
+\subsection{The decaying solution for large \texorpdfstring{$s$}{s}}\label{subsec:tail}
+
+\begin{lemma}\label{lem:tail}
+Let $e=-k^2$ with $k>0$, let $S>0$, and suppose that $\sigma(S)<k$, with $\sigma$ from \eqref{eq:w}. Then the decaying solution $u$ has no zero in $[S,\infty)$, and
+\[
+-k-2\sigma(S)\ \le\ \frac{u'(S)}{u(S)}\ \le\ -k+2\sigma(S).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $w$ be as in \eqref{eq:w}, so $w'=v$ and $|w|\le\sigma(S)=:\sigma_0$ on $[S,\infty)$. A function $M$ solves the Riccati equation $M'=v+k^2-M^2$ if and only if $N=M-w$ solves
+\[
+N'=k^2-(N+w)^2 .
+\]
+If $N=-k+\sigma_0$ at some point, then $|N+w|\le k$ there, because $\sigma_0<k$, and so $N'\ge0$. If $N=-k-\sigma_0$ at some point, then $N+w\le-k$ and $N'\le0$. Therefore, for every $R>S$, the solution with $N(R)=-k$, continued from $R$ to the left, stays in $[-k-\sigma_0,-k+\sigma_0]$ on $[S,R]$. By compactness, a sequence $R_i\to\infty$ gives a solution $N$ on $[S,\infty)$ with values in $[-k-\sigma_0,-k+\sigma_0]$. Let $M=N+w$ and $u(s)=\exp\int_S^sM(r)\,dr$. This $u$ is a positive solution of \eqref{eq:ode} on $[S,\infty)$. The integrals $\int_S^sw\,dr$ are bounded, because by \eqref{eq:w} we have $w(s)=\frac\mu{2s}\sin(s^2+\vphi)+O(s^{-3})$. So $u(s)\le Ce^{-(k-\sigma_0)(s-S)}$, and $u$ is the decaying solution. Finally $u'(S)/u(S)=N(S)+w(S)$.
+\end{proof}
+
+\subsection{One Taylor step}\label{subsec:taylor}
+
+\begin{lemma}\label{lem:taylor}
+Let $u$ be a solution of $-u''+vu=eu$ on $\R$ with $e<0$, let $s\ge0$ and $U(x)=u(s-x)=\sum_{n\ge0}U_nx^n$. Let $0<h<r$, let $m\ge2$, and suppose that
+\[
+G\,r^2\le m(m+1),\qquad\text{where}\quad G=\mu e^{2sr+r^2}+|e| .
+\]
+Then $|U_n|\le A\,r^{-n}$ for all $n\ge0$ with $A=\max_{0\le n\le m}|U_n|r^n$. In particular
+\[
+\Bigl|U(h)-\sum_{n\le m}U_nh^n\Bigr|\le A\sum_{n>m}\Bigl(\frac hr\Bigr)^n,\qquad
+\Bigl|h\,U'(h)-\sum_{n\le m}nU_nh^n\Bigr|\le A\sum_{n>m}n\Bigl(\frac hr\Bigr)^n .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $U''=gU$ with $g(x)=\mu\cos(s^2+\vphi-2sx+x^2)-e=\sum g_nx^n$. The power series of $\cos(a+z)$ in $z$ has coefficients of modulus at most $\frac1{n!}$, for every real $a$. So $\sum_n|g_n|r^n\le G$. From $(n+1)(n+2)U_{n+2}=\sum_{i=0}^ng_iU_{n-i}$ we get, if $n+2>m$ and the claim holds for all smaller indices,
+\[
+|U_{n+2}|r^{n+2}\le\frac{r^2}{(n+1)(n+2)}\sum_{i=0}^n|g_i|r^i\,A\le\frac{r^2G}{m(m+1)}\,A\le A .
+\]
+The first claim follows by induction, and it implies the other two.
+\end{proof}
+
+\subsection{The computation}\label{subsec:computation}
+Let now $\mu=\frac92$. For given rational numbers $\vphi$ and $e=-k^2<0$ the program computes $\mathcal N(\vphi,e)$ as follows.
+
+(i) Let $S=18$; then $\sigma(S)=0.1253\ldots$, and the program checks that $\sigma(S)<k$. Let $u_\pm$ be the solutions of \eqref{eq:ode} with $u_\pm(S)=1$ and $u_\pm'(S)=-k\pm2\sigma(S)$. By Lemma~\ref{lem:tail} the decaying solution with $u(S)=1$ is a convex combination of $u_-$ and $u_+$.
+
+(ii) The values and derivatives of $u_\pm$ are computed at grid points from $s=18$ down to $s=0$, with steps $h=\frac1{64}$ for $s>8$, $h=\frac1{32}$ for $4<s\le8$ and $h=\frac1{16}$ for $s\le4$; these are $832$ steps. Each step uses the Taylor polynomial of degree $m=32$ of Lemma~\ref{lem:taylor} with $r=10h$. The condition $Gr^2\le m(m+1)=1056$ is checked in each step. The two error sums of the lemma are then at most $2\cdot10^{-33}$ and $66\cdot10^{-33}$, and the resulting error bounds are added to the radii of the balls.
+
+(iii) If the computed balls show that $u_-$ and $u_+$ are both positive or both negative at a grid point, then $u$ has the same sign there. We call such a grid point decided. Since $e-v<\mu$, Sturm's comparison theorem shows that two zeros of $u$ have distance at least $\pi/\sqrt\mu=1.48\ldots$. So if two decided grid points have distance at most $1.4$, then $u$ has exactly one zero between them if the signs of $u$ are different, and no zero if they are equal. The program checks that consecutive decided grid points have distance at most $1.4$, that $s=0$ is decided, and that $u_-'(0)$ and $u_+'(0)$ have the same strict sign, which is then the sign of $u'(0)$. By Lemma~\ref{lem:tail} there is no zero in $[S,\infty)$. So $Z$ and the sign of $u(0)u'(0)$ are known, and Lemma~\ref{lem:count} gives $\mathcal N(\vphi,e)$ and shows that $e$ is not an eigenvalue. If one of the checks fails, then the program gives no result for $(\vphi,e)$.
+
+\smallskip
+\emph{All phases.} Let $\vphi_i\in\R$ and $d>0$ with $\Ep+\mu d<0$, and suppose that the program has shown that
+\begin{equation}\label{eq:twocounts}
+\mathcal N(\vphi_i,\Em-\mu d)=2\qquad\text{and}\qquad\mathcal N(\vphi_i,\Ep+\mu d)=2 .
+\end{equation}
+Then the claim of Proposition~\ref{prop:limit} holds for all $\vphi$ with $|\vphi-\vphi_i|\le d$. Indeed $\|h_{\mu,\vphi}-h_{\mu,\vphi_i}\|\le\mu d$ by \eqref{eq:lip}. So by the min-max principle the second eigenvalue of $h_{\mu,\vphi}$ is below $\Em$. The third one, if there is a third eigenvalue below $0$, is above $\Ep$, because $h_{\mu,\vphi_i}$ has only two eigenvalues below $\Ep+\mu d$, and $\Ep+\mu d$ is not an eigenvalue.
+
+The program found $1191$ pairs $(\vphi_i,d_i)$ of rational numbers with denominator $10^6$ that satisfy \eqref{eq:twocounts}, such that the intervals $[\vphi_i-d_i,\vphi_i+d_i]$ cover $[0,6.285958]$. This interval contains $[0,2\pi]$, and $h_{\mu,\vphi}$ is $2\pi$-periodic in $\vphi$. This proves Proposition~\ref{prop:limit}. The $d_i$ are chosen adaptively; the smallest one is $0.000219$, near the extrema of the second and the third eigenvalue. \qed
+
+\smallskip
+\emph{Program.} All quantities other than $\vphi_i,d_i$ and the energies, which are exact rational numbers, are represented by balls (midpoint and radius) that contain the exact value. We used the ball arithmetic of the library Arb \cite{Jo17}, which is now a part of FLINT, with $192$ bits of precision, through python-flint~0.9.0 (FLINT~3.6.0) and Python~3.12.3. The program \texttt{verify\_lemma1.py} and its output are ancillary files of this paper, in the directory \texttt{papers/ancillary/p192/} of the repository that contains it. The command \texttt{python3 verify\_lemma1.py} repeats the whole computation; it took $976$ seconds on one core, and the last line of the output starts with \texttt{VERIFIED}. The numerical data of Section~\ref{sec:numerics}, which are not a part of the proof, can be reproduced with \texttt{lattice\_table.py} in the same directory.
+
+\smallskip
+\emph{A second proof.} The audit that is described at the end of this paper proved Proposition~\ref{prop:limit} again, with a different method and an independent program: the potential is compared with step functions, the eigenvalues of the resulting operators are counted with Pr\"ufer angles, and rounding errors are controlled by directed rounding. This gave the stronger statement that every $h_{9/2,\vphi}$ has exactly two eigenvalues below $-0.0790$ and no spectrum in $[-0.0790,-0.0716]$. We do not use it. The program \texttt{lemma1\_bracket.c} and its output are in the same directory.
+
+\section{Gauss sums and stationary points}\label{sec:gauss}
+We start with the proof of Theorem~\ref{thm:main}. The operator $H_{\alpha,\lambda,x,y}$ does not change if $(\alpha,x,y)$ is replaced by $(-\alpha,-x,-y)$. So we may and shall assume that
+\[
+\alpha=\frac pq+\eps,\qquad \eps>0,\qquad \eta:=q^2\eps\le\eta_0,\qquad \lambda=\pi\mu\sqrt q\,\eps,\qquad |\mu-\tfrac92|\le\kappa .
+\]
+In particular $4\le\mu\le5$. The number $\eta_0\in(0,\frac1{16}]$ will be made small finitely often. It is essential that all constants $C$ are independent of $q$. We use
+\begin{equation}\label{eq:scales}
+q\sqrt\eps=\sqrt\eta\le\tfrac14,\qquad \eps\le\eta,\qquad q\eps\le\eta .
+\end{equation}
+
+For functions $\psi$ on $\Z$ let $(D\psi)(n)=\psi(n+1)-\psi(n)$, and let $L=D^*D$, that is $(L\psi)(n)=2\psi(n)-\psi(n+1)-\psi(n-1)$. The unitary map $\psi(n)\mapsto(-1)^n\psi(n)$ transforms $H+2$ into
+\begin{equation}\label{eq:LV}
+L+V,\qquad V(n)=\lambda\cos(2\pi\theta_n),\qquad \theta_n=y+nx+\tfrac{n(n-1)}2\alpha .
+\end{equation}
+
+\emph{Gauss sums.} Let $b(n)=e\bigl(nx+\frac{n(n-1)}{2q}p\bigr)$ and $\xi=qx+\frac{q-1}2p$. Then $b(n+q)=b(n)e(\xi+np)=b(n)e(\xi)$. Hence $b(n)e(-n\xi/q)$ is $q$-periodic, and
+\[
+b(n)=\sum_{k=0}^{q-1}\beta_k\,e\Bigl(\frac{n(\xi+k)}q\Bigr),\qquad \beta_k=\frac1q\sum_{n=0}^{q-1}b(n)\,e\Bigl(-\frac{n(\xi+k)}q\Bigr).
+\]
+For all $k$ we have
+\begin{equation}\label{eq:gauss}
+|\beta_k|=q^{-1/2}.
+\end{equation}
+Indeed $b(n+m)\overline{b(n)}=e\bigl(mx+\frac{m(m-1)}{2q}p\bigr)\,e(\frac{nmp}q)$, and so $|\beta_k|^2$ is $q^{-2}$ times a sum over $m$ and $n$ modulo $q$ in which the sum over $n$ is $\sum_ne(\frac{nmp}q)$ times a number that does not depend on $n$. This sum is $0$ unless $q$ divides $m$, because $p$ and $q$ are coprime. The term $m=0$ gives $q^{-2}\cdot q$.
+
+We put $\beta_K=\beta_{K\bmod q}$ for $K\in\Z$.
+
+\emph{Stationary points.} For $K\in\Z$ let
+\[
+c_K=\frac12-\frac{\xi+K}{q\eps}.
+\]
+These points form an arithmetic progression whose step is $\ell:=\frac1{q\eps}=\frac q\eta$. Since
+\[
+\frac{n(\xi+K)}q+\frac{n(n-1)}2\eps=\frac\eps2(n-c_K)^2-\frac\eps2c_K^2,
+\]
+we get, with $J=\{j\in\Z:-\frac q2<j\le\frac q2\}$ and $\psi_j(n)=\frac\eps2(n-c_K)^2+\frac{nj}q$,
+\begin{equation}\label{eq:expansion}
+e(\theta_n)=e\bigl(y-\tfrac\eps2c_K^2\bigr)\sum_{j\in J}\beta_{K+j}\,e(\psi_j(n)).
+\end{equation}
+We write $V=V_K+V_K'$, where $V_K$ is the contribution of $j=0$ to $V=\lambda\Re e(\theta_n)$, and $V_K'$ is the contribution of all other $j\in J$. By \eqref{eq:gauss} and since $\lambda q^{-1/2}=\pi\eps\mu$,
+\begin{equation}\label{eq:VK}
+V_K(n)=\pi\eps\,\mu\cos(s_n^2+\vphi_K),\qquad s_n=s_{K,n}=\sqrt{\pi\eps}\,(n-c_K),
+\end{equation}
+with some $\vphi_K\in\R$. Let $\zeta:\R\to[0,1]$ be a smooth function with $\zeta=1$ on $[-\frac23,\frac23]$ and $\supp\zeta\subset[-\frac34,\frac34]$, and put $\zeta_K(n)=\zeta\bigl(\frac{n-c_K}\ell\bigr)$.
+
+\section{Two estimates}\label{sec:estimates}
+The next lemma says that $V_K'$ is negligible as a quadratic form, uniformly in $q$, although $|V_K'|$ can be of the size of $\lambda$, which is larger than $\eps$ by a factor of order $\sqrt q$. The second lemma controls $V_K$ far away from $c_K$.
+
+\begin{lemma}\label{lem:osc}
+Let $\eta\le\frac1{16}$. For all $f,g\in\ell^2(\Z)$ and all $K\in\Z$
+\[
+\Bigl|\sum_n\zeta_KV_K'fg\Bigr|\le C\sqrt\eta\,\bigl(\|Df\|+\sqrt\eps\|f\|\bigr)\bigl(\|Dg\|+\sqrt\eps\|g\|\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+If $q=1$, then $V_K'=0$. Let $q\ge2$. Because $V_K'$ is a real part and because we may replace $f,g$ by their complex conjugates, it suffices to prove the bound for $\lambda\sum_{j\ne0}\beta_{K+j}e(\psi_j(n))$ in place of $V_K'$. Here and below $j$ runs through $J\setminus\{0\}$.
+
+\emph{Phases.} Let $W=\{n\in\Z:|n-c_K|\le\frac34\ell+q\}$ and
+\[
+\omega_j(n)=\psi_j(n+1)-\psi_j(n)=\eps\bigl(n-c_K+\tfrac12\bigr)+\tfrac jq .
+\]
+For $n\in W$ we have $|\eps(n-c_K+\frac12)|\le\frac1q(\frac34+\frac54\eta)\le\frac7{8q}$. So $|\omega_j(n)|\ge\frac{|j|-7/8}q\ge\frac{|j|}{8q}$, and $1-|\omega_j(n)|\ge\frac12-\frac7{8q}\ge\frac1{16}\ge\frac{|j|}{8q}$. Therefore $\dist(\omega_j(n),\Z)\ge\frac{|j|}{8q}$. Since $|e(\omega)-1|\ge4\dist(\omega,\Z)$, the numbers $a_j(n)=(e(\omega_j(n))-1)^{-1}$ satisfy
+\begin{equation}\label{eq:aj}
+|a_j(n)|\le\frac{2q}{|j|},\qquad |a_j(n+1)-a_j(n)|\le2\pi\eps\,|a_j(n)a_j(n+1)|\le\frac{8\pi\eps q^2}{j^2}\qquad(n,n+1\in W).
+\end{equation}
+Let $P(n)=\sum_j\beta_{K+j}a_j(n)e(\psi_j(n))$ and $Q(n)=\sum_j\beta_{K+j}\bigl(a_j(n+1)-a_j(n)\bigr)e(\psi_j(n+1))$. Since $e(\psi_j(n))=a_j(n)\bigl(e(\psi_j(n+1))-e(\psi_j(n))\bigr)$, we have
+\begin{equation}\label{eq:DP}
+\sum_j\beta_{K+j}e(\psi_j(n))=(DP)(n)-Q(n),\qquad |Q(n)|\le Cq^{3/2}\eps\qquad(n,n+1\in W).
+\end{equation}
+
+\emph{Mean square of $P$.} Let $\mathcal B\subset W$ be a block of $q$ consecutive integers, and let $n_0$ be its first element. We claim that
+\begin{equation}\label{eq:block}
+\sum_{n\in\mathcal B}|P(n)|^2\le Cq^2 .
+\end{equation}
+We replace $a_j(n)$ in $P(n)$ by $a_j(n_0)$. By \eqref{eq:aj} the error is at most $q^{-1/2}\sum_jq\cdot8\pi\eps q^2j^{-2}\le Cq^{5/2}\eps=C\eta q^{1/2}$ for each $n\in\mathcal B$, and it contributes at most $C\eta^2q^2$ to \eqref{eq:block}. After the replacement the modulus of the sum is $|\sum_j\beta_{K+j}a_j(n_0)e(\frac{nj}q)|$. By Parseval's identity on $\Z/q\Z$ and by \eqref{eq:gauss}, the sum of its squares over $\mathcal B$ is $q\sum_jq^{-1}|a_j(n_0)|^2\le\sum_j4q^2j^{-2}\le Cq^2$. This proves \eqref{eq:block}.
+
+For $n\in\mathcal B$ we have $|f(n)|^2\le\frac2q\sum_{\mathcal B}|f|^2+2q\sum_{\mathcal B}|Df|^2$. Let $W_0$ be the set of all $n$ with $\zeta_K(n)\ne0$ or $\zeta_K(n-1)\ne0$. It can be covered by disjoint blocks of length $q$ in $W$. So \eqref{eq:block} gives
+\begin{equation}\label{eq:Pf}
+\sum_{n\in W_0}|P(n)|^2|f(n)|^2\le C\bigl(q\|f\|^2+q^3\|Df\|^2\bigr),
+\end{equation}
+and the same holds for the function $f(\cdot-1)$ in place of $f$.
+
+\emph{Summation by parts.} Let $F=\zeta_Kfg$. Then $\sum_nF(n)(DP)(n)=-\sum_nP(n)(F(n)-F(n-1))$, only $n\in W_0$ contribute, and
+\[
+|F(n)-F(n-1)|\le Cq\eps\,|f(n)g(n)|+|f(n)|\,|Dg(n-1)|+|g(n-1)|\,|Df(n-1)| .
+\]
+By Cauchy's inequality and \eqref{eq:Pf},
+\begin{align*}
+\Bigl|\sum_nF\,DP\Bigr|&\le C\sqrt q\,\Bigl\{\bigl(\|f\|+q\|Df\|\bigr)\bigl(\|Dg\|+q\eps\|g\|\bigr)+\bigl(\|g\|+q\|Dg\|\bigr)\|Df\|\Bigr\},\\
+\Bigl|\sum_nF\,Q\Bigr|&\le Cq^{3/2}\eps\,\|f\|\,\|g\| .
+\end{align*}
+We multiply this by $\lambda\le C\sqrt q\,\eps$ and use $q\sqrt\eps=\sqrt\eta$. The products are bounded by $C$ times
+\begin{gather*}
+q\eps\|f\|\|Dg\|=\sqrt\eta\cdot\sqrt\eps\|f\|\cdot\|Dg\|,\qquad q^2\eps\|Df\|\|Dg\|=\eta\,\|Df\|\|Dg\|,\\
+q^2\eps^2\|f\|\|g\|=\eta\cdot\eps\|f\|\|g\|,\qquad q^3\eps^2\|Df\|\|g\|=\eta^{3/2}\,\|Df\|\cdot\sqrt\eps\|g\|,
+\end{gather*}
+and by the first of these terms with $f$ and $g$ exchanged. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:far}
+Let $R\ge1$, let $\eta$ be small, and let $f\in\ell^2(\Z)$ be supported in $\{n:|s_{K,n}|\ge R\}$. Then
+\[
+\Bigl|\sum_n\zeta_KV_K|f|^2\Bigr|\le\frac CR\bigl(\|Df\|^2+\eps\|f\|^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We use the same summation by parts with the single term $j=0$. Let $\omega_0(n)=\eps(n-c_K+\frac12)$ and $a_0(n)=(e(\omega_0(n))-1)^{-1}$. We need these numbers only for $n$ with $|s_n|\ge R-\sqrt{\pi\eps}$ and $|n-c_K|\le\frac34\ell+1$. For such $n$ we have, if $\sqrt\eps\le\frac R{24}$ and $\eps\le\frac1{12}$, for example if $\eta\le\frac1{600}$,
+\[
+\tfrac12R\sqrt\eps\le|\omega_0(n)|\le\tfrac3{4q}+\tfrac32\eps\le\tfrac78 ,
+\]
+hence $\dist(\omega_0(n),\Z)\ge\frac17|\omega_0(n)|$, $|a_0(n)|\le\frac C{R\sqrt\eps}$ and $|a_0(n+1)-a_0(n)|\le2\pi\eps|a_0(n)a_0(n+1)|\le\frac C{R^2}$. As above, with $F=\zeta_K|f|^2$ and since $|V_K|$ has the factor $\pi\eps\mu$, the left side of the claim is at most
+\[
+C\eps\Bigl\{\frac1{R\sqrt\eps}\bigl(\|f\|\|Df\|+q\eps\|f\|^2\bigr)+\frac1{R^2}\|f\|^2\Bigr\}\le\frac CR\bigl(\|Df\|^2+\eps\|f\|^2\bigr),
+\]
+because $q\sqrt\eps\le1$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+\subsection{One stationary point}\label{subsec:window}
+For $K\in\Z$ let $A_K=L+\zeta_KV$ on $\ell^2(\Z)$.
+
+\begin{lemma}\label{lem:window}
+There is an absolute constant $\eta_1\in(0,\frac1{16}]$ such that for $\eta\le\eta_1$, for all $\mu$ with $|\mu-\frac92|\le\kappa$ and all $p/q,x,y,K$ the following holds.
+
+\textup{(a)} $\langle f,A_Kf\rangle\ge\frac12\|Df\|^2-C\eps\|f\|^2$ for all $f\in\ell^2(\Z)$.
+
+\textup{(b)} The spectrum of $A_K$ does not meet $\pi\eps I$.
+
+\textup{(c)} The spectrum of $A_K$ below $\pi\eps(\Ep+\rho)$ consists of at most two eigenvalues, counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+(a) follows from $|V_K|\le C\eps$ and Lemma~\ref{lem:osc}, if $\eta$ is small.
+
+For (b) and (c) we consider a sequence of parameters $p,q,\eps,\mu,x,y,K$ (we suppress the index of the sequence) with $\eta\to0$, hence $\eps\to0$, and a sequence of normalized eigenvectors
+\begin{equation}\label{eq:seq}
+A_K\psi=\pi\eps e\,\psi,\qquad\|\psi\|=1,\qquad e\le\Ep+\rho<0 .
+\end{equation}
+By (a) we have $e\ge-C$ and
+\begin{equation}\label{eq:Dpsi}
+\|D\psi\|^2\le C\eps .
+\end{equation}
+
+\emph{Step 1: no mass escapes.} Let $R\ge1$, let $\vartheta(s)=\min(1,\max(0,\frac{|s|}R-1))$, and put $f(n)=\vartheta(s_n)\psi(n)$. For every real bounded function $\vartheta_n$ on $\Z$ we have
+\[
+\Re\langle\vartheta^2\psi,L\psi\rangle=\langle\vartheta\psi,L(\vartheta\psi)\rangle-\sum_n(\vartheta_{n+1}-\vartheta_n)^2\Re\bigl(\psi(n+1)\overline{\psi(n)}\bigr).
+\]
+Together with \eqref{eq:seq} this gives $\langle f,(A_K-\pi\eps e)f\rangle\le\pi\eps R^{-2}$. The support of $f$ is contained in $\{|s_n|\ge R\}$. So by Lemmas~\ref{lem:osc} and~\ref{lem:far} the left side is at least
+\[
+\bigl(1-\tfrac CR-C\sqrt\eta\bigr)\|Df\|^2+\eps\bigl(\pi|e|-\tfrac CR-C\sqrt\eta\bigr)\|f\|^2 .
+\]
+Since $|e|\ge|\Ep+\rho|>0$, we get for $R\ge C$ and $\eta\le1/C$
+\begin{equation}\label{eq:mass}
+\sum_{|s_n|\ge2R}|\psi(n)|^2\le\|f\|^2\le\frac C{R^2}.
+\end{equation}
+
+\emph{Step 2: the limit.} Let $u$ be the continuous function on $\R$ that is linear between neighbouring points $s_n$ and satisfies $u(s_n)=(\pi\eps)^{-1/4}\psi(n)$. Then
+\begin{equation}\label{eq:unorm}
+\|u'\|^2=\frac{\|D\psi\|^2}{\pi\eps}\le C,\qquad \|u\|^2=1-\tfrac16\|D\psi\|^2\to1 .
+\end{equation}
+We pass to a subsequence and get $u\to u_0$ weakly in $H^1(\R)$ and locally uniformly, $\vphi_K\to\vphi$ modulo $2\pi$, $\mu\to\mu_0$ with $|\mu_0-\frac92|\le\kappa$, and $e\to e_0\le\Ep+\rho$. By \eqref{eq:mass}, $u\to u_0$ strongly in $L^2(\R)$, so $\|u_0\|=1$. We claim that
+\begin{equation}\label{eq:limiteq}
+h_{\mu_0,\vphi}\,u_0=e_0\,u_0 .
+\end{equation}
+Let $g\in C_c^\infty(\R)$ and $g_*(n)=(\pi\eps)^{1/4}g(s_n)$. We divide the identity $\langle g_*,(A_K-\pi\eps e)\psi\rangle=0$ by $\pi\eps$ and consider each term. The kinetic term is
+\[
+\frac1{\pi\eps}\langle Dg_*,D\psi\rangle=\int_\R\overline{g'}\,u'\,ds\ \to\ \int_\R\overline{g'}\,u_0'\,ds ;
+\]
+the first equality is exact, because $u'$ is constant between neighbouring points $s_n$. If $g(s_n)\ne0$, then $|n-c_K|/\ell\le C_gq\eps\,\eps^{-1/2}=C_g\sqrt\eta$, so $\zeta_K(n)=1$ for small $\eta$. Hence the term with $V_K$ is a Riemann sum,
+\[
+\sqrt{\pi\eps}\sum_n\overline{g(s_n)}\,\mu\cos(s_n^2+\vphi_K)\,u(s_n)\ \to\ \int_\R\overline g\,\mu_0\cos(s^2+\vphi)\,u_0\,ds .
+\]
+Since $\|Dg_*\|\le C_g\sqrt\eps$ and $\|g_*\|\le C_g$, the term with $V_K'$ is at most $C_g\sqrt\eta$ by Lemma~\ref{lem:osc} and \eqref{eq:Dpsi}. The last term converges to $-e_0\int\overline g\,u_0\,ds$. So \eqref{eq:limiteq} holds in the weak sense, and therefore $u_0\in H^2(\R)$.
+
+\emph{Conclusion.} The function $\zeta_KV$ has finite support. So the essential spectrum of $A_K$ is $[0,4]$, and the spectrum below $0$ consists of eigenvalues of finite multiplicity. If (b) is false for every $\eta_1>0$, then there is a sequence as in \eqref{eq:seq} with $e\in I$. So $e_0\in I$ is an eigenvalue of $h_{\mu_0,\vphi}$, in contradiction to Corollary~\ref{cor:robust}. If (c) is false for every $\eta_1>0$, then there are three sequences as in \eqref{eq:seq}, for the same parameters and with orthonormal vectors $\psi_1,\psi_2,\psi_3$. By polarization of \eqref{eq:unorm} and by \eqref{eq:Dpsi}, the limits $u_{0,1},u_{0,2},u_{0,3}$ are orthonormal. They are eigenfunctions of the same operator $h_{\mu_0,\vphi}$ with eigenvalues $\le\Ep+\rho$, again in contradiction to Corollary~\ref{cor:robust}.
+\end{proof}
+
+\subsection{Gluing}\label{subsec:gluing}
+Let $\eta\le\eta_1$. Let $\chi:\R\to[0,1]$ be a smooth function with $\supp\chi\subset[-\frac23,\frac23]$ and $\sum_{K\in\Z}\chi(t-K)^2=1$ for all $t$. Let $\chi_K(n)=\chi\bigl(\frac{n-c_K}\ell\bigr)$; then $\sum_K\chi_K^2=1$, and $\zeta_K=1$ on $\supp\chi_K$.
+
+Let $E=\pi\eps e$ with $e\in[\Em,\Ep]$. By Lemma~\ref{lem:window}(b) the operators $R_K=(A_K-E)^{-1}$ exist, and $\|R_K\|\le\frac1{\pi\eps\rho}\le\frac C\eps$. Let $f\in\ell^2(\Z)$ and $\psi=R_K\chi_Kf$. By Lemma~\ref{lem:window}(a),
+\[
+\tfrac12\|D\psi\|^2\le\langle\psi,(A_K-E)\psi\rangle+C\eps\|\psi\|^2\le\frac C\eps\|\chi_Kf\|^2 .
+\]
+So
+\begin{equation}\label{eq:resolvent}
+\|R_K\chi_Kf\|\le\frac C\eps\|\chi_Kf\|,\qquad \|DR_K\chi_Kf\|\le\frac C{\sqrt\eps}\|\chi_Kf\| .
+\end{equation}
+The operator $G=\sum_K\chi_KR_K\chi_K$ is bounded, because at each point at most two of the functions $\chi_K$ are different from zero. We have $V\chi_K=\zeta_KV\chi_K$, hence $(L+V-E)\chi_K=(A_K-E)\chi_K=\chi_K(A_K-E)+[L,\chi_K]$, and
+\[
+(L+V-E)\,G=\sum_K\chi_K^2+\sum_KT_K=1+T,\qquad T_K=[L,\chi_K]R_K\chi_K,\quad T=\sum_KT_K .
+\]
+The commutator is
+\[
+([L,\chi_K]\psi)(n)=-(D\chi_K)(n)\,(D\psi)(n)-(D\chi_K)(n-1)\,(D\psi)(n-1)-\bigl((D\chi_K)(n)-(D\chi_K)(n-1)\bigr)\psi(n).
+\]
+Here $|D\chi_K|\le C/\ell=Cq\eps$, and the second difference of $\chi_K$ is at most $C(q\eps)^2$. By \eqref{eq:resolvent}
+\[
+\|T_Kf\|\le C\Bigl(\frac{q\eps}{\sqrt\eps}+\frac{(q\eps)^2}\eps\Bigr)\|\chi_Kf\|=C(\sqrt\eta+\eta)\|\chi_Kf\| .
+\]
+For each $n$ at most two of the numbers $(T_Kf)(n)$ are different from zero, since $\ell\ge16$. Hence
+\[
+\|Tf\|^2\le2\sum_K\|T_Kf\|^2\le C\eta\sum_K\|\chi_Kf\|^2=C\eta\|f\|^2 .
+\]
+If $\eta_0$ is small, then $\|T\|<1$, so $1+T$ is invertible and $L+V-E$ maps onto $\ell^2(\Z)$. A bounded self-adjoint operator that is onto is injective, hence invertible. So $E\notin\spec(L+V)$. By \eqref{eq:LV} the spectrum of $H$ does not meet $-2+\pi\eps[\Em,\Ep]$, which is the interval \eqref{eq:gap}.
+
+\subsection{Spectrum on both sides}\label{subsec:sides}
+Let $\mathcal M$ be the set of all $(\mu,\vphi)$ with $|\mu-\frac92|\le\kappa$ and $\vphi\in[0,2\pi]$. By Corollary~\ref{cor:robust}, for every $(\mu,\vphi)\in\mathcal M$ there is a two-dimensional space $\mathcal F\subset C_c^\infty(\R)$ with
+\begin{equation}\label{eq:trial}
+\langle g,h_{\mu,\vphi}\,g\rangle<\bigl(\Em-\tfrac\rho2\bigr)\|g\|^2\qquad\text{for all }g\in\mathcal F\setminus\{0\},
+\end{equation}
+because $C_c^\infty(\R)$ is dense in $H^2(\R)$. The same space can be used in a neighbourhood of $(\mu,\vphi)$ by \eqref{eq:lip}. By compactness finitely many spaces $\mathcal F$ suffice for all $(\mu,\vphi)\in\mathcal M$. Given $K$, we choose $\mathcal F$ for $(\mu,\vphi_K)$. For $g\in\mathcal F$ let $g_K(n)=g(s_{K,n})$. As in Step~2 of the proof of Lemma~\ref{lem:window},
+\begin{equation}\label{eq:trial2}
+\langle g_K,(L+V)g_K\rangle\le\pi\eps\Em\|g_K\|^2\qquad\text{for all }g\in\mathcal F,\ K\in\Z,
+\end{equation}
+if $\eta_0$ is small: the quotient $\langle g_K,(L+V)g_K\rangle/(\pi\eps\|g_K\|^2)$ differs from $\langle g,h_{\mu,\vphi_K}g\rangle/\|g\|^2$ by a quantity that tends to zero for $\eta\to0$, uniformly in $g\in\mathcal F\setminus\{0\}$, in the finitely many spaces $\mathcal F$, and in all parameters.
+
+With $K=0$ it follows that $L+V$ has spectrum in $(-\infty,\pi\eps\Em]$, and by Section~\ref{subsec:gluing} it is in $(-\infty,\pi\eps\Em)$. On the other hand, with $\delta_0(n)=1$ for $n=0$ and $\delta_0(n)=0$ otherwise, we have $\langle\delta_0,(L+V)\delta_0\rangle=2+V(0)\ge2-\lambda>0$, since $\lambda\le5\pi\eta\le\frac{5\pi}{16}<2$. So $L+V$ also has spectrum in $(0,\infty)$, above $\pi\eps\Ep$. This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Proof of Corollary \ref{cor:main}}\label{sec:cor}
+Since $\frac{n(n-1)}2$ is an integer, $H_{\alpha+1,\lambda,x,y}=H_{\alpha,\lambda,x,y}$. Also $\|H_{\alpha,\lambda,x,y}-H_{\alpha,\lambda',x,y}\|\le|\lambda-\lambda'|$. So for irrational $\alpha$ the set $\Lambda(\alpha)$ is open.
+
+\subsection{Part (a)}
+Let $\alpha\in(0,1)$ be irrational with partial quotients $a_1,a_2,\dots$ and convergents $p_n/q_n$. Put $\eps_n=|\alpha-\frac{p_n}{q_n}|$. Then
+\begin{equation}\label{eq:cf}
+\frac1{2q_nq_{n+1}}<\eps_n<\frac1{q_nq_{n+1}},\qquad a_{n+1}q_n\le q_{n+1}\le(a_{n+1}+1)q_n .
+\end{equation}
+Let $\mathcal N=\{n\ge1:a_{n+1}\ge1/\eta_0\}$. For $n\in\mathcal N$ we have $\eps_n<\eta_0/q_n^2$. So Theorem~\ref{thm:main} shows that the interval
+\[
+J_n=\bigl\{\pi\mu\sqrt{q_n}\,\eps_n:\ |\mu-\tfrac92|<\kappa\bigr\}
+\]
+is contained in $\Lambda(\alpha)$. It is contained in $(0,5\pi\eta_0q_n^{-3/2})$. If $\mathcal N$ is infinite, then these intervals converge to $0$. Almost every $\alpha$ has unbounded partial quotients. This proves the first two statements.
+
+For the last one we note that by \eqref{eq:cf} all elements of $J_n$ lie between $\frac{2\pi}{\sqrt{q_n}\,q_{n+1}}$ and $\frac{5\pi}{\sqrt{q_n}\,q_{n+1}}$. Let $n<m$ be elements of $\mathcal N$. Then $q_m\ge q_{n+1}$ and $q_{m+1}\ge16q_{n+1}$. So the elements of $J_m$ are smaller than $\frac{5\pi}{16}q_{n+1}^{-3/2}<q_{n+1}^{-3/2}$, while those of $J_n$ are larger than $2\pi q_{n+1}^{-3/2}$. Hence the intervals $J_n$, $n\in\mathcal N$, are pairwise disjoint. Moreover $J_n\subset(0,1)$, and $J_n\subset(t,1)$ if $q_{n+1}\le t^{-2/3}$. Since $\int_{J_n}\frac{d\lambda}\lambda=\log\frac{9/2+\kappa}{9/2-\kappa}\ge\frac{4\kappa}9$, we get
+\begin{equation}\label{eq:count}
+\int_{\Lambda(\alpha)\cap(t,1)}\frac{d\lambda}\lambda\ \ge\ \frac{4\kappa}9\,\#\bigl\{n\in\mathcal N:\ q_{n+1}\le t^{-2/3}\bigr\}\qquad(0<t<1).
+\end{equation}
+The Gauss measure $d\nu=\frac{dx}{(1+x)\log2}$ on $(0,1)$ is invariant and ergodic for the Gauss map. By Birkhoff's theorem, for almost every $\alpha$ the set $\mathcal N$ has the density $\delta=\nu(a_1\ge1/\eta_0)=\log_2\bigl(1+\lceil1/\eta_0\rceil^{-1}\bigr)>0$, and by \eqref{eq:cf} we have $\limsup_{n\to\infty}\frac1n\log q_n\le\gamma:=\int\log(1+a_1)\,d\nu<\infty$. So for every $\gamma'>\gamma$ and all small $t$ the condition $q_{n+1}\le t^{-2/3}$ holds for all $n\le\frac2{3\gamma'}\log\frac1t-1$, and the right side of \eqref{eq:count} is at least $\frac{4\kappa}9\bigl(\frac{2\delta}{3\gamma'}-o(1)\bigr)\log\frac1t$. This proves \eqref{eq:logdensity} with $c_1=\frac{8\kappa\delta}{27\gamma}$.
+
+\subsection{Part (b)}
+Let $\lambda>0$ be small and $Q=(4\pi\eta_0/\lambda)^{2/3}$. We consider all reduced fractions $\frac pq$ with $0<p<q$ and $\frac Q2<q\le Q$, all $\mu$ with $|\mu-\frac92|<\kappa$, and the numbers
+\[
+\alpha=\frac pq\pm\eps,\qquad \eps=\frac\lambda{\pi\mu\sqrt q}.
+\]
+Then $q^2\eps\le\frac{\lambda Q^{3/2}}{4\pi}=\eta_0$, so $\lambda\in\Lambda(\alpha)$ by Theorem~\ref{thm:main}. For fixed $\frac pq$ these numbers $\alpha$ form two open intervals in $(0,1)$. Each of them has the length $\frac\lambda{\pi\sqrt q}\bigl(\frac1{9/2-\kappa}-\frac1{9/2+\kappa}\bigr)\ge\frac\lambda{\pi\sqrt Q}\cdot\frac{8\kappa}{81}$, and both lie within distance $\frac{\eta_0}{q^2}<\frac{4\eta_0}{Q^2}\le\frac1{4Q^2}$ of $\frac pq$. The distance of two different fractions is at least $\frac1{Q^2}$. So the intervals that belong to different fractions are disjoint. The number of fractions is $(\frac9{4\pi^2}+o(1))Q^2\ge\frac15Q^2$, if $\lambda$ is small. Therefore the union of all intervals has measure at least
+\[
+\frac{Q^2}5\cdot2\cdot\frac\lambda{\pi\sqrt Q}\cdot\frac{8\kappa}{81}=\frac{16\kappa}{405\pi}\,\lambda Q^{3/2}=\frac{64}{405}\,\kappa\,\eta_0=:c_0 .
+\]
+
+\subsection{Part (c)}
+If $0<|\alpha-\frac pq|<\frac{\eta_0}{q^2}$ for some reduced fraction $\frac pq$, then $\Lambda(\alpha)\ne\emptyset$ by Theorem~\ref{thm:main}. The union of these punctured intervals is open and dense in $\R$. The last statement is the case $\frac pq=\frac01$. \qed
+
+\section{Complements}\label{sec:complements}
+
+\subsection{The label of the gap}\label{subsec:label}
+Let $\alpha$ be irrational. The integrated density of states of $H$ at $E$ is $k(E)=\lim_{M\to\infty}\frac1M\mathcal N_M(E)$, where $\mathcal N_M(E)$ is the number of eigenvalues $\le E$ of the restriction of $H$ to $\ell^2(\{1,\dots,M\})$. It does not depend on $(x,y)$, because the skew-shift is uniquely ergodic.
+
+\begin{proposition}\label{prop:label}
+If $\eta_0$ is small enough, then in the situation of Theorem~\ref{thm:main} with irrational $\alpha$ the integrated density of states on the interval \eqref{eq:gap} is equal to $2q\,|\alpha-\frac pq|=2|q\alpha-p|$.
+\end{proposition}
+
+So each stationary point carries exactly two states below the gap, and the density of the stationary points is $\frac1\ell=q\eps$. By the gap labelling theorem of Johnson and Bellissard the values of $k$ in the gaps belong to $\Z+\alpha\Z$ for the skew-shift; see \cite[Theorems~1.1 and~8.5]{DF23}. The proposition agrees with this.
+
+\begin{proof}
+We use the notation of Section~\ref{sec:proof} and restrict $L+V$ to the box $B_M=\{1,\dots,M\}$. The number of $K$ with $\supp\chi_K\cap B_M\ne\emptyset$ is $\frac M\ell+O(1)$, and also the number of $K$ with $c_K\in[\frac\ell4,M-\frac\ell4]$ is $\frac M\ell+O(1)$.
+
+\emph{Upper bound.} For $\Phi\in\ell^2(\Z)$ with support in $B_M$ we have
+\[
+\sum_K\langle\chi_K\Phi,L\chi_K\Phi\rangle=\langle\Phi,L\Phi\rangle+\sum_{K,n}(\chi_K(n+1)-\chi_K(n))^2\,\Re\bigl(\Phi(n+1)\overline{\Phi(n)}\bigr)\le\langle\Phi,L\Phi\rangle+C(q\eps)^2\|\Phi\|^2 .
+\]
+Here $(q\eps)^2=\eta\eps$. So $\langle\Phi,(L+V)\Phi\rangle\ge\sum_K\langle\chi_K\Phi,A_K\chi_K\Phi\rangle-C\eta\eps\|\Phi\|^2$. Suppose that for each $K$ with $\supp\chi_K\cap B_M\ne\emptyset$ the function $\chi_K\Phi$ is orthogonal to the eigenvectors of $A_K$ from Lemma~\ref{lem:window}(c). These are at most $2$ linear conditions for each $K$. Then $\langle\Phi,(L+V)\Phi\rangle\ge(\pi\eps(\Ep+\rho)-C\eta\eps)\|\Phi\|^2>\pi\eps\Ep\|\Phi\|^2$ for $\Phi\ne0$, if $\eta$ is small. So the restriction of $L+V$ to $B_M$ has at most $\frac{2M}\ell+O(1)$ eigenvalues $\le\pi\eps\Ep$.
+
+\emph{Lower bound.} For each $K$ with $c_K\in[\frac\ell4,M-\frac\ell4]$ we take the functions $g_K$, $g\in\mathcal F$, from \eqref{eq:trial2}. If $\eta$ is small, then they are supported in $|n-c_K|\le C\eps^{-1/2}=C\sqrt\eta\,\ell<\frac\ell4$. So they are supported in $B_M$, and for different $K$ they are orthogonal to each other, also with respect to $L+V$. By \eqref{eq:trial2} the restriction of $L+V$ to $B_M$ has at least $\frac{2M}\ell+O(1)$ eigenvalues $\le\pi\eps\Em$.
+
+We divide by $M$ and let $M\to\infty$.
+\end{proof}
+
+\subsection{Remarks}\label{subsec:remarks}
+
+\begin{remark}[The constants]\label{rem:constants}
+The numbers $\kappa$, $\rho$ and $\eta_0$ are not explicit, also for $q=1$. The constants in Sections~\ref{sec:gauss} and~\ref{sec:estimates} are explicit or can easily be made explicit. For $\rho$ and $\kappa$ one could use the numbers in the output of the program. The only argument that gives no value is the compactness argument in the proof of Lemma~\ref{lem:window}. It can be replaced by a quantitative comparison of $A_K$ with $h_{\mu,\vphi_K}$, but the value of $\eta_0$ obtained in this way would be much smaller than what is true. The numerical results of Section~\ref{sec:numerics} suggest that for $\mu=\frac92$ the interval \eqref{eq:gap} is free of spectrum if $q^2|\alpha-\frac pq|$ is below about $\frac1{1330}$, and that a gap at a slightly different position exists for values up to about $\frac1{180}$ (for $\alpha=\frac1N$).
+\end{remark}
+
+\begin{remark}[Other couplings and other gaps]\label{rem:mu}
+Proposition~\ref{prop:limit} was used only through Corollary~\ref{cor:robust}. Hence the same proof gives more. Let $\mu_0>0$, $a<b<0$ and $k_0\in\{1,2,\dots\}$ be such that for every $\vphi$ the operator $h_{\mu_0,\vphi}$ has exactly $k_0$ eigenvalues below $a$ and no spectrum in $[a,b]$. Then there is an $\eta_0>0$ depending on $\mu_0,a,b$ such that for $0<|\alpha-\frac pq|\le\eta_0/q^2$ and all $\mu$ close to $\mu_0$ the operator $H$ with $\lambda=\pi\mu\sqrt q\,|\alpha-\frac pq|$ has a gap that contains $-2+\pi|\alpha-\frac pq|\,[a,b]$, with label $k_0|q\alpha-p|$ if $\alpha$ is irrational. In floating point computations the second and the third eigenvalue of $h_{\mu,\vphi}$ are separated in this way for $\mu=2.5,\,3,\,3.5,\,4,\,4.5,\,5$ and $5.1$, but not for $\mu=5.2$.
+\end{remark}
+
+\section{Numerical illustration}\label{sec:numerics}
+This section is not a part of the proof. All computations in it are in floating point arithmetic, without error bounds.
+
+As a test of Theorem~\ref{thm:main} we computed spectra of the full operator $H$ for some rational numbers $\alpha=\frac PN$ with $|Pq-pN|=1$. Then $\eps=|\alpha-\frac pq|=\frac1{qN}$ and $\eta=q^2\eps=\frac qN$, and the distance $\ell$ of the stationary points is $N$. We take $\mu=\frac92$ and the value of $x$ for which $H$ is $N$-periodic. The spectrum of $H$ consists of $N$ bands. We computed the top $t_2(y)$ of the second band and the bottom $b_3(y)$ of the third band for $160$ equidistant values of $y$ from the eigenvalues of $N\times N$ matrices with periodic and antiperiodic boundary conditions. Table~\ref{tab:lattice} shows the numbers
+\[
+t_2=\max_y\frac{t_2(y)+2}{\pi\eps}\qquad\text{and}\qquad b_3=\min_y\frac{b_3(y)+2}{\pi\eps}.
+\]
+So the interval $-2+\pi\eps\,(t_2,b_3)$ is a gap for all these $y$. The two numbers depend on $\eta$, but at fixed $\eta$ hardly on $q$. For $\eta\to0$ they approach the values $-0.07969$ and $-0.07098$ of Figure~\ref{fig:branches}. For $\eta=\frac1{1600}$ the interval $[-0.077,-0.073]$ of Theorem~\ref{thm:main} is contained in the gap, for $\eta=\frac1{400}$ it is not. For $\alpha=\frac{134}{401}$, $\frac pq=\frac13$, where $\eta=\frac3{401}$, the second and the third band overlap when $y$ varies, and there is no gap at this place. This may explain why gaps have not been seen in the numerical work cited in Section~\ref{subsec:known}: the potential $2\cos(2\pi\omega n^2)$ corresponds to $\alpha=2\omega$, and the minimum of $q^2|\alpha-\frac pq|$ over all $\frac pq$ is then about $0.22$ if $\omega$ is the golden mean and about $0.17$ if $\omega=\sqrt2$.
+
+The audit described below made a second test with another method (see \texttt{lattice\_ids.c} in the ancillary files). It counted the eigenvalues of $H$ on boxes of $10^8$ to $10^9$ sites below given energies, for numbers $\alpha$ with a denominator of about $2^{63}$, with $\eta\approx0.000618$ and ten fractions $\frac pq$, $1\le q\le101$. For each of them the number of eigenvalues below $-2+\pi\eps t$ was the same for all tested values of $t$ from $-0.081$ to $-0.073$, and it was $2|q\alpha-p|$ times the number of sites, up to a relative error of about $10^{-4}$. This agrees with Theorem~\ref{thm:main} and Proposition~\ref{prop:label}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{cccccc}
+\hline
+\rule{0pt}{2.6ex}$\alpha$ & $p/q$ & $\eta=q^2|\alpha-\frac pq|$ & $\lambda$ & $t_2$ & $b_3$\\[0.6ex]
+\hline
+\rule{0pt}{2.4ex}$1/400$ & $0/1$ & $0.002500$ & $0.03534$ & $-0.0864$ & $-0.0782$\\
+$401/801$ & $1/2$ & $0.002497$ & $0.01248$ & $-0.0864$ & $-0.0782$\\
+$401/1202$ & $1/3$ & $0.002496$ & $0.00679$ & $-0.0865$ & $-0.0782$\\
+$801/2002$ & $2/5$ & $0.002498$ & $0.00316$ & $-0.0865$ & $-0.0782$\\[0.6ex]
+$1/1600$ & $0/1$ & $0.000625$ & $0.00884$ & $-0.0814$ & $-0.0727$\\
+$1601/3201$ & $1/2$ & $0.000625$ & $0.00312$ & $-0.0814$ & $-0.0727$\\
+$1601/4802$ & $1/3$ & $0.000625$ & $0.00170$ & $-0.0814$ & $-0.0726$\\
+$3201/8002$ & $2/5$ & $0.000625$ & $0.00079$ & $-0.0814$ & $-0.0727$\\[0.6ex]
+$1/6400$ & $0/1$ & $0.000156$ & $0.00221$ & $-0.0801$ & $-0.0714$\\
+\hline
+\end{tabular}
+\medskip
+\caption{Edges of the gap of the lattice operator $H$ in the units of Theorem~\ref{thm:main}, that is $E=-2+\pi\eps\,t$ (floating point, $160$ values of $y$). The limits for $\eta\to0$ are $-0.0797$ and $-0.0710$.}\label{tab:lattice}
+\end{table}
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. It was checked in one hostile audit by another AI agent. The audit derived every step of the proof again, proved Proposition~\ref{prop:limit} a second time with its own program and a different method, and tested the gap numerically in the full operator $H$. It found no error and no missing step in the proof. The corrections that it asked for concerned the text and have been made. There is no independent reconstruction of the proof from the statement: an attempt was stopped by the platform before it gave a result, and it was not repeated. The paper is unrefereed, and no human has checked the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[ABD09]{ABD09} A.~Avila, J.~Bochi and D.~Damanik, \emph{Cantor spectrum for Schr\"odinger operators with potentials arising from generalized skew-shifts}, Duke Math. J. \textbf{146} (2009), no.~2, 253--280. Quoted through \cite{Da17} and \cite{Kr12}.
+
+\bibitem[BC14]{BC14} E.~Bourgain-Chang, \emph{Spectral aspects of the skew-shift operator: a numerical perspective}, Commun. Comput. Phys. \textbf{15} (2014), no.~3, 712--732; arXiv:1309.0560. We use the numbering of the arXiv version.
+
+\bibitem[BD08]{BD08} M.~Boshernitzan and D.~Damanik, \emph{Generic continuous spectrum for ergodic Schr\"odinger operators}, Comm. Math. Phys. \textbf{283} (2008), no.~3, 647--662; arXiv:0708.1263.
+
+\bibitem[Bo02a]{Bo02a} J.~Bourgain, \emph{On the spectrum of lattice Schr\"odinger operators with deterministic potential}, J. Anal. Math. \textbf{87} (2002), 37--75. We read only the first two pages, in the free preview of the publisher.
+
+\bibitem[Bo02b]{Bo02} J.~Bourgain, \emph{On the spectrum of lattice Schr\"odinger operators with deterministic potential. II}, J. Anal. Math. \textbf{88} (2002), 221--254. We read only the first two pages, in the free preview of the publisher; the result on gaps is described after the review Zbl~1058.47002 and after \cite{GSV16,Kr12,Tk21}.
+
+\bibitem[Bo05]{Bo05} J.~Bourgain, \emph{Green's function estimates for lattice Schr\"odinger operators and applications}, Annals of Mathematics Studies, vol.~158, Princeton University Press, Princeton, NJ, 2005. The printed book was not accessible to us. Remark~3 on p.~114 is quoted from a machine-made text of the book.
+
+\bibitem[Da17]{Da17} D.~Damanik, \emph{Schr\"odinger operators with dynamically defined potentials}, Ergodic Theory Dynam. Systems \textbf{37} (2017), no.~6, 1681--1764; arXiv:1410.2445. We use the numbering of the arXiv version.
+
+\bibitem[DF22]{DF22} D.~Damanik and J.~Fillman, \emph{The almost sure essential spectrum of the doubling map model is connected}, Comm. Math. Phys. \textbf{400} (2023), no.~2, 793--804; arXiv:2204.03543. We use the numbering of the arXiv version.
+
+\bibitem[DF23]{DF23} D.~Damanik and J.~Fillman, \emph{Gap labelling for discrete one-dimensional ergodic Schr\"odinger operators}, in: From complex analysis to operator theory: a panorama, Operator Theory: Advances and Applications, Springer, 2023, pp.~341--404; arXiv:2203.03696. We use the numbering of the arXiv version.
+
+\bibitem[DS26]{DS26} D.~Damanik and N.~Strungaru, \emph{Pseudorandomness and diffraction}, preprint, 2026; arXiv:2608.28917v1.
+
+\bibitem[GSV16]{GSV16} M.~Goldstein, W.~Schlag and M.~Voda, \emph{On localization and the spectrum of multi-frequency quasi-periodic operators}, Vietnam J. Math. \textbf{52} (2024), no.~4, 915--966; arXiv:1610.00380. We use the arXiv version.
+
+\bibitem[HLQZ26]{HLQZ26} B.~Helffer, Q.~Liu, Y.~Qu and Q.~Zhou, \emph{Cantor spectrum for multidimensional quasi-periodic Schr\"odinger operators}, Forum Math. Sigma \textbf{14} (2026), Paper No.~e90; arXiv:2506.03577. We use the numbering of the arXiv version.
+
+\bibitem[Jo17]{Jo17} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292; arXiv:1611.02831.
+
+\bibitem[KL20]{KL20} P.~M.~Kielstra and M.~Lemm, \emph{On the finite-size Lyapunov exponent for the Schr\"odinger operator with skew-shift potential}, Commun. Math. Sci. \textbf{18} (2020), no.~5, 1305--1314; arXiv:1904.08871.
+
+\bibitem[Kr09]{Kr09} H.~Kr\"uger, \emph{A family of Schr\"odinger operators whose spectrum is an interval}, Comm. Math. Phys. \textbf{290} (2009), no.~3, 935--939; arXiv:0809.3434. We use the numbering of the arXiv version.
+
+\bibitem[Kr11]{Kr11} H.~Kr\"uger, \emph{Asymptotic of gaps at small coupling and applications to the skew-shift Schr\"odinger operator}, Discrete Contin. Dyn. Syst., Supplement 2011, 874--880.
+
+\bibitem[Kr12]{Kr12} H.~Kr\"uger, \emph{The spectrum of skew-shift Schr\"odinger operators contains intervals}, J. Funct. Anal. \textbf{262} (2012), no.~3, 773--810; arXiv:1009.0913. We use the numbering of the arXiv version, whose title is \emph{On the spectrum of skew-shift Schr\"odinger operators}.
+
+\bibitem[Re25]{Re25} L.~Read, \emph{Negative spectrum of Schr\"odinger operators with rapidly oscillating potentials}, Ann. Henri Poincar\'e \textbf{26} (2025), 81--97; arXiv:2309.06434. We use the numbering of the arXiv version.
+
+\bibitem[Sa07]{Sa07} I.~Sasaki, \emph{Schr\"odinger operators with rapidly oscillating potentials}, Integral Equations Operator Theory \textbf{58} (2007), no.~4, 563--571. Quoted through \cite{Re25}.
+
+\bibitem[Ta19]{Ta19} K.~Tao, \emph{Non-perturbative positive Lyapunov exponent of Schr\"odinger equations and its applications to skew-shift mapping}, J. Differential Equations \textbf{266} (2019), no.~6, 3559--3579; arXiv:1712.07900. We use the numbering of the arXiv version.
+
+\bibitem[Tk21]{Tk21} A.~Takase, \emph{On the spectra of separable 2D almost Mathieu operators}, Ann. Henri Poincar\'e \textbf{22} (2021), no.~11, 3747--3761; arXiv:2012.11827. We use the numbering of the arXiv version.
+
+\bibitem[Ya25]{Ya25} F.~Yang, \emph{Interval spectrum for electric quantum walk and related skew-shift CMV matrices}, Lett. Math. Phys. \textbf{115} (2025), no.~3, Paper No.~49; arXiv:2408.12724.
+
+\end{thebibliography}
+
+\end{document}

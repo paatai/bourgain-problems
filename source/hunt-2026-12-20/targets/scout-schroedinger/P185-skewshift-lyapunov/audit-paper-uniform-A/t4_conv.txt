@@ -1,0 +1,10 @@
+(8.1): n P(a_{k+1}>=n | digits) lies in [1.0000, 1.9980]; printed: [1/4, 4]
+alpha 0, 24324 digits: density of k with p_k/q_k in C_14: 0.8457; with a_{k+1}>=K_0 for K_0=2,10,100: 0.5065 0.1217 0.0134   (printed lower bound 1/(32K_0): 0.0156 0.0031 0.0003)
+   mean of sqrt(a_i) 1{a_i>14J^2} times J for J=1,2,4,8: ['0.734', '0.774', '0.773', '0.730']
+alpha 1, 24324 digits: density of k with p_k/q_k in C_14: 0.8522; with a_{k+1}>=K_0 for K_0=2,10,100: 0.5014 0.1180 0.0121   (printed lower bound 1/(32K_0): 0.0156 0.0031 0.0003)
+   mean of sqrt(a_i) 1{a_i>14J^2} times J for J=1,2,4,8: ['0.703', '0.723', '0.715', '0.728']
+alpha 2, 24324 digits: density of k with p_k/q_k in C_14: 0.8535; with a_{k+1}>=K_0 for K_0=2,10,100: 0.5027 0.1194 0.0126   (printed lower bound 1/(32K_0): 0.0156 0.0031 0.0003)
+   mean of sqrt(a_i) 1{a_i>14J^2} times J for J=1,2,4,8: ['0.699', '0.699', '0.684', '0.570']
+alpha 3, 24324 digits: density of k with p_k/q_k in C_14: 0.8562; with a_{k+1}>=K_0 for K_0=2,10,100: 0.5076 0.1182 0.0117   (printed lower bound 1/(32K_0): 0.0156 0.0031 0.0003)
+   mean of sqrt(a_i) 1{a_i>14J^2} times J for J=1,2,4,8: ['0.689', '0.694', '0.642', '0.569']
+the digit shift identity (E_J and no late exception <=> p_k/q_k in C_14 and a_{k+1}>=K_0) was asserted for all k>J=6

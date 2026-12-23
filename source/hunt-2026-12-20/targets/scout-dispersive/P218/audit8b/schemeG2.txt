@@ -1,0 +1,98 @@
+=== no resonance between the two active waiting modes
+p = 2, eps = 0.020, rho = 1e-02, NF = 0 (normal form up to degree 0, 400 monomials); P^low: 1e-07 4e-12 1e-19
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 3.7e-05; with the inactive mode: 3.1e-08
+  (c1) D = 4: Z_D 1.0e-02; active, k = 0, alpha != beta: 8.2e-07; active, k != 0: 4.4e-06; with the inactive mode: 1.4e-08
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 1.5e-03; with the inactive mode: 4.7e-06
+  (c2), (c3): largest error 2.6e-02 = 2.6e+00 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2559e-01 4.7441e-01 2.6888e-11 3.1971e-11] [4.7441e-01 5.2559e-01 7.8458e-09 1.0089e-07]]
+  chi_D: D = 3: 2.8e-05; D = 4: 1.7e-06; D = 5: 1.1e-03; D = 6: 3.1e+00
+  (b'): 0 bad monomials; (e): largest error 3.0e-07 = 3.0e-05 rho  (5 s)
+p = 2, eps = 0.020, rho = 1e-03, NF = 0 (normal form up to degree 0, 400 monomials); P^low: 5e-10 4e-16 1e-25
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 1.2e-06; with the inactive mode: 9.8e-10
+  (c1) D = 4: Z_D 1.0e-03; active, k = 0, alpha != beta: 8.2e-08; active, k != 0: 4.4e-07; with the inactive mode: 1.4e-09
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 4.7e-04; with the inactive mode: 1.5e-06
+  (c2), (c3): largest error 2.6e-02 = 2.6e+01 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2559e-01 4.7441e-01 2.6888e-11 3.1971e-11] [4.7441e-01 5.2559e-01 7.8458e-09 1.0089e-07]]
+  chi_D: D = 3: 8.8e-07; D = 4: 1.7e-07; D = 5: 3.5e-04; D = 6: 3.1e+00
+  (b'): 0 bad monomials; (e): largest error 3.0e-09 = 3.0e-06 rho  (3 s)
+p = 2, eps = 0.020, rho = 1e-02, NF = 1 (normal form up to degree 6, 2978 monomials); P^low: 1e-10 2e-18 0e+00
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 5.0e-09; with the inactive mode: 3.1e-08
+  (c1) D = 4: Z_D 1.0e-02; active, k = 0, alpha != beta: 3.4e-10; active, k != 0: 6.6e-10; with the inactive mode: 1.4e-08
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 2.2e-07; with the inactive mode: 4.7e-06
+  (c2), (c3): largest error 3.0e-07 = 3.0e-05 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2559e-01 4.7441e-01 2.6888e-11 3.1971e-11] [4.7441e-01 5.2559e-01 7.8458e-09 1.0089e-07]]
+  chi_D: D = 3: 1.3e-08; D = 4: 3.3e-08; D = 5: 2.4e-06; D = 6: 3.1e+00
+  (b'): 0 bad monomials; (e): largest error 3.0e-07 = 3.0e-05 rho  (4 s)
+p = 2, eps = 0.020, rho = 1e-03, NF = 1 (normal form up to degree 6, 2978 monomials); P^low: 6e-13 2e-22
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 1.6e-12; with the inactive mode: 9.8e-10
+  (c1) D = 4: Z_D 1.0e-03; active, k = 0, alpha != beta: 3.4e-13; active, k != 0: 6.6e-13; with the inactive mode: 1.4e-09
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 7.0e-10; with the inactive mode: 1.5e-06
+  (c2), (c3): largest error 3.0e-09 = 3.0e-06 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2559e-01 4.7441e-01 2.6888e-11 3.1971e-11] [4.7441e-01 5.2559e-01 7.8458e-09 1.0089e-07]]
+  chi_D: D = 3: 4.2e-10; D = 4: 3.3e-09; D = 5: 7.6e-07; D = 6: 3.1e+00
+  (b'): 0 bad monomials; (e): largest error 6.2e-09 = 6.2e-06 rho  (5 s)
+p = 2, eps = 0.020, rho = 1e-02, NF = 2 (normal form up to degree 10, 12329 monomials); P^low: 1e-10 2e-18 0e+00
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 5.4e-13; with the inactive mode: 3.1e-08
+  (c1) D = 4: Z_D 1.0e-02; active, k = 0, alpha != beta: 7.6e-14; active, k != 0: 1.5e-13; with the inactive mode: 1.4e-08
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 2.5e-11; with the inactive mode: 4.7e-06
+  (c2), (c3): largest error 3.0e-07 = 3.0e-05 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2559e-01 4.7441e-01 2.6888e-11 3.1971e-11] [4.7441e-01 5.2559e-01 7.8458e-09 1.0089e-07]]
+  chi_D: D = 3: 1.3e-08; D = 4: 3.3e-08; D = 5: 2.4e-06; D = 6: 3.1e+00
+  (b'): 0 bad monomials; (e): largest error 3.0e-07 = 3.0e-05 rho  (7 s)
+p = 2, eps = 0.020, rho = 1e-03, NF = 2 (normal form up to degree 10, 12329 monomials); P^low: 6e-13 2e-22
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 1.7e-18; with the inactive mode: 9.8e-10
+  (c1) D = 4: Z_D 1.0e-03; active, k = 0, alpha != beta: 7.6e-19; active, k != 0: 1.5e-18; with the inactive mode: 1.4e-09
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 4.4e-15; with the inactive mode: 1.5e-06
+  (c2), (c3): largest error 3.0e-09 = 3.0e-06 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2559e-01 4.7441e-01 2.6888e-11 3.1971e-11] [4.7441e-01 5.2559e-01 7.8458e-09 1.0089e-07]]
+  chi_D: D = 3: 4.2e-10; D = 4: 3.3e-09; D = 5: 7.6e-07; D = 6: 3.1e+00
+  (b'): 0 bad monomials; (e): largest error 6.2e-09 = 6.2e-06 rho  (6 s)
+=== the two active waiting modes in resonance, V_2-V_3 = 0.002
+p = 2, eps = 0.020, rho = 1e-02, NF = 0 (normal form up to degree 0, 400 monomials); P^low: 3e-07 6e-11 9e-17 9e-26
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 6.6e-05; with the inactive mode: 9.4e-09
+  (c1) D = 4: Z_D 1.0e-02; active, k = 0, alpha != beta: 3.8e-05; active, k != 0: 2.6e-05; with the inactive mode: 1.9e-08
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 4.0e-03; with the inactive mode: 5.2e-06
+  (c2), (c3): largest error 2.5e-01 = 2.5e+01 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2558e-01 4.7442e-01 1.8236e-11 1.4057e-11] [4.7442e-01 5.2558e-01 5.5514e-08 4.5952e-08]]
+  chi_D: D = 3: 1.2e-04; D = 4: 9.6e-04; D = 5: 7.3e-03; D = 6: 4.0e+00
+  (b'): 0 bad monomials; (e): largest error 1.3e-06 = 1.3e-04 rho  (5 s)
+p = 2, eps = 0.020, rho = 1e-03, NF = 0 (normal form up to degree 0, 400 monomials); P^low: 2e-09 6e-15 9e-23
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 2.1e-06; with the inactive mode: 3.0e-10
+  (c1) D = 4: Z_D 1.0e-03; active, k = 0, alpha != beta: 3.8e-06; active, k != 0: 2.6e-06; with the inactive mode: 1.9e-09
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 1.3e-03; with the inactive mode: 1.6e-06
+  (c2), (c3): largest error 2.5e-01 = 2.5e+02 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2558e-01 4.7442e-01 1.8236e-11 1.4057e-11] [4.7442e-01 5.2558e-01 5.5514e-08 4.5952e-08]]
+  chi_D: D = 3: 3.9e-06; D = 4: 9.6e-05; D = 5: 2.3e-03; D = 6: 4.0e+00
+  (b'): 0 bad monomials; (e): largest error 1.3e-08 = 1.3e-05 rho  (3 s)
+p = 2, eps = 0.020, rho = 1e-02, NF = 1 (normal form up to degree 6, 2978 monomials); P^low: 6e-11 3e-18 0e+00
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 2.2e-08; with the inactive mode: 9.4e-09
+  (c1) D = 4: Z_D 1.0e-02; active, k = 0, alpha != beta: 2.3e-08; active, k != 0: 9.1e-09; with the inactive mode: 1.9e-08
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 1.6e-06; with the inactive mode: 5.2e-06
+  (c2), (c3): largest error 4.7e-06 = 4.7e-04 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2558e-01 4.7442e-01 1.8236e-11 1.4057e-11] [4.7442e-01 5.2558e-01 5.5514e-08 4.5952e-08]]
+  chi_D: D = 3: 4.0e-08; D = 4: 1.5e-06; D = 5: 6.5e-06; D = 6: 4.0e+00
+  (b'): 0 bad monomials; (e): largest error 1.2e-06 = 1.2e-04 rho  (4 s)
+p = 2, eps = 0.020, rho = 1e-03, NF = 1 (normal form up to degree 6, 2978 monomials); P^low: 3e-13 2e-23
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 6.8e-12; with the inactive mode: 3.0e-10
+  (c1) D = 4: Z_D 1.0e-03; active, k = 0, alpha != beta: 2.3e-11; active, k != 0: 9.1e-12; with the inactive mode: 1.9e-09
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 5.1e-09; with the inactive mode: 1.6e-06
+  (c2), (c3): largest error 4.7e-08 = 4.7e-05 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2558e-01 4.7442e-01 1.8236e-11 1.4057e-11] [4.7442e-01 5.2558e-01 5.5514e-08 4.5952e-08]]
+  chi_D: D = 3: 1.3e-10; D = 4: 1.4e-07; D = 5: 2.1e-06; D = 6: 4.0e+00
+  (b'): 0 bad monomials; (e): largest error 1.1e-07 = 1.1e-04 rho  (3 s)
+p = 2, eps = 0.020, rho = 1e-02, NF = 2 (normal form up to degree 10, 12333 monomials); P^low: 4e-11 2e-19
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 5.6e-12; with the inactive mode: 9.4e-09
+  (c1) D = 4: Z_D 1.0e-02; active, k = 0, alpha != beta: 8.5e-12; active, k != 0: 4.8e-12; with the inactive mode: 1.9e-08
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 5.2e-10; with the inactive mode: 5.2e-06
+  (c2), (c3): largest error 4.1e-06 = 4.1e-04 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2558e-01 4.7442e-01 1.8236e-11 1.4057e-11] [4.7442e-01 5.2558e-01 5.5514e-08 4.5952e-08]]
+  chi_D: D = 3: 4.0e-09; D = 4: 1.5e-06; D = 5: 6.5e-06; D = 6: 4.0e+00
+  (b'): 0 bad monomials; (e): largest error 1.2e-06 = 1.2e-04 rho  (6 s)
+p = 2, eps = 0.020, rho = 1e-03, NF = 2 (normal form up to degree 10, 12333 monomials); P^low: 3e-13 2e-23
+  (c1) D = 3: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 1.8e-17; with the inactive mode: 3.0e-10
+  (c1) D = 4: Z_D 1.0e-03; active, k = 0, alpha != beta: 8.5e-17; active, k != 0: 4.8e-17; with the inactive mode: 1.9e-09
+  (c1) D = 5: Z_D 0.0e+00; active, k = 0, alpha != beta: 0.0e+00; active, k != 0: 1.6e-14; with the inactive mode: 1.6e-06
+  (c2), (c3): largest error 4.1e-08 = 4.1e-05 rho
+  shell block: weights of the inactive mode 4 and of the new mode 5 in the four eigenvectors: [[5.2558e-01 4.7442e-01 1.8236e-11 1.4057e-11] [4.7442e-01 5.2558e-01 5.5514e-08 4.5952e-08]]
+  chi_D: D = 3: 1.3e-10; D = 4: 1.4e-07; D = 5: 2.1e-06; D = 6: 4.0e+00
+  (b'): 0 bad monomials; (e): largest error 1.1e-07 = 1.1e-04 rho  (6 s)

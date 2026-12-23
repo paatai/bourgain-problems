@@ -36,7 +36,7 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} as ZA-019. Link: as ZA-019
+\paragraph{Paper.} J. Bourgain, "$H^\infty$ is a Grothendieck space", Studia Math. 75 (1983), 193--216.
 \paragraph{Location.} Theorem 3 (p. 194); \S{}V "Remarks", remark 3 (p. 215)
 \paragraph{Year.} 1983.
 \paragraph{How the text was read.} journal pdf (matwbn; remark 3 image-checked)
@@ -51,28 +51,46 @@
 
 \subsection{Restatement}
 The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
-\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Definitions.} Let \(\Pi\) be the circle, \(m\) its normalized Haar measure, \(\langle f,\varphi\rangle=\int_\Pi f\varphi\,dm\), and \(q:L^1(\Pi)\to L^1(\Pi)/H^1_0\) the quotient map; the dual of the quotient is \(H^\infty\). The function \(\alpha(n)\) comes from Theorem 3 of the paper (p.~194), which says: for each \(\delta>0\) there are \(\delta_1>0\) and a function \(\alpha(n)\) with \(\alpha(n)/n\to0\) such that the following holds. If \(f_1,\dots,f_n\in L^1(\Pi)\) are disjointly supported and \(1\ge\|f_k\|_1\ge\|q(f_k)\|\ge\delta\) for all \(k\), then there are \(\varphi_k,\psi_k\in H^\infty\) \((1\le k\le n)\) with
+\[|\varphi_k|+|\psi_k|\le1\ \text{ and }\ \langle f_k,\varphi_k\rangle=\delta_1\ \text{ for each }k,\qquad \sum_{k=1}^n|1-\psi_k|\le\alpha(n).\]
+The question is whether \(\alpha(n)\) can be a constant, which may depend on \(\delta\) but not on \(n\).
 \paragraph{Question.}
 \begin{question}
-Is it possible to replace $\alpha{}$(n) by a constant?"
+Is it possible to replace $\alpha{}$(n) by a constant?
 \end{question}
 \paragraph{Short form recorded in the catalog index.} Can $\alpha{}$(n) be replaced by a constant in Theorem 3 of "$H^\infty$ is a Grothendieck space"?.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}.
+Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}; evidence updated on 22~December 2026.
 
 Pointer in the status table: Bourgain, Studia Math. 75 (1983), Zbl 0533.46035.
 
 \paragraph{Evidence}
 \begin{itemize}
-\item Source: J. Bourgain, "H$\infty{}$ is a Grothendieck space", Studia Math. 75 (1983), Zbl 0533.46035.
-\item Acta Math. 152 (1984), Thm 4.1, gives a related selection theorem of a different shape. It assumes $\Vert$q(f$_{m}$)$\Vert$ > (1$-\delta{}${}$^{2}$)$\Vert$f$_{m}\Vert$ plus a disjoint-mass condition and produces g$_{m}$ with $\Sigma{}$|g$_{m}$| $\le{}$ 1, $\langle{}$f$_{m}$, g$_{m}\rangle{}$ = $\delta{}${}$_{1}\Vert$f$_{m}\Vert$. That does not settle whether $\alpha{}$(n) can be a constant.
+\item Source: J. Bourgain, "$H^\infty$ is a Grothendieck space", Studia Math. 75 (1983), Zbl 0533.46035.
+\item Acta Math. 152 (1984), Thm 4.1, gives a related selection theorem of a different shape. It assumes $\Vert$q(f$_{m}$)$\Vert$ > (1$-\delta{}${}$^{2}$)$\Vert$f$_{m}\Vert$ plus a disjoint-mass condition and produces g$_{m}$ with $\Sigma{}$|g$_{m}$| $\le{}$ 1, $\langle{}$f$_{m}$, g$_{m}\rangle{}$ = $\delta{}${}$_{1}\Vert$f$_{m}\Vert$. It contains no functions \(\psi_m\) close to 1, so it does not settle whether $\alpha{}$(n) can be a constant.
+\item Upper bound in print: Remark 3 itself says that \(\alpha(n)\) can be taken as \(n(\log n)^{-1/2+\varepsilon}\) for large \(n\), for every \(\varepsilon>0\).
+\item No answer to the question was found in print, in either direction. The search up to 22~December 2026 covered arXiv, the titles of about 60 papers that cite Bourgain's paper, and the main surveys on \(H^\infty\) as a Banach space. One important book could not be checked: P. Wojtaszczyk, \emph{Banach Spaces for Analysts}, Cambridge Univ. Press, 1991. Its notes may contain a remark on the question. The review of Bourgain's paper in Mathematical Reviews could not be checked either.
 \end{itemize}
 \paragraph{What remains}
-the question as asked. No source addresses it.
+in the literature: the question as asked. No source that addresses it was found. For our answer see the next section.
 
 \section{Our progress}
-No progress yet.
+
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+The answer is no: \(\alpha(n)\) cannot be replaced by a constant. It grows at least like \(\log n\).
+
+\emph{Theorem.} There are absolute constants \(c>0\) and \(n_0\) such that the following holds for every \(n\ge n_0\). Let \(I_1,\dots,I_n\) be disjoint arcs of \(\Pi\) with \(m(I_k)=1/n\), and let \(f_k=n\mathbf 1_{I_k}\). Then \(\|f_k\|_1=\|q(f_k)\|=1\). If \(\delta_1>0\), and if \(\varphi_k,\psi_k\in H^\infty\) satisfy \(|\varphi_k|+|\psi_k|\le1\) and \(|\langle f_k,\varphi_k\rangle|\ge\delta_1\) for \(1\le k\le n\), then
+\[\Big\|\sum_{k=1}^n|1-\psi_k|\Big\|_\infty\ \ge\ \int_\Pi\sum_{k=1}^n|1-\psi_k|\,dm\ \ge\ c\,\delta_1\log n.\]
+
+So \(\alpha(n)\ge c\,\delta_1\log n\) for \(n\ge n_0\) in Theorem 3, for every \(\delta\in(0,1]\), and also in the variant of Theorem 3 in Remark 2 of the paper (p.~215). Here \(\delta_1\) is fixed before \(n\), as in Bourgain's theorem. No constant is possible, not even one that depends on \(\delta\) and \(\delta_1\). For these functions \(f_k\) and small \(\delta_1\) the order \(\log n\) is correct.
+
+\emph{Credit.} The argument is short, and a specialist may well find the answer easy. It rests on one lemma: if \(h\in H^\infty\), \(\mathrm{Re}\,h\ge0\) and \(m(I)=1/n\), then \(\log n\int_I\mathrm{Re}\,h\,dm\le C\int_\Pi|h|\,dm\). The lemma is not new in substance. It is a localized form of a classical fact that goes back to M. Riesz and Zygmund: if a nonnegative function and its conjugate function are integrable, then the function belongs to \(L\log L\) (see E. M. Stein, "Note on the class \(L\log L\)", Studia Math. 32 (1969) 305--310, Theorem 2). As said above, Wojtaszczyk's book could not be checked for an earlier answer.
+
+\emph{What stays open.} The order of growth of the best \(\alpha(n)\) in Theorem 3. For fixed \(\delta\) and \(\delta_1\) it is at least \(\log n\), up to a constant factor, and at most \(n(\log n)^{-1/2+\varepsilon}\) by Bourgain's Remark 3.
+
+The proof is written up in the note ``A logarithmic lower bound for the function \(\alpha(n)\) in Bourgain's paper `\(H^\infty\) is a Grothendieck space'\,'' (5 pages, 2026, \texttt{papers/}\allowbreak\texttt{p022-h-infinity-}\allowbreak\texttt{grothendieck-}\allowbreak\texttt{alpha.pdf}). It was generated by an AI system (Grok Bot using Grok Build) and checked by other AI agents. It is not refereed, and no human has checked it.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

@@ -151,7 +151,7 @@ PART_CLAIMED = {
     "P405": "the positive answers for cubes and balls (Sept 2026 preprints)",
     "P408": "q = 2 (three Sept 2026 preprints) and q = 1 (Kosz-Niksiński-Wróbel, arXiv:2604.15844)",
     "P423": "non-uniqueness for vorticity in all L^p, p < infinity (Choi, arXiv:2610.37653; Hou-Qin-Song-Zhang, "
-            "arXiv:2610.40552)",
+            "arXiv:2610.40553)",
 }
 
 WORKER = {
@@ -333,9 +333,11 @@ UNREFEREED = [
     ("X. Li, Y. Zhong, arXiv:2610.02407", "Oct 2026",
      "non-malleable affine extractors for every constant entropy rate", ["P342"], "part",
      "component of PARTIALLY SOLVED"),
-    ("H. Choi, arXiv:2610.37653; T. Y. Hou, X. Qin, P. Song, W. Zhang, arXiv:2610.40552", "Oct 2026",
-     "non-uniqueness for 2D Euler with vorticity in all L^p, p < infinity; uniqueness/non-uniqueness dichotomy",
-     ["P423"], "part", "component of PARTIALLY SOLVED"),
+    ("H. Choi, arXiv:2610.37653; T. Y. Hou, X. Qin, P. Song, W. Zhang, arXiv:2610.40553, 2610.40552", "Oct 2026",
+     "non-uniqueness for 2D Euler with vorticity in all L^p, p < infinity (2610.37653, 2610.40553); "
+     "uniqueness/non-uniqueness dichotomy (2610.40552)",
+     ["P423"], "part",
+     "component of PARTIALLY SOLVED; revised 22 December 2026: SOLVED (claimed; negative, dimension 2)"),
     # claimed progress on problems that stay STILL OPEN
     ("S. Chen, Y. Li, D. Xi, Z.-F. Xu, arXiv:2605.09334", "May 2026",
      "the Mahler conjecture in three dimensions", ["P061"], "progress", "P061 stays STILL OPEN (n >= 4)"),

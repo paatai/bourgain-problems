@@ -1,0 +1,91 @@
+% MESSAGE 34. Section 16 in LaTeX: "Other rates of decay" (complete: statement, proof, comparison with the linear equation = Corollary 44, now Proposition prop:linear, remarks). It is written for the constants of Section "General nonlinearities" and covers every p >= 1. Because of Lemma lem:Zd (Message 33) the old condition (S6) is not needed any more. One label of the p = 1 section must be matched in addition to my list in Message 26: eq:fourier = my formula (12.12) (the splitting of <ψ_n,U(θ)>). Reread and compiled together with all other parts.
+
+\section{Other rates of decay}\label{sec:rates}
+In Theorems~\ref{thm:F} and \ref{thm:G} the actions are $\exp(-R_m^\beta)$, $0<\beta<1$. The proof uses only a few relations between the scales. They hold also for much slower and for faster decay, from $\exp(-(\log|x|)^\kappa)$, $\kappa>2$, to $\exp(-c|x|)$.
+
+\subsection{Statement}
+Let $f$, $p$ be as in \eqref{eq:f}, and let $b_0,M,J$ be as in Subsection~\ref{sec:gconst} (also for $p=1$). A \emph{scale} consists, for every large $L=2^i$, of natural numbers $R_0=L<R_1<R_2<\dots$ and of numbers $\ell_m,\Theta_m>0$ $(m\ge0)$. We put $\rho_m:=e^{-\Theta_m}$ and define $\Lambda_m$, $B_m$, $\hat B_m$, the modes and the weights as before. We assume that there are numbers $a_0$, $A_1$ and $\alpha_1,\alpha_2,\ldots>0$, which do not depend on $L$, such that for all $m\ge0$ and $L\ge L_0$:
+\begin{enumerate}
+\item[(S1)] $100R_m\le R_{m+1}\le R_m^{a_0}$, $2\ell_m\le\ell_{m+1}$, $\ell_m\le R_m/20$;
+\item[(S2)] $A_0\Theta_m\le\Theta_{m+1}\le A_1\Theta_m$ with $A_0:=10^4p\,(2Jb_0+2)$;
+\item[(S3)] for every $C$ we have $C\log R_{m+2}\le\Theta_m$, if $L\ge L_0(C)$;
+\item[(S4)] $100M\,\Theta_{m+2}\le\nu\ell_m$;
+\item[(S5)] let $N$ be the least integer with $(6/5)^N\ge10A_1$, $N_*:=N+2J+1$, $\mathrm{Str}_q:=\Theta_q/10$, and let the losses of the strips be $\sigma^{(m)}_l:=\alpha_{m-q+1}\mathrm{Str}_q$ for $l\in S^{(q)}$, $q\le m$; then $\sum_j\alpha_j\le1/(4N_*)$, $\sigma_l^{(m)}\ge\varsigma_m=1/(16N_*(m+1)^2)$, and for every $C$ we have $\mathcal L_m\le e^{\Theta_m/C}$ for $m\ge1$, if $L\ge L_0(C)$. Here $\mathcal L_m$ is the number $\mathcal L$ of Subsection~\ref{sec:gconst} for $\sigma=\sigma^{(m)}$ and $k\in\mathbb Z^{S_m}$.
+\end{enumerate}
+In Section~\ref{sec:general} we had $\Theta_m=R_m^\beta$, $\ell_m=R_m^{(1+\beta)/2}$, $R_m=A^mL$, $\alpha_j=1/(8N_*j^2)$.
+
+\begin{thm}\label{thm:rates}
+Let $V$, $\varepsilon$, $f$ be as in Theorem~\ref{thm:G} and let \textup{(S1)--(S5)} hold. Then all statements of Theorem~\ref{thm:F} are true for the equation \eqref{eq:NLSf} with these $R_m,\ell_m$ and with $\rho_n^0:=e^{-\Theta_m}$ for $n\in S^{(m)}$. In \textup{(iii)} we have $|\omega_n-E_n|\le e^{-\Theta_{m-1}/2}$ for $n\in S^{(m)}$, and in \textup{(v)} $|U(\theta)_x|\le e^{-\Theta_m/3}$ for $x\in B_m$. In particular this is true in the following cases.
+\begin{enumerate}
+\item[(1)] $\Theta_m=(\log R_m)^\kappa$ with an arbitrary $\kappa>2$; $R_m=L^{a^m}$ with a natural number $a\ge2$ such that $a^\kappa\ge A_0$; $\ell_m=R_m^{1/2}$. Here $|U(\theta)_x|\le\exp(-\frac13(\log|x|_\infty)^\kappa)$ for $|x|_\infty\ge1$, and if $n\in S^{(m)}$, $m\ge3$, and $|\psi_n|$ is maximal at the point $x$, then
+\[
+\exp\bigl(-a^{2\kappa}(\log|x|_\infty)^\kappa\bigr)\le\rho_n^0\le\exp\bigl(-(\log|x|_\infty)^\kappa\bigr).
+\]
+So the actions decay more slowly than $\exp(-|x|_\infty^\beta)$ for every $\beta>0$.
+\item[(2)] $\Theta_m=c_0R_m$; $R_m=A^mL$ with a natural number $A\ge A_0$; $\ell_m=R_m/20$; $0<c_0\le\nu/(2000MA^2)$. Here $|U(\theta)_x|\le e^{-c_0|x|_\infty/3}$. So there are almost periodic solutions in which all modes are excited and which are exponentially localized in space, uniformly in time.
+\end{enumerate}
+\end{thm}
+
+\subsection{Where the scales are used}
+We go through the proof of Theorem~\ref{thm:G}, including the parts of the proof of Theorem~\ref{thm:F} which it uses, and list the places where the numbers $R_m$, $\ell_m$, $\rho_m$ are compared.
+
+\emph{Good potentials and cells.} The probability that $V$ is not good is $\le\sum_mCR_m^{-1}\le C/L$ by (S1). In Proposition~\ref{prop:gtwist} the number $D_x$, $x\in\hat B_q$, contains also modes $n$ with $q(n)=q-1$, and it has to be known up to $|k|_\infty R_q^{-(p+2)d-1}$. So we choose the cells so small that $\psi_n(x)^2$ varies on a cell by at most $R_{q(n)+1}^{-(p+4)d-10}$. As $R_{q+1}\le R_q^{a_0}$, this is achieved by a larger exponent, depending on $a_0$, in the definition of the cells.
+
+\emph{Distances.} By (S1) the layers $\{d^+\le2\ell_m\}$ and $\{d^-\le2\ell_m\}$ of $B_m$ have a distance $\ge0.99R_m-4\ell_m\ge0.79R_m$. So a mode of $B_m$ which is centred in one of them is $\le R_m^Ce^{-3\nu R_m}$ on the other one. This is what is used in Lemmas~\ref{lem:modes}, \ref{lem:opening}, \ref{lem:gmodes}, \ref{lem:gopening}, \ref{lem:basis}(a) and in \eqref{eq:gsizes}.
+
+\emph{Polynomial losses.} $R_{m+2}^C\le\rho_m^{-1/1000}$ is (S3). In Proposition~\ref{prop:gtwist} also $\rho_{q-2}^{0.7}\le R_q^{-C}$ is needed; this is (S3), too.
+
+\emph{Small divisors and strips.} In the small divisor estimates one needs that $\mathcal L_m^C$ and $\varsigma_m^{-C}$ are $\le\rho_m^{-1/1000}$. This follows from (S5), and from (S3) because $\varsigma_m^{-1}\le R_m^C$. The strip of an angle $\theta_l$, $l\in S^{(q)}$, loses in all stages together at most $2N_*\mathrm{Str}_q\sum_j\alpha_j\le\mathrm{Str}_q/2$.
+
+\emph{The loss in one stage.} The inequalities $r_f=\rho_m^{2Jb_0+2}\ge\rho_{m+1}^{1/(10^4p)}$ and $\rho_{q'}^{0.9}\le\rho_q^{p+1}\rho_{q'}^{1/2}$ for $q'>q$ follow from the lower bound in (S2). For the last KAM step the upper bound gives $\hat e_N\le(2\rho_{m+1}^M)^{(6/5)^N}\le\rho_{m+1}^{9MA_1}\le\rho_{m+2}^{9M}$.
+
+\emph{Boundary terms.} By (S4) and (S2), $e^{-\nu\ell_m}\le\rho_{m+2}^{100M}\le\rho_{m+1}^{10^6M}$. In all places of Section~\ref{sec:general} and of the proof of Theorem~\ref{thm:F} where a factor $e^{-c\nu\ell_m}$ or $e^{-c\nu\ell_{m+1}}$ is compared with powers of $\rho_m$ and $\rho_{m+1}$ (the bound for $P^{\mathrm{sm}}$ in \eqref{eq:gsizes}, Proposition~\ref{prop:gnf}(d),(e), the class (C) and $P^{\mathrm e,2}$ in the proof of Lemma~\ref{lem:gopening}, Lemma~\ref{lem:bdry}, and (i), (v)) we have $c\ge1/20$, and the power of $\rho_{m+1}$ is at most $10M$ (note that $r_f^{-3}\le\rho_{m+1}^{-1}$); so this is sufficient.
+
+\emph{End of the proof.} $R_q^C\rho_q^{1/2}\le e^{-\Theta_q/3}$ by (S3). In the proof of Lemma~\ref{lem:basis}(b) one needs that $e^{-\nu\ell_{m-1}}$ is smaller than $\gamma_V(1+4R_m)^{-K}/2$ for $L\ge L_1(V)$; this follows from (S3) and (S4).
+
+Nothing else is used. So the general part of the theorem is proved.
+
+\subsection{Proof of \textup{(S1)--(S5)} in the cases \textup{(1)} and \textup{(2)}}
+(S1) is clear, with $a_0=a$ and $a_0=2$, respectively. (S2): $\Theta_{m+1}/\Theta_m$ is $a^\kappa$ and $A$, respectively. (S3): in case (1) $\log R_{m+2}=a^2\log R_m$ and $\Theta_m\ge(\log L)^{\kappa-1}\log R_m$; case (2) is clear. (S4): in case (1) $\Theta_{m+2}=a^{2\kappa}(\log R_m)^\kappa$, which is $\le\nu R_m^{1/2}/(100M)$ for $L\ge L_0$; in case (2) $\Theta_{m+2}=c_0A^2R_m\le\nu\ell_m/(100M)$.
+
+(S5): Let $0<\delta\le1$ and $\alpha_j:=\delta/(8N_*j^{1+\delta})$. As $\sum_jj^{-1-\delta}\le2/\delta$, we have $\sum_j\alpha_j\le1/(4N_*)$; and $\sigma^{(m)}_l\ge\varsigma_m$, if $\Theta_q\ge5/\delta$. Since $1+|k|\le\prod_l(1+|k_l|)$, there is a constant $C_1$, which depends only on $p$ and $d$, with
+\[
+\log\mathcal L_m\le\sum_{q\le m}\sum_{l\in S^{(q)}}\max\Bigl(0,\ \sup_{j\ge1}\bigl[C_1\log R_q+C_1\log(1+j)-\sigma^{(m)}_lj\bigr]\Bigr).
+\]
+If $\sigma_l^{(m)}\ge2C_1\log R_q$, then $[\dots]\le0$ for all $j\ge1$, because $\log(1+j)\le j$. Otherwise $[\dots]\le C_1\log R_q+C_1\log(1+C_1/\sigma^{(m)}_l)\le C(\log R_q+\log(m+1))$. So, with $C_2:=160C_1N_*/\delta$,
+\begin{gather*}
+\log\mathcal L_m\le C\sum_{q\in\mathrm{Bad}_m}R_q^d\,(\log R_q+\log(m+1)),\\
+\mathrm{Bad}_m:=\bigl\{q\le m:\Theta_q/\log R_q<C_2(m-q+1)^{1+\delta}\bigr\}.
+\end{gather*}
+
+Case (1): Let $\delta:=\min(1,(\kappa-2)/2)$ and $\theta_*:=(1+\delta)/(\kappa-1)$. Then $\theta_*<1$, because $\kappa>2$. If $q\in\mathrm{Bad}_m$, then $(\log R_q)^{\kappa-1}<C_2m^{1+\delta}$, i.e.\ $\log R_q\le Cm^{\theta_*}$. Hence $\log\mathcal L_m\le\exp(Cm^{\theta_*})$, and $\log\mathcal L_m\le0$ if $\mathrm{Bad}_m$ is empty. If $\mathrm{Bad}_m$ is not empty, then $\log L\le\log R_1\le Cm^{\theta_*}$; so $m$ is large if $L$ is large, and then $\exp(Cm^{\theta_*})$ is smaller than every given fraction of $a^{\kappa m}\le\Theta_m$.
+
+Case (2): Let $\delta:=1$. If $q\in\mathrm{Bad}_m$, then $R_q\le Cm^3$; so $\log\mathcal L_m\le Cm^C$. If $\mathrm{Bad}_m$ is not empty, then $R_1\le Cm^3$; so $m$ is large if $L$ is large, and then $Cm^C$ is smaller than every given fraction of $c_0A^m\le\Theta_m$. This proves (S5).
+
+The bounds in (1) and (2): if $x\in B_m$, then $|x|_\infty\le R_m$. If $n\in S^{(m)}$, $m\ge3$, then the support of $\psi_n$ is contained in $\{R_{m-2}<|x|_\infty\le R_m\}$, and $\log R_m=a^2\log R_{m-2}$. This completes the proof of Theorem~\ref{thm:rates}. \qed
+
+\subsection{Comparison with the linear equation}
+\begin{prop}\label{prop:linear}
+In Theorems~\ref{thm:F}, \ref{thm:G} and \ref{thm:rates} let $\phi_n$ be the eigenfunctions of $H$ from \textup{(i)}, and let $\rho_0$ be the number $\rho_m$ for $m=0$ (so $\rho_0=e^{-L^\beta}$ in Theorem~\ref{thm:F}). Then for every $\theta\in\mathbb T^S$ the solution $u(t)=U(\theta+t\omega)$ satisfies
+\[
+\sup_{t\in\mathbb R}\Bigl\|u(t)-\sum_{n\in S}\rho_n^{1/2}e^{-i(\theta_n+\omega_nt)}\phi_n\Bigr\|\le3\rho_0^{1/10}\Bigl(\sum_{n\in S}\rho_n\Bigr)^{1/2}.
+\]
+\end{prop}
+So, uniformly in time, $u$ differs from a superposition of all eigenmodes of $H$ with slightly shifted frequencies only by a relative error which tends to $0$ for $L\to\infty$.
+\begin{proof}
+By \eqref{eq:fourier}, $\langle\psi_n,U(\theta)\rangle=g_n+\rho_n^{1/2}(e^{-i\theta_n}+h_n)$. The proof of \eqref{eq:fourier} gives $|h_n|\le\rho_{q-1}^{1/10}\le\rho_0^{1/10}$ for $n\in S^{(q)}$, because the errors there are, relative to $\rho_q^{1/2}$, at most $\rho_q^9$, $\rho_{q-1}^{99}$ and $\rho_{q-1}^{0.15}$, up to constants. $g_n=0$ if $n$ is not a shell mode; for $n=(q,c)^*$, $q\ge2$, the same proof gives $|g_n|\le R_q^C\rho_{q-1}^{0.9}\le\rho_{q-1}^{0.8}$. So
+\[
+\Bigl\|\sum_ng_n\psi_n\Bigr\|^2\le\sum_{q\ge2}R_q^C\rho_{q-1}^{1.6}\le\rho_1^{1.5}\le\rho_0^{1/5}\rho_1\le\rho_0^{1/5}\sum_n\rho_n .
+\]
+Finally $\|\sum_n\rho_n^{1/2}e^{-i\theta_n}(\psi_n-\phi_n)\|\le(\sum_n\rho_n)^{1/2}(\sum_n\|\psi_n-\phi_n\|^2)^{1/2}$, and by (i) the last factor is at most $(\sum_mR_m^Ce^{-2\nu\ell_{m-1}/3})^{1/2}\le\rho_0^{1/10}$.
+\end{proof}
+
+By (v) the mean value of $|\langle\phi_n,u(t)\rangle|^2$ over all times is at least $(\frac{49}{50})^2\rho_n$ for every $n\in S$. So in case (1) of Theorem~\ref{thm:rates} also the solutions themselves do not decay, in the time average, faster than $\exp(-C(\log|x|)^\kappa)$.
+
+\subsection{Remarks}
+(a) For $\Theta_m=(\log R_m)^\kappa$ with $\kappa\le2$, and in particular for actions with a polynomial decay, our proof does not work: (S5) is false for every choice of the $R_m$ and $\alpha_j$ with (S1), (S2). Indeed, as long as $\sigma_l^{(m)}\le c\log R_q$ for $l\in S^{(q)}$, the ring $q$ contributes at least $cR_q^d\log R_q$ to $\log\mathcal L_m$, and by (S2) this is larger than $\Theta_m$ for all $m\le q+c\log R_q$. So $\alpha_j\ge c(\log R_q)^{1-\kappa}$ for all $j\le c\log R_q$ and all $q$, and the series $\sum_j\alpha_j$ diverges. The condition $\kappa>2$ occurs also in the work of Cong \cite{Cong} on the nonlinear Schr\"odinger equation on the circle with a convolution potential.
+
+(b) Actions which decay faster than exponentially are not covered: (S4) is not true, because the rings are coupled by terms of the size $e^{-C\ell_m}$.
+
+(End of the section.)
+\bibitem{Cong} H.~Cong, \emph{The existence of full dimensional KAM tori for nonlinear Schr\"odinger equation}, arXiv:2103.14777.

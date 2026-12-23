@@ -1,0 +1,46 @@
+Why did nanoda refuse the first export of the proof of Theorem 1 (22 December 2026, 19:08 UTC)?
+
+The export was made in the working folder.  One object file there was out of date.  At 19:01:39 an unused pair of
+arguments (the instances NormedAddCommGroup X and NormedSpace R X) had been removed from the lemma exists_shrink in
+RNPCalc.lean.  RNPCalc.lean was compiled again, but RNPSigns.lean, which uses the lemma, was not.  So the proof term of
+Cells.avg in the export applied exists_shrink to two arguments too many.  This term is wrong, and the refusal was right.
+
+The sources were never wrong.  The clean runs of check.sh compile all files from the beginning, and there everything is
+accepted (runs finished at 19:07, 19:11, 19:28 and 19:40 UTC; the last two included nanoda).  nanoda and con-ron also accept the first version of RNPSigns.lean (sha256
+c80b55d0...) if all files are compiled again.  So it was not necessary to write this step of Cells.avg in another way at
+19:15; both versions are right.
+
+Test (19:37 UTC): the same out-of-date object file was made again.  The export has the same declarations in the same
+lines as the refused one, and nanoda, con-ron and leanchecker all refuse it:
+
+number of declarations in the refused export of 19:08 and now: 49960 49960  equal lines and names up to number 49960   equal: True
+(3737228, 'thm', 'P003.Cells.avg') (3737228, 'thm', 'P003.Cells.avg')
+== nanoda, Cells.avg alone, stale object file
+
+thread 'main' (1826234) panicked at src/tc.rs:955:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit code 101
+== con-ron, the same
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: rejected: application type mismatch [at thm P003.Cells.avg, fold position 17232] (--verified) t=19.223s
+exit code 1
+== leanchecker RNPSigns, the same object files
+leanchecker found a problem in RNPSigns
+uncaught exception: while replaying declaration 'P003.Cells.avg':
+(kernel) application type mismatch
+  @P003.exists_shrink X inst✝¹
+argument has type
+  NormedAddCommGroup X
+but function has type
+  ∀ {𝒞 : Set (Set X)} {α : Type} (S : Finset α) (R : α → (Nat → Set X) → Prop),
+    (∀ (a : α), SetLike.instMembership.mem S a → ∀ (C C' : Nat → Set X), P003.Shr 𝒞 C' C → R a C → R a C') →
+      (∀ (a : α),
+          SetLike.instMembership.mem S a →
+            ∀ (C : Nat → Set X),
+              (∀ (t : Nat), Set.instMembership.mem 𝒞 (C t)) → Exists fun C' => And (P003.Shr 𝒞 C' C) (R a C')) →
+        ∀ (C : Nat → Set X),
+          (∀ (t : Nat), Set.instMembership.mem 𝒞 (C t)) →
+            Exists fun C' => And (P003.Shr 𝒞 C' C) (∀ (a : α), SetLike.instMembership.mem S a → R a C')
+exit code 1
+Tue Dec 22 07:38:23 PM UTC 2026

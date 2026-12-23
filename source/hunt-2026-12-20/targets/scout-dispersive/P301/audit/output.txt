@@ -1,0 +1,59 @@
+=== check_exponents.py
+d= 1 p_d=6 r_crit=3/2 | r=33/20: theta2=9/11 b=21/40 eps=1/22
+d= 2 p_d=4 r_crit=2 | r=11/5: theta2=9/11 b=21/40 eps=1/22
+d= 3 p_d=10/3 r_crit=5/2 | r=11/4: theta2=9/11 b=21/40 eps=1/22
+d= 4 p_d=3 r_crit=3 | r=33/10: theta2=9/11 b=21/40 eps=1/22
+d= 5 p_d=14/5 r_crit=7/2 | r=77/20: theta2=9/11 b=21/40 eps=1/22
+d= 6 p_d=8/3 r_crit=4 | r=22/5: theta2=9/11 b=21/40 eps=1/22
+d= 7 p_d=18/7 r_crit=9/2 | r=99/20: theta2=9/11 b=21/40 eps=1/22
+d= 8 p_d=5/2 r_crit=5 | r=11/2: theta2=9/11 b=21/40 eps=1/22
+d= 9 p_d=22/9 r_crit=11/2 | r=121/20: theta2=9/11 b=21/40 eps=1/22
+d=10 p_d=12/5 r_crit=6 | r=33/5: theta2=9/11 b=21/40 eps=1/22
+d=11 p_d=26/11 r_crit=13/2 | r=143/20: theta2=9/11 b=21/40 eps=1/22
+d=12 p_d=7/3 r_crit=7 | r=77/10: theta2=9/11 b=21/40 eps=1/22
+all exponent relations hold for d = 1..12
+
+=== check_codes.py
+d=3: all pairs bijective, all single coordinates M-to-1 for primes [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; primes <= d: {2: True, 3: True}
+d=4: all pairs bijective, all single coordinates M-to-1 for primes [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; primes <= d: {2: False, 3: True}
+d=5: all pairs bijective, all single coordinates M-to-1 for primes [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; primes <= d: {2: False, 3: False, 5: True}
+d=6: all pairs bijective, all single coordinates M-to-1 for primes [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; primes <= d: {2: False, 3: False, 5: True}
+d=7: all pairs bijective, all single coordinates M-to-1 for primes [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; primes <= d: {2: False, 3: False, 5: False, 7: True}
+d=8: all pairs bijective, all single coordinates M-to-1 for primes [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; primes <= d: {2: False, 3: False, 5: False, 7: True}
+d=9: all pairs bijective, all single coordinates M-to-1 for primes [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; primes <= d: {2: False, 3: False, 5: False, 7: False}
+d=3: P_1=3, |H|/|T^d| <= 1.36e-02, sum for W^{0.5,1}: 2.586, for W^{0.9,1}: 141.032 (60 stages), perimeter sum: inf
+d=4: P_1=3, |H|/|T^d| <= 2.46e-04, sum for W^{0.5,1}: 0.093, for W^{0.9,1}: 0.533 (60 stages), perimeter sum: 0.856
+d=5: P_1=3, |H|/|T^d| <= 5.03e-06, sum for W^{0.5,1}: 0.006, for W^{0.9,1}: 0.030 (60 stages), perimeter sum: 0.044
+d=6: P_1=3, |H|/|T^d| <= 1.02e-07, sum for W^{0.5,1}: 0.000, for W^{0.9,1}: 0.002 (60 stages), perimeter sum: 0.003
+d=3: K=6, density of G_alpha at scale rho_i at least 2.27e-04 (space pair), 9.09e-04 (time pair), independent of i
+d=4: K=10, density of G_alpha at scale rho_i at least 4.82e-05 (space pair), 1.93e-04 (time pair), independent of i
+d=5: K=15, density of G_alpha at scale rho_i at least 1.14e-05 (space pair), 4.57e-05 (time pair), independent of i
+d=6: K=21, density of G_alpha at scale rho_i at least 2.86e-06 (space pair), 1.14e-05 (time pair), independent of i
+
+=== check_linear_form.py
+(1) d=3..8, primes d<M<60: l(centre) = rho/(2M) mod rho for ALL holes; l(hole) within sqrt(3)/4 * rho/M of it
+    upper bound for |S^(n)| = |union of S_i, i>n| on the circle (P_1=3), n=0..5: 1.360 0.680 0.340 0.170 0.085 0.043
+(2) d=3, |k_j|<=7, g = 1_S with 1 interval(s), |S|/2pi=0.10: sup of the quadratic form / (int g) = 1.9355 <= 2
+(2) d=3, |k_j|<=7, g = 1_S with 3 interval(s), |S|/2pi=0.02: sup of the quadratic form / (int g) = 1.9974 <= 2
+(2) d=4, |k_j|<=4, g = 1_S with 1 interval(s), |S|/2pi=0.10: sup of the quadratic form / (int g) = 1.9355 <= 2
+(2) d=4, |k_j|<=4, g = 1_S with 3 interval(s), |S|/2pi=0.02: sup of the quadratic form / (int g) = 1.9974 <= 2
+(3) M=11: code (a,b,ab): number of different cells in the three coordinate planes [121, 111, 111] of 121; values of c_1+c_2-c_3 mod M: 11 (linear code: 1)
+(3) M=31: code (a,b,ab): number of different cells in the three coordinate planes [961, 931, 931] of 961; values of c_1+c_2-c_3 mod M: 31 (linear code: 1)
+(3) M=101: code (a,b,ab): number of different cells in the three coordinate planes [10201, 10101, 10101] of 10201; values of c_1+c_2-c_3 mod M: 101 (linear code: 1)
+
+=== check_dual_lattice.py
+random primitive lattices: 300, with Lambda* strictly larger than Lambda: 276
+P_Lambda(1,0) = ('1/2', '1/2')  in Lambda: False ; q = ('1/2', '-1/2') |q|^2 = 1/2
+lowest eigenvalues, frequencies in Lambda        : [-3.6376 -2.172   3.7691  8.195  10.2426]
+lowest eigenvalues, frequencies in Lambda*\Lambda: [-3.6308 -2.1905  3.9645  7.1829 13.1198]
+T^2, frequencies (1,0)+Lambda, minus |q|^2       : [-3.6308 -2.1905  3.9645  7.1829 13.1198]
+
+=== check_property_P.py
+volume fraction of the set: 0.042
+n= 1: ||W||_{L^2}^2=0.0309, sup_{m<=100} block norm=0.1456 (at m=6); max over m-ranges of length 25: 0.1456 0.1084 0.1088 0.0911
+n= 2: ||W||_{L^2}^2=0.0160, sup_{m<=100} block norm=0.0591 (at m=6); max over m-ranges of length 25: 0.0591 0.0508 0.0503 0.0425
+n= 4: ||W||_{L^2}^2=0.0076, sup_{m<=100} block norm=0.0255 (at m=6); max over m-ranges of length 25: 0.0255 0.0226 0.0231 0.0202
+n= 8: ||W||_{L^2}^2=0.0036, sup_{m<=100} block norm=0.0120 (at m=6); max over m-ranges of length 25: 0.0120 0.0112 0.0114 0.0102
+n=16: ||W||_{L^2}^2=0.0013, sup_{m<=100} block norm=0.0045 (at m=18); max over m-ranges of length 25: 0.0045 0.0042 0.0043 0.0039
+seconds: 178
+

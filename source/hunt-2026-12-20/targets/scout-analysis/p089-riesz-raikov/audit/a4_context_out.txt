@@ -1,0 +1,29 @@
+(a) theta = 1.100: |V_0f-V_1f|^2 = 0.0619, |V_1f-V_2f|^2 = 0.0746, |V_2f-V_3f|^2 = 0.0899
+(a) theta = 1.500: |V_0f-V_1f|^2 = 1.0881, |V_1f-V_2f|^2 = 1.6584, |V_2f-V_3f|^2 = 1.9625
+(a) theta = 2.000: |V_0f-V_1f|^2 = 1.9136, |V_1f-V_2f|^2 = 2.0000, |V_2f-V_3f|^2 = 2.0000
+(a) theta = 2.718: |V_0f-V_1f|^2 = 1.9998, |V_1f-V_2f|^2 = 2.0000, |V_2f-V_3f|^2 = 2.0000
+(b) L =   4: |sum c_n V_n f| = 1.625, sup|sum c_n e(n a)| = 2.781, quotient 0.584, log L = 1.39
+(b) L =   8: |sum c_n V_n f| = 2.003, sup|sum c_n e(n a)| = 3.091, quotient 0.648, log L = 2.08
+(b) L =  16: |sum c_n V_n f| = 2.561, sup|sum c_n e(n a)| = 3.251, quotient 0.788, log L = 2.77
+(b) L =  32: |sum c_n V_n f| = 3.194, sup|sum c_n e(n a)| = 3.333, quotient 0.958, log L = 3.47
+(b) L =  64: |sum c_n V_n f| = 3.786, sup|sum c_n e(n a)| = 3.374, quotient 1.122, log L = 4.16
+(b) L = 128: |sum c_n V_n f| = 4.422, sup|sum c_n e(n a)| = 3.394, quotient 1.303, log L = 4.85
+(c) N =   8: |A_N f|^2 = 0.1250, |A_2N f|^2 = 0.3291: the norm grows, so Lemma 3 fails for this sequence
+(c) N =  32: |A_N f|^2 = 0.0312, |A_2N f|^2 = 0.2706: the norm grows, so Lemma 3 fails for this sequence
+(c) N = 128: |A_N f|^2 = 0.0078, |A_2N f|^2 = 0.2552: the norm grows, so Lemma 3 fails for this sequence
+(d) R =  2: |A_N f - A_RN f|^2/(|A_N f|^2 - |A_RN f|^2) = 1.0000, 3(R-1)/(R+1) = 1.0000
+(d) R =  3: |A_N f - A_RN f|^2/(|A_N f|^2 - |A_RN f|^2) = 1.4999, 3(R-1)/(R+1) = 1.5000
+(d) R =  4: |A_N f - A_RN f|^2/(|A_N f|^2 - |A_RN f|^2) = 1.7997, 3(R-1)/(R+1) = 1.8000
+(d) R =  8: |A_N f - A_RN f|^2/(|A_N f|^2 - |A_RN f|^2) = 2.3321, 3(R-1)/(R+1) = 2.3333
+(d) R = 16: |A_N f - A_RN f|^2/(|A_N f|^2 - |A_RN f|^2) = 2.6437, 3(R-1)/(R+1) = 2.6471
+(d) R = 32: |A_N f - A_RN f|^2/(|A_N f|^2 - |A_RN f|^2) = 2.8104, 3(R-1)/(R+1) = 2.8182
+(d) R = 64: |A_N f - A_RN f|^2/(|A_N f|^2 - |A_RN f|^2) = 2.8903, 3(R-1)/(R+1) = 2.9077
+(e) h =  2, log2 M ~    4: |max |A_N F| |_2 >= 0.861,  divided by sqrt(log2 M): 0.430, by loglog M: 0.844
+(e) h =  4, log2 M ~   16: |max |A_N F| |_2 >= 1.634,  divided by sqrt(log2 M): 0.409, by loglog M: 0.679
+(e) h =  8, log2 M ~   64: |max |A_N F| |_2 >= 3.195,  divided by sqrt(log2 M): 0.399, by loglog M: 0.843
+(e) h = 16, log2 M ~  256: |max |A_N F| |_2 >= 6.332,  divided by sqrt(log2 M): 0.396, by loglog M: 1.223
+(e) h = 32, log2 M ~ 1024: |max |A_N F| |_2 >= 12.609,  divided by sqrt(log2 M): 0.394, by loglog M: 1.921
+
+real	0m4.811s
+user	0m2.793s
+sys	0m1.742s

@@ -1,0 +1,7 @@
+samples 40000000, 279 s
+E|grad f| = 0.886219   (exact sqrt(pi)/2 = 0.886227);  Lambda = 0.353550 (exact 1/(2 sqrt2) = 0.353553)
+E_P|k|        = 0.318294   (exact 1/pi = 0.318310)
+A = E_P|k+phi'| = 0.271384 +- 0.000046 (standard error from batches)
+E_P(k+phi')   = 0.000163   (must be 0 by symmetry)
+bound for 4 pi c_LS:  A/sqrt2 = 0.191897 +- 0.000033     (phi = 0: 0.225068, exact 0.225079)
+done

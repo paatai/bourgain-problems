@@ -1,0 +1,11 @@
+(a) oracle = plain enumeration on 12 random instances of the 7-vertex tree
+== M=2 D=4 B=2, n=31: min P(G_w=1) = 1/4 = 0.2500, sum P = 16; 1-D/B^2 = 0; h+1 = 3, flat bound B/(h+1) = 2/3
+   (b) 46 vectors: F(l) >= sum |l_w| P(G_w=1) >= (1-D/B^2)|l|_1 always; smallest ratio 0.6618 at [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+   (c) minimum over all real l (cutting planes, 248 steps): 0.5697439 <= gamma* <= 0.5697439; exact value at the rounded optimum 0.5697450
+       optimiser (times 1000, heap order): [44, 32, 32, 38, 22, 22, 38, 19, 19, 44, 46, 46, 44, 19, 19, 38, 0, 0, 38, 0, 89, 93, 0, 0, 93, 89, 0, 38, 0, 0, 38]
+       claim (a) would need a value below 0.0000 to fail: not violated
+== M=2 D=4 B=3, n=31: min P(G_w=1) = 3/4 = 0.7500, sum P = 28; 1-D/B^2 = 5/9; h+1 = 3, flat bound B/(h+1) = 1
+   (b) 46 vectors: F(l) >= sum |l_w| P(G_w=1) >= (1-D/B^2)|l|_1 always; smallest ratio 0.9366 at [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+   (c) minimum over all real l (cutting planes, 224 steps): 0.8896632 <= gamma* <= 0.8896632; exact value at the rounded optimum 0.8896632
+       optimiser (times 1000, heap order): [91, 61, 61, 30, 30, 30, 30, 0, 30, 30, 30, 30, 30, 30, 0, 61, 0, 61, 0, 61, 0, 0, 61, 61, 0, 0, 61, 0, 61, 0, 61]
+       claim (a) would need a value below 0.5556 to fail: not violated

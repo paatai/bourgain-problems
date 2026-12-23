@@ -192,7 +192,7 @@ The table lists 51 zbMATH records read in full and 4 related preprints. Secondar
 ### ZA-010  $\ell_\infty$-sums of finite-dimensional spaces: does the DPP pass to the duals of the summands?
 - Paper: as ZA-009. Link: as ZA-009
 - Location: §4, remark 4
-- Quote: "4. So far, we do not know the answer to the following question: Suppose $(X_j)$ a sequence of finite dimensional Banach spaces such that $\oplus_\infty X_n$ is D-P. Does $\oplus_\infty X_n^*$ then have the D-P property?" (The text layer has "©„" for $\oplus_\infty$; restored. The mixed indices j/n are as printed.)
+- Quote: "4. So far, we do not know the answer to the following question: Suppose $(X_n)$ a sequence of finite dimensional Banach spaces such that $\oplus_\infty X_n$ is D-P. Does $\oplus_\infty X_n^*$ then have the D-P property?" (The text layer has "©„" for $\oplus_\infty$; restored. The index is $n$ throughout, checked on the page image on 22 December 2026.)
 - Type: question
 - Area: Banach spaces (Dunford–Pettis property, local theory)
 - Source of text: journal text (OCR via the DOI). Castillo–González 1994 (http://dml.cz/dmlcz/702008), p. 7, Question 1(a), confirms the question was still open: "Let {X_n} be a sequence of finite dimensional spaces. Is it possible to obtain conditions implying that ℓ_∞(X_n) has the DPP? This is a difficult question. Bourgain [B1] proved that ℓ_∞(ℓ_1^n) has the DPP, and asked if ℓ_∞(X_n^*) has the DPP when ℓ_∞(X_n) has it." (image-checked)
@@ -290,11 +290,11 @@ The table lists 51 zbMATH records read in full and 4 related preprints. Secondar
 - Paper: as ZA-019. Link: as ZA-019
 - Location: Theorem 3 (p. 194); §V "Remarks", remark 3 (p. 215)
 - Quote: "3. Our methods provides [sic] estimates of the form $\alpha(n)/n<(\log n)^{-1/2+\delta}$. Is it possible to replace α(n) by a constant?"
-- Context (not a quote): Theorem 3 takes disjointly supported $f_1,\dots,f_n$ in $L^1(\Pi)$ with $1\ge\|f_m\|_1\ge\|q(f_m)\|\ge\delta$, where q is the quotient map onto $L^1/H^1_0$. It produces $H^\infty$ functions $\varphi_m,\psi_m$ with $|\varphi_m|+|\psi_m|\le1$ and $\sum_m|1-\varphi_m|\le\alpha(n)$, where $\alpha(n)/n\to0$, together with a lower bound $\delta_1$ on a pairing with $f_m$; that last condition is hard to read on the scan.
+- Context (not a quote): Theorem 3 takes disjointly supported $f_1,\dots,f_n$ in $L^1(\Pi)$ with $1\ge\|f_m\|_1\ge\|q(f_m)\|\ge\delta$, where q is the quotient map onto $L^1/H^1_0$. It produces $H^\infty$ functions $\varphi_m,\psi_m$ with (ii) $|\varphi_m|+|\psi_m|\le1$ for each m, (iii) $\sum_m|1-\psi_m|\le\alpha(n)$, where $\alpha(n)/n\to0$, and (iv) $\langle f_m,\varphi_m\rangle=\delta_1$ for each m. (Corrected 22 December 2026 from the scan: this note had $\varphi_m$ in place of $\psi_m$ in (iii) and called (iv) hard to read.)
 - Type: question
 - Area: $H^\infty$ / Banach spaces
 - Source of text: journal pdf (matwbn; remark 3 image-checked)
-- First impression: niche; precise. Possibly related to Acta Math. 152 (1984), Theorem 4.1, which gives functions $g_m$ with $\sum|g_m|\le1$ and $\langle f_m,g_m\rangle=\delta_1\|f_m\|_1$; I could not decide whether that answers the question. Status guess: unknown. 72 h: low–medium, after the Acta check.
+- First impression: niche; precise. Related to Acta Math. 152 (1984), Theorem 4.1, which gives functions $g_m$ with $\sum|g_m|\le1$ and $\langle f_m,g_m\rangle=\delta_1\|f_m\|_1$. That theorem does not answer the question, because it gives no companion functions $\psi_m$ close to 1 (checked 22 December 2026). Status guess: unknown. 72 h: low–medium.
 
 ### ZA-021  Sine sums, Bohr's problem and a conjecture of Virot (lead; contents unknown)
 - Paper: J. Bourgain, "Sur les sommes de sinus", Publ. Math. Orsay 83-01, exposé 3, 1983. Link: none found
@@ -364,7 +364,7 @@ The table lists 51 zbMATH records read in full and 4 related preprints. Secondar
 
 ### ZA-028  Does the minimum-norm lifting from $L^1/H^1_0$ preserve Rademacher means?
 - Paper: as ZA-022 (b). Link: as ZA-022 (b)
-- Location: end of §3
+- Location: Remark (2) after Corollary 4.4, end of §4 (p. 40)
 - Quote: "Unfortunately this procedure does not provide a pointwise lifting, which we need to prove certain results. We don't know if minimum-norm lifting preserves the Rademacher means."
 - Type: question (implicit wording)
 - Area: Banach spaces / Hardy spaces

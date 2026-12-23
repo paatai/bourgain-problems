@@ -1,0 +1,14 @@
+l=40 N=13 grid 1500x3000: max error of f on 200 points 2.0e-13; nodal domains 105; N/(4 pi lambda^2) = 0.00509; min lambda^2|Omega cap B(p,1/lambda)| = 3.086 (full ball: pi)
+   R= 5.0: means over 300 random x, divided by |B_R|: N_R 0.00076, N(x) 0.00506, N_R+beta_R 0.09102; exact mean of N(x) 0.00509; violations of (6.4): 0 lower, 0 upper
+   R=10.0: means over 300 random x, divided by |B_R|: N_R 0.00227, N(x) 0.00515, N_R+beta_R 0.04691; exact mean of N(x) 0.00509; violations of (6.4): 0 lower, 0 upper
+   R=20.0: means over 300 random x, divided by |B_R|: N_R 0.00333, N(x) 0.00515, N_R+beta_R 0.02546; exact mean of N(x) 0.00509; violations of (6.4): 0 lower, 0 upper
+   R=30.0: means over 300 random x, divided by |B_R|: N_R 0.00392, N(x) 0.00508, N_R+beta_R 0.01814; exact mean of N(x) 0.00509; violations of (6.4): 0 lower, 0 upper
+l=100 N=21 grid 2400x4800: max error of f on 200 points 1.7e-12; nodal domains 583; N/(4 pi lambda^2) = 0.00459; min lambda^2|Omega cap B(p,1/lambda)| = 3.057 (full ball: pi)
+   R= 5.0: means over 300 random x, divided by |B_R|: N_R 0.00093, N(x) 0.00408, N_R+beta_R 0.09033; exact mean of N(x) 0.00459; violations of (6.4): 0 lower, 0 upper
+   R=10.0: means over 300 random x, divided by |B_R|: N_R 0.00199, N(x) 0.00453, N_R+beta_R 0.04707; exact mean of N(x) 0.00459; violations of (6.4): 0 lower, 0 upper
+   R=20.0: means over 300 random x, divided by |B_R|: N_R 0.00292, N(x) 0.00462, N_R+beta_R 0.02504; exact mean of N(x) 0.00459; violations of (6.4): 0 lower, 0 upper
+   R=30.0: means over 300 random x, divided by |B_R|: N_R 0.00335, N(x) 0.00462, N_R+beta_R 0.01836; exact mean of N(x) 0.00459; violations of (6.4): 0 lower, 0 upper
+
+real	1m10.170s
+user	1m2.082s
+sys	0m3.181s

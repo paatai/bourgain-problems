@@ -1,0 +1,11 @@
+Part A.  limiting lower bounds: M=4: 1.2117, M=6: 1.2610; required by Lemma 5: 1.1
+A=1e-02: 150 random bodies, 2 steps each, max |h_K-h_C| = 1.6e-02;  smallest ratio   M=4: 1.2838 (258 ratios)  M=6: 0.8728 (276 ratios)
+A=1e-03: 150 random bodies, 2 steps each, max |h_K-h_C| = 1.1e-03;  smallest ratio   M=4: 1.2227 (258 ratios)  M=6: 1.2875 (270 ratios)
+A=1e-04: 150 random bodies, 2 steps each, max |h_K-h_C| = 1.8e-04;  smallest ratio   M=4: 1.2207 (249 ratios)  M=6: 1.2909 (266 ratios)
+
+Part B.  F = int sqrt(rz) dS_K (no cut-off), cylinder with shallow cones of relative height A: successive ratios
+A=1e-2  |h_K-h_C| = 8.9e-03 .. 1.7e-02   ratios  1.345 0.824 1.350 0.868 1.349 0.898 1.347 0.920
+A=1e-3  |h_K-h_C| = 8.9e-04 .. 1.9e-03   ratios  1.351 0.824 1.352 0.868 1.351 0.897 1.351 0.919
+A=3e-4  |h_K-h_C| = 2.7e-04 .. 5.8e-04   ratios  1.351 0.824 1.351 0.868 1.351 0.898 1.351 0.920
+A=1e-4  |h_K-h_C| = 8.9e-05 .. 1.9e-04   ratios  1.348 0.825 1.348 0.870 1.349 0.899 1.350 0.920
+A=5e-5  |h_K-h_C| = 4.4e-05 .. 9.8e-05   ratios  1.342 0.829 1.343 0.873 1.345 0.902 1.347 0.923

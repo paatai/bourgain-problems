@@ -1,0 +1,152 @@
+python 3.12.3, mpmath 1.3.0
+Worked example of Section 3 (r=2, h=2, readings 1,2,2,1,2):
+   color 2, selected vertices ['1', '12', '1221'] (paper: 1, 12, 1221), terminal word 12212 (paper: 12212)
+A. Tiny trees: full outcome cube, every coloring, rigorous psi_2 tests
+ (s,r,h,B)=(1,2,1,2): {'vertices': 7, 'terminal': 8, 'unsafe_rows': 4, 'max_sup_S': 2, 'feasible': True}
+  (s,r,h,B)=(1,2,1,2): full cube of 256 outcomes, |V|=7: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(1,2,1,2): Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  (s,r,h,B)=(1,2,1,2): Lemma 3 on literally all 128 colorings of the tree: max |sum_L X| = 2 <= B
+  (s,r,h,B)=(1,2,1,2): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.35207059320299164994491068217041114180237239, 1.35207059320299164994491068217041114180237239] <= 2;  ascent max 1.352071;  psi2 norm of worst unit direction ~ 1.3000 (claimed bound sqrt(8/3) = 1.6330)
+ (s,r,h,B)=(2,2,1,2): {'vertices': 7, 'terminal': 8, 'unsafe_rows': 8, 'max_sup_S': 2, 'feasible': True}
+  (s,r,h,B)=(2,2,1,2): full cube of 384 outcomes, |V|=7: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(2,2,1,2): Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  (s,r,h,B)=(2,2,1,2): Lemma 3 on literally all 128 colorings of the tree: max |sum_L X| = 2 <= B
+  (s,r,h,B)=(2,2,1,2): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.4694274576039888665932142428938815224031785, 1.4694274576039888665932142428938815224031785] <= 2;  ascent max 1.469427;  psi2 norm of worst unit direction ~ 1.3706 (claimed bound sqrt(8/3) = 1.6330)
+ (s,r,h,B)=(1,2,1,3): {'vertices': 7, 'terminal': 8, 'unsafe_rows': 0, 'max_sup_S': 3, 'feasible': True}
+  (s,r,h,B)=(1,2,1,3): full cube of 256 outcomes, |V|=7: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(1,2,1,3): Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 3
+  (s,r,h,B)=(1,2,1,3): Lemma 3 on literally all 128 colorings of the tree: max |sum_L X| = 2 <= B
+  (s,r,h,B)=(1,2,1,3): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.37074442414413676687634850399466760602868763, 1.37074442414413676687634850399466760602868763] <= 2;  ascent max 1.370744;  psi2 norm of worst unit direction ~ 1.3197 (claimed bound sqrt(8/3) = 1.6330)
+ (s,r,h,B)=(3,2,1,3): {'vertices': 7, 'terminal': 8, 'unsafe_rows': 0, 'max_sup_S': 3, 'feasible': True}
+  (s,r,h,B)=(3,2,1,3): full cube of 512 outcomes, |V|=7: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(3,2,1,3): Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 3
+  (s,r,h,B)=(3,2,1,3): Lemma 3 on literally all 128 colorings of the tree: max |sum_L X| = 2 <= B
+  (s,r,h,B)=(3,2,1,3): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.55611663621620515031452275599200140904301997, 1.55611663621620515031452275599200140904301997] <= 2;  ascent max 1.556117;  psi2 norm of worst unit direction ~ 1.4244 (claimed bound sqrt(8/3) = 1.6330)
+ (s,r,h,B)=(1,3,0,1): {'vertices': 1, 'terminal': 3, 'unsafe_rows': 0, 'max_sup_S': 1, 'feasible': True}
+  (s,r,h,B)=(1,3,0,1): full cube of 4 outcomes, |V|=1: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(1,3,0,1): Lemma 3 on all 3 color sequences (= all colorings along the path): |L| = h+1 = 1, max |sum_L X| = 1 <= B = 1
+  (s,r,h,B)=(1,3,0,1): Lemma 3 on literally all 3 colorings of the tree: max |sum_L X| = 1 <= B
+  (s,r,h,B)=(1,3,0,1): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.22749570730910066802689684599375925417343836, 1.22749570730910066802689684599375925417343836] <= 2;  ascent max 1.227496;  psi2 norm of worst unit direction ~ 0.9541 (claimed bound sqrt(8/3) = 1.6330)
+ (s,r,h,B)=(1,1,6,3): {'vertices': 7, 'terminal': 1, 'unsafe_rows': 52, 'max_sup_S': 3, 'feasible': True}
+  (s,r,h,B)=(1,1,6,3): full cube of 256 outcomes, |V|=7: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(1,1,6,3): Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 7, max |sum_L X| = 3 <= B = 3
+  (s,r,h,B)=(1,1,6,3): Lemma 3 on literally all 1 colorings of the tree: max |sum_L X| = 3 <= B
+  (s,r,h,B)=(1,1,6,3): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.35703600773136804752633374187247830722118453, 1.35703600773136804752633374187247830722118453] <= 2;  ascent max 1.357036;  psi2 norm of worst unit direction ~ 1.3071 (claimed bound sqrt(8/3) = 1.6330)
+ (s,r,h,B)=(1,1,6,5): {'vertices': 7, 'terminal': 1, 'unsafe_rows': 6, 'max_sup_S': 5, 'feasible': True}
+  (s,r,h,B)=(1,1,6,5): full cube of 256 outcomes, |V|=7: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(1,1,6,5): Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 7, max |sum_L X| = 5 <= B = 5
+  (s,r,h,B)=(1,1,6,5): Lemma 3 on literally all 1 colorings of the tree: max |sum_L X| = 5 <= B
+  (s,r,h,B)=(1,1,6,5): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.3701384187667353055046084088687724364506914, 1.3701384187667353055046084088687724364506914] <= 2;  ascent max 1.370138;  psi2 norm of worst unit direction ~ 1.3193 (claimed bound sqrt(8/3) = 1.6330)
+ (s,r,h,B)=(2,1,5,4): {'vertices': 6, 'terminal': 1, 'unsafe_rows': 12, 'max_sup_S': 4, 'feasible': True}
+  (s,r,h,B)=(2,1,5,4): full cube of 192 outcomes, |V|=6: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(2,1,5,4): Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 6, max |sum_L X| = 4 <= B = 4
+  (s,r,h,B)=(2,1,5,4): Lemma 3 on literally all 1 colorings of the tree: max |sum_L X| = 4 <= B
+  (s,r,h,B)=(2,1,5,4): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.4803710011964358207044458831992554226116807, 1.4803710011964358207044458831992554226116807] <= 2;  ascent max 1.480371;  psi2 norm of worst unit direction ~ 1.3740 (claimed bound sqrt(8/3) = 1.6330)
+ (s,r,h,B)=(1,1,12,4): {'vertices': 13, 'terminal': 1, 'unsafe_rows': 4438, 'max_sup_S': 4, 'feasible': True}
+  (s,r,h,B)=(1,1,12,4): full cube of 16384 outcomes, |V|=13: Gram = identity (exact), means 0, values in {-A,0,A}, eta bijective for each seed, H_w inside safe set
+  (s,r,h,B)=(1,1,12,4): Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 13, max |sum_L X| = 4 <= B = 4
+  (s,r,h,B)=(1,1,12,4): Lemma 3 on literally all 1 colorings of the tree: max |sum_L X| = 4 <= B
+  (s,r,h,B)=(1,1,12,4): 43 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.38319585568180242182574214394007000685904401, 1.38319585568180242182574214394007000685904401] <= 2;  ascent max 1.383196;  psi2 norm of worst unit direction ~ 1.3595 (claimed bound sqrt(8/3) = 1.6330)
+B. Moderate trees: exact pairwise Gram entries and Lemma 3 over all colorings
+ (s,r,h,B)=(1,2,2,2): {'vertices': 31, 'terminal': 32, 'unsafe_rows': 212, 'max_sup_S': 2, 'feasible': True}
+  (s,r,h,B)=(1,2,2,2): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  (s,r,h,B)=(1,2,2,2): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 2 <= B = 2
+ (s,r,h,B)=(1,2,3,3): {'vertices': 127, 'terminal': 128, 'unsafe_rows': 1760, 'max_sup_S': 3, 'feasible': True}
+  (s,r,h,B)=(1,2,3,3): exact E[phi_v phi_w] = delta_vw on 150 pairs (pairwise enumeration)
+  (s,r,h,B)=(1,2,3,3): Lemma 3 on all 128 color sequences (= all colorings along the path): |L| = h+1 = 4, max |sum_L X| = 3 <= B = 3
+ (s,r,h,B)=(2,2,2,3): {'vertices': 31, 'terminal': 32, 'unsafe_rows': 88, 'max_sup_S': 3, 'feasible': True}
+  (s,r,h,B)=(2,2,2,3): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  (s,r,h,B)=(2,2,2,3): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 3
+ (s,r,h,B)=(1,3,1,2): {'vertices': 40, 'terminal': 81, 'unsafe_rows': 90, 'max_sup_S': 2, 'feasible': True}
+  (s,r,h,B)=(1,3,1,2): exact E[phi_v phi_w] = delta_vw on 820 pairs (pairwise enumeration)
+  (s,r,h,B)=(1,3,1,2): Lemma 3 on all 81 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+ (s,r,h,B)=(1,3,2,3): {'vertices': 1093, 'terminal': 2187, 'unsafe_rows': 16404, 'max_sup_S': 3, 'feasible': True}
+  (s,r,h,B)=(1,3,2,3): exact E[phi_v phi_w] = delta_vw on 150 pairs (pairwise enumeration)
+  (s,r,h,B)=(1,3,2,3): Lemma 3 on all 2187 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 3
+ (s,r,h,B)=(4,2,2,4): {'vertices': 31, 'terminal': 32, 'unsafe_rows': 16, 'max_sup_S': 4, 'feasible': True}
+  (s,r,h,B)=(4,2,2,4): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  (s,r,h,B)=(4,2,2,4): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 4
+ (s,r,h,B)=(1,2,4,3): {'vertices': 511, 'terminal': 512, 'unsafe_rows': 45036, 'max_sup_S': 3, 'feasible': True}
+  (s,r,h,B)=(1,2,4,3): exact E[phi_v phi_w] = delta_vw on 12 pairs (pairwise enumeration)
+  (s,r,h,B)=(1,2,4,3): Lemma 3 on all 512 color sequences (= all colorings along the path): |L| = h+1 = 5, max |sum_L X| = 3 <= B = 3
+ (s,r,h,B)=(1,4,1,2): {'vertices': 341, 'terminal': 1024, 'unsafe_rows': 2632, 'max_sup_S': 2, 'feasible': True}
+  (s,r,h,B)=(1,4,1,2): exact E[phi_v phi_w] = delta_vw on 1500 pairs (pairwise enumeration)
+  (s,r,h,B)=(1,4,1,2): Lemma 3 on all 1024 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+C. Robustness: other admissible choices of H_w (last safe rows; random safe rows)
+  rule=last (1,2,1,2): exact E[phi_v phi_w] = delta_vw on 28 pairs (pairwise enumeration)
+  rule=last (1,2,1,2): Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  rule=last (1,2,2,2): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  rule=last (1,2,2,2): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 2 <= B = 2
+  rule=last (2,2,2,3): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  rule=last (2,2,2,3): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 3
+  rule=last (1,3,1,2): exact E[phi_v phi_w] = delta_vw on 820 pairs (pairwise enumeration)
+  rule=last (1,3,1,2): Lemma 3 on all 81 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  rule=random-1 (1,2,1,2): exact E[phi_v phi_w] = delta_vw on 28 pairs (pairwise enumeration)
+  rule=random-1 (1,2,1,2): Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  rule=random-1 (1,2,2,2): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  rule=random-1 (1,2,2,2): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 2 <= B = 2
+  rule=random-1 (2,2,2,3): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  rule=random-1 (2,2,2,3): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 3
+  rule=random-1 (1,3,1,2): exact E[phi_v phi_w] = delta_vw on 820 pairs (pairwise enumeration)
+  rule=random-1 (1,3,1,2): Lemma 3 on all 81 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  rule=random-2 (1,2,1,2): exact E[phi_v phi_w] = delta_vw on 28 pairs (pairwise enumeration)
+  rule=random-2 (1,2,1,2): Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  rule=random-2 (1,2,2,2): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  rule=random-2 (1,2,2,2): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 2 <= B = 2
+  rule=random-2 (2,2,2,3): exact E[phi_v phi_w] = delta_vw on 496 pairs (pairwise enumeration)
+  rule=random-2 (2,2,2,3): Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 3
+  rule=random-2 (1,3,1,2): exact E[phi_v phi_w] = delta_vw on 820 pairs (pairwise enumeration)
+  rule=random-2 (1,3,1,2): Lemma 3 on all 81 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+D. Inequality (3): blocks (r, m-1, max{1, ceil(sqrt(s r (m-1)))})
+  s=1 r=1 m=1 B_m=1: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 1, max |sum_L X| = 1 <= B = 1
+  s=1 r=1 m=2 B_m=1: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 1 <= B = 1
+  s=1 r=1 m=3 B_m=2: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 2 <= B = 2
+  s=1 r=1 m=4 B_m=2: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 4, max |sum_L X| = 2 <= B = 2
+  s=1 r=1 m=5 B_m=2: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 5, max |sum_L X| = 2 <= B = 2
+  s=1 r=2 m=1 B_m=1: Lemma 3 on all 2 color sequences (= all colorings along the path): |L| = h+1 = 1, max |sum_L X| = 1 <= B = 1
+  s=1 r=2 m=2 B_m=2: Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  s=1 r=2 m=3 B_m=2: Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 2 <= B = 2
+  s=1 r=2 m=4 B_m=3: Lemma 3 on all 128 color sequences (= all colorings along the path): |L| = h+1 = 4, max |sum_L X| = 3 <= B = 3
+  s=1 r=2 m=5 B_m=3: Lemma 3 on all 512 color sequences (= all colorings along the path): |L| = h+1 = 5, max |sum_L X| = 3 <= B = 3
+  s=1 r=3 m=1 B_m=1: Lemma 3 on all 3 color sequences (= all colorings along the path): |L| = h+1 = 1, max |sum_L X| = 1 <= B = 1
+  s=1 r=3 m=2 B_m=2: Lemma 3 on all 81 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  s=1 r=3 m=3 B_m=3: Lemma 3 on all 2187 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 3
+  s=2 r=1 m=1 B_m=1: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 1, max |sum_L X| = 1 <= B = 1
+  s=2 r=1 m=2 B_m=2: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  s=2 r=1 m=3 B_m=2: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 2 <= B = 2
+  s=2 r=1 m=4 B_m=3: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 4, max |sum_L X| = 3 <= B = 3
+  s=2 r=1 m=5 B_m=3: Lemma 3 on all 1 color sequences (= all colorings along the path): |L| = h+1 = 5, max |sum_L X| = 3 <= B = 3
+  s=2 r=2 m=1 B_m=1: Lemma 3 on all 2 color sequences (= all colorings along the path): |L| = h+1 = 1, max |sum_L X| = 1 <= B = 1
+  s=2 r=2 m=2 B_m=2: Lemma 3 on all 8 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 2
+  s=2 r=2 m=3 B_m=3: Lemma 3 on all 32 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 3
+  s=2 r=2 m=4 B_m=4: Lemma 3 on all 128 color sequences (= all colorings along the path): |L| = h+1 = 4, max |sum_L X| = 4 <= B = 4
+  s=2 r=2 m=5 B_m=4: Lemma 3 on all 512 color sequences (= all colorings along the path): |L| = h+1 = 5, max |sum_L X| = 4 <= B = 4
+  s=2 r=3 m=1 B_m=1: Lemma 3 on all 3 color sequences (= all colorings along the path): |L| = h+1 = 1, max |sum_L X| = 1 <= B = 1
+  s=2 r=3 m=2 B_m=3: Lemma 3 on all 81 color sequences (= all colorings along the path): |L| = h+1 = 2, max |sum_L X| = 2 <= B = 3
+  s=2 r=3 m=3 B_m=4: Lemma 3 on all 2187 color sequences (= all colorings along the path): |L| = h+1 = 3, max |sum_L X| = 3 <= B = 4
+E. Product of two independent trees
+  (1,1,3,2) x (1,2,1,2): product of two trees, 8192 outcomes: cross-tree Gram entries 0, norms exact
+  (1,1,3,2) x (1,2,1,2) (mixed sums): 33 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.35207059320299164994491068217041114180237239, 1.35207059320299164994491068217041114180237239] <= 2;  ascent max 1.352071;  psi2 norm of worst unit direction ~ 1.3000 (claimed bound sqrt(8/3) = 1.6330)
+  (2,1,4,3) x (2,2,1,2): product of two trees, 36864 outcomes: cross-tree Gram entries 0, norms exact
+  (2,1,4,3) x (2,2,1,2) (mixed sums): 33 coefficient families, rigorous sup of E exp(3|sum aX|^2/(8|a|^2)) <= [1.46942745760398886659321424289388152240322441, 1.46942745760398886659321424289388152240322441] <= 2;  ascent max 1.469427;  psi2 norm of worst unit direction ~ 1.3706 (claimed bound sqrt(8/3) = 1.6330)
+Sidon-ratio bound A*max{1,ceil(sqrt(s r (m-1)))}/m from (3) (exact squares, printed as floats):
+   s=1 r=1: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.41, 0.707, 0.424, 0.141, 0.0141, 0.00141, 0.000141
+   s=1 r=2: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.41, 1.41, 0.707, 0.212, 0.0201, 0.002, 0.0002
+   s=1 r=3: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.41, 1.41, 0.849, 0.255, 0.0246, 0.00245, 0.000245
+   s=1 r=5: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.41, 2.12, 0.99, 0.325, 0.0317, 0.00316, 0.000316
+   s=2 r=1: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.22, 1.22, 0.612, 0.184, 0.0174, 0.00173, 0.000173
+   s=2 r=2: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.22, 1.22, 0.735, 0.245, 0.0245, 0.00245, 0.000245
+   s=2 r=3: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.22, 1.84, 0.98, 0.306, 0.03, 0.003, 0.0003
+   s=2 r=5: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.22, 2.45, 1.22, 0.392, 0.0388, 0.00387, 0.000387
+   s=5 r=1: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.1, 1.64, 0.767, 0.252, 0.0245, 0.00245, 0.000245
+   s=5 r=2: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.1, 2.19, 1.1, 0.351, 0.0347, 0.00346, 0.000346
+   s=5 r=3: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.1, 2.19, 1.31, 0.427, 0.0425, 0.00424, 0.000424
+   s=5 r=5: m=1,2,10,1e2,1e4,1e6,1e8 -> 1.1, 2.74, 1.64, 0.548, 0.0548, 0.00548, 0.000548
+   'avoid the limit' block t=2ksr+1, h=t^2, B=srt: (4) and kAB < h+1 verified exactly in 275 cases
+Negative controls (to show the checks are not vacuous):
+   (1,1,9,2) B^2<sD: (5) infeasible at word (1, 1, 1, 1, 1, 1): 32 safe < 64
+   (1,2,4,2) B^2<sD: (5) infeasible at word (1, 1, 1, 1, 1, 1): 32 safe < 64
+   (2,1,6,2) B^2<sD: (5) infeasible at word (1, 1, 1, 1): 16 safe < 32
+   (1,1,20,3) B^2<sD: (5) infeasible at word (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1): 1894 safe < 2048
+   tree (1,3,1,2): the 3 depth-1 vertices (one color under a constant coloring) reach |sum X| = 3; the path rule picks a set with sum <= B instead
+ALL CHECKS PASSED in 44.3 s

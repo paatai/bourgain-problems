@@ -1,0 +1,25 @@
+# Chebyshev: f = Re( e^{i beta} (T_n(a z) + c) )
+Chebyshev n=8, a=2.0, beta=1.57, c=0.0                     N=   8.90  K=    6.05 (coarser mesh     6.05)  length=  5.13  len/N=0.576  K/N= 0.679  K/(N log N)= 0.311  K/N^2=0.0764
+Chebyshev n=8, a=2.0, beta=0.30, c=0.0                     N=   8.71  K=    9.28 (coarser mesh     9.28)  length=  4.15  len/N=0.476  K/N= 1.066  K/(N log N)= 0.493  K/N^2=0.1225
+Chebyshev n=8, a=2.0, beta=0.00, c=0.999                   N=   8.66  K=   23.53 (coarser mesh    23.06)  length=  4.42  len/N=0.511  K/N= 2.718  K/(N log N)= 1.259  K/N^2=0.3139
+Chebyshev n=8, a=2.2, beta=1.00, c=0.5                     N=   9.10  K=   19.91 (coarser mesh    19.93)  length=  4.79  len/N=0.527  K/N= 2.189  K/(N log N)= 0.991  K/N^2=0.2406
+Chebyshev n=8, a=4.0, beta=0.00, c=0.9                     N=  10.71  K=   21.95 (coarser mesh    21.73)  length=  6.24  len/N=0.583  K/N= 2.050  K/(N log N)= 0.865  K/N^2=0.1915
+Chebyshev n=16, a=2.0, beta=1.57, c=0.0                    N=  16.51  K=   13.82 (coarser mesh    13.79)  length=  9.25  len/N=0.561  K/N= 0.837  K/(N log N)= 0.299  K/N^2=0.0507
+Chebyshev n=16, a=2.0, beta=0.30, c=0.0                    N=  16.40  K=   20.03 (coarser mesh    20.10)  length=  8.27  len/N=0.504  K/N= 1.221  K/(N log N)= 0.436  K/N^2=0.0744
+Chebyshev n=16, a=2.0, beta=0.00, c=0.999                  N=  16.40  K=   46.65 (coarser mesh    44.81)  length=  8.52  len/N=0.519  K/N= 2.845  K/(N log N)= 1.017  K/N^2=0.1735
+Chebyshev n=16, a=2.2, beta=1.00, c=0.5                    N=  17.11  K=   44.67 (coarser mesh    44.87)  length=  9.33  len/N=0.545  K/N= 2.611  K/(N log N)= 0.920  K/N^2=0.1527
+Chebyshev n=16, a=4.0, beta=0.00, c=0.9                    N=  20.41  K=   48.05 (coarser mesh    47.23)  length= 12.39  len/N=0.607  K/N= 2.354  K/(N log N)= 0.780  K/N^2=0.1153
+Chebyshev n=32, a=2.0, beta=1.57, c=0.0                    N=  31.85  K=   29.33 (coarser mesh    29.11)  length= 17.50  len/N=0.549  K/N= 0.921  K/(N log N)= 0.266  K/N^2=0.0289
+Chebyshev n=32, a=2.0, beta=0.30, c=0.0                    N=  31.80  K=   43.31 (coarser mesh    42.14)  length= 16.52  len/N=0.519  K/N= 1.362  K/(N log N)= 0.394  K/N^2=0.0428
+Chebyshev n=32, a=2.0, beta=0.00, c=0.999                  N=  31.80  K=   92.82 (coarser mesh    89.62)  length= 16.76  len/N=0.527  K/N= 2.919  K/(N log N)= 0.844  K/N^2=0.0918
+Chebyshev n=32, a=2.2, beta=1.00, c=0.5                    N=  33.15  K=   96.30 (coarser mesh    96.81)  length= 18.42  len/N=0.555  K/N= 2.904  K/(N log N)= 0.830  K/N^2=0.0876
+Chebyshev n=32, a=4.0, beta=0.00, c=0.9                    N=  39.83  K=   99.36 (coarser mesh   103.23)  length= 24.71  len/N=0.621  K/N= 2.495  K/(N log N)= 0.677  K/N^2=0.0626
+Chebyshev n=64, a=2.0, beta=1.57, c=0.0                    N=  62.62  K=   60.11 (coarser mesh    59.22)  length= 34.00  len/N=0.543  K/N= 0.960  K/(N log N)= 0.232  K/N^2=0.0153
+Chebyshev n=64, a=2.0, beta=0.30, c=0.0                    N=  62.60  K=   88.67 (coarser mesh    88.38)  length= 33.02  len/N=0.527  K/N= 1.417  K/(N log N)= 0.342  K/N^2=0.0226
+Chebyshev n=64, a=2.0, beta=0.00, c=0.999                  N=  62.60  K=  166.41 (coarser mesh   168.07)  length= 33.25  len/N=0.531  K/N= 2.658  K/(N log N)= 0.643  K/N^2=0.0425
+Chebyshev n=64, a=2.2, beta=1.00, c=0.5                    N=  65.28  K=  202.38 (coarser mesh   199.84)  length= 36.60  len/N=0.561  K/N= 3.100  K/(N log N)= 0.742  K/N^2=0.0475
+Chebyshev n=64, a=4.0, beta=0.00, c=0.9                    N=  78.65  K=  206.36 (coarser mesh   184.86)  length= 49.36  len/N=0.628  K/N= 2.624  K/(N log N)= 0.601  K/N^2=0.0334
+
+real	0m27.118s
+user	0m24.624s
+sys	0m1.117s

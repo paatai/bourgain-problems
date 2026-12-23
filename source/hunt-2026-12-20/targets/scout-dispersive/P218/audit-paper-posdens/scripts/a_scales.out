@@ -1,0 +1,32 @@
+exponents of r in the four parts of Y_m, p=1: [1.2933333333333332, 0.6266666666666667, 0.97, 1.3133333333333332]
+ok   Lemma 9: all exponents > 0.6 for p = 1..8   min = 0.6267
+ok   4(2/3-1/100)-2 is the smallest one
+ok   Lemma 9: r^0.6 <= beta^1.2 because r <= beta^2
+ok   other terms: r^(2p) <= beta^4
+ok   (7.3): 0.9+4/3 = (8/3)(67/80)
+ok   67/80 > 5/6   difference = 1/240
+ok   omega: 3/8 > 1/3
+ok   kappa_1 = 3d+5 > 5d/2+4 and kappa_2 = 14d+13 gives the exponents <= -1 (d = 1..10)
+ok   Lemma 8: 8+6d+6+14a <= (6d+28)a for a >= 1
+ok   Section 6.3(d): 0.9*(2/pi)*(1/2) > 0.01   0.286479
+ok   Prop. 7(b): 7/8-1/4 = 5/8, 2/(5/8) <= 4
+ok   Prop. 7(a): 8b^1.32+b^1.3 <= b^1.25 for b = 1e-60
+ok   sum over a of 1/(1+a^2 X) <= 4/X/2 (factor 2 outside)
+ok   n(alpha) lies in {4,...,7}   [4, 5, 6, 7]
+ok   v_m >= 2 and v_m <= max(2, 3/(1-2^-alpha)) for all alpha = 0.001..0.999
+ok   loss of strips 3n sum 1/(100 k^2) < 1/2   0.345436
+
+ok   alpha=0.1, d=1, situation I: all conditions hold for log10 L = 1559.0 and larger L
+ok   alpha=0.1, d=3, situation I: all conditions hold for log10 L = 4448.0 and larger L
+ok   alpha=0.3, d=1, situation I: all conditions hold for log10 L = 191.52 and larger L
+ok   alpha=0.3, d=3, situation I: all conditions hold for log10 L = 496.75 and larger L
+ok   alpha=0.5, d=1, situation I: all conditions hold for log10 L = 67.126 and larger L
+ok   alpha=0.5, d=1, situation II: all conditions hold for log10 L = 67.126 and larger L
+ok   alpha=0.5, d=3, situation I: all conditions hold for log10 L = 191.52 and larger L
+ok   alpha=0.5, d=3, situation II: all conditions hold for log10 L = 191.52 and larger L
+ok   alpha=0.7, d=1, situation I: all conditions hold for log10 L = 34.446 and larger L
+ok   alpha=0.7, d=3, situation I: all conditions hold for log10 L = 89.345 and larger L
+ok   alpha=0.9, d=1, situation I: all conditions hold for log10 L = 98.279 and larger L
+ok   alpha=0.9, d=3, situation I: all conditions hold for log10 L = 98.279 and larger L
+
+ALL OK

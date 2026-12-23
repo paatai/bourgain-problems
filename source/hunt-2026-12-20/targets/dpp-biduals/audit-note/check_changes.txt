@@ -1,0 +1,17 @@
+PASS A diamond Gamma_2 in Gamma_4: extension keeps the Lipschitz constant | 12 and 172 vertices
+PASS B diamond Gamma_4 -> |Gamma_2|: 1-Lipschitz, geodesics, end points, stars | largest star preimage has diameter 3/2 L^-K
+PASS A diamond Gamma_1 in Gamma_4: extension keeps the Lipschitz constant | 4 and 172 vertices
+PASS B diamond Gamma_4 -> |Gamma_1|: 1-Lipschitz, geodesics, end points, stars | largest star preimage has diameter 7/4 L^-K
+PASS A Laakso Gamma_1 in Gamma_3: extension keeps the Lipschitz constant | 6 and 174 vertices
+PASS B Laakso Gamma_3 -> |Gamma_1|: 1-Lipschitz, geodesics, end points, stars | largest star preimage has diameter 15/8 L^-K
+PASS A Laakso Gamma_2 in Gamma_3: extension keeps the Lipschitz constant | 30 and 174 vertices
+PASS B Laakso Gamma_3 -> |Gamma_2|: 1-Lipschitz, geodesics, end points, stars | largest star preimage has diameter 3/2 L^-K
+PASS C diamond: projection constants grow and respect the lower bound (2n+1)/3 | n=1,2: 1.50000, 2.12500
+PASS C Laakso: (3n-5)/8 <= projection constant <= (n+3)/2 for n=1 | n=1: 1.50000
+PASS D diamond: P(dist to an end point < K^-2 L^-K) is summable | about K^-2.00; dimension log4/log2 = 2.0000
+PASS D Laakso: P(dist to an end point < K^-2 L^-K) is summable | about K^-2.58; dimension log6/log4 = 1.2925
+ALL CHECKS PASSED
+
+real	0m2.964s
+user	0m2.932s
+sys	0m0.048s

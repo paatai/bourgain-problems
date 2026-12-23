@@ -1,0 +1,7 @@
+T1 vector field (4.1) against the u-equation: largest difference 3.57e-10
+T2 multilinear formula for F_A against the integral: largest relative difference 3.53e-16
+T3 modes -1,0,1; lambda = ['2.31830988618379', '1.57721566490153', '2.70710678118654']
+   eps=1e-1  |{h,chi}+P-[P]| 1.15e-41   new error 0.00761527   |det J - 1| 1.15e-15
+   eps=1e-2  |{h,chi}+P-[P]| 1.43e-42   new error 7.4376e-5  ratio to the previous line 0.0097667   |det J - 1| 1.1e-20
+   eps=1e-3  |{h,chi}+P-[P]| 2.8e-45   new error 7.4197e-7  ratio to the previous line 0.0099759   |det J - 1| 7.23e-25
+   eps=1e-4  |{h,chi}+P-[P]| 1.75e-46   new error 7.41791e-9  ratio to the previous line 0.0099976   |det J - 1| 6.13e-26

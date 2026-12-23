@@ -1,0 +1,936 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Property tau for linear groups along nested co-final families: on a conjecture of Long, Lubotzky and Reid},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fpb}{\overline{\mathbb{F}}_p}
+\newcommand{\Qb}{\overline{\mathbb{Q}}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\zz}{\mathbf{z}}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+
+\title[Property $\tau$ along nested co-final families]{Property $\tau$ for linear groups\\ along nested co-final families:\\ on a conjecture of Long, Lubotzky and Reid}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 05C48, 20H20; Secondary 20E26, 20G40, 22D55}
+\keywords{expanders, property $\tau$, linear groups, spectral gap, super-approximation, congruence subgroups, specializations}
+
+\begin{abstract}
+Long, Lubotzky and Reid conjectured in 2008 that every finitely generated subgroup $\Gamma$ of $\GL(n,\C)$ with semisimple Zariski closure has property~$\tau$ with respect to a nested family of normal subgroups of finite index with trivial intersection. We prove this conjecture. In other words, $\Gamma$ has normal subgroups $N_1\supset N_2\supset\cdots$ of finite index with $\bigcap_jN_j=\{1\}$ such that the Cayley graphs of the groups $\Gamma/N_j$ with respect to a fixed finite generating set of $\Gamma$ form a family of expanders. The conjecture was known for groups over number fields, by theorems of Bourgain and Gamburd, of Salehi Golsefidy and Varj\'u, and of Salehi Golsefidy. The new case is that of groups with transcendental matrix entries, apart from some classes for which the conjecture follows from known results. Our $N_j$ are kernels of reductions modulo $p_1,\dots,p_j$, where the sequence of primes is very sparse and the transcendental parameters are specialized in a different way for every prime. For subgroups of $\SL(2,\C)$ this needs, besides standard facts, only the theorem of Breuillard and Gamburd on uniform expansion in $\SL(2,p)$. In general we need that most specializations modulo $p$ have a uniform spectral gap. If the Zariski closure is connected and simply connected, this is a theorem in a recent preprint of Avni and Gelander; we give a proof that uses only published results and covers all semisimple Zariski closures. The proof was generated using Grok Bot using Grok Build. It was audited by AI agents that had no part in finding it; a blind reconstruction by another AI agent is complete for subgroups of $\SL(2,\C)$ and, in general, conditional on an unrefereed theorem. The proof is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $\Gamma$ be a group with a finite symmetric generating set $S$, and let $\{N_j\}$ be a family of normal subgroups of finite index in $\Gamma$. As in \cite[pp.~152--153]{LLR08} we say that $\Gamma$ has \emph{property~$\tau$ with respect to} $\{N_j\}$ if the Cayley graphs of the groups $\Gamma/N_j$ with respect to $S$ form a family of expanders. This means that there is a constant $c>0$ with
+\begin{equation}\label{eq:tau}
+|SX\setminus X|\;\ge\;c\,\Bigl(1-\frac{|X|}{|\Gamma/N_j|}\Bigr)\,|X|\qquad\text{for all $j$ and all }X\subset\Gamma/N_j .
+\end{equation}
+The property does not depend on the choice of $S$, because $|ghX\setminus X|\le|gX\setminus X|+|hX\setminus X|$ for all $g,h\in\Gamma$. We let $S$ act by left multiplication; the map $x\mapsto x^{-1}$ exchanges this convention with the other one. The family is called \emph{co-final} if $\bigcap_jN_j=\{1\}$, and \emph{nested} if $N_1\supset N_2\supset\cdots$.
+
+Long, Lubotzky and Reid \cite{LLR08} studied this property for the fundamental groups of hyperbolic $3$-manifolds, where it gives information on the Heegaard genus of finite covers. At the end of their paper they state a conjecture on linear groups (p.~157):
+
+\begin{quote}\small
+\textbf{Conjecture.} Let $\Gamma$ be a finitely generated subgroup of $\mathrm{GL}(n,\C)$ whose Zariski closure is semi-simple. Then $\Gamma$ has a co-final (nested) family $\mathcal L=\{N_i\}$ of finite index normal subgroups, for which $\Gamma$ has Property~$\tau$ with respect to $\mathcal L$.
+\end{quote}
+
+\noindent The word ``nested'' stands in brackets. In \cite[p.~155]{LLR08} it is treated as an additional requirement: ``Although Theorem 1.2 provides a co-final family, it does not provide a family which is co-final and nested.'' We prove the stronger version, with both properties. The Zariski closure $G$ of $\Gamma$ in $\GL(n,\C)$ is an algebraic group that need not be connected; it is called semisimple if its identity component $G^0$ has no connected solvable normal subgroup other than $\{1\}$. For $\SL(2,\C)$ the paper contains a more specific expectation (p.~157): ``It seems quite possible that Theorem 1.2 and Proposition 3.1 hold for any finitely generated subgroup of $\SL(2,\C)$ which is not virtually soluble.'' Bourgain and Gamburd repeated the conjecture and suggested an approach through the moduli $p^n$ with a fixed prime $p$ \cite[p.~621]{BG08b}, \cite[p.~1059]{BG09}.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{theorem}\label{thm:sl2}
+Let $\Gamma$ be a finitely generated subgroup of $\SL(2,\C)$ that is not virtually solvable. There are primes $p_1<p_2<\cdots$ and surjective homomorphisms $\rho_j:\Gamma\to\SL(2,\mathbb F_{p_j})$ such that the groups $N_j=\ker\rho_1\cap\dots\cap\ker\rho_j$ have the following properties.
+\begin{enumerate}
+\item[(a)] $N_1\supset N_2\supset\cdots$, every $N_j$ is a normal subgroup of finite index in $\Gamma$, and $\Gamma/N_j$ is isomorphic to $\SL(2,\mathbb F_{p_1})\times\dots\times\SL(2,\mathbb F_{p_j})$.
+\item[(b)] $\bigcap_jN_j=\{1\}$.
+\item[(c)] $\Gamma$ has property~$\tau$ with respect to $\{N_j\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$, and let $\Gamma$ be a finitely generated subgroup of $\GL(n,\C)$ whose Zariski closure is semisimple, connected or not. Then $\Gamma$ has normal subgroups $N_1\supset N_2\supset\cdots$ of finite index with $\bigcap_jN_j=\{1\}$ such that $\Gamma$ has property~$\tau$ with respect to $\{N_j\}$.
+\end{theorem}
+
+Theorem~\ref{thm:main} is the conjecture. The approach through the moduli $p^n$ that Bourgain and Gamburd suggested is not used here, and we prove nothing about it for groups with transcendental entries. Our quotients come from infinitely many different primes. For groups with transcendental entries, a $p$-adic spectral gap, that is, a uniform gap modulo all powers of one prime, stays open in general; see Section~\ref{subsec:notcovered}.
+
+A subgroup of $\SL(2,\C)$ that is not virtually solvable is Zariski dense in $\SL(2,\C)$, because all proper connected algebraic subgroups of $\SL(2,\C)$ are solvable. So Theorem~\ref{thm:main} contains Theorem~\ref{thm:sl2}, except for the explicit form of the quotients. We prove Theorem~\ref{thm:sl2} separately, because its proof is much shorter and shows the main idea. Since $\PSL(2,\C)\cong\mathrm{SO}(3,\C)$ is a linear group, Theorem~\ref{thm:main} also applies to all finitely generated subgroups of $\PSL(2,\C)$ that are not virtually solvable, in particular to all finitely generated non-elementary Kleinian groups.
+
+In both theorems the $N_j$ are congruence subgroups: there are a finitely generated ring $A\subset\C$ with $\Gamma\subset\GL(n,A)$ and ideals $I_1\supset I_2\supset\cdots$ of finite index in $A$ such that $N_j=\{\gamma\in\Gamma:\gamma\equiv1\bmod I_j\}$. The field $\C$ can be replaced by any field of characteristic~$0$, because a finitely generated linear group in characteristic~$0$ is defined over a finitely generated field, and such a field embeds in $\C$.
+
+\subsection{What was known, and what is new}\label{subsec:known}
+The following table compares Theorem~\ref{thm:main} with the literature. All groups in it are finitely generated, and $k$ is a number field.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\hline
+Group $\Gamma$ & Family $\{N_j\}$ & Source\\
+\hline
+in $\SL(2,k)$, not virtually solvable & co-final & \cite[Proposition 3.1]{LLR08}\\
+Kleinian, non-elementary & co-final & \cite[Theorem 1.2]{LLR08}\\
+Kleinian of finite co-volume, with an & & \\[-3pt]
+\quad arithmetic Fuchsian subgroup & co-final and nested & \cite[Proposition 4.1]{LLR08}\\
+in $\SL_d(\Z)$, Zariski dense in $\SL_d$ & co-final and nested & \cite[Theorem]{BG08b}, \cite[Theorem 1.1]{BG09}\\
+in $\GL(n,k)$, semisimple closure & co-final and nested & \cite[Corollary 6]{SGV12}, \cite[Theorem 2]{SG17}\\
+in $\SL(2,\C)$, not virtually solvable & infinite & \cite[Theorem 4.2]{LLR08}\\
+in $\GL(n,\C)$, not virtually solvable & infinite & \cite[Corollary 5.3]{CLST22}\\
+in $\GL(n,\C)$, semisimple closure & co-final and nested & Theorem~\ref{thm:main}\\
+\hline
+\end{tabular}
+\end{center}
+\smallskip
+
+\emph{Number fields.} If the matrix entries of $\Gamma$ lie in a number field, the conjecture was known. For Zariski dense subgroups of $\SL_d$ that are contained in $\SL_d(\Z)$ it follows from the theorem of Bourgain and Gamburd on the groups $\SL_d(\Z/p^n\Z)$, $n\to\infty$, for a fixed large prime $p$ \cite[p.~620]{BG08b}, \cite[Theorem~1.1]{BG09}: one takes for $N_n$ the kernel of the reduction modulo $p^n$. For all subgroups of $\GL(n,k)$ with semisimple closure it follows from the theorem of Salehi Golsefidy and Varj\'u on square-free moduli \cite[Corollary~6]{SGV12}, with $N_j$ the kernel of the reduction modulo $\fp_1\cdots\fp_j$ for different prime ideals $\fp_i$ of large norm. Earlier, square-free moduli were treated by Bourgain, Gamburd and Sarnak for Zariski dense subgroups of $\SL_2$ that are contained in $\SL_2(\Z)$ \cite[Theorem~1.2]{BGS10}, and by Varj\'u for certain subgroups of $\SL_d(\cO_k)$, where $\cO_k$ is the ring of integers of $k$ \cite[Theorem~1]{Va12}. The idea to obtain a nested family from products of different primes is already in \cite[p.~156]{LLR08}: Long, Lubotzky and Reid use it for some Kleinian groups, and they write that work of Bourgain, Gamburd and Sarnak on products of primes ``may yet eventually lead to a co-final nested family''. For all subgroups of $\GL(n,k)$ with semisimple closure, the conjecture also follows from the theorem of Salehi Golsefidy on the powers of one prime ideal \cite[Theorem~2]{SG17}. The conclusion of the conjecture depends only on the abstract group $\Gamma$. So these results also settle the conjecture for every $\Gamma$ that is isomorphic to such a group over a number field. By the isomorphisms used in the proof of \cite[Theorem~1.2]{LLR08}, this includes all torsion-free finitely generated non-elementary Kleinian groups. For hyperbolic $3$-manifolds, nested and co-final families are mentioned in \cite[p.~621]{BG08b} and \cite[Theorem~6.14 and Remark~6.15]{Lu12}.
+
+\emph{Transcendental entries, weaker conclusions.} The proofs of \cite[Theorem~4.2]{LLR08} and of its extension to $\GL(n,\C)$ by Conder, Lubotzky, Schillewaert and Thilmany \cite[Corollary~5.3]{CLST22} specialize $\Gamma$ once and for all to a group over a number field. The elements in the kernel of this specialization lie in all the $N_j$. The same holds for an earlier result of Breuillard, the ``Lubotzky super-alternative'' \cite[pp.~3--4 and Theorem~1.4]{Br15}: if a finitely generated subgroup of $\GL(n,\C)$ is not virtually solvable, then a subgroup of finite index has a homomorphism to the rational points of a non-trivial connected, simply connected, semisimple group over~$\Q$ whose reductions modulo $p$ are onto and give expanders, uniformly in $p$, for all large primes~$p$. By \cite{SGV12} one can also combine several primes, with a constant that does not depend on their number \cite[p.~4]{Br15}.
+
+\emph{Two further classes.} If $\Gamma$ has Kazhdan's property~(T), then all its finite quotients are expanders \cite[Proposition~1.12]{Lu12}, and every nested and co-final family will do. Some of these groups have transcendental entries: for every finitely generated ring $R\subset\C$ and $n\ge3$ the group generated by the elementary matrices in $\GL(n,R)$ has property~(T), by a theorem of Ershov and Jaikin-Zapirain \cite[Theorem~1.1]{EJZ10}. Earlier, Kassabov and Nikolov had proved for the groups $\SL(n,\Z[x_1,\dots,x_q])$ with $n\ge3$ that they have property~$\tau$ with respect to all normal subgroups of finite index \cite[Theorem~5]{KN06}. If $\Gamma$ contains a finitely generated subgroup with algebraic entries that is Zariski dense in $G^0$, then the conjecture for $\Gamma$ follows from \cite[Corollary~6]{SGV12} and \cite[Proposition~2.1]{LLR08} by known arguments; we explain this in Remark~\ref{rem:algebraic}.
+
+\emph{The remaining groups.} There are groups to which none of these results applies directly. Remark~\ref{rem:example} gives an example in $\SL(2,\C)$ with three generators. This statement is about the given matrices and their conjugates; we did not examine other faithful representations of that group. For such groups we found no nested and co-final family with property~$\tau$ in the literature (December 2026).
+
+\emph{The main step for general $n$ is not new.} For general $n$ we need that most homomorphisms $\vphi$ from the ring of matrix entries to $\Fp$ give a uniform spectral gap (Proposition~\ref{prop:most}). If the Zariski closure of $\Gamma$ is connected and simply connected, this is the third part of \cite[Theorem~1.5]{AG25}, a preprint of Avni and Gelander whose first version is of October 2025. There $R\subset\C$ is a finitely generated ring, $\Gamma\subset\GL_d(R)$ is generated by the finite symmetric set $X$, and the theorem provides an element $r\in R\setminus\{0\}$, a group scheme $\mathbb G\subset\GL_d$ over $R$ and a finite Galois extension $F$ of $\Q$ such that $\vphi(\Gamma)=\mathbb G^\vphi(\Fp)$ for every $\vphi\in\Hom(R[r^{-1}],\Fp)$, and such that:
+
+\begin{quote}\small
+For every $\eta>0$ there are $p_0,\epsilon>0$ such that if $p>p_0$ is a prime number that splits completely in $F$ and $\vphi$ is a uniformly distributed element of $\Hom(R[r^{-1}],\Fp)$, then
+\[
+\Pr\bigl(\mathrm{Cay}(\mathbb G^\vphi(\Fp),\vphi(X))\text{ is an $\epsilon$-expander}\bigr)>1-\frac1{p^{1-\eta}} .
+\]
+\end{quote}
+
+\noindent Avni and Gelander use this to study mixed identities in linear groups. Property~$\tau$ and co-final families do not occur in their paper. We give a proof for all semisimple Zariski closures that uses only published results. It follows the same route; Section~\ref{sec:credit} contains a comparison. In another preprint, Becker and Breuillard prove uniform expansion with respect to \emph{all} generating sets, outside of a small set of primes, for the groups of $\Fp$-points of semisimple groups and for all sufficiently dense subgroups \cite[Theorem~3.1]{BB26}. With this theorem the proof for general $n$ would be almost as short as the proof for $\SL(2,\C)$; see Remark~\ref{rem:bb}.
+
+\emph{What is new.} (1) Products of different primes were used before, as we said above, but for the reductions of one group over a number field. We use products of \emph{different} specializations of $\Gamma$ along a very sparse sequence of primes, and we show that a uniform spectral gap for the factors passes to these products (Lemma~\ref{lem:sparse}). This gives nested and co-final families for groups with transcendental entries, also when no single specialization to a number field is faithful. (2) We prove the main step for every isogeny type of the Zariski closure, not only for simply connected groups. For connected closures one could also pass to the simply connected covering group; see Remark~\ref{rem:cover}. (3) We treat Zariski closures that are not connected.
+
+\subsection{Outline of the proof}\label{subsec:outline}
+Let $A\subset\C$ be a finitely generated ring with $\Gamma\subset\GL(n,A)$. A homomorphism $\vphi:A\to\Fp$ induces a homomorphism $\Gamma\to\GL(n,\Fp)$. For every $1\ne g\in\Gamma$ there are infinitely many primes $p$ with a homomorphism $\vphi:A\to\Fp$ that does not kill $g$ (Lemma~\ref{lem:special}). We enumerate $\Gamma\setminus\{1\}=\{g_1,g_2,\dots\}$ and choose primes $p_j$ and homomorphisms $\vphi_j:A\to\mathbb F_{p_j}$ one after the other such that $g_j$ survives under $\vphi_j$. Let $N_j$ be the kernel of the first $j$ reductions together. These groups are nested and co-final. For property~$\tau$ two things are needed.
+
+\emph{A uniform gap for the factors.} The image of $\Gamma$ under a single $\vphi_j$ must have a spectral gap that does not depend on $j$. For $\SL(2,\C)$ this follows from the theorem of Breuillard and Gamburd \cite{BrG10}: outside of a very small set of primes, all Cayley graphs of $\SL(2,p)$ are expanders with the same constant. For general $n$ we show by the method of Bourgain and Gamburd \cite{BG08a} that most $\vphi:A\to\Fp$ have a uniform gap. The number of words of length $l$ in the generators and the heights of the elements of $A$ that come from such words grow at most exponentially in $l$. So if $l=c_2\log p$ with a small constant $c_2$, then most $\vphi$ do not kill any of these elements. For such a $\vphi$ one can compare the random walk on $\Gamma$ with its image modulo $p$ up to time $l$. The former has exponentially small mass on proper subvarieties, and therefore the latter does not concentrate on proper subgroups.
+
+\emph{Products.} The maps $\vphi_j$ have nothing to do with each other, and we need a gap for the image of $\Gamma$ in $H_1\times\dots\times H_j$, where $H_i$ is the image under $\vphi_i$. In general this does not follow from a uniform gap for the factors; see the remarks after Lemma~\ref{lem:sparse}. We choose the primes such that the smallest dimension $d_j$ of a non-trivial representation of $H_j$ is much larger than $|H_1|\cdots|H_{j-1}|$. The functions on the product with sum zero split into those that depend only on the first $j-1$ coordinates, where the gap is known by induction, and those whose sum over the last coordinate vanishes. On the second space every eigenvalue of the averaging operator has multiplicity at least $d_j$. On the other hand, the gap for $H_j$ alone shows that the trace of a power of order $\log|H_j|$ is at most $2|H_1|\cdots|H_{j-1}|\le d_j^{1/2}$. This bounds the eigenvalues by a constant smaller than $1$ that does not depend on $j$. This is the multiplicity argument of Sarnak--Xue and Bourgain--Gamburd, applied to a product. An induction of this kind, with an ``old'' and a ``new'' part of the spectrum, was used by Bourgain, Gamburd and Sarnak for square-free moduli \cite[pp.~587--589]{BGS10}.
+
+\subsection{What is not covered}\label{subsec:notcovered}
+Our families are very sparse. Question~4 in \cite{SGV12}, which is attributed to Lubotzky, asks for property~$\tau$ with respect to all congruence subgroups of $\Gamma\subset\GL(n,A)$, where the Zariski closure of $\Gamma$ is semisimple and the ring $A$ is generated by the traces of the elements of $\Gamma$. (Conjecture~2.25 in \cite{Lu12} assumes only that the identity component of the Zariski closure is perfect; in this generality it is false \cite[p.~4]{LSG22}.) For groups with transcendental entries we prove nothing about products over sequences of primes that are not sparse.
+
+We also prove nothing about the approach of Bourgain and Gamburd through the moduli $p^n$. For groups with transcendental entries it leads to the following question. Embed the ring $A$ in the ring $\Z_p$ of $p$-adic integers for a suitable prime $p$. Do the images of $\Gamma$ in the groups $\GL(n,\Z/p^j\Z)$, $j=1,2,\dots$, have a uniform spectral gap? As far as we know, this is open in general. For some groups known results give a positive answer. One case is that of the groups with property~(T). Another example is the group generated by $\SL(2,\Z)$ and $\diag(t,t^{-1})$ with a transcendental number $t$: map $t$ to a unit of $\Z_p$ that is transcendental over $\Q$. Then the subgroup $\SL(2,\Z)$ already maps onto $\SL(2,\Z/p^j\Z)$ for every $j$, and for large $p$ these quotients of $\SL(2,\Z)$ have a uniform gap by the theorem in \cite[p.~620]{BG08b}.
+
+We do not treat perfect Zariski closures that are not semisimple, and we do not compute constants.
+
+\section{Results that we quote}\label{sec:quoted}
+
+In this section we collect the deeper results on which the proofs rest. The letters in a quotation have the meaning that they have in the quoted paper. For papers that are also on arXiv we use the numbering of the arXiv version.
+
+\subsection{Uniform expansion in \texorpdfstring{$\SL(2,p)$}{SL(2,p)}}\label{subsec:brg}
+Breuillard and Gamburd \cite[p.~2]{BrG10} proved:
+
+\begin{quote}\small
+\textbf{Corollary 1.1.} There is a function $\eps(c)>0$ with $\eps(c)\to0$ as $c\to0$ such that for all $c>0$ and all $X>1$ the number of rational primes $p$ less than $X$ for which some Cayley graph of $\SL(2,p)$ fails to be a $c$-expander is at most $X^{\eps(c)}$.
+\end{quote}
+
+\noindent Here the Cayley graph of a finite group with respect to a symmetric generating set $S$ has an edge from $x$ to $y$ if and only if $x=\sigma y$ with $\sigma\in S$, and a graph is a $c$-expander if $|\partial X|\ge c|X|$ for all sets $X$ of less than half of the vertices, where $\partial X$ is the set of vertices at distance $1$ from $X$. The constant $c$ depends neither on the generating set nor on its size.
+
+\subsection{Escape from subgroups}\label{subsec:sgv}
+Salehi Golsefidy and Varj\'u \cite[p.~4]{SGV12} proved:
+
+\begin{quote}\small
+\textbf{Proposition 7} (Escape from subgroups). Let $\mathbb G$ be a Zariski-connected, perfect algebraic group defined over $\Q$. Let $S\subset\mathbb G(\Q)$ be finite and symmetric. Assume that $S$ generates a subgroup $\Gamma<\mathbb G(\Q)$ which is Zariski dense in $\mathbb G$.
+
+Then there is a constant $\delta$ depending only on $S$, and there is a symmetric set $S'\subset\Gamma$ such that the following holds. For any square-free integer $q$ which is relatively prime to the denominators of the entries of $S$, and for any proper subgroup $H<\pi_q(\Gamma)$ and for any even integer $l\ge\log q$, we have
+\[
+\pi_q\bigl[\chi_{S'}^{(l)}\bigr](H)\ll[\pi_q(\Gamma):H]^{-\delta}.
+\]
+\end{quote}
+
+\noindent Here $\pi_q$ is the reduction modulo $q$, the set $S'$ is finite, $\chi_{S'}$ is the uniform probability measure on $S'$, and $\chi_{S'}^{(l)}$ is its $l$-fold convolution. The constant $\delta$ is positive, and the implied constant does not depend on $q$, $H$ and $l$. We use this result in Section~\ref{subsec:step1}, and only for primes $q$ and semisimple groups $\mathbb G$.
+
+\emph{A note on the proof.} One step of the proof in \cite{SGV12} needs a small addition. Let $\mathbb G$ be semisimple. In \cite[Proposition~17]{SGV12} a finite list of non-trivial irreducible representations $\rho_1,\rho_2,\dots$ of $\mathbb G$ is constructed, and the claim is that every proper subgroup $\mathbb H$ of $\mathbb G$ leaves a line in one of them invariant. In the first case of the proof (p.~19) it is said that the line $\wedge^{\dim\mathfrak h}\mathfrak h$, where $\mathfrak h$ is the Lie algebra of $\mathbb H$, is not invariant under $\mathbb G$ if $\mathbb H$ is not normal. This is correct if the identity component $\mathbb H^0$ is not normal, but not in general, for example not if $\mathbb H$ is finite and not central. Suppose that $\mathbb H^0$ is normal. Then some simple factor $\mathbb L_i$ of $\mathbb G$ is not contained in $\mathbb H$. It commutes with $\mathbb H^0$, so the image of $\mathbb H$ under the adjoint representation of $\mathbb G$ on the Lie algebra of $\mathbb L_i$ is finite. This representation is in the list. All representations in the list are injective on the free group $\Gamma'$ of \cite[Proposition~20]{SGV12}; this follows from the properties 1--4 in \cite[Proposition~21]{SGV12} by the usual ping-pong argument, and it is stated in \cite[p.~12]{SG17}. So $\Gamma'\cap\mathbb H$ is finite, and hence trivial, because $\Gamma'$ is free. In the proof of \cite[Proposition~7]{SGV12} the group $\mathbb H$ is the one of \cite[Proposition~16]{SGV12}, and it contains the set $\mathcal L_\delta(H^\sharp)$ that is considered in \cite[Section~3.3]{SGV12}. So if $\mathbb H^0$ is normal, this set contains no element of $\Gamma'$ except possibly~$1$, and the rest of the proof does not change. (In \cite[p.~12]{SG17} the statement of \cite[Proposition~17]{SGV12} is quoted for infinite subgroups $\mathbb H$ only.)
+
+\subsection{Approximate subgroups}\label{subsec:bggt}
+We use two results of Breuillard, Green, Guralnick and Tao. In \cite[p.~11]{BGGT15} a \emph{$K$-approximate subgroup} of a group $G$ is defined to be ``a finite symmetric subset $A$ of $G$ containing the identity such that the product set $A\cdot A:=\{a\cdot b:a,b\in A\}$ can be covered by at most $K$ left-translates of $A$''.
+
+\begin{quote}\small
+\textbf{Proposition A.1} (Weighted BSG). Let $K\ge1$. Suppose that $\nu:G\to\mathbb R_{\ge0}$ is a probability measure on some finite group $G$ which is symmetric in the sense that $\nu(x)=\nu(x^{-1})$ and which satisfies $\|\nu*\nu\|_{L^2(G)}\ge\frac1K\|\nu\|_{L^2(G)}$, where convolution is defined in (3.1). Then there is a $O(K^{O(1)})$-approximate subgroup $H$ of $G$ with $|H|\ll K^{O(1)}|G|/\|\nu\|_{L^2(G)}^2$ and an $x\in G$ such that $\nu(Hx)\gg K^{-O(1)}$. \cite[p.~57]{BGGT15}
+
+\smallskip
+\textbf{Theorem 8.1} (Product theorem for semisimple groups). Let $G$ be a product of finite simple (or quasisimple) groups of Lie type and suppose that $A$ [is] a $K$-approximate subgroup of $G$. Then either $|A|\ge|G|/K^C$, or there is a proper subgroup $H$ of $G$ and $x\in G$ such that $|A\cap xH|\ge|A|/K^C$, where $C>0$ is a constant depending only on the rank of $G$. \cite[p.~49]{BGGT15}
+\end{quote}
+
+\noindent \emph{Normalization.} In \cite[pp.~11 and~57]{BGGT15} the norm of $L^2(G)$ and the convolution are defined by mean values over $G$ instead of sums, and a probability measure is a function with mean value~$1$. Let $\nu_0=\nu/|G|$ be the same measure as a function with sum~$1$, and let $\|\cdot\|_2$ be the norm of $\ell^2(G)$ for the counting measure. Then $\|\nu\|_{L^2(G)}^2=|G|\,\|\nu_0\|_2^2$. So the hypothesis of Proposition~A.1 is $\|\nu_0*\nu_0\|_2\ge\frac1K\|\nu_0\|_2$ with the usual convolution, and the bound for $|H|$ is $|H|\ll K^{O(1)}\|\nu_0\|_2^{-2}$. The implied constants are absolute.
+
+\emph{Products.} In Theorem~8.1 the word ``product'' means ``either a direct product, or an almost direct product, that is to say a quotient of a direct product by a central subgroup'' \cite[p.~48]{BGGT15}. The factors may be isomorphic to each other. A finite group is called \emph{quasi-simple} if it is perfect and its quotient by the centre is simple. We use Theorem~8.1 for the groups $H_p$ in Section~\ref{subsec:Hp}. These are subgroups of $\GL_m(\Fp)$ with a fixed~$m$. For such groups the theorem also follows from a result of Pyber and Szab\'o; see \cite[Remark~8.2]{BGGT15}.
+
+\subsection{Nori's theorems}\label{subsec:nori}
+Let $p\ge n$ be a prime. An element $x$ of $\GL_n(\Fp)$ is unipotent if and only if $x^p=1$, and $\log$ and $\exp$ are inverse polynomial bijections between the unipotent elements of $\GL_n(\Fp)$ and the nilpotent matrices in $\Mat_n(\Fp)$. For a subgroup $G$ of $\GL_n(\Fp)$ let $G^+$ be the subgroup generated by the unipotent elements of $G$, let $\langle\log G\rangle$ be the linear span of their logarithms, and let $\widetilde G$ be ``the algebraic subgroup generated by the one-parameter groups $t\mapsto x^t=\exp(t\log x)$ for all $x\in G$ such that $x^p=1$'' \cite[p.~266]{No87}. We use the following results.
+
+\begin{quote}\small
+\textbf{Theorem B.} For every natural number $n$ there is a constant $c_2(n)\ge2n-2$ such that statements (1) and (2) below are true for all primes $p>c_2(n)$: (1) If $G$ is a subgroup of $\GL_n(\Fp)$, then $G^+=\widetilde G(\Fp)^+$ and $\langle\log G\rangle=\Lie\widetilde G$. [\dots] \cite[p.~266]{No87}
+
+\smallskip
+\textbf{Theorem C.} If $G\subset\GL_n(\Fp)$ and $\operatorname{char}\mathbb F_q=p\ge n$, then $G$ has a commutative subgroup $H$ such that $HG^+$ is normal in $G$ and $[G:HG^+]\le d(n)$, where $d(n)$ is a constant depending only on $n$ (and not on $q$, $p$, $G$). \cite[p.~270]{No87}
+
+\smallskip
+\textbf{Lemma 3.5.} Let $A$ be a connected algebraic group of dimension $k$, defined over $\Fp$. Then $(p-1)^k\le o(A(\Fp))\le(p+1)^k$, where $o(A(\Fp))$ denotes the order of the finite group $A(\Fp)$. \cite[p.~268]{No87}
+
+\smallskip
+\textbf{3.6(v)} $\widetilde G(\Fp)/\widetilde G(\Fp)^+$ is a commutative group of order $\le2^{n-1}$. \cite[p.~270]{No87}
+\end{quote}
+
+\noindent In 3.6(v), $G$ is a subgroup of $\GL_n(\Fp)$ and $p\ge n$.
+
+\subsection{Split group schemes}\label{subsec:schemes}
+We use three facts from \cite{Co14}. Let $S$ be a non-empty scheme. ``Every root datum is isomorphic to the root datum of a split reductive $S$-group'' \cite[Theorem~6.1.16(2), p.~196]{Co14}. ``[E]very split reductive $S$-group $(G,T,M)$ is uniquely determined up to isomorphism by its root datum'' \cite[Theorem~6.1.17, p.~197]{Co14}. ``Over a regular base of dimension $\le1$, every flat affine group scheme of finite type is a closed subgroup of some $\GL_n$'' \cite[p.~166]{Co14}.
+
+\subsection{Varieties over finite fields}\label{subsec:varieties}
+Let $V$ be a closed subset of an affine space over an algebraically closed field. The degree $\deg V$ is the sum of the degrees of the irreducible components of $V$. We use the Bezout inequality and the Lang--Weil bound in the form of Cafure and Matera \cite[Section~2 and Theorem~7.1]{CM06}:
+
+\begin{quote}\small
+[I]f $V$ and $W$ are $\mathbb F_q$-subvarieties of $\mathbb A^n$, then $\deg(V\cap W)\le\deg V\deg W$.
+
+\smallskip
+\textbf{Theorem 7.1.} Let $V\subset\mathbb A^n$ be an absolutely irreducible $\mathbb F_q$-variety of dimension $r>0$ and degree $\delta$. If $q>2(r+1)\delta^2$, then the following estimate holds: $|\#(V\cap\mathbb F_q^n)-q^r|<(\delta-1)(\delta-2)q^{r-1/2}+5\delta^{13/3}q^{r-1}$.
+\end{quote}
+
+\noindent An $\mathbb F_q$-subvariety may be reducible. Every closed subset of an affine space over $\Fpb$ is defined over a finite field, so the first statement applies to it. We also use two results on the fibres of a morphism \cite[pp.~69 and~79]{EGA}:
+
+\begin{quote}\small
+\textbf{Corollaire (9.5.6).} Soient $S$ un pr\'esch\'ema noeth\'erien et irr\'eductible de point g\'en\'erique $\eta$, $X$ un pr\'esch\'ema irr\'eductible, $f:X\to S$ un morphisme dominant de type fini. Alors il existe un voisinage $U$ de $\eta$ dans $S$ tel que, pour tout $s\in U$, toutes les composantes irr\'eductibles de $X_s$ soient de dimension $n=\dim(X_\eta)$.
+
+\smallskip
+\textbf{Th\'eor\`eme (9.7.7).} Soit $f:X\to S$ un morphisme de pr\'esentation finie, et soit $E$ l'ensemble des $s\in S$ pour lesquels $X_s$ a l'une des propri\'et\'es suivantes~: \^etre~: (i) g\'eom\'etriquement irr\'eductible; [\dots] Alors $E$ est localement constructible dans~$S$.
+\end{quote}
+
+\noindent Let $S$ be irreducible and Noetherian, and let $X_\eta$ be geometrically irreducible. Then the set $E$ for property (i) is constructible and contains $\eta$, so it contains a non-empty open subset of $S$. (See also \cite[Tags 05F7 and 0559]{Stacks}.)
+
+Finally, we use Chebotarev's density theorem in the following form: the set of primes that split completely in a given number field has a positive natural density. In particular, for all large $P$ there is such a prime in $(P/2,P]$.
+
+\section{Expansion, sparse products and specializations}\label{sec:tools}
+
+\subsection{Averaging operators}\label{subsec:averaging}
+Let $\Delta$ be a group, let $S_1\subset\Delta$ be a finite symmetric subset with $1\in S_1$, and let $k=|S_1|\ge2$. Let $\mu$ be the uniform probability measure on $S_1$, and let $\mu^{*l}$ be its $l$-fold convolution, that is, the distribution of the product of $l$ independent random elements of $S_1$. For a homomorphism $\pi$ from $\Delta$ to a finite group $Q$ we put
+\[
+T_\pi f(x)=\frac1k\sum_{s\in S_1}f(\pi(s)^{-1}x),\qquad f\in\ell^2(Q),
+\]
+where $\ell^2(Q)$ is defined with the counting measure. The operator $T_\pi$ is self-adjoint, because $S_1$ is symmetric. It has norm at most $1$, it commutes with the right translations $f\mapsto f(\,\cdot\,y)$, and it preserves the space $\ell^2_0(Q)$ of functions with sum zero. Let $\|T_\pi\|_0$ be its norm on $\ell^2_0(Q)$, and $\|T_\pi\|_0=0$ if $Q=\{1\}$. The operator $T_\pi^l$ is the convolution with the image $\pi_*\mu^{*l}$ of $\mu^{*l}$ in $Q$. So all diagonal entries of its matrix are equal to $\mu^{*l}(\ker\pi)$. Moreover, $\pi_*\mu^{*l}$ is $T_\pi^l$ applied to the indicator function of $1\in Q$, and this function is $1/|Q|+g$ with $g\in\ell^2_0(Q)$ and $\|g\|\le1$. Hence
+\begin{equation}\label{eq:trace}
+\Tr(T_\pi^l)=|Q|\,\mu^{*l}(\ker\pi)\qquad\text{and}\qquad(\pi_*\mu^{*l})(x)\le\frac1{|Q|}+\|T_\pi\|_0^l\quad(x\in Q).
+\end{equation}
+
+Now let $\Gamma$ be a group with a finite symmetric generating set $S$, let $N$ be a normal subgroup of finite index, and let $Q=\Gamma/N$. For $s\in S$ and $f\in\ell^2(Q)$ let $(sf)(x)=f(s^{-1}x)$, and put
+\[
+\eps_S(\Gamma/N)=\inf\Bigl\{\max_{s\in S}\|sf-f\|:\ f\in\ell^2_0(Q),\ \|f\|=1\Bigr\},\qquad\eps_S(\Gamma/N)=1\ \text{ if }N=\Gamma .
+\]
+
+\begin{lemma}[expansion and spectral gap]\label{lem:gap}
+\begin{enumerate}
+\item[(a)] Let $0<h\le1$, and suppose that every $X\subset Q$ with $0<|X|\le|Q|/2$ satisfies $\#\{(x,s)\in X\times S_1:\pi(s)x\notin X\}\ge h|X|$. Then $\|T_\pi\|_0\le1-\min\bigl(\frac{h^2}{2k^2},\frac2k\bigr)$.
+\item[(b)] If $\|T_\pi\|_0\le1-\kappa$, then $\frac1k\sum_{s\in S_1}\|\pi(s)f-f\|^2\ge2\kappa\|f\|^2$ for all $f\in\ell^2_0(Q)$, where $(\pi(s)f)(x)=f(\pi(s)^{-1}x)$.
+\item[(c)] If $Q=\Gamma/N$ and $X\subset Q$, then $|SX\setminus X|\ge\frac12\eps_S(\Gamma/N)^2\bigl(1-\frac{|X|}{|Q|}\bigr)|X|$. In particular, $\Gamma$ has property~$\tau$ with respect to $\{N_j\}$ if $\inf_j\eps_S(\Gamma/N_j)>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) This is the discrete Cheeger inequality \cite[Theorem~4.11]{HLW06} for a graph with loops and multiple edges; for completeness we give the proof. Let $a(x,y)=\frac1k\#\{s\in S_1:\pi(s)x=y\}$. This is the matrix of $T_\pi$; it is symmetric with row sums $1$. Let $\lambda$ be the largest eigenvalue of $T_\pi$ on $\ell^2_0(Q)$, and let $f\ne0$ be a real eigenfunction. Replacing $f$ by $-f$ if necessary, we may assume that $X_0=\{f>0\}$ has at most $|Q|/2$ elements. It is not empty, because $f$ has sum zero. Let $u=\max(f,0)$. On $X_0$ we have $T_\pi u\ge T_\pi f=\lambda u$, so $\langle T_\pi u,u\rangle\ge\lambda\|u\|^2$ and
+\[
+\frac12\sum_{x,y}a(x,y)(u(x)-u(y))^2=\|u\|^2-\langle T_\pi u,u\rangle\le(1-\lambda)\|u\|^2 .
+\]
+Since $\sum a(x,y)(u(x)+u(y))^2\le4\|u\|^2$, the Cauchy--Schwarz inequality gives
+\[
+\sum_{x,y}a(x,y)|u(x)^2-u(y)^2|\le(8(1-\lambda))^{1/2}\|u\|^2 .
+\]
+For $t\ge0$ the set $X_t=\{u^2>t\}$ is contained in $X_0$. So the hypothesis gives $\sum_{x\in X_t,\,y\notin X_t}a(x,y)\ge\frac hk|X_t|$. Integration over $t$ yields $\sum a(x,y)|u(x)^2-u(y)^2|\ge\frac{2h}k\|u\|^2$. Together we get $4h^2/k^2\le8(1-\lambda)$, that is, $\lambda\le1-h^2/(2k^2)$. For the lower end of the spectrum we use $1\in S_1$: we have $T_\pi=\frac1k\mathrm{Id}+(1-\frac1k)T'$ with a self-adjoint contraction $T'$, and so all eigenvalues of $T_\pi$ are at least $\frac1k-(1-\frac1k)=-1+\frac2k$.
+
+(b) The left side is $2\|f\|^2-2\operatorname{Re}\langle T_\pi f,f\rangle\ge2\kappa\|f\|^2$.
+
+(c) Let $f=\one_X-|X|/|Q|$. Then $\|f\|^2=|X|(1-|X|/|Q|)$, and $\|sf-f\|^2=|sX\,\triangle\,X|=2|sX\setminus X|\le2|SX\setminus X|$ for all $s\in S$. Take the $s$ for which $\|sf-f\|$ is largest.
+\end{proof}
+
+\subsection{Very sparse products}\label{subsec:sparse}
+
+\begin{lemma}[very sparse products]\label{lem:sparse}
+Let $\Delta$, $S_1$ and $k$ be as above, and suppose that $S_1$ generates $\Delta$. For $j=1,2,\dots$ let $\pi_j$ be a homomorphism from $\Delta$ onto a finite group $H_j\ne\{1\}$, and let $\Pi_j=\prod_{i<j}|H_i|$ (so $\Pi_1=1$). Suppose that there are $\kappa\in(0,1]$, $B\ge1$ and numbers $d_j\ge1$ such that for all $j$
+\begin{enumerate}
+\item[(i)] $\|T_{\pi_j}\|_0\le1-\kappa$;
+\item[(ii)] every non-trivial irreducible complex representation of $H_j$ has dimension at least $d_j$, and $|H_j|\le d_j^B$;
+\item[(iii)] $d_j\ge4\Pi_j^2$.
+\end{enumerate}
+Then for every $j$ the homomorphism $\pi^{(j)}=(\pi_1,\dots,\pi_j)$ from $\Delta$ to $Q_j=H_1\times\dots\times H_j$ is onto, and $\|T_{\pi^{(j)}}\|_0\le\exp(-\kappa/(4B))$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $j$. For $j=1$ the claim holds because $1-\kappa\le e^{-\kappa}$. Let $j\ge2$.
+
+\emph{The map is onto.} The image $I$ of $\pi^{(j)}$ in $Q_{j-1}\times H_j$ projects onto both factors. By Goursat's lemma there are normal subgroups $Q'$ of $Q_{j-1}$ and $H'$ of $H_j$ with $Q_{j-1}/Q'\cong H_j/H'$ such that $I=Q_{j-1}\times H_j$ if and only if the group $F=H_j/H'$ is trivial. If $F\ne\{1\}$, then $F$ has a non-trivial irreducible representation. It is also a representation of $H_j$, so its dimension is at least $d_j$ by (ii). Hence $|F|\ge1+d_j^2>\Pi_j=|Q_{j-1}|\ge|F|$ by (iii), a contradiction.
+
+\emph{The gap.} Let $T=T_{\pi^{(j)}}$. We write $\ell^2_0(Q_j)=U\oplus V$. Here $U$ is the space of all functions with sum zero that depend only on the coordinate $x\in Q_{j-1}$, and $V$ is the space of all $f$ with $\sum_{y\in H_j}f(x,y)=0$ for every $x\in Q_{j-1}$. Both spaces are invariant under $T$. On $U$ the operator $T$ acts like $T_{\pi^{(j-1)}}$ on $\ell^2_0(Q_{j-1})$, so its norm there is at most $\exp(-\kappa/(4B))$ by induction. Let $\lambda$ be an eigenvalue of $T$ on $V$, and let $E\subset V$ be its eigenspace. The group $H_j$ acts on $\ell^2(Q_j)$ by $f\mapsto f(x,yh)$. This action commutes with $T$ and preserves $V$, hence also $E$. A function in $V$ that is invariant under $H_j$ does not depend on $y$, and is therefore zero. So $E$ contains a non-trivial irreducible representation of $H_j$, and $\dim E\ge d_j$ by (ii). For every integer $q\ge1$ we get from \eqref{eq:trace}, from $\ker\pi^{(j)}\subset\ker\pi_j$ and from (i)
+\begin{equation}\label{eq:mult}
+d_j\lambda^{2q}\le\Tr(T^{2q})=|Q_j|\,\mu^{*2q}(\ker\pi^{(j)})\le|Q_j|\,\mu^{*2q}(\ker\pi_j)\le|Q_j|\Bigl(\frac1{|H_j|}+(1-\kappa)^{2q}\Bigr).
+\end{equation}
+Let $q$ be the least positive integer with $2q\ge\kappa^{-1}\log|H_j|$. Then $(1-\kappa)^{2q}\le1/|H_j|$, and by (iii) the right side of \eqref{eq:mult} is at most $2|Q_j|/|H_j|=2\Pi_j\le d_j^{1/2}$. So $|\lambda|^{2q}\le d_j^{-1/2}$. By (iii) we have $d_j\ge4$, hence $|H_j|\ge1+d_j^2\ge17$ and $\kappa^{-1}\log|H_j|\ge2$. It follows that $2q\le\kappa^{-1}\log|H_j|+2\le2\kappa^{-1}\log|H_j|$. Therefore, by (ii),
+\[
+|\lambda|\le\exp\Bigl(-\frac{\log d_j}{4q}\Bigr)\le\exp\Bigl(-\frac{\kappa\log d_j}{4\log|H_j|}\Bigr)\le\exp\Bigl(-\frac\kappa{4B}\Bigr).\qedhere
+\]
+\end{proof}
+
+Nothing is lost when $j$ grows, because the norm on $U\oplus V$ is the maximum of the norms on $U$ and on $V$. The groups $H_j$ need not be simple.
+
+\emph{Intersections of normal subgroups.} A uniform gap for the factors alone is not enough. Lubotzky and \.Zuk asked whether property~$\tau$ with respect to a family of subgroups of finite index implies property~$\tau$ with respect to all finite intersections of conjugates of these subgroups; they did not know the answer even for normal subgroups \cite[Question~1.14]{LZ03}. Ab\'ert and Elek showed that the answer is negative for subgroups that are not normal \cite[Corollary~9]{AE12}. According to a recent note of Ferudun, it is also negative for normal subgroups: there are normal subgroups $K_1,K_2,\dots$ of finite index in a free group $F$ of finite rank such that $F$ has property~$\tau$ with respect to $\{K_j\}$, but not with respect to $\{K_1\cap\dots\cap K_j\}$ \cite[Theorem~1]{Fe26}, and for a suitable quotient of $F$ this happens with $\bigcap_jK_j=\{1\}$ \cite[Corollary~3]{Fe26}. This note is unrefereed. The conditions (ii) and (iii) in Lemma~\ref{lem:sparse} exclude such examples.
+
+\emph{The nearest results that we found.} Breuillard, Green, Guralnick and Tao consider a group $G=G_1G_2$, where $G_1$ and $G_2$ are products of at most $r$ finite simple or quasi-simple groups of Lie type of rank at most $r$ and have no common simple factor. They prove that a uniform gap passes from $G_1$ and $G_2$ to $G$, with a constant that depends only on $r$ and on the given gaps \cite[Proposition~8.4]{BGGT15}. In the first case of their proof one factor is much larger than the other one, and the argument is the one that we use on $V$ \cite[p.~51]{BGGT15}. Salehi Golsefidy and Srinivas treat products of two quasi-random groups of comparable size, first $\SL(2,\Fp)\times\SL(2,\Fp)$ \cite[Theorem~1]{SGS26} and then more general groups \cite[Theorem~A]{SGS25}. They also treat reductions of perfect groups modulo integers with a bounded number of prime factors \cite[Theorem~E and Corollary~F]{SGS25}. In a preprint, Sabatini reduces expansion in quasi-random groups to expansion in their simple quotients \cite[Theorem~1.1]{Sa26}. In all these results the constant depends on the number of factors or on the exponent of quasi-randomness, that is, on a number $\eps>0$ such that all non-trivial irreducible representations of the group $G$ have dimension at least $|G|^\eps$. For the groups $Q_j$ there is no $\eps>0$ that works for all $j$, because every representation of $H_1$ is also a representation of $Q_j$. So Lemma~\ref{lem:sparse} is not a special case of these results. On the other hand, its proof is easier, because the groups $H_j$ grow so fast.
+
+\subsection{Subgroups of finite index}\label{subsec:finindex}
+
+\begin{lemma}[subgroups of finite index]\label{lem:finindex}
+Let $S$ be a finite symmetric generating set of $\Gamma$, let $\Gamma_1$ be a normal subgroup of finite index, let $S_1\ni1$ be a finite symmetric generating set of $\Gamma_1$ with $|S_1|\ge2$, and suppose that every element of $S_1$ is a product of at most $L$ elements of $S$, where $L\ge1$. Let $N$ be a normal subgroup of finite index in $\Gamma$, and let $\pi$ be the projection of $\Gamma_1$ onto $\Gamma_1N/N\cong\Gamma_1/(\Gamma_1\cap N)$. If $\|T_\pi\|_0\le1-\kappa_1$ with $0<\kappa_1\le1$, then
+\[
+\eps_S(\Gamma/N)\ge\min\Bigl(\frac{\kappa_1^{1/2}}L,\ \frac1{[\Gamma:\Gamma_1]}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that $Q=\Gamma/N$ is not trivial. The group $Q_1=\Gamma_1N/N$ is normal in $Q$, and its index is at most $[\Gamma:\Gamma_1]$. Let $f\in\ell^2_0(Q)$ and $\delta=\max_{s\in S}\|sf-f\|$. Let $f_0(x)$ be the mean value of $f$ over the coset $Q_1x=xQ_1$, and let $f_1=f-f_0$. The map $f\mapsto f_0$ is an orthogonal projection. It commutes with the left translations by elements of $Q$, because $Q_1$ is normal. So $\|sf_i-f_i\|\le\delta$ for all $s\in S$ and $i=0,1$.
+
+For $s\in S_1$ we get $\|sf_1-f_1\|\le L\delta$ by the triangle inequality. We identify each coset $Q_1x$ with $Q_1$ by $y\mapsto yx$. Then $f_1$ has sum zero on each coset, and $S_1$ acts by left translations of $Q_1$. So Lemma~\ref{lem:gap}(b), applied on each coset, gives $2\kappa_1\|f_1\|^2\le L^2\delta^2$.
+
+The function $f_0$ can be viewed as a function with sum zero on the group $F=Q/Q_1$. Let $m'=|F|\le[\Gamma:\Gamma_1]$. If $m'=1$, then $f_0=0$. If $m'>1$, then $\sum_{g\in F}gf_0=0$, hence $\sum_{g\in F}\|gf_0-f_0\|^2=2m'\|f_0\|^2$, and there is $g\in F$ with $\|gf_0-f_0\|\ge\sqrt2\,\|f_0\|$. This $g$ is a product of at most $m'-1$ images of elements of $S$. So $\sqrt2\,\|f_0\|\le[\Gamma:\Gamma_1]\,\delta$.
+
+Together we obtain $\|f\|^2=\|f_0\|^2+\|f_1\|^2\le\frac12\delta^2\bigl([\Gamma:\Gamma_1]^2+L^2/\kappa_1\bigr)\le\delta^2\max\bigl([\Gamma:\Gamma_1]^2,L^2/\kappa_1\bigr)$.
+\end{proof}
+
+\subsection{Existence of specializations}\label{subsec:special}
+
+\begin{lemma}\label{lem:special}
+Let $A\subset\C$ be a finitely generated ring and $0\ne b\in A$. There are a number field $K$ and a ring homomorphism $\sigma:A\to K$ with $\sigma(b)\ne0$. There is $c_b>0$ such that for all large $P$ at least $c_bP/\log P$ primes $p\le P$ admit a ring homomorphism $\vphi:A\to\Fp$ with $\vphi(b)\ne0$.
+\end{lemma}
+
+\begin{proof}
+The ring $A[1/b]\otimes\Q$ is a non-zero finitely generated $\Q$-algebra. By the Nullstellensatz its quotient by a maximal ideal is a number field $K$. This gives a homomorphism $\sigma:A[1/b]\to K$, and $\sigma(b)\ne0$ because $b$ is a unit in $A[1/b]$. Since $A[1/b]$ is finitely generated, its image lies in $\cO_K[1/M']$ for some integer $M'\ge1$. Let $p$ be a prime that does not divide $M'$ and splits completely in $K$, and let $\fp$ be a prime of $K$ above $p$. Then $\cO_K/\fp=\Fp$, and we can compose $\sigma$ with the reduction modulo $\fp$. The image of the unit $b$ is again not zero. By Chebotarev's theorem these primes have positive density.
+\end{proof}
+
+\section{Subgroups of \texorpdfstring{$\SL(2,\C)$}{SL(2,C)}}\label{sec:sl2}
+
+We write $u(t)=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)$ and $v(t)=\left(\begin{smallmatrix}1&0\\t&1\end{smallmatrix}\right)$. The second derived group of a group $H$ is denoted by $H''$. The following lemma is a weak form of Dickson's list of the subgroups of $\SL(2,\Fp)$; compare \cite[Proposition~3]{BG08a}, where it is used in a similar way. We give a short proof.
+
+\begin{lemma}\label{lem:dickson}
+Let $p$ be a prime and let $H$ be a proper subgroup of $\SL(2,\Fp)$. Then $|H|\le120$ or $H''=\{1\}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Suppose first that $p$ divides $|H|$.} The order of $\SL(2,\Fp)$ is $p(p^2-1)$, so the Sylow $p$-subgroups of $H$ have order $p$. Each of them is generated by a unipotent matrix and fixes the points of exactly one line in $\Fp^2$. If there is only one Sylow $p$-subgroup, then it is normal in $H$, and $H$ preserves this line. So $H$ is conjugate to a group of upper triangular matrices, and $H''=\{1\}$. If there are two different Sylow $p$-subgroups, then their lines are different, because the elements of $\SL(2,\Fp)$ that fix all points of a given line form a group of order $p$. After a conjugation in $\GL(2,\Fp)$ the two lines are the coordinate axes. Then $H$ contains all $u(t)$ and all $v(t)$ with $t\in\Fp$, and $H=\SL(2,\Fp)$, which is excluded.
+
+\emph{Suppose now that $p$ does not divide $|H|$.} Let $\bar H$ be the image of $H$ in $\PGL(2,\Fpb)$ and $h=|\bar H|$. Then $|H|\le2h$. If $h=1$, then $H$ is abelian. Let $h\ge2$. Every element of $H$ is diagonalizable over $\Fpb$, so every non-trivial element of $\bar H$ has exactly two fixed points on the projective line over $\Fpb$. Consider the orbits of $\bar H$ on the set of points with non-trivial stabilizer, and let $e_1\le e_2\le\cdots$ be the orders of the stabilizers in these orbits. Counting the pairs of a non-trivial element and a fixed point we get $2(h-1)=\sum_i\frac h{e_i}(e_i-1)$, that is,
+\[
+2-\frac2h=\sum_i\Bigl(1-\frac1{e_i}\Bigr),\qquad 2\le e_i\le h .
+\]
+The left side is in $[1,2)$, and every term on the right is in $[\frac12,1)$. So there are two or three orbits.
+
+If there are two orbits, then $\frac1{e_1}+\frac1{e_2}=\frac2h$ and hence $e_1=e_2=h$. So $H$ preserves a line in $\Fpb^2$, and after a conjugation it consists of upper triangular matrices. The map from $H$ to the diagonal entries is injective, because its kernel is a group of unipotent matrices and $p$ does not divide $|H|$. So $H$ is abelian.
+
+If there are three orbits, then $\frac1{e_1}+\frac1{e_2}+\frac1{e_3}=1+\frac2h>1$. This forces $e_1=2$ and $e_2\in\{2,3\}$. If $e_2=2$, then $e_3=h/2$. So the stabilizer of some point has index $2$ in $\bar H$, and its preimage is a subgroup of index $2$ in $H$ that preserves a line. By the argument for two orbits it is abelian, and $H''=\{1\}$. If $e_2=3$, then $\frac1{e_3}=\frac16+\frac2h$, so $e_3$ is $3$, $4$ or $5$ and $h$ is $12$, $24$ or $60$. Hence $|H|\le120$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sl2}]
+Let $S$ be a finite symmetric generating set of $\Gamma$, let $S_1=S\cup\{1\}$ and $k=|S_1|$. Let $A\subset\C$ be the ring generated by the entries of the elements of $S$. Then $\Gamma\subset\SL(2,A)$, and every ring homomorphism $\vphi:A\to\Fp$ induces a homomorphism $\rho_\vphi:\Gamma\to\SL(2,\Fp)$.
+
+\emph{Step 1: full image.} Since $\Gamma$ is not virtually solvable, it is infinite and $\Gamma''\ne\{1\}$. Choose $1\ne g_0\in\Gamma''$ and $121$ different elements $x_1,\dots,x_{121}$ of $\Gamma$. Let $a_0\in A$ be the product of a non-zero entry of $g_0-1$ and of one non-zero entry of each of the matrices $x_i-x_{i'}$, $i<i'$. Then $a_0\ne0$, because $A$ is a domain. \emph{If $\vphi(a_0)\ne0$, then $\rho_\vphi(\Gamma)=\SL(2,\Fp)$.} Indeed, $\rho_\vphi(\Gamma)$ has at least $121$ elements, and its second derived group contains $\rho_\vphi(g_0)\ne1$. So it is not a proper subgroup by Lemma~\ref{lem:dickson}.
+
+\emph{Step 2: a uniform gap.} We fix $c\in(0,1]$ with $\eps(c)\le\frac12$ in the theorem of Breuillard and Gamburd (Section~\ref{subsec:brg}). Let $\cB$ be the set of all primes $p$ for which some Cayley graph of $\SL(2,\Fp)$ fails to be a $c$-expander. Then $\cB$ has at most $P^{1/2}$ elements below $P$, for every $P>1$. Let $p\notin\cB$, let $H=\SL(2,\Fp)$ with $|H|\ge4(1+c)/c$, and let $\rho:\Gamma\to H$ be a surjective homomorphism. We claim that
+\[
+|\rho(S_1)X\setminus X|\ge\frac c2|X|\qquad\text{for all }X\subset H\text{ with }0<|X|\le|H|/2 .
+\]
+If $|X|<|H|/2$, this holds even with $c$ in place of $\frac c2$, by the definition of $\cB$, because $\rho(S_1)$ is a symmetric generating set of $H$ and the element $1$ in it has no influence on $\partial X$. If $|X|=|H|/2$, we remove one point $x$ from $X$ and apply this to $X'=X\setminus\{x\}$. We obtain
+\[
+|\rho(S_1)X\setminus X|\ge|\rho(S_1)X'\setminus X'|-1\ge c(|X|-1)-1\ge\frac c2|X| ,
+\]
+because $|X|\ge2(1+c)/c$. This proves the claim. By Lemma~\ref{lem:gap}(a) with $h=c/2$ we have
+\begin{equation}\label{eq:sl2gap}
+\|T_\rho\|_0\le1-\kappa,\qquad\kappa=\min\Bigl(\frac{c^2}{8k^2},\frac2k\Bigr)\in(0,1] .
+\end{equation}
+The number $\kappa$ depends on $c$ and $k$ only, and not on $p$ or $\rho$.
+
+\emph{Step 3: dimensions of representations (Frobenius).} Let $p\ge5$. We show that every non-trivial complex representation $\omega$ of $\SL(2,\Fp)$ has dimension at least $\frac{p-1}2$. The conjugates of $u=u(1)$ generate $\SL(2,\Fp)$, so $\omega(u)\ne1$, and $\omega(u)$ has an eigenvalue $\zeta\ne1$ with $\zeta^p=1$. For $a\in\Fp^*$ the matrix $\diag(a,a^{-1})$ conjugates $u$ into $u^{a^2}$. So $\zeta^{a^2}$ is an eigenvalue of $\omega(u)$ for each of the $\frac{p-1}2$ non-zero squares $a^2$ in $\Fp$. We put $d(p)=\frac{p-1}2$. For $p\ge7$ we have $p\le d(p)^2$ and hence $|\SL(2,\Fp)|\le p^3\le d(p)^6$.
+
+\emph{Step 4: choice of the primes.} The group $\Gamma$ is infinite and countable. Let $\Gamma\setminus\{1\}=\{g_1,g_2,\dots\}$, and let $b_j\in A$ be a non-zero entry of $g_j-1$. We choose primes $p_j$ and homomorphisms $\vphi_j:A\to\mathbb F_{p_j}$, one after the other, with the following properties:
+\begin{gather*}
+p_j\notin\cB,\qquad p_j\ge7,\qquad p_j>p_{j-1},\qquad|\SL(2,\mathbb F_{p_j})|\ge4(1+c)/c,\\
+d(p_j)\ge4\Bigl(\prod_{i<j}|\SL(2,\mathbb F_{p_i})|\Bigr)^2,\qquad\vphi_j(a_0b_j)\ne0 .
+\end{gather*}
+This is possible. By Lemma~\ref{lem:special} at least $c'P/\log P$ primes $p\le P$ admit $\vphi:A\to\Fp$ with $\vphi(a_0b_j)\ne0$, for some $c'>0$ and all large $P$. At most $P^{1/2}$ primes below $P$ are in $\cB$, and the other conditions exclude only finitely many primes.
+
+\emph{Step 5: conclusion.} Let $\rho_j=\rho_{\vphi_j}$ and $N_j=\ker\rho_1\cap\dots\cap\ker\rho_j$. The $N_j$ are normal subgroups of finite index, and they are nested. We have $g_j\notin N_j$, because $\vphi_j(b_j)\ne0$. So $\bigcap_jN_j=\{1\}$. We apply Lemma~\ref{lem:sparse} with $\Delta=\Gamma$, $\pi_j=\rho_j$, $H_j=\SL(2,\mathbb F_{p_j})$, $d_j=d(p_j)$ and $B=6$. Condition (i) is \eqref{eq:sl2gap}, condition (ii) is Step~3, and condition (iii) was imposed in Step~4. We conclude that $\Gamma/N_j\cong H_1\times\dots\times H_j$, and that the averaging operator of $S_1$ has norm at most $e^{-\kappa/24}$ on $\ell^2_0(\Gamma/N_j)$ for every $j$. By Lemma~\ref{lem:gap}(b), for every $f\in\ell^2_0(\Gamma/N_j)$ some $s\in S_1$ satisfies $\|sf-f\|^2\ge2(1-e^{-\kappa/24})\|f\|^2$, and for $f\ne0$ this $s$ is in $S$. So $\eps_S(\Gamma/N_j)^2\ge2(1-e^{-\kappa/24})$ for all $j$, and Lemma~\ref{lem:gap}(c) gives \eqref{eq:tau} with the constant $1-e^{-\kappa/24}$.
+\end{proof}
+
+\begin{remark}\label{rem:pairs}
+The weaker Theorem~1.1 of \cite{BrG10}, on pairs of generators, is enough. By the Tits alternative $\Gamma$ contains two elements $a$, $b$ that generate a non-abelian free group. If Step~1 is carried out for this group instead of $\Gamma$, then the images of $a$ and $b$ generate $\SL(2,\Fp)$. A gap for the set $\{a^{\pm1},b^{\pm1}\}$ implies a gap for $S_1$, with a loss that depends only on $k$ and on the length of $a$ and $b$ as words in $S$.
+\end{remark}
+
+\begin{remark}\label{rem:n2}
+The case $n=2$ of Theorem~\ref{thm:main} follows from the same proof. Let $\Gamma\subset\GL(2,\C)$ be infinite with semisimple Zariski closure. Then the identity component of the closure is $\SL(2,\C)$, and $\Gamma_1=\Gamma\cap\SL(2,\C)$ is a normal subgroup of finite index that is not virtually solvable. We carry out Steps 1--4 for $\Gamma_1$, with a ring $A$ such that $\Gamma\subset\GL(2,A)$, but we let $g_j$ run through $\Gamma\setminus\{1\}$, and we take for $N_j$ the intersection of the kernels of the first $j$ reductions $\Gamma\to\GL(2,\mathbb F_{p_i})$. Then Lemma~\ref{lem:sparse} for $\Gamma_1$ and Lemma~\ref{lem:finindex} give the claim.
+\end{remark}
+
+\section{A split model over \texorpdfstring{$\Z$}{Z}}\label{sec:model}
+
+\subsection{Set-up}\label{subsec:setup}
+In this section $\cG\ne\{1\}$ is a split semisimple group scheme over $\Z$. All its fibres are connected semisimple groups of the same dimension $d$. By Section~\ref{subsec:schemes} it is a closed subgroup scheme of some $\GL_{m-1,\Z}$, and hence, by $x\mapsto\diag(x,\det(x)^{-1})$, of $\SL_{m,\Z}$. We fix such an embedding $\cG\subset\SL_{m,\Z}\subset\Mat_{m,\Z}$ and finitely many polynomials $E_i\in\Z[X_{11},\dots,X_{mm}]$ of positive degree that define $\cG$ in the affine space $\Mat_{m,\Z}$. Let $\bG=\cG_\Q$ and $\cG_p=\cG\otimes\Fp$. Their Lie algebras $\g\subset\Mat_m(\Q)$ and $\g_p\subset\Mat_m(\Fp)$ have dimension $d$.
+
+\emph{Flatness.} If a polynomial $F\in\Z[1/M][X_{11},\dots,X_{mm}]$ vanishes on $\bG$, then it vanishes on $\cG_p$ for all primes $p$ that do not divide $M$. Indeed, the coordinate ring $\cO(\cG)$ is flat over $\Z$, hence torsion free, and so $F$ is zero in $\cO(\cG)[1/M]$. The same argument works for functions on $\SL_{2,\Z}$ and on $\SL_{2,\Z}\times\SL_{2,\Z}$, and with $\Z$ replaced by the ring of integers of a number field.
+
+\emph{The integer $M$ and ``large $p$''.} In the following, $M$ is a positive integer that is divisible by $m!$. We shall enlarge $M$ finitely many times. ``For large $p$'' means: for all primes $p>p_0$, with a constant $p_0$. In particular $p$ does not divide $M$, and so $p>m$. In this section $M$ and $p_0$ depend only on $\cG\subset\SL_{m,\Z}$ and on auxiliary choices made over $\Q$. They do not depend on subgroups of $\cG(\Fp)$.
+
+\subsection{Homomorphisms from \texorpdfstring{$\SL_2$}{SL2}}\label{subsec:sl2sub}
+Let $\g=\mathfrak t\oplus\bigoplus_{\alpha\in\Phi}\g_\alpha$ be the root space decomposition over $\Q$ for a split maximal torus of $\bG$. For $\alpha\in\Phi$ we choose $e_\alpha\in\g_\alpha$ and $f_\alpha\in\g_{-\alpha}$ such that $h_\alpha=[e_\alpha,f_\alpha]\in\mathfrak t$ satisfies $[h_\alpha,e_\alpha]=2e_\alpha$ and $[h_\alpha,f_\alpha]=-2f_\alpha$. This defines a representation of $\mathfrak{sl}_2$ on $\Q^m$. It integrates to a homomorphism $\eta_\alpha:\SL_2\to\SL_m$ of algebraic groups over $\Q$ with
+\begin{equation}\label{eq:eta}
+\eta_\alpha(u(t))=\exp(te_\alpha),\qquad\eta_\alpha(v(t))=\exp(tf_\alpha),
+\end{equation}
+where $e_\alpha$ and $f_\alpha$ are nilpotent. The image of $\eta_\alpha$ is connected and its Lie algebra is contained in $\g$; so it lies in $\bG$. The elements $h_\alpha$ span $\mathfrak t$, because $\g$ is semisimple. So the elements $e_\alpha$ and $h_\alpha$, $\alpha\in\Phi$, span $\g$. The subgroup of $\bG$ that is generated by all $\eta_\alpha(\SL_2)$ is closed and connected with Lie algebra $\g$, so it is $\bG$.
+
+We enlarge $M$ such that the polynomials that define the $\eta_\alpha$ have coefficients in $\Z[1/M]$. Then $e_\alpha,f_\alpha,h_\alpha\in\Mat_m(\Z[1/M])$. We also require that some $d\times d$ minor of the matrix of coordinates of the vectors $e_\alpha$, $h_\alpha$ is a unit in $\Z[1/M]$. Let
+\[
+\Lambda=\bigl\langle\,\eta_\alpha(u(1)),\ \eta_\alpha(v(1)):\ \alpha\in\Phi\,\bigr\rangle\subset\cG(\Z[1/M]).
+\]
+\emph{$\Lambda$ is finitely generated and Zariski dense in $\bG$}, because the closure of $\{\exp(je_\alpha):j\in\Z\}$ contains $\exp(te_\alpha)$ for all $t$, and similarly for $f_\alpha$. If $p$ does not divide $M$, then by flatness $\eta_\alpha$ reduces to a homomorphism $\eta_{\alpha,p}:\SL_2\to\cG_p$ over $\Fp$, for which \eqref{eq:eta} holds with the reductions $\bar e_\alpha$ and $\bar f_\alpha$. So $\bar e_\alpha$, $\bar f_\alpha$ and $\bar h_\alpha=[\bar e_\alpha,\bar f_\alpha]$ lie in $\g_p$, and by the choice of the minor
+\begin{equation}\label{eq:span}
+\text{the elements }\bar e_\alpha,\ \bar h_\alpha\ (\alpha\in\Phi)\text{ span }\g_p .
+\end{equation}
+Since $\SL(2,\Fp)$ is generated by $u(1)$ and $v(1)$, the image of $\Lambda$ in $\cG(\Fp)$ is the group generated by the subgroups $\eta_{\alpha,p}(\SL(2,\Fp))$, $\alpha\in\Phi$.
+
+\subsection{The groups \texorpdfstring{$H_p$}{Hp}}\label{subsec:Hp}
+Let $H_p=\cG(\Fp)^+$ be the subgroup of $\cG(\Fp)$ that is generated by the elements of order $p$.
+
+\begin{lemma}\label{lem:facts}
+The following statements hold for large $p$.
+\begin{enumerate}
+\item[(F1)] $H_p$ is the image of $\Lambda$ in $\cG(\Fp)$. So $H_p$ is generated by the groups $\eta_{\alpha,p}(\SL(2,\Fp))$, $\alpha\in\Phi$.
+\item[(F2)] $(p-1)^d\le|\cG(\Fp)|\le(p+1)^d$ and $[\cG(\Fp):H_p]\le2^{m-1}$.
+\item[(F3)] Every non-trivial complex representation of $H_p$ has dimension at least $\frac{p-1}2$, and $|H_p|\le\bigl(\frac{p-1}2\bigr)^{2d}$.
+\item[(F4)] Let $\delta\ge1$, and let $g\in\Fpb[X_{11},\dots,X_{mm}]$ be a polynomial of degree at most $\delta$ that does not vanish identically on $\cG_p$. Then $g$ has at most $C_\delta p^{d-1}$ zeros in $\cG(\Fp)$, where $C_\delta=\delta\prod_i\deg E_i$.
+\item[(F5)] Let $\delta\ge1$. There are monomials $\xi_1,\dots,\xi_D$ of degree at most $\delta$ in the variables $X_{ij}$ whose restrictions to $\bG$ form a basis of the space of restrictions to $\bG$ of polynomials of degree at most $\delta$. If $p$ is larger than a constant that depends on $\delta$, then their restrictions to $\cG_p$ form a basis of the space of restrictions to $\cG_p$ of polynomials of degree at most $\delta$ over $\Fpb$.
+\item[(F6)] $H_p$ is a quotient of a direct product of at most $d$ finite quasi-simple groups of Lie type, each of rank at most $d$, by a central subgroup.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(F1) Let $\Lambda_p$ be the image of $\Lambda$. It is generated by unipotent elements, so $\Lambda_p^+=\Lambda_p$. Let $\widetilde\Lambda_p$ be the algebraic group that Nori associates with $\Lambda_p$ (Section~\ref{subsec:nori}). We claim that $\widetilde\Lambda_p=\cG_p$. If $x\in\cG(\Fp)$ and $x^p=1$, then $E_i(\exp(t\log x))$ is a polynomial in $t$ of degree at most $(m-1)\deg E_i$ that vanishes at $t=0,1,\dots,p-1$. So it is zero for large $p$, and the one-parameter group $t\mapsto x^t$ lies in $\cG_p$. This shows that $\widetilde\Lambda_p\subset\cG_p$. On the other hand, $\Lambda_p$ contains $\exp(\bar e_\alpha)$ and $\exp(\bar f_\alpha)$. So $\Lie\widetilde\Lambda_p$ contains $\bar e_\alpha$, $\bar f_\alpha$ and $[\bar e_\alpha,\bar f_\alpha]=\bar h_\alpha$, and by \eqref{eq:span} it is equal to $\g_p$. So $\dim\widetilde\Lambda_p=d=\dim\cG_p$. Since $\cG_p$ is connected, the claim follows. Now Theorem~B of Nori gives $\Lambda_p=\Lambda_p^+=\widetilde\Lambda_p(\Fp)^+=\cG(\Fp)^+=H_p$.
+
+(F2) The first statement is \cite[Lemma~3.5]{No87} for $\cG_p$. The second one is \cite[3.6(v)]{No87} for the group $\Lambda_p$, because $\widetilde\Lambda_p=\cG_p$.
+
+(F3) Let $\omega$ be a non-trivial representation of $H_p$. By (F1) there is $\alpha$ such that $\omega\circ\eta_{\alpha,p}$ is a non-trivial representation of $\SL(2,\Fp)$. Its dimension is at least $\frac{p-1}2$ by Step~3 in the proof of Theorem~\ref{thm:sl2}. The second statement follows from (F2), because $p+1\le(\frac{p-1}2)^2$ for $p\ge7$.
+
+(F4) First we show: \emph{if $V\subset\Fpb^s$ is closed, of dimension at most $e$ and of degree at most $\delta$, then $|V\cap\Fp^s|\le\delta p^e$.} It is enough to do this for irreducible $V$, and we use induction on $e=\dim V$. If $e=0$, then $V$ is a point. If $e\ge1$, then some coordinate $X_i$ is not constant on $V$. For each $a\in\Fp$ the set $V\cap\{X_i=a\}$ has dimension at most $e-1$, and by the Bezout inequality its degree is at most $\delta$. So it contains at most $\delta p^{e-1}$ points of $\Fp^s$, and we sum over $a$. Now let $V=\cG_p\cap\{g=0\}$. Since $\cG_p$ is irreducible over $\Fpb$ and $V\ne\cG_p$, the dimension of $V$ is at most $d-1$. By the Bezout inequality its degree is at most $\delta\prod_i\deg E_i$.
+
+(F5) The $\xi_i$ exist by linear algebra. Since $\Lambda$ is Zariski dense in $\bG$, there are $\lambda_1,\dots,\lambda_D\in\Lambda$ with $\det(\xi_i(\lambda_j))_{i,j}\ne0$. If $p$ divides neither the numerator nor the denominator of this rational number, then the $\xi_i$ are linearly independent on the image of $\Lambda$ in $\cG(\Fp)$. Every monomial $\xi$ of degree at most $\delta$ satisfies $\xi=\sum c_i\xi_i$ on $\bG$ with $c_i\in\Q$. By flatness this also holds on $\cG_p$ if $p$ does not divide the denominators of the $c_i$. So the $\xi_i$ span.
+
+(F6) First we show that $H_p$ is a Chevalley group in the sense of Steinberg \cite[p.~21]{St67}. Let $X_\alpha\in\g_\alpha$, $\alpha\in\Phi$, be the root vectors of a Chevalley basis of $\g$. Both $[X_\alpha,X_{-\alpha}]$ and $h_\alpha=[e_\alpha,f_\alpha]$ are the element $h$ of the line $[\g_\alpha,\g_{-\alpha}]$ with $\alpha(h)=2$. So $e_\alpha=c_\alpha X_\alpha$ and $f_\alpha=c_\alpha^{-1}X_{-\alpha}$ with $c_\alpha\in\Q^*$. By \cite[Corollary~1, p.~17]{St67} there is a lattice $\mathcal M$ in $\Q^m$ that is invariant under all $X_\alpha^i/i!$. (In \cite{St67} the lattice is constructed in $\C^m$ from highest weight vectors. These can be chosen in $\Q^m$, because $\g$ is split over $\Q$.) For large $p$ the lattices $\mathcal M$ and $\Z^m$ have the same localization at $p$, and all $c_\alpha$ are units at $p$. So by (F1) the group $H_p$ is generated by the elements $\exp(t\overline X_\alpha)$, where $t\in\Fp$, $\alpha\in\Phi$, and $\overline X_\alpha$ is the reduction of $X_\alpha$. This is the Chevalley group that is constructed in \cite{St67} from $\g$, $\mathcal M$ and the field $\Fp$.
+
+Let $\Phi_1,\dots,\Phi_\nu$ be the irreducible components of $\Phi$, and let $H_{p,i}$ be the group generated by the $\eta_{\alpha,p}(\SL(2,\Fp))$ with $\alpha\in\Phi_i$. If $\alpha$ and $\beta$ are in different components, then $e_\alpha$ and $f_\alpha$ commute with $e_\beta$ and $f_\beta$, and this remains true modulo $p$. So the groups $H_{p,i}$ commute with each other, and by (F1) the multiplication map $H_{p,1}\times\dots\times H_{p,\nu}\to H_p$ is a surjective homomorphism. Its kernel is central: if $x_1\cdots x_\nu=1$ with $x_i\in H_{p,i}$, then $x_i^{-1}$ is the product of the other factors, so it commutes with $H_{p,i}$. The group $H_{p,i}$ is perfect, because $\SL(2,\Fp)$ is perfect for $p\ge5$. It is the Chevalley group for the simple Lie algebra that is spanned by the $e_\alpha$ and $h_\alpha$ with $\alpha\in\Phi_i$. So its quotient by the centre is the adjoint Chevalley group of the same type, and this is a simple group \cite[Corollary~5, pp.~44--45, and Theorem~5, p.~47]{St67}. Moreover, $H_{p,i}$ is a quotient of the universal Chevalley group of the same type by a central subgroup \cite[p.~45]{St67}. So it is a quasi-simple group of Lie type in the sense of \cite[Definition~5.2]{BGGT15}. Finally, $\nu$ and the ranks of the $\Phi_i$ are at most $\dim\mathfrak t\le d$.
+\end{proof}
+
+By extension of scalars, the $\xi_i$ in (F5) also give a basis of the space of restrictions to $\cG_K$ of polynomials of degree at most $\delta$ over $K$, for every field $K$ of characteristic~$0$.
+
+\subsection{Subgroups that do not contain \texorpdfstring{$H_p$}{Hp}}\label{subsec:proper}
+The next lemma says that every such subgroup satisfies a non-trivial equation of bounded degree. For $\cG=\SL_d$ this was observed by Bourgain and Gamburd as a consequence of Nori's work \cite[p.~1058]{BG09}.
+
+\begin{lemma}\label{lem:proper}
+There is a number $\delta_0$, depending only on $\cG\subset\SL_{m,\Z}$, such that the following holds for large $p$. If $H$ is a subgroup of $\cG(\Fp)$ that does not contain $H_p$, then there is a polynomial $g\in\Fpb[X_{11},\dots,X_{mm}]$ of degree at most $\delta_0$ that vanishes on $H$ and does not vanish identically on $\cG_p$.
+\end{lemma}
+
+\begin{proof}
+\emph{Preparation: the adjoint representation.} Let $\g=\g_1\oplus\dots\oplus\g_\nu$ be the decomposition into simple ideals. Since $\bG$ is split, the ideals $\g_i\otimes\Qb$ are also simple, and $\g_i$ is spanned by the $e_\alpha$ and $h_\alpha$ with $\alpha$ in one irreducible component of $\Phi$. Let $\g_i(\Z[1/M])=\g_i\cap\Mat_m(\Z[1/M])$. This is a direct summand of the $\Z[1/M]$-module $\Mat_m(\Z[1/M])$, because the quotient is torsion free. Let $\g_{i,p}\subset\Mat_m(\Fp)$ be its reduction; its dimension is $\dim\g_i$. By \eqref{eq:span}, $\g_p$ is contained in the sum of the $\g_{i,p}$. Comparing dimensions we get
+\begin{equation}\label{eq:gp}
+\g_p=\g_{1,p}\oplus\dots\oplus\g_{\nu,p},\qquad[\g_{i,p},\g_{i',p}]=0\ \text{ for }i\ne i' .
+\end{equation}
+Conjugation by elements of $\bG$ preserves every $\g_i$. By flatness, conjugation by elements of $\cG_p$ preserves every $\g_{i,p}$. We denote both representations by $\Ad_i$. Since $xyx^{-1}=x\,y\adj(x)$ for $x\in\SL_m$, the entries of $\Ad_i(x)$ with respect to a basis of $\g_i(\Z[1/M])$ are polynomials of degree at most $m$ in the entries of $x$, with coefficients in $\Z[1/M]$.
+
+(A) \emph{For large $p$ the $\Fp$-linear span of the elements $(\Ad_1(x),\dots,\Ad_\nu(x))$, $x\in H_p$, is $\bigoplus_i\End(\g_{i,p})$.} To see this, note that the $\bG$-modules $\g_i\otimes\Qb$ are irreducible. They are pairwise non-isomorphic, because $\g_{i'}$ acts by zero on $\g_i$ for $i'\ne i$, but not on $\g_{i'}$ itself. The same holds for the group $\Lambda$, which is Zariski dense. By Burnside's theorem the elements $(\Ad_i(x))_i$, $x\in\Lambda$, span $\bigoplus_i\End(\g_i)$ over $\Q$. We choose elements of $\Lambda$ for which they form a basis, and enlarge $M$ such that the determinant of their coordinates in $\bigoplus_i\End(\g_i(\Z[1/M]))$ is a unit in $\Z[1/M]$. Now we reduce modulo $p$ and use (F1).
+
+As a consequence, \emph{every $H_p$-invariant subspace $W$ of $\g_p$ is of the form $\bigoplus_{i\in I}\g_{i,p}$.} Indeed, by (A) the space $W$ is invariant under the projections to the $\g_{i,p}$, so $W=\bigoplus_i(W\cap\g_{i,p})$, and $W\cap\g_{i,p}$ is invariant under $\End(\g_{i,p})$.
+
+(B) Let $J$ be the maximum of Nori's constants $d(n')$ for $1\le n'\le m^2$ (Section~\ref{subsec:nori}, Theorem~C), and let $q_0=J!$ and $\delta_0=mq_0$. \emph{For each $i$ there are $x_i,y_i\in\Lambda$ such that $\Ad_i(\bar x_i)^{q_0}$ and $\Ad_i(\bar y_i)^{q_0}$ do not commute for large $p$}, where the bar denotes the reduction modulo $p$. Take a root $\alpha$ with $e_\alpha\in\g_i$, and let $x_i=\eta_\alpha(u(1))$ and $y_i=\eta_\alpha(v(1))$. Over $\Q$ we have $\Ad_i(x_i)^{q_0}=\exp(q_0\ad e_\alpha)$ and $\Ad_i(y_i)^{q_0}=\exp(q_0\ad f_\alpha)$ on $\g_i$. If these unipotent elements commuted, then their logarithms would commute, because they are polynomials in these elements. Then $\ad h_\alpha=[\ad e_\alpha,\ad f_\alpha]$ would vanish on $\g_i$. But $[h_\alpha,e_\alpha]=2e_\alpha\ne0$. So some entry of the matrix $\Ad_i(x_i)^{q_0}\Ad_i(y_i)^{q_0}-\Ad_i(y_i)^{q_0}\Ad_i(x_i)^{q_0}$ is a non-zero element of $\Z[1/M]$. We enlarge $M$ such that it is a unit.
+
+\emph{The proof.} Let $p$ be large, and let $H$ be a subgroup of $\cG(\Fp)$ that does not contain $H_p$. Let $W\subset\Mat_m(\Fp)$ be the linear span of all $\log x$ with $x\in H$ and $x^p=1$. By Theorem~B of Nori, $W=\Lie\widetilde H$ and $H^+=\widetilde H(\Fp)^+$. As in the proof of (F1) we have $\widetilde H\subset\cG_p$, so $W\subset\g_p$. There are three cases.
+
+\emph{Case 1: $W=\g_p$.} Then $\dim\widetilde H=d$, so $\widetilde H=\cG_p$ and $H\supset H^+=\cG(\Fp)^+=H_p$. This is excluded.
+
+\emph{Case 2: $W\otimes\Fpb$ is not invariant under conjugation by $\cG_p(\Fpb)$.} Then there are $w\in W$ and $x_0\in\cG_p(\Fpb)$ with $x_0wx_0^{-1}\notin W\otimes\Fpb$. Let $\ell$ be a linear form on $\Mat_m(\Fpb)$ that vanishes on $W$, but not at $x_0wx_0^{-1}$. The polynomial $g(x)=\ell(x\,w\adj(x))$ has degree at most $m\le\delta_0$, and $g(x_0)\ne0$. For $x\in H$ we have $xWx^{-1}=W$, because conjugation by $x$ permutes the elements $y\in H$ with $y^p=1$ and commutes with the logarithm. So $g$ vanishes on $H$.
+
+\emph{Case 3: $W\ne\g_p$, and $W\otimes\Fpb$ is invariant under conjugation by $\cG_p(\Fpb)$.} The case $W=0$ is included here. By the consequence of (A) we have $W=\bigoplus_{i\in I}\g_{i,p}$, and there is an index $i_0\notin I$. If $x\in H$ and $x^p=1$, then $\log x\in W$ commutes with all elements of $\g_{i_0,p}$ by \eqref{eq:gp}. So $x=\exp(\log x)$ commutes with them as well, and $\Ad_{i_0}(x)=1$. It follows that $p$ does not divide the order of $\Ad_{i_0}(H)$. Otherwise there would be $y\in H$ such that $\Ad_{i_0}(y)$ has order $p$. Replacing $y$ by a power with an exponent prime to $p$, we may assume that the order of $y$ is a power of $p$. Then $y$ is unipotent, so $y^p=1$ and $\Ad_{i_0}(y)=1$, a contradiction.
+
+Now we apply Theorem~C of Nori to the group $\Ad_{i_0}(H)\subset\GL(\g_{i_0,p})$; here $\dim\g_{i_0,p}\le m^2\le p$. It contains no non-trivial unipotent elements, so it has a commutative normal subgroup of index at most $J$. This index divides $q_0$. So the elements $\Ad_{i_0}(x)^{q_0}$, $x\in H$, lie in this commutative subgroup, and the matrix-valued polynomial
+\[
+C(x,y)=\Ad_{i_0}(x)^{q_0}\Ad_{i_0}(y)^{q_0}-\Ad_{i_0}(y)^{q_0}\Ad_{i_0}(x)^{q_0}
+\]
+vanishes on $H\times H$. By (B) and (F1) there are $\bar x,\bar y\in H_p$ with $C(\bar x,\bar y)\ne0$. Let $F(x,y)$ be an entry of $C(x,y)$ with $F(\bar x,\bar y)\ne0$. Its degree is at most $mq_0=\delta_0$ in $x$ and at most $\delta_0$ in $y$. If there is $h_0\in H$ such that $F(\,\cdot\,,h_0)$ does not vanish identically on $\cG_p$, we take $g=F(\,\cdot\,,h_0)$. Otherwise $F(\bar x,h)=0$ for all $h\in H$, and we take $g=F(\bar x,\,\cdot\,)$. This polynomial vanishes on $H$, and $g(\bar y)\ne0$.
+\end{proof}
+
+From now on $\delta_0$ is the number in Lemma~\ref{lem:proper}, and $\xi_1,\dots,\xi_D$ are the monomials in (F5) for $\delta=\delta_0$. By (F5), for large $p$ every polynomial $g$ as in Lemma~\ref{lem:proper} is equal to $\sum_iz_i\xi_i$ on $\cG_p$ with some $0\ne(z_1,\dots,z_D)\in\Fpb^D$.
+
+\section{Reduction to a uniform gap}\label{sec:reduction}
+
+\subsection{The coefficient ring and two reductions}\label{subsec:ring}
+From here to the end of Section~\ref{sec:most}, $\Gamma$ is an infinite, finitely generated subgroup of $\GL(n,\C)$ with a finite symmetric generating set $S$ and with semisimple Zariski closure $G$. Let $G^0\ne\{1\}$ be the identity component of $G$, and let $\Gamma_0=\Gamma\cap G^0$. This is a normal subgroup of $\Gamma$ of finite index, because $\Gamma/\Gamma_0$ embeds in $G/G^0$. So $\Gamma_0$ is finitely generated. Its Zariski closure is a closed subgroup of finite index in $G$, and is therefore equal to $G^0$.
+
+Let $\cG$ be the split semisimple group scheme over $\Z$ with the root datum of $G^0$ (Section~\ref{subsec:schemes}). We use the notation of Section~\ref{sec:model} for it. There is an isomorphism $\psi:G^0\to\cG_\C$ of algebraic groups over $\C$. Since $G^0$ is perfect, it is contained in $\SL_n(\C)$ and hence closed in $\Mat_n(\C)$. Likewise $\cG_\C$ is closed in $\Mat_m(\C)$. So there are polynomials $F_{kl}$ and $F'_{ij}$ with complex coefficients such that $\psi(x)_{kl}=F_{kl}(x)$ for $x\in G^0$ and $\psi^{-1}(y)_{ij}=F'_{ij}(y)$ for $y\in\cG_\C$.
+
+Let $A_0$ be the subring of $\C$ that is generated by the entries of the elements of $S$ and by the coefficients of all $F_{kl}$ and $F'_{ij}$. By Noether normalization, applied to the finitely generated $\Q$-algebra $A_0\otimes\Q$, there are elements $t_1,\dots,t_r\in A_0$ that are algebraically independent over $\Q$ such that $A_0\otimes\Q$ is integral over $\Q[t_1,\dots,t_r]$. Each of finitely many generators of the ring $A_0$ is a zero of a monic polynomial with coefficients in $\Q[t_1,\dots,t_r]$. So, after enlarging $M$ once more, the ring $A=A_0[1/M]$ is a finitely generated module over the polynomial ring $R$:
+\begin{equation}\label{eq:noether}
+A=R\omega_1+\dots+R\omega_w,\qquad\omega_1=1,\qquad R=\Z[1/M][t_1,\dots,t_r].
+\end{equation}
+Here $r\ge0$ is the transcendence degree of $\Frac(A)$ over $\Q$. From now on $M$ is fixed. The constant $p_0$ in the phrase ``for large $p$'' may now also depend on $\Gamma$ and on finitely many choices made for $\Gamma$. It never depends on a homomorphism $\vphi:A\to\Fp$.
+
+We have $\Gamma\subset\GL(n,A)$ and $\psi(\Gamma_0)\subset\cG(A)\subset\SL(m,A)$. If there is a ring homomorphism $\vphi:A\to\Fp$, then $p$ does not divide $M$. It induces two homomorphisms,
+\[
+\theta_\vphi:\Gamma\to\GL(n,\Fp),\quad\gamma\mapsto\vphi(\gamma),\qquad\text{and}\qquad\rho_\vphi:\Gamma_0\to\cG(\Fp),\quad\gamma\mapsto\vphi(\psi(\gamma)),
+\]
+where $\vphi$ is applied to the matrix entries. They are related by
+\begin{equation}\label{eq:kernels}
+\ker\rho_\vphi=\Gamma_0\cap\ker\theta_\vphi .
+\end{equation}
+Indeed, let $F^\vphi$ be the matrix of the polynomials $F_{kl}$ with $\vphi$ applied to the coefficients. If $\gamma\in\Gamma_0$ and $\theta_\vphi(\gamma)=1$, then $\rho_\vphi(\gamma)=F^\vphi(\theta_\vphi(\gamma))=F^\vphi(1)=\vphi(F(1))=\vphi(\psi(1))=1$. The other inclusion follows in the same way with the $F'_{ij}$. We use $\theta_\vphi$ because its kernel is a normal subgroup of the whole group $\Gamma$, while $\psi$ is defined on $G^0$ only.
+
+\emph{The subgroup $\Gamma_1$.} Since $\Gamma_0$ is finitely generated, it has only finitely many subgroups of index at most $2^{m-1}$. Let $\Gamma_1$ be their intersection. It is a characteristic subgroup of $\Gamma_0$ of finite index. So it is a finitely generated normal subgroup of $\Gamma$ of finite index, and it is Zariski dense in $G^0$, because $G^0$ is connected. \emph{For large $p$ and every $\vphi:A\to\Fp$ we have $\rho_\vphi(\Gamma_1)\subset H_p$}, because $\rho_\vphi^{-1}(H_p)$ has index at most $2^{m-1}$ in $\Gamma_0$ by (F2). For finitely generated subgroups of $\GL_n(\Q)$ with semisimple Zariski closure, the same device is in \cite[Proposition~3.7]{LM12}: there, too, the kernels are normal in $\Gamma$, and the images of a normal subgroup of finite index are controlled.
+
+We fix a finite symmetric generating set $S_1\ni1$ of $\Gamma_1$, and we put $k=|S_1|\ge2$. Let $L$ be such that every element of $S_1$ is a product of at most $L$ elements of $S$, and let $\mu$ be the uniform probability measure on $S_1$. For large $p$ and $\vphi:A\to\Fp$ let $T_\vphi$ be the averaging operator on $\ell^2(H_p)$ that belongs to $\rho_\vphi:\Gamma_1\to H_p$ and $S_1$, as in Section~\ref{subsec:averaging}.
+
+\begin{lemma}[full image]\label{lem:full}
+There are $\gamma_1,\dots,\gamma_D\in\Gamma_1$ such that $a_1=\det\bigl(\xi_i(\psi(\gamma_j))\bigr)_{i,j}\in A$ is not zero. For large $p$ and every $\vphi:A\to\Fp$ with $\vphi(a_1)\ne0$ we have $\rho_\vphi(\Gamma_1)=H_p$.
+\end{lemma}
+
+\begin{proof}
+The group $\psi(\Gamma_1)$ is Zariski dense in $\cG_\C$, and the $\xi_i$ are linearly independent on $\cG_\C$. This gives the elements $\gamma_j$. If $\vphi(a_1)\ne0$, then no combination $\sum_iz_i\xi_i$ with $0\ne(z_i)\in\Fpb^D$ vanishes at all points $\rho_\vphi(\gamma_1),\dots,\rho_\vphi(\gamma_D)$. So $\rho_\vphi(\Gamma_1)$ contains $H_p$ by Lemma~\ref{lem:proper} and (F5).
+\end{proof}
+
+\subsection{From a uniform gap to a nested co-final family}\label{subsec:fromgap}
+
+\begin{proposition}\label{prop:reduction}
+Suppose that there is $\kappa\in(0,1]$ with the following property.
+\begin{enumerate}
+\item[(UG)] For every $0\ne b\in A$ and every $P$ there are a prime $p>P$ and a homomorphism $\vphi:A\to\Fp$ such that $\vphi(b)\ne0$, $\rho_\vphi(\Gamma_1)=H_p$ and $\|T_\vphi\|_0\le1-\kappa$.
+\end{enumerate}
+Then $\Gamma$ has normal subgroups $N_1\supset N_2\supset\cdots$ of finite index with $\bigcap_jN_j=\{1\}$ such that $\Gamma$ has property~$\tau$ with respect to $\{N_j\}$. Moreover, there are primes $p_1<p_2<\cdots$ such that $\Gamma_1/(\Gamma_1\cap N_j)\cong H_{p_1}\times\dots\times H_{p_j}$ for all $j$.
+\end{proposition}
+
+\begin{proof}
+Let $\Gamma\setminus\{1\}=\{g_1,g_2,\dots\}$, and let $b_j\in A$ be a non-zero entry of $g_j-1$. Note that we enumerate all of $\Gamma\setminus\{1\}$, not only $\Gamma_1\setminus\{1\}$. By (UG) we can choose, one after the other, large primes $p_1<p_2<\cdots$ and homomorphisms $\vphi_j:A\to\mathbb F_{p_j}$ such that
+\[
+\vphi_j(b_j)\ne0,\qquad\rho_{\vphi_j}(\Gamma_1)=H_{p_j},\qquad\|T_{\vphi_j}\|_0\le1-\kappa,\qquad\frac{p_j-1}2\ge4\Bigl(\prod_{i<j}|H_{p_i}|\Bigr)^2 .
+\]
+Let $N_j=\ker\theta_{\vphi_1}\cap\dots\cap\ker\theta_{\vphi_j}$. The $N_j$ are normal subgroups of $\Gamma$ of finite index, and they are nested. We have $g_j\notin N_j$, so $\bigcap_jN_j=\{1\}$. By \eqref{eq:kernels}, $\Gamma_1\cap N_j$ is the kernel of the homomorphism $(\rho_{\vphi_1},\dots,\rho_{\vphi_j})$ on $\Gamma_1$. We apply Lemma~\ref{lem:sparse} with $\Delta=\Gamma_1$, $\pi_j=\rho_{\vphi_j}$, $H_j=H_{p_j}$, $d_j=\frac{p_j-1}2$ and $B=2d$; condition (ii) is (F3). So this homomorphism maps $\Gamma_1$ onto $H_{p_1}\times\dots\times H_{p_j}$, and the averaging operator of $S_1$ on $\ell^2_0(\Gamma_1/(\Gamma_1\cap N_j))$ has norm at most $1-\kappa_1$ with $\kappa_1=1-e^{-\kappa/(8d)}$, for every $j$. By Lemma~\ref{lem:finindex}, $\eps_S(\Gamma/N_j)$ is at least $\min(\kappa_1^{1/2}/L,1/[\Gamma:\Gamma_1])$ for every $j$. Lemma~\ref{lem:gap}(c) completes the proof.
+\end{proof}
+
+\section{Most specializations have a uniform gap}\label{sec:most}
+
+\begin{proposition}\label{prop:most}
+There is $\kappa\in(0,1]$ such that for all large $p$ all but at most $p^{r-1/2}$ homomorphisms $\vphi:A\to\Fp$ satisfy
+\begin{equation}\label{eq:ug}
+\rho_\vphi(\Gamma_1)=H_p\qquad\text{and}\qquad\|T_\vphi\|_0\le1-\kappa .
+\end{equation}
+Moreover, there is a set $\cP$ of primes of positive density such that $\#\Hom(A,\Fp)\ge\frac12p^r$ for all $p\in\cP$.
+\end{proposition}
+
+If $r=0$, then $p^{r-1/2}<1$, and \eqref{eq:ug} holds for all $\vphi$. If $G$ is connected and simply connected, then the first statement, for all primes that split completely in a certain number field, is due to Avni and Gelander \cite[Theorem~1.5]{AG25}, and this suffices for Theorem~\ref{thm:main}; see Section~\ref{subsec:known}.
+
+The proof uses a criterion for a spectral gap, which we state and prove first (Section~\ref{subsec:criterion}). Then there are five steps. In Step~1 we choose one specialization to a number field, and we use the criterion to prove a uniform gap for its reductions modulo prime ideals of degree one. In Step~2 we deduce that the random walk on $\Gamma_1$ has exponentially small mass on every hypersurface of degree at most $\delta_0$. In Step~3 we define good specializations, and we show that most $\vphi$ are good and that there are many $\vphi$. In Step~4 we transfer the result of Step~2 to $\cG(\Fp)$ for good $\vphi$. In Step~5 we apply the criterion again.
+
+The constants are chosen in the following order: first $\cG$, $\delta_0$ and $D$; then $M$, $A$, $r$, $w$, $\Gamma_1$, $S_1$, $k$ and $a_1$; then $\sigma$, $K$, $\kappa_0$, $c_1$ and $C_1$ (Steps 1 and 2); then $C_2$ and $c_2$ (Step 3); then $\kappa$ (Step 5). Each constant depends only on earlier ones.
+
+For $\gamma\in\Gamma_1$ let
+\[
+\xi(\gamma)=\bigl(\xi_1(\psi(\gamma)),\dots,\xi_D(\psi(\gamma))\bigr)\in A^D .
+\]
+Since the $\xi_i$ are monomials, we have $\vphi(\xi(\gamma))=(\xi_i(\rho_\vphi(\gamma)))_i$ for every $\vphi:A\to\Fp$. Let $S_1^l$ be the set of all products of $l$ elements of $S_1$. This is the support of $\mu^{*l}$. It increases with $l$ because $1\in S_1$, and $|S_1^l|\le k^l$.
+
+\subsection{A criterion for a spectral gap}\label{subsec:criterion}
+For a symmetric probability measure $\mu_0$ on $H_p$ let $T_{\mu_0}$ be the operator $f\mapsto\mu_0*f$ on $\ell^2(H_p)$, that is, $(T_{\mu_0}f)(x)=\sum_y\mu_0(y)f(y^{-1}x)$. It is self-adjoint and has norm at most $1$. Let $\|T_{\mu_0}\|_0$ be its norm on $\ell^2_0(H_p)$. For $\mu_0=(\rho_\vphi)_*\mu$ this is the operator $T_\vphi$.
+
+\begin{proposition}[criterion]\label{prop:criterion}
+Let $\eps_0\in(0,1]$ and $C_0\ge1$. There are $\kappa\in(0,1]$ and $p_0$, depending only on $\cG\subset\SL_{m,\Z}$, $\eps_0$ and $C_0$, such that the following holds for all primes $p>p_0$. Let $\mu_0$ be a symmetric probability measure on $H_p$. Suppose that there is an integer $l_0$ with $1\le l_0\le C_0\log p$ and
+\begin{equation}\label{eq:nonconc}
+\mu_0^{*2l_0}(H)\le p^{-2\eps_0}\qquad\text{for all proper subgroups $H$ of }H_p .
+\end{equation}
+Then $\|T_{\mu_0}\|_0\le1-\kappa$.
+\end{proposition}
+
+This is a case of the criterion of Bourgain and Gamburd in the form of Breuillard \cite[Proposition~3.1 and Section~4.15]{Br15}. There it is stated for the uniform measure on a symmetric generating set. We need it for the measures $(\rho_\vphi)_*\mu$, which need not be uniform on a set. So we give a complete proof.
+
+\begin{proof}
+All constants in the proof may depend on $\cG\subset\SL_{m,\Z}$, on $\eps_0$ and on $C_0$, but not on $p$, $\mu_0$ and $l_0$. We take $p$ large.
+
+\emph{No concentration on cosets.} We claim that
+\begin{equation}\label{eq:cosets}
+\mu_0^{*l}(gH)\le p^{-\eps_0}\qquad\text{for all }l\ge l_0,\ g\in H_p\text{ and all proper subgroups }H\text{ of }H_p .
+\end{equation}
+Since $\mu_0^{*l}=\mu_0^{*(l-l_0)}*\mu_0^{*l_0}$, we have $\mu_0^{*l}(gH)\le\max_y\mu_0^{*l_0}(yH)$. By symmetry, $\mu_0^{*l_0}(yH)=\mu_0^{*l_0}(Hy^{-1})$. Since $Hy^{-1}\cdot yH=H$, it follows that
+\[
+\mu_0^{*l_0}(yH)^2=\mu_0^{*l_0}(Hy^{-1})\,\mu_0^{*l_0}(yH)\le\mu_0^{*2l_0}(H)\le p^{-2\eps_0} .
+\]
+
+\emph{The constants.} Let $C_3\ge1$ be a constant that can be used for each $O(1)$ and for each implied constant in \cite[Proposition~A.1]{BGGT15}. Let $C_4\ge1$ be such that \cite[Theorem~8.1]{BGGT15} holds for all groups $H_p$ with $C=C_4$. This is possible, because by (F6) the number of the quasi-simple factors of $H_p$ and their ranks are bounded by $d$. We put
+\[
+\eps_1=\frac{\min(\eps_0,\frac14)}{2C_3(C_4+3)},\qquad\Theta=p^{\eps_1},\qquad\Theta_1=C_3\Theta^{C_3} .
+\]
+Then $\Theta_1^{C_4+3}=C_3^{C_4+3}\,p^{\min(\eps_0,1/4)/2}$, and so for large $p$
+\begin{equation}\label{eq:theta}
+\Theta_1^{C_4+3}<p^{\min(\eps_0,1/4)} .
+\end{equation}
+
+\emph{Flattening.} We claim: \emph{if $l\ge l_0$ and $\|\mu_0^{*l}\|_2^2>p^{1/4}/|H_p|$, then $\|\mu_0^{*2l}\|_2<\Theta^{-1}\|\mu_0^{*l}\|_2$.} Suppose that this is false for some $l$. Then we can apply \cite[Proposition~A.1]{BGGT15} to the symmetric probability measure $\mu_0^{*l}$ with $K=\Theta$; see Section~\ref{subsec:bggt} for the normalization. We obtain a $\Theta_1$-approximate subgroup $X$ of $H_p$ and an $x\in H_p$ with
+\begin{equation}\label{eq:bsg}
+|X|\le\Theta_1\,\|\mu_0^{*l}\|_2^{-2}\qquad\text{and}\qquad\mu_0^{*l}(x^{-1}X)=\mu_0^{*l}(Xx)\ge\Theta_1^{-1} .
+\end{equation}
+The equality holds because $\mu_0^{*l}$ and $X$ are symmetric. By \cite[Theorem~8.1]{BGGT15} and (F6) there are two cases.
+
+\emph{Case 1: $|X|\ge|H_p|/\Theta_1^{C_4}$.} Then \eqref{eq:bsg} and \eqref{eq:theta} give $\|\mu_0^{*l}\|_2^2\le\Theta_1/|X|\le\Theta_1^{C_4+1}/|H_p|<p^{1/4}/|H_p|$. This is excluded.
+
+\emph{Case 2: there are a proper subgroup $H$ of $H_p$ and $y\in H_p$ with $|X\cap yH|\ge|X|/\Theta_1^{C_4}$.} Then $X$ is contained in few left cosets of $H$. To see this, let $x_1H,\dots,x_qH$ be the different left cosets of $H$ that meet $X$, with $x_i\in X$, and let $X'=(X\cdot X)\cap H$. If $x'\in X\cap yH$, then $x'^{-1}(X\cap yH)\subset X'$. So $|X'|\ge|X|/\Theta_1^{C_4}$. The sets $x_iX'$ are contained in different cosets of $H$ and in $X\cdot X\cdot X$. Since $X\cdot X$ is covered by at most $\Theta_1$ left translates of $X$, the set $X\cdot X\cdot X$ is covered by at most $\Theta_1^2$ of them. So
+\[
+q\,\frac{|X|}{\Theta_1^{C_4}}\le\sum_{i=1}^q|x_iX'|\le|X\cdot X\cdot X|\le\Theta_1^2\,|X| ,
+\]
+and $q\le\Theta_1^{C_4+2}$. The set $x^{-1}X$ is contained in the union of the cosets $x^{-1}x_iH$. By \eqref{eq:bsg} and \eqref{eq:theta} one of them satisfies
+\[
+\mu_0^{*l}(x^{-1}x_iH)\ge\frac1{q\,\Theta_1}\ge\Theta_1^{-(C_4+3)}>p^{-\eps_0} .
+\]
+This contradicts \eqref{eq:cosets}, and the claim is proved.
+
+\emph{Iteration.} Let $j_0$ be the least integer with $j_0\ge d/\eps_1$, and let $l_2=2^{j_0}l_0$. We show that
+\begin{equation}\label{eq:flat}
+\|\mu_0^{*l_2}\|_2^2\le\frac{p^{1/4}}{|H_p|} .
+\end{equation}
+The left side does not increase if $l_2$ is replaced by a larger number, because the convolution with a probability measure does not increase the norm. So if \eqref{eq:flat} is false, then $\|\mu_0^{*l}\|_2^2>p^{1/4}/|H_p|$ for all $l=2^jl_0$ with $0\le j\le j_0$. The preceding claim, used for $0\le j<j_0$, gives
+\[
+\|\mu_0^{*l_2}\|_2^2<\Theta^{-2j_0}\,\|\mu_0^{*l_0}\|_2^2\le p^{-2\eps_1j_0}\le p^{-2d} .
+\]
+But every probability measure on $H_p$ satisfies $\|\cdot\|_2^2\ge1/|H_p|$, and $|H_p|\le(p+1)^d<p^{2d}$ by (F2). This is a contradiction.
+
+\emph{Multiplicity.} Let $\lambda$ be an eigenvalue of $T_{\mu_0}$ on $\ell^2_0(H_p)$. Its eigenspace is invariant under the right translations by $H_p$, and it contains no invariant function except $0$. So its dimension is at least $\frac{p-1}2$ by (F3). All diagonal entries of the matrix of $T_{\mu_0}^{2l_2}$ are equal to $\mu_0^{*2l_2}(1)$, and this is $\|\mu_0^{*l_2}\|_2^2$ by symmetry. With \eqref{eq:flat} we obtain
+\[
+\frac{p-1}2\,\lambda^{2l_2}\le\Tr\bigl(T_{\mu_0}^{2l_2}\bigr)=|H_p|\,\|\mu_0^{*l_2}\|_2^2\le p^{1/4} .
+\]
+So $|\lambda|^{2l_2}\le p^{-1/2}$ for large $p$. Since $l_2\le2^{j_0}C_0\log p$, we get
+\[
+|\lambda|\le\exp\Bigl(-\frac{\log p}{4l_2}\Bigr)\le1-\kappa,\qquad\kappa=1-\exp\Bigl(-\frac1{2^{j_0+2}C_0}\Bigr) .\qedhere
+\]
+\end{proof}
+
+\emph{Comparison with \cite{Br15}.} In \cite[Proposition~3.1]{Br15} there are three hypotheses on every quotient $Q$ of the finite group. We list them for $H_p$, with a fixed $\beta>0$.
+
+(i) \emph{High multiplicity:} every faithful representation of $Q$ has dimension at least $|Q|^\beta$. By (F3) all non-trivial representations of $H_p$, and so also those of $Q$, have dimension at least $|H_p|^{1/(2d)}\ge|Q|^{1/(2d)}$. For this reason we did not have to pass to quotients.
+
+(ii) \emph{Approximate subgroups:} for every $\eps>0$ there is $\delta\in(0,\eps)$ such that every $|Q|^\delta$-approximate subgroup of $Q$ has at least $|Q|^{1-\eps}$ elements or is contained in at most $[Q:H]^\eps/|Q|^\delta$ left cosets of a subgroup $H$ of $Q$. In \cite[Section~4.15]{Br15} this is deduced from \cite[Theorem~8.1]{BGGT15} for almost direct products of a bounded number of quasi-simple groups of bounded rank. We used the theorem directly, and we do not need a value of $\delta$. By (F6) the theorem applies to $H_p$ for every $\cG$: the quasi-simple factors may be isomorphic to each other, and the product need not be direct. So \emph{groups $\cG$ that are not simply connected are covered.} For example, if $\cG$ is the split group $\mathrm{SO}_4$, then $H_p$ is the quotient of $\SL(2,\Fp)\times\SL(2,\Fp)$ by $\{\pm(1,1)\}$, and this is not a direct product of quasi-simple groups.
+
+(iii) \emph{Non-concentration:} for some even $l\le\log|Q|$ the $l$-th convolution power of the measure on $Q$ gives mass at most $[Q:H]^{-\beta}$ to every subgroup $H$ of $Q$. For $l=2l_0$ this follows from \eqref{eq:nonconc} with $\beta=\eps_0/d$, because the preimage in $H_p$ of a proper subgroup of $Q$ is a proper subgroup, and $[Q:H]\le|H_p|\le p^{2d}$. In both applications below we have $2l_0\le\log p+2$. For large $p$ this is at most $\log|Q|$ if $Q\ne\{1\}$, because $|Q|\ge(\frac{p-1}2)^2$ by (F3).
+
+\subsection{Step 1: a specialization to a number field}\label{subsec:step1}
+By Lemma~\ref{lem:special} there are a number field $K$ and a homomorphism $\sigma:A\to K$ with $\sigma(a_1)\ne0$. We have $\sigma(A)\subset\cO_K[1/M']$ for some integer $M'\ge1$. Let $\Delta_\sigma=\sigma(\psi(\Gamma_1))\subset\cG(\cO_K[1/M'])$. For a prime ideal $\fp$ of $K$ of degree one over a prime $p$ that does not divide $M'$, let $\pi_\fp$ be the reduction modulo $\fp$, and let $\vphi_\fp:A\to\Fp$ be the composition of $\sigma$ and $\pi_\fp$. Then $\rho_{\vphi_\fp}(\gamma)=\pi_\fp(\sigma(\psi(\gamma)))$ for all $\gamma\in\Gamma_1$. We prove two claims.
+
+\emph{Claim 1.} The group $\Delta_\sigma$ is Zariski dense in $\cG_K$.
+
+\emph{Claim 2.} There is $\kappa_0\in(0,1]$ such that $\|T_{\vphi_\fp}\|_0\le1-\kappa_0$ for all prime ideals $\fp$ of $K$ of degree one and of large norm.
+
+\begin{proof}[Proof of Claim 1]
+For all but finitely many $\fp$ of degree one we have $\vphi_\fp(a_1)\ne0$, and then $\pi_\fp(\Delta_\sigma)=\rho_{\vphi_\fp}(\Gamma_1)=H_p$ by Lemma~\ref{lem:full}. Suppose that some $g\in\cO_K[X_{11},\dots,X_{mm}]$ vanishes on $\Delta_\sigma$, but not on $\cG_K$. Let $\delta=\deg g$, and write $g=\sum_iz_i\xi_i^{(\delta)}$ on $\cG_K$, where the $\xi_i^{(\delta)}$ are the monomials in (F5) for $\delta$ and the $z_i\in K$ are not all zero. For all but finitely many $\fp$ the $z_i$ are integral at $\fp$ and not all of them are zero modulo $\fp$. By flatness and (F5) the reduction of $g$ modulo $\fp$ does not vanish identically on $\cG_p$. But it vanishes on $H_p$. So $|H_p|\le C_\delta p^{d-1}$ by (F4). For large $p$ this contradicts (F2). Since there are infinitely many prime ideals $\fp$ of degree one, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Claim 2]
+\emph{Restriction of scalars.} Let $n_0=[K:\Q]$, and fix a $\Z$-basis of $\cO_K$. We replace every entry $x\in K$ of a matrix in $\Mat_m(K)$ by the matrix of the multiplication by $x$ with respect to this basis. This gives an injective ring homomorphism $\iota:\Mat_m(K)\to\Mat_{mn_0}(\Q)$ that maps $\Mat_m(\cO_K[1/M'])$ into $\Mat_{mn_0}(\Z[1/M'])$. Let $\mathbf D$ be the Zariski closure of the group $\iota(\Delta_\sigma)$ in $\GL_{mn_0}$, and let $\mathbf D^0$ be its identity component. Both groups are defined over $\Q$, because $\iota(\Delta_\sigma)$ consists of rational points.
+
+\emph{The group $\mathbf D^0$ is semisimple.} Let $\upsilon_1,\dots,\upsilon_{n_0}$ be the embeddings $K\to\C$. Over $\C$ the homomorphism $\iota$ is conjugate to $x\mapsto\diag(\upsilon_1(x),\dots,\upsilon_{n_0}(x))$ with blocks in $\Mat_m(\C)$. So for each $i$ the projection to the $i$-th block is a homomorphism of algebraic groups from $\mathbf D_\C$ to $\GL_{m,\C}$. Its image is closed, so it is the Zariski closure of $\upsilon_i(\Delta_\sigma)$. By Claim~1 this closure is $\cG_\C$; note that $\cG$ is defined over $\Z$. Since $\cG_\C$ is connected, the image of $\mathbf D^0_\C$ is also $\cG_\C$. Therefore the image of the solvable radical of $\mathbf D^0_\C$ is a connected solvable normal subgroup of the semisimple group $\cG_\C$, and hence trivial. This holds for all $i$, so the radical is trivial. In particular, $\mathbf D^0$ is perfect.
+
+\emph{Escape from subgroups.} Let $\Delta'$ be the group of all $x\in\Delta_\sigma$ with $\iota(x)\in\mathbf D^0$. Its index in $\Delta_\sigma$ is finite, and so $\Delta'$ is finitely generated. The Zariski closure of $\iota(\Delta')$ is a closed subgroup of finite index in $\mathbf D$ that is contained in $\mathbf D^0$, so it is $\mathbf D^0$. We apply \cite[Proposition~7]{SGV12} (see Section~\ref{subsec:sgv}) to $\mathbb G=\mathbf D^0$ and to a finite symmetric set that generates $\iota(\Delta')$. We obtain a finite symmetric set $S'\subset\Delta'$ and constants $\delta_3>0$ and $C_5$ with the following property. Let $\mu'$ be the uniform probability measure on $S'$, and let $\pi_p$ be the reduction modulo $p$. Then for all large $p$, all proper subgroups $H'$ of $\pi_p(\iota(\Delta'))$ and all even $l\ge\log p$ we have
+\begin{equation}\label{eq:escape}
+(\mu')^{*l}\bigl(\{x\in\Delta':\pi_p(\iota(x))\in H'\}\bigr)\le C_5\,[\pi_p(\iota(\Delta')):H']^{-\delta_3} .
+\end{equation}
+
+\emph{From $p$ to $\fp$.} Let $\fp$ be a prime ideal of $K$ of degree one over a large prime $p$. Let $x,x'\in\Delta_\sigma$ with $\iota(x)\equiv\iota(x')$ modulo $p$. Then the multiplication by an entry of $x-x'$ maps $\cO_K[1/M']$ into $p\,\cO_K[1/M']$. So the entries of $x-x'$ are in $p\,\cO_K[1/M']$, and $\pi_\fp(x)=\pi_\fp(x')$. Hence there is a homomorphism $\beta_\fp$ from $\pi_p(\iota(\Delta'))$ onto $\pi_\fp(\Delta')$ with $\pi_\fp(x)=\beta_\fp(\pi_p(\iota(x)))$ for $x\in\Delta'$.
+
+We show that $\pi_\fp(\Delta')=H_p$ for large $p$. By the proof of Claim~1 we have $\pi_\fp(\Delta_\sigma)=H_p$, so the index of $\pi_\fp(\Delta')$ in $H_p$ is at most $[\Delta_\sigma:\Delta']$. On the other hand,
+\begin{equation}\label{eq:index}
+[H_p:H]\ge\frac{p+1}2\qquad\text{for every proper subgroup $H$ of }H_p .
+\end{equation}
+Indeed, $H_p$ acts transitively on $H_p/H$. So the functions with sum zero on $H_p/H$ form a representation of dimension $[H_p:H]-1\ge1$ without invariant vectors except $0$, and (F3) applies.
+
+\emph{A gap for $S'$.} Let $\mu_0=(\pi_\fp)_*\mu'$. This is a symmetric probability measure on $H_p$. Let $2l_0$ be the least even integer with $2l_0\ge\log p$; for large $p$ we have $1\le l_0\le\log p$. If $H$ is a proper subgroup of $H_p$, then $\beta_\fp^{-1}(H)$ is a proper subgroup of $\pi_p(\iota(\Delta'))$ with the same index. So \eqref{eq:escape} and \eqref{eq:index} give
+\[
+\mu_0^{*2l_0}(H)\le C_5\,[H_p:H]^{-\delta_3}\le C_5\Bigl(\frac{p+1}2\Bigr)^{-\delta_3}\le p^{-\delta_3/2}
+\]
+for large $p$. By Proposition~\ref{prop:criterion} with $C_0=1$ and $\eps_0=\min(1,\delta_3/4)$ there is $\kappa'\in(0,1]$ with $\|T_{\mu_0}\|_0\le1-\kappa'$ for all $\fp$ of degree one and of large norm.
+
+\emph{A gap for $S_1$.} Since $S_1$ generates $\Gamma_1$ and contains $1$, there is an integer $L'\ge1$ such that every $s\in S'$ is equal to $\sigma(\psi(\gamma))$ for some $\gamma\in S_1^{L'}$. For $y\in H_p$ and $f\in\ell^2(H_p)$ let $(yf)(x)=f(y^{-1}x)$. Let $f\in\ell^2_0(H_p)$ with $\|f\|=1$. The mean value of $\|\pi_\fp(s)f-f\|^2$ over all $s\in S'$ is $2-2\langle T_{\mu_0}f,f\rangle\ge2\kappa'$. So there is $s\in S'$ with $\|\pi_\fp(s)f-f\|\ge(2\kappa')^{1/2}$. By the triangle inequality there is $s_1\in S_1$ with $\|\rho_{\vphi_\fp}(s_1)f-f\|\ge(2\kappa')^{1/2}/L'$. Hence
+\[
+2-2\langle T_{\vphi_\fp}f,f\rangle=\frac1k\sum_{s_1\in S_1}\|\rho_{\vphi_\fp}(s_1)f-f\|^2\ge\frac{2\kappa'}{kL'^2} .
+\]
+So the eigenvalues of $T_{\vphi_\fp}$ on $\ell^2_0(H_p)$ are at most $1-\kappa'/(kL'^2)$. They are at least $-1+\frac2k$, because $1\in S_1$; see the proof of Lemma~\ref{lem:gap}(a). This proves Claim~2 with $\kappa_0=\min(\kappa'/(kL'^2),2/k)$.
+\end{proof}
+
+Claim~2 is contained in \cite[Corollary~6]{SGV12}; see also \cite[Remark~6.5]{Br15}. We do not quote it, for the reason explained in Remark~\ref{rem:oldroute}.
+
+\subsection{Step 2: exponentially small mass on hypersurfaces}\label{subsec:step2}
+\emph{There are $C_1,c_1>0$ such that for all $l\ge0$ and all $0\ne\zz=(z_1,\dots,z_D)\in\C^D$}
+\begin{equation}\label{eq:small}
+\mu^{*l}\Bigl(\Bigl\{\gamma\in\Gamma_1:\ \sum_iz_i\xi_i(\psi(\gamma))=0\Bigr\}\Bigr)\le C_1e^{-c_1l} .
+\end{equation}
+
+\begin{proof}
+We fix $l$ and $\zz$, and let $E$ be the set of all $\gamma\in S_1^l$ with $\sum_iz_i\xi_i(\psi(\gamma))=0$. The vectors $\xi(\gamma)$, $\gamma\in E$, lie in the hyperplane $\sum_iz_iY_i=0$ of $\C^D$. So $\det(\xi(x_1),\dots,\xi(x_D))=0$ for all $x_1,\dots,x_D\in E$. Let $\fp$ be a prime ideal of $K$ of degree one and of large norm $p$. We apply $\vphi=\vphi_\fp$ and see that the vectors $\vphi(\xi(\gamma))$, $\gamma\in E$, span a proper subspace of $\Fp^D$. So there is $0\ne(\bar z_1,\dots,\bar z_D)\in\Fp^D$ such that $g=\sum_i\bar z_i\xi_i$ vanishes at $\rho_\vphi(\gamma)$ for all $\gamma\in E$. (We do not reduce $\zz$ itself. For this reason the bound is uniform in $\zz$.) By (F5) the polynomial $g$ does not vanish identically on $\cG_p$, and so it has at most $C_{\delta_0}p^{d-1}$ zeros in $H_p$ by (F4). With \eqref{eq:trace}, Claim~2 and (F2) we get
+\[
+\mu^{*l}(E)\le C_{\delta_0}p^{d-1}\Bigl(\frac1{|H_p|}+(1-\kappa_0)^l\Bigr)\le C'\Bigl(\frac1p+p^{d-1}e^{-\kappa_0l}\Bigr)
+\]
+with a constant $C'$ that does not depend on $l$, $\zz$ and $\fp$. Let $P=\exp(\kappa_0l/d)$. If $l$ is large, then by Chebotarev's theorem there is a prime $p\in(P/2,P]$ with a prime $\fp$ of degree one above it. For this $p$ the right side is at most $3C'/P=3C'\exp(-\kappa_0l/d)$. So \eqref{eq:small} holds with $c_1=\kappa_0/d$ for large $l$. We choose $C_1$ large enough for the finitely many other $l$.
+\end{proof}
+
+For $\SL_d$ and groups in $\SL_d(\Z)$ this result is \cite[Corollary~1.1]{BG09}. For finitely generated subgroups of $\GL_n(\Q)$ with semisimple Zariski closure and for subvarieties that are defined over $\Q$, the same argument is in \cite[Propositions~2.7 and~5.2]{LM12}; there Proposition~2.7 is attributed to Bourgain, Gamburd and Sarnak. A general version is \cite[Theorem~7.2]{Br15}. The proof printed there specializes the group to a number field and does not say what becomes of a subvariety with transcendental coefficients; the determinants above settle this point. That such bounds follow from uniform expansion modulo $p$ and the Lang--Weil estimates is also pointed out in \cite[p.~3, Remark~(d)]{BB26}. A stronger version, uniform in the generating set, is \cite[Theorem~1.3]{BB25}, a preprint; with it Steps~1 and~2 could be replaced by a quotation.
+
+\subsection{Step 3: good specializations}\label{subsec:step3}
+
+\emph{Few $\vphi$ kill a given element.} Let $a\in A$. By \eqref{eq:noether} there is a $w\times w$ matrix $\Omega_a$ over $R$ with $a\omega=\Omega_a\omega$, where $\omega$ is the column vector with the entries $\omega_i$. Let $\det(Y-\Omega_a)=Y^w+\chi_1Y^{w-1}+\dots+\chi_w$ be its characteristic polynomial, $\chi_i\in R$, and $\chi_0=1$. From $(a-\Omega_a)\omega=0$ and $\omega_1=1$ it follows that $a$ is a zero of this polynomial. Suppose that $a\ne0$, and let $i$ be the largest index with $\chi_i\ne0$. Since $A$ is a domain, $a^i+\chi_1a^{i-1}+\dots+\chi_i=0$. Hence $i\ge1$, and
+\begin{equation}\label{eq:divides}
+0\ne\chi_i\in aA .
+\end{equation}
+So $\vphi(a)=0$ implies $\vphi(\chi_i)=0$. We multiply $\chi_i$ by a power of $M$ and obtain a non-zero polynomial $q_a\in\Z[t_1,\dots,t_r]$. Let $\bar q_a$ be its reduction modulo $p$. If $\vphi(a)=0$, then the point $(\vphi(t_1),\dots,\vphi(t_r))\in\Fp^r$ is a zero of $\bar q_a$. If $\bar q_a\ne0$, then $\bar q_a$ has at most $\deg(q_a)\,p^{r-1}$ zeros in $\Fp^r$ (Schwartz--Zippel). A given point of $\Fp^r$ belongs to at most $w$ homomorphisms $\vphi:A\to\Fp$: these are different homomorphisms of $\Fp$-algebras from an $\Fp$-algebra of dimension at most $w$ to $\Fp$, and hence they are linearly independent. We obtain
+\begin{equation}\label{eq:few}
+\#\{\vphi:A\to\Fp:\ \vphi(a)=0\}\le w\deg(q_a)\,p^{r-1}\qquad\text{if }\bar q_a\ne0 .
+\end{equation}
+For $r=0$ this says that there is no such $\vphi$.
+
+\emph{Heights.} For $l\ge1$ let $\cD_l$ be the set of all non-zero elements of $A$ of the form $\det(\xi(x_1),\dots,\xi(x_D))$ with $x_1,\dots,x_D\in S_1^l$. Then $|\cD_l|\le k^{lD}$. For a polynomial $f\in\Z[t_1,\dots,t_r]$ let $|f|$ be the sum of the absolute values of its coefficients. We claim: \emph{there is a constant $C_2$ such that for all $l\ge1$ and $a\in\cD_l$ the matrix $\Omega_a$ and the polynomial $q_a$ can be chosen with}
+\begin{equation}\label{eq:heights}
+\deg q_a\le C_2l\qquad\text{and}\qquad|q_a|\le e^{C_2l} .
+\end{equation}
+
+\begin{proof}
+Let $\cX\subset A$ be the finite set of all entries of the matrices $\psi(s)$, $s\in S_1$. We fix $\Omega_x$ for $x\in\cX$. There are an integer $\varrho\ge0$ and constants $\delta_2,\beta_0\ge1$ such that for all $x\in\cX$ the entries $f$ of $M^\varrho\Omega_x$ are in $\Z[t_1,\dots,t_r]$ and satisfy $\deg f\le\delta_2$ and $|f|\le\beta_0$. For $x,y\in A$ we have $xy\,\omega=x\,\Omega_y\omega=\Omega_y(x\omega)=\Omega_y\Omega_x\omega$. So if $a$ is a sum of monomials in elements of $\cX$ with signs, then the corresponding sum of products of matrices $\Omega_x$, in any order, is a possible choice of $\Omega_a$. If $\gamma\in S_1^l$, then each entry of $\psi(\gamma)$ is a sum of at most $m^l$ monomials of degree $l$ in elements of $\cX$. The $\xi_i$ are monomials of degree at most $\delta_0$. So $a=\det(\xi(x_1),\dots,\xi(x_D))$ is a sum, with signs, of at most $D!\,m^\zeta$ monomials of degree at most $\zeta$ in elements of $\cX$, where $\zeta=\delta_0Dl$. A product of at most $\zeta$ matrices $M^\varrho\Omega_x$ has entries $f$ with $\deg f\le\zeta\delta_2$ and $|f|\le(w\beta_0)^\zeta$, because $|f+f'|\le|f|+|f'|$ and $|ff'|\le|f||f'|$. Hence the entries $f$ of $M^{\varrho\zeta}\Omega_a$ are in $\Z[t_1,\dots,t_r]$ and satisfy
+\[
+\deg f\le\zeta\delta_2,\qquad|f|\le\beta_1,\qquad\beta_1=D!\,m^\zeta(M^\varrho w\beta_0)^\zeta .
+\]
+Up to the sign, $\chi_i$ is the sum of the principal $i\times i$ minors of $\Omega_a$. So $M^{\varrho\zeta i}\chi_i$ is in $\Z[t_1,\dots,t_r]$, its degree is at most $w\zeta\delta_2$, and $|M^{\varrho\zeta i}\chi_i|\le2^ww!\,\beta_1^i$. We put $q_a=M^{\varrho\zeta w}\chi_i$. Since $M^{\varrho\zeta}\le\beta_1$, we get $|q_a|\le2^ww!\,\beta_1^w$. As $\zeta$ is a constant multiple of $l$, this proves \eqref{eq:heights}.
+\end{proof}
+
+\emph{Definition.} Let
+\[
+c_2=\min\Bigl(\frac1{8D\log k},\ \frac1{2C_2}\Bigr)\qquad\text{and}\qquad l_p=2\Bigl\lfloor\frac{c_2}2\log p\Bigr\rfloor .
+\]
+So $l_p$ is even and $c_2\log p-2\le l_p\le c_2\log p$. We call $\vphi:A\to\Fp$ \emph{good} if $\vphi(a)\ne0$ for all $a\in\cD_{l_p}$.
+
+\emph{Most $\vphi$ are good.} Let $a\in\cD_{l_p}$. By \eqref{eq:heights} we have $|q_a|\le e^{C_2l_p}\le p^{1/2}<p$, so $\bar q_a\ne0$. By \eqref{eq:few} the number of all $\vphi:A\to\Fp$ that are not good is at most
+\begin{equation}\label{eq:bad}
+k^{l_pD}\cdot w\,C_2l_p\,p^{r-1}\le p^{1/8}\cdot wC_2c_2\log p\cdot p^{r-1}\le p^{r-1/2}\qquad\text{for large }p .
+\end{equation}
+
+\emph{There are many $\vphi$.} We prove the last statement of Proposition~\ref{prop:most}. Let $F=\Frac(A)$, and let $K_0$ be the algebraic closure of $\Q$ in $F$. This is a number field. Its ring of integers $\cO_{K_0}$ is a finitely generated $\Z$-module, so it is contained in $A'=A[1/b_0]$ for some $0\ne b_0\in A$. The morphism $\Spec A'\to\Spec\cO_{K_0}$ is of finite type and dominant. The coordinate ring of its generic fibre is a domain with fraction field $F$, so the generic fibre has dimension $r$. It is geometrically irreducible. To see this, let $K_0(\vartheta)$ be a finite extension of $K_0$, and let $h$ be the minimal polynomial of $\vartheta$ over $K_0$. The coefficients of a monic factor of $h$ in $F[Y]$ are algebraic over $\Q$, hence in $K_0$. So $h$ is irreducible over $F$, and $F\otimes_{K_0}K_0(\vartheta)$ is a field. By the two results on fibres in Section~\ref{subsec:varieties}, for all but finitely many primes $\fp$ of $K_0$ the fibre $X_\fp$ over $\fp$ is geometrically irreducible of dimension $r$.
+
+Let $\cP$ be the set of all large primes that split completely in $K_0$. It has positive density. Let $p\in\cP$, and let $\fp$ be a prime of $K_0$ above $p$; so $\cO_{K_0}/\fp=\Fp$. We write $A'=\cO_{K_0}[Y_1,\dots,Y_{n_1}]/(G_1,\dots,G_{n_2})$. Then $X_\fp$ is the set of common zeros of the reductions of the $G_i$ modulo $\fp$. By the Bezout inequality its degree is at most $\delta_1=\prod_i\max(1,\deg G_i)$, and this does not depend on $\fp$. The $\Fp$-points of $X_\fp$ are the homomorphisms $A'\to\cO_{K_0}/\fp=\Fp$ of $\cO_{K_0}$-algebras, and such a homomorphism is determined by its restriction to $A$. So $\#\Hom(A,\Fp)$ is at least the number of $\Fp$-points of $X_\fp$. If $r\ge1$, then by \cite[Theorem~7.1]{CM06} this number is at least $p^r-\delta_1^2p^{r-1/2}-5\delta_1^{13/3}p^{r-1}\ge\frac12p^r$ for large $p$. If $r=0$, then $X_\fp$ has exactly one point over $\Fpb$, and this point is defined over $\Fp$.\qed
+
+\subsection{Step 4: transfer to \texorpdfstring{$\cG(\Fp)$}{G(Fp)}}\label{subsec:step4}
+Let $p$ be large, let $\vphi:A\to\Fp$ be good, let $l=l_p$, and let $\mu_\vphi=(\rho_\vphi)_*\mu$. This is a symmetric probability measure on $H_p$.
+
+(G1) \emph{$\rho_\vphi(\Gamma_1)=H_p$.} For large $p$ the elements $\gamma_1,\dots,\gamma_D$ of Lemma~\ref{lem:full} are in $S_1^l$. So $a_1\in\cD_l$ and $\vphi(a_1)\ne0$, and Lemma~\ref{lem:full} applies.
+
+(G2) \emph{$\mu_\vphi^{*l}(H)\le C_1e^{-c_1l}$ for every proper subgroup $H$ of $H_p$.} By Lemma~\ref{lem:proper} and (F5) there is $0\ne(\bar z_1,\dots,\bar z_D)\in\Fpb^D$ such that $\sum_i\bar z_i\xi_i$ vanishes on $H$. Let $E$ be the set of all $\gamma\in S_1^l$ with $\rho_\vphi(\gamma)\in H$. The vectors $\vphi(\xi(\gamma))$, $\gamma\in E$, lie in the hyperplane $\sum_i\bar z_iY_i=0$ of $\Fpb^D$. So $\vphi(\det(\xi(x_1),\dots,\xi(x_D)))=0$ for all $x_1,\dots,x_D\in E$. Since $\vphi$ is good, this implies $\det(\xi(x_1),\dots,\xi(x_D))=0$ in $A$. So the vectors $\xi(\gamma)$, $\gamma\in E$, have rank less than $D$ over the field $\Frac(A)\subset\C$, and there is $0\ne\zz\in\C^D$ with $\sum_iz_i\xi_i(\psi(\gamma))=0$ for all $\gamma\in E$. By \eqref{eq:small} we get $\mu_\vphi^{*l}(H)=\mu^{*l}(E)\le C_1e^{-c_1l}$.
+
+\subsection{Step 5: conclusion}\label{subsec:step5}
+Let $p$, $\vphi$, $l_p$ and $\mu_\vphi$ be as in Step~4. We apply Proposition~\ref{prop:criterion} to $\mu_0=\mu_\vphi$ with
+\[
+l_0=\frac{l_p}2,\qquad C_0=1,\qquad\eps_0=\min\Bigl(1,\frac{c_1c_2}4\Bigr) .
+\]
+Here $l_0$ is an integer, because $l_p$ is even, and $1\le l_0\le\log p$ for large $p$, because $c_2<1$. Let $H$ be a proper subgroup of $H_p$. By (G2) and $l_p\ge c_2\log p-2$ we have
+\[
+\mu_\vphi^{*2l_0}(H)=\mu_\vphi^{*l_p}(H)\le C_1e^{-c_1l_p}\le C_1e^{2c_1}p^{-c_1c_2}\le p^{-c_1c_2/2}\le p^{-2\eps_0}
+\]
+for large $p$. This is \eqref{eq:nonconc}. So $\|T_\vphi\|_0\le1-\kappa$ with a number $\kappa\in(0,1]$ that depends neither on $p$ nor on $\vphi$. With (G1) we see that every good $\vphi:A\to\Fp$ satisfies \eqref{eq:ug} if $p$ is large. Together with \eqref{eq:bad} this completes the proof of Proposition~\ref{prop:most}.\qed
+
+\section{Proof of Theorem~\ref{thm:main} and remarks}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\Gamma$ is finite, we take $N_j=\{1\}$ for all $j$. Since $S$ generates $\Gamma$, we have $|SX\setminus X|\ge1$ for all $X\subset\Gamma$ with $X\ne\emptyset$ and $X\ne\Gamma$, and \eqref{eq:tau} holds with $c=1/|\Gamma|$. Let $\Gamma$ be infinite. By Proposition~\ref{prop:reduction} it is enough to verify (UG), and we do this with the constant $\kappa$ of Proposition~\ref{prop:most}. Let $0\ne b\in A$. By \eqref{eq:few} there is a constant $C_b$ such that for large $p$ at most $C_bp^{r-1}$ homomorphisms $\vphi:A\to\Fp$ satisfy $\vphi(b)=0$, and $C_b=0$ if $r=0$. For all sufficiently large $p\in\cP$ we have $\frac12p^r>p^{r-1/2}+C_bp^{r-1}$. So for these $p$ there is a homomorphism $\vphi:A\to\Fp$ with $\vphi(b)\ne0$ and \eqref{eq:ug}.
+\end{proof}
+
+\begin{remark}[uniform expansion for all generating sets]\label{rem:bb}
+Becker and Breuillard \cite[Theorem~3.1]{BB26} announce the following result, in a preprint that has not been refereed. In the case that is relevant here it says that there are a set $\cB$ of primes with at most $P^{1/2}$ elements below $P$ for all large $P$ and constants $\eps>0$ and $M_0$, depending only on $m$, such that for $p\notin\cB$ every subgroup of $\cG(\Fp)$ that is not contained in a proper subvariety of $\cG_p$ of degree at most $M_0$ is $\eps$-expanding with respect to every generating set that contains $1$. For large $p$ this applies to $H_p$, by (F2) and (F4). So for all large $p\notin\cB$ \emph{every} $\vphi:A\to\Fp$ with $\vphi(a_1)\ne0$ satisfies \eqref{eq:ug} with a uniform $\kappa$, by Lemma~\ref{lem:full} and Lemma~\ref{lem:gap}(a), and (UG) follows from Lemma~\ref{lem:special} for the element $a_1b$, as in Step~4 of the proof of Theorem~\ref{thm:sl2}. This would replace Section~\ref{sec:most} completely. We do not use it.
+\end{remark}
+
+\begin{remark}[the simply connected covering group]\label{rem:cover}
+If $G$ is connected, then Theorem~\ref{thm:main} can be reduced to the case of a simply connected closure. Let $\pi:\widetilde G\to G$ be the simply connected covering group, and let $Z$ be its finite kernel. The group $\widetilde\Gamma=\pi^{-1}(\Gamma)$ is finitely generated and Zariski dense in $\widetilde G$. Suppose that $\widetilde\Gamma$ has property~$\tau$ with respect to a nested and co-final family $\{\widetilde N_j\}$. Then $\{\pi(\widetilde N_j)\}$ is such a family for $\Gamma$. Property~$\tau$ holds because $\Gamma/\pi(\widetilde N_j)$ is a quotient of $\widetilde\Gamma/\widetilde N_j$. If $\gamma\in\pi(\widetilde N_j)$ for all $j$, we choose $\tilde\gamma\in\widetilde\Gamma$ with $\pi(\tilde\gamma)=\gamma$ and $z_j\in Z$ with $\tilde\gamma z_j\in\widetilde N_j$. Some $z\in Z$ is equal to $z_j$ for infinitely many $j$. So $\tilde\gamma z\in\bigcap_j\widetilde N_j=\{1\}$, and $\gamma=1$. For $\widetilde\Gamma$ one can use the theorem of Avni and Gelander quoted in Section~\ref{subsec:known} instead of Section~\ref{sec:most}. We do not follow this route: our proof should not depend on a preprint, and the direct proof also covers closures that are not connected.
+\end{remark}
+
+\begin{remark}[arbitrary linear groups]\label{rem:arbitrary}
+Let $\Gamma$ be any finitely generated subgroup of $\GL(n,\C)$, let $G$ be its Zariski closure and let $R_G$ be the solvable radical of $G^0$. Then $R_G$ is normal in $G$, and $G/R_G$ is a linear algebraic group with semisimple identity component, in which the image of $\Gamma$ is Zariski dense. So Theorem~\ref{thm:main} gives normal subgroups $N_1\supset N_2\supset\cdots$ of finite index in $\Gamma$ with $\bigcap_jN_j=\Gamma\cap R_G$ such that $\Gamma$ has property~$\tau$ with respect to $\{N_j\}$. If $\Gamma$ is not virtually solvable, then $\Gamma\cap R_G$ has infinite index in $\Gamma$, and the indices $[\Gamma:N_j]$ tend to infinity. Compare \cite[Theorem~4.2]{LLR08} and \cite[Corollary~5.3]{CLST22}.
+\end{remark}
+
+\begin{remark}[groups with many algebraic elements]\label{rem:algebraic}
+Suppose that $\Gamma$ contains a finitely generated subgroup $\Delta$ with algebraic entries that is Zariski dense in $G^0$. Then the conjecture for $\Gamma$ follows from the results over number fields, without Section~\ref{sec:most} and Lemma~\ref{lem:sparse}. Replacing $\Delta$ by $\Delta\cap\Gamma_1$ we may assume that $\Delta\subset\Gamma_1$. Let $a_1\in A$ be the element that Lemma~\ref{lem:full} gives for $\Delta$ in place of $\Gamma_1$, and let $b_j$ be as in the proof of Proposition~\ref{prop:reduction}. By Lemma~\ref{lem:special} we can choose, one after the other, large primes $p_j$ with $p_j>|H_{p_1}\times\dots\times H_{p_{j-1}}|$ and homomorphisms $\vphi_j:A\to\mathbb F_{p_j}$ with $\vphi_j(a_1b_j)\ne0$. Let $N_j$ be the intersection of the kernels of $\theta_{\vphi_1},\dots,\theta_{\vphi_j}$. Then $\rho_{\vphi_j}(\Delta)=H_{p_j}$, and since $p_j$ is large, the restriction of $\theta_{\vphi_j}$ to $\Delta$ is the reduction modulo a prime ideal of a number field. A common quotient of $H_{p_j}$ and $H_{p_1}\times\dots\times H_{p_{j-1}}$ has no elements of order $p_j$, so it is trivial, because $H_{p_j}$ is generated by elements of order $p_j$. By Goursat's lemma the image of $\Delta$ in $H_{p_1}\times\dots\times H_{p_j}$ is the whole product, and so it is equal to the image of $\Gamma_1$. By \cite[Corollary~6]{SGV12}, $\Delta$ has property~$\tau$ with respect to the subgroups $\Delta\cap N_j$; on the proof of this corollary see Remark~\ref{rem:oldroute}. By \cite[Proposition~2.1]{LLR08} the same holds for $\Gamma_1$ and $\Gamma_1\cap N_j$, and by Lemma~\ref{lem:finindex} for $\Gamma$ and $N_j$. An example is the group generated by $\SL(2,\Z)$ and $\diag(t,t^{-1})$ with a transcendental number $t$.
+\end{remark}
+
+\begin{remark}[an example to which the known results do not apply directly]\label{rem:example}
+Let $a,b\in\C$ be algebraically independent over $\Q$, and let $\Gamma\subset\SL(2,\C)$ be generated by $u(1)$, $v(b)$ and $g=\diag(a,a^{-1})$. This group is Zariski dense in $\SL(2,\C)$. By the following three facts, the results in Section~\ref{subsec:known} that give nested and co-final families do not apply to these matrices or to their conjugates. We did not examine other faithful representations of $\Gamma$; see the end of this remark.
+
+(1) \emph{$\Gamma$ is not isomorphic to a subgroup of $\GL(n,K)$ with a number field $K$.} We have $g^iu(1)g^{-i}=u(a^{2i})$, so $\Gamma$ contains $u(x)$ for all $x\in\Z[a^2,a^{-2}]$. This is a free abelian group of infinite rank. A finitely generated subgroup of $\GL(n,K)$ contains no such group. Indeed, it is contained in $\GL(n,\cO_K[1/M])$ for some $M$. Let $U$ be an abelian subgroup of it. The map from $x\in U$ to its semisimple part is a homomorphism. Its image is a group of simultaneously diagonalizable matrices whose eigenvalues are units in the integral closure of $\cO_K[1/M]$ in some number field, so the image is finitely generated. The kernel consists of commuting unipotent matrices, and the logarithm embeds it in the finite-dimensional $\Q$-vector space $\Mat_n(K)$. So $U$ has finite rank.
+
+(2) \emph{A subgroup of $\Gamma$ in which all traces are algebraic numbers is abelian.} So $\Gamma$ contains no Zariski dense subgroup with algebraic entries, not even after a conjugation. To see this, note that conjugation by $g$ preserves the groups $\{u(x)\}$ and $\{v(by)\}$ with $x,y\in\Z[a^2,a^{-2}]$. So every element of $\Gamma$ is a product of elements of these two groups and of a power of $g$, and it is conjugate in $\Gamma$ to $u(x)g^i$, to $v(by)g^i$ or to
+\[
+u(x_1)v(by_1)\cdots u(x_q)v(by_q)\,g^i\qquad\text{with }q\ge1\text{ and all }x_j,y_j\ne0 .
+\]
+The trace of the last element is a polynomial in $b$ over $\Q(a)$ of degree $q$ with leading coefficient $a^i\prod_jx_jy_j\ne0$, so it is transcendental. The traces of $u(x)g^i$ and $v(by)g^i$ are $a^i+a^{-i}$, and these are algebraic only for $i=0$. So the elements of $\Gamma$ with an algebraic trace are unipotent, and a subgroup that consists of unipotent elements of $\SL(2,\C)$ is abelian.
+
+(3) \emph{$\Gamma$ does not have property~(T).} If we set $b=0$ in the matrices, then $\Gamma$ is mapped onto the group generated by $u(1)$ and $g$, and this group has the infinite cyclic quotient generated by the image of $g$.
+
+The facts (1) and (3) concern the abstract group $\Gamma$, but (2) concerns the given matrices and their conjugates only. So we have not proved that the known results say nothing about the abstract group. For example, let $\beta\ne0$ be an algebraic number. The substitution $b\mapsto\beta$ maps $\Gamma$ onto the group $\Gamma_\beta$ generated by $u(1)$, $v(\beta)$ and $g$. This group contains the group generated by $u(1)$ and $v(\beta)$, which has algebraic entries and is Zariski dense. If the homomorphism $\Gamma\to\Gamma_\beta$ is injective for some $\beta$, then the conjecture for $\Gamma$ follows from the results over number fields, by Remark~\ref{rem:algebraic} for $\Gamma_\beta$. We do not know whether there is such a $\beta$.
+\end{remark}
+
+\begin{remark}[a shorter route, with a reservation]\label{rem:oldroute}
+Two results of Salehi Golsefidy and Varj\'u \cite{SGV12} would shorten Section~\ref{sec:most}. Claim~2 of Step~1 is contained in \cite[Corollary~6]{SGV12}, because $\Delta_\sigma$ has a semisimple Zariski closure. In the proof of Proposition~\ref{prop:criterion}, the two results from \cite{BGGT15} could be replaced by \cite[Proposition~8]{SGV12}. It implies that $\|\mu_0*\mu_0\|_2<\|\mu_0\|_2^{1+\delta}$ with a fixed $\delta>0$ for every probability measure $\mu_0$ on $H_p$ that is neither concentrated on a coset of a proper subgroup nor close to the uniform measure.
+
+We do not use these two results, for the following reason. Their published proofs use a theorem of Varj\'u \cite[Proposition~14]{Va12} on products of several quasi-simple groups; see \cite[pp.~32--33]{SGV12}, where it is called Proposition~B. In a section with the title ``A variation of Varj\'u's Product Theorem'' Longo and Salehi Golsefidy write \cite[p.~32]{LSG22}:
+
+\begin{quote}\small
+It should be pointed out that there is an error in the proof of [Var12, Corollary 14]. Our modified axioms help us to resolve this issue; Varj\'u has also communicated to us a way to correct the proof \emph{without} changing the original assumptions.
+\end{quote}
+
+\noindent Here [Var12] is \cite{Va12}. In the arXiv version of \cite{Va12} there is no Corollary~14, and on p.~33 of \cite{LSG22} the product theorem is quoted as [Var12, Proposition 14]. So, according to these authors, the proof can be corrected, and they prove a variant of the theorem under modified assumptions \cite[Proposition~33]{LSG22}. But we know of no published correction of the original proof. No proof in this paper depends on it: \cite[Proposition~7]{SGV12}, which we use in Step~1, is proved in \cite[Section~3]{SGV12} without the product theorem; see also the note on the proof in Section~\ref{subsec:sgv}. In Section~\ref{subsec:known} and in Remark~\ref{rem:algebraic} we mention \cite[Theorem~1]{Va12} and \cite[Corollary~6]{SGV12} as known results.
+\end{remark}
+
+\section{Credit and earlier work}\label{sec:credit}
+
+\emph{Theorem~\ref{thm:sl2}.} The depth of this theorem is in the result of Breuillard and Gamburd \cite{BrG10}. The rest of the proof is short, and it may be known to experts.
+
+\emph{The method.} The idea to obtain spectral gaps from the high multiplicity of eigenvalues and an upper bound for the number of returns of the random walk is due to Sarnak and Xue. The combination of this idea with the flattening of convolution powers is due to Bourgain and Gamburd \cite{BG08a}; see p.~627 there and \cite[p.~5]{SGV12}. Lemma~\ref{lem:sparse} and Proposition~\ref{prop:criterion} are applications of this method.
+
+\emph{Products of primes.} The idea to obtain nested families from products of different primes is in \cite[p.~156]{LLR08}. For Zariski dense subgroups of $\SL_2$ in $\SL_2(\Z)$, Bourgain, Gamburd and Sarnak prove the uniform gap for square-free moduli by induction on the number of prime factors: they split the irreducible representations of $\SL_2(\Z/q\Z)$ into ``old'' ones, which are treated by induction, and ``new'' ones, for which they use the multiplicity argument \cite[pp.~587--589]{BGS10}. The proof of Lemma~\ref{lem:sparse} has the same structure. The difference is the upper bound for the number of returns. In \cite{BGS10} it is a bound for the random walk modulo $q$, and it rests on a product theorem for $\SL_2(\Z/q\Z)$. In Lemma~\ref{lem:sparse} the gap of the last factor $H_j$ alone gives a sufficient bound, because $H_j$ is much larger than the product of the other factors. For two factors of very different size this argument is in \cite[p.~51]{BGGT15}; see the remarks after Lemma~\ref{lem:sparse}.
+
+\emph{Most specializations.} Proposition~\ref{prop:most} is due to Avni and Gelander \cite[Theorem~1.5]{AG25} for connected, simply connected Zariski closures, in the form quoted in Section~\ref{subsec:known}. Their proof has the same structure as ours. It uses heights that come from a Noether normalization, a bound for the number of points over $\Fp$, a union bound over words of length $c\log p$, the exponential decay of random walks on subvarieties, and a criterion for expansion in the style of Bourgain and Gamburd. There are two differences. To pass from proper subgroups of $\cG(\Fp)$ to $\Gamma$, they use a proper subscheme of the square of the group outside of which two elements generate the group \cite[Lemma~2.6]{AG25}, together with an escape argument. We use one equation of bounded degree for each proper subgroup (Lemma~\ref{lem:proper}) and determinants. Moreover, we allow all isogeny types and closures that are not connected. For this we need the group $H_p$, which is in general smaller than $\cG(\Fp)$, and the subgroup $\Gamma_1$.
+
+\emph{Mass on subvarieties and subgroups.} For Zariski dense subgroups of $\SL_d$ in $\SL_d(\Z)$, the bound \eqref{eq:small} is \cite[Corollary~1.1]{BG09}, and the corresponding version of (G2) is \cite[Corollary~1.2]{BG09}. For perfect groups over $\Q$, a version of (G2) is \cite[Proposition~7]{SGV12}, which we use in Step~1. A general form of \eqref{eq:small} is \cite[Theorem~7.2]{Br15}; see also \cite[Theorem~1.3]{BB25}.
+
+\emph{Proper subgroups.} Bourgain and Gamburd \cite[p.~1058]{BG09} deduce from the work of Nori that a proper subgroup of $\SL_d(q)$, $q$ a large prime, ``satisfies a nontrivial algebraic equation mod $q$''. Lemma~\ref{lem:proper} is a version of this statement for all split semisimple groups, with a bound for the degree. Related statements are \cite[Lemma~2.6]{AG25} and \cite[Proposition~3.5 and Lemma~3.7]{BB26}.
+
+\emph{The criterion.} For uniform measures on generating sets, Proposition~\ref{prop:criterion} is a case of \cite[Proposition~3.1]{Br15}, where the hypothesis on approximate subgroups is formulated with cosets of subgroups. Breuillard verifies this hypothesis for almost direct products of quasi-simple groups in \cite[Section~4.15]{Br15}, with the product theorem \cite[Theorem~8.1]{BGGT15}. The product theorem for one factor, on which this theorem rests, is due to Breuillard, Green and Tao \cite{BGT11} and, independently, to Pyber and Szab\'o \cite{PS16}. The criterion \cite[Proposition~3.1]{BGGT15} is made for simple groups; for several factors it is modified in the same way in \cite[pp.~53--54]{BGGT15}. Our proof follows these two sources.
+
+\emph{Number fields.} Claim~2 of Step~1 is due to Salehi Golsefidy and Varj\'u \cite[Corollary~6]{SGV12}, and the restriction of scalars is their argument \cite[pp.~3--4]{SGV12}. The claim is also stated in \cite[Remark~6.5]{Br15}.
+
+\emph{Status of the sources.} We know \cite{AG25}, \cite{BB25}, \cite{BB26} and \cite{Sa26} only as preprints. According to its acknowledgements, version~2 of \cite{AG25} is a revision ``following the referees corrections and advices''; we do not know of a publication. The preprints \cite{BB25} and \cite{BB26} have not been refereed, as far as we know. The manuscript \cite{LZ03} is a preliminary version and, as far as we know, not published. The note \cite{Fe26} is unrefereed. We quote these six sources for comparison only; no proof in this paper uses a statement from them. The papers \cite{AE12}, \cite{BrG10}, \cite{SGV12}, \cite{SG17}, \cite{CM06}, \cite{BGGT15}, \cite{BGT11}, \cite{Br15}, \cite{CLST22}, \cite{EJZ10}, \cite{KN06}, \cite{LM12}, \cite{LSG22}, \cite{Lu12}, \cite{PS16} and \cite{Va12} were used in the arXiv version, \cite{Co14} and \cite{SGS26} in the version on the web page of an author, \cite{SGS25} in the version in the public repository of the National Science Foundation, and \cite{St67} in the original notes. Corollary~1.1 of \cite{BrG10} has the same wording in the final version on the web page of the first author.
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. In December 2026 three AI agents that had no part in finding the proof audited it. A fourth agent looked for a proof without seeing this one.
+
+The first audit concerned an earlier version of the proof of Theorem~\ref{thm:main}. It found no gap in the argument itself, but it led to Proposition~\ref{prop:criterion}, to item (F6) of Lemma~\ref{lem:facts} and to the present proof of Claim~2 in Section~\ref{subsec:step1}; the earlier version used \cite[Corollary~6 and Proposition~8]{SGV12} instead (see Remark~\ref{rem:oldroute}). The second audit concerned the proof of Theorem~\ref{thm:sl2} in our working notes, and the introduction, the remarks and the references of this paper. It found no error in the proof. The third one concerned the whole paper, and it found no error in the proofs. The note on the proof of \cite[Proposition~17]{SGV12} in Section~\ref{subsec:sgv}, the restriction in Remark~\ref{rem:example} and several credits are due to these audits.
+
+The fourth agent knew only the statements and two theorems on uniform expansion, \cite[Corollary~1.1]{BrG10} and \cite[Theorem~3.1]{BB26}. It found a complete proof of Theorem~\ref{thm:sl2} with the same idea, and a proof of Theorem~\ref{thm:main} that is conditional on the second of these theorems, which has not been refereed. So there is no blind reconstruction of the proof of Proposition~\ref{prop:most}, the main step for general~$n$.
+
+The paper is unrefereed, and no human has checked the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[AE12]{AE12} M.~Ab\'ert and G.~Elek, \emph{Dynamical properties of profinite actions}, Ergodic Theory Dynam. Systems \textbf{32} (2012), no.~6, 1805--1835; arXiv:1005.3188v3.
+
+\bibitem[AG25]{AG25} N.~Avni and T.~Gelander, \emph{Mixed identities in linear groups --- effective version}, arXiv:2510.03492v2, 18 September 2026 (version~1: 3 October 2025). Preprint.
+
+\bibitem[BB25]{BB25} O.~Becker and E.~Breuillard, \emph{Uniform spectral gaps, non-abelian Littlewood--Offord and anti-concentration for random walks}, arXiv:2512.15364v1, 17 December 2025. Preprint, not refereed.
+
+\bibitem[BB26]{BB26} O.~Becker and E.~Breuillard, \emph{Uniform expansion in finite groups of Lie type}, arXiv:2608.00755v1, 1 August 2026. Preprint, not refereed.
+
+\bibitem[BG08a]{BG08a} J.~Bourgain and A.~Gamburd, \emph{Uniform expansion bounds for Cayley graphs of $\SL_2(\mathbb F_p)$}, Ann. of Math. (2) \textbf{167} (2008), no.~2, 625--642.
+
+\bibitem[BG08b]{BG08b} J.~Bourgain and A.~Gamburd, \emph{Random walks and expansion in $\SL_d(\Z/p^n\Z)$}, C. R. Math. Acad. Sci. Paris \textbf{346} (2008), no.~11--12, 619--623.
+
+\bibitem[BG09]{BG09} J.~Bourgain and A.~Gamburd, \emph{Expansion and random walks in $\SL_d(\Z/p^n\Z)$: II}, with an appendix by J.~Bourgain, J. Eur. Math. Soc. (JEMS) \textbf{11} (2009), no.~5, 1057--1103.
+
+\bibitem[BGGT15]{BGGT15} E.~Breuillard, B.~Green, R.~Guralnick and T.~Tao, \emph{Expansion in finite simple groups of Lie type}, J. Eur. Math. Soc. (JEMS) \textbf{17} (2015), no.~6, 1367--1434; arXiv:1309.1975v2.
+
+\bibitem[BGS10]{BGS10} J.~Bourgain, A.~Gamburd and P.~Sarnak, \emph{Affine linear sieve, expanders, and sum-product}, Invent. Math. \textbf{179} (2010), no.~3, 559--644.
+
+\bibitem[BGT11]{BGT11} E.~Breuillard, B.~Green and T.~Tao, \emph{Approximate subgroups of linear groups}, Geom. Funct. Anal. \textbf{21} (2011), no.~4, 774--819; arXiv:1005.1881v1.
+
+\bibitem[Br15]{Br15} E.~Breuillard, \emph{Approximate subgroups and super-strong approximation}, in: Groups St Andrews 2013, London Math. Soc. Lecture Note Ser. \textbf{422}, Cambridge Univ. Press, Cambridge, 2015, 1--50; arXiv:1407.3158v2.
+
+\bibitem[BrG10]{BrG10} E.~Breuillard and A.~Gamburd, \emph{Strong uniform expansion in $\SL(2,p)$}, Geom. Funct. Anal. \textbf{20} (2010), no.~5, 1201--1209; arXiv:0911.3022v1.
+
+\bibitem[CLST22]{CLST22} M.~Conder, A.~Lubotzky, J.~Schillewaert and F.~Thilmany, \emph{Constructing highly regular expanders from hyperbolic Coxeter groups}, Trans. Amer. Math. Soc. \textbf{375} (2022), no.~1, 325--350; arXiv:2009.08548v1.
+
+\bibitem[CM06]{CM06} A.~Cafure and G.~Matera, \emph{Improved explicit estimates on the number of solutions of equations over a finite field}, Finite Fields Appl. \textbf{12} (2006), no.~2, 155--185; arXiv:math/0405302v1.
+
+\bibitem[Co14]{Co14} B.~Conrad, \emph{Reductive group schemes}, in: Autour des sch\'emas en groupes, Vol.~I, Panor. Synth\`eses \textbf{42/43}, Soc. Math. France, Paris, 2014, 93--444. The page numbers refer to the version on the author's web page.
+
+\bibitem[EGA]{EGA} A.~Grothendieck, \emph{\'El\'ements de g\'eom\'etrie alg\'ebrique: IV. \'Etude locale des sch\'emas et des morphismes de sch\'emas, Troisi\`eme partie}, r\'edig\'es avec la collaboration de J.~Dieudonn\'e, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{28} (1966), 5--255.
+
+\bibitem[EJZ10]{EJZ10} M.~Ershov and A.~Jaikin-Zapirain, \emph{Property (T) for noncommutative universal lattices}, Invent. Math. \textbf{179} (2010), no.~2, 303--347; arXiv:0809.4095v2.
+
+\bibitem[Fe26]{Fe26} A.~Ferudun, \emph{Property $(\tau)$ need not survive intersections of normal subgroups}, 4 October 2026, \url{https://doi.org/10.5281/zenodo.23137155}. Unrefereed note.
+
+\bibitem[HLW06]{HLW06} S.~Hoory, N.~Linial and A.~Wigderson, \emph{Expander graphs and their applications}, Bull. Amer. Math. Soc. (N.S.) \textbf{43} (2006), no.~4, 439--561.
+
+\bibitem[KN06]{KN06} M.~Kassabov and N.~Nikolov, \emph{Universal lattices and property tau}, Invent. Math. \textbf{165} (2006), no.~1, 209--224; arXiv:math/0502112v2.
+
+\bibitem[LLR08]{LLR08} D.~D. Long, A.~Lubotzky and A.~W. Reid, \emph{Heegaard genus and property $\tau$ for hyperbolic $3$-manifolds}, J. Topol. \textbf{1} (2008), no.~1, 152--158; arXiv:0709.0101.
+
+\bibitem[LM12]{LM12} A.~Lubotzky and C.~Meiri, \emph{Sieve methods in group theory I: Powers in linear groups}, J. Amer. Math. Soc. \textbf{25} (2012), no.~4, 1119--1148; arXiv:1107.3666v1.
+
+\bibitem[LSG22]{LSG22} B.~Longo and A.~Salehi Golsefidy, \emph{Toward super-approximation in positive characteristic}, J. Lond. Math. Soc. (2) \textbf{105} (2022), no.~2, 1200--1261; arXiv:1908.07014v2.
+
+\bibitem[Lu12]{Lu12} A.~Lubotzky, \emph{Expander graphs in pure and applied mathematics}, Bull. Amer. Math. Soc. (N.S.) \textbf{49} (2012), no.~1, 113--162; arXiv:1105.2389.
+
+\bibitem[LZ03]{LZ03} A.~Lubotzky and A.~\.Zuk, \emph{On property $(\tau)$}, preliminary version, 5 September 2003, \url{https://ma.huji.ac.il/~alexlub/BOOKS/On\%20property/On\%20property.pdf}.
+
+\bibitem[No87]{No87} M.~V. Nori, \emph{On subgroups of $\GL_n(\mathbb F_p)$}, Invent. Math. \textbf{88} (1987), no.~2, 257--275.
+
+\bibitem[PS16]{PS16} L.~Pyber and E.~Szab\'o, \emph{Growth in finite simple groups of Lie type}, J. Amer. Math. Soc. \textbf{29} (2016), no.~1, 95--146; arXiv:1005.1858v2.
+
+\bibitem[Sa26]{Sa26} L.~Sabatini, \emph{Cayley graphs of quasirandom groups}, arXiv:2606.03801v1, 2 June 2026. Preprint.
+
+\bibitem[SG17]{SG17} A.~Salehi Golsefidy, \emph{Super-approximation, I: $\mathfrak p$-adic semisimple case}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~23, 7190--7263; arXiv:1602.00403v2.
+
+\bibitem[SGS25]{SGS25} A.~Salehi Golsefidy and S.~Srinivas, \emph{Random walk on group extensions}, Trans. Amer. Math. Soc. \textbf{378} (2025), no.~4, 2363--2428.
+
+\bibitem[SGS26]{SGS26} A.~Salehi Golsefidy and S.~Srinivas, \emph{Random walks on direct products of groups}, J. Eur. Math. Soc. (JEMS) \textbf{28} (2026), no.~9, 4149--4173.
+
+\bibitem[SGV12]{SGV12} A.~Salehi Golsefidy and P.~P. Varj\'u, \emph{Expansion in perfect groups}, Geom. Funct. Anal. \textbf{22} (2012), no.~6, 1832--1891; arXiv:1108.4900v3.
+
+\bibitem[St67]{St67} R.~Steinberg, \emph{Lectures on Chevalley groups}, notes prepared by J.~Faulkner and R.~Wilson, Yale University, 1967. Also published as Univ. Lecture Ser. \textbf{66}, Amer. Math. Soc., Providence, RI, 2016. The page numbers refer to the notes of 1967.
+
+\bibitem[Stacks]{Stacks} The Stacks project authors, \emph{The Stacks project}, \url{https://stacks.math.columbia.edu}.
+
+\bibitem[Va12]{Va12} P.~P. Varj\'u, \emph{Expansion in $SL_d(\cO_K/I)$, $I$ square-free}, J. Eur. Math. Soc. (JEMS) \textbf{14} (2012), no.~1, 273--305; arXiv:1001.3664v1.
+
+\end{thebibliography}
+
+\end{document}

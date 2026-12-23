@@ -45,15 +45,15 @@
 
 \subsection{Verbatim quotation}
 \begin{quote}
-secondary: zbMATH review by Vassilis G. Papanicolaou: "Given \(\textbackslash lambda  \textbackslash neq  0\), \(N(E)\) is known to have only a limited smoothness in the energy \(E\) and this smoothness is expected to improve for \(\textbackslash lambda  \textbackslash to  0\) (which is also heuristically reasonable). However, at this point, one does not even seem to be able to establish a Lipschitz property of \(N(E)\), taking \(\textbackslash lambda \) small enough."
+secondary: zbMATH review by Vassilis G. Papanicolaou: "Given \(\lambda\neq0\), \(N(E)\) is known to have only a limited smoothness in the energy \(E\) and this smoothness is expected to improve for \(\lambda\to0\) (which is also heuristically reasonable). However, at this point, one does not even seem to be able to establish a Lipschitz property of \(N(E)\), taking \(\lambda\) small enough."
 \end{quote}
 
-\paragraph{Further quotation (AX1-041).} Location: Section 0 (Summary), paragraph after the discussion of [S-V-W], [B1]; Section 5 ("Further comments"), first sentence..
+\paragraph{Further quotation.} {\sloppy Source: J. Bourgain, "On the Furstenberg measure and density of states for the Anderson-Bernoulli model at small disorder", J. Anal. Math. 117 (2012), 273--295, arXiv:1101.2148. Location: Section~0 (Summary), p.~2 of the arXiv version; see also the first sentence of Section~5 ("Further comments").\par}
 \begin{quote}
 "Thus the result in this Note just falls short of establishing the conjectured Lipschitz regularity of IDS of the A-B model for small $\lambda$."
 \end{quote}
 
-\paragraph{Further quotation (AX2-011).} Location: 1307.6867, Section 0 (Introduction), 3rd paragraph; 1308.4562, Section 1, paragraph after (1.1)..
+\paragraph{Further quotation.} Sources: J. Bourgain, "An application of group expansion to the Anderson-Bernoulli model", Geom. Funct. Anal. 24 (2014), 49--62, arXiv:1307.6867, pp.~1 and~5 of the arXiv version; J. Bourgain, "On the local eigenvalue spacings for certain Anderson-Bernoulli Hamiltonians", Lecture Notes in Math. 2116 (2014), 85--96, arXiv:1308.4562, Section~1, after (1.1).
 \begin{quote}
 (1307.6867) "It is believed that in fact for $\lambda\to 0$, $\mathcal N(E)$ becomes arbitrarily smooth and in particular $\frac{d\mathcal N(E)}{dE}$ is bounded for $|\lambda|$ small enough. No result of this type for the A-B model seems presently known." ... "The purpose of this Note is to prove the following in support of the above conjecture." Also: "We did not explore  here how to handle the edges of the spectrum." (1308.4562) "It is believed that for $\lambda\not=0$ sufficiently small, the integrated density of states (IDS) $\mathcal N$ of $H$ is Lipschitz and becomes arbitrary smooth for $\lambda\to 0$. A first result in this direction was obtained in [\texttt{B1}], for small $\lambda$ with certain specific algebraic properties."
 \end{quote}
@@ -75,11 +75,13 @@ Pointer in the status table: Bourgain, J. Anal. Math. 117 (2012); Bourgain, GAFA
 
 \paragraph{Evidence}
 \begin{itemize}
-\item Holder exponent tending to 1 as $\lambda{}$ $\to{}$ 0: Bourgain, J. Anal. Math. 117 (2012) (arXiv:1101.2148); Hart-Virag, CMP 355 (2017), exponent 1 - c$\lambda{}$-type.
+\item Holder exponent tending to 1 as $\lambda{}$ $\to{}$ 0: Bourgain, J. Anal. Math. 117 (2012) (arXiv:1101.2148); Hart-Virag, CMP 355 (2017), 839--863, Theorem~1, exponent \(1-c_\gamma\lambda\) for \(\gamma<|E|<2-\gamma\), with the constant \(2\lambda^{-3}\); for \(h\ge e^{-1/\lambda}\) this is a Lipschitz bound with a constant \(C_\gamma\lambda^{-3}\).
 \item C$^{k}$-smooth IDS for special algebraic $\lambda{}$: Bourgain, GAFA 24 (2014) (arXiv:1307.6867, full text): "our Theorem applies in particular if $\lambda{}${}$^{-1}$ is a sufficiently large Pisot number and in this case the Furstenberg measure is absolutely continuous with C$^{k}$-density."
 \end{itemize}
 \paragraph{What remains}
 Lipschitz IDS for generic small $\lambda{}$. This needs non-arithmetic spectral gaps (P263, P311).
+
+Remark (ours, 22~December 2026): For every small \(\lambda\) and energies away from the band edges the integrated density of states is within \(\exp(-\lambda^{-1/12})\) of a \(C^k\) function with norm at most \(\lambda^{-C}\), see the sheet P263, section ``Our progress'', Theorem~2; this says nothing about smaller scales, so it does not give the Lipschitz property. The proof is AI-generated, not refereed, and not checked by a human; another AI agent audited it.
 
 \section{Our progress}
 No progress yet.

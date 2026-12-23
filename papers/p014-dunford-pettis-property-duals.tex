@@ -1,0 +1,449 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The Dunford-Pettis property of an l-infinity-sum of finite-dimensional spaces does not pass to the l-infinity-sum of the dual spaces},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+
+\begin{document}
+
+\title[The Dunford--Pettis property and sums of duals]{The Dunford--Pettis property of an $\ell_\infty$-sum\\ of finite-dimensional spaces does not pass\\ to the $\ell_\infty$-sum of the dual spaces}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46B20; Secondary 46B07, 46B09, 46B45}
+\keywords{Dunford--Pettis property, sums of finite-dimensional Banach spaces, duality, dyadic tree}
+
+\begin{abstract}
+A Banach space $E$ has the Dunford--Pettis property if $\vphi_i(x_i)\to0$ for all weakly null sequences $(x_i)$ in $E$ and $(\vphi_i)$ in $E^*$. In 1981 J.~Bourgain asked the following question. Suppose that the $\ell_\infty$-sum of a sequence $(X_n)$ of finite-dimensional Banach spaces has this property. Does the $\ell_\infty$-sum of the dual spaces $X_n^*$ have it too? We show that the answer is no. In our example $X_n$ is the space of all functions $f$ on the $2^n$ leaves of a dyadic tree of depth $n$. The norm of $f$ is computed from the values $|f(t)|$ by going from the leaves to the root and applying the map $(a,b)\mapsto\frac12(a+b)+\frac1{8l}|a-b|$ on level $l$, counted from the root. The $\ell_\infty$-sum of the duals fails the property because $\sum1/l=\infty$. Because $\sum1/l^2<\infty$, the norms are almost additive on nonnegative functions far from the root, and this suffices to carry over Bourgain's proof for $\ell_\infty$-sums of $L^1$-spaces. We do not characterize the sequences $(X_n)$ whose $\ell_\infty$-sum has the property. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A Banach space $E$ has the \emph{Dunford--Pettis property} (DPP) if $\vphi_i(x_i)\to0$ whenever $x_i\to0$ weakly in $E$ and $\vphi_i\to0$ weakly in $E^*$. This is the definition in \cite[p.~265]{Bo81}; for its equivalence with the original one see \cite[pp.~136--138]{Gr53}. If $X_1,X_2,\dots$ are Banach spaces, then $(\bigoplus_nX_n)_\infty$ denotes the space of all bounded sequences $x=(x_n)$, $x_n\in X_n$, with the norm $\sup_n\|x_n\|$. Bourgain writes $\bigoplus_\infty X_n$ for it. He concludes \cite{Bo81} with a list of remarks and problems; the last one is this (p.~272).
+
+\begin{quote}\small
+4. So far, we do not know the answer to the following question: Suppose $(X_n)$ a sequence of finite dimensional Banach spaces such that $\bigoplus_\infty X_n$ is D-P. Does $\bigoplus_\infty X_n^*$ then have the D-P property?
+\end{quote}
+
+\begin{theorem}\label{thm:main}
+There are finite-dimensional real Banach spaces $X_1,X_2,\dots$ such that $(\bigoplus_nX_n)_\infty$ has the Dunford--Pettis property and $(\bigoplus_nX_n^*)_\infty$ does not have it.
+\end{theorem}
+
+So the answer is no. Since $X_n^{**}=X_n$, the converse implication fails as well: take $X_n^*$ in place of $X_n$. The spaces are described in Section~\ref{sec:spaces}, and $\dim X_n=2^n$. The same example works for complex scalars (Remark~\ref{rem:complex}).
+
+\medskip
+\noindent\emph{What was known.} The main result of \cite{Bo81} is that $\ell_\infty$-sums of $L^1$-spaces have the DPP (Theorem~1 there). So for $X_n=\ell_1^n$ both sums have it, since $(\bigoplus_n\ell_\infty^n)_\infty=\ell_\infty$ has it by Grothendieck's theorem on spaces $C(K)$ \cite[Th\'eor\`eme~1, p.~139]{Gr53}. For $X_n=\ell_2^n$ both sums fail it, because $(\bigoplus_n\ell_2^n)_\infty$ contains a complemented copy of $\ell_2$ \cite[p.~270]{Bo81}. It was also known that the DPP does not pass from a space to its dual. An example of Stegall is the $\ell_1$-sum of the spaces $\ell_2^n$, whose dual is $(\bigoplus_n\ell_2^n)_\infty$; see \cite[Example~4]{CG94}. Further examples are in \cite[Corollary~11]{GG01}. In the other direction, $E$ has the DPP if $E^*$ has it \cite[p.~136]{Gr53}. Bourgain's question asks for the duals of the finite-dimensional summands, and these examples do not decide it. Castillo and Gonz\'alez repeated it in their survey \cite[Question~1, p.~7]{CG94}; they write $\ell_n^1$ for $\ell_1^n$:
+
+\begin{quote}\small
+(a) Let $\{X_n\}$ be a sequence of finite dimensional spaces. Is it possible to obtain conditions implying that $\ell_\infty(X_n)$ has the \emph{DPP}? This is a difficult question. Bourgain [B1] proved that $\ell_\infty(\ell_n^1)$ has the \emph{DPP}, and asked if $\ell_\infty(X_n^*)$ has the \emph{DPP} when $\ell_\infty(X_n)$ has it.
+\end{quote}
+
+\noindent We found no earlier answer in the literature up to December 2026. Two sources could not be read in full. Of \cite{Ta83} we read the abstract, the references and the definition of the space as given by Rodr\'iguez \cite[Section~2.1]{Ro17}. We had no access to the published text of pages 107--109 of \cite{CM97}.
+
+\medskip
+\noindent\emph{The idea.} The norm of $f\in X_n$ is an average of $|f|$ over the leaves of a dyadic tree, but at the $l$-th branching, counted from the root, the two halves get the weights $\frac12(1\pm\eta_l)$, $\eta_l=\frac1{4l}$, always in favour of the larger half. For the indicator function of a single leaf the factors multiply to $\prod_{l\le n}(1+\eta_l)$, which tends to infinity with $n$. This is why averages of many independent random leaves, normalized in $X_n$, have small norms in the mean (Lemma~\ref{lem:random}). The dual functionals satisfy an upper $2$-estimate (Lemma~\ref{lem:two}). So random leaves give weakly null sequences $(u_i)$ in the sum of the duals and $(v_i)$ in its dual space with $v_i(u_i)=1$. For two nonnegative functions $f$ and $g$ the triangle inequality can lose a factor $1+\eta_l$ at one branching, but there is a loss only if the shares of $f$ in $f+g$ in the two halves differ. Along the tree these shares behave like a bounded martingale, so in the mean the squares of the differences have a bounded sum. Since also $\sum\eta_l^2<\infty$, the total loss is small far from the root, and there the norm is almost additive, like the norm of $L^1$ (Lemma~\ref{lem:add}).
+
+\medskip
+\noindent\emph{Credit.} The proof that $(\bigoplus_nX_n)_\infty$ has the DPP follows the plan of \cite[Section~2]{Bo81}: a control measure on $\N$, a control function, a sequence of functions with vanishing averages, and Riesz products. What is new is that almost additivity far from the root is enough for this plan. The proof that the sum of the duals fails the DPP uses averages over independent random nodes of a dyadic tree. This device occurs already in the work of Talagrand \cite{Ta83}. He constructed a space $E$, normed with the help of a dyadic tree, such that $E^*$ has the Schur property while $C([0,1],E)$ and $L^1([0,1],E^*)$ fail the DPP; see \cite[Section~2.1]{Ro17} for the norm of $E$ and for the weakly null sequence of random nodes in $L^1([0,1],E^*)$. The subspaces $E_n$ of $E$ spanned by the nodes of length at most $n$ do not answer Bourgain's question: in $E_n$ the nodes of length $n$ span a $1$-complemented isometric copy of $\ell_2^{2^n}$, so both sums fail the DPP, as in the case of $\ell_2^n$.
+
+\medskip
+\noindent\emph{What stays open.} We do not give a criterion for the DPP of $(\bigoplus_nX_n)_\infty$, so the first part of the question in \cite{CG94} stays open. We also do not know which natural additional assumptions on the spaces $X_n$ would make the answer to Bourgain's question positive. An unconditional basis is not enough: the norm of $X_n$ in our example depends only on $|f|$.
+
+\section{The spaces}\label{sec:spaces}
+
+Let $\eta_l=\frac1{4l}$ for $l\ge1$. Of these numbers we need only the following (see also Remark~\ref{rem:weights}):
+\begin{equation}\label{eq:eta}
+0<\eta_l\le\tfrac14,\qquad\sum_l\eta_l=\infty,\qquad\sum_l\eta_l^2<\infty .
+\end{equation}
+For $0\le\eta\le\frac14$ and $a,b\ge0$ put
+\begin{equation}\label{eq:F}
+F_\eta(a,b)=\tfrac12(a+b)+\tfrac12\eta\,|a-b|=\max_{|\sigma|\le\eta}\bigl[\tfrac12(1+\sigma)a+\tfrac12(1-\sigma)b\bigr].
+\end{equation}
+So $F_\eta$ is increasing in $a$ and in $b$, positively homogeneous and subadditive, $F_\eta(1,1)=1$, and $F_\eta(a,b)\ge\frac12(a+b)$.
+
+Let $L\ge1$ and $T_L=\{0,1\}^L$. The elements of $T_L$ are the leaves of the dyadic tree of depth $L$, and its nodes are the words $s$ in the letters $0,1$ of length $|s|\le L$. The root is the empty word $\emptyset$. A node $s$ with $|s|<L$ has the two successors $s0$ and $s1$. We write $[s]$ for the set of leaves that begin with $s$. For $f\colon T_L\to\R$ define
+\begin{equation}\label{eq:V}
+V_t(f)=|f(t)|\quad(|t|=L),\qquad V_s(f)=F_{\eta_{|s|+1}}\bigl(V_{s0}(f),V_{s1}(f)\bigr)\quad(|s|<L),\qquad\|f\|_L=V_\emptyset(f).
+\end{equation}
+\emph{$X_L$ is the space of all functions $f\colon T_L\to\R$ with the norm $\|\cdot\|_L$.} The following facts are proved by induction from the leaves to the root.
+\begin{enumerate}
+\item[(F1)] $V_s$ is a seminorm, $V_s(f)$ depends only on the restriction of $|f|$ to $[s]$ and is increasing in it, and $V_s(\one)=1$. Hence $V_s(f)\le\max_{[s]}|f|$.
+\item[(F2)] For $1\le m\le L$, $\|f\|_L$ is the norm in $X_m$ of the function $s\mapsto V_s(f)$ on $T_m$. Hence, if $V_s(f)\le c\,V_s(g)$ for all $s$ with $|s|=m$, then $\|f\|_L\le c\,\|g\|_L$.
+\item[(F3)] If $|s|=m$, then the mean of $|f|$ over $[s]$ is at most $V_s(f)$, and $V_s(f)\le2^m\|f\|_L$. For the second inequality note that $V_{s0}(f)$ and $V_{s1}(f)$ are at most $2V_s(f)$.
+\end{enumerate}
+By (F1) and (F3) with $m=L$, $\|\cdot\|_L$ is indeed a norm.
+
+We call a probability measure $Q$ on $T_L$ \emph{admissible} if every $[s]$ has positive measure and, for $|s|<L$, $Q([s0])/Q([s])$ lies between $\frac12(1-\eta_{|s|+1})$ and $\frac12(1+\eta_{|s|+1})$; then the same is true for $Q([s1])/Q([s])$. Write $\E_Q[f\,|\,s]=Q([s])^{-1}\sum_{t\in[s]}f(t)Q(\{t\})$. By \eqref{eq:F} and induction from the leaves to the root,
+\begin{equation}\label{eq:adm}
+\bigl|\E_Q[f\,|\,s]\bigr|\le V_s(f)\qquad\text{for every admissible $Q$ and every node $s$.}
+\end{equation}
+Moreover, for every $f$ there is an admissible $Q$ such that
+\begin{equation}\label{eq:opt}
+\E_Q\bigl[|f|\,\big|\,s\bigr]=V_s(f)\qquad\text{for every node $s$.}
+\end{equation}
+To see this, take at each node a number $\sigma$ for which the maximum in \eqref{eq:F} with $a=V_{s0}(f)$, $b=V_{s1}(f)$ is attained, and let $Q([s0])/Q([s])=\frac12(1+\sigma)$. We say that such a $Q$ is \emph{optimal for $f$}.
+
+Theorem~\ref{thm:main} follows from the next theorem.
+
+\begin{theorem}\label{thm:YW}
+Let $Y=(\bigoplus_{L\ge1}X_L)_\infty$ and $W=(\bigoplus_{L\ge1}X_L^*)_\infty$. Then $W$ does not have the DPP, and $Y$ has it.
+\end{theorem}
+
+The two statements are proved in Sections \ref{sec:W} and \ref{sec:add}--\ref{sec:Y}. We shall need the following lemma on other index sets.
+
+\begin{lemma}\label{lem:compl}
+Let $(L_k)_{k\in I}$ be a finite or countable family of positive integers. If $Y$ has the DPP, then so does $(\bigoplus_{k\in I}X_{L_k})_\infty$. If $W$ has the DPP, then so does $(\bigoplus_{k\in I}X_{L_k}^*)_\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $M\le L$. For $f\in X_M$ let $(Jf)(t)=f(t_1\dots t_M)$, and for $g\in X_L$ let $(Pg)(s)$ be the mean of $g$ over $[s]$, $|s|=M$. By (F1) and (F3), $V_s(Jf)=|f(s)|$ and $|(Pg)(s)|\le V_s(g)$ for $|s|=M$. So the maps $J\colon X_M\to X_L$ and $P\colon X_L\to X_M$ have norm at most $1$ by (F2), and $PJ=\mathrm{id}$. The adjoint maps satisfy $J^*P^*=\mathrm{id}$ on $X_M^*$. Now choose different integers $L_k'\ge L_k$, $k\in I$. We apply these maps for the pairs $L_k\le L'_k$ in the coordinates and fill the other coordinates with $0$. This gives operators $J\colon E_0\to E$ and $P\colon E\to E_0$ with $PJ=\mathrm{id}$ and with norms at most $1$ for $E_0=(\bigoplus_{k\in I}X_{L_k})_\infty$, $E=Y$ and, with $P^*,J^*$ in place of $J,P$, for $E_0=(\bigoplus_{k\in I}X^*_{L_k})_\infty$, $E=W$. If $x_i\to0$ weakly in $E_0$ and $\vphi_i\to0$ weakly in $E_0^*$, then $Jx_i\to0$ weakly in $E$ and $P^*\vphi_i\to0$ weakly in $E^*$, and $\vphi_i(x_i)=(P^*\vphi_i)(Jx_i)$. So the DPP passes from $E$ to $E_0$.
+\end{proof}
+
+\section{The sum of the duals fails the property}\label{sec:W}
+
+Put $\Pi_m=\prod_{l=1}^m(1+\eta_l)$. By \eqref{eq:eta}, $\Pi_m\to\infty$. For $t\in T_L$ let $\tau_L=\|\one_{\{t\}}\|_L$. Since $F_\eta(a,0)=F_\eta(0,a)=\frac12(1+\eta)a$, we have $V_s(\one_{\{t\}})=2^{-(L-m)}\,\Pi_L/\Pi_m$ if $|s|=m$ and $t\in[s]$. In particular $\tau_L=2^{-L}\Pi_L$ does not depend on $t$. Define
+\[
+y_t=\tau_L^{-1}\one_{\{t\}}\in X_L,\qquad w_t\in X_L^*,\quad w_t(f)=\tau_Lf(t)\qquad(t\in T_L).
+\]
+Then $w_t(y_t)=1$, and for $|s|=m$
+\begin{equation}\label{eq:Vy}
+V_s(y_t)=2^m/\Pi_m\quad\text{if }t\in[s],\qquad V_s(y_t)=0\quad\text{if }t\notin[s].
+\end{equation}
+
+\begin{lemma}\label{lem:two}
+We have $\sum_{t\in T_L}w_t(f)^2\le\|f\|_L^2$ for all $f\in X_L$. Hence $\bigl\|\sum_tb_tw_t\bigr\|_{X_L^*}\le\bigl(\sum_tb_t^2\bigr)^{1/2}$ for all real numbers $b_t$, $t\in T_L$.
+\end{lemma}
+
+\begin{proof}
+Let $a\ge b\ge0$ and $0\le\eta\le\frac14$. Then $\frac{1-\eta}{1+\eta}\ge\frac35$, so
+\[
+F_\eta(a,b)=\tfrac12(1+\eta)\Bigl(a+\frac{1-\eta}{1+\eta}\,b\Bigr)\ge\tfrac12(1+\eta)\bigl(a+\tfrac35b\bigr)\ge\tfrac12(1+\eta)(a^2+b^2)^{1/2},
+\]
+because $(a+\frac35b)^2\ge a^2+\frac65ab\ge a^2+b^2$. By symmetry this holds for all $a,b\ge0$. Iterating from the leaves to the root we get $\|f\|_L^2\ge\prod_{l\le L}\frac14(1+\eta_l)^2\sum_tf(t)^2=\tau_L^2\sum_tf(t)^2$. The second statement follows from the first and the Cauchy--Schwarz inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:random}
+Let $1\le m\le L$ and $4^m\le n$, and let $t_1,\dots,t_n$ be independent and uniformly distributed in $T_L$. Then $\E\bigl\|\frac1n\sum_{i=1}^ny_{t_i}\bigr\|_L\le2/\Pi_m$.
+\end{lemma}
+
+\begin{proof}
+For $|s|=m$ let $n_s$ be the number of all $i$ with $t_i\in[s]$. By \eqref{eq:Vy}, $V_s(\sum_iy_{t_i})\le2^mn_s/\Pi_m$. So by (F2), with $(n_s)$ considered as an element of $X_m$, and by (F1),
+\[
+\Bigl\|\frac1n\sum_{i=1}^ny_{t_i}\Bigr\|_L\le\frac{2^m}{n\,\Pi_m}\bigl\|(n_s)\bigr\|_m\le\frac{2^m}{n\,\Pi_m}\Bigl(\frac n{2^m}+\max_s\Bigl|n_s-\frac n{2^m}\Bigr|\Bigr).
+\]
+The number $n_s$ has mean $n2^{-m}$ and variance at most $n2^{-m}$, and there are $2^m$ words $s$. So the expectation of the maximum is at most $\bigl(\sum_s\operatorname{Var}n_s\bigr)^{1/2}\le n^{1/2}$. Hence the expectation of the left-hand side is at most $(1+2^mn^{-1/2})/\Pi_m\le2/\Pi_m$.
+\end{proof}
+
+\begin{proposition}\label{prop:W}
+The space $W$ does not have the DPP.
+\end{proposition}
+
+\begin{proof}
+For $N\ge1$ let $\Omega_N$ be the set of all $N$-tuples $\omega=(t_1,\dots,t_N)$ of pairwise different elements of $T_{2N}$, and let $\E_\omega$ be the average over $\omega\in\Omega_N$. If $t_1,\dots,t_N$ are independent and uniformly distributed in $T_{2N}$, then they are pairwise different with probability at least $1-N^24^{-N}\ge\frac12$. Therefore
+\begin{equation}\label{eq:indep}
+\E_\omega\,G(t_1,\dots,t_N)\le2\,\E\,G(t_1,\dots,t_N)\qquad\text{for every }G\ge0,
+\end{equation}
+where on the right-hand side the $t_i$ are independent and uniformly distributed. Let $W'$ be the $\ell_\infty$-sum of the spaces $X_{2N}^*$ over all pairs $(N,\omega)$ with $N\ge1$ and $\omega\in\Omega_N$. By Lemma~\ref{lem:compl} it is enough to show that $W'$ does not have the DPP.
+
+For $i\ge1$ define $u_i\in W'$ by $u_i(N,\omega)=w_{t_i}$ if $i\le N$ and $u_i(N,\omega)=0$ if $i>N$. Since $t_1,\dots,t_N$ are pairwise different, Lemma~\ref{lem:two} gives $\|\sum_ib_iu_i\|\le(\sum_ib_i^2)^{1/2}$ for all finite sums. So there is a bounded operator $\ell_2\to W'$ which maps the $i$-th unit vector to $u_i$, and hence $u_i\to0$ weakly.
+
+Let $\cU$ be a free ultrafilter on $\N$ and define $v_i\in(W')^*$ by
+\[
+v_i(z)=\lim_{N\to\cU}\E_\omega\bigl\langle z(N,\omega),y_{t_i}\bigr\rangle\qquad(z\in W').
+\]
+The expression is defined for $N\ge i$ and bounded by $\|z\|$. We have $v_i(u_i)=1$ for all $i$, so it remains to show that $v_i\to0$ weakly in $(W')^*$, that is, $\psi(v_i)\to0$ for every $\psi\in(W')^{**}$. Let $F\subset\N$ have $n$ elements and let $m\ge1$, $4^m\le n$. For $N\ge\max F$ we have $m\le n\le N$, and we can apply \eqref{eq:indep} and Lemma~\ref{lem:random} to the leaves $t_i$, $i\in F$. This gives
+\[
+\Bigl\|\frac1n\sum_{i\in F}v_i\Bigr\|\le\lim_{N\to\cU}\E_\omega\Bigl\|\frac1n\sum_{i\in F}y_{t_i}\Bigr\|_{2N}\le\frac4{\Pi_m}.
+\]
+Since $\Pi_m\to\infty$, the norms of $\frac1n\sum_{i\in F}v_i$, $|F|=n$, tend to $0$ uniformly in $F$ as $n\to\infty$. If $\psi(v_i)\not\to0$ for some $\psi$, then, after a change of the sign of $\psi$, there are $c>0$ and an infinite set $A\subset\N$ with $\psi(v_i)\ge c$ for all $i\in A$. Then $\|\frac1n\sum_{i\in F}v_i\|\ge c/\|\psi\|$ for every $F\subset A$ with $n$ elements, a contradiction.
+\end{proof}
+
+\section{The norms are almost additive far from the root}\label{sec:add}
+
+For $m\ge0$ let $\delta_m=2\bigl(\sum_{l>m}\eta_l^2\bigr)^{1/2}$. Then $\delta_0>\delta_1>\cdots$ and $\delta_m\to0$. For $\eta_l=\frac1{4l}$ we have $\delta_0=\pi/\sqrt{24}<1$.
+
+\begin{lemma}\label{lem:add}
+Let $f,g\colon T_L\to[0,\infty)$ and $|s|=m\le L$. Then $V_s(f+g)\ge(1-\delta_m)\bigl(V_s(f)+V_s(g)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Write $\delta=\delta_m$. For $a,b\ge0$ let $\Phi(a,b)=a+b-\delta\frac{ab}{a+b}$, and $\Phi(0,0)=0$. Then
+\begin{equation}\label{eq:Phi}
+(1-\tfrac\delta4)(a+b)\le\Phi(a,b)\le a+b .
+\end{equation}
+We first show that for $0<\eta\le\frac14$ and $a_0,a_1,b_0,b_1\ge0$, with $a=F_\eta(a_0,a_1)$ and $b=F_\eta(b_0,b_1)$,
+\begin{equation}\label{eq:step}
+F_\eta\bigl(\Phi(a_0,b_0),\Phi(a_1,b_1)\bigr)\ge\Bigl(1-\frac{3\eta^2}\delta\Bigr)\Phi(a,b).
+\end{equation}
+Let $A=a+b$; we may assume $A>0$. By \eqref{eq:F} there are weights $p_0,p_1$ and $q_0,q_1$ in $[\frac12(1-\eta),\frac12(1+\eta)]$ with $p_0+p_1=q_0+q_1=1$, $a=p_0a_0+p_1a_1$ and $b=q_0b_0+q_1b_1$. Let $\lambda=a/A$, $A_i=a_i+b_i$ and $\lambda_i=a_i/A_i$, with $\lambda_i=\lambda$ if $A_i=0$. A direct computation gives
+\begin{equation}\label{eq:ident}
+\Phi(a_i,b_i)=\bigl(1-\delta(1-\lambda)^2\bigr)a_i+(1-\delta\lambda^2)\,b_i+\delta A_i(\lambda_i-\lambda)^2\qquad(i=0,1),
+\end{equation}
+and $\Phi(a,b)=(1-\delta(1-\lambda)^2)a+(1-\delta\lambda^2)b$. Let $r_i=\lambda p_i+(1-\lambda)q_i$. These are again weights in $[\frac12(1-\eta),\frac12(1+\eta)]$ with sum $1$. So $D_a=a-\sum_ir_ia_i$ and $D_b=b-\sum_ir_ib_i$ are nonnegative by \eqref{eq:F}, and by \eqref{eq:ident}
+\[
+F_\eta\bigl(\Phi(a_0,b_0),\Phi(a_1,b_1)\bigr)\ge\sum_ir_i\Phi(a_i,b_i)\ge\Phi(a,b)-(D_a+D_b)+\delta\sum_ir_iA_i(\lambda_i-\lambda)^2 .
+\]
+Here $D_a=(1-\lambda)\sum_i(p_i-q_i)a_i$ and $D_b=\lambda\sum_i(q_i-p_i)b_i$. Since $(1-\lambda)a_i-\lambda b_i=A_i(\lambda_i-\lambda)$, $|p_i-q_i|\le\eta$ and $r_i\ge\frac38$, we get
+\[
+D_a+D_b=\sum_i(p_i-q_i)A_i(\lambda_i-\lambda)\le\tfrac83\,\eta\sum_ir_iA_i|\lambda_i-\lambda| .
+\]
+Now $\delta x^2-\frac83\eta x\ge-\frac{16}9\frac{\eta^2}\delta$ for all real $x$. Moreover $\sum_ir_iA_i\le a+b\le\frac43\Phi(a,b)$ by \eqref{eq:F} and \eqref{eq:Phi}. Since $\frac{16}9\cdot\frac43<3$, this proves \eqref{eq:step}.
+
+For $l>m$ we have $3\eta_l^2/\delta\le\frac34\delta<1$. So we can apply \eqref{eq:step} with $\eta=\eta_l$ for $l=L,L-1,\dots,m+1$. At the leaves $V_t(f+g)=f(t)+g(t)\ge\Phi(V_t(f),V_t(g))$. By induction from the leaves to the node $s$, and by the monotonicity and homogeneity of the functions $F_{\eta_l}$,
+\[
+V_s(f+g)\ge\prod_{l=m+1}^L\Bigl(1-\frac{3\eta_l^2}\delta\Bigr)\Phi\bigl(V_s(f),V_s(g)\bigr)\ge\Bigl(1-\frac34\delta\Bigr)\Bigl(1-\frac\delta4\Bigr)\bigl(V_s(f)+V_s(g)\bigr),
+\]
+because $\prod_l(1-x_l)\ge1-\sum_lx_l$ for $x_l\in[0,1]$, and $\sum_{l>m}3\eta_l^2/\delta=\frac34\delta$. The product of the two constants is at least $1-\delta$.
+\end{proof}
+
+By induction on $k$ we obtain for $f_1,\dots,f_k\colon T_L\to[0,\infty)$ and $|s|=m\le L$
+\begin{equation}\label{eq:addk}
+\sum_{i=1}^kV_s(f_i)\le(1-\delta_m)^{-k}\,V_s\Bigl(\sum_{i=1}^kf_i\Bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:zero}
+Let $\theta\colon T_L\to[0,\infty)$, let $Q$ be an admissible measure that is optimal for $\theta$, let $|s|=m\le L$, and let $f\colon T_L\to[-1,1]$ satisfy $\E_Q[\theta f\,|\,s]=0$. Then $V_s\bigl(\theta(1+f)\bigr)\le\frac{1+\delta_m}{1-\delta_m}\,V_s(\theta)$.
+\end{lemma}
+
+\begin{proof}
+Let $h=\frac12\theta(1+f)$ and $h'=\frac12\theta(1-f)$. Both functions are nonnegative and $h+h'=\theta$. By \eqref{eq:adm} and \eqref{eq:opt}, $V_s(h')\ge\E_Q[h'\,|\,s]=\frac12\E_Q[\theta\,|\,s]=\frac12V_s(\theta)$. So Lemma~\ref{lem:add} gives $V_s(h)\le(1-\delta_m)^{-1}V_s(\theta)-V_s(h')\le\frac12\,\frac{1+\delta_m}{1-\delta_m}\,V_s(\theta)$.
+\end{proof}
+
+\section{Two general lemmas}\label{sec:general}
+
+From now on $e_1,e_2,\dots$ are signs, $e_j=\pm1$, and $\E$ is the average over independent and symmetric random signs. A \emph{convex combination} over a set $A$ of indices is a family of numbers $a_i\ge0$, $i\in A$, of which only finitely many are different from $0$, with $\sum_ia_i=1$. The next lemma is used in \cite[p.~268]{Bo81} without proof.
+
+\begin{lemma}\label{lem:mazur}
+Let $x_i\to0$ weakly in a Banach space $E$, let $A\subset\N$ be infinite and $\beta>0$. Then there is a convex combination $(a_i)$ over $A$ such that $\bigl\|\sum_ia_ie_ix_i\bigr\|\le\beta$ for all choices of the signs $e_i$.
+\end{lemma}
+
+\begin{proof}
+The unit ball $B_{E^*}$ of $E^*$ is compact in the weak$^*$ topology (Banach--Alaoglu, \cite[Theorem~4.53]{Ne22}). The functions $G_i(\psi)=|\psi(x_i)|$ on $B_{E^*}$ are continuous, uniformly bounded and tend to $0$ pointwise. By the Riesz representation theorem \cite[Theorem~4.2]{Ne22} and dominated convergence, $G_i\to0$ weakly in $C(B_{E^*})$. Closed convex sets are weakly closed \cite[Proposition~4.46]{Ne22}. So there is a convex combination over $A$ with $\sum_ia_iG_i\le\beta$ on $B_{E^*}$. For all signs and all $\psi\in B_{E^*}$ we get $|\psi(\sum_ia_ie_ix_i)|\le\sum_ia_iG_i(\psi)\le\beta$.
+\end{proof}
+
+Let $E_1,E_2,\dots$ be Banach spaces and $Z=(\bigoplus_nE_n)_\infty$. For $\vphi\in Z^*$ and $M\subset\N$ let $|\vphi|(M)$ be the supremum of $\vphi(x)$ over all $x$ in the unit ball of $Z$ with $x_n=0$ for $n\notin M$. If $M$ and $M'$ are disjoint, then $|\vphi|(M\cup M')=|\vphi|(M)+|\vphi|(M')$, because the norm of $Z$ is a supremum over the coordinates. So $|\vphi|$ is a finitely additive measure on the subsets of $\N$, and $|\vphi|(\N)=\|\vphi\|$.
+
+\begin{lemma}[{cf.\ \cite[Lemma~3]{Bo81}}]\label{lem:equi}
+Let $\vphi_i\to0$ weakly in $Z^*$, $\|\vphi_i\|\le1$, and $\nu=\sum_i2^{-i}|\vphi_i|$. For every $\gamma>0$ there is $\kappa>0$ such that $\nu(M)<\kappa$ implies $|\vphi_i|(M)\le\gamma$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Suppose that this fails for some $\gamma$. For each fixed $i$ we have $|\vphi_i|(M)\le2^i\nu(M)$. So we can choose successively sets $M_1,M_2,\dots$ and indices $i_1<i_2<\cdots$ such that
+\[
+|\vphi_{i_k}|(M_k)>\gamma,\qquad|\vphi_{i_j}|(M_k)\le3^{-k}\gamma\quad(j<k).
+\]
+Indeed, if $\nu(M_k)$ is so small that $|\vphi_i|(M_k)\le3^{-k}\gamma$ for all $i\le i_{k-1}$, then $i_k>i_{k-1}$. By Lemma~\ref{lem:mazur} there is a convex combination $(a_k)$ with $\|\sum_ka_ke_k\vphi_{i_k}\|\le\gamma/4$ for all signs. Let $a_k=0$ for $k>r$, and let $M_k'=M_k\setminus\bigcup_{k<j\le r}M_j$ for $k\le r$. These sets are pairwise disjoint, and $|\vphi_{i_k}|(M'_k)>\gamma-\sum_{j>k}3^{-j}\gamma\ge\gamma/2$. Choose $x^k$ in the unit ball of $Z$ with $x^k_n=0$ for $n\notin M_k'$ and $\vphi_{i_k}(x^k)\ge\gamma/2$. Then $\|\sum_ke_kx^k\|\le1$ for all signs, and hence
+\[
+\frac\gamma4\ge\E\,\Bigl(\sum_ka_ke_k\vphi_{i_k}\Bigr)\Bigl(\sum_je_jx^j\Bigr)=\sum_ka_k\vphi_{i_k}(x^k)\ge\frac\gamma2,
+\]
+a contradiction.
+\end{proof}
+
+\section{A control function for weakly null sequences in \texorpdfstring{$Y$}{Y}}\label{sec:control}
+
+The elements of $Y$ are the bounded sequences $x=(x_n)$ with $x_n\in X_n$, that is, $x_n$ is a function on $T_n$. Products, absolute values and inequalities between elements of $Y$ are understood pointwise.
+
+\begin{lemma}\label{lem:sub}
+Let $\cU$ be an ultrafilter on $\N$ and $0<\eps\le1$. Let $h^k\in Y$, $h^k\ge0$, $\|h^k\|\le1$ and $\lim_{n\to\cU}\|h^k_n\|_n\ge\eps$ for all $k\ge1$. Then there is an infinite set $A\subset\N$ such that $\lim_{n\to\cU}\bigl\|\sum_ka_kh^k_n\bigr\|_n\ge\frac\eps2$ for every convex combination $(a_k)$ over $A$.
+\end{lemma}
+
+\begin{proof}
+If $\cU$ is not free, there is an $n_0$ such that the limits are the values at $n_0$. Since $\dim X_{n_0}<\infty$, a subsequence of $(h^k_{n_0})_k$ converges to some $h\in X_{n_0}$ with $\|h\|_{n_0}\ge\eps$. We let $A$ consist of the indices $k$ of this subsequence with $\|h^k_{n_0}-h\|_{n_0}\le\frac\eps2$.
+
+Let $\cU$ be free. For $x\in Y$ and a word $s$ of any length put $V_s(x)=\lim_{n\to\cU}V_s(x_n)$; this is defined because $V_s(x_n)$ is defined for $n\ge|s|$, and $V_s(x_n)\le2^{|s|}\|x\|$ by (F3). Since the functions $F_\eta$ are continuous, we have
+\begin{equation}\label{eq:rec}
+V_s(x)=F_{\eta_{|s|+1}}\bigl(V_{s0}(x),V_{s1}(x)\bigr)\quad\text{for all }s,\qquad V_\emptyset(x)=\lim_{n\to\cU}\|x_n\|_n,
+\end{equation}
+and Lemma~\ref{lem:add} holds for nonnegative $f,g\in Y$. Passing to a subsequence we may assume that $H(s)=\lim_{k\to\infty}V_s(h^k)$ exists for all words $s$. The numbers $H(s)$ also satisfy the recursion in \eqref{eq:rec}, and $H(\emptyset)\ge\eps$.
+
+Choose $m_1<m_2<\cdots$ with $\prod_j(1-\delta_{m_j})\ge\frac34$, and then $k_1<k_2<\cdots$ with $V_s(h^{k_j})\ge\frac34H(s)$ for all $s$ with $|s|=m_j$; there are only finitely many such $s$. Let $A=\{k_1,k_2,\dots\}$. For $b_1,\dots,b_r\ge0$ let
+\[
+g_j=\sum_{i=j}^rb_ih^{k_i},\qquad B_j=\sum_{i=j}^rb_i,\qquad c_j=\frac34\prod_{i=j}^r(1-\delta_{m_i})\qquad(1\le j\le r).
+\]
+We claim that $V_s(g_j)\ge c_jB_jH(s)$ if $|s|=m_j$. This is clear for $j=r$. Let $j<r$ and suppose that the claim holds for $j+1$. Since $V_s(g_{j+1})$ and $H(s)$ satisfy the same recursion and the $F_\eta$ are monotone and homogeneous, the inequality $V_s(g_{j+1})\ge c_{j+1}B_{j+1}H(s)$ passes from the words of length $m_{j+1}$ to all shorter words. For $|s|=m_j$, Lemma~\ref{lem:add} now gives
+\[
+V_s(g_j)\ge(1-\delta_{m_j})\bigl(b_jV_s(h^{k_j})+V_s(g_{j+1})\bigr)\ge(1-\delta_{m_j})\bigl(\tfrac34b_j+c_{j+1}B_{j+1}\bigr)H(s)\ge c_jB_jH(s),
+\]
+since $c_{j+1}\le3/4$. This proves the claim. The inequality for $j=1$ passes to the root. So $V_\emptyset(g_1)\ge c_1B_1H(\emptyset)\ge(9/16)\,\eps B_1$, and $V_\emptyset(g_1)$ is the limit of the norms of $\sum_ib_ih^{k_i}_n$ along $\cU$.
+\end{proof}
+
+\begin{lemma}[{cf.\ \cite[Lemma~4]{Bo81}}]\label{lem:control}
+Let $\xi^i\to0$ weakly in $Y$, $\|\xi^i\|\le1$. Let $\nu$ be a finite, finitely additive measure on the subsets of $\N$, and let $0<\eps\le1$ and $\kappa>0$. Then there is $\theta\in Y$, $\theta\ge1$, such that $\nu(M_i)<\kappa$ for all $i$, where $M_i=\bigl\{n:\|\xi^i_n\,\one_{\{|\xi^i_n|>\theta_n\}}\|_n>\eps\bigr\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that there is no such $\theta$. Then we can choose successively indices $i_1,i_2,\dots$ as follows. If $i_j$ is chosen for $j<k$, let $\theta^k=1+3^k\eps^{-1}\sum_{j<k}|\xi^{i_j}|\in Y$. Since $\theta^k$ does not have the required property, there is $i_k$ with
+\[
+\nu(N_k)\ge\kappa,\qquad N_k=\bigl\{n:\|\xi^{i_k}_n\one_{S^k_n}\|_n>\eps\bigr\},\qquad S^k_n=\bigl\{t\in T_n:|\xi^{i_k}_n(t)|>\theta^k_n(t)\bigr\}.
+\]
+If $j<k$, then $|\xi^{i_j}_n|\le3^{-k}\eps\,|\xi^{i_k}_n|$ on $S^k_n$, and so
+\begin{equation}\label{eq:small}
+\|\xi^{i_j}_n\one_{S^k_n}\|_n\le3^{-k}\eps\qquad(j<k,\ n\ge1).
+\end{equation}
+In particular $i_k\ne i_j$, because $N_k\ne\emptyset$.
+
+\emph{There is an infinite set $A_0\subset\N$ such that any finitely many of the sets $N_k$, $k\in A_0$, have a nonempty intersection.} To see this, let $c=\nu(\N)$, let $q$ be an integer with $q\kappa\ge2c$, and $\kappa'=c/q^2$. We claim that there are $k_1$ and an infinite set $B$ of indices $k>k_1$ with $\nu(N_{k_1}\cap N_k)\ge\kappa'$ for all $k\in B$. Otherwise we could choose successively $k(1)<\dots<k(q)$ such that $\nu(N_{k(l)}\cap N_{k(p)})<\kappa'$ for $l\ne p$. Then
+\[
+c\ge\nu\Bigl(\bigcup_pN_{k(p)}\Bigr)\ge\sum_p\nu(N_{k(p)})-\sum_{l<p}\nu(N_{k(l)}\cap N_{k(p)})\ge q\kappa-\tfrac12q^2\kappa'\ge\tfrac32c,
+\]
+which is impossible since $c\ge\kappa>0$. Now we apply the same argument to the sets $N_{k_1}\cap N_k$, $k\in B$, and so on. This gives $k_1<k_2<\cdots$ with $\nu(N_{k_1}\cap\dots\cap N_{k_r})>0$ for every $r$, and we can take $A_0=\{k_1,k_2,\dots\}$.
+
+Let $\cU$ be an ultrafilter on $\N$ that contains all sets $N_k$, $k\in A_0$. Let $h^k=(|\xi^{i_k}_n|\one_{S^k_n})_n$. Then $h^k\in Y$, $0\le h^k$, $\|h^k\|\le1$, and $\lim_{n\to\cU}\|h^k_n\|_n\ge\eps$ for $k\in A_0$. By Lemma~\ref{lem:sub} there is an infinite set $A\subset A_0$ such that
+\begin{equation}\label{eq:below}
+\lim_{n\to\cU}\Bigl\|\sum_ka_kh^k_n\Bigr\|_n\ge\frac\eps2\qquad\text{for every convex combination $(a_k)$ over $A$.}
+\end{equation}
+By Lemma~\ref{lem:mazur}, applied to $(\xi^{i_k})_k$, there is a convex combination $(a_k)$ over $A$ with $\|\sum_ka_ke_k\xi^{i_k}\|\le\frac\eps4$ for all signs. Let $r$ be the largest $k$ with $a_k\ne0$, and $\widetilde S^k_n=S^k_n\setminus\bigcup_{k<j\le r}S^j_n$. For fixed $n$ the sets $\widetilde S^k_n$, $k\le r$, are pairwise disjoint. Since $\E|\sum_kc_ke_k|\ge\max_k|c_k|$ for real numbers $c_k$, we have
+\[
+\sum_{k\le r}a_k|\xi^{i_k}_n|\one_{\widetilde S^k_n}\le\E\Bigl|\sum_{k\le r}a_ke_k\xi^{i_k}_n\Bigr|,\qquad\text{and so}\qquad\Bigl\|\sum_{k\le r}a_k|\xi^{i_k}_n|\one_{\widetilde S^k_n}\Bigr\|_n\le\frac\eps4 .
+\]
+On the other hand, by \eqref{eq:small} the norm of $h^k_n-|\xi^{i_k}_n|\one_{\widetilde S^k_n}$ is at most $\sum_{j>k}\|\xi^{i_k}_n\one_{S^j_n}\|_n\le\sum_{j\ge2}3^{-j}\eps=\frac\eps6$. Together, $\|\sum_ka_kh^k_n\|_n\le\frac\eps4+\frac\eps6=\frac{5\eps}{12}$ for all $n$. This contradicts \eqref{eq:below}.
+\end{proof}
+
+\section{The sum of the spaces has the property}\label{sec:Y}
+
+We now show that $Y$ has the DPP. Suppose that it has not. Weakly null sequences are bounded. So, after passing to subsequences, multiplying by constants and changing signs, we have for some $\rho\in(0,1]$
+\[
+\xi^i\to0\ \text{weakly in }Y,\qquad\vphi_i\to0\ \text{weakly in }Y^*,\qquad\|\xi^i\|\le1,\quad\|\vphi_i\|\le1,\quad\vphi_i(\xi^i)\ge\rho\qquad(i\ge1).
+\]
+Let $\eps=\rho/20$ and $\nu=\sum_i2^{-i}|\vphi_i|$. Let $\kappa$ be the number from Lemma~\ref{lem:equi} for $\gamma=\eps$. Let $\theta$ and $M_i$ be as in Lemma~\ref{lem:control} for these $\nu,\eps,\kappa$, and $C=\|\theta\|$. Then $C\ge1$ and
+\begin{equation}\label{eq:Mi}
+|\vphi_i|(M_i)\le\eps\qquad(i\ge1).
+\end{equation}
+Let $g^i_n\colon T_n\to[-1,1]$ be the function that we get from $\theta_n^{-1}\xi^i_n\one_{\{|\xi^i_n|\le\theta_n\}}$ by rounding its values towards $0$ to integer multiples of $\eps/C$. It takes at most $2C/\eps+1$ different values, and
+\begin{equation}\label{eq:g}
+\|\xi^i_n-g^i_n\theta_n\|_n\le\eps+\tfrac\eps C\|\theta_n\|_n\le2\eps\qquad(n\notin M_i).
+\end{equation}
+
+\begin{lemma}[{cf.\ \cite[Lemma~5]{Bo81}}]\label{lem:constr}
+There are indices $i_1<i_2<\cdots$ and functions $f^j_n\colon T_n\to[-1,1]$, $j,n\ge1$, with the following properties for all $j\ge1$.
+\begin{enumerate}
+\item[(a)] Let $R^0_n=\theta_n$ and $R^j_n=\theta_n\prod_{k=1}^j(1+e_kf^k_n)$. Then $\|R^j_n\|_n\le(1+2^{-j-1})\|R^{j-1}_n\|_n$ for all $n$ and all signs $e_1,\dots,e_j$.
+\item[(b)] $\vphi_{i_j}(f^j\theta)\ge\rho/4$, where $f^j\theta=(f^j_n\theta_n)_n\in Y$.
+\end{enumerate}
+\end{lemma}
+
+The lemma leads to the desired contradiction as follows. By (a), $\|R^j_n\|_n\le C\prod_k(1+2^{-k-1})\le e^{1/2}C\le2C$. So $R^J=(R^J_n)_n$ is an element of $Y$ with norm at most $2C$ for every $J$ and all signs. By Lemma~\ref{lem:mazur} there are $J$ and a convex combination $(a_j)_{j\le J}$ with $\|\sum_{j\le J}a_je_j\vphi_{i_j}\|\le\rho/(16C)$ for all signs. Since $\E\,e_jR^J_n=f^j_n\theta_n$ for $j\le J$, we get from (b)
+\[
+\frac\rho4\le\sum_{j\le J}a_j\vphi_{i_j}(f^j\theta)=\E\,\Bigl(\sum_{j\le J}a_je_j\vphi_{i_j}\Bigr)(R^J)\le\frac\rho{16C}\cdot2C=\frac\rho8,
+\]
+a contradiction. So $Y$ has the DPP, and Theorem~\ref{thm:YW} is proved once we have proved the lemma.
+
+\begin{proof}[Proof of Lemma~\ref{lem:constr}]
+We construct in addition numbers $d_j$ and, for every $n$, a partition $\cF^j_n$ of $T_n$ into at most $d_j$ nonempty sets such that $f^1_n,\dots,f^j_n$ are constant on each set in $\cF^j_n$. It is important that $d_j$ does not depend on $n$. We start with $\cF^0_n=\{T_n\}$, $d_0=1$, $i_0=0$. Let $j\ge0$ and suppose that everything is constructed up to the index $j$. Since $\delta_m\to0$, we can choose $m\ge1$ such that $\delta=\delta_m<1$ satisfies
+\begin{equation}\label{eq:m}
+\frac{1+\delta}{1-\delta}\,(1-\delta)^{-d_j}\le1+2^{-j-2},\qquad\text{and then also}\quad(1-\delta)^{-d_j}\le2 .
+\end{equation}
+
+\emph{The averages.} Let $n\ge1$ and $m_n=\min(m,n)$. Let $\cG_n$ be the partition of $T_n$ into the nonempty sets of the form $D\cap[s]$ with $D\in\cF^j_n$ and $|s|=m_n$. It has at most $d=2^md_j$ elements, and at most $d_j$ of them lie in the same $[s]$. In the following $I$ denotes an element of $\cG_n$, and $s$ is a word of length $m_n$. If $h_I$ are functions on $T_n$ with $h_I=0$ outside $I$, then
+\begin{equation}\label{eq:pieces}
+\sum_{I\subset[s]}V_s(h_I)\le(1-\delta)^{-d_j}\,V_s\Bigl(\sum_{I\subset[s]}h_I\Bigr).
+\end{equation}
+Since the sets $I$ are pairwise disjoint and $V_s$ depends only on absolute values, we may assume here that $h_I\ge0$. Then this is \eqref{eq:addk} with $k\le d_j$ if $n\ge m$. For $n<m$ the set $[s]$ is a point and there is only one $I\subset[s]$. For $I\subset[s]$ let $Q_I$ be an admissible measure on $T_n$ that is optimal for $\theta_n\one_I$. Let $v_I=V_s(\theta_n\one_I)$, which is positive because $\theta_n\ge1$, and
+\[
+\ell_I(u)=v_I^{-1}\,\E_{Q_I}[u\one_I\,|\,s]\qquad(u\in X_n).
+\]
+By \eqref{eq:adm} and \eqref{eq:opt}, $\ell_I$ is a positive linear functional with
+\begin{equation}\label{eq:ell}
+\ell_I(\theta_n)=1,\qquad|\ell_I(u)|\,v_I\le V_s(u\one_I)\qquad(u\in X_n).
+\end{equation}
+Define $K_nu=\sum_{I\in\cG_n}\ell_I(u)\,\theta_n\one_I$ for $u\in X_n$. For $|s|=m_n$ we have, by \eqref{eq:ell}, \eqref{eq:pieces} and \eqref{eq:m},
+\[
+V_s(K_nu)\le\sum_{I\subset[s]}|\ell_I(u)|\,v_I\le\sum_{I\subset[s]}V_s(u\one_I)\le2V_s(u),
+\]
+and so $\|K_nu\|_n\le2\|u\|_n$ by (F2). Let $K\colon Y\to Y$, $Kx=(K_nx_n)_n$. Then $\|K\|\le2$.
+
+\emph{The choice of $i_{j+1}$.} The operator $K$ factors through the $d$-fold sum $(\ell_\infty)^d$. To see this, number the elements of $\cG_n$ as $I_{n,1},I_{n,2},\dots$ with at most $d$ numbers. For $x\in Y$ let $\mathcal Ax=(\alpha_1,\dots,\alpha_d)$ with $\alpha_r(n)=v_I\,\ell_I(x_n)$, $I=I_{n,r}$. By \eqref{eq:ell} and (F3), $|\alpha_r(n)|\le V_s(x_n)\le2^m\|x\|$. For $\alpha=(\alpha_1,\dots,\alpha_d)\in(\ell_\infty)^d$ let $(\Gamma\alpha)_n=\sum_r\alpha_r(n)\,v_I^{-1}\theta_n\one_I$, $I=I_{n,r}$. If $I\subset[s]$, then $V_{s'}(v_I^{-1}\theta_n\one_I)$ is $1$ for $s'=s$ and $0$ for the other words $s'$ of length $m_n$. So $\|v_I^{-1}\theta_n\one_I\|_n\le1$ by (F1) and (F2). (Terms with $r>|\cG_n|$ are $0$.) Hence $\mathcal A\colon Y\to(\ell_\infty)^d$ and $\Gamma\colon(\ell_\infty)^d\to Y$ are bounded, and $K=\Gamma\mathcal A$. The space $(\ell_\infty)^d$ is isomorphic to $\ell_\infty$, so it has the DPP by Grothendieck's theorem \cite[Th\'eor\`eme~1, p.~139]{Gr53}. (He considers complex spaces; the real case follows by complexification.) Since $\mathcal A\xi^i\to0$ weakly and $\Gamma^*\vphi_i\to0$ weakly, we get $\vphi_i(K\xi^i)=(\Gamma^*\vphi_i)(\mathcal A\xi^i)\to0$. Choose $i=i_{j+1}>i_j$ with
+\begin{equation}\label{eq:choice}
+|\vphi_i(K\xi^i)|\le\eps .
+\end{equation}
+
+\emph{The new functions.} Let
+\[
+f^{j+1}_n=\frac12\Bigl(g^i_n-\sum_{I\in\cG_n}\ell_I(g^i_n\theta_n)\one_I\Bigr)\quad\text{if }n\notin M_i,\qquad f^{j+1}_n=0\quad\text{if }n\in M_i.
+\]
+Since $|g^i_n\theta_n|\le\theta_n$, we have $|\ell_I(g^i_n\theta_n)|\le1$ by \eqref{eq:ell}, and so $|f^{j+1}_n|\le1$. Let $\cF^{j+1}_n$ be the partition of $T_n$ into the nonempty sets of the form $I\cap\{g^i_n=c\}$, $I\in\cG_n$, $c\in\R$. It has at most $d_{j+1}=\lfloor d\,(2C/\eps+1)\rfloor$ elements, and $f^1_n,\dots,f^{j+1}_n$ are constant on each of them. Moreover $\ell_I(f^{j+1}_n\theta_n)=0$ by \eqref{eq:ell}, that is,
+\begin{equation}\label{eq:zero}
+\E_{Q_I}\bigl[\theta_n\one_I\,f^{j+1}_n\,\big|\,s\bigr]=0\qquad(I\subset[s]).
+\end{equation}
+
+\emph{Proof of} (a) \emph{for $j+1$.} Fix the signs. On $I\in\cG_n$ the function $R^j_n$ is equal to $c_I\theta_n$ with a constant $c_I\ge0$, because $I$ is contained in a set of $\cF^j_n$. By \eqref{eq:zero} and Lemma~\ref{lem:zero}, applied to $\theta_n\one_I$, $Q_I$ and $e_{j+1}f^{j+1}_n$, we have for $I\subset[s]$
+\[
+V_s(R^{j+1}_n\one_I)=c_IV_s\bigl(\theta_n\one_I(1+e_{j+1}f^{j+1}_n)\bigr)\le\frac{1+\delta}{1-\delta}\,c_I\,V_s(\theta_n\one_I)=\frac{1+\delta}{1-\delta}\,V_s(R^j_n\one_I).
+\]
+For $n<m$ this is trivial, since then $f^{j+1}_n=0$ by \eqref{eq:zero}. We sum over $I\subset[s]$ and use the triangle inequality for $V_s$, \eqref{eq:pieces} and \eqref{eq:m}:
+\[
+V_s(R^{j+1}_n)\le\frac{1+\delta}{1-\delta}\sum_{I\subset[s]}V_s(R^j_n\one_I)\le\frac{1+\delta}{1-\delta}\,(1-\delta)^{-d_j}\,V_s(R^j_n)\le(1+2^{-j-2})\,V_s(R^j_n).
+\]
+By (F2) this proves (a) for $j+1$.
+
+\emph{Proof of} (b) \emph{for $j+1$.} Let $n\notin M_i$ and $u=\xi^i_n-g^i_n\theta_n$. Then $2f^{j+1}_n\theta_n=g^i_n\theta_n-K_n(g^i_n\theta_n)=(\xi^i_n-K_n\xi^i_n)-(u-K_nu)$, and $\|u-K_nu\|_n\le3\|u\|_n\le6\eps$ by \eqref{eq:g}. For $n\in M_i$ we have $f^{j+1}_n=0$. Since $\|\xi^i-K\xi^i\|\le3$, we obtain from \eqref{eq:Mi} and \eqref{eq:choice}
+\[
+2\vphi_i(f^{j+1}\theta)\ge\vphi_i(\xi^i-K\xi^i)-3\,|\vphi_i|(M_i)-6\eps\ge\rho-\eps-3\eps-6\eps=\frac\rho2 .\qedhere
+\]
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[other sequences]\label{rem:other}
+By Lemma~\ref{lem:compl}, $(\bigoplus_kX_{L_k})_\infty$ has the DPP for every sequence $(L_k)$ of positive integers. If $\sup_kL_k=\infty$, then $(\bigoplus_kX_{L_k}^*)_\infty$ fails it, because the proof of Lemma~\ref{lem:compl} shows that $W$ is isometric to a complemented subspace of this sum.
+\end{remark}
+
+\begin{remark}[a space with the DPP whose dual fails it]\label{rem:schur}
+Let $U=(\bigoplus_LX_L)_1$ be the $\ell_1$-sum of the spaces $X_L$. Its dual $W$ fails the DPP, but $U$ has it, because weakly null sequences in $U$ converge to $0$ in norm (Schur property). Indeed, if $x^i\to0$ weakly in $U$, then each coordinate of $x^i$ tends to $0$, since $\dim X_L<\infty$. If $\|x^i\|\ge c>0$ for infinitely many $i$, we could choose $i_1<i_2<\cdots$ and disjoint finite sets $I_1,I_2,\dots$ of coordinates such that $\|x^{i_k}\|\ge c$ and the part of $x^{i_k}$ outside $I_k$ has norm at most $c/4$. A functional $\vphi\in W$ of norm $1$ that norms every $x^{i_k}$ on $I_k$ would satisfy $\vphi(x^{i_k})\ge c/2$, a contradiction. So $U$ is an example as asked for in \cite[Question~1]{CG94}: ``Find new examples of spaces with the \emph{DPP} whose dual fails it.'' Unlike the spaces $\ell_2^n$ in Stegall's example, the spaces $X_L$ and $X_L^*$ do not contain the spaces $\ell_2^k$ uniformly complemented (cf.\ \cite[Remark~2, p.~271]{Bo81}). Otherwise, by duality in the case of the $X_L^*$, the space $(\bigoplus_k\ell_2^k)_\infty$, which fails the DPP, would be isomorphic to a complemented subspace of a sum $(\bigoplus_kX_{L_k})_\infty$, which has it.
+\end{remark}
+
+\begin{remark}[complex scalars]\label{rem:complex}
+Let $X_L^\C$ be the space of all functions $f\colon T_L\to\C$ with the norm $\|\,|f|\,\|_L$. Then $(\bigoplus_LX_L^\C)_\infty$ has the DPP and $(\bigoplus_L(X_L^\C)^*)_\infty$ does not have it. Indeed, a complex Banach space has the DPP if and only if it has the DPP as a real space, because $\vphi\mapsto\operatorname{Re}\vphi$ is a real-linear isometry between the two dual spaces and $\vphi(x)=\operatorname{Re}\vphi(x)-\sqrt{-1}\,\operatorname{Re}\vphi(\sqrt{-1}\,x)$. As a real space, $X_L^\C$ is isomorphic to $X_L\oplus X_L$ by $f\mapsto(\operatorname{Re}f,\operatorname{Im}f)$, with constants that do not depend on $L$. So the two sums are, as real spaces, isomorphic to $Y\oplus Y$ and $W\oplus W$. The first has the DPP because $Y$ has it. The second fails it because $W$ is a complemented subspace.
+\end{remark}
+
+\begin{remark}[other weights]\label{rem:weights}
+The proof works for every sequence $(\eta_l)$ with \eqref{eq:eta}. If $\delta_m\ge1$ for some small $m$, then Lemma~\ref{lem:add} is trivial for these $m$, and the other statements are used only for large $m$. The condition $\sum\eta_l=\infty$ cannot be omitted: if $\sum\eta_l<\infty$, then $\|f\|_L$ lies between the mean of $|f|$ and $\prod_l(1+\eta_l)$ times this mean, so the spaces $X_L$ are uniformly isomorphic to $\ell_1^{2^L}$, and both sums have the DPP, as in the case of $\ell_1^n$ (Section~\ref{sec:intro}).
+\end{remark}
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. A longer version of it passed a hostile audit and a blind reconstruction by other AI workers; the blind reconstruction proves the second half, that $Y$ has the DPP, in a different way. The shorter proof printed here was checked again by the auditor. Later the agent that coordinates the project read the whole paper and derived each step again; it found no error. Theorems~\ref{thm:main} and~\ref{thm:YW} and their analogues for complex scalars (Remark~\ref{rem:complex}) were verified in Lean~4 (version 4.36.0) with the library Mathlib (commit \texttt{fc4f59e}); the formal proof follows the longer version and is in the folder \nolinkurl{source/hunt-2026-12-20/targets/dpp-duals/lean} of the repository \url{https://github.com/paatai/bourgain-problems}. No human has checked the paper.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bo81]{Bo81} J.~Bourgain, \emph{On the Dunford--Pettis property}, Proc. Amer. Math. Soc. \textbf{81} (1981), no.~2, 265--272.
+
+\bibitem[CG94]{CG94} J.~M.~F.~Castillo and M.~Gonz\'alez, \emph{On the Dunford--Pettis property in Banach spaces}, Acta Univ. Carolin. Math. Phys. \textbf{35} (1994), no.~2, 5--12.
+
+\bibitem[CM97]{CM97} P.~Cembranos and J.~Mendoza, \emph{Banach Spaces of Vector-Valued Functions}, Lecture Notes in Math., vol.~1676, Springer, Berlin, 1997.
+
+\bibitem[GG01]{GG01} M.~Gonz\'alez and J.~M.~Guti\'errez, \emph{The Dunford--Pettis property on tensor products}, Math. Proc. Cambridge Philos. Soc. \textbf{131} (2001), no.~1, 185--192; arXiv:math/0004101. We use the numbering of the arXiv version.
+
+\bibitem[Gr53]{Gr53} A.~Grothendieck, \emph{Sur les applications lin\'eaires faiblement compactes d'espaces du type $C(K)$}, Canad. J. Math. \textbf{5} (1953), 129--173.
+
+\bibitem[Ne22]{Ne22} J.~van Neerven, \emph{Functional Analysis}, Cambridge Stud. Adv. Math., vol.~201, Cambridge Univ. Press, Cambridge, 2022. We use the numbering of the second edition, arXiv:2112.11166v8.
+
+\bibitem[Ro17]{Ro17} J.~Rodr\'iguez, \emph{A class of weakly compact sets in Lebesgue--Bochner spaces}, Topology Appl. \textbf{222} (2017), 16--28; arXiv:1611.07199.
+
+\bibitem[Ta83]{Ta83} M.~Talagrand, \emph{La propri\'et\'e de Dunford--Pettis dans $C(K,E)$ et $L^1(E)$}, Israel J. Math. \textbf{44} (1983), no.~4, 317--321.
+
+\end{thebibliography}
+
+\end{document}

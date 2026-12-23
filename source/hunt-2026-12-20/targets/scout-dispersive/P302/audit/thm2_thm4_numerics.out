@@ -1,0 +1,16 @@
+A. random matrices
+  A1 max of LHS/RHS = 0.3459 (<= 1 required);  A2 max of LHS/RHS = 0.1584 (<= 1 required);  A3 max relative error of the resolvent formula = 8.9e-15
+B. (2.1) on T^2, p_0 = 2, K^2 = 3^{1/2}
+  p=2.5: theta=0.200 q=3.333  max over z of ||(H_0-z)^-1||_(q'->q) |Im z|^theta >= 1.5773 (x=1105, y=1);  C_1 = 57.74;  within bound: True
+  p=3.0: theta=0.333 q=3.000  max over z of ||(H_0-z)^-1||_(q'->q) |Im z|^theta >= 1.4414 (x=1105, y=1);  C_1 = 29.08;  within bound: True
+  p=4.0: theta=0.500 q=2.667  max over z of ||(H_0-z)^-1||_(q'->q) |Im z|^theta >= 1.2993 (x=1105, y=1);  C_1 = 15.57;  within bound: True
+  p=8.0: theta=0.750 q=2.286  max over z of ||(H_0-z)^-1||_(q'->q) |Im z|^theta >= 1.1286 (x=1105, y=1);  C_1 = 7.45;  within bound: True
+C. sup ||f||_q^2/||f||_2^2 over Ran 1_I(H_0), I = M consecutive integers, divided by M^{d/(d+2)}
+  d=2 q=4.000 M=  1: windows starting at (0, 25, 325, 725, 1105): ['1.000', '1.658', '1.696', '1.696', '1.837']
+  d=2 q=4.000 M=  4: windows starting at (0, 25, 325, 725, 1105): ['1.071', '0.896', '0.919', '0.848', '0.919']
+  d=2 q=4.000 M= 16: windows starting at (0, 25, 325, 725, 1105): ['1.171', '0.833', '0.662', '0.674', '0.625']
+  d=2 q=4.000 M= 64: windows starting at (0, 25, 325, 725, 1105): ['1.209', '0.985', '0.571', '0.495', '0.457']
+  d=3 q=3.333 M=  1: windows starting at (0, 26, 89, 146, 194): ['1.000', '1.813', '1.706', '1.738', '1.741']
+  d=3 q=3.333 M=  4: windows starting at (0, 26, 89, 146, 194): ['1.041', '0.883', '0.851', '0.903', '0.906']
+  d=3 q=3.333 M= 16: windows starting at (0, 26, 89, 146, 194): ['1.079', '0.877', '0.637', '0.697', '0.754']
+  d=3 q=3.333 M= 64: windows starting at (0, 26, 89, 146, 194): ['1.095', '1.029', '0.846', '0.773', '0.747']

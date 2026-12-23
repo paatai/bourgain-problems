@@ -1,0 +1,84 @@
+
+\subsection{Proof of part (b)}\label{ss:Upartb}
+
+We begin with part (b), because its proof is shorter and shows the idea. Let $c_0\in(0,1)$ be a small absolute constant, which is chosen at the end. For given $k$ let
+\begin{equation}\label{eq:UbM}
+M=c_0(\eta_k+\bar\eps_k)^{-1/2},\qquad\text{so}\qquad M^2\eta_k\le c_0^2,\quad M^2\bar\eps_k\le c_0^2 .
+\end{equation}
+Let $k$ be so large that $M\ge100/c_0$ and $L_k\le1$. Then $\bar\eps_k\le c_0^2/M^2\le10^{-4}$. In particular $\bar\eps_k\le\frac1{400}$ and $\bar\eps_k\le c_1/4$, where $c_1=\frac1{1080}$ is the constant in Lemma~\ref{lem:Ugood}. Moreover $0.49L_{j-1}\le L_j\le\frac12L_{j-1}$ for $j>k$. For $i\ge k$ let $\Phi_i=\sum F_\ell$, where the sum is over all gaps of generation at most $i$. The complement of the closure of their union is the interior $E_i^\circ$ of $E_i$. Let $\omega_i$ be the Poisson integral of $1_{\T\setminus E_i}$ and
+\[
+B_i=\max\Big(\sup_{E_i^\circ}|\Phi_i|,\,e^{-M}\Big).
+\]
+
+\begin{lemma}\label{lem:Ugood}
+Let $i\ge k$, let $x$ be an interior point of an arc $I$ of generation $i$, $d=\dist(x,\partial I)$, and let $100\bar\eps_k\le\tau\le\frac14$. There is a point $b\in E\cap I$, not an end point of a gap, with $|b-x|\le\tau d$ such that
+\begin{equation}\label{eq:Ugood}
+\dist(b,\ell)\ge c_1\tau L_{j-1}\ \text{ for each gap }\ell\subset E_i\text{ of generation }j,\qquad\sum_{\ell\subset E_i}\frac{|\ell|^2}{\dist(b,\ell)^2}\le C\Big(\eta_k+\frac{\bar\eps_k^2}{\tau^2}\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Choice of $b$.} If $x\in E$, let $x'=x$. Otherwise $x$ lies in a gap $\ell'\subset I$ of some generation $j>i$. The arc of generation $j-1$ that contains $\ell'$ is contained in $I$, so $d\ge L_j$ and $|\ell'|=\eps_jL_{j-1}\le2.1\,\bar\eps_kd$. Let $x'$ be an end point of $\ell'$. In both cases $x'\in E\cap I$ and $|x-x'|\le\tau d/40$. Let $n\ge i$ be the smallest integer with $L_n\le\tau d/4$. As $L_i\ge2d$, we have $n>i$, $L_{n-1}>\tau d/4$ and $L_n\ge\tau d/9$. Let $Q_0=I_n(x')$, let $Q_1$ be the left one of the two arcs of generation $n+1$ in $Q_0$, $Q_2$ the right one of the two arcs of generation $n+2$ in $Q_1$, $Q_3$ the left one in $Q_2$, and so on, alternately, and $\{b\}=\bigcap_mQ_m$. Then $|b-x|\le\tau d/40+\tau d/4\le\tau d$. As in \eqref{eq:twelve},
+\begin{equation}\label{eq:Utw}
+\dist(b,\ell_{n+m+1}(b))\ge\tfrac1{12}|Q_m|,\qquad\dist(b,\partial Q_m)\ge\tfrac1{12}|Q_m|\qquad(m\ge0).
+\end{equation}
+So $b$ is not an end point of a gap.
+
+\emph{The gaps $\ell_j(b)$, $j>i$.} (1) If $j>n$, then $\ell_j(b)$ is the gap of generation $j$ in $Q_{j-1-n}$, so $\dist(b,\ell_j(b))\ge L_{j-1}/12$. (2) Let $i<j\le n$. The gap $\ell_j(b)$ does not meet $Q_0$, so $\dist(b,\ell_j(b))\ge\dist(b,\partial Q_0)\ge L_n/12\ge\tau d/108$. If $L_{j-1}<10d$, this is at least $\tau L_{j-1}/1080$. (3) Let $i<j\le n$ and $L_{j-1}\ge10d$. Let $e$ be the end point of $I$ with $|x-e|=d$. So $|b-e|\le1.25\,d$. The arc of generation $j-1$ in $I$ with the end point $e$ contains all points of $I$ whose distance from $e$ is at most $L_{j-1}$, so it is $I_{j-1}(b)$. Its gap $\ell_j(b)$ has the distance $L_j$ from $e$. So $\dist(b,\ell_j(b))\ge L_j-1.25\,d\ge0.49L_{j-1}-0.125L_{j-1}\ge L_{j-1}/3$.
+
+\emph{The other gaps.} By \eqref{eq:Unum} the gap of generation $j>i$ in the $m$-th of the other arcs of generation $j-1$ to the left (or to the right) of $b$ has distance at least $(m-0.51)L_{j-1}$ from $b$. This proves the first part of \eqref{eq:Ugood}. In the sum, the gaps in (1) and (3) and the other gaps contribute at most $C\sum_{j>i}\eps_j^2\le C\eta_k$, and the gaps in (2) with $L_{j-1}<10d$ contribute at most $(108\,\bar\eps_k/\tau d)^2\sum L_{j-1}^2$, where the sum is over all $j$ with $L_{j-1}<10d$. It is at most $\frac43(10d)^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ubdd}
+There is an absolute constant $C_2$ such that $|\Phi_i|\le C_2$ on $E_i^\circ$ and almost everywhere on $\T\setminus E_i$, for all $i\ge k$.
+\end{lemma}
+
+\begin{proof}
+Almost everywhere on $\T\setminus E_i$ we have $\Phi_i=\Phi-\sum_{\ell\subset E_i}F_\ell$. Let $x\in\T\setminus E_i$. By \eqref{eq:Unum} and \eqref{eq:Udip} the gaps of generation $j>i$ contribute at most $C\eps_j^2$ to this sum at $x$. So $|\Phi_i(x)|\le1+C\eta_k\le C$.
+
+Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}, and take the point $b$ of this lemma for $\tau=\frac14$. For a gap $\ell\subset E_i$ of generation $j$ we have $\dist(b,\ell)\ge c_1L_{j-1}/4\ge\bar\eps_kL_{j-1}\ge|\ell|$. (As $\bar\eps_k\le\frac1{400}$, the choice $\tau=\frac14$ is allowed.) So \eqref{eq:Ubal}, \eqref{eq:Udip} and \eqref{eq:Ugood} give
+\begin{equation}\label{eq:Ubalb}
+|\Phi_i(b)|=\Big|\sum_{\ell\subset E_i}F_\ell(b)\Big|\le C(\eta_k+\bar\eps_k^2)\le C .
+\end{equation}
+The points $y$ between $x$ and $b$ have distance at least $\frac34d$ from $\T\setminus E_i$. So $|\Phi_i'(y)|\le C\int_{|\theta-y|\ge3d/4}|\theta-y|^{-2}\,d\theta\le C/d$ by \eqref{eq:Ukap}, and $|\Phi_i(x)|\le C$.
+\end{proof}
+
+So Lemma~\ref{lem:contour} can be applied to $\Phi_i$ with $C_0=C_2$. Let $K$ be the smallest number such that
+\begin{equation}\label{eq:UK}
+|F_\ell(y)|\le K\,\frac{M^2|\ell|^2}{|y-\theta_\ell|^2}\qquad\text{for all gaps }\ell\text{ of generation larger than }k\text{ and all }y\in\T\text{ with }|y-\theta_\ell|\ge2M|\ell| .
+\end{equation}
+By \eqref{eq:Udip} $K$ is finite.
+
+\begin{lemma}\label{lem:Ub1}
+If $c_0$ is small enough, then $B_i\le\max\big(e^{-M},\,C_3K(M^2\eta_k+M^4\bar\eps_k^2)\big)$ for all $i\ge k$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in I$ and $d$ be as in Lemma~\ref{lem:Ugood}. By \eqref{eq:Upoi} $\omega_i(w)\le C\,\Imm w\int_{|\theta-x|\ge d}|w-\theta|^{-2}\,d\theta\le C\,\Imm w/d$ for $w\in\mathbb H$, $|w-x|\le d/2$. So there is $c_2$ such that $M\omega_i(w)\le1$ for $w\in\mathbb H$, $|w-x|\le r:=c_2d/M$. By Lemma~\ref{lem:contour}(a), symmetry and continuity $|\Phi_i|\le3C_2B_i$ in the whole disc $|w-x|\le r$, and by Cauchy's estimate $|\Phi_i'|\le6C_2B_i/r$ for $|w-x|\le r/2$. Let $c_3=c_2/(12C_2)$ and $\tau=c_3/M$, so $\tau d=r/(12C_2)$. By \eqref{eq:UbM} $100\bar\eps_k\le100c_0^2/M\le\tau$ if $100c_0^2\le c_3$. For the point $b$ of Lemma~\ref{lem:Ugood} we get
+\[
+|\Phi_i(x)-\Phi_i(b)|\le\frac r{12C_2}\cdot\frac{6C_2B_i}r=\tfrac12B_i .
+\]
+Let $\ell\subset E_i$ be a gap of generation $j$. Then $|b-\theta_\ell|\ge c_1c_3L_{j-1}/M\ge2M\bar\eps_kL_{j-1}\ge2M|\ell|$ if $2c_0^2\le c_1c_3$. So \eqref{eq:Ubal}, \eqref{eq:UK} and \eqref{eq:Ugood} give
+\[
+|\Phi_i(b)|\le KM^2\sum_{\ell\subset E_i}\frac{|\ell|^2}{|b-\theta_\ell|^2}\le CK\Big(M^2\eta_k+\frac{M^4\bar\eps_k^2}{c_3^2}\Big).
+\]
+We take the supremum over $x$ and get $\sup_{E_i^\circ}|\Phi_i|\le\frac12B_i+\frac12C_3K(M^2\eta_k+M^4\bar\eps_k^2)$ with an absolute constant $C_3$. If $B_i$ is equal to the left side, then $B_i\le C_3K(M^2\eta_k+M^4\bar\eps_k^2)$. Otherwise $B_i=e^{-M}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ub2}
+We have $K\le C_4\sup_{i>k}B_i$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell$ be a gap of generation $i>k$ and $\rho=M|\ell|/4$. By \eqref{eq:UbM} $\rho\le M\bar\eps_kL_{i-1}/4\le c_0^2L_{i-1}/M\le L_i/100$. The other gaps of generation at most $i$ have distance at least $L_i$ from $\ell$. We apply Lemma~\ref{lem:contour}(b) to the set $\mathcal G$ of all gaps of generation at most $i$, with $\mathcal Q=\{\ell\}$ and $\theta_0=\theta_\ell$. Let $\zeta\in\mathbb H$, $|\zeta-\theta_\ell|=4\rho$. Then $|\zeta-\theta|\ge2\rho$ for $\theta\in\ell$, and $|\zeta-\theta|\ge\frac12|\theta-\theta_\ell|$ for $\theta$ in the other gaps. So by \eqref{eq:Upoi}
+\[
+M\omega_i(\zeta)\le CM\rho\Big(\frac{|\ell|}{\rho^2}+\frac1{L_i}\Big)\le C(1+M^2\bar\eps_k)\le C .
+\]
+Hence $|F_\ell(y)|\le CB_i\rho^2|y-\theta_\ell|^{-2}$ if $|y-\theta_\ell|\ge8\rho=2M|\ell|$. This proves the lemma.
+\end{proof}
+
+By Lemmas~\ref{lem:Ub1} and~\ref{lem:Ub2} and \eqref{eq:UbM} $K\le C_4\max\big(e^{-M},\,C_3(c_0^2+c_0^4)K\big)$. Now we choose $c_0$ so small that also $C_4C_3(c_0^2+c_0^4)\le\frac12$. As $K<\infty$, we get $K\le C_4e^{-M}$, and Lemma~\ref{lem:Ub1} for $i=k$ gives $|\Phi_k|\le B_k\le C_5e^{-M}$ on $E_k^\circ$. By Lemma~\ref{lem:Ujensen}
+\[
+|\Phi(\alpha)|\le C_2C_5\exp\big(-c_0c(\alpha)P_k(\eta_k+\bar\eps_k)^{-1/2}\big)+C(\alpha)P_k
+\]
+for all $\alpha\in\D$ and all large $k$. Along a suitable sequence of indices $k$ the right side tends to $0$. So $\Phi=0$, and $E\in U$. \qed

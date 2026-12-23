@@ -1,0 +1,7 @@
+(a) max sqrt(S) K(S) (with a bound for the tail k>20000): 1.1890  (claimed <= 1.48)
+(b) max |J_2k(2kS)| / bound = 0.99999843 (claimed <= 1)
+(c) identity: largest error minus tail bound, r=1: 0.00e+00 ; r<1: 2.03e-15
+(d) smallest slack: lower bound 0.0834, upper bound 0.0794 (needed >= 0)
+    |m(3h0) - series(s', beta)| <= 1.32e-05 (tail 2.1e-03, quadrature error of the direct mean about 1e-6)
+(e) sqrt(S) * sup over beta |series|: min 0.287, median 0.468, max 1.040 over S in [15,60]; the theorem uses 1.5
+(f) |J'_2k(2kS)| sqrt(k S): max 0.564

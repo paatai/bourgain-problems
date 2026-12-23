@@ -1,0 +1,46 @@
+a of the paper = 0.079078
+lam= 9.870 d=1 grid 40^1: smallest eigenvalue of q_c (relative to int w^2 f^2) = +0.4905 at ('face', 20.0, 10.0);  t* = 8.52 at ('face', 1.0, 0.0)
+lam= 9.870 d=2 grid 16^2: smallest eigenvalue of q_c (relative to int w^2 f^2) = +0.4905 at ('face', 20.0, 10.0);  t* = 8.40 at ('face', 1.0, 0.0)
+lam= 9.870 d=3 grid 8^3: smallest eigenvalue of q_c (relative to int w^2 f^2) = +0.4905 at ('face', 20.0, 10.0);  t* = 8.26 at ('face', 1.0, 0.0)
+lam=30.000 d=1 grid 40^1: smallest eigenvalue of q_c (relative to int w^2 f^2) = +0.4913 at ('face', 20.0, 10.0);  t* = 7.15 at ('face', 1.0, 0.0)
+lam=30.000 d=2 grid 16^2: smallest eigenvalue of q_c (relative to int w^2 f^2) = +0.4913 at ('face', 20.0, 10.0);  t* = 7.15 at ('face', 1.0, 0.0)
+lam=30.000 d=3 grid 8^3: smallest eigenvalue of q_c (relative to int w^2 f^2) = +0.4914 at ('face', 20.0, 10.0);  t* = 7.17 at ('face', 1.0, 0.0)
+The same grid step in every dimension: factor t* for the profile that is worst above ('face', m = 1, s0 = 0)
+lam= 9.870 d=1 grid 8^1: t* = 8.261
+lam= 9.870 d=2 grid 8^2: t* = 8.261
+lam= 9.870 d=3 grid 8^3: t* = 8.261
+lam= 9.870 d=1 grid 16^1: t* = 8.403
+lam= 9.870 d=2 grid 16^2: t* = 8.403
+lam= 9.870 d=1 grid 40^1: t* = 8.518
+lam= 9.870 d=1 grid 160^1: t* = 8.592
+lam=30.000 d=1 grid 8^1: t* = 7.166
+lam=30.000 d=2 grid 8^2: t* = 7.166
+lam=30.000 d=3 grid 8^3: t* = 7.166
+lam=30.000 d=1 grid 16^1: t* = 7.155
+lam=30.000 d=2 grid 16^2: t* = 7.155
+lam=30.000 d=1 grid 40^1: t* = 7.152
+lam=30.000 d=1 grid 160^1: t* = 7.151
+part 1: 37s
+
+d=2 M=8 K=1.0 E0=2.0 grid=1600 cells=64 m=2 |KK|=1.00 #CC=25 N_H(E0)=9 dim ran1(Ht)=5
+   (L1) min eig = +7.271e-01   (L2) max = -8.663e-01   (L3) ratio = 1.351e-05   C1 e^(-am) = 38.9
+   (L4) V' on KK =    1000000.0: claim j(C1 e^-am) = -213 <= #CC = 25: True;  true j(eps), eps=1e-1..1e-8: [1, 2, 2, 2, 2, 2, 2, 2]
+   (L4) V' on KK =         50.0: claim j(C1 e^-am) = -214 <= #CC = 25: True;  true j(eps), eps=1e-1..1e-8: [1, 2, 2, 2, 2, 2, 2, 2]
+   (L4) V' on KK =         -1.0: claim j(C1 e^-am) = -216 <= #CC = 25: True;  true j(eps), eps=1e-1..1e-8: [0, 0, 0, 0, 0, 0, 0, 0]
+   (L4) V' on KK = (-1.0, 10000.0): claim j(C1 e^-am) = -213 <= #CC = 25: True;  true j(eps), eps=1e-1..1e-8: [1, 2, 2, 2, 2, 2, 2, 2]
+   time 6.0s
+d=2 M=12 K=1.0 E0=2.0 grid=2304 cells=144 m=2.5 |KK|=1.00 #CC=49 N_H(E0)=21 dim ran1(Ht)=13
+   (L1) min eig = +6.717e-01   (L2) max = +nan   (L3) ratio = 1.054e-06   C1 e^(-am) = 37.4
+   (L4) V' on KK =    1000000.0: claim j(C1 e^-am) = -511 <= #CC = 49: True;  true j(eps), eps=1e-1..1e-8: [1, 2, 2, 2, 2, 2, 2, 2]
+   (L4) V' on KK =         50.0: claim j(C1 e^-am) = -511 <= #CC = 49: True;  true j(eps), eps=1e-1..1e-8: [1, 2, 2, 2, 2, 2, 2, 2]
+   (L4) V' on KK =         -1.0: claim j(C1 e^-am) = -512 <= #CC = 49: True;  true j(eps), eps=1e-1..1e-8: [0, 0, 0, 0, 0, 0, 0, 0]
+   (L4) V' on KK = (-1.0, 10000.0): claim j(C1 e^-am) = -511 <= #CC = 49: True;  true j(eps), eps=1e-1..1e-8: [1, 2, 2, 2, 2, 2, 2, 2]
+   time 10.2s
+d=2 M=6 K=1.0 E0=2.0 grid=1296 cells=36 m=5 |KK|=25.00 #CC=36 N_H(E0)=5 dim ran1(Ht)=0
+   (L1) min eig = +6.099e-01   (L2) max = -1.481e+01   (L3) ratio = nan   C1 e^(-am) = 30.7
+   (L4) V' on KK =    1000000.0: claim j(C1 e^-am) = -20 <= #CC = 36: True;  true j(eps), eps=1e-1..1e-8: [5, 5, 5, 5, 5, 5, 5, 5]
+   (L4) V' on KK =         50.0: claim j(C1 e^-am) = -27 <= #CC = 36: True;  true j(eps), eps=1e-1..1e-8: [5, 5, 5, 5, 5, 5, 5, 5]
+   (L4) V' on KK =         -1.0: claim j(C1 e^-am) = -92 <= #CC = 36: True;  true j(eps), eps=1e-1..1e-8: [0, 0, 0, 0, 0, 0, 0, 0]
+   (L4) V' on KK = (-1.0, 10000.0): claim j(C1 e^-am) = -20 <= #CC = 36: True;  true j(eps), eps=1e-1..1e-8: [5, 5, 5, 5, 5, 5, 5, 5]
+   time 2.6s
+total 56s; all assertions passed

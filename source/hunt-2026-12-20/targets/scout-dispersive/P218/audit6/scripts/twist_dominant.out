@@ -1,0 +1,25 @@
+0. generating function agrees with the sum over multi-indices for p = 1, 2, 3
+   second derivatives agree with finite differences
+1. minimum of the left side of (2.2) for Z_1 / (p|lam| tau_j|k_j|eta_j^{p-1})  [text: >= 1/2-3/32 = 0.406]
+  V uniform, eps=0.10 p=1: 230 dominant (0 good), S at [-20, -40, -81, -164, -328, 656], psi_max^2 [0.96, 0.9, 0.97, 0.86, 0.96, 0.92]: min = 0.627 (|S'|, x_j, psi_j(x_j)^2, share n+m, share S') = (2, -164, np.float64(0.859), np.float64(0.373), np.float64(0.0))
+  V uniform, eps=0.10 p=2: 285 dominant (0 good), S at [20, -47, 95, 192, -387], psi_max^2 [0.83, 0.92, 0.86, 0.91, 0.9]: min = 0.570 (|S'|, x_j, psi_j(x_j)^2, share n+m, share S') = (5, 20, np.float64(0.827), np.float64(0.465), np.float64(0.0))
+  V uniform, eps=0.10 p=3: 260 dominant (0 good), S at [-20, -41, 86, -177, 358, -720], psi_max^2 [0.93, 0.95, 0.85, 0.96, 0.88, 0.93]: min = 0.521 (|S'|, x_j, psi_j(x_j)^2, share n+m, share S') = (5, 86, np.float64(0.851), np.float64(0.491), np.float64(0.0))
+  V uniform, eps=0.25 p=1: 19 dominant (0 good), S at [21, 122, 284, 597], psi_max^2 [0.78, 0.81, 0.77, 0.79]: min = 0.511 (|S'|, x_j, psi_j(x_j)^2, share n+m, share S') = (3, 21, np.float64(0.778), np.float64(0.489), np.float64(0.0))
+  V uniform, eps=0.25 p=2: 16 dominant (0 good), S at [32, -136, 299, -638], psi_max^2 [0.8, 0.71, 0.8, 0.82]: min = 0.571 (|S'|, x_j, psi_j(x_j)^2, share n+m, share S') = (1, -136, np.float64(0.711), np.float64(0.435), np.float64(0.0))
+  V uniform, eps=0.25 p=3: 14 dominant (0 good), S at [-35, -80, -181, -385], psi_max^2 [0.79, 0.83, 0.73, 0.76]: min = 0.595 (|S'|, x_j, psi_j(x_j)^2, share n+m, share S') = (3, -80, np.float64(0.835), np.float64(0.422), np.float64(0.0))
+  planted, eps=1.0 p=1: S at [-100, 300, -900], psi_max^2 [0.447, 0.447, 0.447]: min = 0.888, (1, -100, np.float64(0.447), np.float64(0.112), np.float64(0.0))
+  planted, eps=1.0 p=2: S at [-100, 300, -900], psi_max^2 [0.447, 0.447, 0.447]: min = 0.918, (2, -900, np.float64(0.447), np.float64(0.114), np.float64(0.0))
+  planted, eps=1.0 p=3: S at [-100, 300, -900], psi_max^2 [0.447, 0.447, 0.447]: min = 1.052, (2, 300, np.float64(0.447), np.float64(0.13), np.float64(0.0))
+  planted, eps=2.0 p=1: S at [210, -650, 1500], psi_max^2 [0.243, 0.243, 0.243]: min = 0.884, (3, -650, np.float64(0.243), np.float64(0.116), np.float64(0.0))
+  planted, eps=2.0 p=2: S at [210, -650, 1500], psi_max^2 [0.243, 0.243, 0.243]: min = 0.886, (2, 1500, np.float64(0.243), np.float64(0.124), np.float64(0.0))
+  planted, eps=2.0 p=3: S at [210, -650, 1500], psi_max^2 [0.243, 0.243, 0.243]: min = 1.004, (3, 210, np.float64(0.243), np.float64(0.159), np.float64(0.0))
+2. p = 1: modes that are not dominant (V uniform, box 1601): fraction with T_jj - 2T_nj - 2T_mj < 0 for some n, m (sign lost)
+  eps=0.10: dominant 0.155, sign kept but not dominant 0.133, sign lost 0.712 (with n != m only: 0.640)
+  eps=0.25: dominant 0.014, sign kept but not dominant 0.056, sign lost 0.930 (with n != m only: 0.907)
+  eps=0.50: dominant 0.000, sign kept but not dominant 0.018, sign lost 0.982 (with n != m only: 0.973)
+  eps=1.00: dominant 0.001, sign kept but not dominant 0.015, sign lost 0.984 (with n != m only: 0.975)
+OK
+
+real	0m18.826s
+user	0m13.359s
+sys	0m5.295s

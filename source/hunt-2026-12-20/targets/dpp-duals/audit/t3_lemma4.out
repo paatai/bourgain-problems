@@ -1,0 +1,20 @@
+A. worst loss 1 - min V(f+g)/(V(f)+V(g)), L = 12, grid 61
+   m= 0  loss (dp) 0.20730  loss (rebuilt, exact) 0.20730  4 eps_m(L) 1.25099   ratio to eps_m(L) 0.663   at x = 0.500
+   m= 1  loss (dp) 0.13178  loss (rebuilt, exact) 0.13178  4 eps_m(L) 0.75165   ratio to eps_m(L) 0.701   at x = 0.500
+   m= 2  loss (dp) 0.10083  loss (rebuilt, exact) 0.10083  4 eps_m(L) 0.56123   ratio to eps_m(L) 0.719   at x = 0.500
+   m= 3  loss (dp) 0.08297  loss (rebuilt, exact) 0.08297  4 eps_m(L) 0.45151   ratio to eps_m(L) 0.735   at x = 0.500
+   m= 4  loss (dp) 0.06948  loss (rebuilt, exact) 0.06948  4 eps_m(L) 0.37599   ratio to eps_m(L) 0.739   at x = 0.500
+   m= 5  loss (dp) 0.05986  loss (rebuilt, exact) 0.05986  4 eps_m(L) 0.31838   ratio to eps_m(L) 0.752   at x = 0.500
+   m= 6  loss (dp) 0.05089  loss (rebuilt, exact) 0.05089  4 eps_m(L) 0.27127   ratio to eps_m(L) 0.750   at x = 0.500
+   m= 7  loss (dp) 0.04505  loss (rebuilt, exact) 0.04505  4 eps_m(L) 0.23061   ratio to eps_m(L) 0.781   at x = 0.500
+   m= 8  loss (dp) 0.03617  loss (rebuilt, exact) 0.03617  4 eps_m(L) 0.19379   ratio to eps_m(L) 0.747   at x = 0.500
+   m= 9  loss (dp) 0.03295  loss (rebuilt, exact) 0.03295  4 eps_m(L) 0.15877   ratio to eps_m(L) 0.830   at x = 0.500
+   m=10  loss (dp) 0.02222  loss (rebuilt, exact) 0.02222  4 eps_m(L) 0.12332   ratio to eps_m(L) 0.721   at x = 0.500
+   m=11  loss (dp) 0.02041  loss (rebuilt, exact) 0.02041  4 eps_m(L) 0.08333   ratio to eps_m(L) 0.980   at x = 0.500
+   largest ratio 0.980 (the lemma allows 4)
+   L=40: [(0, np.float64(0.209), 'eps_m(L)=0.3182', 'ratio 0.657'), (1, np.float64(0.1355), 'eps_m(L)=0.1969', 'ratio 0.688'), (5, np.float64(0.0716), 'eps_m(L)=0.0989', 'ratio 0.723'), (10, np.float64(0.0494), 'eps_m(L)=0.0664', 'ratio 0.744'), (20, np.float64(0.0297), 'eps_m(L)=0.0388', 'ratio 0.765')]
+B. every displayed formula of the proof, exact fractions: 3000 random pairs; largest loss/eps_m(L) 0.973
+C. hill climbing m=0 L=10: best loss 0.2058 = 0.661 eps_m(L)
+C. hill climbing m=1 L=10: best loss 0.1297 = 0.700 eps_m(L)
+C. hill climbing m=2 L=12: best loss 0.0990 = 0.706 eps_m(L)
+C. hill climbing m=4 L=12: best loss 0.0691 = 0.735 eps_m(L)

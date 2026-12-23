@@ -1,0 +1,17 @@
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-analysis/p128-s3/audit-part2/lemma4_test.py:88: RuntimeWarning: invalid value encountered in divide
+  if len(xs) > 1: r1 = min(r1, np.min((Dt / Dm)[np.isfinite(Dm)]))
+family                      n  arcs  | min over 40 random grids of: d_tree/int|f_b-f_b'|, d_tree(root)/int dist(k-1/2), max m(Q)
+binary a=.1  J=2             3   192  |  0.202   0.190   0.033
+binary a=.1  J=3             7   384  |  0.188   0.177   0.051
+binary a=.1  J=4            15   768  |  0.150   0.141   0.093
+binary a=.1  J=5            31  1536  |  0.126   0.120   0.130
+binary a=.1  J=6            63  3072  |  0.105   0.102   0.151
+binary a=.05 J=3             7   384  |  0.155   0.146   0.109
+binary a=.05 J=5            31  1536  |  0.119   0.115   0.163
+tree m=3 lmin=0.0300         7  1056  |  0.158   0.144   0.076
+tree m=3 lmin=0.0050        14  2064  |  0.154   0.146   0.084
+tree m=3 lmin=0.0017        54  7824  |  0.110   0.112   0.154
+
+real	0m30.725s
+user	0m14.585s
+sys	0m0.721s

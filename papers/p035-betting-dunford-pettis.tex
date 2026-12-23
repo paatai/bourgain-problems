@@ -1,0 +1,723 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A betting argument for the Dunford-Pettis property},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\fF}{\mathfrak{F}}
+\newcommand{\fG}{\mathfrak{G}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ch}{ch}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\begin{document}
+
+\title[A betting argument for the Dunford--Pettis property]{A betting argument\\ for the Dunford--Pettis property}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46B20, 46E15; Secondary 30H05, 46B80, 60G42, 60G46}
+\keywords{Dunford--Pettis property, bidual, martingale transform, Haar system, Lipschitz-free space, diamond graph, Laakso graph, bounded analytic functions}
+
+\begin{abstract}
+A Banach space $E$ has the Dunford--Pettis property if $\ip{x_i}{y_i}\to0$ whenever $x_i\to0$ weakly in $E$ and $y_i\to0$ weakly in $E^*$. We prove a finite, quantitative form of this property for certain spaces of bounded scalar martingales whose increments satisfy linear constraints. The finite form passes to biduals, so these spaces and all their duals have the Dunford--Pettis property. The proof uses a martingale transform of the sum of some randomly chosen $x_i$. The transform is stopped when the sum is large, and the error caused by the stopping is removed by small bets on those $x_i$ that were not chosen. There are three applications. (1)~The quotient of $L_1[0,1]$ by the closed span of an arbitrary set of Haar functions and all duals of this quotient have the property. (2)~The same holds for the Lipschitz-free spaces of the infinite diamond graph and of the infinite Laakso graph, and more generally of increasing unions of finite graphs that are built from edges by series composition and by parallel composition with equal lengths. (3)~We obtain another proof of Bourgain's theorem of 1984 that the disc algebra, $H^\infty(\D)$ and all their duals have the property. We do not decide any case of Bourgain's question whether the biduals of the ball algebras, of the polydisc algebras and of the spaces $C^{(k)}(\T^d)$ have the property for $d\ge2$; we explain where the argument stops. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The property and Bourgain's question}
+A Banach space $E$ has the \emph{Dunford--Pettis property} (DPP) if $\ip{x_i}{y_i}\to0$ whenever $x_i\to0$ weakly in $E$ and $y_i\to0$ weakly in $E^*$. The classical examples are the spaces $C(K)$ and $L^1(\mu)$. If $E^*$ has the DPP, then $E$ has it. The converse is false; a well known example is the $\ell_1$-sum of the spaces $\ell_2^n$, $n\ge1$. For concrete spaces the higher duals can be difficult.
+
+J.~Bourgain \cite{Bo84b} proved that the duals of the ball algebras $A(\B_d)$, of the polydisc algebras $A(\D^d)$ and of the spaces $C^{(k)}(\T^d)$ have the DPP for all $d$. He writes in the introduction that the proof ``is based on sequence arguments and at this point it is not clear how they can be localized in order to show DPP of the bidual spaces''. For $d=1$ more is known: $H^\infty(\D)$ and all its duals have the DPP \cite[Corollary~5.4]{Bo84a}. As far as we know, the following question is open.
+
+\begin{quote}
+Do the spaces $A(\B_d)^{**}$, $A(\D^d)^{**}$, $C^{(k)}(\T^d)^{**}$ have the Dunford--Pettis property for $d\ge2$ and $k\ge1$?
+\end{quote}
+
+\noindent \emph{This note does not decide any case of this question.} We describe a method that works for martingales with scalar values and one time parameter. It gives some examples that we did not find in the literature, and another proof for $d=1$. For $d\ge2$ it gives only a statement on the ball which is weaker than the DPP of $H^\infty(\B_d)$ (Proposition~\ref{prop:ball}). In Section~\ref{sec:missing} we explain which parts of the method are missing.
+
+\subsection{Results}\label{subsec:results}
+All Banach spaces are real or complex. ``All duals'' of $E$ are the spaces $E^*$, $E^{**}$, $E^{***}$ and so on.
+
+\begin{theorem}\label{thm:haar}
+Let $\cA$ be a set of dyadic subintervals of $[0,1]$ and let $Y_\cA$ be the closed linear span in $L_1[0,1]$ of the Haar functions $h_I$, $I\in\cA$. Then $L_1[0,1]/Y_\cA$ and all its duals have the Dunford--Pettis property.
+\end{theorem}
+
+\noindent The dual of $L_1[0,1]/Y_\cA$ is the space of all $f\in L_\infty[0,1]$ with $\int fh_I=0$ for all $I\in\cA$. So for every set $\cA'$ of dyadic intervals the space of all $f\in L_\infty[0,1]$ whose Haar coefficients vanish outside $\cA'$ has the DPP; here the integral of $f$ is not restricted.
+
+For a metric space $V$ with a base point $0$ let $\Lip_0(V)$ be the space of Lipschitz functions $f:V\to\K$ with $f(0)=0$, normed by the Lipschitz constant, and let $\cF(V)\subset\Lip_0(V)^*$ be the Lipschitz-free space, that is, the closed span of the point evaluations. Its dual is $\Lip_0(V)$.
+We consider finite graphs $\Gamma$ with positive lengths of the edges and with two terminals $s\ne t$, and the path metric on the set of vertices. We call $\Gamma$ an \emph{equal-path graph} if it can be built from single edges by finitely many compositions in series and in parallel, where two graphs are composed in parallel only if the distances between their terminals are equal. (The precise definitions are in Section~\ref{subsec:graphs}. By \cite[Lemma~3.2]{DJKOS26} these are exactly the graphs in which every edge lies on a simple path from $s$ to $t$ and all these paths have the same length.) The finite diamond graphs and Laakso graphs are examples.
+
+\begin{theorem}\label{thm:graphs}
+Let $V$ be a metric space that is the union of an increasing sequence of subsets each of which is isometric to the set of vertices of an equal-path graph. Then $\cF(V)$, $\Lip_0(V)$ and all further duals have the Dunford--Pettis property. In particular this holds for the infinite diamond graph and for the infinite Laakso graph.
+\end{theorem}
+
+\begin{theorem}[Bourgain]\label{thm:disc}
+$A(\D)$, $H^\infty(\D)$ and all their duals have the Dunford--Pettis property.
+\end{theorem}
+
+Let $\cP=\{(a,b)\in\Z^2:b\ge1\}\cup\{(a,0):a\ge0\}$ be the lexicographic half plane.
+
+\begin{theorem}\label{thm:half}
+The spaces $\{f\in C(\T^2):\widehat f=0\text{ outside }\cP\}$ and $\{f\in L^\infty(\T^2):\widehat f=0\text{ outside }\cP\}$ and all their duals have the Dunford--Pettis property.
+\end{theorem}
+
+The central results are Theorem~\ref{thm:trees} on finite trees and Theorem~\ref{thm:cont} on continuous martingales. Theorem~\ref{thm:trees} also applies to recursive graphs which are not equal-path graphs (Corollary~\ref{cor:recursive}).
+
+\subsection{The method}\label{subsec:method}
+All theorems follow from a finite form of the DPP, which we call property (L) and which is defined in Section~\ref{sec:finite}. Roughly, (L) says the following. If $x_1,\dots,x_N$ in the unit ball of $E$ and $y_1,\dots,y_N$ in the unit ball of $E^*$ are ``as weakly null as prescribed by two given moduli'' and if $|\ip{x_i}{y_i}|\ge\delta$ for all $i$, then $N$ is bounded by a number that depends on the moduli and on $\delta$ only. By local reflexivity (L) passes from $E$ to $E^{**}$. So (L) implies the DPP of all duals, and it is enough to consider finite systems. This step from a local property to all duals is not new: Bourgain \cite[Theorem~5]{Bo81} used ultraproducts to prove that all duals of Banach spaces with a certain local structure have the DPP.
+
+To prove (L) one chooses labels $i_1,\dots,i_q$ at random and looks for a test function $\Phi$ of norm at most $C$, where $C$ does not depend on $q$, such that $\ip{\Phi}{y_{i_k}}$ is close to $\ip{x_{i_k}}{y_{i_k}}$ for most $k\le q$. For large $q$ this contradicts the smallness of the $y_i$. For bounded martingales $x_i$ we construct $\Phi$ as a martingale transform of the $x_i$. The strategy is explained in words in Section~\ref{subsec:informal}. Its main point is the use of bets on labels that were \emph{not} chosen. We did not find this idea in the literature on the DPP; our search was limited.
+
+\subsection{What was known}\label{subsec:known}
+Theorem~\ref{thm:disc} is due to Bourgain \cite{Bo84a}; only the proof is different. (For $A(\D)$ itself the DPP was known before; see the introduction of \cite{Bo84b}.) His proof uses ultraproducts of $L^1/H^1_0$ and liftings of minimal norm. Our proof uses Brownian motion, stopping times and the projection $\Phi\mapsto\bE[\Phi\,|\,B_\tau]$, which maps transforms of analytic martingales to functions in $H^\infty(\D)$. These are standard tools; for example, P.~F.~X.~M\"uller \cite{Mu95} used them for a probabilistic construction of Bourgain's analytic partition of unity. We did not find a probabilistic proof of Theorem~\ref{thm:disc} in the literature, but our search was limited. (For example, we had no access to the full text of M\"uller's monograph \emph{Hardy Martingales}, Cambridge University Press, 2022.)
+
+The second space in Theorem~\ref{thm:half} is the space $H_\infty$ of a $w^*$-Dirichlet algebra. For these spaces P.~Wojtaszczyk \cite[Theorem~1.4]{Wo79} proved that the natural predual $L_1/H_\infty^\perp$ has the DPP. We did not find a statement about $H_\infty$ itself in this case, but it is very likely that Bourgain's method covers it. So we do not claim that Theorem~\ref{thm:half} is new.
+
+On the Lipschitz side, F.~Mason \cite{Ma26} proved that $\cF(M)$ has the DPP for every $M\subset\R^n$, and S.~Hamad \cite{Ha26} characterized the Banach spaces $X$ for which $\cF(X)$ has the DPP; $L_1[0,1]$ and $c_0$ are not among them. For the weak topology of $\cF(M)$ and compact subsets of $M$ see \cite{ANPP21}. S.~J.~Dilworth, D.~Kutzarova and M.~I.~Ostrovskii \cite{DKO20,DKO21} proved that the Lipschitz-free spaces of the finite diamond graphs and of the finite Laakso graphs are not uniformly isomorphic to spaces $\ell_1^n$. More precisely, the projection constants of the spaces $\Lip_0$ of these graphs tend to infinity \cite[proof of Theorem~6.5]{DKO20}, \cite[Theorems~16 and~24]{DKO21}. These spaces are isometric to ranges of projections of norm~$1$ on $\Lip_0(V)$, where $V$ is the infinite diamond graph or the infinite Laakso graph: we can extend a function from a finite graph to $V$ such that on each copy that replaces an edge $e$ it is an affine function of the distance from an end point of $e$. So $\Lip_0(V)$ is not an injective Banach space, and in particular it is not isomorphic to $L_\infty[0,1]$. Recently it was shown that $L_1/Y_\cA$ has cotype~$2$ for all $\cA$ \cite{DKOS26} and that $\cF(\Gamma)$ has cotype~$2$ with a uniform constant for all equal-path graphs $\Gamma$ \cite{DJKOS26}. The connection between such graphs and the Haar system, which we use in a dual form, is contained in these papers; for the finite diamond graphs see also \cite[Lemma~6.1 and proof of Theorem~6.5]{DKO20}. The DPP is not considered in \cite{DKO20,DKO21,DKOS26,DJKOS26}.
+
+On the martingale side, the closest result that we found is due to J.~Pham \cite{Ph26}. For a linear space $W$ of matrices let $L^1_W$ be the space of all integrable martingales on a homogeneous tree whose increments lie in $W$. Then $L^1_W$ has the DPP if and only if $W$ is spanned by matrices of rank one \cite[Theorem~5.2]{Ph26}; in particular, it always has the DPP in the scalar case. Remark~\ref{rem:infinite} contains the counterpart for bounded scalar martingales. J.~M.~F.~Castillo and M.~Gonz\'alez \cite[Question~1(a)]{CG94} asked for conditions on finite-dimensional spaces $X_n$ which imply that their $\ell_\infty$-sum has the DPP, and they call this a difficult question. For $X_n=\ell_1^n$ the sum has the DPP by a theorem of Bourgain \cite[Theorem~1]{Bo81}. Corollary~\ref{cor:sums} and Theorem~\ref{thm:binary} give sufficient conditions for some other classes of spaces; they do not answer the question in general.
+
+We did not find Theorems~\ref{thm:haar} and~\ref{thm:graphs} in the literature; our search was limited. But a part of these theorems can be derived from the work of Bourgain \cite{Bo84b}. Let $\Delta=\{0,1\}^\N$ be the Cantor set with its natural probability. The dyadic intervals correspond to the sets of all points of $\Delta$ with given first coordinates, so the functions $h_I$ are defined on $\Delta$. Let $C_\cA$ be the space of all $f\in C(\Delta)$ with $\int fh_I=0$ for all $I\in\cA$. If $Q\subset\Delta$ is the set of all points with given first coordinates, then $\one_Qf\in C_\cA$ for all $f\in C_\cA$ with $\int_Qf=0$. So the operator $f\mapsto gf+C_\cA$ from $C_\cA$ to $C(\Delta)/C_\cA$ has rank at most $1$ for $g=\one_Q$, and it is compact for every $g\in C(\Delta)$. Therefore $C_\cA^*$ has the DPP \cite[Theorem~2.9]{Sa98}. By means of conditional expectations one gets from this the DPP of $L_1[0,1]/Y_\cA$. The DPP of $\cF(V)$ for the spaces $V$ in Corollary~\ref{cor:recursive} can be proved in the same way. We do not see how to get the DPP of the further duals by this method.
+
+The papers \cite{Ma26,Ha26,DKOS26,DJKOS26,Ph26} are recent preprints and are not refereed. According to statements in these papers, the proofs in \cite{Ha26} and \cite{DKOS26} were generated by AI systems (the authors of \cite{DKOS26} write that they have checked them); AI systems were also used for \cite{DJKOS26}, where all proofs were written and verified by the authors, and for \cite{Ph26}, whose author has carefully read the entire manuscript.
+
+\section{A finite form of the Dunford--Pettis property}\label{sec:finite}
+
+\subsection{Moduli and property (L)}
+Let $\K\in\{\R,\C\}$ be the field of scalars and let $B_E$ be the closed unit ball of a Banach space $E$. A family $\fF$ of finite subsets of $\N=\{1,2,\dots\}$ is called \emph{admissible} if
+\begin{itemize}
+\item[(A1)] every subset of a member of $\fF$ belongs to $\fF$;
+\item[(A2)] there is no infinite set $M\subset\N$ such that all finite subsets of $M$ belong to $\fF$.
+\end{itemize}
+A \emph{modulus} is a sequence $F=(\fF_m)_{m\ge1}$ of admissible families. An example is $\fF_m=\{A:|A|\le M(m)\}$ with a function $M:\N\to\N$.
+
+Let $I\subset\N$. A family $(z_i)_{i\in I}$ in $B_E$ is called \emph{$F$-null} in $E$ if for every $m\ge1$ and every $u\in B_{E^*}$ all finite subsets of $\{i\in I:|\ip{z_i}{u}|>1/m\}$ belong to $\fF_m$.
+
+\begin{lemma}\label{lem:null}
+Every weakly null sequence $(z_i)_{i\in\N}$ in $B_E$ is $F$-null for some modulus $F$.
+\end{lemma}
+
+\begin{proof}
+Let $\fF_m$ be the family of all finite $A\subset\N$ for which there is $u\in B_{E^*}$ with $|\ip{z_i}{u}|\ge1/m$ for all $i\in A$. Then (A1) is clear and $(z_i)$ is $F$-null for $F=(\fF_m)$. Suppose that all finite subsets of an infinite set $M$ belong to $\fF_m$. For each $n$ choose $u_n$ for the set $M\cap\{1,\dots,n\}$. Every weak$^*$ cluster point $u$ of $(u_n)$ satisfies $|\ip{z_i}{u}|\ge1/m$ for all $i\in M$. This contradicts $\ip{z_i}{u}\to0$. So (A2) holds.
+\end{proof}
+
+Let $X$ be a closed subspace of a Banach space $H$. Let $F=(\fF_m)$ and $G=(\fG_m)$ be moduli and $\delta>0$. An \emph{$(F,G,\delta)$-system of length $N$} in $(X,H)$ consists of $x_1,\dots,x_N\in B_X$ and $y_1,\dots,y_N\in B_{H^*}$ such that $(x_i)_{i\le N}$ is $F$-null in $X$, $(y_i)_{i\le N}$ is $G$-null in $H^*$, and
+\[
+|\ip{x_i}{y_i}|\ge\delta\qquad(i=1,\dots,N).
+\]
+By the Hahn--Banach theorem it makes no difference whether we say ``$F$-null in $X$'' or ``$F$-null in $H$''. Since $N$ is finite and $B_H$ is weak$^*$ dense in $B_{H^{**}}$, the family $(y_i)_{i\le N}$ in $B_{H^*}$ is $G$-null in $H^*$ if and only if
+\begin{equation}\label{eq:testy}
+\{i\le N:|\ip{u}{y_i}|>1/m\}\in\fG_m\qquad\text{for all }m\ge1\text{ and all }u\in B_H .
+\end{equation}
+
+\medskip
+\noindent\textbf{Property (L).} The pair $(X,H)$ has property (L) if for all moduli $F$, $G$ and every $\delta>0$ there is a number $N=N(F,G,\delta)$ such that $(X,H)$ contains no $(F,G,\delta)$-system of length $N$. A Banach space $E$ has property (L) if $(E,E)$ has it. Pairs (or spaces) from a given class have property (L) \emph{uniformly} if $N(F,G,\delta)$ can be chosen independently of the member of the class.
+\medskip
+
+Note that the first $N$ pairs of a longer system form a system of length $N$.
+
+\begin{proposition}\label{prop:L}
+\textup{(i)} Let $(X,H)$ have property \textup{(L)}. If $x_i\to0$ weakly in $X$ and $y_i\to0$ weakly in $H^*$, then $\ip{x_i}{y_i}\to0$. In particular, a Banach space with property \textup{(L)} has the DPP.
+
+\textup{(ii)} If $E$ has property \textup{(L)}, then $E^{**}$ has it. Therefore $E$ and all its duals have the DPP. If in addition $E$ is the dual of $Z$, then $Z$ has the DPP, too.
+
+\textup{(iii)} Let $E$ be the range of a bounded projection on a space with property \textup{(L)}. Then $E$ has property \textup{(L)}.
+
+\textup{(iv)} Let $(E_a)_{a\in A}$ be a family of finite-dimensional spaces such that the finite $\ell_\infty$-sums $\bigoplus_{a\in B}E_a$, $B\subset A$ finite, have property \textup{(L)} uniformly. Then the $\ell_\infty$-sum of the whole family has property \textup{(L)}.
+\end{proposition}
+
+\begin{proof}
+(i) If this is false, then after normalization and passage to a subsequence $x_i\in B_X$, $y_i\in B_{H^*}$ and $|\ip{x_i}{y_i}|\ge\delta>0$ for all $i$. By Lemma~\ref{lem:null}, $(x_i)$ is $F$-null and $(y_i)$ is $G$-null for some moduli $F$, $G$. So there are $(F,G,\delta)$-systems of every length, a contradiction.
+
+(ii) Let $(x_i)_{i\le N}$, $(y_i)_{i\le N}$ be an $(F,G,\delta)$-system in $E^{**}$, so $x_i\in B_{E^{**}}$ and $y_i\in B_{E^{***}}$. The principle of local reflexivity for $E^*$ gives a linear map $T:\spn(y_1,\dots,y_N)\to E^*$ with $\|T\|\le2$ and $\ip{x_i}{Ty_j}=\ip{x_i}{y_j}$ for all $i,j$. The same principle for $E$ gives a linear map $S:\spn(x_1,\dots,x_N)\to E$ with $\|S\|\le2$ and $\ip{Sx_i}{Ty_j}=\ip{x_i}{Ty_j}$. Put $x_i'=Sx_i/2$ and $y_i'=Ty_i/2$. Then $|\ip{x_i'}{y_i'}|=|\ip{x_i}{y_i}|/4\ge\delta/4$. Let $u\in B_{E^*}$. The functional $x\mapsto\ip{Sx}{u}/2$ on $\spn(x_1,\dots,x_N)$ has norm at most $1$. If $v\in B_{E^{***}}$ is a Hahn--Banach extension of it, then $\ip{x_i'}{u}=\ip{x_i}{v}$ for $i\le N$. So $(x_i')$ is $F$-null in $E$. In the same way $(y_i')$ is $G$-null in $E^*$. So $E$ contains an $(F,G,\delta/4)$-system of length $N$, and the first claim follows.
+By induction the spaces $E,E^{**},E^{(4)},\dots$ have property (L), and by (i) they have the DPP. The other duals and $Z$ have the DPP, because a space has the DPP if its dual has it.
+
+(iii) Let $P$ be a projection of norm $c$ from $\widetilde E$ onto $E$, where $\widetilde E$ has property (L), $c\ge1$. If $(x_i)$, $(y_i)$ is an $(F,G,\delta)$-system in $E$, then $(x_i)$, $(c^{-1}y_i\circ P)$ is an $(F,G,\delta/c)$-system in $\widetilde E$: for $u\in B_{\widetilde E}$ we have $\ip{u}{c^{-1}y_i\circ P}=\ip{c^{-1}Pu}{y_i}$ and $c^{-1}Pu\in B_E$; see~\eqref{eq:testy}.
+
+(iv) Let $E_0$ be the $c_0$-sum of the family. Since all $E_a$ have finite dimension, $E_0^{**}$ is the $\ell_\infty$-sum. By (ii) it is enough to prove (L) for $E_0$. Let $(x_i)$, $(y_i)$ be an $(F,G,\delta)$-system of length $N$ in $E_0$. For finite $B\subset A$ let $R_B$ be the canonical projection of $E_0$ onto $E_B=\bigoplus_{a\in B}E_a$. We have $R_Bx_i\to x_i$ along the finite sets $B$. So there is $B$ with $|\ip{R_Bx_i}{y_i}|\ge\delta/2$ for all $i\le N$. Then $(R_Bx_i)$ and the restrictions of the $y_i$ to $E_B$ form an $(F,G,\delta/2)$-system in $E_B$. Indeed $\ip{R_Bx_i}{u}=\ip{x_i}{u\circ R_B}$, and $B_{E_B}\subset B_{E_0}$. So $N$ is bounded in terms of $F$, $G$, $\delta$.
+\end{proof}
+
+\subsection{Two lemmas on admissible families}
+
+\begin{lemma}\label{lem:minimax}
+Let $\fF$ be admissible, $\gamma>0$ and $n\in\N$. There are a finite set $I\subset\{n,n+1,\dots\}$ and a probability $\pi$ on $I$ such that $\pi(A\cap I)\le\gamma$ for all $A\in\fF$.
+\end{lemma}
+
+\begin{proof}
+Suppose that this is false and put $I_r=\{n,\dots,n+r\}$. By (A1), for every $r$ and every probability $\pi$ on $I_r$ there is a set $A\in\fF$, $A\subset I_r$, with $\pi(A)>\gamma$. By the minimax theorem for finite games there is a probability $\nu_r$ on the finite set of all $A\in\fF$ with $A\subset I_r$ such that
+\[
+\nu_r\{A:i\in A\}\ge\gamma\qquad\text{for all }i\in I_r .
+\]
+Let $\nu$ be a weak$^*$ cluster point of $(\nu_r)$ in the set of probabilities on the compact space $2^\N$ of all subsets of $\N$. The sets $\{A:i\in A\}$ and $\{A:A\cap\{1,\dots,m\}\in\fF\}$ are open and closed. So $\nu\{A:i\in A\}\ge\gamma$ for all $i\ge n$, and $\nu$-almost every $A$ satisfies $A\cap\{1,\dots,m\}\in\fF$ for all $m$. By (A1) and (A2) such a set $A$ is finite. So $\nu$-almost every $A$ is finite. But by Fatou's lemma
+\[
+\nu\{A:A\text{ is infinite}\}=\nu\Bigl(\limsup_{i\to\infty}\{A:i\in A\}\Bigr)\ge\limsup_{i\to\infty}\nu\{A:i\in A\}\ge\gamma ,
+\]
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:compact}
+Let $\fG$ be admissible, let $I_1,I_2,\dots$ be disjoint finite subsets of $\N$ with probabilities $\pi_j$ on $I_j$, and let $i_1,i_2,\dots$ be independent random labels, where $i_j\in I_j$ has the law $\pi_j$. Then there is $q\in\N$ for which there is no map $\Theta$ from $I_1\times\dots\times I_q$ to the set of all subsets of $\{1,\dots,q\}$ such that
+\[
+\{i_k:k\in\Theta(i_1,\dots,i_q)\}\in\fG\ \text{ always, and }\quad\bP\bigl(k\in\Theta(i_1,\dots,i_q)\bigr)\ge\tfrac34\quad\text{for }k=1,\dots,q .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose that there is such a map $\Theta_q$ for every $q$. Let $\nu_q$ be the law of $\bigl((i_j)_{j\ge1},\Theta_q(i_1,\dots,i_q)\bigr)$ on the compact space $\prod_jI_j\times2^\N$, and let $\nu$ be a weak$^*$ cluster point of $(\nu_q)$. We write $((i_j),A)$ for the points of this space. For each $k$ the set $\{k\in A\}$ is open and closed, so $\nu\{k\in A\}\ge3/4$. For each finite $B\subset\N$ the set $\{B\subset A,\ \{i_k:k\in B\}\notin\fG\}$ is open and closed, and by (A1) it has measure $0$ for all $\nu_q$. So for $\nu$-almost every $((i_j),A)$ all finite subsets of $\{i_k:k\in A\}$ belong to $\fG$, and by (A2) the set $A$ is finite; note that the $I_j$ are disjoint. As before, $\nu\{A\text{ is infinite}\}\ge3/4$ by Fatou's lemma, a contradiction.
+\end{proof}
+
+\subsection{A criterion for property (L)}
+
+In the following proposition $J=(i_1,\dots,i_q)$ is a random element of $I_1\times\dots\times I_q$ with independent components, $i_j$ has the law $\pi_j$, and $\bE_J$ is the expectation with respect to $J$.
+
+\begin{proposition}\label{prop:criterion}
+Let $X$ be a closed subspace of a Banach space $H$ and $C\ge1$. Suppose that for every modulus $F$ and every $\eps>0$ there are finite sets $I_1,I_2,\dots\subset\N$ with $\max I_j<\min I_{j+1}$ and probabilities $\pi_j$ on $I_j$ with the following property. For every $q\ge1$ and every $F$-null family $(x_i)_{i\le N}$ in $B_X$, $N=\max I_q$, there are elements $\Phi_J\in H$, $J\in I_1\times\dots\times I_q$, with $\|\Phi_J\|\le C$ and
+\begin{equation}\label{eq:criterion}
+\bigl\|\bE_J\bigl[\theta_J(\Phi_J-x_l)\,\big|\,i_k=l\bigr]\bigr\|\le\eps
+\end{equation}
+for all $k\le q$, all $l\in I_k$ with $\pi_k(l)>0$ and all scalars $\theta_J$ with $|\theta_J|\le1$. Then $(X,H)$ has property \textup{(L)}. The number $N(F,G,\delta)$ depends only on $F$, $G$, $\delta$, $C$ and the choice of the $I_j$ and $\pi_j$.
+\end{proposition}
+
+\begin{proof}
+Let $F$, $G$, $\delta$ be given. We take the $I_j$, $\pi_j$ for $F$ and $\eps=\delta/8$. Let $m>2C/\delta$ be an integer, let $q$ be the number from Lemma~\ref{lem:compact} for the family $\fG_m$, and $N=\max I_q$. Suppose that $(X,H)$ contains an $(F,G,\delta)$-system $(x_i)$, $(y_i)$ of length $N$, and let $\Phi_J$ be as in the assumption. Fix $k\le q$ and $l\in I_k$ with $\pi_k(l)>0$. We choose $\theta_J$ with $|\theta_J|=1$ and $\theta_J\ip{\Phi_J-x_l}{y_l}=|\ip{\Phi_J-x_l}{y_l}|$. By~\eqref{eq:criterion}
+\[
+\bE_J\bigl[|\ip{\Phi_J}{y_l}-\ip{x_l}{y_l}|\,\big|\,i_k=l\bigr]=\Bigl\langle\bE_J\bigl[\theta_J(\Phi_J-x_l)\,\big|\,i_k=l\bigr],y_l\Bigr\rangle\le\delta/8 .
+\]
+Taking the mean over $l$ we get $\bE_J|\ip{\Phi_J}{y_{i_k}}-\ip{x_{i_k}}{y_{i_k}}|\le\delta/8$. Since $|\ip{x_{i_k}}{y_{i_k}}|\ge\delta$, Chebyshev's inequality gives $\bP(|\ip{\Phi_J}{y_{i_k}}|\ge\delta/2)\ge3/4$ for every $k\le q$. Let $\Theta(J)=\{k\le q:|\ip{\Phi_J}{y_{i_k}}|\ge\delta/2\}$. Since $\Phi_J/C\in B_H$ and $\delta/(2C)>1/m$, we have $\{i_k:k\in\Theta(J)\}\in\fG_m$ by~\eqref{eq:testy} and (A1). This contradicts the choice of $q$.
+\end{proof}
+
+\section{The betting strategy along one path}\label{sec:strategy}
+
+\subsection{The idea in words}\label{subsec:informal}
+Let $x_1,x_2,\dots$ be martingales on one filtered probability space, all bounded by $1$. We say that the label $i$ is \emph{active} at some time if $|x_i|$ is not small at this time. The finite form of weak nullity says that at each point and at each time only few labels are active. Lemma~\ref{lem:minimax} turns this into the following statement: a label that is chosen at random from a suitable finite group $I_j$ is active at a given time only with a very small probability.
+
+We choose $J=(i_1,\dots,i_q)$ at random, one label from each group, and put $S=x_{i_1}+\dots+x_{i_q}$. We want a martingale transform $\Phi$ of the $x_i$ with two properties. It is bounded by a constant that does not depend on $q$. And for each $k$ it is close to $x_{i_k}$ at the end, in the following sense: if $i_k=l$ is fixed and the other labels are random, then at each point the final values of $\Phi$ and $x_l$ are close with high probability. The sum $S$ has the second property, because at a given point the other $q-1$ labels are inactive at the end with high probability. But $S$ is not bounded independently of $q$.
+
+So we stop. $\Phi$ follows $S$ as long as $|S|\le2$, and $\Phi$ stands still while $|S|>2$. When $S$ comes back to the region $|S|\le2$, the difference $V=\Phi-S$, the \emph{offset}, is in general not $0$. If we do nothing, the offset stays until the end, and the second property is lost.
+
+We remove the offset by small bets on labels that were not chosen. Let $i\notin J$ be active now. We add $c\,(x_i-x_i(\text{now}))$ to $\Phi$ with a small coefficient $c$, $|c|=\lambda_i$, until $x_i$ becomes inactive. In this period $x_i$ moves from a value of modulus at least $\kappa$ to a value of modulus at most $\kappa/2$. So we know already now in which direction $x_i$ will move, and with the right phase of $c$ the offset becomes smaller by at least $\lambda_i\kappa/2$. This is a sure gain, as in the proof of Doob's upcrossing inequality. The only risk is that $x_i$ stays active until the end. But at each time the sum of the stakes $\lambda_i$ of all active labels is at most $\eps$, because only few labels are active.
+
+It remains to see that there are enough labels that are active after the last disturbance and become inactive later. We look at one path. For each label consider the last time at which it is active. Let $t$ be the maximum of these times for the chosen labels $i_j$, $j\ne k$, and let it be attained by $i_{j_0}$. Since $i_{j_0}$ was chosen at random from its group, it is unlikely that only a tiny part of this group has a later last activity. So with high probability there is a set $\Lambda$ of not chosen labels in the group $I_{j_0}$, of measure at least $\kappa_{j_0}$, which are still active at some time after $t$. After $t$ the sum $S$ is close to $x_l$ and produces no new offset. The bets on the labels in $\Lambda$ alone would bring a gain that is larger than every possible offset. So at some time after $t$ the strategy did not want to bet on an active label. This means that the offset was already removed.
+
+\subsection{Parameters}
+Let $C_0\ge1$ and $0<\eps\le1/8$. Put
+\begin{equation}\label{eq:param}
+\begin{gathered}
+T_0=6+3C_0,\qquad C=T_0+2=8+3C_0,\\
+\kappa_j=2^{-j}\eps,\qquad a_j=(6T_0+28)\,\kappa_j^{-2},\qquad\gamma_j=\kappa_j/a_j\qquad(j\ge1).
+\end{gathered}
+\end{equation}
+Then $\sum_j\kappa_j\le\eps$, $\gamma_j\le\kappa_j$ and $\sum_ja_j\gamma_j\le\eps$. We need $C_0>1$ only for trees with jumps; for continuous martingales $C_0=1$.
+
+\begin{lemma}\label{lem:groups}
+Let $F$ be a modulus. There are finite sets $I_1,I_2,\dots\subset\N$ with $\max I_j<\min I_{j+1}$ and probabilities $\pi_j$ on $I_j$, which depend only on $F$, $\eps$ and $C_0$, with the following property. If $q\ge1$, $N=\max I_q$, $(x_i)_{i\le N}$ is an $F$-null family in the unit ball of a Banach space $X$, and $u\in B_{X^*}$, then
+\begin{equation}\label{eq:few}
+\pi_j\{i\in I_j:|\ip{x_i}{u}|>\kappa_j/2\}\le\gamma_j\qquad(1\le j\le q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $F=(\fF_m)$, and let $m_j\ge2/\kappa_j$ be integers. By Lemma~\ref{lem:minimax} we can choose $I_1,\pi_1$, then $I_2,\pi_2$ and so on with $\max I_j<\min I_{j+1}$ and $\pi_j(A\cap I_j)\le\gamma_j$ for all $A\in\fF_{m_j}$. The set in~\eqref{eq:few} belongs to $\fF_{m_j}$, because $\kappa_j/2\ge1/m_j$.
+\end{proof}
+
+\subsection{The strategy}\label{subsec:strategy}
+Let $q\ge1$ and let $I_1,\dots,I_q$ be finite subsets of $\N$ with $\max I_j<\min I_{j+1}$ and probabilities $\pi_j$ on $I_j$. Put $\cL=I_1\cup\dots\cup I_q$ and let $j(i)$ be the index with $i\in I_{j(i)}$. A \emph{path} is a finite sequence $z_0,\dots,z_n$ of functions $z_r:\cL\to\K$ with $|z_r|\le1$ and
+\begin{equation}\label{eq:pathfew}
+\pi_j\{i\in I_j:|z_r(i)|>\kappa_j/2\}\le\gamma_j\qquad(1\le j\le q,\ 0\le r\le n).
+\end{equation}
+The \emph{stake} of a label $i\in\cL$ is $\lambda_i=a_{j(i)}\,\pi_{j(i)}(i)$.
+
+Fix $J=(i_1,\dots,i_q)$ with $i_j\in I_j$. We write $J$ also for the set $\{i_1,\dots,i_q\}$. Put $S_r=\sum_{i\in J}z_r(i)$. The step from $r$ to $r+1$ is called \emph{good} if $\sum_{i\in J}|z_{r+1}(i)-z_r(i)|\le3$. Suppose that numbers $d_0,\dots,d_{n-1}\in\K$ are given with
+\begin{equation}\label{eq:d}
+|d_r|\le3C_0,\qquad d_r=S_{r+1}-S_r\ \text{ if the step from $r$ to $r+1$ is good.}
+\end{equation}
+In a first reading one can assume that all steps are good.
+
+The strategy defines numbers $\Phi_0,\dots,\Phi_n$. At each time there is a \emph{mode} $b\in\{0,1\}$ ($b=1$: $\Phi$ follows $S$; $b=0$: $\Phi$ does not follow $S$) and a set $O\subset\cL\setminus J$ of \emph{open bets} with coefficients $c_i$, $|c_i|=\lambda_i$, $i\in O$. We write
+\begin{equation}\label{eq:decomp}
+P=\sum_{i\in O}c_iz_r(i),\qquad R=\Phi_r-P,\qquad V=R-S_r,\qquad\text{so that}\quad\Phi_r=S_r+V+P .
+\end{equation}
+Here $P$ is the current value of the open bets and $V$ is the offset.
+
+\smallskip
+\emph{Start.} $O=\emptyset$. If $|S_0|\le2$, then $\Phi_0=S_0$ and $b=1$. If $|S_0|>2$, then $\Phi_0=0$ and $b=0$.
+
+\smallskip
+\emph{Revision at the time $r$, $0\le r\le n$.} The number $\Phi_r$ is not changed. First we apply
+\begin{itemize}
+\item[(cl)] close all bets $i\in O$ with $|z_r(i)|\le\kappa_{j(i)}/2$, that is, remove them from $O$.
+\end{itemize}
+Then we apply the following rules as long as one of them can be applied.
+\begin{itemize}
+\item[(a)] If $b=1$ and ($|S_r|>2$ or $|V|>4$), put $b=0$.
+\item[(b)] If $b=0$ and $|S_r|\le2$ and $|R|\le1$, put $b=1$.
+\item[(c)] Suppose that (a) and (b) cannot be applied. Let $D=R$, $\vartheta=1$ if $b=0$, and $D=V$, $\vartheta=\eps$ if $b=1$. If $|D|>\vartheta$ and there is a label $i\in\cL\setminus(J\cup O)$ with $|z_r(i)|\ge\kappa_{j(i)}$, then \emph{open} the bet on the smallest such label $i$, that is, put $i$ into $O$ with the coefficient
+\begin{equation}\label{eq:coef}
+c_i=\lambda_i\,\frac{D}{|D|}\,\frac{\overline{z_r(i)}}{|z_r(i)|}.
+\end{equation}
+\end{itemize}
+
+\emph{Move from $r$ to $r+1$.} With the values of $b$, $O$, $c$ after the revision at the time $r$ put
+\begin{equation}\label{eq:move}
+\Phi_{r+1}=\Phi_r+b\,d_r+\sum_{i\in O}c_i\bigl(z_{r+1}(i)-z_r(i)\bigr),
+\end{equation}
+and pass $b$, $O$, $c$ on to the time $r+1$.
+
+\smallskip
+The revision ends after finitely many applications of the rules. Indeed, (a) and (b) change only $b$. After (a) rule (b) cannot be applied, because $|S_r|\le2$ and $|V|>4$ imply $|R|>2$. After (b) rule (a) cannot be applied, because then $|V|\le3$. And (c) enlarges $O$. We write $b_r$, $O_r$, $c_{i,r}$ for the values after the revision at the time $r$. They depend only on $J$, on $z_0,\dots,z_r$ and on $d_0,\dots,d_{r-1}$. In this sense the strategy is \emph{predictable}.
+
+\begin{proposition}\label{prop:strategy}
+Let $z_0,\dots,z_n$ be a path.
+
+\textup{(i)} $|\Phi_r|\le C$ for all $J$ and all $r=0,\dots,n$.
+
+\textup{(ii)} Let $k\le q$ and $l\in I_k$. Let $i_k=l$ and let the $i_j$, $j\ne k$, be independent with the laws $\pi_j$. Then $|\Phi_n-z_n(l)|\le4\eps$ with probability at least $1-2\eps$. Consequently $\bE|\Phi_n-z_n(l)|\le(2C+6)\eps$.
+\end{proposition}
+
+\begin{proof}
+We look at the procedure in detail: closings, applications of (a), (b), (c) and moves are carried out one after the other, and ``at every time'' refers to this order.
+
+\smallskip
+\emph{Step 1. Simple facts.} At every time
+\begin{equation}\label{eq:stakes}
+\sum_{i\in O}\lambda_i\le\eps\qquad\text{and}\qquad|P|\le\eps .
+\end{equation}
+Indeed, by~\eqref{eq:pathfew} the sum of the stakes of all $i\in\cL$ with $|z_r(i)|>\kappa_{j(i)}/2$ is at most $\sum_ja_j\gamma_j\le\eps$. After (cl) at the time $r$ all open bets have this property, and so have the bets that are opened at the time $r$. The move does not change $O$. This proves the first inequality, and the second one follows from $|z_r|\le1$.
+
+Opening a bet $i$ at the time $r$ replaces $D$ by $D-\lambda_i|z_r(i)|\,D/|D|$; see \eqref{eq:decomp} and \eqref{eq:coef}. Since $\lambda_i|z_r(i)|\le\eps\le\vartheta<|D|$, this means that
+\begin{equation}\label{eq:open}
+\text{opening the bet $i$ decreases $|D|$ by }\ \lambda_i|z_r(i)|\ge\lambda_i\kappa_{j(i)} .
+\end{equation}
+Closing a bet $i$ adds $c_iz_r(i)$ to $R$ and to $V$, so
+\begin{equation}\label{eq:close}
+\text{closing the bet $i$ changes $R$ and $V$ by at most }\ \lambda_i\kappa_{j(i)}/2 .
+\end{equation}
+The sum over $O$ in~\eqref{eq:move} is the change of $P$. Therefore a move with $b=0$ does not change $R$. A move with $b=1$ adds $d_r$ to $R$, and it does not change $V$ if the step is good.
+
+\smallskip
+\emph{Step 2. One phase.} Put $g_i=\lambda_i\kappa_{j(i)}/2$. A \emph{phase} is a period of the procedure in which $b$ is constant; we do not require that it is maximal. As in rule (c) let $D=R$ if $b=0$ and $D=V$ if $b=1$. Suppose that the moves in a phase do not change $D$. Then at every time of this phase
+\begin{equation}\label{eq:phase}
+|D|\le|D\text{ at the start of the phase}|+\eps-\sum g_i ,
+\end{equation}
+where the sum is taken over all openings in this phase up to this time (a label is counted each time when it is opened). Indeed, the bets that are open at the start have a total stake of at most $\eps$, so by~\eqref{eq:close} their closings increase $|D|$ by at most $\eps$ altogether. Every opening in the phase decreases $|D|$ by at least $2g_i$, and the closing of this bet, if it happens in the phase, increases $|D|$ by at most $g_i$. Nothing else changes $D$.
+
+\smallskip
+\emph{Step 3. Proof of (i).} We show that $|R|\le T_0+1$ at every time. Suppose that $b=1$ after the revision at the time $r$. Since (a) cannot be applied, $|S_r|\le2$ and $|V|\le4$, so $|R|\le6$. After the move $|R|\le6+3C_0=T_0$, and after the closings at the time $r+1$ we have $|R|\le T_0+\eps$ by~\eqref{eq:close} and~\eqref{eq:stakes}. The openings with $b=1$ decrease $|V|$ and do not change $S$, so (a) can be applied only directly after the closings. If it is not applied then, we have $|S_{r+1}|\le2$, $|V|\le4$ and $|R|\le6$ during the rest of this revision. If (a) is applied, then a phase with $b=0$ starts with $|R|\le T_0+\eps$. By Step~1 the moves with $b=0$ do not change $R$, so \eqref{eq:phase} gives $|R|\le T_0+2\eps$ in the whole phase. If a phase with $b=0$ starts at the time $0$, then $R=0$ at its start. When (b) is applied, $|R|\le1$ and $|V|\le3$; then $|V|$ is decreased by openings, and $|R|\le|S_r|+|V|\le5$ for the rest of this revision. Finally, if $b=1$ at the start, then $R=S_0$ and $V=0$. So $|R|\le T_0+1$ at every time, and $|\Phi_r|\le|R|+|P|\le T_0+1+\eps\le C$.
+
+\smallskip
+\emph{Step 4. The last activity.} Let $k$ and $l$ be as in (ii). For $i\in\cL$ let
+\[
+e_i=\max\{r\le n:|z_r(i)|\ge\kappa_{j(i)}\},\qquad e_i=-\infty\text{ if there is no such }r .
+\]
+For $j\ne k$ let $B_j$ be the set of all $i\in I_j$ with $e_i>-\infty$ and $\pi_j\{i'\in I_j:e_{i'}>e_i\}<\kappa_j$. These are the labels with a very late last activity. We claim that
+\[
+\pi_j(B_j)\le2\kappa_j .
+\]
+If $B_j\neq\emptyset$, let $i_0\in B_j$ be an element with the smallest value $e_{i_0}$. Then $B_j\subset\{e_{i'}>e_{i_0}\}\cup\{e_{i'}=e_{i_0}\}$. The first set has measure less than $\kappa_j$ since $i_0\in B_j$. The second one has measure at most $\gamma_j\le\kappa_j$ by~\eqref{eq:pathfew} for $r=e_{i_0}$. This proves the claim.
+
+So with probability at least $1-2\sum_j\kappa_j\ge1-2\eps$ we have $i_j\notin B_j$ for all $j\ne k$. From now on we fix $J$ with this property, and we show that $|\Phi_n-z_n(l)|\le4\eps$. Let $t=\max_{j\ne k}e_{i_j}$, with $t=-\infty$ if $q=1$. For $t<r\le n$ we have
+\begin{equation}\label{eq:quiet}
+\sum_{j\ne k}|z_r(i_j)|\le\sum_j\kappa_j\le\eps\qquad\text{and}\qquad|S_r|\le1+\eps\le\tfrac32 ,
+\end{equation}
+and if $r<n$, then the step from $r$ to $r+1$ is good, because $\sum_{i\in J}|z_{r+1}(i)-z_r(i)|\le2+2\eps\le3$.
+
+\smallskip
+\emph{Step 5. The case $t=-\infty$.} Then~\eqref{eq:quiet} holds for all $r$ and all steps are good. At the start $\Phi_0=S_0$, $b=1$ and $V=0$. As long as $V=0$, no bet is opened and (a) is not applied, and by Step~1 the moves do not change $V$. So $\Phi_n=S_n$ and $|\Phi_n-z_n(l)|\le\eps$.
+
+\smallskip
+\emph{Step 6. The case $t\ge0$.} Let $j_0\ne k$ be an index with $e_{i_{j_0}}=t$, and let
+\[
+\Lambda=\{i\in I_{j_0}:e_i>t\}.
+\]
+Since $i_{j_0}\notin B_{j_0}$, we have $\pi_{j_0}(\Lambda)\ge\kappa_{j_0}$. In particular $\Lambda\ne\emptyset$ and $t<n$. No element of $\Lambda$ belongs to $J$, because $i_{j_0}$ is the only element of $J$ in $I_{j_0}$. We consider the procedure from the arrival at the time $t+1$ on. By Step~4 all steps are good, so by Step~1 the moves do not change $D$ in any phase, and~\eqref{eq:phase} holds in every phase.
+
+\emph{There are at most three maximal phases after the arrival at $t+1$.} When (b) is applied, we have $|R|\le1$ and $|S_r|\le3/2$, so $|V|\le5/2$. In the phase with $b=1$ that starts then, $|V|\le5/2+\eps<4$ by~\eqref{eq:phase}, and $|S_r|\le3/2$. So (a) is not applied any more. Therefore the sequence of modes after the arrival at $t+1$ is a part of the sequence $1,0,1$.
+
+\emph{The sum of all $g_i$ is bounded.} By Step~3, $|R|\le T_0+1$ and $|V|\le|R|+|S_r|\le T_0+3$ at every time after the arrival at $t+1$. By~\eqref{eq:phase} the sum of the $g_i$ over all openings in one phase is at most $T_0+3+\eps$. So over all openings after the arrival at $t+1$ it is at most $3T_0+12$.
+
+\emph{Some active label is not bet on.} Suppose that every $i\in\Lambda$ belongs to $O$ after the revision at the time $e_i$. Then the bet on $i$ was open already at the arrival at $t+1$, or it was opened later. By~\eqref{eq:stakes} the sum of the $g_i$ over the labels of the first kind is at most $\eps$. Hence $\sum_{i\in\Lambda}g_i\le\eps+3T_0+12<3T_0+14$. But
+\[
+\sum_{i\in\Lambda}g_i=\tfrac12\,a_{j_0}\kappa_{j_0}\,\pi_{j_0}(\Lambda)\ge\tfrac12\,a_{j_0}\kappa_{j_0}^2=3T_0+14 ,
+\]
+a contradiction. So there is $i\in\Lambda$ that does not belong to $O$ after the revision at the time $r=e_i>t$.
+
+\emph{The offset is removed.} Consider this label $i$ at the end of the revision at the time $r=e_i$. Since $|z_r(i)|\ge\kappa_{j_0}$, $i\notin J\cup O$ and rule (c) cannot be applied, we have $|D|\le\vartheta$. If $b=0$, this says $|R|\le1$, and since $|S_r|\le3/2$, rule (b) could be applied, which is impossible at the end of the revision. So $b=1$ and $|V|\le\eps$. Now we apply~\eqref{eq:phase} to the phase that starts at this moment: as long as $b=1$ we have $|V|\le2\eps$, and since $|S_{r'}|\le3/2$ for all later times $r'$, rule (a) is never applied. So $b=1$ until the end, and $|V|\le2\eps$ at the time $n$. By~\eqref{eq:decomp}, \eqref{eq:quiet} and~\eqref{eq:stakes}
+\[
+|\Phi_n-z_n(l)|\le\sum_{j\ne k}|z_n(i_j)|+|V|+|P|\le\eps+2\eps+\eps=4\eps .
+\]
+This proves the first claim of (ii). Since $|\Phi_n-z_n(l)|\le C+1$ always, the mean is at most $4\eps+2\eps(C+1)=(2C+6)\eps$.
+\end{proof}
+
+\section{Finite trees}\label{sec:trees}
+
+\subsection{The spaces \texorpdfstring{$M(T,W)$}{M(T,W)}}
+Let $T$ be a finite forest, that is, a finite disjoint union of finite rooted trees. For a node $Q$ that is not a leaf let $\ch(Q)$ be the set of its children, let $p_Q$ be a probability on $\ch(Q)$ with $p_Q(Q')>0$ for all $Q'$, and let $W_Q$ be a linear subspace of
+\[
+\Bigl\{w\in\K^{\ch(Q)}:\sum_{Q'\in\ch(Q)}p_Q(Q')\,w(Q')=0\Bigr\}.
+\]
+Let $M(T,W)$ be the space of all functions $x$ on the set of nodes such that $(x(Q')-x(Q))_{Q'\in\ch(Q)}\in W_Q$ for every node $Q$ that is not a leaf, with the norm $\|x\|=\max|x(Q)|$, where $Q$ runs through the leaves. In other words, $x$ is a martingale if one goes down the tree with the transition probabilities $p_Q$, and the $W_Q$ are linear constraints on its increments. The number $x(Q)$ is a convex combination of the values of $x$ at the leaves below $Q$. So
+\begin{equation}\label{eq:node}
+|x(Q)|\le\|x\|\qquad\text{for all nodes }Q\text{ and all }x\in M(T,W) .
+\end{equation}
+
+A number $C_0\ge1$ is called an \emph{overshoot constant} for $(T,W)$ if for every node $Q$ that is not a leaf, every $w\in W_Q$ and every $A\subset\ch(Q)$ there is $w^*\in W_Q$ with
+\begin{equation}\label{eq:overshoot}
+w^*=w\ \text{ on }A\qquad\text{and}\qquad\max_{\ch(Q)}|w^*|\le C_0\max_A|w| ,
+\end{equation}
+where the right side is $0$ if $A=\emptyset$. If only finitely many different spaces $W_Q$ occur, up to the names of the children, then there is an overshoot constant: for each $A$ take a linear right inverse of the restriction map $w\mapsto w|_A$ on $W_Q$.
+
+\begin{theorem}\label{thm:trees}
+For each $C_0\ge1$ the spaces $M(T,W)$ with overshoot constant $C_0$ have property \textup{(L)} uniformly.
+\end{theorem}
+
+\begin{proof}
+We verify the assumption of Proposition~\ref{prop:criterion} for $X=H=M(T,W)$ and $C=8+3C_0$. Let $F$ be a modulus and $0<\eps'\le1$. Let $\eps=\eps'/(2C+6)$, let the parameters be as in~\eqref{eq:param}, and let $I_j$, $\pi_j$ be as in Lemma~\ref{lem:groups}. They depend only on $F$, $\eps'$ and $C_0$. Let $q\ge1$, $N=\max I_q$, and let $(x_i)_{i\le N}$ be an $F$-null family in the unit ball of $M(T,W)$.
+
+Let $Q_0,\dots,Q_n$ be a path from a root to a leaf. By~\eqref{eq:node} and~\eqref{eq:few} the functions $z_r(i)=x_i(Q_r)$ form a path in the sense of Section~\ref{subsec:strategy}. Fix $J\in I_1\times\dots\times I_q$ and put $S=\sum_{i\in J}x_i$. We define $\Phi_J$ on the nodes by the strategy. At a node $Q$ that is not a leaf let $A$ be the set of all children $Q'$ with $\sum_{i\in J}|x_i(Q')-x_i(Q)|\le3$, let $w=(S(Q')-S(Q))_{Q'\in\ch(Q)}\in W_Q$ and choose $w^*$ by~\eqref{eq:overshoot}. Since $|w|\le3$ on $A$, the number $w^*(Q')$ satisfies the conditions~\eqref{eq:d} for the step from $Q$ to $Q'$. So we can apply the strategy along each path with $d_r=w^*(Q_{r+1})$. The state $(\Phi,b,O,c)$ at a node depends only on the path from the root to this node, so we get a function $\Phi_J$ on the set of nodes. By~\eqref{eq:move}
+\[
+\bigl(\Phi_J(Q')-\Phi_J(Q)\bigr)_{Q'\in\ch(Q)}=b\,w^*+\sum_{i\in O}c_i\bigl(x_i(Q')-x_i(Q)\bigr)_{Q'\in\ch(Q)}\in W_Q ,
+\]
+because $b$, $O$ and the $c_i$ do not depend on the child $Q'$. So $\Phi_J\in M(T,W)$, and $\|\Phi_J\|\le C$ by Proposition~\ref{prop:strategy}(i).
+
+Let $k\le q$, $l\in I_k$ and $|\theta_J|\le1$. The function $h=\bE_J[\theta_J(\Phi_J-x_l)\,|\,i_k=l]$ belongs to $M(T,W)$. By Proposition~\ref{prop:strategy}(ii), at every leaf $|h|\le\bE_J[|\Phi_J-x_l|\,|\,i_k=l]\le(2C+6)\eps=\eps'$. So $\|h\|\le\eps'$, and this is~\eqref{eq:criterion}.
+\end{proof}
+
+\begin{corollary}\label{cor:sums}
+Let $(E_a)_{a\in A}$ be a family of spaces $M(T,W)$ with a common overshoot constant. Then the $\ell_\infty$-sum of the $E_a$ has property \textup{(L)}. So this $\ell_\infty$-sum and all its duals have the DPP.
+\end{corollary}
+
+\begin{proof}
+A finite $\ell_\infty$-sum of such spaces is again such a space; the forest is the disjoint union of the forests. So the claim follows from Theorem~\ref{thm:trees} and Proposition~\ref{prop:L}(iv), (ii).
+\end{proof}
+
+\begin{remark}\label{rem:infinite}
+The same holds for infinite trees. Let every node have finitely many children, but allow infinitely many roots and infinite branches. Let $M_\infty(T,W)$ be the space of all bounded functions $x$ on the set of nodes with $(x(Q')-x(Q))_{Q'\in\ch(Q)}\in W_Q$ for all $Q$ that are not leaves, with the supremum norm. If $(T,W)$ has an overshoot constant, then $M_\infty(T,W)$ has property (L). Indeed, for a root $a$ and $K\in\N$ let $T_{a,K}$ consist of the first $K$ generations of the tree with the root $a$. The restrictions of $x$ to the finite trees $T_{a,K}$ give an isometric embedding of $M_\infty(T,W)$ into the $\ell_\infty$-sum of the spaces $M(T_{a,K},W)$. The map that sends $(x_{a,K})$ to the function $Q\mapsto\lim_{K\to\cU}x_{a,K}(Q)$, $Q$ in the tree with the root $a$ and $\cU$ a free ultrafilter on $\N$, is a left inverse of norm $1$. So the claim follows from Corollary~\ref{cor:sums} and Proposition~\ref{prop:L}(iii). For example, all duals of the space of bounded scalar martingales on a homogeneous tree whose increments lie in a fixed space $W$ have the DPP.
+\end{remark}
+
+\subsection{Recursive graphs}
+All graphs are finite and connected and have at least one edge, so there are no isolated vertices. Multiple edges are allowed. Every edge $e$ has a length $|e|>0$, and the set of vertices has the path metric. If $V$ is the set of vertices of $\Gamma$, we write $\Lip_0(\Gamma)$ for $\Lip_0(V)$.
+
+\begin{lemma}\label{lem:union}
+Let $V$ be a metric space with a base point $0$, and let $V$ be the union of an increasing sequence of finite sets $V_1\subset V_2\subset\dots$ with $0\in V_1$. If the finite $\ell_\infty$-sums of the spaces $\Lip_0(V_K)$ have property \textup{(L)} uniformly, then $\Lip_0(V)$ has property \textup{(L)}, and $\cF(V)$, $\Lip_0(V)$ and all further duals have the DPP.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the $\ell_\infty$-sum of the spaces $\Lip_0(V_K)$. By Proposition~\ref{prop:L}(iv), $E$ has property (L). The map $f\mapsto(f|_{V_K})_K$ is an isometric embedding of $\Lip_0(V)$ into $E$. Let $\cU$ be a free ultrafilter on $\N$. The map that sends $(f_K)_K\in E$ to the function $v\mapsto\lim_{K\to\cU}f_K(v)$ on $V$ has norm at most $1$ and is a left inverse of this embedding; note that $f_K(v)$ is defined for all large $K$. So $\Lip_0(V)$ is isometric to the range of a projection of norm $1$ on $E$ and has property (L) by Proposition~\ref{prop:L}(iii). The rest follows from Proposition~\ref{prop:L}(ii), because $\Lip_0(V)=\cF(V)^*$.
+\end{proof}
+
+Let $\Gamma$ be a graph with two different vertices $s$, $t$ such that all edges have the same length $1/L$, $L\in\N$, the distance between $s$ and $t$ is $1$, and every edge lies on a path of length $1$ from $s$ to $t$. We orient the edges of $\Gamma$ in the direction of increasing distance from $s$ (see the beginning of the proof of Corollary~\ref{cor:recursive}). Let $\Gamma_0$ be a single edge of length $1$ from a vertex $s$ to a vertex $t$. Let $\Gamma_{K+1}$ arise from $\Gamma_K$ when every edge $e=(e^-,e^+)$ is replaced by a copy of $\Gamma$ with all lengths multiplied by $|e|$. Here the vertex $s$ of the copy is identified with $e^-$ and its vertex $t$ with $e^+$, and the edges of the copy are oriented as in $\Gamma$. Since $s$ and $t$ have distance $1$, the set of vertices of $\Gamma_K$ is an isometric subset of the set of vertices of $\Gamma_{K+1}$. Let $V$ be the union of these sets for all $K$. The vertex $s$ of $\Gamma_0$ is the common base point of all $\Gamma_K$ and of $V$. If $\Gamma$ is the cycle with four edges and $s$, $t$ are opposite vertices, then $\Gamma_K$ are the \emph{diamond graphs}. If $\Gamma$ consists of a cycle $a,b,c,b'$ and of two more edges $sa$ and $ct$, then $\Gamma_K$ are the \emph{Laakso graphs}. We call $V$ the infinite diamond graph and the infinite Laakso graph, respectively.
+
+\begin{corollary}\label{cor:recursive}
+The finite $\ell_\infty$-sums of the spaces $\Lip_0(\Gamma_K)$, $K\ge0$, have property \textup{(L)} uniformly. The space $\Lip_0(V)$ has property \textup{(L)}, and $\cF(V)$, $\Lip_0(V)$ and all further duals have the DPP.
+\end{corollary}
+
+\begin{proof}
+We orient each edge of $\Gamma$ in the direction of increasing distance from $s$. Every edge lies on a shortest path from $s$ to $t$, so its end points have different distances from $s$, and a path of length $1$ from $s$ to $t$ runs through its edges in the direction of the orientation. We call it a directed path; it has $L$ edges. For a function $f$ on the vertices of $\Gamma_K$ and an edge $e=(e^-,e^+)$ of $\Gamma_r$, $r\le K$, let
+\[
+x_f(e)=\frac{f(e^+)-f(e^-)}{|e|} .
+\]
+The edges of $\Gamma_0,\dots,\Gamma_K$ are the nodes of a tree $T_K$: the root is the edge of $\Gamma_0$, and the children of an edge $e$ of $\Gamma_r$, $r<K$, are the edges of the copy of $\Gamma$ that replaces $e$. Let $W_\Gamma$ be the space of all functions $w$ on the set of edges of $\Gamma$ with $w(e_1)+\dots+w(e_L)=0$ for every directed path $e_1,\dots,e_L$ from $s$ to $t$.
+
+If $e_1,\dots,e_L$ is such a path in the copy that replaces $e$, then $\frac1L\sum_mx_f(e_m)=x_f(e)$. So the increments of $x_f$ belong to $W_\Gamma$. If we take the mean over all directed paths from $s$ to $t$ of the uniform distributions on their edges, we get a probability $p$ on the set of edges of $\Gamma$ with $p>0$ and $\sum pw=0$ for all $w\in W_\Gamma$. So $x_f\in M(T_K,W_\Gamma)$.
+
+Conversely let $x\in M(T_K,W_\Gamma)$. We show that there is exactly one $f$ with $f(s)=0$ and $x_f=x$. On $\Gamma_0$ we must put $f(s)=0$ and $f(t)=x(e)$, $e$ the edge of $\Gamma_0$. Suppose that $f$ is defined on the vertices of $\Gamma_r$. For a vertex $v$ of the copy of $\Gamma$ that replaces the edge $e$ of $\Gamma_r$ we must put $f(v)=f(e^-)+\sum_{e'}|e'|\,x(e')$, where $e'$ runs through the edges of a directed path from $s$ to $v$ in this copy. The sum does not depend on the path: two such paths have the same number of edges and can be continued by the same directed path from $v$ to $t$, and the sums of $x(e')=x(e)+w(e')$ over the two complete paths are equal. For $v=t$ we get $f(e^-)+|e|\,x(e)=f(e^+)$, so the definition is consistent. This defines $f$ on $\Gamma_{r+1}$.
+
+Since the metric is a path metric, the Lipschitz constant of $f$ on $\Gamma_K$ is the maximum of $|x_f(e)|$ over the edges $e$ of $\Gamma_K$, that is, over the leaves of $T_K$. So $\Lip_0(\Gamma_K)$ is isometric to $M(T_K,W_\Gamma)$. All spaces $W_Q$ are equal to $W_\Gamma$, so there is a common overshoot constant. Now the first claim follows from Theorem~\ref{thm:trees}, since finite $\ell_\infty$-sums correspond to disjoint unions of the trees, and the rest follows from Lemma~\ref{lem:union}.
+\end{proof}
+
+Let $\overline V$ be the completion of $V$. Since $\Lip_0(\overline V)=\Lip_0(V)$ and $\cF(\overline V)=\cF(V)$, the corollary is also a statement about $\overline V$. If $L\ge2$, then $\overline V$ is a compact space of topological dimension~$1$. Indeed, it contains an isometric copy of $[0,1]$, and for every $K$ there is a $1$-Lipschitz map from $\overline V$ to $\Gamma_K$, considered as a union of segments, such that the preimages of the open stars of the vertices have diameter at most $2L^{-K}$. (For inverse limits of graphs with bounded degrees see also \cite[Corollary~2.16]{CK15}.) The Hausdorff dimension can be larger; it is $\log4/\log2=2$ for the diamond graph and $\log6/\log4$ for the Laakso graph. Indeed, let $n$ be the number of edges of $\Gamma$. The $n^K$ parts of $\overline V$ that replace the edges of $\Gamma_K$ have diameter $L^{-K}$; this gives the upper bound $\log n/\log L$. Let $\mu$ be the probability on $\overline V$ that gives each of these parts the measure $n^{-K}$, for all $K$. For these two graphs the set of all points whose distance from $s$ or $t$ is less than $r$ has measure $O(r)$. So by the Borel--Cantelli lemma, for $\mu$-almost every $x$ and all large $K$ the distance from $x$ to the end points of its part of generation $K$ is at least $K^{-2}L^{-K}$. Then the open ball with this radius about $x$ is contained in this part and has measure at most $n^{-K}$. By the mass distribution principle this gives the lower bound.
+
+\begin{remark}\label{rem:overshoot}
+Some condition on the overshoot is necessary in Theorem~\ref{thm:trees}, even for trees of depth $1$. Let $\mathcal N_n$ be a finite symmetric $\frac12$-net in the unit sphere of $\ell_2^n$. Let $T_n$ be the tree that consists of a root $Q_0$ and of the children $\xi\in\mathcal N_n$ with equal probabilities, and let $W_n$ be the space of all functions $\xi\mapsto\ip{h}{\xi}$, $h\in\ell_2^n$. Since $\frac12\|h\|\le\max_\xi|\ip h\xi|\le\|h\|$, the space $\{x\in M(T_n,W_n):x(Q_0)=0\}$ is isomorphic to $\ell_2^n$ with constants that do not depend on $n$. It is the range of the projection $x\mapsto x-x(Q_0)$, which has norm at most $2$. So the $\ell_\infty$-sum of the spaces $M(T_n,W_n)$ contains a complemented copy of the $\ell_\infty$-sum of the spaces $\ell_2^n$. The latter contains a complemented copy of $\ell_2$: the isometric embedding $h\mapsto(P_nh)_n$, where $P_n$ is the projection onto the first $n$ coordinates, has the left inverse $(h_n)_n\mapsto\lim_{n\to\cU}h_n$ (weak limit along a free ultrafilter $\cU$). Therefore the $\ell_\infty$-sum of the spaces $M(T_n,W_n)$ does not have the DPP, and by Proposition~\ref{prop:L}(iv) the finite $\ell_\infty$-sums of these spaces, which are again spaces $M(T,W)$ for forests of depth $1$, do not have property (L) uniformly.
+\end{remark}
+
+\begin{remark}\label{rem:free}
+In Section~\ref{subsec:binary} we prove property (L) uniformly for a class of trees which have no common overshoot constant: every node that is not a leaf has two children, and every $W_Q$ is $\{0\}$ or as large as possible. Such trees can be embedded into Brownian motion, where all steps are small. The spaces $\Lip_0(\Gamma)$ of all equal-path graphs $\Gamma$ are of this form (Proposition~\ref{prop:graphs}). An example of a graph $\Gamma$ to which Corollary~\ref{cor:recursive} applies and which is not an equal-path graph has the vertices $s,a_1,a_2,b_1,b_2,t$ and the edges $sa_1$, $sa_2$, $a_1b_1$, $a_1b_2$, $a_2b_2$, $b_1t$, $b_2t$. It contains the simple path $s,a_2,b_2,a_1,b_1,t$, which is longer than the other simple paths from $s$ to $t$.
+\end{remark}
+
+
+\section{Continuous martingales}\label{sec:cont}
+
+Let $(\Omega,\Sigma,\bP)$ be a probability space with a filtration $(\Sigma_t)_{t\ge0}$ such that $\Sigma_0$ contains all sets of measure $0$. Let $\Sigma_\infty$ be the $\sigma$-algebra generated by all $\Sigma_t$, let $Z$ be a $\Sigma_\infty$-measurable random variable with values in some measurable space, and let $m$ be the law of $Z$. For $f\in L^\infty(m)$ we consider the bounded martingale
+\[
+M_f(t)=\bE[f(Z)\,|\,\Sigma_t]\quad(0\le t<\infty),\qquad M_f(\infty)=f(Z) .
+\]
+Let $X$ be a closed subspace of $L^\infty(m)$ such that
+\begin{equation}\label{eq:contX}
+\text{for all }x\in X\text{ the martingale }M_x\text{ has a continuous version, and }M_x(0)\text{ is constant;}
+\end{equation}
+here and below a \emph{continuous version} is a version with continuous paths.
+By the martingale convergence theorem $M_x(t)\to x(Z)$ almost surely as $t\to\infty$, so the paths are continuous on $[0,\infty]$. Let $X^\circ$ be the set of all $g\in L^\infty(m)$ with $\int g\,dm=0$ such that $M_g$ has a continuous version and $M_xM_g$ is a martingale for every $x\in X$. Put
+\[
+H_X=\Bigl\{u\in L^\infty(m):\int ug\,dm=0\text{ for all }g\in X^\circ\Bigr\}.
+\]
+Then $X\subset H_X$, because $\int xg\,dm=\bE[M_x(\infty)M_g(\infty)]=\bE[M_x(0)M_g(0)]=M_x(0)\int g\,dm=0$ for $x\in X$ and $g\in X^\circ$.
+
+\begin{theorem}\label{thm:cont}
+All pairs $(X,H_X)$ of this kind have property \textup{(L)} uniformly.
+\end{theorem}
+
+\begin{proof}
+We verify the assumption of Proposition~\ref{prop:criterion} for $H=H_X$. Let $C_0=1$, so $T_0=9$ and $C=11$. Let $F$ be a modulus and $0<\eps'\le1$. Let $\eps=\eps'/28$, let the parameters be as in~\eqref{eq:param}, and let $I_j$, $\pi_j$ be as in Lemma~\ref{lem:groups}. Let $q\ge1$, $N=\max I_q$, let $(x_i)_{i\le N}$ be an $F$-null family in $B_X$, and write $X_i=M_{x_i}$.
+
+\smallskip
+\emph{Step 1. The paths.} After removal of a set of measure $0$ all paths of the $X_i$ are continuous on $[0,\infty]$, $|X_i|\le1$, and the $X_i(0)$ are constants. We claim that almost surely
+\begin{equation}\label{eq:fewcont}
+\pi_j\{i\in I_j:|X_i(t)|>\kappa_j/2\}\le\gamma_j\qquad\text{for }1\le j\le q\text{ and all }t\in[0,\infty] .
+\end{equation}
+Fix $t$. For every $a\in\K^N$ we have $|\sum_ia_iX_i(t)|\le\|\sum_ia_ix_i\|$ almost surely. So almost surely this holds for all $a$ in a countable dense subset of $\K^N$, and then for all $a\in\K^N$. By the Hahn--Banach theorem, at almost every point of $\Omega$ there is $u\in B_{X^*}$ with $\ip{x_i}{u}=X_i(t)$ for all $i\le N$, and~\eqref{eq:few} gives the inequality for this $t$. So almost surely it holds for all rational $t\ge0$. Now let $t\in[0,\infty]$ be arbitrary. By continuity the set in~\eqref{eq:fewcont} is contained in the corresponding set for each rational $t'$ which is close to $t$. This proves the claim.
+
+\smallskip
+\emph{Step 2. The transform.} Let $\tau_0=0$ and
+\[
+\tau_{r+1}=\inf\Bigl\{t\ge\tau_r:\max_{i\le N}|X_i(t)-X_i(\tau_r)|\ge1/N\Bigr\}\qquad(\inf\emptyset=\infty).
+\]
+These are stopping times. Since the paths are uniformly continuous on the compact interval $[0,\infty]$, for every point of $\Omega$ there is $r$ with $\tau_r=\infty$. Fix $J\in I_1\times\dots\times I_q$ and let $S=\sum_{i\in J}X_i$. We apply the strategy of Section~\ref{subsec:strategy} at every point of $\Omega$ to the numbers $z_r(i)=X_i(\tau_r)$, $i\in\cL$, with $d_r=S(\tau_{r+1})-S(\tau_r)$. All steps are good, because $\sum_{i\in J}|X_i(\tau_{r+1})-X_i(\tau_r)|\le q/N\le1$. So we get random variables $\Phi_0,\Phi_1,\dots$ with
+\begin{equation}\label{eq:transform}
+\Phi_{r+1}=\Phi_r+b_r\bigl(S(\tau_{r+1})-S(\tau_r)\bigr)+\sum_{i\in\cL}c_{i,r}\bigl(X_i(\tau_{r+1})-X_i(\tau_r)\bigr),
+\end{equation}
+where $c_{i,r}=0$ for $i\notin O_r$. The numbers $b_r$ and $c_{i,r}$ are bounded, and they are functions of the $X_i(\tau_{r'})$ with $i\in\cL$, $r'\le r$, so they are $\Sigma_{\tau_r}$-measurable. $\Phi_0$ is a constant, because the $X_i(0)$ are constants. If $\tau_r=\infty$, then $\Phi_{r'}=\Phi_r$ for all $r'\ge r$. Let $\Phi_J$ be this final value. At each point of $\Omega$ we apply Proposition~\ref{prop:strategy} to the path $z_0,\dots,z_n$, where $n$ is the first index with $\tau_n=\infty$. We get $|\Phi_r|\le C$ for all $r$, $|\Phi_J|\le C$ and, for all $k\le q$ and $l\in I_k$ with $\pi_k(l)>0$,
+\begin{equation}\label{eq:closecont}
+\bE_J\bigl[|\Phi_J-x_l(Z)|\,\big|\,i_k=l\bigr]\le28\,\eps=\eps' .
+\end{equation}
+
+\smallskip
+\emph{Step 3. Orthogonality.} We claim that $\bE[\Phi_J\,g(Z)]=0$ for $g\in X^\circ$. We use optional stopping for the bounded continuous martingales $M_g$ and $X_iM_g$; since their paths are continuous, we do not need that the filtration is right-continuous:
+\[
+\bE[X_i(\tau_{r+1})g(Z)\,|\,\Sigma_{\tau_r}]=\bE[X_i(\tau_{r+1})M_g(\tau_{r+1})\,|\,\Sigma_{\tau_r}]=X_i(\tau_r)M_g(\tau_r)=\bE[X_i(\tau_r)g(Z)\,|\,\Sigma_{\tau_r}] .
+\]
+So $\bE[(X_i(\tau_{r+1})-X_i(\tau_r))g(Z)\,|\,\Sigma_{\tau_r}]=0$, and~\eqref{eq:transform} gives $\bE[(\Phi_{r+1}-\Phi_r)g(Z)]=0$ for all $r$. Since $\bE[\Phi_0g(Z)]=\Phi_0\int g\,dm=0$, we have $\bE[\Phi_rg(Z)]=0$ for all $r$. The claim follows by bounded convergence.
+
+\smallskip
+\emph{Step 4. The projection.} Let $u_J\in L^\infty(m)$ be the function with $u_J(Z)=\bE[\Phi_J\,|\,Z]$. Then $\|u_J\|\le C$, and $\int u_Jg\,dm=\bE[\Phi_Jg(Z)]=0$ for $g\in X^\circ$. So $u_J\in H_X$. Let $k\le q$, $l\in I_k$, $|\theta_J|\le1$ and $h=\bE_J[\theta_J(u_J-x_l)\,|\,i_k=l]\in H_X$. Since $J$ takes only finitely many values,
+\[
+h(Z)=\bE\Bigl[\bE_J\bigl[\theta_J(\Phi_J-x_l(Z))\,\big|\,i_k=l\bigr]\,\Big|\,Z\Bigr],
+\]
+and~\eqref{eq:closecont} gives $|h|\le\eps'$ $m$-almost everywhere. This is~\eqref{eq:criterion} for the elements $u_J$.
+\end{proof}
+
+\section{Proofs of the theorems in the introduction}\label{sec:applications}
+
+\subsection{Bounded analytic functions}\label{subsec:disc}
+
+\begin{lemma}\label{lem:smoothing}
+Let $E$ be a Banach space with property \textup{(L)} and $E_0$ a closed subspace. Suppose that there are linear operators $U_\rho:E\to E_0$, $0<\rho<1$, with $\|U_\rho\|\le1$ and $U_\rho x\to x$ as $\rho\to1$ for every $x\in E_0$. Then $E_0$ has property \textup{(L)}.
+\end{lemma}
+
+\begin{proof}
+Let $(x_i)$, $(y_i)$ be an $(F,G,\delta)$-system of length $N$ in $E_0$. For $\rho$ close to $1$ the functionals $y_i\circ U_\rho$ on $E$ satisfy $|\ip{x_i}{y_i\circ U_\rho}|\ge\delta/2$ for all $i\le N$. By~\eqref{eq:testy} they form a $G$-null family in $E^*$, because $U_\rho$ maps $B_E$ into $B_{E_0}$. So $(x_i)$, $(y_i\circ U_\rho)$ is an $(F,G,\delta/2)$-system in $E$, and $N$ is bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disc}]
+Let $B$ be a complex Brownian motion with $B_0=0$, let $(\Sigma_t)$ be its completed filtration, $\tau$ the exit time from $\D$ and $Z=B_\tau$. The law $m$ of $Z$ is the normalized Lebesgue measure on $\T$. Every bounded martingale with respect to $(\Sigma_t)$ has a continuous version. For $f\in L^\infty(\T)$ let $\widetilde f$ be the harmonic extension to $\D$. By the Markov property
+\begin{equation}\label{eq:harmonic}
+M_f(t)=\widetilde f(B_t)\ \text{ for }t<\tau,\qquad M_f(t)=f(B_\tau)\ \text{ for }t\ge\tau .
+\end{equation}
+Let $X=H^\infty(\D)$, considered as the space of all $f\in L^\infty(\T)$ with $\widehat f(n)=0$ for $n<0$. Then~\eqref{eq:contX} holds. The harmonic extension is multiplicative on $X$. So for $g(\zeta)=\zeta^k$, $k\ge1$, and $x\in X$ we have $M_xM_g=M_{xg}$, and $\int g\,dm=0$. Hence $g\in X^\circ$. If $u\in H_X$, then $\widehat u(-k)=\int u\,\zeta^k\,dm=0$ for all $k\ge1$, so $u\in X$. Therefore $H_X=X$, and $H^\infty(\D)$ has property (L) by Theorem~\ref{thm:cont}. By Lemma~\ref{lem:smoothing} with $(U_\rho f)(z)=\widetilde f(\rho z)$ the disc algebra has property (L), too. Now the theorem follows from Proposition~\ref{prop:L}(ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+Let $B^1$, $B^2$ be independent complex Brownian motions starting at $0$, $\tau_1$, $\tau_2$ their exit times from $\D$, and $Z=(Z_1,Z_2)=(B^1_{\tau_1},B^2_{\tau_2})$. The law of $Z$ is the normalized Lebesgue measure on $\T^2$. We let first $B^1$ run until it reaches $\T$ and then $B^2$. To have one time axis let $s(t)=t/(1-t)$ for $0\le t<1$. For $0\le t<1$ let $\Sigma_t$ be generated by $B^1_{s'}$, $s'\le s(t)$; for $1\le t<2$ let it be generated by $B^1$ and $B^2_{s'}$, $s'\le s(t-1)$; for $t\ge2$ let it be generated by $B^1$ and $B^2$. In each case we add the sets of measure $0$.
+
+For $f\in L^\infty(\T^2)$ let $f^0(\zeta_1)$ be the mean of $f(\zeta_1,\cdot)$. For $t<1$ the martingale $M_f$ is given by~\eqref{eq:harmonic} for the function $f^0$ and for $B^1$ at the time $s(t)$. For $1\le t<2$ it is given by~\eqref{eq:harmonic} for the function $f(Z_1,\cdot)$ and for $B^2$ at the time $s(t-1)$. For $t\ge2$ we have $M_f(t)=f(Z)$. By the case of one variable and Fubini's theorem the paths are continuous almost surely; at the time $1$ both formulas give $f^0(Z_1)$.
+
+Let $X=\{f\in L^\infty(\T^2):\widehat f=0\text{ outside }\cP\}$. If $f\in X$, then $f^0\in H^\infty(\T)$, and $f(\zeta_1,\cdot)\in H^\infty(\T)$ for almost every $\zeta_1$. Since the mean and the harmonic extension are multiplicative on $H^\infty(\T)$, we have $(xg)^0=x^0g^0$ and $M_{xg}=M_xM_g$ for all $x,g\in X$. So all $g\in X$ with $\int g=0$ belong to $X^\circ$, in particular $g(\zeta)=\zeta^n$ for $n\in\cP\setminus\{0\}$. If $u\in H_X$, then $\widehat u(-n)=0$ for all $n\in\cP\setminus\{0\}$. Since $\Z^2=\cP\cup(-\cP)$, we get $u\in X$. Therefore $H_X=X$, and $X$ has property (L) by Theorem~\ref{thm:cont}. For the subspace of continuous functions we use Lemma~\ref{lem:smoothing}, where $U_\rho$ is the convolution with the product of two Poisson kernels. The theorem follows from Proposition~\ref{prop:L}(ii).
+\end{proof}
+
+The same proof works for the lexicographic order of $\Z^d$, $d\ge3$.
+
+\subsection{Trees without an overshoot constant}\label{subsec:binary}
+We consider the spaces $M(T,W)$ of Section~\ref{sec:trees} for the following pairs $(T,W)$. Every node $Q$ that is not a leaf has exactly two children, and $W_Q$ is either $\{0\}$ or the space of all $w\in\K^{\ch(Q)}$ with $\sum_{Q'}p_Q(Q')w(Q')=0$. In the second case we say that $W_Q$ is \emph{full}. We call such a pair a \emph{simple binary tree}, also if $T$ is a forest. The probabilities $p_Q(Q')>0$ are arbitrary, so there is no common overshoot constant: if $p=p_Q(Q')$ is close to $1$, then a small increment at $Q'$ forces the increment at the other child to be larger by the factor $p/(1-p)$.
+
+\begin{theorem}\label{thm:binary}
+The spaces $M(T,W)$ for all simple binary trees $(T,W)$ have property \textup{(L)} uniformly. The $\ell_\infty$-sum of every family of such spaces has property \textup{(L)}.
+\end{theorem}
+
+\begin{proof}
+First we reduce the claim to the case that $T$ is a tree. If $T$ consists of the trees $T_1,\dots,T_s$ with $s\ge2$, we take a binary tree with $s$ leaves, identify its leaves with the roots of $T_1,\dots,T_s$, and let $p_Q=(\frac12,\frac12)$ and $W_Q$ be full at the new nodes. This gives a simple binary tree $(\widehat T,\widehat W)$, and the restriction to the nodes of $T$ is an isometry of $M(\widehat T,\widehat W)$ onto $M(T,W)$. So let $T$ be a tree with the root $Q_0$.
+
+\emph{The process.} Let $\beta^0,\beta^1,\dots$ be independent real Brownian motions starting at $0$. We define a random path $Q_0,Q_1,\dots$ from the root to a leaf. Suppose that $Q_r$ is not a leaf, let $Q'$, $Q''$ be its children in a fixed order, and $p=p_{Q_r}(Q')$. Let $\sigma_r$ be the first time at which $\beta^r$ leaves the interval $(-p,1-p)$. Then $\beta^r(\sigma_r)=1-p$ with probability $p$ and $\beta^r(\sigma_r)=-p$ with probability $1-p$. We put $Q_{r+1}=Q'$ in the first case and $Q_{r+1}=Q''$ in the second case. If $Q_r$ is a leaf, we put $Q_{r+1}=Q_r$. Let $Z$ be the leaf at the end of the path. Its law $m$ gives every leaf a positive measure. So $L^\infty(m)$ is the space of all functions $f$ on the set of leaves with the maximum norm. We extend $f$ to all nodes by $f(Q)=\sum_{Q'\in\ch(Q)}p_Q(Q')f(Q')$. In this way $X=M(T,W)$ is a subspace of $L^\infty(m)$.
+
+The step from $Q_r$ to $Q_{r+1}$ takes place in the time interval $[r,r+1)$. For $r\le t<r+1$ let $\Sigma_t$ be generated by $\beta^0,\dots,\beta^{r-1}$, by $\beta^r(s')$ with $s'\le s(t-r)$, $s(t)=t/(1-t)$, and by the sets of measure $0$. For $f\in L^\infty(m)$ and $r\le t<r+1$ we have
+\begin{equation}\label{eq:embedded}
+M_f(t)=f(Q_r)+\bigl(f(Q')-f(Q'')\bigr)\,\beta^r\bigl(s(t-r)\wedge\sigma_r\bigr)
+\end{equation}
+if $Q_r$ is not a leaf and has the children $Q'$, $Q''$, and $M_f(t)=f(Q_r)$ if $Q_r$ is a leaf. Indeed, the right side is bounded and continuous for $r\le t<r+1$, it is a martingale there, and its limit for $t\to r+1$ is $f(Q_{r+1})$, because
+\[
+f(Q_r)+(1-p)\bigl(f(Q')-f(Q'')\bigr)=f(Q'),\qquad f(Q_r)-p\,\bigl(f(Q')-f(Q'')\bigr)=f(Q'') .
+\]
+So~\eqref{eq:contX} holds; $M_x(0)=x(Q_0)$.
+
+\emph{The space $H_X$.} Let $Q$ be a node with $W_Q=\{0\}$, let $Q'$, $Q''$ be its children, and let $g$ be the function on the leaves with $g=1/p_Q(Q')$ at the leaves below $Q'$, $g=-1/p_Q(Q'')$ at the leaves below $Q''$ and $g=0$ at all other leaves. Its extension to the nodes is constant below $Q'$ and below $Q''$, and it is $0$ at $Q$ and at all other nodes. So $\int g\,dm=g(Q_0)=0$, and by~\eqref{eq:embedded} $M_g$ moves only during a step that starts at $Q$. During such a step $M_x$ is constant for every $x\in X$, because $x(Q')=x(Q'')$. Therefore $M_xM_g$ is a martingale for every $x\in X$, and $g\in X^\circ$. Let $u\in H_X$ and let $m_Q>0$ be the probability that the path visits $Q$. Then $0=\int ug\,dm=m_Q\,(u(Q')-u(Q''))$. So $u(Q')=u(Q'')=u(Q)$ for every node $Q$ with $W_Q=\{0\}$, that is, $u\in M(T,W)$. Therefore $H_X=X$, and the first claim follows from Theorem~\ref{thm:cont}.
+
+A finite $\ell_\infty$-sum of spaces $M(T,W)$ corresponds to the disjoint union of the trees. So the second claim follows from the first one and from Proposition~\ref{prop:L}(iv).
+\end{proof}
+
+\subsection{Quotients by Haar functions}\label{subsec:haar}
+For a dyadic interval $I\subset[0,1]$ with the left half $I'$ and the right half $I''$ let $h_I=\one_{I'}-\one_{I''}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:haar}]
+Let $E=\{x\in L_\infty[0,1]:\int xh_I=0\text{ for all }I\in\cA\}$. This is the dual of $L_1[0,1]/Y_\cA$. By Proposition~\ref{prop:L}(ii) it is enough to show that $E$ has property (L).
+
+For $K\ge1$ let $\bE_K$ be the conditional expectation with respect to the $\sigma$-algebra generated by the dyadic intervals of length $2^{-K}$. Since $\bE_Kh_I$ is $h_I$ or $0$, $\bE_K$ maps $E$ into itself. Let $E_K=\bE_K(E)$. If $x$ is constant on the dyadic intervals of length $2^{-K}$, let $x(I)$ be the mean of $x$ over $I$ for the dyadic intervals $I$ with $|I|\ge2^{-K}$. These intervals form a binary tree $T_K$ with $p_I=(\frac12,\frac12)$, and $\int xh_I=0$ means that $x(I')=x(I'')$. So $E_K$ is isometric to $M(T_K,W)$, where $W_I=\{0\}$ for $I\in\cA$ and $W_I$ is full for $I\notin\cA$. At every node the increments at the two children have the same modulus, so $C_0=1$ is an overshoot constant for all these trees. By Corollary~\ref{cor:sums} the $\ell_\infty$-sum $\widetilde E$ of the spaces $E_K$ has property (L).
+
+The map $x\mapsto(\bE_Kx)_K$ is an isometric embedding of $E$ into $\widetilde E$. Let $\cU$ be a free ultrafilter on $\N$. Since $E$ is weak$^*$ closed in $L_\infty[0,1]$, the map $(z_K)_K\mapsto\lim_{K\to\cU}z_K$ (weak$^*$ limit) from $\widetilde E$ to $E$ is defined. It has norm at most $1$, and it is a left inverse of the embedding, because $\bE_Kx\to x$ in the weak$^*$ topology. So $E$ is isometric to the range of a projection of norm $1$ on $\widetilde E$, and it has property (L) by Proposition~\ref{prop:L}(iii).
+\end{proof}
+
+If the constant function is also included into the set of Haar functions, then the dual of the quotient is $\{x\in E:\int x=0\}$. This is the range of the projection $x\mapsto x-\int x$ on $E$, so the result remains true.
+
+\subsection{Equal-path graphs}\label{subsec:graphs}
+A graph with two different terminals $s$, $t$ is called an \emph{equal-path graph} if it can be obtained from graphs with a single edge, whose terminals are the two end points, by finitely many of the following compositions. Let $\Gamma'$ and $\Gamma''$ be graphs with disjoint sets of vertices and with the terminals $s',t'$ and $s'',t''$.
+\begin{itemize}
+\item[--] \emph{Series composition}: $t'$ is identified with $s''$. The new terminals are $s'$ and $t''$.
+\item[--] \emph{Parallel composition}, if the distance of $s'$ and $t'$ in $\Gamma'$ is equal to the distance of $s''$ and $t''$ in $\Gamma''$: $s'$ is identified with $s''$, and $t'$ with $t''$. The two resulting points are the new terminals.
+\end{itemize}
+
+\begin{proposition}\label{prop:graphs}
+Let $\Gamma$ be an equal-path graph. Then $\Lip_0(\Gamma)$ is isometric to a space $M(T,W)$, where $(T,W)$ is a simple binary tree. Hence the finite $\ell_\infty$-sums of the spaces $\Lip_0(\Gamma)$ for all equal-path graphs $\Gamma$ have property \textup{(L)} uniformly.
+\end{proposition}
+
+\begin{proof}
+We fix a construction of $\Gamma$. It is described by a binary tree $T$. Its nodes are the graphs that occur in the construction, the root is $\Gamma$, the leaves are the single edges, and the children of a node $Q$ are the two graphs $Q'$, $Q''$ from which $Q$ is composed. Let $s_Q,t_Q$ be the terminals of $Q$ and $\ell_Q$ their distance in the graph $Q$. For a function $f$ on the set of vertices of $\Gamma$ let
+\[
+x_f(Q)=\frac{f(t_Q)-f(s_Q)}{\ell_Q} .
+\]
+If $Q$ is a series composition, then $\ell_Q=\ell_{Q'}+\ell_{Q''}$ and $\ell_Qx_f(Q)=\ell_{Q'}x_f(Q')+\ell_{Q''}x_f(Q'')$. In this case let $p_Q=(\ell_{Q'}/\ell_Q,\ell_{Q''}/\ell_Q)$ and let $W_Q$ be full. If $Q$ is a parallel composition, then $\ell_Q=\ell_{Q'}=\ell_{Q''}$ and $x_f(Q)=x_f(Q')=x_f(Q'')$. In this case let $p_Q=(\frac12,\frac12)$ and $W_Q=\{0\}$. So $x_f\in M(T,W)$.
+
+Conversely, for every $x\in M(T,W)$ there is exactly one $f$ with $f(s_\Gamma)=0$ and $x_f=x$. We must put $f(s_\Gamma)=0$ and $f(t_\Gamma)=\ell_\Gamma\,x(\Gamma)$, and then we go down the tree. Suppose that $f(s_Q)$ and $f(t_Q)$ are defined and $f(t_Q)-f(s_Q)=\ell_Qx(Q)$. If $Q$ is a series composition of $Q'$ and $Q''$, we must put $f=f(s_Q)+\ell_{Q'}x(Q')$ at the common terminal of $Q'$ and $Q''$. Then the required relations hold for $Q'$ and $Q''$, since $\ell_Qx(Q)=\ell_{Q'}x(Q')+\ell_{Q''}x(Q'')$. If $Q$ is a parallel composition, the relations for $Q'$ and $Q''$ hold already. Each vertex of $\Gamma$ different from $s_\Gamma$, $t_\Gamma$ becomes a common terminal in exactly one series composition. So $f$ is defined at all vertices.
+
+Since the metric is a path metric, the Lipschitz constant of $f$ is the maximum of $|x_f(e)|$ over the edges $e$ of $\Gamma$, that is, over the leaves of $T$. This proves the first claim; the choice of the base point is not important. Finite $\ell_\infty$-sums correspond to disjoint unions of the trees, so the second claim follows from Theorem~\ref{thm:binary}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graphs}]
+Let $V=\bigcup_KV_K$ as in the theorem. We choose a base point in $V_1$. Proposition~\ref{prop:graphs} and Lemma~\ref{lem:union} give the first claim. If the graph $\Gamma$ in the recursive construction in Section~\ref{sec:trees} is an equal-path graph, then all graphs $\Gamma_K$ are equal-path graphs, because we can replace the single edges in the construction of $\Gamma_K$ by copies of $\Gamma$. The cycle with four edges is a parallel composition of two paths with two edges. The graph of the Laakso construction is a series composition of an edge, such a cycle and an edge. So the infinite diamond graph and the infinite Laakso graph are examples.
+\end{proof}
+
+Another example is the infinite diamond graph with countable branching. Let $\Gamma_{K,b}$ be the graph that arises from one edge of length $1$ if we replace $K$ times every edge by $b$ parallel paths with two edges of half the length. $\Gamma_{K,b}$ is an isometric subgraph of $\Gamma_{K,b+1}$, because we can map the additional paths onto old ones, and the set of vertices of $\Gamma_{K,b+1}$ is an isometric subset of the set of vertices of $\Gamma_{K+1,b+1}$. So Theorem~\ref{thm:graphs} applies to the union of the sets of vertices of $\Gamma_{K,K}$, $K\ge1$.
+
+\section{What is missing for Bourgain's question}\label{sec:missing}
+
+In this section we describe where the argument stops for $d\ge2$. Except for Propositions~\ref{prop:ball} and~\ref{prop:polydisc} these are only explanations.
+
+\subsection{The ball}
+Let $\sigma$ be the normalized surface measure on the unit sphere of $\C^d$, and consider $H^\infty(\B_d)$ as a subspace of $L^\infty(\sigma)$ by means of the boundary values. For $A(\B_d)^{**}$ the question is equivalent to the question whether $H^\infty(\B_d)$ has the DPP, because $A(\B_d)^{**}$ is the direct sum of $H^\infty(\B_d)$ and an $L^\infty$-space \cite[Theorem~4.3]{GK99}. Put
+\[
+V_d=\Bigl\{u\in L^\infty(\sigma):\int ug\,d\sigma=0\text{ for all }g\in A(\B_d)\text{ with }g(0)=0\Bigr\}\supset H^\infty(\B_d) .
+\]
+
+\begin{proposition}\label{prop:ball}
+The pair $(H^\infty(\B_d),V_d)$ has property \textup{(L)}. So if $x_i\to0$ weakly in $H^\infty(\B_d)$ and $y_i\to0$ weakly in $V_d^*$, then $\ip{x_i}{y_i}\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $B$ be a Brownian motion in $\C^d$ with $B_0=0$, let $\tau$ be the exit time from $\B_d$ and $Z=B_\tau$; the law of $Z$ is $\sigma$. For $X=H^\infty(\B_d)$ we have $M_x(t)=x(B_t)$ for $t<\tau$, since holomorphic functions are harmonic, and~\eqref{eq:contX} holds as in the proof of Theorem~\ref{thm:disc}. Let $g\in A(\B_d)$, $g(0)=0$. Then $\int g\,d\sigma=0$, and $M_xM_g=M_{xg}$ because $xg$ is holomorphic. So $g\in X^\circ$, and hence $X\subset H_X\subset V_d$. If $(x_i)$, $(y_i)$ is an $(F,G,\delta)$-system in $(X,V_d)$, then $(x_i)$ and the restrictions of the $y_i$ to $H_X$ form an $(F,G,\delta)$-system in $(X,H_X)$. So the claim follows from Theorem~\ref{thm:cont} and Proposition~\ref{prop:L}(i).
+\end{proof}
+
+For $d=1$ we have $V_1=H^\infty(\D)$, and this is Bourgain's theorem. For $d\ge2$ the space $V_d$ is much larger than $H^\infty(\B_d)$; for example, it contains the function $z_1\overline{z_2}$. The dual of $H^\infty(\B_d)$ is a quotient of $V_d^*$. To get the DPP of $H^\infty(\B_d)$ from Proposition~\ref{prop:ball} one would have to lift weakly null sequences from this quotient to weakly null sequences in $V_d^*$, at least after passage to a subsequence. In general, weakly null sequences do not have such liftings, and we do not know whether they exist here. So Proposition~\ref{prop:ball} is weaker than the DPP of $H^\infty(\B_d)$. In terms of the proof: the transform $\Phi_J$ is bounded and close to $x_l$ at typical points, but its projection to the sphere is in general not the boundary function of a holomorphic function.
+
+\subsection{The polydisc}
+Let $d=2$. We consider $H^\infty(\D^2)$. It is isometric to the range of a projection of norm $1$ on $A(\D^2)^{**}$: map $f$ to a weak$^*$ limit of the functions $z\mapsto f(\rho z)$ for $\rho\to1$ along an ultrafilter, and map $\varphi\in A(\D^2)^{**}$ to the function $z\mapsto\ip{\varphi}{\delta_z}$. So the DPP of $H^\infty(\D^2)$ is necessary for a positive answer for $A(\D^2)^{**}$. A function $f\in H^\infty(\D^2)$ gives a martingale $f(B^1_{s\wedge\tau_1},B^2_{t\wedge\tau_2})$ with two time parameters. Theorem~\ref{thm:half} treats the two lexicographic orders of $\Z^2$ separately, and $H^\infty(\D^2)$ is the intersection of the two corresponding spaces. The following proposition gives a purely probabilistic condition that is sufficient for the DPP of $H^\infty(\D^2)$. Let $\Omega$ be the path space of a complex Brownian motion $B$ with $B_0=0$ and the exit time $\tau$ from $\D$. We say that a bounded random variable on $\Omega$ is \emph{analytic} if it is of the form $a_0+\int_0^\tau a_s\,dB_s$ with a constant $a_0$ and a predictable complex process $a$ such that $\bE\int_0^\tau|a_s|^2\,ds<\infty$. Let $\mathcal Y$ be the space of all $\Phi\in L^\infty(\Omega\times\Omega)$ such that $\Phi(\cdot,\omega_2)$ is analytic for almost all $\omega_2$ and $\Phi(\omega_1,\cdot)$ is analytic for almost all $\omega_1$.
+
+\begin{proposition}\label{prop:polydisc}
+$H^\infty(\D^2)$ is isometric to the range of a projection of norm $1$ on $\mathcal Y$. So if $\mathcal Y$ has the DPP, then $H^\infty(\D^2)$ has it.
+\end{proposition}
+
+\begin{proof}
+The map $f\mapsto f(B^1_{\tau_1},B^2_{\tau_2})$ is an isometric embedding of $H^\infty(\D^2)$ into $\mathcal Y$. For $\Phi\in\mathcal Y$ let $u$ be the function on $\T^2$ with $u(B^1_{\tau_1},B^2_{\tau_2})=\bE[\Phi\,|\,B^1_{\tau_1},B^2_{\tau_2}]$. Let $k\ge1$ and let $\varphi$ be a bounded function on $\T$. The product of the two analytic martingales with the final values $\Phi(\cdot,\omega_2)$ and $(B^1_{\tau_1})^k$ is a martingale that starts at $0$. So
+\[
+\int_{\T^2}u(\zeta)\,\zeta_1^k\,\varphi(\zeta_2)\,dm(\zeta)=\bE_{\omega_2}\Bigl[\varphi(B^2_{\tau_2})\,\bE_{\omega_1}\bigl[\Phi\,(B^1_{\tau_1})^k\bigr]\Bigr]=0 .
+\]
+The same holds for the other variable. So $\widehat u(n)=0$ if $n_1<0$ or $n_2<0$, that is, $u\in H^\infty(\D^2)$. The map $\Phi\mapsto u$ has norm $1$ and is a left inverse of the embedding.
+\end{proof}
+
+In the space $\mathcal Y$ there are no smoothness conditions, and the difficulty is of a combinatorial kind. The rule ``stand still while $|S|>2$'' has no good analogue for two time parameters. The set of all pairs of times with $|S|\le2$ can have a complicated shape, and a martingale with two parameters that is stopped at the boundary of such a region is a sum of its values at many corner points with alternating signs. We have no bound for such sums.
+
+\subsection{Spaces of smooth functions}
+Let $x\in C^{(1)}(\T^2)$. Along a Brownian motion the gradient of $x$ (or of a suitable extension of $x$) becomes a martingale with values in $\K^2$. Two steps of the argument fail. First, the offset $V$ is a vector, and a bet on the label $i$ moves it only in the direction in which the vector-valued martingale of $x_i$ moves. If all active labels move in the same direction, then the offset in the orthogonal direction cannot be removed by our rules. Second, the projection of a transform with predictable coefficients is in general not a gradient field. One would have to replace the coefficients by smooth cut-off functions, and their derivatives produce new errors. Theorem~\ref{thm:graphs} avoids both problems: the ``gradient'' $x_f$ of a Lipschitz function on an equal-path graph is a scalar martingale, and transforms with predictable coefficients respect the linear constraints on its increments. For trees with values in $\K^2$, linear constraints on the increments and a common overshoot constant we have neither a proof nor a counterexample.
+
+\section*{Provenance}
+The proofs in this note were generated using Grok Bot using Grok Build. There were two kinds of checks by other AI agents.
+
+\emph{Reconstruction from the statements and a hint.} An AI agent was given only the definitions, the statements that the $\ell_\infty$-sum in Corollary~\ref{cor:sums} and the space $\Lip_0(V)$ in Corollary~\ref{cor:recursive} have the DPP, and the following hint (where $F$ corresponds to our $\Phi_J$):
+\begin{quote}\small
+``Look for a finite form of the DPP; choose at random a finite set $J$ of indices $i$, one from each of finitely many groups on which there are probability measures such that at every node only a small proportion of the labels is active ($|x_i(Q)|$ not small); build one bounded function $F$ in $M(T,W)$ that follows the sum of the $x_i$, $i$ in $J$, while it is small, and uses small stakes on active labels that are NOT in $J$ (they become inactive later: a sure gain, as in Doob's upcrossing argument) to bring $F$ back.''
+\end{quote}
+It found complete proofs of both statements; its proofs use one fixed mixture of bets on all active labels, which does not depend on $J$. Theorems~\ref{thm:haar} and~\ref{thm:graphs} were proved a second time by another AI agent, which saw only the definitions, the two statements, one paragraph that names the main ideas of the proof, and a list of points to be checked; it did not see the text. The auditor (see below) read both reconstructions line by line and found them complete and correct. The other results were not part of these tasks, in particular Theorems~\ref{thm:disc}, \ref{thm:half}, \ref{thm:cont} and~\ref{thm:binary}, Propositions~\ref{prop:graphs}, \ref{prop:ball} and~\ref{prop:polydisc}, and Remark~\ref{rem:infinite}.
+
+\emph{Audit.} A further AI agent (the auditor), which had no part in finding the proofs, checked an earlier, shorter version line by line with the task to refute it and found only minor errors, which are corrected here. The same agent then checked the present text completely and in the same way; its corrections are included.
+
+All proofs are unrefereed and have not been checked by a human.
+
+\begin{thebibliography}{99}
+
+\bibitem[ANPP21]{ANPP21} R.~J.~Aliaga, C.~No\^us, C.~Petitjean and A.~Proch\'azka, \emph{Compact reduction in Lipschitz free spaces}, Studia Math. \textbf{260} (2021), 341--359; arXiv:2004.14250.
+
+\bibitem[Bo81]{Bo81} J.~Bourgain, \emph{On the Dunford--Pettis property}, Proc. Amer. Math. Soc. \textbf{81} (1981), no.~2, 265--272.
+
+\bibitem[Bo84a]{Bo84a} J.~Bourgain, \emph{New Banach space properties of the disc algebra and $H^\infty$}, Acta Math. \textbf{152} (1984), 1--48.
+
+\bibitem[Bo84b]{Bo84b} J.~Bourgain, \emph{The Dunford--Pettis property for the ball-algebras, the polydisc-algebras and the Sobolev spaces}, Studia Math. \textbf{77} (1984), no.~3, 245--253.
+
+\bibitem[CG94]{CG94} J.~M.~F.~Castillo and M.~Gonz\'alez, \emph{On the Dunford--Pettis property in Banach spaces}, Acta Univ. Carolin. Math. Phys. \textbf{35} (1994), no.~2, 5--12.
+
+\bibitem[CK15]{CK15} J.~Cheeger and B.~Kleiner, \emph{Inverse limit spaces satisfying a Poincar\'e inequality}, Anal. Geom. Metr. Spaces \textbf{3} (2015), no.~1; arXiv:1312.5227v1 (we use the numbering of the arXiv version).
+
+\bibitem[DJKOS26]{DJKOS26} S.~J.~Dilworth, W.~B.~Johnson, D.~Kutzarova, M.~Ostrovskii and T.~Speckhofer, \emph{Transportation cost spaces on Laakso graphs have uniform cotype 2}, arXiv:2612.21110v1 (2026). Preprint, not refereed.
+
+\bibitem[DKO20]{DKO20} S.~J.~Dilworth, D.~Kutzarova and M.~I.~Ostrovskii, \emph{Lipschitz free spaces on finite metric spaces}, Canad. J. Math. \textbf{72} (2020), no.~3, 774--804; arXiv:1807.03814.
+
+\bibitem[DKO21]{DKO21} S.~J.~Dilworth, D.~Kutzarova and M.~I.~Ostrovskii, \emph{Analysis on Laakso graphs with application to the structure of transportation cost spaces}, Positivity \textbf{25} (2021), 1403--1435; arXiv:2007.07949.
+
+\bibitem[DKOS26]{DKOS26} S.~Dilworth, D.~Kutzarova, M.~Ostrovskii and T.~Speckhofer, \emph{Quotients of $L_1$ by subsequences of the Haar system have cotype 2}, arXiv:2609.31542v1 (2026). Preprint, not refereed.
+
+\bibitem[GK99]{GK99} T.~W.~Gamelin and S.~V.~Kislyakov, \emph{Uniform algebras as Banach spaces}, ESI preprint 710, Erwin Schr\"odinger Institute, Vienna, 1999.
+
+\bibitem[Ha26]{Ha26} S.~Hamad, \emph{The Dunford--Pettis property for Lipschitz-free spaces over Banach spaces}, hexagon:2612.05193v1 (2026). Preprint, not refereed.
+
+\bibitem[Ma26]{Ma26} F.~Mason, \emph{The Dunford--Pettis property for Lipschitz-free spaces over $\mathbb R^n$}, arXiv:2609.28842 (2026). Preprint, not refereed.
+
+\bibitem[M\"u95]{Mu95} P.~F.~X.~M\"uller, \emph{Jean Bourgain's analytic partition of unity via holomorphic martingales}, Pacific J. Math. \textbf{169} (1995), no.~1, 161--171; arXiv:math/9204216.
+
+\bibitem[Ph26]{Ph26} J.~Pham, \emph{The Dunford--Pettis property and complemented Hilbert subspaces of Sobolev martingale spaces}, arXiv:2611.29017v1 (2026). Preprint, not refereed.
+
+\bibitem[Sa98]{Sa98} S.~Saccone, \emph{Tight uniform algebras}, in: Holomorphic Spaces (S.~Axler, J.~E.~McCarthy and D.~Sarason, eds.), Math. Sci. Res. Inst. Publ. \textbf{33}, Cambridge Univ. Press, Cambridge, 1998, 135--154.
+
+\bibitem[Wo79]{Wo79} P.~Wojtaszczyk, \emph{On weakly compact operators from some uniform algebras}, Studia Math. \textbf{64} (1979), 105--116.
+
+\end{thebibliography}
+
+
+\end{document}

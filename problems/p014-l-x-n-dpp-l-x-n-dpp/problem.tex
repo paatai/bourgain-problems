@@ -36,46 +36,65 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} as ZA-009. Link: as ZA-009
-\paragraph{Location.} \S{}4, remark 4
+\paragraph{Paper.} J.~Bourgain, "On the Dunford-Pettis property", Proc. Amer. Math. Soc. 81 (1981) 265--272. Link: \url{https://doi.org/10.2307/2044207}
+\paragraph{Location.} Section 4, Remark 4 (p.~272).
 \paragraph{Year.} 1981.
-\paragraph{How the text was read.} journal text (OCR via the DOI). Castillo--Gonz{\'{a}}lez 1994 ( \url{http://dml.cz/dmlcz/702008} ), p. 7, Question 1(a), confirms the question was still open: "Let {X$_{n}$} be a sequence of finite dimensional spaces. Is it possible to obtain conditions implying that $\ell{}$\_$\infty{}$(X$_{n}$) has the DPP? This is a difficult question. Bourgain [B1] proved that $\ell{}$\_$\infty{}$($\ell{}${}$_{1}${}$^{n}$) has the DPP, and asked if $\ell{}$\_$\infty{}$(X$_{n}$\^{}*) has the DPP when $\ell{}$\_$\infty{}$(X$_{n}$) has it." (image-checked)
+\paragraph{How the text was read.} journal text (OCR via the DOI). Castillo--Gonz{\'{a}}lez 1994 ( \url{http://dml.cz/dmlcz/702008} ), p. 7, Question 1(a), confirms the question was still open: ``Let \(\{X_n\}\) be a sequence of finite dimensional spaces. Is it possible to obtain conditions implying that \(\ell_\infty(X_n)\) has the DPP? This is a difficult question. Bourgain [B1] proved that \(\ell_\infty(\ell_n^1)\) has the DPP, and asked if \(\ell_\infty(X_n^*)\) has the DPP when \(\ell_\infty(X_n)\) has it.'' (image-checked; \(\ell_n^1\) is their notation for \(\ell_1^n\))
 \paragraph{Catalog heading.} Bourgain, J., "On the Dunford-Pettis property", Proc. Am. Math. Soc. 81, 265-272 (1981) (zbMATH 0463.46027)
 \paragraph{Link.} \url{https://doi.org/10.2307/2044207}
 
 \subsection{Verbatim quotation}
 \begin{quote}
-"4. So far, we do not know the answer to the following question: Suppose $(X_j)$ a sequence of finite dimensional Banach spaces such that $\oplus_\infty X_n$ is D-P. Does $\oplus_\infty X_n^*$ then have the D-P property?" (The text layer has "\textcopyright{}``" for $\oplus_\infty$; restored. The mixed indices j/n are as printed.)
+"4. So far, we do not know the answer to the following question: Suppose $(X_n)$ a sequence of finite dimensional Banach spaces such that $\oplus_\infty X_n$ is D-P. Does $\oplus_\infty X_n^*$ then have the D-P property?"
 \end{quote}
+Corrected on 22~December 2026 against the page image: the index is \(n\) throughout (the sheet had \((X_j)\)).
 
 
 \subsection{Restatement}
-The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
-\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Definitions.} A Banach space \(X\) has the Dunford--Pettis property (DPP) if \(\lim x_n^*(x_n)=0\) for all weakly null sequences \((x_n)\) in \(X\) and \((x_n^*)\) in \(X^*\) (p.~265 of the paper). \(\oplus_\infty X_n\) is the \(\ell^\infty\)-sum: all bounded sequences \((x_n)\) with \(x_n\in X_n\), with the supremum norm (p.~266).
 \paragraph{Question.}
 \begin{question}
-Does $\oplus_\infty X_n^*$ then have the D-P property?" (The text layer has "\textcopyright{}``" for $\oplus_\infty$; restored.
+Let \((X_n)\) be a sequence of finite dimensional Banach spaces such that \(\oplus_\infty X_n\) has the Dunford--Pettis property. Does \(\oplus_\infty X_n^*\) then have the Dunford--Pettis property?
 \end{question}
 \paragraph{Short form recorded in the catalog index.} $\ell_\infty$-sums of finite-dimensional spaces: does the DPP pass to the duals of the summands?.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
 Pointer in the status table: Castillo--Gonz{\'{a}}lez, Acta Univ. Carolin. 35 (1994), Question 1(a).
 
 \paragraph{Evidence}
 \begin{itemize}
-\item J. M. F. Castillo, M. Gonz{\'{a}}lez, Acta Univ. Carolin. Math. Phys. 35 (1994) 5--12, Question 1(a): "Let {Xn} be a sequence of finite dimensional spaces. Is it possible to obtain conditions implying that $\ell{}\infty{}$(Xn) has the DPP? This is a difficult question. Bourgain [B1] proved that $\ell{}\infty{}$($\ell{}$1$^{n}$) has the DPP, and asked if $\ell{}\infty{}$(Xn*) has the DPP when $\ell{}\infty{}$(Xn) has it."
+\item J. M. F. Castillo, M. Gonz{\'{a}}lez, Acta Univ. Carolin. Math. Phys. 35 (1994) 5--12, Question 1(a): quoted above under ``How the text was read''.
 \item Their Question 1(b) was answered by Gonz{\'{a}}lez--Guti{\'{e}}rrez (2001, DOI 10.1017/s0305004101005175). Related: Cabello--P{\'{e}}rez-Garc{\'{i}}a--Villanueva, J. London Math. Soc. 74 (2006).
 \item Neither touches Bourgain's dual question.
+\item Added on 22~December 2026: M.~Talagrand, Israel J. Math. 44 (1983) 317--321, constructs a space \(E\) such that \(E^*\) has the Schur property but \(C([0,1],E)\) and \(L^1([0,1],E^*)\) fail the DPP. His space does not answer the question: for its finite dimensional sections both \(\ell^\infty\)-sums contain a complemented Hilbert space, so both fail the DPP. (Read: the abstract, the list of references and the definition of the space.)
 \end{itemize}
 \paragraph{What remains}
-Bourgain's question as stated.
+In the literature: Bourgain's question as stated. It is answered under ``Our progress''.
 \paragraph{Most recent source confirming openness}
-Castillo--Gonz{\'{a}}lez (1994), quote above. No later statement found.
+Castillo--Gonz{\'{a}}lez (1994), quoted above. A search on 22~December 2026 (zbMATH, OpenAlex, arXiv) found no later statement and no answer.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).}
+
+The answer is no.
+
+\emph{Theorem.} For \(L\ge1\) let \(X_L\) be the space of real functions \(f\) on \(\{0,1\}^L\), of dimension \(2^L\), with the norm \(\|f\|=V_\emptyset(f)\). Here \(V_t(f)=|f(t)|\) for \(t\in\{0,1\}^L\), and for \(0\)-\(1\) sequences \(s\) of length \(|s|<L\)
+\[V_s(f)=\frac{V_{s0}(f)+V_{s1}(f)}2+\frac{|V_{s0}(f)-V_{s1}(f)|}{8(|s|+1)}.\]
+Then \(\oplus_\infty X_L\) has the Dunford--Pettis property and \(\oplus_\infty X_L^*\) does not have it.
+
+The same is true for complex scalars (this remark passed the audit; the blind reconstruction treated real scalars).
+
+\emph{Idea of the proof.} The norm is an \(L^1\)-norm on the leaves of a dyadic tree, slightly distorted at every branching; at level \(l\) the distortion is \(\eta_l=1/(4l)\). Since \(\sum\eta_l=\infty\), the distortion is unbounded in total. This makes suitable averages of point masses at random leaves small, and it produces weakly null sequences \((w_i)\) in \(\oplus_\infty X_L^*\) and \((\varphi_i)\) in its dual with \(\varphi_i(w_i)=1\). Since \(\sum\eta_l^2<\infty\), the norm is almost additive on positive functions that live far from the root. This is enough to carry out Bourgain's proof that \(\ell^\infty\)-sums of \(L^1\)-spaces have the property (a control measure and Riesz products) for the spaces \(X_L\).
+
+\emph{Credit.} The proof that \(\oplus_\infty X_L\) has the property follows the plan of Section~2 of Bourgain's paper. The proof that \(\oplus_\infty X_L^*\) fails it uses random nodes of a tree that are weakly null only in the mean, a mechanism of Talagrand's example (1983). New are the norm and the proof that \(\oplus_\infty X_L\) has the property. We found no earlier answer to the question. Two texts could not be read completely: Talagrand's paper (see above), and pp.~107--109 of P.~Cembranos and J.~Mendoza, \emph{Banach spaces of vector-valued functions}, Lecture Notes in Math. 1676 (1997), on the Dunford--Pettis property.
+
+\emph{Formal proof.} The theorem and the negative answer, for real and for complex scalars, are also proved in Lean~4 with Mathlib. The files and a comparison of the formal statement with this sheet are in the folder \texttt{source/hunt-2026-12-20/}\allowbreak\texttt{targets/dpp-duals/lean} of the repository. The proof has no gaps and uses only the three standard axioms; it was rebuilt from the sources and checked again with \texttt{leanchecker} and with the independent checker \texttt{nanoda}.
+
+\emph{What stays open.} Nothing of the question as asked. The wider question of Castillo and Gonz\'alez, which conditions on \((X_n)\) imply that the \(\ell^\infty\)-sum has the Dunford--Pettis property, is not treated.
+
+The proof is written up in the paper ``The Dunford--Pettis property of an \(\ell_\infty\)-sum of finite-dimensional spaces does not pass to the \(\ell_\infty\)-sum of the dual spaces'' (10 pages, 2026, \texttt{papers/}\allowbreak\texttt{p014-dunford-pettis-property-duals.pdf} in the repository). It was generated by an AI system (Grok Bot using Grok Build) and has not been checked by a human.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

@@ -1,0 +1,7 @@
+fourth moment, exact quadrature (psi^4 has degree 4l).  I4 = int Z^4, Z = (2l+1)^{1/2} P_l
+  l=100  I4 = 4.418, I4/log l = 0.959 (6/pi^2 = 0.608) | N=4: ||psi||^2 1.1462, E psi^4/(E psi^2)^2 = 3.627, I4/N = 1.104 | N=16: ||psi||^2 1.0076, E psi^4/(E psi^2)^2 = 2.968, I4/N = 0.276 | N=16: ||psi||^2 1.0076, E psi^4/(E psi^2)^2 = 2.968, I4/N = 0.276 | Gaussian harmonic 2.965 2.999
+  l=400  I4 = 5.258, I4/log l = 0.878 (6/pi^2 = 0.608) | N=5: ||psi||^2 0.9472, E psi^4/(E psi^2)^2 = 3.269, I4/N = 1.052 | N=20: ||psi||^2 0.9906, E psi^4/(E psi^2)^2 = 3.050, I4/N = 0.263 | N=25: ||psi||^2 1.0072, E psi^4/(E psi^2)^2 = 3.026, I4/N = 0.210 | Gaussian harmonic 2.981 2.989
+  l=1000  I4 = 5.815, I4/log l = 0.842 (6/pi^2 = 0.608) | N=6: ||psi||^2 1.0068, E psi^4/(E psi^2)^2 = 3.354, I4/N = 0.969 | N=24: ||psi||^2 0.9774, E psi^4/(E psi^2)^2 = 3.057, I4/N = 0.242 | N=36: ||psi||^2 0.9683, E psi^4/(E psi^2)^2 = 3.027, I4/N = 0.162 | Gaussian harmonic 2.998 2.999
+  l=4000  I4 = 6.657, slope (I4(4000)-I4(1000))/log 4 see next line
+  slope in log l between l=1000 and l=4000: 0.6078, predicted 6/pi^2 = 0.6079
+total 113 s

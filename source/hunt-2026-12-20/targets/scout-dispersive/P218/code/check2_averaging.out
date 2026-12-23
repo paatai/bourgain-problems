@@ -1,0 +1,7 @@
+shape (5,) eps 0.7 Y [0, 1] : E sum*|det|1_B / (rho^m |B|) = 0.056 +- 0.002   (m! = 2, m^m = 4)
+shape (5,) eps 0.7 Y [1, 3] : E sum*|det|1_B / (rho^m |B|) = 0.073 +- 0.002   (m! = 2, m^m = 4)
+shape (3, 3) eps 0.4 Y [4, 5] : E sum*|det|1_B / (rho^m |B|) = 0.555 +- 0.007   (m! = 2, m^m = 4)
+shape (6,) eps 0.5 Y [1, 2, 3] : E sum*|det|1_B / (rho^m |B|) = 0.346 +- 0.008   (m! = 6, m^m = 27)
+shape (5,) eps 0.7 P(min|E1+E2-E3-E4|<=eta): eta=1e-01: 0.6379 (ratio to eta 6.4); eta=3e-02: 0.2396 (ratio to eta 8.0); eta=1e-02: 0.0841 (ratio to eta 8.4); eta=3e-03: 0.0257 (ratio to eta 8.6); eta=1e-03: 0.0090 (ratio to eta 9.0);
+shape (8,) eps 0.7 P(min|E1+E2-E3-E4|<=eta): eta=1e-01: 1.0000 (ratio to eta 10.0); eta=3e-02: 0.9493 (ratio to eta 31.6); eta=1e-02: 0.5833 (ratio to eta 58.3); eta=3e-03: 0.2238 (ratio to eta 74.6); eta=1e-03: 0.0806 (ratio to eta 80.6);
+shape (2, 3) eps 0.7 P(min|E1+E2-E3-E4|<=eta): eta=1e-01: 0.9512 (ratio to eta 9.5); eta=3e-02: 0.5689 (ratio to eta 19.0); eta=1e-02: 0.2598 (ratio to eta 26.0); eta=3e-03: 0.0925 (ratio to eta 30.8); eta=1e-03: 0.0330 (ratio to eta 33.0);

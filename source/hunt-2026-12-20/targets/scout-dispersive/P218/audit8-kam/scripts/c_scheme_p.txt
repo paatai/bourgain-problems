@@ -1,0 +1,1021 @@
+# AUDIT8-KAM, script c: outputs of c_scheme_p.py (driver) and c_scheme_p.cpp (scheme), 22 December 2026, one core
+# Build: g++ -O2 -std=c++17 -o c_scheme_p c_scheme_p.cpp
+# The scheme of Sections 12/13 for f(t) = t^p+c t^{p+1} on a chain: normal form, rotation of the shell block, opening, KAM steps; all modes are opened.
+# "error in the mode n": difference between Psi_M(theta+t omega,0) and a direct integration of the equation from Psi_M(theta,0), divided by rho_n^(1/2).
+# The label "FULL TORUS OK" / "LARGE ERROR" only says whether the largest error is below 1e-5 (a number fixed in the driver before the runs).
+#   It is above in P1, B1, G1, G2, C1. These errors come from the truncation TR: P1b, B1c, G1b, C1b have a higher truncation and errors 1.2e-7, 3.3e-9, 9.0e-6, 3.1e-8;
+#   in G2 the number belongs to the mode with |g_n| = 28.6 rho_n^(1/2). See Section 6 of AUDIT8-KAM.md, and e_truncation.py for G1.
+# TR = "Dmax,DEGn,DEGk" for each stage: highest degree of the normal form; highest degree of all functions during the normal form; the same during the KAM
+#   steps (degree = 2|l|+|alpha|+|beta|, so DEGk = 6 means that (rho+y)^(1/2) is expanded up to y^3). The numbers k are not truncated, except by THR.
+# Lines "Prop. 38(e)" of stage 2 in the runs G1, G1b, G2: without meaning, because the monomials with the very small new actions are below the cut-off THR.
+# Line "Prop. 38(e)" of stage 2 in C1, C1b: 1.93e-4 is the contribution of the removed monomials A_2, see f_removed_terms.py.
+# C1n is a control: without the normal form of stage 1 the lines (E_1)(c1)-(c3) must show large "Err" terms, and they do.
+# "smallest divisor" etc. as in audit7-kam/scripts/f_full_torus.txt. |P^low| in KAM step 0 is divided by r^2 with a very small r, so it is not small there.
+# Runs:
+#   A1   THR=1e-15 TR='8,10,8;8,10,8' python3 c_scheme_p.py A 2 0 0.02 1e-2 1e-2 twist
+#   A2   THR=1e-16 TR='6,8,8;8,8,8' python3 c_scheme_p.py A 2 0 0.02 3e-3 1e-1 twist
+#   A3   TR='8,10,8;8,10,8' python3 c_scheme_p.py A 2 10 0.02 1e-2 1e-2      (f = t^2+10 t^3)
+#   P1   TR='6,8,6;6,8,6' python3 c_scheme_p.py A 1 0 0.02 1e-3 1e-2 twist      (low truncation)
+#   P1b  TR='8,10,8;8,10,8' python3 c_scheme_p.py A 1 0 0.02 1e-3 1e-2      (as P1, higher truncation)
+#   P3   TR='8,8,8;8,8,8' python3 c_scheme_p.py A 3 0 0.02 3e-2 3e-2
+#   P3t  THR=1e-17 TR='8,8,8;8,8,8' python3 c_scheme_p.py A 3 0 0.02 1e-2 1e-1 twist
+#   B1   THR=1e-15 TR='6,8,6;6,8,6;6,8,6' python3 c_scheme_p.py B 2 0 0.02 1e-2 3e-2      (three rings, 9 sites)
+#   B1b  THR=1e-15 TR='6,10,6;6,10,6;6,8,6' python3 c_scheme_p.py B 2 0 0.02 1e-2 3e-2      (as B1, degree 10 instead of 8 in the normal forms of the stages 1, 2)
+#   B1c  THR=1e-14 TR='6,10,6;6,10,8;6,8,6' python3 c_scheme_p.py B 2 0 0.02 1e-2 3e-2      (as B1b, one more power of the actions in stage 2)
+#   G1   THR=1e-16 TR='8,10,8;6,8,6' python3 c_scheme_p.py G 2 0 0.02 3e-2 3e-9      (actions of ring 2 about 1e-10, far below rho_1^4)
+#   G1b  THR=1e-16 TR='8,10,8;6,10,8' python3 c_scheme_p.py G 2 0 0.02 3e-2 3e-9      (as G1, one more power of the actions in stage 2)
+#   G2   THR=1e-17 TR='8,10,8;6,8,6' python3 c_scheme_p.py G 2 0 0.005 3e-2 3e-12      (eps = 0.005, actions of ring 2 about 1e-13)
+#   C1   THR=1e-14 TR='6,8,6;6,8,6' python3 c_scheme_p.py C 2 0 0.02 3e-3 1e-1      (8 sites, shell block of 4 modes, two of them waiting)
+#   C1b  THR=1e-14 TR='6,10,6;6,8,6' python3 c_scheme_p.py C 2 0 0.02 3e-3 1e-1      (as C1, degree 10 instead of 8 in the normal form of stage 1)
+#   C1n  NOCHI1=1 THR=1e-14 TR='6,8,6;6,8,6' python3 c_scheme_p.py C 2 0 0.02 3e-3 1e-1      (control: as C1 WITHOUT the normal form of stage 1)
+
+===== RUN A1 =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 1.34e-01
+  |K|_{s,R,1} = 6.19e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 2.0e-01; terms 100, 0
+  chi_6: 90 monomials, smallest divisor 3.84e-02, |chi| = 2.07e-03; K has 419 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=5.70e-03 |P^low|=3.229e-04 |P^high|=1.31e-05 |F|=2.56e-06 (62 terms, |k|<=9), smallest divisor 0.038, frequency change 3.2e-04; after: |P_+^low|=3.31e-08, 529 terms
+  stage 1, KAM step 1: r=5.11e-04 |P^low|=3.306e-08 |P^high|=1.31e-05 |F|=3.43e-08 (40 terms, |k|<=7), smallest divisor 0.038, frequency change 1.2e-15; after: |P_+^low|=0.00e+00, 484 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.76e-08 at radius 1.9e-02; largest coefficients 0.00e+00, 2.73e-07
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 1.83e-07, |Err_D| = 5.33e-10 at radius 1.9e-02; largest coefficients 1.69e-04, 7.25e-08
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 8.50e-10 at radius 1.9e-02; largest coefficients 0.00e+00, 6.69e-06
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 1.80e-05 (largest 4.70e-03), l = 0: 5.99e-06 (largest 3.32e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 2; amplitudes about 1.26e-02
+  mu = 0.172156 0.132054;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 1.32e-05 (degree 3 part 2.5e-08), |P^sm|_{s,R,1} = 2.43e-02 at R = 1.9e-02; terms 2497, 2616
+  chi_3: 184 monomials, smallest divisor 3.74e-01, |chi| = 4.60e-08; K has 2313 terms
+  chi_4: 272 monomials, smallest divisor 5.59e-03, |chi| = 2.66e-06; K has 2076 terms
+  chi_5: 358 monomials, smallest divisor 3.34e-01, |chi| = 2.54e-09; K has 1718 terms
+  chi_6: 640 monomials, smallest divisor 5.59e-03, |chi| = 5.73e-06; K has 1136 terms
+  chi_7: 262 monomials, smallest divisor 3.68e-01, |chi| = 1.31e-10; K has 874 terms
+  chi_8: 218 monomials, smallest divisor 5.59e-03, |chi| = 1.62e-10; K has 656 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 5.48e-06 (largest 1.38e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 7.22e-06
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 9.18e-05, others 0.0e+00
+  stage 2, KAM step 0: r=5.12e-04 |P^low|=4.933e+01 |P^high|=3.57e-05 |F|=9.83e+01 (3018 terms, |k|<=8), smallest divisor 0.0056, frequency change 1.3e-07; after: |P_+^low|=7.92e-03, 24452 terms
+  stage 2, KAM step 1: r=1.65e-03 |P^low|=7.924e-03 |P^high|=3.78e-05 |F|=1.25e-02 (14772 terms, |k|<=20), smallest divisor 0.00016, frequency change 1.3e-06; after: |P_+^low|=1.60e-04, 19265 terms
+  stage 2, KAM step 2: r=3.87e-04 |P^low|=1.601e-04 |P^high|=3.78e-05 |F|=1.54e-04 (11660 terms, |k|<=22), smallest divisor 0.00016, frequency change 4.7e-09; after: |P_+^low|=1.33e-07, 10217 terms
+  stage 2, KAM step 3: r=2.81e-05 |P^low|=1.326e-07 |P^high|=3.78e-05 |F|=1.33e-07 (3142 terms, |k|<=22), smallest divisor 0.0056, frequency change 1.7e-13; after: |P_+^low|=0.00e+00, 6708 terms
+OMEGA 0.62058235021094676 -0.3508835492551754 0.17215706568417027 0.13205491373550751 -0.81064901463915728 0.91023260892854085
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 -0.0012508196056261046 0.029157066084975137 0.73570656639195486 0.67652476153229135 0.014080436792794604 -0.00037074086795886986 0.0011495462041743508 -0.026796345765676216 -0.67613961835742287 0.73612564013805504 0.015320903441942408 -0.00040340261623747649 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0.00030593544535346067 0.011629104919583508 0.99993233287171612
+ 
+CASE A: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91 ], truncation (Dmax,DEGn,DEGk) per stage [[8, 10, 8], [8, 10, 8]]
+actions rho = [0.013    0.018    0.00016  0.000115 0.000145 0.000105]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.   ]
+ [0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 2.2e-16
+om-E       : [ 1.69790569e-04  3.21637976e-04  1.47590958e-06  1.61808154e-06
+ -1.58961665e-07  1.10909215e-08]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0001 1.0035 0.9857 1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [9.3e-14 2.5e-12 1.5e-12 1.7e-09 7.8e-12 3.7e-14];  linear flow: [1.7e-04 2.6e-04 1.1e-02 1.6e-02 3.8e-04 7.9e-06]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [2.5e-13 2.6e-11 3.7e-10 4.6e-09 5.6e-11 3.4e-13];  linear flow: [5.1e-03 9.8e-03 1.0e-02 1.5e-02 5.1e-04 5.5e-06]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [2.0e-11 3.4e-10 3.6e-10 5.5e-09 4.9e-11 4.9e-12];  linear flow: [6.8e-02 1.3e-01 1.0e-02 1.5e-02 9.4e-04 1.1e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [1.9e-10 2.7e-09 4.1e-09 4.1e-08 5.8e-11 4.0e-11];  linear flow: [5.0e-01 9.3e-01 1.3e-02 1.5e-02 5.2e-04 3.7e-05]
+FULL TORUS OK 4.1e-08
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-8.3e-10 -1.3e-06 -5.2e-07 -8.4e-07 -9.4e-08 -3.3e-11]
+  h_n: [1.3e-05 3.0e-05 2.9e-04 3.5e-04 4.1e-04 9.0e-06]
+  g_n: [3.994e-06 1.417e-04 1.073e-02 1.539e-02 4.002e-04 2.496e-06]
+(13.5): p-th divided difference of omega_n in tau_n0 (points [1.  1.5 2. ]), divided by rho_n0^p; rows n, columns n0:
+ [[ 0.99872  0.00128  0.       0.       0.       0.     ]
+ [ 0.00126  0.99399  0.0014   0.001    0.      -0.     ]
+ [ 0.       0.00238  0.25543  0.74248  0.00057  0.     ]
+ [ 0.       0.00236  0.74237  0.25694  0.00073  0.     ]
+ [ 0.       0.       0.00027  0.00038  0.9983   0.00041]
+ [ 0.       0.       0.       0.       0.00041  0.99959]]
+lam(p+1-p delta)T_{n n0}:
+ [[0.99872 0.00127 0.      0.      0.      0.     ]
+ [0.00127 0.99403 0.00138 0.00099 0.      0.     ]
+ [0.      0.00254 0.25445 0.74255 0.00059 0.     ]
+ [0.      0.00215 0.74234 0.25466 0.0007  0.     ]
+ [0.      0.      0.00027 0.00038 0.9983  0.00041]
+ [0.      0.      0.      0.      0.00041 0.99959]]
+max over n of the difference, for each n0: [6.6e-06 2.1e-04 9.8e-04 2.3e-03 2.8e-05 7.9e-07]
+for comparison: max_n |omega_n(tau_n0=2)-omega_n(tau_n0=1)|/rho_n0^p: [3.   2.99 4.78 5.45 3.   3.  ]
+
+===== RUN A2 =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 7.35e-02
+  |K|_{s,R,1} = 5.57e-04 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 1.1e-01; terms 100, 0
+  chi_6: 90 monomials, smallest divisor 3.84e-02, |chi| = 1.86e-04; K has 10 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=3.12e-03 |P^low|=2.906e-05 |P^high|=1.29e-05 |F|=0.00e+00 (0 terms, |k|<=0), smallest divisor 9, frequency change 2.9e-05; after: |P_+^low|=0.00e+00, 16 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 3.3e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 1.65e-07, |Err_D| = 0.00e+00 at radius 3.3e-02; largest coefficients 5.07e-05, 0.00e+00
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 3.3e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 8.67e-19 (largest 4.70e-03), l = 0: 0.00e+00 (largest 3.32e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 2; amplitudes about 2.19e-02
+  mu = 0.172156 0.132053;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 1.29e-05 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 9.47e-03 at R = 3.3e-02; terms 446, 3250
+  chi_4: 10 monomials, smallest divisor 4.01e-02, |chi| = 2.39e-06; K has 728 terms
+  chi_6: 384 monomials, smallest divisor 4.01e-02, |chi| = 5.16e-05; K has 346 terms
+  chi_8: 256 monomials, smallest divisor 4.01e-02, |chi| = 6.79e-10; K has 90 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 1.73e-08 (largest 1.38e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.41e-08
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 2.75e-05, others 0.0e+00
+  stage 2, KAM step 0: r=8.87e-04 |P^low|=1.576e+01 |P^high|=1.39e-05 |F|=3.14e+01 (3872 terms, |k|<=10), smallest divisor 0.0051, frequency change 4.7e-07; after: |P_+^low|=1.12e-03, 28359 terms
+  stage 2, KAM step 1: r=2.03e-03 |P^low|=1.116e-03 |P^high|=1.42e-05 |F|=1.32e-02 (16048 terms, |k|<=16), smallest divisor 0.00091, frequency change 1.3e-06; after: |P_+^low|=7.94e-05, 21644 terms
+  stage 2, KAM step 2: r=2.64e-04 |P^low|=7.945e-05 |P^high|=1.42e-05 |F|=8.22e-05 (11240 terms, |k|<=18), smallest divisor 0.00092, frequency change 1.5e-10; after: |P_+^low|=1.67e-08, 12214 terms
+  stage 2, KAM step 3: r=1.55e-05 |P^low|=1.669e-08 |P^high|=1.42e-05 |F|=2.54e-08 (2358 terms, |k|<=16), smallest divisor 0.0074, frequency change 9.0e-16; after: |P_+^low|=0.00e+00, 9595 terms
+OMEGA 0.62042784144782825 -0.3511773598214874 0.17215671268042676 0.13205461578946867 -0.81064884589929032 0.91023269725995448
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 -0.001250799776681265 0.029156603864961567 0.73569490341125199 0.67653745901411966 0.014080701064112487 -0.00037074782627836029 0.001149567779647812 -0.026796848697915761 -0.67615230861061926 0.73611397051387606 0.015320660563314764 -0.00040339622119202822 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0.00030593544535346067 0.011629104919583508 0.99993233287171612
+ 
+CASE A: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91 ], truncation (Dmax,DEGn,DEGk) per stage [[6, 8, 8], [8, 8, 8]]
+actions rho = [0.0039   0.0054   0.00048  0.000345 0.000435 0.000315]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.   ]
+ [0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 2.2e-16
+om-E       : [1.52818058e-05 2.78274092e-05 1.12289154e-06 1.32014979e-06
+ 9.77820180e-09 9.94223351e-08]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0002 1.001  0.9954 1.0003 1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [2.3e-11 1.4e-10 1.7e-10 1.9e-10 1.3e-13 1.2e-14];  linear flow: [1.6e-05 4.5e-04 3.2e-03 5.2e-03 3.5e-04 8.4e-06]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [9.0e-11 2.8e-10 6.0e-10 6.7e-10 9.1e-13 4.3e-13];  linear flow: [4.4e-04 1.4e-03 3.2e-03 4.9e-03 2.3e-04 6.3e-06]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [2.6e-10 2.0e-09 2.6e-09 3.2e-09 2.8e-12 5.8e-12];  linear flow: [6.1e-03 1.1e-02 3.3e-03 4.3e-03 6.0e-04 3.4e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [2.1e-09 1.2e-08 2.5e-08 2.5e-08 1.7e-11 4.5e-11];  linear flow: [0.  0.1 0.  0.  0.  0. ]
+FULL TORUS OK 2.5e-08
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-7.1e-10 -1.3e-06 -5.7e-07 -7.8e-07 -9.4e-08 -3.3e-11]
+  h_n: [1.2e-06 3.5e-06 2.9e-04 3.4e-04 4.1e-04 9.0e-06]
+  g_n: [1.266e-05 4.480e-04 3.445e-03 4.798e-03 1.266e-04 7.887e-07]
+(13.5): p-th divided difference of omega_n in tau_n0 (points [1.  1.5 2. ]), divided by rho_n0^p; rows n, columns n0:
+ [[ 0.99872  0.00127  0.       0.       0.       0.     ]
+ [ 0.00127  0.99401  0.00139  0.00099  0.       0.     ]
+ [ 0.       0.00237  0.2545   0.74249  0.00057  0.     ]
+ [ 0.       0.00235  0.74238  0.2546   0.00073  0.     ]
+ [-0.       0.       0.00027  0.00038  0.99829  0.00041]
+ [ 0.       0.       0.       0.       0.00041  0.99959]]
+lam(p+1-p delta)T_{n n0}:
+ [[0.99872 0.00127 0.      0.      0.      0.     ]
+ [0.00127 0.99403 0.00138 0.00099 0.      0.     ]
+ [0.      0.00254 0.25444 0.74255 0.00059 0.     ]
+ [0.      0.00215 0.74234 0.25466 0.0007  0.     ]
+ [0.      0.      0.00027 0.00038 0.9983  0.00041]
+ [0.      0.      0.      0.      0.00041 0.99959]]
+max over n of the difference, for each n0: [4.2e-08 2.0e-04 5.4e-05 6.5e-05 2.8e-05 1.4e-08]
+the same, with T from the exact eigenfunctions of H (|psi-exact| = 1.6e-03, residual linear coupling 5.8e-04): [3.4e-11 2.3e-08 7.6e-07 8.5e-07 6.6e-09 8.4e-09]
+for comparison: max_n |omega_n(tau_n0=2)-omega_n(tau_n0=1)|/rho_n0^p: [3.   2.99 4.02 4.69 3.   3.  ]
+
+===== RUN A3 =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 1.34e-01
+  |K|_{s,R,1} = 9.94e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 2.0e-01; terms 310, 0
+  chi_6: 90 monomials, smallest divisor 3.84e-02, |chi| = 2.07e-03; K has 577 terms
+  chi_8: 196 monomials, smallest divisor 3.84e-02, |chi| = 1.76e-03; K has 381 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=5.70e-03 |P^low|=3.810e-04 |P^high|=1.67e-05 |F|=2.56e-06 (50 terms, |k|<=7), smallest divisor 0.038, frequency change 3.8e-04; after: |P_+^low|=3.70e-08, 249 terms
+  stage 1, KAM step 1: r=5.37e-04 |P^low|=3.698e-08 |P^high|=1.67e-05 |F|=3.84e-08 (24 terms, |k|<=6), smallest divisor 0.038, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 223 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.76e-08 at radius 1.9e-02; largest coefficients 0.00e+00, 2.73e-07
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 2.05e-07, |Err_D| = 5.32e-10 at radius 1.9e-02; largest coefficients 2.30e-04, 7.24e-08
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 8.48e-10 at radius 1.9e-02; largest coefficients 0.00e+00, 6.69e-06
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 3.39e-05 (largest 4.70e-03), l = 0: 1.12e-03 (largest 3.32e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 2; amplitudes about 1.26e-02
+  mu = 0.172157 0.132054;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 1.68e-05 (degree 3 part 2.5e-08), |P^sm|_{s,R,1} = 2.43e-02 at R = 1.9e-02; terms 1037, 1617
+  chi_3: 132 monomials, smallest divisor 4.08e-01, |chi| = 4.60e-08; K has 905 terms
+  chi_4: 132 monomials, smallest divisor 5.67e-03, |chi| = 2.93e-06; K has 773 terms
+  chi_5: 108 monomials, smallest divisor 4.03e-01, |chi| = 2.54e-09; K has 665 terms
+  chi_6: 282 monomials, smallest divisor 5.67e-03, |chi| = 5.72e-06; K has 383 terms
+  chi_7: 24 monomials, smallest divisor 4.03e-01, |chi| = 1.25e-10; K has 359 terms
+  chi_8: 140 monomials, smallest divisor 4.01e-02, |chi| = 6.45e-08; K has 219 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 9.96e-06 (largest 1.38e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.36e-03
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 1.25e-04, others 0.0e+00
+  stage 2, KAM step 0: r=5.12e-04 |P^low|=4.933e+01 |P^high|=3.57e-05 |F|=9.83e+01 (1732 terms, |k|<=8), smallest divisor 0.0057, frequency change 1.4e-07; after: |P_+^low|=7.93e-03, 10181 terms
+  stage 2, KAM step 1: r=1.65e-03 |P^low|=7.929e-03 |P^high|=3.78e-05 |F|=1.26e-02 (6464 terms, |k|<=18), smallest divisor 0.0057, frequency change 1.3e-06; after: |P_+^low|=1.60e-04, 6297 terms
+  stage 2, KAM step 2: r=3.87e-04 |P^low|=1.604e-04 |P^high|=3.78e-05 |F|=1.55e-04 (4078 terms, |k|<=20), smallest divisor 0.0057, frequency change 4.7e-09; after: |P_+^low|=1.29e-07, 2427 terms
+  stage 2, KAM step 3: r=2.81e-05 |P^low|=1.295e-07 |P^high|=3.78e-05 |F|=1.28e-07 (464 terms, |k|<=18), smallest divisor 0.0057, frequency change 1.7e-13; after: |P_+^low|=0.00e+00, 1906 terms
+OMEGA 0.62060453600144172 -0.35082543519057319 0.17215725003089483 0.13205509632600518 -0.81064901460838135 0.9102326089401076
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 -0.0012508248170624075 0.029157187565476399 0.73570963165243763 0.67652142431163476 0.014080367335581519 -0.00037073903913581246 0.0011495405335920506 -0.02679621358231251 -0.67613628303663431 0.73612870714457401 0.015320967275217831 -0.00040340429698107011 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0.00030593544535346067 0.011629104919583508 0.99993233287171612
+ 
+CASE A: p=2, f(t) = 1.0 t^2 + 10.0 t^3, eps=0.02, rings [3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91 ], truncation (Dmax,DEGn,DEGk) per stage [[8, 10, 8], [8, 10, 8]]
+actions rho = [0.013    0.018    0.00016  0.000115 0.000145 0.000105]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.   ]
+ [0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 2.2e-16
+om-E       : [ 1.91976359e-04  3.79752040e-04  1.66026402e-06  1.80066432e-06
+ -1.58930889e-07  1.11024883e-08]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0001 1.0035 0.9857 1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [1.3e-09 4.2e-09 2.6e-08 3.0e-08 1.1e-11 7.2e-12];  linear flow: [2.0e-04 3.1e-04 1.1e-02 1.6e-02 3.8e-04 7.9e-06]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [4.1e-09 9.4e-09 9.5e-08 1.0e-07 9.9e-11 4.6e-12];  linear flow: [5.7e-03 1.2e-02 1.0e-02 1.5e-02 5.1e-04 5.5e-06]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [9.2e-09 1.7e-07 1.3e-07 2.1e-07 6.8e-11 2.3e-11];  linear flow: [7.7e-02 1.5e-01 1.0e-02 1.5e-02 9.4e-04 1.1e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [6.6e-08 1.3e-06 1.2e-06 1.5e-06 4.0e-10 9.6e-11];  linear flow: [5.7e-01 1.1e+00 1.4e-02 1.6e-02 4.8e-04 3.8e-05]
+FULL TORUS OK 1.5e-06
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-8.9e-10 -1.3e-06 -5.1e-07 -8.6e-07 -9.4e-08 -3.3e-11]
+  h_n: [1.5e-05 3.8e-05 2.9e-04 3.5e-04 4.1e-04 9.0e-06]
+  g_n: [3.994e-06 1.417e-04 1.069e-02 1.543e-02 4.002e-04 2.496e-06]
+
+===== RUN P1 =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 4.24e-02
+  |K|_{s,R,1} = 9.08e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 6.4e-02; terms 36, 0
+  chi_4: 30 monomials, smallest divisor 3.84e-02, |chi| = 1.66e-03; K has 289 terms
+  chi_6: 90 monomials, smallest divisor 3.84e-02, |chi| = 5.92e-05; K has 193 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.73e-18
+  stage 1, KAM step 0: r=1.80e-03 |P^low|=1.795e-03 |P^high|=7.20e-05 |F|=1.68e-07 (36 terms, |k|<=7), smallest divisor 0.038, frequency change 1.8e-03; after: |P_+^low|=2.18e-09, 122 terms
+  stage 1, KAM step 1: r=2.70e-04 |P^low|=2.185e-09 |P^high|=7.20e-05 |F|=3.89e-09 (10 terms, |k|<=4), smallest divisor 0.5, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 112 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.21e-09 at radius 6.0e-03; largest coefficients 0.00e+00, 7.22e-08
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 7.83e-05 (largest 6.27e-03), l = 0: 3.92e-05 (largest 4.98e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 2; amplitudes about 4.00e-03
+  mu = 0.172162 0.132058;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 8.19e-05 (degree 3 part 6.5e-09), |P^sm|_{s,R,1} = 3.07e-02 at R = 6.0e-03; terms 430, 798
+  chi_3: 92 monomials, smallest divisor 4.09e-01, |chi| = 1.26e-08; K has 338 terms
+  chi_4: 146 monomials, smallest divisor 4.01e-02, |chi| = 6.01e-04; K has 407 terms
+  chi_5: 78 monomials, smallest divisor 4.01e-01, |chi| = 7.27e-10; K has 329 terms
+  chi_6: 210 monomials, smallest divisor 4.01e-02, |chi| = 1.21e-06; K has 119 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 4.24e-05 (largest 3.40e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 3.89e-05
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 0.00e+00, others 0.0e+00
+  stage 2, KAM step 0: r=1.62e-04 |P^low|=7.847e+01 |P^high|=5.69e-05 |F|=1.57e+02 (1158 terms, |k|<=8), smallest divisor 0.0082, frequency change 2.2e-05; after: |P_+^low|=2.36e-02, 15703 terms
+  stage 2, KAM step 1: r=6.00e-04 |P^low|=2.360e-02 |P^high|=6.24e-05 |F|=2.30e-02 (9848 terms, |k|<=20), smallest divisor 0.00043, frequency change 1.3e-06; after: |P_+^low|=3.58e-04, 10869 terms
+  stage 2, KAM step 2: r=1.95e-04 |P^low|=3.580e-04 |P^high|=6.26e-05 |F|=3.02e-04 (7062 terms, |k|<=22), smallest divisor 0.00044, frequency change 7.3e-09; after: |P_+^low|=4.69e-07, 4643 terms
+  stage 2, KAM step 3: r=1.80e-05 |P^low|=4.689e-07 |P^high|=6.26e-05 |F|=3.49e-07 (1218 terms, |k|<=22), smallest divisor 0.00044, frequency change 3.0e-13; after: |P_+^low|=0.00e+00, 3196 terms
+OMEGA 0.62171450184207411 -0.34941136535775119 0.17218163439314674 0.1320811589646502 -0.8106345230793508 0.91024310289276178
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 -0.0012509600448428241 0.029160339774885649 0.73578916987326792 0.67643481857512089 0.014078564819741426 -0.00037069157851389427 0.0011493933737224788 -0.026792783231506634 -0.6760497266044625 0.73620829067202742 0.015322623638579192 -0.00040344790937742419 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0.00030593544535346067 0.011629104919583508 0.99993233287171612
+ 
+CASE A: p=1, f(t) = 1.0 t^1 + 0.0 t^2, eps=0.02, rings [3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91 ], truncation (Dmax,DEGn,DEGk) per stage [[6, 8, 6], [6, 8, 6]]
+actions rho = [1.30e-03 1.80e-03 1.60e-05 1.15e-05 1.45e-05 1.05e-05]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.   ]
+ [0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 2.4e-16
+om-E       : [1.30194220e-03 1.79382187e-03 2.60454029e-05 2.78625263e-05
+ 1.43325981e-05 1.05050551e-05]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0001 1.0033 0.9847 1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [6.0e-13 8.0e-11 4.9e-11 6.5e-08 4.3e-10 8.1e-12];  linear flow: [1.3e-03 1.7e-03 9.7e-03 1.7e-02 3.9e-04 7.0e-06]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [1.4e-11 1.5e-09 2.1e-07 8.0e-07 1.2e-09 6.1e-12];  linear flow: [0.  0.1 0.  0.  0.  0. ]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [1.1e-10 1.9e-08 2.8e-06 9.9e-06 4.4e-09 7.5e-11];  linear flow: [0.5 0.7 0.  0.  0.  0. ]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [2.4e-10 1.3e-07 2.1e-05 7.3e-05 2.6e-08 3.0e-10];  linear flow: [1.9 0.9 0.1 0.1 0.  0. ]
+LARGE ERROR 7.3e-05
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-2.2e-09 -1.3e-06 -4.0e-07 -1.0e-06 -9.4e-08 -3.3e-11]
+  h_n: [5.2e-05 8.4e-05 3.8e-04 4.5e-04 4.1e-04 9.1e-06]
+  g_n: [3.907e-06 1.430e-04 9.898e-03 1.644e-02 4.001e-04 2.506e-06]
+(13.5): p-th divided difference of omega_n in tau_n0 (points [1. 2.]), divided by rho_n0^p; rows n, columns n0:
+ [[ 0.99914  0.0017   0.       0.       0.       0.     ]
+ [ 0.0017   0.99598  0.00333  0.00304  0.      -0.     ]
+ [ 0.       0.00331  0.50393  0.99083  0.00077  0.     ]
+ [ 0.       0.00302  0.99084  0.50489  0.00095  0.     ]
+ [ 0.       0.       0.00078  0.00096  0.99886  0.00054]
+ [ 0.       0.       0.       0.       0.00054  0.99973]]
+lam(p+1-p delta)T_{n n0}:
+ [[0.99915 0.0017  0.      0.      0.      0.     ]
+ [0.0017  0.99602 0.0034  0.00287 0.      0.     ]
+ [0.      0.0034  0.50246 0.99088 0.00079 0.     ]
+ [0.      0.00287 0.99088 0.50266 0.00094 0.     ]
+ [0.      0.      0.00079 0.00094 0.99886 0.00054]
+ [0.      0.      0.      0.      0.00054 0.99973]]
+max over n of the difference, for each n0: [7.0e-06 1.5e-04 1.5e-03 2.2e-03 1.9e-05 2.6e-07]
+for comparison: max_n |omega_n(tau_n0=2)-omega_n(tau_n0=1)|/rho_n0^p: [1.   1.   0.99 0.99 1.   1.  ]
+
+===== RUN P1b =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 4.24e-02
+  |K|_{s,R,1} = 9.08e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 6.4e-02; terms 36, 0
+  chi_4: 30 monomials, smallest divisor 3.84e-02, |chi| = 1.66e-03; K has 358 terms
+  chi_6: 90 monomials, smallest divisor 3.84e-02, |chi| = 5.92e-05; K has 327 terms
+  chi_8: 162 monomials, smallest divisor 3.84e-02, |chi| = 1.59e-06; K has 199 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.73e-18
+  stage 1, KAM step 0: r=1.80e-03 |P^low|=1.795e-03 |P^high|=7.20e-05 |F|=5.44e-10 (14 terms, |k|<=4), smallest divisor 0.47, frequency change 1.8e-03; after: |P_+^low|=6.27e-12, 24 terms
+  stage 1, KAM step 1: r=2.70e-04 |P^low|=6.273e-12 |P^high|=7.20e-05 |F|=1.25e-11 (2 terms, |k|<=1), smallest divisor 0.5, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 22 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.35e-11 at radius 6.0e-03; largest coefficients 0.00e+00, 3.19e-10
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 7.83e-05 (largest 6.27e-03), l = 0: 3.92e-05 (largest 4.98e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 2; amplitudes about 4.00e-03
+  mu = 0.172162 0.132058;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 8.19e-05 (degree 3 part 2.8e-11), |P^sm|_{s,R,1} = 3.07e-02 at R = 6.0e-03; terms 164, 820
+  chi_3: 16 monomials, smallest divisor 4.41e-01, |chi| = 5.58e-11; K has 148 terms
+  chi_4: 94 monomials, smallest divisor 4.01e-02, |chi| = 6.01e-04; K has 269 terms
+  chi_5: 4 monomials, smallest divisor 4.81e-01, |chi| = 1.24e-12; K has 265 terms
+  chi_6: 198 monomials, smallest divisor 4.01e-02, |chi| = 1.21e-06; K has 67 terms
+  chi_8: 22 monomials, smallest divisor 4.01e-02, |chi| = 3.28e-09; K has 45 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 4.24e-05 (largest 3.40e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 3.89e-05
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 0.00e+00, others 0.0e+00
+  stage 2, KAM step 0: r=1.62e-04 |P^low|=7.847e+01 |P^high|=5.69e-05 |F|=1.57e+02 (1146 terms, |k|<=8), smallest divisor 0.0082, frequency change 2.2e-05; after: |P_+^low|=2.37e-02, 15884 terms
+  stage 2, KAM step 1: r=6.00e-04 |P^low|=2.372e-02 |P^high|=6.26e-05 |F|=2.30e-02 (9862 terms, |k|<=20), smallest divisor 0.00043, frequency change 1.3e-06; after: |P_+^low|=3.59e-04, 10968 terms
+  stage 2, KAM step 2: r=1.95e-04 |P^low|=3.593e-04 |P^high|=6.25e-05 |F|=3.02e-04 (7094 terms, |k|<=24), smallest divisor 0.00044, frequency change 7.3e-09; after: |P_+^low|=4.71e-07, 4700 terms
+  stage 2, KAM step 3: r=1.81e-05 |P^low|=4.710e-07 |P^high|=6.25e-05 |F|=3.47e-07 (1238 terms, |k|<=22), smallest divisor 0.00044, frequency change 3.0e-13; after: |P_+^low|=0.00e+00, 3217 terms
+OMEGA 0.62171450184206689 -0.34941136538961326 0.17218164143485273 0.13208118333336166 -0.81063452309222295 0.91024310289276178
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 -0.001250960044865614 0.029160339775416894 0.73578916988667253 0.67643481856052357 0.014078564819437612 -0.00037069157850589481 0.0011493933736976749 -0.026792783230928447 -0.6760497265898735 0.73620829068543958 0.015322623638858338 -0.00040344790938477422 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0.00030593544535346067 0.011629104919583508 0.99993233287171612
+ 
+CASE A: p=1, f(t) = 1.0 t^1 + 0.0 t^2, eps=0.02, rings [3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91 ], truncation (Dmax,DEGn,DEGk) per stage [[8, 10, 8], [8, 10, 8]]
+actions rho = [1.30e-03 1.80e-03 1.60e-05 1.15e-05 1.45e-05 1.05e-05]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.   ]
+ [0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 2.2e-16
+om-E       : [1.30194220e-03 1.79382184e-03 2.60524446e-05 2.78868951e-05
+ 1.43325853e-05 1.05050551e-05]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0001 1.0033 0.9847 1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [5.1e-13 1.9e-12 5.2e-12 1.7e-09 5.9e-12 8.0e-12];  linear flow: [1.3e-03 1.7e-03 9.7e-03 1.7e-02 3.9e-04 7.0e-06]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [1.3e-11 4.0e-10 2.2e-09 4.4e-09 3.3e-11 7.7e-12];  linear flow: [0.  0.1 0.  0.  0.  0. ]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [8.2e-11 5.3e-09 1.7e-08 1.9e-09 5.2e-11 9.2e-12];  linear flow: [0.5 0.7 0.  0.  0.  0. ]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [3.2e-10 4.0e-08 1.2e-07 3.0e-08 3.7e-11 1.6e-11];  linear flow: [1.9 0.9 0.1 0.1 0.  0. ]
+FULL TORUS OK 1.2e-07
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-2.2e-09 -1.3e-06 -4.0e-07 -1.0e-06 -9.4e-08 -3.3e-11]
+  h_n: [5.2e-05 8.4e-05 3.8e-04 4.5e-04 4.1e-04 9.1e-06]
+  g_n: [3.907e-06 1.430e-04 9.898e-03 1.644e-02 4.001e-04 2.506e-06]
+
+===== RUN P3 =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 2.32e-01
+  |K|_{s,R,1} = 1.01e-02 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 3.5e-01; terms 217, 0
+  chi_8: 202 monomials, smallest divisor 3.84e-02, |chi| = 4.76e-03; K has 15 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 2.22e-16
+  stage 1, KAM step 0: r=9.87e-03 |P^low|=1.569e-04 |P^high|=3.02e-05 |F|=0.00e+00 (0 terms, |k|<=0), smallest divisor 9, frequency change 1.6e-04; after: |P_+^low|=0.00e+00, 27 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 5.7e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 1.79e-07, |Err_D| = 0.00e+00 at radius 5.7e-02; largest coefficients 5.46e-05, 0.00e+00
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 5.7e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c1): degree 6, |l| <= 1: |Z_D| = 3.21e-08, |Err_D| = 0.00e+00 at radius 5.7e-02; largest coefficients 3.38e-04, 0.00e+00
+  (E_1)(c1): degree 7, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 5.7e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 4.24e-22 (largest 6.25e-03), l = 0: 0.00e+00 (largest 2.48e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 2; amplitudes about 3.79e-02
+  mu = 0.172156 0.132054;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 3.04e-05 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 1.28e-02 at R = 5.7e-02; terms 449, 1981
+  chi_4: 10 monomials, smallest divisor 4.01e-02, |chi| = 4.40e-06; K has 439 terms
+  chi_6: 18 monomials, smallest divisor 4.01e-02, |chi| = 9.69e-07; K has 421 terms
+  chi_8: 340 monomials, smallest divisor 4.01e-02, |chi| = 4.70e-06; K has 81 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 4.94e-07 (largest 9.96e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 6.51e-07
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 4.09e-04, others 0.0e+00
+  stage 2, KAM step 0: r=1.54e-03 |P^low|=2.048e+01 |P^high|=1.59e-05 |F|=4.08e+01 (1746 terms, |k|<=8), smallest divisor 0.0053, frequency change 6.8e-08; after: |P_+^low|=1.26e-03, 6815 terms
+  stage 2, KAM step 1: r=3.80e-03 |P^low|=1.258e-03 |P^high|=1.63e-05 |F|=9.47e-03 (4464 terms, |k|<=14), smallest divisor 0.0053, frequency change 1.3e-06; after: |P_+^low|=7.73e-05, 3703 terms
+  stage 2, KAM step 2: r=5.13e-04 |P^low|=7.731e-05 |P^high|=1.63e-05 |F|=8.14e-05 (2156 terms, |k|<=16), smallest divisor 0.0053, frequency change 7.5e-10; after: |P_+^low|=1.76e-08, 1470 terms
+  stage 2, KAM step 3: r=3.00e-05 |P^low|=1.757e-08 |P^high|=1.63e-05 |F|=2.39e-08 (104 terms, |k|<=14), smallest divisor 0.017, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 1350 terms
+OMEGA 0.62047246204230311 -0.3510494869337184 0.17215674117616131 0.13205458712514132 -0.81064903349338036 0.91023259873365558
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 -0.001250811889025376 0.029156886208167653 0.7357020276448798 0.67652970291643388 0.014080539637289061 -0.00037074357587608161 0.0011495546005401711 -0.026796541488058562 -0.67614455692845266 0.73612109880561549 0.015320808923680835 -0.00040340012755173121 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0.00030593544535346067 0.011629104919583508 0.99993233287171612
+ 
+CASE A: p=3, f(t) = 1.0 t^3 + 0.0 t^4, eps=0.02, rings [3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91 ], truncation (Dmax,DEGn,DEGk) per stage [[8, 8, 8], [8, 8, 8]]
+actions rho = [0.039    0.054    0.00144  0.001035 0.001305 0.000945]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.   ]
+ [0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 2.7e-16
+om-E       : [ 5.99024003e-05  1.55700297e-04  1.15139317e-06  1.29147957e-06
+ -1.77815888e-07  8.96036245e-10]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0001 1.002  0.9917 1.0002 1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [8.8e-10 4.4e-09 9.4e-09 1.0e-08 2.8e-12 3.4e-13];  linear flow: [6.0e-05 2.0e-04 6.1e-03 9.3e-03 3.3e-04 8.2e-06]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [2.5e-09 5.3e-09 3.3e-08 3.6e-08 5.4e-12 7.2e-13];  linear flow: [1.8e-03 5.0e-03 6.0e-03 8.9e-03 3.4e-04 4.2e-06]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [8.1e-10 7.8e-08 8.7e-08 1.4e-07 2.3e-10 6.3e-13];  linear flow: [2.4e-02 6.2e-02 6.1e-03 8.2e-03 7.8e-04 1.2e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [2.5e-09 5.4e-07 8.0e-07 9.4e-07 1.5e-09 1.3e-11];  linear flow: [1.8e-01 4.6e-01 7.2e-03 6.9e-03 5.2e-04 6.0e-06]
+FULL TORUS OK 9.4e-07
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-7.6e-10 -1.3e-06 -5.4e-07 -8.2e-07 -9.4e-08 -3.3e-11]
+  h_n: [6.5e-06 2.4e-05 2.9e-04 3.5e-04 4.1e-04 9.0e-06]
+  g_n: [6.939e-06 2.453e-04 6.248e-03 8.814e-03 2.311e-04 1.440e-06]
+
+===== RUN P3t =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 1.34e-01
+  |K|_{s,R,1} = 3.75e-04 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 2.0e-01; terms 225, 0
+  chi_8: 210 monomials, smallest divisor 3.84e-02, |chi| = 1.76e-04; K has 15 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 2.22e-16
+  stage 1, KAM step 0: r=5.70e-03 |P^low|=5.811e-06 |P^high|=4.27e-06 |F|=0.00e+00 (0 terms, |k|<=0), smallest divisor 9, frequency change 5.8e-06; after: |P_+^low|=0.00e+00, 30 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 6.0e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 2.21e-08, |Err_D| = 0.00e+00 at radius 6.0e-02; largest coefficients 6.07e-06, 0.00e+00
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 6.0e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c1): degree 6, |l| <= 1: |Z_D| = 1.32e-08, |Err_D| = 0.00e+00 at radius 6.0e-02; largest coefficients 1.13e-04, 0.00e+00
+  (E_1)(c1): degree 7, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 6.0e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 4.24e-22 (largest 6.25e-03), l = 0: 0.00e+00 (largest 2.48e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 2; amplitudes about 4.00e-02
+  mu = 0.172156 0.132053;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 4.30e-06 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 8.40e-03 at R = 6.0e-02; terms 1089, 7186
+  chi_4: 10 monomials, smallest divisor 4.01e-02, |chi| = 5.43e-07; K has 1079 terms
+  chi_6: 24 monomials, smallest divisor 4.01e-02, |chi| = 3.99e-07; K has 1055 terms
+  chi_8: 940 monomials, smallest divisor 4.01e-02, |chi| = 6.45e-06; K has 115 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 7.46e-09 (largest 9.96e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 1.36e-04, others 0.0e+00
+  stage 2, KAM step 0: r=1.62e-03 |P^low|=1.238e+01 |P^high|=1.09e-05 |F|=2.47e+01 (6174 terms, |k|<=10), smallest divisor 0.0051, frequency change 1.4e-08; after: |P_+^low|=8.23e-04, 34071 terms
+  stage 2, KAM step 1: r=3.45e-03 |P^low|=8.225e-04 |P^high|=1.11e-05 |F|=1.18e-02 (18416 terms, |k|<=18), smallest divisor 0.00097, frequency change 1.3e-06; after: |P_+^low|=5.33e-05, 27518 terms
+  stage 2, KAM step 2: r=4.09e-04 |P^low|=5.332e-05 |P^high|=1.11e-05 |F|=5.65e-05 (13642 terms, |k|<=18), smallest divisor 0.00098, frequency change 1.5e-10; after: |P_+^low|=9.31e-09, 16708 terms
+  stage 2, KAM step 3: r=2.14e-05 |P^low|=9.311e-09 |P^high|=1.11e-05 |F|=1.53e-08 (3470 terms, |k|<=18), smallest divisor 0.0051, frequency change 9.0e-16; after: |P_+^low|=0.00e+00, 12915 terms
+OMEGA 0.62041477890194008 -0.35120062122960893 0.17215626382286034 0.13205411459224128 -0.81064903266073784 0.91023259904836529
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 -0.0012507983390035329 0.029156570352163673 0.7356940577985488 0.67653837961519603 0.014080720224483258 -0.00037074833077496044 0.0011495693439268052 -0.026796885161835718 -0.67615322868760064 0.73611312441949428 0.015320642953643781 -0.00040339575752568028 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0.00030593544535346067 0.011629104919583508 0.99993233287171612
+ 
+CASE A: p=3, f(t) = 1.0 t^3 + 0.0 t^4, eps=0.02, rings [3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91 ], truncation (Dmax,DEGn,DEGk) per stage [[8, 8, 8], [8, 8, 8]]
+actions rho = [0.013   0.018   0.0016  0.00115 0.00145 0.00105]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.   ]
+ [0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 2.2e-16
+om-E       : [ 2.21925989e-06  4.56600112e-06  6.74033869e-07  8.18952674e-07
+ -1.76983246e-07  1.21074595e-09]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0002 1.001  0.9954 1.0003 1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [1.4e-12 3.9e-12 7.3e-12 1.5e-11 8.9e-14 1.2e-14];  linear flow: [1.2e-05 4.6e-04 3.2e-03 5.2e-03 3.5e-04 8.5e-06]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [4.2e-12 1.3e-11 2.5e-11 5.5e-11 4.6e-13 4.4e-13];  linear flow: [5.0e-05 7.3e-04 3.2e-03 4.9e-03 2.3e-04 3.5e-06]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [4.9e-12 1.7e-11 1.1e-10 1.7e-10 1.8e-12 5.8e-12];  linear flow: [9.0e-04 1.6e-03 3.3e-03 4.5e-03 6.8e-04 1.1e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [7.2e-12 2.0e-10 1.0e-09 1.1e-09 1.4e-11 4.5e-11];  linear flow: [6.7e-03 1.3e-02 3.3e-03 2.6e-03 4.7e-04 7.0e-06]
+FULL TORUS OK 1.1e-09
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-7.1e-10 -1.3e-06 -5.7e-07 -7.7e-07 -9.4e-08 -3.3e-11]
+  h_n: [2.1e-07 1.0e-06 2.9e-04 3.4e-04 4.1e-04 9.0e-06]
+  g_n: [1.267e-05 4.480e-04 3.449e-03 4.793e-03 1.266e-04 7.886e-07]
+(13.5): p-th divided difference of omega_n in tau_n0 (points [1.         1.33333333 1.66666667 2.        ]), divided by rho_n0^p; rows n, columns n0:
+ [[ 0.9983   0.00169 -0.       0.       0.       0.     ]
+ [ 0.00169  0.99202  0.001    0.0006  -0.      -0.     ]
+ [ 0.00001  0.00315  0.12974  0.49809  0.00076  0.     ]
+ [ 0.00001  0.00312  0.49785  0.12984  0.00097  0.     ]
+ [-0.       0.       0.00017  0.00027  0.99773  0.00054]
+ [ 0.       0.      -0.      -0.       0.00054  0.99946]]
+lam(p+1-p delta)T_{n n0}:
+ [[0.9983  0.00169 0.      0.      0.      0.     ]
+ [0.00169 0.99205 0.001   0.0006  0.      0.     ]
+ [0.00001 0.00338 0.12971 0.49816 0.00079 0.     ]
+ [0.00001 0.00286 0.49778 0.1299  0.00094 0.     ]
+ [0.      0.      0.00017 0.00028 0.99773 0.00054]
+ [0.      0.      0.      0.      0.00054 0.99946]]
+max over n of the difference, for each n0: [5.5e-08 2.6e-04 6.4e-05 7.5e-05 3.7e-05 1.1e-06]
+the same, with T from the exact eigenfunctions of H (|psi-exact| = 1.6e-03, residual linear coupling 5.8e-04): [2.5e-09 5.8e-08 4.9e-06 2.7e-05 9.5e-07 1.1e-06]
+for comparison: max_n |omega_n(tau_n0=2)-omega_n(tau_n0=1)|/rho_n0^p: [ 7.02  6.97 13.79 18.73  7.01  7.  ]
+
+===== RUN B1 =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 1.34e-01
+  |K|_{s,R,1} = 6.19e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 2.0e-01; terms 100, 0
+  chi_6: 90 monomials, smallest divisor 3.84e-02, |chi| = 2.07e-03; K has 10 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=5.70e-03 |P^low|=3.229e-04 |P^high|=4.01e-05 |F|=0.00e+00 (0 terms, |k|<=0), smallest divisor 9, frequency change 3.2e-04; after: |P_+^low|=0.00e+00, 16 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 3.3e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 5.49e-07, |Err_D| = 0.00e+00 at radius 3.3e-02; largest coefficients 1.69e-04, 0.00e+00
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 3.3e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 8.67e-19 (largest 4.70e-03), l = 0: 0.00e+00 (largest 3.32e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 3 modes opened, 1 normal modes kept, old angles 2; amplitudes about 2.19e-02
+  mu = 0.172156 0.132054;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 4.03e-05 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 1.43e-02 at R = 3.3e-02; terms 418, 2405
+  chi_4: 10 monomials, smallest divisor 4.01e-02, |chi| = 7.95e-06; K has 593 terms
+  chi_6: 356 monomials, smallest divisor 4.01e-02, |chi| = 5.16e-05; K has 239 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 1.92e-07 (largest 1.38e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.57e-07
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 9.16e-05, others 0.0e+00
+  stage 2, KAM step 0: r=9.29e-04 |P^low|=2.330e+01 |P^high|=1.05e-03 |F|=4.64e+01 (2342 terms, |k|<=10), smallest divisor 0.0056, frequency change 5.6e-07; after: |P_+^low|=1.96e-03, 29490 terms
+  stage 2, KAM step 1: r=2.39e-03 |P^low|=1.963e-03 |P^high|=1.08e-03 |F|=1.04e-02 (9676 terms, |k|<=18), smallest divisor 0.00016, frequency change 1.3e-06; after: |P_+^low|=9.90e-05, 26645 terms
+  stage 2, KAM step 2: r=3.68e-04 |P^low|=9.905e-05 |P^high|=1.08e-03 |F|=1.03e-04 (7284 terms, |k|<=18), smallest divisor 0.00016, frequency change 7.7e-10; after: |P_+^low|=3.56e-08, 20795 terms
+  stage 2, KAM step 3: r=2.32e-05 |P^low|=3.560e-08 |P^high|=1.08e-03 |F|=4.99e-08 (1706 terms, |k|<=18), smallest divisor 0.0056, frequency change 6.9e-15; after: |P_+^low|=0.00e+00, 18915 terms
+  (E_2)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.11e-06 at radius 6.2e-03; largest coefficients 0.00e+00, 1.11e-04
+  (E_2)(c1): degree 4, |l| <= 1: |Z_D| = 4.31e-11, |Err_D| = 1.28e-11 at radius 6.2e-03; largest coefficients 3.53e-07, 1.59e-08
+  (E_2)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.32e-12 at radius 6.2e-03; largest coefficients 0.00e+00, 8.83e-08
+  (E_2)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 4.88e-07 (largest 4.05e-04), l = 0: 0.00e+00 (largest 3.33e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 3: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 5; amplitudes about 4.14e-03
+  mu = 0.928856 0.888766;  eta^2 = (0.535 0.465 ) (0.465 0.535 )
+  |K|_{s,R,1} = 1.08e-03 (degree 3 part 4.4e-06), |P^sm|_{s,R,1} = 5.08e-03 at R = 6.2e-03; terms 21564, 12500
+  chi_3: 2734 monomials, smallest divisor 5.44e-02, |chi| = 5.79e-06; K has 19590 terms
+  chi_4: 282 monomials, smallest divisor 4.01e-02, |chi| = 5.92e-10; K has 19330 terms
+  chi_5: 72 monomials, smallest divisor 6.36e-01, |chi| = 2.35e-12; K has 19258 terms
+  chi_6: 250 monomials, smallest divisor 4.01e-02, |chi| = 6.37e-08; K has 19008 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 1.40e-07 (largest 1.16e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 6.66e-16
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 1.89e-07, others 0.0e+00
+  stage 3, KAM step 0: r=1.54e-04 |P^low|=1.421e+01 |P^high|=1.78e-05 |F|=8.94e+00 (9594 terms, |k|<=12), smallest divisor 1.1e-05, frequency change 4.8e-10; after: |P_+^low|=3.60e-04, 58397 terms
+  stage 3, KAM step 1: r=3.41e-04 |P^low|=3.605e-04 |P^high|=1.79e-05 |F|=3.16e-03 (35330 terms, |k|<=12), smallest divisor 1.1e-05, frequency change 1.5e-07; after: |P_+^low|=1.73e-05, 25633 terms
+  stage 3, KAM step 2: r=3.16e-05 |P^low|=1.732e-05 |P^high|=1.79e-05 |F|=6.76e-06 (13372 terms, |k|<=12), smallest divisor 1.1e-05, frequency change 5.8e-13; after: |P_+^low|=3.46e-10, 10223 terms
+  stage 3, KAM step 3: r=1.58e-06 |P^low|=3.458e-10 |P^high|=1.79e-05 |F|=1.75e-10 (230 terms, |k|<=10), smallest divisor 0.013, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 9873 terms
+OMEGA 0.62058235040636756 -0.35088350042754496 0.17215744904174232 0.13205534336460673 -0.81064887750269121 0.92885653126240586 0.88876590851865955 -0.12110209580969464 0.44071228684571989
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 0 0 0 -0.0012508195824321047 0.029157065544314447 0.7357065527497173 0.67652477638484598 0.014080437101919219 -0.00037074087609818612 0 0 0 0.001149546229411709 -0.026796346353968339 -0.67613963320152193 0.73612562648804669 0.015320903157846259 -0.00040340260875716498 0 0 0 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0 0 0 0.00022386791254630939 0.0085095842363782769 0.73169934196060715 0.68144480226465343 0.013276616379577052 0.00056811767538116282 0 0 0 -0.00020851775573264332 -0.0079260997567948688 -0.68152824101183596 0.73160976082114215 0.014253982276621812 0.00060993999106394694 0 0 0 0 0 0 -0.019437304837723029 0.99917654973782211 -0.035614795165307397 0 0 0 0 0 0 -0.0015266035385491465 0.035591823510304606 0.9993652443330453
+ 
+CASE B: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [3, 3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91   0.907 -0.12   0.44 ], truncation (Dmax,DEGn,DEGk) per stage [[6, 8, 6], [6, 8, 6], [6, 8, 6]]
+actions rho = [1.300e-02 1.800e-02 4.800e-04 3.450e-04 4.350e-04 9.450e-06 1.710e-05
+ 1.125e-05 1.530e-05]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.    0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.    0.    0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.535 0.464 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.464 0.535 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.998 0.001]
+ [0.    0.    0.    0.    0.    0.    0.    0.001 0.999]]
+orthonormal basis: |psi psi^T-1| = 2.2e-16
+om-E       : [ 1.69790764e-04  3.21686803e-04  1.85926712e-06  2.04771067e-06
+ -2.18251990e-08  9.31222560e-08  8.80200377e-08 -1.46409111e-07
+ -1.75371118e-09]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0001 1.002  0.9917 1.0002 0.9998 1.0001 1.     0.9999]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [2.8e-09 1.1e-08 3.8e-08 4.9e-08 8.7e-11 6.6e-12 4.0e-12 3.6e-14 8.6e-16];  linear flow: [1.7e-04 2.6e-04 6.0e-03 9.3e-03 3.4e-04 5.2e-04 7.3e-04 5.2e-04 8.1e-05]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [1.0e-08 2.9e-08 1.2e-07 2.2e-07 3.2e-10 7.3e-12 9.3e-12 2.8e-12 2.7e-14];  linear flow: [5.1e-03 1.0e-02 5.9e-03 9.0e-03 3.2e-04 6.9e-04 4.4e-04 3.4e-04 5.8e-05]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [3.6e-08 3.8e-07 5.7e-07 1.5e-06 1.1e-09 2.4e-10 9.2e-11 2.8e-11 3.9e-13];  linear flow: [6.8e-02 1.3e-01 6.0e-03 8.0e-03 7.2e-04 4.6e-04 7.0e-04 1.7e-04 3.4e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [2.8e-07 2.7e-06 4.8e-06 1.1e-05 7.4e-09 2.0e-09 7.5e-10 1.8e-10 3.5e-12];  linear flow: [5.0e-01 9.3e-01 1.0e-02 9.8e-03 2.2e-04 9.7e-04 4.4e-04 6.3e-04 6.5e-05]
+LARGE ERROR 1.1e-05
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-8.3e-10 -1.3e-06 -5.2e-07 -8.4e-07 -1.0e-07 -4.2e-08 -4.1e-08 -7.1e-08
+ -2.1e-09]
+  h_n: [1.3e-05 3.3e-05 2.9e-04 3.5e-04 4.1e-04 3.3e-04 2.4e-04 5.6e-04 8.3e-05]
+  g_n: [6.915e-06 2.454e-04 6.194e-03 8.883e-03 2.292e-04 6.536e-04 4.900e-04
+ 4.025e-05 1.547e-06]
+
+===== RUN B1b =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 1.34e-01
+  |K|_{s,R,1} = 6.19e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 2.0e-01; terms 100, 0
+  chi_6: 90 monomials, smallest divisor 3.84e-02, |chi| = 2.07e-03; K has 419 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=5.70e-03 |P^low|=3.229e-04 |P^high|=4.02e-05 |F|=2.56e-06 (62 terms, |k|<=9), smallest divisor 0.038, frequency change 3.2e-04; after: |P_+^low|=3.31e-08, 437 terms
+  stage 1, KAM step 1: r=5.11e-04 |P^low|=3.306e-08 |P^high|=4.02e-05 |F|=3.43e-08 (40 terms, |k|<=7), smallest divisor 0.038, frequency change 1.2e-15; after: |P_+^low|=0.00e+00, 392 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.04e-08 at radius 3.3e-02; largest coefficients 0.00e+00, 2.73e-07
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 5.50e-07, |Err_D| = 1.60e-09 at radius 3.3e-02; largest coefficients 1.69e-04, 7.25e-08
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 4.42e-09 at radius 3.3e-02; largest coefficients 0.00e+00, 6.69e-06
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 1.80e-05 (largest 4.70e-03), l = 0: 5.99e-06 (largest 3.32e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 3 modes opened, 1 normal modes kept, old angles 2; amplitudes about 2.19e-02
+  mu = 0.172156 0.132054;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 4.04e-05 (degree 3 part 4.3e-08), |P^sm|_{s,R,1} = 1.43e-02 at R = 3.3e-02; terms 2042, 2991
+  chi_3: 184 monomials, smallest divisor 3.74e-01, |chi| = 7.97e-08; K has 1890 terms
+  chi_4: 296 monomials, smallest divisor 5.59e-03, |chi| = 7.98e-06; K has 1893 terms
+  chi_5: 422 monomials, smallest divisor 3.34e-01, |chi| = 1.32e-08; K has 1485 terms
+  chi_6: 792 monomials, smallest divisor 5.59e-03, |chi| = 5.16e-05; K has 1064 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 5.48e-06 (largest 1.38e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 7.22e-06
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 9.18e-05, others 0.0e+00
+  stage 2, KAM step 0: r=9.29e-04 |P^low|=2.330e+01 |P^high|=1.05e-03 |F|=4.64e+01 (2682 terms, |k|<=10), smallest divisor 0.0056, frequency change 5.6e-07; after: |P_+^low|=1.96e-03, 29832 terms
+  stage 2, KAM step 1: r=2.39e-03 |P^low|=1.964e-03 |P^high|=1.08e-03 |F|=1.04e-02 (9764 terms, |k|<=18), smallest divisor 0.00016, frequency change 1.3e-06; after: |P_+^low|=9.90e-05, 26845 terms
+  stage 2, KAM step 2: r=3.68e-04 |P^low|=9.905e-05 |P^high|=1.08e-03 |F|=1.03e-04 (7288 terms, |k|<=18), smallest divisor 0.00016, frequency change 7.7e-10; after: |P_+^low|=3.56e-08, 20999 terms
+  stage 2, KAM step 3: r=2.32e-05 |P^low|=3.564e-08 |P^high|=1.08e-03 |F|=5.00e-08 (1706 terms, |k|<=18), smallest divisor 0.0056, frequency change 6.9e-15; after: |P_+^low|=0.00e+00, 19119 terms
+  (E_2)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.11e-06 at radius 6.2e-03; largest coefficients 0.00e+00, 1.11e-04
+  (E_2)(c1): degree 4, |l| <= 1: |Z_D| = 4.31e-11, |Err_D| = 1.28e-11 at radius 6.2e-03; largest coefficients 3.53e-07, 1.59e-08
+  (E_2)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.32e-12 at radius 6.2e-03; largest coefficients 0.00e+00, 8.83e-08
+  (E_2)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 4.88e-07 (largest 4.05e-04), l = 0: 0.00e+00 (largest 3.33e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 3: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 5; amplitudes about 4.14e-03
+  mu = 0.928856 0.888766;  eta^2 = (0.535 0.465 ) (0.465 0.535 )
+  |K|_{s,R,1} = 1.08e-03 (degree 3 part 4.4e-06), |P^sm|_{s,R,1} = 5.08e-03 at R = 6.2e-03; terms 21768, 12514
+  chi_3: 2738 monomials, smallest divisor 5.44e-02, |chi| = 5.79e-06; K has 19790 terms
+  chi_4: 282 monomials, smallest divisor 4.01e-02, |chi| = 5.92e-10; K has 19530 terms
+  chi_5: 72 monomials, smallest divisor 6.36e-01, |chi| = 2.35e-12; K has 19458 terms
+  chi_6: 250 monomials, smallest divisor 4.01e-02, |chi| = 6.37e-08; K has 19208 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 1.40e-07 (largest 1.16e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 6.66e-16
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 1.89e-07, others 0.0e+00
+  stage 3, KAM step 0: r=1.54e-04 |P^low|=1.421e+01 |P^high|=1.78e-05 |F|=8.94e+00 (9636 terms, |k|<=12), smallest divisor 1.1e-05, frequency change 4.8e-10; after: |P_+^low|=3.60e-04, 58419 terms
+  stage 3, KAM step 1: r=3.41e-04 |P^low|=3.605e-04 |P^high|=1.79e-05 |F|=3.16e-03 (35340 terms, |k|<=12), smallest divisor 1.1e-05, frequency change 1.5e-07; after: |P_+^low|=1.73e-05, 25645 terms
+  stage 3, KAM step 2: r=3.16e-05 |P^low|=1.732e-05 |P^high|=1.79e-05 |F|=6.76e-06 (13372 terms, |k|<=12), smallest divisor 1.1e-05, frequency change 5.8e-13; after: |P_+^low|=3.46e-10, 10235 terms
+  stage 3, KAM step 3: r=1.58e-06 |P^low|=3.458e-10 |P^high|=1.79e-05 |F|=1.75e-10 (230 terms, |k|<=10), smallest divisor 0.013, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 9885 terms
+OMEGA 0.62058235031476328 -0.3508835013098397 0.17215744989323967 0.13205534427003252 -0.81064887750269088 0.92885653126240586 0.88876590851865955 -0.12110209580969464 0.44071228684571989
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 0 0 0 -0.0012508196056261046 0.029157066084975137 0.73570656639195486 0.67652476153229135 0.014080436792794604 -0.00037074086795886986 0 0 0 0.0011495462041743508 -0.026796345765676216 -0.67613961835742287 0.73612564013805504 0.015320903441942408 -0.00040340261623747649 0 0 0 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0 0 0 0.00022386791254630939 0.0085095842363782769 0.73169934196060715 0.68144480226465343 0.013276616379577052 0.00056811767538116282 0 0 0 -0.00020851775573264332 -0.0079260997567948688 -0.68152824101183596 0.73160976082114215 0.014253982276621812 0.00060993999106394694 0 0 0 0 0 0 -0.019437304837723029 0.99917654973782211 -0.035614795165307397 0 0 0 0 0 0 -0.0015266035385491465 0.035591823510304606 0.9993652443330453
+ 
+CASE B: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [3, 3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91   0.907 -0.12   0.44 ], truncation (Dmax,DEGn,DEGk) per stage [[6, 10, 6], [6, 10, 6], [6, 8, 6]]
+actions rho = [1.300e-02 1.800e-02 4.800e-04 3.450e-04 4.350e-04 9.450e-06 1.710e-05
+ 1.125e-05 1.530e-05]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.    0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.    0.    0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.535 0.464 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.464 0.535 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.998 0.001]
+ [0.    0.    0.    0.    0.    0.    0.    0.001 0.999]]
+orthonormal basis: |psi psi^T-1| = 2.2e-16
+om-E       : [ 1.69790673e-04  3.21685921e-04  1.86011865e-06  2.04861607e-06
+ -2.18251986e-08  9.31222560e-08  8.80200377e-08 -1.46409111e-07
+ -1.75371118e-09]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0001 1.002  0.9917 1.0002 0.9998 1.0001 1.     0.9999]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [4.4e-13 3.2e-11 2.8e-12 7.8e-09 8.3e-11 6.3e-12 3.8e-12 3.6e-14 2.4e-16];  linear flow: [1.7e-04 2.6e-04 6.0e-03 9.3e-03 3.4e-04 5.2e-04 7.3e-04 5.2e-04 8.1e-05]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [5.7e-12 4.8e-10 2.4e-08 8.9e-08 2.2e-10 1.3e-11 8.4e-12 2.8e-12 2.9e-14];  linear flow: [5.1e-03 1.0e-02 5.9e-03 9.0e-03 3.2e-04 6.9e-04 4.4e-04 3.4e-04 5.8e-05]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [3.7e-11 6.2e-09 3.2e-07 1.1e-06 1.1e-09 2.2e-10 7.9e-11 2.7e-11 2.8e-13];  linear flow: [6.8e-02 1.3e-01 6.0e-03 8.0e-03 7.2e-04 4.6e-04 7.0e-04 1.7e-04 3.4e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [2.3e-10 4.7e-08 2.4e-06 8.1e-06 6.8e-09 1.8e-09 6.3e-10 1.8e-10 2.1e-12];  linear flow: [5.0e-01 9.3e-01 1.0e-02 9.8e-03 2.2e-04 9.7e-04 4.4e-04 6.3e-04 6.5e-05]
+FULL TORUS OK 8.1e-06
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-8.3e-10 -1.3e-06 -5.2e-07 -8.4e-07 -1.0e-07 -4.2e-08 -4.1e-08 -7.1e-08
+ -2.1e-09]
+  h_n: [1.3e-05 3.3e-05 2.9e-04 3.5e-04 4.1e-04 3.3e-04 2.4e-04 5.6e-04 8.3e-05]
+  g_n: [6.915e-06 2.454e-04 6.194e-03 8.883e-03 2.292e-04 6.536e-04 4.900e-04
+ 4.025e-05 1.547e-06]
+
+===== RUN B1c =====
+STAGE 1: ring of 3 sites, block of 0 shell modes, 2 modes opened, 1 normal modes kept, old angles 0; amplitudes about 1.34e-01
+  |K|_{s,R,1} = 6.19e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 2.0e-01; terms 100, 0
+  chi_6: 90 monomials, smallest divisor 3.84e-02, |chi| = 2.07e-03; K has 399 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=5.70e-03 |P^low|=3.229e-04 |P^high|=4.02e-05 |F|=2.56e-06 (52 terms, |k|<=8), smallest divisor 0.038, frequency change 3.2e-04; after: |P_+^low|=3.31e-08, 365 terms
+  stage 1, KAM step 1: r=5.11e-04 |P^low|=3.306e-08 |P^high|=4.02e-05 |F|=3.43e-08 (30 terms, |k|<=6), smallest divisor 0.038, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 330 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.04e-08 at radius 3.3e-02; largest coefficients 0.00e+00, 2.73e-07
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 5.50e-07, |Err_D| = 1.60e-09 at radius 3.3e-02; largest coefficients 1.69e-04, 7.25e-08
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 4.42e-09 at radius 3.3e-02; largest coefficients 0.00e+00, 6.69e-06
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 1.80e-05 (largest 4.70e-03), l = 0: 5.99e-06 (largest 3.32e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 3 sites, block of 2 shell modes, 3 modes opened, 1 normal modes kept, old angles 2; amplitudes about 2.19e-02
+  mu = 0.172156 0.132054;  eta^2 = (0.542 0.458 ) (0.458 0.542 )
+  |K|_{s,R,1} = 4.04e-05 (degree 3 part 4.3e-08), |P^sm|_{s,R,1} = 1.43e-02 at R = 3.3e-02; terms 1658, 2130
+  chi_3: 160 monomials, smallest divisor 3.74e-01, |chi| = 7.97e-08; K has 1516 terms
+  chi_4: 266 monomials, smallest divisor 5.59e-03, |chi| = 7.98e-06; K has 1377 terms
+  chi_5: 316 monomials, smallest divisor 3.68e-01, |chi| = 1.32e-08; K has 1061 terms
+  chi_6: 622 monomials, smallest divisor 5.59e-03, |chi| = 5.16e-05; K has 595 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 5.48e-06 (largest 1.38e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 7.22e-06
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 9.18e-05, others 0.0e+00
+  stage 2, KAM step 0: r=9.29e-04 |P^low|=2.330e+01 |P^high|=1.05e-03 |F|=4.64e+01 (1982 terms, |k|<=10), smallest divisor 0.0056, frequency change 5.6e-07; after: |P_+^low|=1.96e-03, 22384 terms
+  stage 2, KAM step 1: r=2.39e-03 |P^low|=1.965e-03 |P^high|=1.09e-03 |F|=1.04e-02 (6888 terms, |k|<=16), smallest divisor 0.0056, frequency change 1.3e-06; after: |P_+^low|=9.91e-05, 19169 terms
+  stage 2, KAM step 2: r=3.68e-04 |P^low|=9.910e-05 |P^high|=1.09e-03 |F|=1.03e-04 (4634 terms, |k|<=18), smallest divisor 0.0056, frequency change 7.7e-10; after: |P_+^low|=3.48e-08, 14940 terms
+  stage 2, KAM step 3: r=2.32e-05 |P^low|=3.476e-08 |P^high|=1.09e-03 |F|=4.81e-08 (650 terms, |k|<=16), smallest divisor 0.017, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 14222 terms
+  (E_2)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.11e-06 at radius 6.2e-03; largest coefficients 0.00e+00, 1.11e-04
+  (E_2)(c1): degree 4, |l| <= 1: |Z_D| = 4.31e-11, |Err_D| = 1.26e-11 at radius 6.2e-03; largest coefficients 3.53e-07, 1.59e-08
+  (E_2)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.21e-12 at radius 6.2e-03; largest coefficients 0.00e+00, 8.83e-08
+  (E_2)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 4.88e-07 (largest 4.05e-04), l = 0: 0.00e+00 (largest 3.33e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 3: ring of 3 sites, block of 2 shell modes, 4 modes opened, 0 normal modes kept, old angles 5; amplitudes about 4.14e-03
+  mu = 0.928856 0.888766;  eta^2 = (0.535 0.465 ) (0.465 0.535 )
+  |K|_{s,R,1} = 1.09e-03 (degree 3 part 4.4e-06), |P^sm|_{s,R,1} = 5.08e-03 at R = 6.2e-03; terms 15727, 6136
+  chi_3: 1510 monomials, smallest divisor 1.06e-01, |chi| = 5.77e-06; K has 14183 terms
+  chi_4: 50 monomials, smallest divisor 4.01e-02, |chi| = 5.91e-10; K has 14133 terms
+  chi_5: 44 monomials, smallest divisor 6.77e-01, |chi| = 1.88e-12; K has 14089 terms
+  chi_6: 196 monomials, smallest divisor 4.01e-02, |chi| = 6.37e-08; K has 13893 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 1.40e-07 (largest 1.16e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 2.00e-06
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 1.89e-07, others 0.0e+00
+  stage 3, KAM step 0: r=1.54e-04 |P^low|=1.421e+01 |P^high|=1.78e-05 |F|=8.94e+00 (4638 terms, |k|<=10), smallest divisor 1.1e-05, frequency change 4.8e-10; after: |P_+^low|=3.60e-04, 30466 terms
+  stage 3, KAM step 1: r=3.41e-04 |P^low|=3.605e-04 |P^high|=1.79e-05 |F|=3.16e-03 (18512 terms, |k|<=12), smallest divisor 1.1e-05, frequency change 1.5e-07; after: |P_+^low|=1.73e-05, 11919 terms
+  stage 3, KAM step 2: r=3.16e-05 |P^low|=1.732e-05 |P^high|=1.79e-05 |F|=6.76e-06 (5706 terms, |k|<=12), smallest divisor 0.0065, frequency change 5.8e-13; after: |P_+^low|=1.76e-10, 4890 terms
+  stage 3, KAM step 3: r=1.58e-06 |P^low|=1.759e-10 |P^high|=1.79e-05 |F|=3.94e-11 (30 terms, |k|<=10), smallest divisor 0.24, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 4834 terms
+OMEGA 0.62058235031477971 -0.3508835013238143 0.17215745068019528 0.13205534695733831 -0.81064887750543035 0.92885653126240519 0.88876590851866155 -0.12110209580969575 0.44071228684571562
+PSI 0.99978692176841366 0.020623586728332401 0.00088245753362410141 0 0 0 0 0 0 -0.020572434340115128 0.99900274725417137 -0.039626833382696396 0 0 0 0 0 0 -0.0012508196056260884 0.029157066084974755 0.7357065663919452 0.67652476153230179 0.014080436792794821 -0.00037074086795887561 0 0 0 0.0011495462041743684 -0.026796345765676629 -0.6761396183574333 0.73612564013804538 0.015320903441942207 -0.00040340261623747118 0 0 0 0 0 0 -0.020813345923191805 0.99971584719670026 -0.011620219243432664 0 0 0 0 0 0 0.00022386791254631511 0.0085095842363784955 0.73169934196062592 0.68144480226463322 0.013276616379576658 0.00056811767538114601 0 0 0 -0.00020851775573263714 -0.0079260997567946346 -0.68152824101181575 0.73160976082116091 0.014253982276622178 0.00060993999106396255 0 0 0 0 0 0 -0.019437304837723029 0.99917654973782211 -0.035614795165307397 0 0 0 0 0 0 -0.0015266035385491465 0.035591823510304606 0.9993652443330453
+ 
+CASE B: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [3, 3, 3], V=[ 0.62  -0.35   0.153  0.15  -0.81   0.91   0.907 -0.12   0.44 ], truncation (Dmax,DEGn,DEGk) per stage [[6, 10, 6], [6, 10, 8], [6, 8, 6]]
+actions rho = [1.300e-02 1.800e-02 4.800e-04 3.450e-04 4.350e-04 9.450e-06 1.710e-05
+ 1.125e-05 1.530e-05]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.002 0.    0.    0.    0.    0.    0.   ]
+ [0.    0.001 0.541 0.458 0.    0.    0.    0.    0.   ]
+ [0.    0.001 0.457 0.542 0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.999 0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.535 0.464 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.464 0.535 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.998 0.001]
+ [0.    0.    0.    0.    0.    0.    0.    0.001 0.999]]
+orthonormal basis: |psi psi^T-1| = 2.2e-16
+om-E       : [ 1.69790673e-04  3.21685907e-04  1.86090560e-06  2.05130337e-06
+ -2.18279381e-08  9.31222554e-08  8.80200398e-08 -1.46409112e-07
+ -1.75371545e-09]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.0001 1.002  0.9917 1.0002 0.9998 1.0001 1.     0.9999]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [1.1e-13 5.2e-12 1.2e-12 1.2e-10 9.5e-13 2.3e-14 4.3e-13 3.7e-14 4.0e-15];  linear flow: [1.7e-04 2.6e-04 6.0e-03 9.3e-03 3.4e-04 5.2e-04 7.3e-04 5.2e-04 8.1e-05]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [3.4e-12 3.1e-11 2.8e-11 4.1e-10 6.4e-12 1.3e-11 5.7e-12 2.4e-12 9.5e-14];  linear flow: [5.1e-03 1.0e-02 5.9e-03 9.0e-03 3.2e-04 6.9e-04 4.4e-04 3.4e-04 5.8e-05]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [4.6e-11 4.3e-10 2.7e-10 3.8e-11 5.5e-12 1.8e-10 6.8e-11 2.3e-11 1.8e-12];  linear flow: [6.8e-02 1.3e-01 6.0e-03 8.0e-03 7.2e-04 4.6e-04 7.0e-04 1.7e-04 3.4e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [3.2e-10 3.3e-09 1.9e-09 5.4e-11 1.0e-11 1.3e-09 5.1e-10 1.8e-10 1.2e-11];  linear flow: [5.0e-01 9.3e-01 1.0e-02 9.8e-03 2.2e-04 9.7e-04 4.4e-04 6.3e-04 6.5e-05]
+FULL TORUS OK 3.3e-09
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-8.3e-10 -1.3e-06 -5.2e-07 -8.4e-07 -1.0e-07 -4.2e-08 -4.1e-08 -7.1e-08
+ -2.1e-09]
+  h_n: [1.3e-05 3.3e-05 2.9e-04 3.5e-04 4.1e-04 3.3e-04 2.4e-04 5.6e-04 8.3e-05]
+  g_n: [6.915e-06 2.454e-04 6.194e-03 8.883e-03 2.292e-04 6.536e-04 4.900e-04
+ 4.025e-05 1.547e-06]
+
+===== RUN G1 =====
+STAGE 1: ring of 5 sites, block of 0 shell modes, 2 modes opened, 3 normal modes kept, old angles 0; amplitudes about 2.32e-01
+  |K|_{s,R,1} = 5.54e-02 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 3.5e-01; terms 1191, 0
+  chi_6: 1156 monomials, smallest divisor 1.03e-02, |chi| = 1.73e-02; K has 11687 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 3.33e-16
+  stage 1, KAM step 0: r=9.87e-03 |P^low|=2.910e-03 |P^high|=1.09e-05 |F|=1.51e-04 (220 terms, |k|<=9), smallest divisor 0.01, frequency change 2.9e-03; after: |P_+^low|=5.39e-06, 1925 terms
+  stage 1, KAM step 1: r=1.71e-03 |P^low|=5.391e-06 |P^high|=1.09e-05 |F|=5.94e-06 (160 terms, |k|<=10), smallest divisor 0.012, frequency change 4.6e-12; after: |P_+^low|=1.21e-11, 1810 terms
+  stage 1, KAM step 2: r=8.56e-05 |P^low|=1.207e-11 |P^high|=1.09e-05 |F|=1.10e-11 (52 terms, |k|<=7), smallest divisor 0.14, frequency change 2.4e-14; after: |P_+^low|=0.00e+00, 1754 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.16e-07 at radius 9.9e-03; largest coefficients 0.00e+00, 1.04e-05
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 1.21e-07, |Err_D| = 2.50e-09 at radius 9.9e-03; largest coefficients 4.16e-04, 1.42e-06
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.38e-09 at radius 9.9e-03; largest coefficients 0.00e+00, 8.46e-05
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 1.17e-04 (largest 3.78e-03), l = 0: 3.91e-05 (largest 3.33e-01); monomials k = 0, alpha != beta: 1.2e-06
+STAGE 2: ring of 5 sites, block of 6 shell modes, 8 modes opened, 0 normal modes kept, old angles 2; amplitudes about 1.31e-05
+  mu = 0.211130 -0.770735 0.472042 0.431986 -0.121082 0.930649;  eta^2 = (1.000 0.000 0.000 0.000 0.000 0.000 ) (0.000 1.000 0.000 0.000 0.000 0.000 ) (0.000 0.000 0.533 0.467 0.000 0.000 ) (0.000 0.000 0.467 0.533 0.000 0.000 ) (0.000 0.000 0.000 0.000 1.000 0.000 ) (0.000 0.000 0.000 0.000 0.000 1.000 )
+  |K|_{s,R,1} = 6.52e-10 (degree 3 part 6.3e-10), |P^sm|_{s,R,1} = 3.88e-02 at R = 2.0e-05; terms 215, 450
+  chi_3: 180 monomials, smallest divisor 1.50e-01, |chi| = 1.09e-09; K has 35 terms
+  chi_4: 14 monomials, smallest divisor 1.37e-01, |chi| = 2.86e-14; K has 21 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 3.78e-03 (largest 3.78e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 9.98e-01
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 4.16e-04, others 0.0e+00
+  stage 2, KAM step 0: r=4.86e-07 |P^low|=3.382e+02 |P^high|=2.57e-04 |F|=4.53e+02 (1068 terms, |k|<=8), smallest divisor 0.012, frequency change 1.3e-12; after: |P_+^low|=4.24e-01, 27882 terms
+  stage 2, KAM step 1: r=2.79e-06 |P^low|=4.241e-01 |P^high|=3.43e-04 |F|=2.09e-01 (15474 terms, |k|<=38), smallest divisor 0.0014, frequency change 8.1e-08; after: |P_+^low|=8.16e-03, 23104 terms
+  stage 2, KAM step 2: r=2.16e-06 |P^low|=8.163e-03 |P^high|=3.56e-04 |F|=2.29e-03 (14822 terms, |k|<=48), smallest divisor 0.0014, frequency change 1.5e-08; after: |P_+^low|=3.43e-05, 13324 terms
+  stage 2, KAM step 3: r=5.10e-07 |P^low|=3.430e-05 |P^high|=3.56e-04 |F|=6.86e-06 (5910 terms, |k|<=48), smallest divisor 0.0014, frequency change 9.2e-13; after: |P_+^low|=7.34e-09, 7156 terms
+  stage 2, KAM step 4: r=2.55e-08 |P^low|=7.338e-09 |P^high|=3.56e-04 |F|=7.54e-10 (632 terms, |k|<=48), smallest divisor 0.17, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 6228 terms
+OMEGA 0.62194071689758434 -0.34821505728355512 0.21112978408519031 -0.77073520086611469 0.47204227627331985 0.43198582789185191 -0.12108151258226532 0.93064944043533449 -0.56092320042042432 0.050654548540321594
+PSI 0.99978675277163365 0.020626125199432598 0.0010058471842093564 1.4493231938543673e-05 1.7314384974880071e-06 0 0 0 0 0 -0.020577289524322757 0.99915451219682361 -0.035552207367854229 -0.0016954897620589621 4.2169882561032383e-05 0 0 0 0 0 -0.001738944214103539 0.035551094910754505 0.99915803049384944 0.02033322137715857 -0.0016929174335260251 0.00014103168907677116 8.5039322191667843e-06 -2.3641404053873156e-07 -6.6497770167608432e-09 1.6674302787965442e-10 -1.395901745545169e-05 0.0009706650841942552 -0.020405678539794289 0.99965770488737871 -0.016342188667168422 0.00026787831986731594 -8.2360660555131919e-06 9.6711112971719407e-08 9.4775708444759624e-09 -2.1112171493044838e-09 -2.7755101001060017e-06 2.1122579081798306e-05 0.00089976732506840513 0.011766758946974218 0.72984080836832788 0.68312600459686823 0.023042965401770293 -0.0010054864158125499 -1.9337994449843786e-05 -1.079699855797735e-06 2.9405959930778343e-06 -2.7014017646593208e-05 -0.0010284062223976265 -0.011388601710064145 -0.68341859192186394 0.7294591222029313 0.026391980559488212 -0.0010590284536191649 -2.1534969431539188e-05 -9.5857962259779944e-07 1.022815444323096e-09 -6.8150551543120462e-08 -2.2584691443004116e-06 3.7509462387120132e-05 0.0012192901861595657 -0.035036107245597733 0.99920436584383587 -0.018996497153656044 -0.00086101755503104277 0.0001006564998130455 -6.6911986047047216e-11 -3.5396106699835087e-10 1.0880768900188515e-08 3.9124680110362352e-07 3.3257745640263072e-05 0.00079388593432133344 0.019045783759417175 0.99972821653963506 0.01341741265412017 0.00030471631232651341 0 0 0 0 0 -1.2048592631426069e-05 0.00060901009117612535 -0.013414285331852391 0.99937445082469123 -0.03271686032342646 0 0 0 0 0 4.3296441003740128e-06 -8.6451183896175512e-05 -0.00074199403202936456 0.032709905037657902 0.99946460871044884
+ 
+CASE G: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [5, 5], V=[ 0.62  -0.35   0.21  -0.77   0.453  0.45  -0.12   0.93  -0.56   0.05 ], truncation (Dmax,DEGn,DEGk) per stage [[8, 10, 8], [6, 8, 6]]
+actions rho = [3.900e-02 5.400e-02 1.440e-10 1.035e-10 1.305e-10 9.450e-11 1.710e-10
+ 1.125e-10 1.530e-10 1.395e-10]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.001 0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.001 0.998 0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    0.999 0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.533 0.467 0.001 0.    0.    0.   ]
+ [0.    0.    0.    0.    0.467 0.532 0.001 0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.001 0.998 0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.999 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.    0.999 0.001]
+ [0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.999]]
+orthonormal basis: |psi psi^T-1| = 1.1e-15
+om-E       : [ 1.52810641e-03  2.90848259e-03  1.11559040e-05  8.13608703e-09
+ -3.41760096e-08 -9.58857411e-08 -6.12222772e-12  7.77156117e-16
+ -5.70654635e-14 -1.86448079e-14]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.     3.292  0.8617 1.0155 0.9908 0.9993 1.     1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [6.4e-11 5.4e-10 1.6e-06 9.0e-08 3.7e-08 1.1e-07 5.8e-12 7.8e-15 1.5e-13
+ 3.5e-14];  linear flow: [1.6e-03 2.8e-03 3.5e+00 1.5e-01 1.3e-02 1.4e-02 2.3e-03 1.3e-05 7.0e-07
+ 3.9e-07]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [2.2e-09 1.5e-08 2.1e-06 1.5e-07 9.7e-07 3.0e-06 2.0e-10 5.5e-13 3.8e-13
+ 3.6e-13];  linear flow: [4.6e-02 8.7e-02 3.7e+00 1.5e-01 1.8e-02 1.9e-02 2.3e-03 1.0e-05 8.5e-07
+ 2.5e-07]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [3.0e-08 2.0e-07 3.2e-06 9.2e-08 1.4e-05 3.8e-05 2.5e-09 1.2e-11 5.3e-12
+ 5.1e-12];  linear flow: [6.0e-01 1.1e+00 3.7e+00 1.5e-01 1.8e-02 1.9e-02 2.4e-03 9.9e-06 1.0e-06
+ 1.2e-07]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [2.2e-07 1.5e-06 9.0e-06 1.7e-07 1.0e-04 2.9e-04 1.9e-08 8.3e-11 3.6e-11
+ 3.6e-11];  linear flow: [1.5e+00 1.9e+00 3.5e+00 1.5e-01 1.3e-02 1.4e-02 2.3e-03 1.3e-05 1.1e-06
+ 5.4e-08]
+LARGE ERROR 2.9e-04
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-9.9e-09 -2.7e-08 -8.6e-08 -1.1e-10 -7.5e-13  1.2e-12 -9.0e-15 -4.4e-16
+ -2.9e-14 -2.4e-14]
+  h_n: [1.2e-04 2.3e-04 8.9e-06 2.9e-06 2.5e-07 3.5e-07 8.0e-10 7.5e-12 2.6e-07
+ 2.4e-07]
+  g_n: [2.387e-10 2.865e-08 3.576e+00 1.525e-01 1.560e-02 1.618e-02 2.323e-03
+ 1.185e-05 9.008e-07 1.799e-07]
+
+===== RUN G1b =====
+STAGE 1: ring of 5 sites, block of 0 shell modes, 2 modes opened, 3 normal modes kept, old angles 0; amplitudes about 2.32e-01
+  |K|_{s,R,1} = 5.54e-02 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 3.5e-01; terms 1191, 0
+  chi_6: 1156 monomials, smallest divisor 1.03e-02, |chi| = 1.73e-02; K has 11687 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 3.33e-16
+  stage 1, KAM step 0: r=9.87e-03 |P^low|=2.910e-03 |P^high|=1.09e-05 |F|=1.51e-04 (220 terms, |k|<=9), smallest divisor 0.01, frequency change 2.9e-03; after: |P_+^low|=5.39e-06, 1925 terms
+  stage 1, KAM step 1: r=1.71e-03 |P^low|=5.391e-06 |P^high|=1.09e-05 |F|=5.94e-06 (160 terms, |k|<=10), smallest divisor 0.012, frequency change 4.6e-12; after: |P_+^low|=1.21e-11, 1810 terms
+  stage 1, KAM step 2: r=8.56e-05 |P^low|=1.207e-11 |P^high|=1.09e-05 |F|=1.10e-11 (52 terms, |k|<=7), smallest divisor 0.14, frequency change 2.4e-14; after: |P_+^low|=0.00e+00, 1754 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.16e-07 at radius 9.9e-03; largest coefficients 0.00e+00, 1.04e-05
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 1.21e-07, |Err_D| = 2.50e-09 at radius 9.9e-03; largest coefficients 4.16e-04, 1.42e-06
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.38e-09 at radius 9.9e-03; largest coefficients 0.00e+00, 8.46e-05
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 1.17e-04 (largest 3.78e-03), l = 0: 3.91e-05 (largest 3.33e-01); monomials k = 0, alpha != beta: 1.2e-06
+STAGE 2: ring of 5 sites, block of 6 shell modes, 8 modes opened, 0 normal modes kept, old angles 2; amplitudes about 1.31e-05
+  mu = 0.211130 -0.770735 0.472042 0.431986 -0.121082 0.930649;  eta^2 = (1.000 0.000 0.000 0.000 0.000 0.000 ) (0.000 1.000 0.000 0.000 0.000 0.000 ) (0.000 0.000 0.533 0.467 0.000 0.000 ) (0.000 0.000 0.467 0.533 0.000 0.000 ) (0.000 0.000 0.000 0.000 1.000 0.000 ) (0.000 0.000 0.000 0.000 0.000 1.000 )
+  |K|_{s,R,1} = 6.52e-10 (degree 3 part 6.3e-10), |P^sm|_{s,R,1} = 3.88e-02 at R = 2.0e-05; terms 215, 450
+  chi_3: 180 monomials, smallest divisor 1.50e-01, |chi| = 1.09e-09; K has 35 terms
+  chi_4: 14 monomials, smallest divisor 1.37e-01, |chi| = 2.86e-14; K has 21 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 3.78e-03 (largest 3.78e-03), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 9.98e-01
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 4.16e-04, others 0.0e+00
+  stage 2, KAM step 0: r=4.86e-07 |P^low|=3.382e+02 |P^high|=2.57e-04 |F|=4.53e+02 (1068 terms, |k|<=8), smallest divisor 0.012, frequency change 1.3e-12; after: |P_+^low|=4.41e-01, 30804 terms
+  stage 2, KAM step 1: r=2.79e-06 |P^low|=4.410e-01 |P^high|=3.57e-04 |F|=2.14e-01 (16610 terms, |k|<=40), smallest divisor 0.0014, frequency change 1.5e-08; after: |P_+^low|=8.75e-03, 25416 terms
+  stage 2, KAM step 2: r=2.18e-06 |P^low|=8.746e-03 |P^high|=3.55e-04 |F|=2.41e-03 (15748 terms, |k|<=52), smallest divisor 0.0014, frequency change 1.5e-08; after: |P_+^low|=3.98e-05, 14876 terms
+  stage 2, KAM step 3: r=5.26e-07 |P^low|=3.985e-05 |P^high|=3.55e-04 |F|=7.82e-06 (6512 terms, |k|<=50), smallest divisor 0.0014, frequency change 9.2e-13; after: |P_+^low|=9.04e-09, 8080 terms
+  stage 2, KAM step 4: r=2.63e-08 |P^low|=9.039e-09 |P^high|=3.55e-04 |F|=9.05e-10 (734 terms, |k|<=50), smallest divisor 0.17, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 7000 terms
+OMEGA 0.62194071689758434 -0.34821505728355512 0.21112978408519031 -0.77073520086611469 0.47204231047481005 0.43198592388065238 -0.12108151257613897 0.93064944043533449 -0.56092320042042432 0.050654548540321594
+PSI 0.99978675277163365 0.020626125199432598 0.0010058471842093564 1.4493231938543673e-05 1.7314384974880071e-06 0 0 0 0 0 -0.020577289524322757 0.99915451219682361 -0.035552207367854229 -0.0016954897620589621 4.2169882561032383e-05 0 0 0 0 0 -0.001738944214103539 0.035551094910754505 0.99915803049384944 0.02033322137715857 -0.0016929174335260251 0.00014103168907677116 8.5039322191667843e-06 -2.3641404053873156e-07 -6.6497770167608432e-09 1.6674302787965442e-10 -1.395901745545169e-05 0.0009706650841942552 -0.020405678539794289 0.99965770488737871 -0.016342188667168422 0.00026787831986731594 -8.2360660555131919e-06 9.6711112971719407e-08 9.4775708444759624e-09 -2.1112171493044838e-09 -2.7755101001060017e-06 2.1122579081798306e-05 0.00089976732506840513 0.011766758946974218 0.72984080836832788 0.68312600459686823 0.023042965401770293 -0.0010054864158125499 -1.9337994449843786e-05 -1.079699855797735e-06 2.9405959930778343e-06 -2.7014017646593208e-05 -0.0010284062223976265 -0.011388601710064145 -0.68341859192186394 0.7294591222029313 0.026391980559488212 -0.0010590284536191649 -2.1534969431539188e-05 -9.5857962259779944e-07 1.022815444323096e-09 -6.8150551543120462e-08 -2.2584691443004116e-06 3.7509462387120132e-05 0.0012192901861595657 -0.035036107245597733 0.99920436584383587 -0.018996497153656044 -0.00086101755503104277 0.0001006564998130455 -6.6911986047047216e-11 -3.5396106699835087e-10 1.0880768900188515e-08 3.9124680110362352e-07 3.3257745640263072e-05 0.00079388593432133344 0.019045783759417175 0.99972821653963506 0.01341741265412017 0.00030471631232651341 0 0 0 0 0 -1.2048592631426069e-05 0.00060901009117612535 -0.013414285331852391 0.99937445082469123 -0.03271686032342646 0 0 0 0 0 4.3296441003740128e-06 -8.6451183896175512e-05 -0.00074199403202936456 0.032709905037657902 0.99946460871044884
+ 
+CASE G: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [5, 5], V=[ 0.62  -0.35   0.21  -0.77   0.453  0.45  -0.12   0.93  -0.56   0.05 ], truncation (Dmax,DEGn,DEGk) per stage [[8, 10, 8], [6, 10, 8]]
+actions rho = [3.900e-02 5.400e-02 1.440e-10 1.035e-10 1.305e-10 9.450e-11 1.710e-10
+ 1.125e-10 1.530e-10 1.395e-10]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.998 0.001 0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.001 0.998 0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    0.999 0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.533 0.467 0.001 0.    0.    0.   ]
+ [0.    0.    0.    0.    0.467 0.532 0.001 0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.001 0.998 0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.999 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.    0.999 0.001]
+ [0.    0.    0.    0.    0.    0.    0.    0.    0.001 0.999]]
+orthonormal basis: |psi psi^T-1| = 1.1e-15
+om-E       : [ 1.52810641e-03  2.90848259e-03  1.11559040e-05  8.13608703e-09
+  2.54805621e-11  1.03059394e-10  4.12170298e-15  7.77156117e-16
+ -5.70654635e-14 -1.86448079e-14]
+|<psi_n,U(theta)>|/rho_n^(1/2): [1.     1.     3.292  0.8617 1.0155 0.9908 0.9993 1.     1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [6.4e-11 5.4e-10 1.6e-06 9.0e-08 1.2e-09 1.8e-09 5.2e-12 8.5e-15 4.1e-15
+ 2.4e-15];  linear flow: [1.6e-03 2.8e-03 3.5e+00 1.5e-01 1.3e-02 1.4e-02 2.3e-03 1.3e-05 7.0e-07
+ 3.9e-07]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [2.2e-09 1.5e-08 2.1e-06 1.5e-07 4.7e-09 3.4e-09 4.4e-11 5.5e-13 5.3e-15
+ 1.0e-14];  linear flow: [4.6e-02 8.7e-02 3.7e+00 1.5e-01 1.8e-02 1.9e-02 2.3e-03 1.0e-05 8.5e-07
+ 2.5e-07]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [3.0e-08 2.0e-07 3.2e-06 9.2e-08 1.2e-08 5.0e-08 4.6e-10 1.2e-11 2.0e-13
+ 5.4e-15];  linear flow: [6.0e-01 1.1e+00 3.7e+00 1.5e-01 1.8e-02 1.9e-02 2.4e-03 9.9e-06 1.0e-06
+ 1.2e-07]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [2.2e-07 1.5e-06 9.0e-06 1.7e-07 5.8e-08 3.0e-07 3.5e-09 8.3e-11 1.1e-12
+ 2.6e-13];  linear flow: [1.5e+00 1.9e+00 3.5e+00 1.5e-01 1.3e-02 1.4e-02 2.3e-03 1.3e-05 1.1e-06
+ 5.4e-08]
+FULL TORUS OK 9.0e-06
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-9.9e-09 -2.7e-08 -8.6e-08 -1.1e-10 -1.5e-12  4.7e-12 -9.0e-15 -4.4e-16
+ -2.9e-14 -2.4e-14]
+  h_n: [1.2e-04 2.3e-04 8.9e-06 2.9e-06 2.5e-07 2.9e-07 7.9e-10 7.5e-12 2.6e-07
+ 2.4e-07]
+  g_n: [2.387e-10 2.865e-08 3.576e+00 1.525e-01 1.560e-02 1.618e-02 2.323e-03
+ 1.185e-05 9.008e-07 1.799e-07]
+
+===== RUN G2 =====
+STAGE 1: ring of 5 sites, block of 0 shell modes, 2 modes opened, 3 normal modes kept, old angles 0; amplitudes about 2.32e-01
+  |K|_{s,R,1} = 4.68e-02 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 3.5e-01; terms 947, 0
+  chi_6: 916 monomials, smallest divisor 1.00e-02, |chi| = 3.89e-03; K has 5878 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 3.33e-16
+  stage 1, KAM step 0: r=9.87e-03 |P^low|=2.916e-03 |P^high|=1.06e-05 |F|=3.52e-05 (154 terms, |k|<=9), smallest divisor 0.01, frequency change 2.9e-03; after: |P_+^low|=1.18e-06, 919 terms
+  stage 1, KAM step 1: r=1.71e-03 |P^low|=1.175e-06 |P^high|=1.06e-05 |F|=1.38e-06 (102 terms, |k|<=8), smallest divisor 0.011, frequency change 3.0e-13; after: |P_+^low|=8.22e-13, 853 terms
+  stage 1, KAM step 2: r=8.57e-05 |P^low|=8.220e-13 |P^high|=1.06e-05 |F|=8.14e-13 (38 terms, |k|<=6), smallest divisor 0.13, frequency change 1.5e-15; after: |P_+^low|=0.00e+00, 810 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 7.18e-08 at radius 9.9e-03; largest coefficients 0.00e+00, 2.63e-06
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 7.65e-09, |Err_D| = 9.68e-11 at radius 9.9e-03; largest coefficients 2.63e-05, 8.98e-08
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.38e-10 at radius 9.9e-03; largest coefficients 0.00e+00, 2.16e-05
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 7.46e-06 (largest 2.39e-04), l = 0: 2.49e-06 (largest 3.33e-01); monomials k = 0, alpha != beta: 2.0e-08
+STAGE 2: ring of 5 sites, block of 6 shell modes, 8 modes opened, 0 normal modes kept, old angles 2; amplitudes about 4.14e-07
+  mu = 0.210071 -0.770046 0.456749 0.446316 -0.120068 0.930041;  eta^2 = (1.000 0.000 0.000 0.000 0.000 0.000 ) (0.000 1.000 0.000 0.000 0.000 0.000 ) (0.000 0.000 0.643 0.357 0.000 0.000 ) (0.000 0.000 0.357 0.643 0.000 0.000 ) (0.000 0.000 0.000 0.000 1.000 0.000 ) (0.000 0.000 0.000 0.000 0.000 1.000 )
+  |K|_{s,R,1} = 4.53e-12 (degree 3 part 4.5e-12), |P^sm|_{s,R,1} = 4.68e-03 at R = 6.2e-07; terms 43, 180
+  chi_3: 40 monomials, smallest divisor 4.11e-01, |chi| = 8.06e-12; K has 3 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 2.39e-04 (largest 2.39e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.00e+00
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 2.63e-05, others 0.0e+00
+  stage 2, KAM step 0: r=1.54e-08 |P^low|=8.049e+01 |P^high|=6.82e-05 |F|=1.03e+02 (430 terms, |k|<=8), smallest divisor 0.01, frequency change 7.5e-17; after: |P_+^low|=1.36e-02, 3696 terms
+  stage 2, KAM step 1: r=5.73e-08 |P^low|=1.356e-02 |P^high|=7.32e-05 |F|=6.89e-03 (2114 terms, |k|<=24), smallest divisor 0.01, frequency change 2.6e-11; after: |P_+^low|=5.70e-05, 2429 terms
+  stage 2, KAM step 2: r=1.58e-08 |P^low|=5.700e-05 |P^high|=7.33e-05 |F|=1.49e-05 (1200 terms, |k|<=26), smallest divisor 0.06, frequency change 4.8e-12; after: |P_+^low|=6.29e-09, 1408 terms
+  stage 2, KAM step 3: r=8.41e-10 |P^low|=6.286e-09 |P^high|=7.33e-05 |F|=1.10e-09 (246 terms, |k|<=28), smallest divisor 0.27, frequency change 0.0e+00; after: |P_+^low|=2.56e-16, 1124 terms
+OMEGA 0.6215472204811765 -0.34715487932124151 0.21007084115276037 -0.7700459516370538 0.45674872744958195 0.44631557139773609 -0.12006766450084391 0.93004058817083424 -0.5600577582392221 0.05004097894539615
+PSI 0.9999867121722037 0.0051547577422532669 6.2861705396163159e-05 2.2614140047607157e-07 6.7696558106789098e-09 0 0 0 0 0 -0.0051539912475105348 0.99994687415837591 -0.0089260260422157622 -0.0001062721520709644 6.6166149047808817e-07 0 0 0 0 0 -0.00010887239836049655 0.0089260094448137019 0.99994714089752634 0.0051008701852442752 -0.0001050315153466197 2.1881119669159266e-06 3.3142609472399942e-08 -2.3016884710026732e-10 -1.623012933228649e-12 1.0507018601071364e-14 -2.1846069095731103e-07 6.0734079869087084e-05 -0.00510200240369286 0.99997862614891719 -0.0040881349524639664 1.6754548555836334e-05 -1.2887494709223608e-07 3.7899862946228404e-10 9.3440039939675879e-12 -5.2197730564963068e-13 -1.243145691127048e-08 4.0789832392434567e-07 6.6222241441061023e-05 0.0032676395113318555 0.80164830017868816 0.59776455881231894 0.0051817176810481291 -5.4743103656134072e-05 -2.6848029279556466e-07 -3.4841562109515935e-09 9.5717873429699232e-09 -3.2980116093013956e-07 -5.20043261924288e-05 -0.0024575610946365382 -0.59778196115739624 0.80162372525003844 0.0070768897535338797 -7.3152304119544943e-05 -3.6404830852416557e-07 -4.4522165903929047e-09 2.5800988713320292e-13 -6.7654601085742034e-11 -8.9149486469710583e-09 5.8862866990045678e-07 7.652267680766194e-05 -0.0087711229645779237 0.99995019401652285 -0.0047611031847182685 -5.4093691555094838e-05 1.5903579655018428e-06 -4.0861313629153378e-15 -8.6735434036781006e-14 1.0620264713715209e-11 1.5292032096259866e-09 5.1993088106219158e-07 4.960409745882883e-05 0.0047618760930831072 0.99998303061802507 0.0033556203223663156 1.9065145218649996e-05 0 0 0 0 0 -1.8874479096812488e-07 3.8128628088919055e-05 -0.0033555709755183467 0.99996078445060499 -0.0081956238646709416 0 0 0 0 0 1.7108916797020116e-08 -1.3685731226881675e-06 -4.6559811624847719e-05 0.0081955138247002436 0.99996641512775808
+ 
+CASE G: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.005, rings [5, 5], V=[ 0.62  -0.35   0.21  -0.77   0.453  0.45  -0.12   0.93  -0.56   0.05 ], truncation (Dmax,DEGn,DEGk) per stage [[8, 10, 8], [6, 8, 6]]
+actions rho = [3.900e-02 5.400e-02 1.440e-13 1.035e-13 1.305e-13 9.450e-14 1.710e-13
+ 1.125e-13 1.530e-13 1.395e-13]
+psi_n^2 (rows = modes in the order of opening):
+[[1.    0.    0.    0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    1.    0.    0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    1.    0.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    1.    0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.643 0.357 0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.357 0.643 0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    1.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    1.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.    1.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 6.7e-16
+om-E       : [ 1.52144635e-03  2.91552451e-03  7.03047173e-07  3.18914894e-11
+ -4.77395901e-12 -3.06190073e-11 -3.88578059e-16  4.44089210e-16
+  0.00000000e+00  0.00000000e+00]
+|<psi_n,U(theta)>|/rho_n^(1/2): [ 1.      1.     28.2111  0.7363  1.0025  0.999   1.      1.      1.
+  1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [4.2e-12 3.4e-11 3.6e-06 3.8e-08 1.2e-10 7.3e-11 4.4e-14 1.0e-13 8.9e-16
+ 6.3e-16];  linear flow: [1.5e-03 2.9e-03 2.8e+01 3.0e-01 2.5e-03 1.5e-03 7.2e-05 9.2e-08 1.1e-09
+ 3.1e-10]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [1.4e-10 9.8e-10 2.9e-06 7.0e-08 8.8e-10 1.4e-09 1.8e-13 3.6e-12 3.9e-14
+ 6.6e-16];  linear flow: [4.6e-02 8.7e-02 2.9e+01 3.0e-01 2.6e-03 1.7e-03 7.2e-05 8.6e-08 1.7e-09
+ 2.5e-10]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [1.8e-09 1.3e-08 1.0e-05 6.4e-08 4.3e-10 1.2e-08 9.0e-13 4.8e-11 4.8e-13
+ 2.8e-15];  linear flow: [6.0e-01 1.1e+00 2.9e+01 3.0e-01 2.6e-03 1.7e-03 7.2e-05 8.6e-08 2.2e-09
+ 2.3e-10]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [1.4e-08 9.8e-08 2.2e-05 1.1e-07 1.3e-08 9.2e-08 7.3e-12 3.6e-10 3.9e-12
+ 2.4e-14];  linear flow: [1.5e+00 1.9e+00 2.9e+01 3.0e-01 2.6e-03 1.6e-03 7.2e-05 8.8e-08 1.6e-09
+ 2.9e-10]
+LARGE ERROR 2.2e-05
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-6.2e-10 -1.7e-09 -5.5e-09 -4.3e-13 -1.1e-16  4.4e-16  4.4e-16  2.2e-16
+  2.2e-16  0.0e+00]
+  h_n: [2.9e-05 5.8e-05 4.5e-07 3.5e-08 8.7e-10 8.0e-10 1.6e-13 7.9e-16 1.0e-09
+ 2.3e-10]
+  g_n: [4.478e-13 2.295e-10 2.857e+01 3.023e-01 2.525e-03 1.596e-03 7.226e-05
+ 8.948e-08 1.746e-09 8.875e-11]
+
+===== RUN C1 =====
+STAGE 1: ring of 4 sites, block of 0 shell modes, 2 modes opened, 2 normal modes kept, old angles 0; amplitudes about 7.35e-02
+  |K|_{s,R,1} = 1.04e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 1.1e-01; terms 400, 0
+  chi_6: 380 monomials, smallest divisor 1.65e-02, |chi| = 6.72e-03; K has 20 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=3.12e-03 |P^low|=5.672e-05 |P^high|=3.46e-05 |F|=0.00e+00 (0 terms, |k|<=0), smallest divisor 9, frequency change 5.7e-05; after: |P_+^low|=0.00e+00, 30 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 3.6e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 5.32e-08, |Err_D| = 0.00e+00 at radius 3.6e-02; largest coefficients 9.05e-06, 0.00e+00
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 0.00e+00 at radius 3.6e-02; largest coefficients 0.00e+00, 0.00e+00
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 2.17e-19 (largest 6.75e-04), l = 0: 0.00e+00 (largest 3.32e-01); monomials k = 0, alpha != beta: 0.0e+00
+STAGE 2: ring of 4 sites, block of 4 shell modes, 6 modes opened, 0 normal modes kept, old angles 2; amplitudes about 2.39e-02
+  mu = -0.351204 0.172320 0.132270 -0.353113;  eta^2 = (1.000 0.000 0.000 0.000 ) (0.000 0.537 0.463 0.000 ) (0.000 0.463 0.537 0.000 ) (0.000 0.000 0.000 1.000 )
+  |K|_{s,R,1} = 3.46e-05 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 1.40e-04 at R = 3.6e-02; terms 1834, 4633
+  chi_4: 82 monomials, smallest divisor 1.91e-03, |chi| = 5.95e-07; K has 1789 terms
+  chi_6: 1632 monomials, smallest divisor 1.91e-03, |chi| = 1.76e-04; K has 157 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 3.90e-09 (largest 6.74e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.93e-04
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 9.04e-06, others 0.0e+00
+  stage 2, KAM step 0: r=8.87e-04 |P^low|=2.778e-01 |P^high|=3.63e-07 |F|=5.49e-01 (5978 terms, |k|<=10), smallest divisor 0.00018, frequency change 4.0e-07; after: |P_+^low|=2.60e-05, 10728 terms
+  stage 2, KAM step 1: r=6.04e-04 |P^low|=2.598e-05 |P^high|=3.63e-07 |F|=6.30e-04 (7856 terms, |k|<=12), smallest divisor 0.00018, frequency change 3.8e-10; after: |P_+^low|=4.06e-09, 2931 terms
+  stage 2, KAM step 2: r=3.02e-05 |P^low|=4.060e-09 |P^high|=3.63e-07 |F|=3.98e-08 (216 terms, |k|<=8), smallest divisor 0.00018, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 2715 terms
+OMEGA 0.60214522746423671 0.64237254123298193 -0.35120412556555214 0.17231996877077305 0.13227064273434816 -0.35311298905158128 0.91058206705683387 -0.60026499667247324
+PSI 0.74485755431363954 -0.66707578615596308 -0.014026016059590415 -0.00062464374146542598 0 0 0 0 0.66722338117107938 0.74470593549547914 0.01502172707339787 0.00061398059288489458 0 0 0 0 0.00042202929295399134 -0.020493886648658644 0.99886520231921117 -0.039657988877915329 0.00092143179893941518 0.016566700058189575 -0.00026263860603599254 -2.1186155017098384e-05 5.2635453365663126e-05 -0.0012159864274991358 0.02800317280138127 0.73255847347151004 0.67963317245070731 0.025897754337738055 -0.00069338487449790054 -1.7519393342705574e-05 -4.9742101874274694e-05 0.001172303527110761 -0.028132961302570581 -0.67954368562118261 0.73247100795180242 0.030218317606784138 -0.00078381452906206833 -2.1834861290799926e-05 -6.8588916735981097e-06 0.00033593702976896715 -0.016440346299096045 0.0022223959272540954 -0.039798869202640426 0.99894420936347061 -0.015796900641514455 -0.0012796830386770498 0 0 0 0 0.00041662268456739004 0.015843780355829454 0.99978676726181359 0.013237109115945722 0 0 0 0 -2.8527655291319315e-05 0.0010701652611556957 -0.013255708636549957 0.99991156615024213
+ 
+CASE C: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [4, 4], V=[ 0.62   0.624 -0.35   0.153  0.15  -0.352  0.91  -0.6  ], truncation (Dmax,DEGn,DEGk) per stage [[6, 8, 6], [6, 8, 6]]
+actions rho = [0.0039   0.0054   0.00048  0.000345 0.000435 0.000315 0.00057  0.000375]
+psi_n^2 (rows = modes in the order of opening):
+[[0.555 0.445 0.    0.    0.    0.    0.    0.   ]
+ [0.445 0.555 0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.998 0.002 0.    0.    0.    0.   ]
+ [0.    0.    0.001 0.537 0.462 0.001 0.    0.   ]
+ [0.    0.    0.001 0.462 0.537 0.001 0.    0.   ]
+ [0.    0.    0.    0.    0.002 0.998 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    1.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 4.4e-16
+om-E       : [5.67269796e-05 5.00040884e-05 2.79020508e-07 3.96222504e-07
+ 3.61650571e-07 1.01839549e-07 3.25220993e-07 1.40947398e-07]
+|<psi_n,U(theta)>|/rho_n^(1/2): [0.9997 1.0002 1.     1.     0.9999 1.     1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [7.0e-09 7.3e-09 2.8e-10 2.4e-11 2.1e-11 5.9e-12 2.0e-14 1.6e-14];  linear flow: [3.9e-04 2.3e-04 8.7e-06 9.4e-05 8.0e-05 3.0e-06 4.3e-06 1.4e-07]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [1.9e-07 1.2e-07 1.4e-09 2.3e-10 2.5e-10 3.1e-11 4.4e-13 2.1e-13];  linear flow: [1.4e-03 1.1e-03 6.5e-06 1.1e-04 1.2e-04 7.6e-06 1.3e-05 4.1e-06]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [1.2e-06 2.8e-06 4.3e-09 1.0e-10 3.3e-11 2.4e-10 6.2e-12 1.6e-12];  linear flow: [2.2e-02 2.0e-02 1.1e-04 2.2e-04 6.9e-05 4.0e-05 1.2e-04 5.7e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [4.6e-06 2.4e-05 2.8e-08 1.9e-09 2.6e-10 1.4e-10 5.3e-11 1.0e-11];  linear flow: [0.2 0.1 0.  0.  0.  0.  0.  0. ]
+LARGE ERROR 2.4e-05
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-3.1e-08 -5.2e-08 -9.4e-12 -3.9e-10 -3.8e-10 -1.0e-11 -6.1e-11 -2.9e-13]
+  h_n: [3.7e-04 3.4e-04 7.0e-06 1.3e-05 1.1e-05 2.7e-06 4.2e-06 2.7e-07]
+  g_n: [1.189e-05 9.137e-06 8.509e-07 8.795e-05 7.774e-05 2.476e-06 6.729e-08
+ 1.310e-09]
+
+===== RUN C1b =====
+STAGE 1: ring of 4 sites, block of 0 shell modes, 2 modes opened, 2 normal modes kept, old angles 0; amplitudes about 7.35e-02
+  |K|_{s,R,1} = 1.04e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 1.1e-01; terms 400, 0
+  chi_6: 380 monomials, smallest divisor 1.65e-02, |chi| = 6.72e-03; K has 2184 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=3.12e-03 |P^low|=7.818e-05 |P^high|=3.50e-05 |F|=8.36e-04 (158 terms, |k|<=10), smallest divisor 0.04, frequency change 5.7e-05; after: |P_+^low|=3.74e-06, 1371 terms
+  stage 1, KAM step 1: r=1.83e-04 |P^low|=3.736e-06 |P^high|=3.50e-05 |F|=4.02e-05 (80 terms, |k|<=13), smallest divisor 0.04, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 1290 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 8.74e-08 at radius 3.6e-02; largest coefficients 0.00e+00, 6.00e-09
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 5.32e-08, |Err_D| = 1.49e-09 at radius 3.6e-02; largest coefficients 9.04e-06, 5.63e-09
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 1.92e-09 at radius 3.6e-02; largest coefficients 0.00e+00, 1.74e-07
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 5.01e-07 (largest 6.75e-04), l = 0: 8.42e-08 (largest 3.32e-01); monomials k = 0, alpha != beta: 3.1e-08
+STAGE 2: ring of 4 sites, block of 4 shell modes, 6 modes opened, 0 normal modes kept, old angles 2; amplitudes about 2.39e-02
+  mu = -0.351204 0.172320 0.132270 -0.353113;  eta^2 = (1.000 0.000 0.000 0.000 ) (0.000 0.537 0.463 0.000 ) (0.000 0.463 0.537 0.000 ) (0.000 0.000 0.000 1.000 )
+  |K|_{s,R,1} = 3.50e-05 (degree 3 part 9.1e-08), |P^sm|_{s,R,1} = 1.40e-04 at R = 3.6e-02; terms 4840, 5471
+  chi_3: 228 monomials, smallest divisor 2.69e-01, |chi| = 1.06e-07; K has 4612 terms
+  chi_4: 824 monomials, smallest divisor 1.78e-04, |chi| = 5.98e-07; K has 3825 terms
+  chi_5: 770 monomials, smallest divisor 1.15e-02, |chi| = 3.31e-09; K has 3055 terms
+  chi_6: 2102 monomials, smallest divisor 1.91e-03, |chi| = 1.76e-04; K has 953 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 4.98e-07 (largest 6.74e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.93e-04
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 9.04e-06, others 0.0e+00
+  stage 2, KAM step 0: r=8.87e-04 |P^low|=2.778e-01 |P^high|=3.63e-07 |F|=5.49e-01 (6362 terms, |k|<=12), smallest divisor 0.00018, frequency change 4.0e-07; after: |P_+^low|=2.60e-05, 11068 terms
+  stage 2, KAM step 1: r=6.04e-04 |P^low|=2.598e-05 |P^high|=3.63e-07 |F|=6.30e-04 (8092 terms, |k|<=12), smallest divisor 0.00018, frequency change 3.8e-10; after: |P_+^low|=4.06e-09, 3035 terms
+  stage 2, KAM step 2: r=3.02e-05 |P^low|=4.060e-09 |P^high|=3.63e-07 |F|=3.98e-08 (216 terms, |k|<=8), smallest divisor 0.00018, frequency change 0.0e+00; after: |P_+^low|=0.00e+00, 2819 terms
+OMEGA 0.60214522598167464 0.64237254926077869 -0.35120412557498887 0.17231996877072123 0.13227064273430378 -0.35311298905158406 0.91058206705683387 -0.60026499667247324
+PSI 0.74485755431363954 -0.66707578615596308 -0.014026016059590415 -0.00062464374146542598 0 0 0 0 0.66722338117107938 0.74470593549547914 0.01502172707339787 0.00061398059288489458 0 0 0 0 0.00042202929295350134 -0.020493886648634642 0.99886520231803644 -0.039657988877754458 0.0009214317960688158 0.016566700129586099 -0.00026263860716501747 -2.118615510856047e-05 5.2635453365615123e-05 -0.0012159864274981758 0.028003172801366469 0.73255847347075997 0.67963317245151544 0.025897754337771202 -0.00069338487449876226 -1.7519393342729417e-05 -4.9742101874324093e-05 0.001172303527111682 -0.028132961302580979 -0.6795436856219913 0.73247100795105269 0.030218317606755769 -0.00078381452906130646 -2.1834861290780851e-05 -6.8588917037618034e-06 0.00033593703123372689 -0.016440346370487958 0.0022223959300888127 -0.039798869202705867 0.99894420936228656 -0.015796900641495682 -0.0012796830386755354 0 0 0 0 0.00041662268456739004 0.015843780355829454 0.99978676726181359 0.013237109115945722 0 0 0 0 -2.8527655291319315e-05 0.0010701652611556957 -0.013255708636549957 0.99991156615024213
+ 
+CASE C: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [4, 4], V=[ 0.62   0.624 -0.35   0.153  0.15  -0.352  0.91  -0.6  ], truncation (Dmax,DEGn,DEGk) per stage [[6, 10, 6], [6, 8, 6]]
+actions rho = [0.0039   0.0054   0.00048  0.000345 0.000435 0.000315 0.00057  0.000375]
+psi_n^2 (rows = modes in the order of opening):
+[[0.555 0.445 0.    0.    0.    0.    0.    0.   ]
+ [0.445 0.555 0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.998 0.002 0.    0.    0.    0.   ]
+ [0.    0.    0.001 0.537 0.462 0.001 0.    0.   ]
+ [0.    0.    0.001 0.462 0.537 0.001 0.    0.   ]
+ [0.    0.    0.    0.    0.002 0.998 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    1.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 6.7e-16
+om-E       : [5.67254971e-05 5.00121162e-05 2.79011071e-07 3.96222452e-07
+ 3.61650527e-07 1.01839546e-07 3.25220993e-07 1.40947398e-07]
+|<psi_n,U(theta)>|/rho_n^(1/2): [0.9997 1.0002 1.     1.     0.9999 1.     1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [3.9e-12 3.2e-12 8.5e-13 7.6e-13 2.0e-13 5.9e-13 2.0e-14 1.6e-14];  linear flow: [3.9e-04 2.3e-04 8.7e-06 9.4e-05 8.0e-05 3.0e-06 4.3e-06 1.4e-07]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [8.3e-11 6.6e-11 2.6e-11 2.0e-11 2.5e-11 1.4e-11 4.3e-13 2.1e-13];  linear flow: [1.4e-03 1.1e-03 6.5e-06 1.1e-04 1.2e-04 7.6e-06 1.3e-05 4.1e-06]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [4.1e-09 3.0e-09 5.5e-10 5.8e-11 1.6e-10 2.7e-10 6.4e-12 1.7e-12];  linear flow: [2.2e-02 2.0e-02 1.1e-04 2.2e-04 6.9e-05 4.0e-05 1.2e-04 5.7e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [3.1e-08 1.9e-08 2.1e-10 3.9e-10 1.2e-09 7.0e-11 5.4e-11 1.1e-11];  linear flow: [0.2 0.1 0.  0.  0.  0.  0.  0. ]
+FULL TORUS OK 3.1e-08
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-3.1e-08 -5.2e-08 -9.4e-12 -3.9e-10 -3.8e-10 -1.0e-11 -6.1e-11 -2.9e-13]
+  h_n: [3.7e-04 3.4e-04 7.0e-06 1.3e-05 1.1e-05 2.7e-06 4.2e-06 2.7e-07]
+  g_n: [1.189e-05 9.137e-06 8.506e-07 8.795e-05 7.774e-05 2.476e-06 6.729e-08
+ 1.310e-09]
+
+===== RUN C1n =====
+STAGE 1: ring of 4 sites, block of 0 shell modes, 2 modes opened, 2 normal modes kept, old angles 0; amplitudes about 7.35e-02
+  |K|_{s,R,1} = 1.04e-03 (degree 3 part 0.0e+00), |P^sm|_{s,R,1} = 0.00e+00 at R = 1.1e-01; terms 400, 0
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 0.00e+00 (largest 0.00e+00), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 4.44e-16
+  stage 1, KAM step 0: r=3.12e-03 |P^low|=1.748e-01 |P^high|=3.89e-04 |F|=2.19e+00 (90 terms, |k|<=6), smallest divisor 0.04, frequency change 5.7e-05; after: |P_+^low|=2.32e-04, 2053 terms
+  stage 1, KAM step 1: r=1.85e-03 |P^low|=2.317e-04 |P^high|=3.92e-04 |F|=2.42e-03 (238 terms, |k|<=20), smallest divisor 0.04, frequency change 8.0e-09; after: |P_+^low|=2.38e-07, 1939 terms
+  stage 1, KAM step 2: r=1.50e-04 |P^low|=2.384e-07 |P^high|=3.92e-04 |F|=1.04e-06 (118 terms, |k|<=20), smallest divisor 0.04, frequency change 1.3e-12; after: |P_+^low|=0.00e+00, 1812 terms
+  (E_1)(c1): degree 3, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 3.74e-05 at radius 3.6e-02; largest coefficients 0.00e+00, 1.52e-05
+  (E_1)(c1): degree 4, |l| <= 1: |Z_D| = 5.32e-08, |Err_D| = 5.54e-07 at radius 3.6e-02; largest coefficients 9.04e-06, 6.04e-06
+  (E_1)(c1): degree 5, |l| <= 1: |Z_D| = 0.00e+00, |Err_D| = 2.09e-06 at radius 3.6e-02; largest coefficients 0.00e+00, 1.10e-03
+  (E_1)(c2),(c3): max error of the coefficients of degree 2p+2: |l| = 1: 9.23e-08 (largest 6.75e-04), l = 0: 0.00e+00 (largest 3.32e-01); monomials k = 0, alpha != beta: 3.9e-02
+STAGE 2: ring of 4 sites, block of 4 shell modes, 6 modes opened, 0 normal modes kept, old angles 2; amplitudes about 2.39e-02
+  mu = -0.351204 0.172320 0.132270 -0.353113;  eta^2 = (1.000 0.000 0.000 0.000 ) (0.000 0.537 0.463 0.000 ) (0.000 0.463 0.537 0.000 ) (0.000 0.000 0.000 1.000 )
+  |K|_{s,R,1} = 3.94e-04 (degree 3 part 3.9e-05), |P^sm|_{s,R,1} = 1.40e-04 at R = 3.6e-02; terms 8240, 2230
+  chi_3: 706 monomials, smallest divisor 1.32e-02, |chi| = 4.47e-05; K has 8722 terms
+  chi_4: 1514 monomials, smallest divisor 1.78e-04, |chi| = 7.12e-06; K has 8156 terms
+  chi_5: 2078 monomials, smallest divisor 1.15e-02, |chi| = 2.80e-06; K has 6453 terms
+  chi_6: 2778 monomials, smallest divisor 1.78e-04, |chi| = 1.76e-04; K has 3705 terms
+  Prop. 38(e): max|C_{l n0}-lam(p+1)T_{l n0}| = 4.49e-07 (largest 6.74e-04), max|C_{n n0}-lam(p+1-p delta)T_{n n0}| = 1.83e-07
+  Prop. 38(b'),(b): degrees <= 2p+1: largest coefficient with a new variable 0.0e+00; |l| <= 1: functions of the actions 9.04e-06, others 0.0e+00
+  stage 2, KAM step 0: r=8.87e-04 |P^low|=2.776e-01 |P^high|=3.62e-07 |F|=5.47e-01 (5090 terms, |k|<=14), smallest divisor 0.00018, frequency change 4.0e-07; after: |P_+^low|=2.60e-05, 7070 terms
+  stage 2, KAM step 1: r=6.04e-04 |P^low|=2.604e-05 |P^high|=3.62e-07 |F|=6.13e-04 (4992 terms, |k|<=14), smallest divisor 0.00018, frequency change 3.8e-10; after: |P_+^low|=7.50e-09, 2197 terms
+  stage 2, KAM step 2: r=3.02e-05 |P^low|=7.497e-09 |P^high|=3.62e-07 |F|=4.50e-08 (250 terms, |k|<=10), smallest divisor 0.04, frequency change 9.4e-14; after: |P_+^low|=0.00e+00, 1945 terms
+OMEGA 0.60214522597131026 0.64237254925427745 -0.35120412557501562 0.1723199687707371 0.13227064273429071 -0.35311298905158478 0.91058206705683387 -0.60026499667247324
+PSI 0.74485755431363954 -0.66707578615596308 -0.014026016059590415 -0.00062464374146542598 0 0 0 0 0.66722338117107938 0.74470593549547914 0.01502172707339787 0.00061398059288489458 0 0 0 0 0.00042202929295350079 -0.020493886648634614 0.99886520231803499 -0.039657988877754263 0.00092143179606538398 0.016566700129671461 -0.0002626386071663673 -2.1186155108669822e-05 5.263545336561513e-05 -0.0012159864274981762 0.028003172801366487 0.73255847347075997 0.67963317245151544 0.025897754337771202 -0.00069338487449876226 -1.7519393342729417e-05 -4.9742101874324087e-05 0.0011723035271116815 -0.028132961302580955 -0.6795436856219913 0.73247100795105269 0.030218317606755769 -0.00078381452906130646 -2.1834861290780851e-05 -6.8588917037978684e-06 0.0003359370312354782 -0.016440346370573317 0.0022223959300922014 -0.039798869202705943 0.99894420936228523 -0.015796900641495661 -0.0012796830386755337 0 0 0 0 0.00041662268456739004 0.015843780355829454 0.99978676726181359 0.013237109115945722 0 0 0 0 -2.8527655291319315e-05 0.0010701652611556957 -0.013255708636549957 0.99991156615024213
+ 
+CASE C: p=2, f(t) = 1.0 t^2 + 0.0 t^3, eps=0.02, rings [4, 4], V=[ 0.62   0.624 -0.35   0.153  0.15  -0.352  0.91  -0.6  ], truncation (Dmax,DEGn,DEGk) per stage [[6, 8, 6], [6, 8, 6]]
+actions rho = [0.0039   0.0054   0.00048  0.000345 0.000435 0.000315 0.00057  0.000375]
+psi_n^2 (rows = modes in the order of opening):
+[[0.555 0.445 0.    0.    0.    0.    0.    0.   ]
+ [0.445 0.555 0.    0.    0.    0.    0.    0.   ]
+ [0.    0.    0.998 0.002 0.    0.    0.    0.   ]
+ [0.    0.    0.001 0.537 0.462 0.001 0.    0.   ]
+ [0.    0.    0.001 0.462 0.537 0.001 0.    0.   ]
+ [0.    0.    0.    0.    0.002 0.998 0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    1.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    1.   ]]
+orthonormal basis: |psi psi^T-1| = 6.7e-16
+om-E       : [5.67254867e-05 5.00121097e-05 2.79011044e-07 3.96222468e-07
+ 3.61650514e-07 1.01839545e-07 3.25220993e-07 1.40947398e-07]
+|<psi_n,U(theta)>|/rho_n^(1/2): [0.9997 1.0002 1.     1.     0.9999 1.     1.     1.    ]
+t=    1.0: error in the mode n, divided by rho_n^(1/2): [6.5e-10 8.2e-10 4.6e-12 5.5e-13 5.1e-14 5.1e-13 1.4e-14 1.4e-14];  linear flow: [3.9e-04 2.3e-04 8.7e-06 9.4e-05 8.0e-05 3.0e-06 4.3e-06 1.4e-07]
+t=   30.0: error in the mode n, divided by rho_n^(1/2): [1.7e-09 7.5e-10 7.5e-12 2.0e-11 2.4e-11 1.4e-11 4.1e-13 2.0e-13];  linear flow: [1.4e-03 1.1e-03 6.5e-06 1.1e-04 1.2e-04 7.6e-06 1.3e-05 4.1e-06]
+t=  400.0: error in the mode n, divided by rho_n^(1/2): [1.2e-09 1.6e-09 5.1e-10 4.8e-11 1.5e-10 2.7e-10 6.3e-12 1.6e-12];  linear flow: [2.2e-02 2.0e-02 1.1e-04 2.2e-04 6.9e-05 4.0e-05 1.2e-04 5.7e-05]
+t= 3000.0: error in the mode n, divided by rho_n^(1/2): [3.7e-10 2.0e-09 1.2e-10 3.5e-10 1.1e-09 6.9e-11 5.5e-11 1.1e-11];  linear flow: [0.2 0.1 0.  0.  0.  0.  0.  0. ]
+FULL TORUS OK 2.0e-09
+(12.12): for every mode n: |mean over theta_n of e^{i theta_n}Q_n|/rho_n^(1/2)-1, the rest h_n, and |g_n|/rho_n^(1/2), g_n = mean over the angles of the stage of n
+  c_n/rho_n^(1/2)-1: [-3.1e-08 -5.2e-08 -9.5e-12 -3.9e-10 -3.8e-10 -1.0e-11 -6.1e-11 -2.9e-13]
+  h_n: [3.7e-04 3.4e-04 7.0e-06 1.3e-05 1.1e-05 2.7e-06 4.2e-06 2.7e-07]
+  g_n: [1.189e-05 9.137e-06 8.506e-07 8.795e-05 7.774e-05 2.476e-06 6.729e-08
+ 1.310e-09]

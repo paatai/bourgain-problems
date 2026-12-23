@@ -1,0 +1,28 @@
+1. constants
+   2 pi (12/11)(8/7) = 7.833581681678445 <= 8
+   e^(2/3) = 1.9477340410546757 <= 2
+   (13/11)^(k+1) <= (3/2) 8^k fails for k in []
+   2 pi 6/7 = 5.385587406153931 >= 5
+   sum (sqrt2 e^-2)^m = 0.2366947001063402 < 1/4
+   max of sqrt(1+x) - (1+x/2-x^2/8+x^3/16) = 2.220446049250313e-16
+   delta = 0.0833: (1-delta^2/16)^L e^2 = 0.999566 (<= 1), L delta^2 = 32.0000 (<= 33)
+   delta = 0.0250: (1-delta^2/16)^L e^2 = 0.999961 (<= 1), L delta^2 = 32.0000 (<= 33)
+   delta = 0.0010: (1-delta^2/16)^L e^2 = 1.000000 (<= 1), L delta^2 = 32.0000 (<= 33)
+2. packing: 291 random measures, depth 6
+   max of (sum |Q|) / (2 2^-i |K|) = 0.7500 (claim <= 1)
+   max of (sum alpha_Q) / (int V)  = 1.4417 (claim <= 16)
+3. recursion of Lemma 13: sup(|G_k| + P_k/4)
+   s = 0.3, eta = 0.05: sup = 0.6140 (claim <= 1)
+   s = 0.5, eta = 0.05: sup = 0.5719 (claim <= 1)
+   s = 1.0, eta = 0.05: sup = 0.5496 (claim <= 1)
+   s = 1.0, eta = 0.20: sup = 0.6206 (claim <= 1)
+   s = 2.0, eta = 0.05: sup = 0.5323 (claim <= 1)
+   s = 2.0, eta = 0.20: sup = 0.5506 (claim <= 1)
+4. Riesz product: delta = 1/12, L = 4608, J = 4, n = 18432, samples = 4000 (exact sampling under w_n dt)
+   w-mass of E_1..E_4: [1.    0.968 0.966 0.962] (claim >= 0.75)
+   E_w[log w^*] and E_w[log w_m] for m factors (law of the last m factors of w_n under w_n dt):
+      delta^2 m =   4.00   E_w log w^* =   1.677 +- 0.017   E_w log w_m =   0.989   (delta^2 m)/4 =   1.00
+      delta^2 m =  16.00   E_w log w^* =   4.929 +- 0.038   E_w log w_m =   4.013   (delta^2 m)/4 =   4.00
+      delta^2 m =  32.00   E_w log w^* =   8.972 +- 0.057   E_w log w_m =   8.010   (delta^2 m)/4 =   8.00
+      delta^2 m =  64.00   E_w log w^* =  16.961 +- 0.085   E_w log w_m =  15.990   (delta^2 m)/4 =  16.00
+      delta^2 m = 128.00   E_w log w^* =  33.114 +- 0.121   E_w log w_m =  32.143   (delta^2 m)/4 =  32.00

@@ -1,0 +1,26 @@
+gamma = m kappa_m E|w.e| against 2 kappa_(m-1)
+  m=2  4.000000000000  4.000000000000
+  m=3  6.283185307180  6.283185307180
+  m=4  8.377580409573  8.377580409573
+  m=5  9.869604401089  9.869604401089
+  m=6  10.527578027829  10.527578027829
+  m=7  10.335425560100  10.335425560100
+
+Part 1.  (flat top radius / half-height of Pi^2 K) / (r0 / h):  measured, predicted (must be 1 for a solution)
+  n=3 truncated double cone r0=.05   0.095242  0.095238
+  n=3 truncated double cone r0=.5    0.666667  0.666667
+  n=3 truncated double cone r0=.95   0.974359  0.974359
+  n=3 r0=.5 with belt .3             0.606061  0.606061
+  n=3 r0=.99 with belt .9            0.990495  0.990495
+  n=3 cylinder                       1.000000  1.000000
+  n=4 truncated double cone r0=.05   0.007134  0.007126
+  n=4 truncated double cone r0=.5    0.428572  0.428571
+  n=4 truncated double cone r0=.95   0.949167  0.949167
+  n=4 r0=.5 with belt .3             0.352942  0.352941
+  n=4 r0=.99 with belt .9            0.981078  0.981078
+  n=4 cylinder                       1.000000  1.000000
+
+Part 2.  K = B^3 + tD, t > 0, scaled by 1/(1+t) to base radius 1; Pi^2 is homogeneous of degree 4 in R^3
+  flat top radius of Pi^2 K = 4*pi*t**2*(4*t + pi)  | equals N108's 4 pi t^2 (pi+4t): True
+  half-height of Pi^2 K     = pi*(4*t + pi)**2  | equals N108's pi (pi+4t)^2: True
+  half-height/1 - (flat top radius)/t = pi**2*(4*t + pi) > 0, so Pi^2 K = cK is impossible

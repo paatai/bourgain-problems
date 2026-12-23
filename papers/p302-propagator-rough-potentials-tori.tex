@@ -1,0 +1,465 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={L\textasciicircum p potentials on the standard torus: Lipschitz dependence of the Schr\"odinger propagator for all p > d/2 is equivalent to Bourgain's eigenfunction conjecture},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\spn}{span}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[$L^p$ potentials on the standard torus]{$L^p$ potentials on the standard torus:\\ Lipschitz dependence of the Schr\"odinger propagator\\ for all $p>d/2$ is equivalent to\\ Bourgain's eigenfunction conjecture}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 35Q41; Secondary 58J50, 42B37, 11P21}
+\keywords{Schr\"odinger propagator, rough potentials, flat torus, Laplace eigenfunctions, uniform $L^q$ bounds, lattice points on spheres}
+
+\begin{abstract}
+Bourgain, Burq and Zworski (2013) stated for two-dimensional tori that the Schr\"odinger propagator $U_V(t)=e^{it(\Delta-V)}$ depends in a Lipschitz way on the real potential $V$ in bounded subsets of $L^p$, $p>2$, and they proposed to study such properties on other manifolds. We consider only the standard torus $\T^d=\R^d/(2\pi\Z)^d$. For $d\ge2$ we prove that $V\mapsto U_V$ is Lipschitz on bounded subsets of $L^p(\T^d)$ for every $p>d/2$ if and only if Bourgain's conjectured bounds $\|f\|_q\le C_q\|f\|_2$, $q<2d/(d-2)$, hold for all eigenfunctions $f$ of the Laplacian. This conjecture is open for $d\ge3$; for $d=2$ a proof is given in a recent unrefereed preprint. So for $d\ge3$ our theorem is a reduction to an open problem and not an answer. At the critical exponent $p=d/2$ we prove that continuity fails if $d=3$ or if $d$ is even: there are smooth $V_n\to0$ in $L^{d/2}$ such that $\sup_{0<t<T}\|U_{V_n}(t)-U_0(t)\|$ tends to $2$, the largest possible value, for every $T>0$. For odd $d\ge5$ this case is open. For $d\ge3$ and $p<d/2$ the failure of continuity was proved by Kerdelhu\'e (preprint, 2013). Finally, for every $d\ge1$ the map is Lipschitz on bounded subsets of the Sobolev space $W^{s,r}(\T^d)$ if $0<s<1$ and $(d+2)/2\le r<\infty$. The proofs were generated using Grok Bot using Grok Build and audited by other AI agents; an earlier version of them was, except for the result on $W^{s,r}$, also reconstructed blind. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+For a real potential $V$ on a compact Riemannian manifold let $U_V(t)=e^{it(\Delta-V)}=e^{-it(-\Delta+V)}$ be the propagator of the Schr\"odinger equation $i\partial_tu=(-\Delta+V)u$. Bourgain, Burq and Zworski \cite{BBZ13} study tori $\T^2=\R^2/A\Z\times B\Z$. Their Proposition~2.8 says that for every sequence $V_n\to V$ in $L^2(\T^2)$ there is $C$ with $\|U_V(t)-U_{V_n}(t)\|\le C\|V-V_n\|_{L^2}$ for all $n$ and $0<t<T$. Then they write (p.~1607; their reference [5] is a paper of Burq, G\'erard and Tzvetkov):
+
+\begin{quote}\small
+\textbf{Remark.} The result in Proposition~2.8 can be stated more generally, for a compact subset $\mathcal V\subset L^2(\T^2)$, and is equivalent to the Lipschitz continuity of the map
+\[
+V\in\mathcal V\subset L^2(\T^2)\mapsto e^{-it(-\Delta+V)}\in L^\infty((0,T);\cL(L^2(\T^2))).
+\]
+A slight modification of the proof presented here shows that it is in fact also Lipschitz on bounded subsets of $L^p$, $p>2$. It would be interesting to investigate such properties on other manifolds, as they seem to depend strongly on the geometry. Indeed, the analysis in [5, Theorem~2] is likely to give that on spheres, there exists a sequence of potentials $\{V_n\}_{n\in\mathbb N}$ such that for any $T>0$ and $p<\infty$,
+\[
+\lim_{n\to\infty}\|V_n\|_{L^p(\mathbb S^2)}=0,\quad\text{but}\quad\lim_{n\to\infty}\|e^{it\Delta}-e^{it(\Delta-V_n)}\|_{L^\infty((0,T);\cL(L^2(\mathbb S^2)))}>0.
+\]
+\end{quote}
+
+\noindent The statement about spheres was proved by Kerdelhu\'e \cite[Theorem~2.1 and Section~3.1]{Ke13}. In this paper we consider the torus $\T^d=\R^d/(2\pi\Z)^d$, which we call the \emph{standard torus}, and no other manifold. Our results are in Section~\ref{subsec:results}. For the range $p>d/2$ they reduce the question to a conjecture of Bourgain on the eigenfunctions of the Laplacian, which is open for $d\ge3$.
+
+\subsection{Bourgain's conjecture}\label{subsec:conjecture}
+Let $\mu$ be the normalized Lebesgue measure on $\T^d$, $d\ge1$, and let $\|\cdot\|_q$ be the norm of $L^q(\mu)$. We write $\|\cdot\|$, without index, for the norm of $L^2(\T^d)$ and for the norm of bounded operators on $L^2(\T^d)$. Let $H_0=-\Delta$. The eigenvalues of $H_0$ are integers, and the eigenspace of $E\in\{0,1,2,\dots\}$ is
+\[
+\cE_E=\spn\{e^{ik\cdot x}:k\in\Z^d,\ |k|^2=E\} ,
+\]
+which may be $\{0\}$. Let $P_E$ be the orthogonal projection onto $\cE_E$. For $d\ge2$ Bourgain's conjecture \cite[(0.7)]{Bo13} says that
+\begin{equation}\label{eq:conj}
+\|f\|_q\le C_q\|f\|_2\qquad\text{for all eigenfunctions $f$ of $\Delta$ on $\T^d$ and all }q<\frac{2d}{d-2}
+\end{equation}
+($q<\infty$ if $d=2$). For $1\le p\le\infty$ with conjugate exponent $p'$ let
+\begin{equation}\label{eq:Kp}
+K_p(d)=\sup\bigl\{\|f\|_{2p'}:f\in\cE_E\text{ for some }E,\ \|f\|=1\bigr\}\in[1,\infty] .
+\end{equation}
+This number is non-increasing in $p$. If $q=2p'$, then $q<2d/(d-2)$ means that $p>d/2$. So \eqref{eq:conj} says that $K_p(d)<\infty$ for all $p>d/2$. The definition is natural for our problem, because $K_p(d)^2$ is the smallest constant $C$ such that $\int V|f|^2\,d\mu\le C\|V\|_p\|f\|^2$ for all $V\ge0$ and all eigenfunctions $f$.
+
+\subsection{Results}\label{subsec:results}
+For $p\ge1$ with $p>d/2$ and real $V\in L^p(\T^d)$ the operator $H_0+V$ is defined as a form sum; see Section~\ref{sec:forms}. Let $X$ be a space of real functions on $\T^d$ with norm $\|\cdot\|_X$. We say that \emph{$V\mapsto U_V$ is Lipschitz on bounded subsets of $X$} if for all $R,T>0$ there is a constant $C$ with
+\begin{equation}\label{eq:lip}
+\sup_{0\le t\le T}\|U_{V_1}(t)-U_{V_2}(t)\|\le C\|V_1-V_2\|_X\qquad\text{whenever }\|V_1\|_X,\|V_2\|_X\le R .
+\end{equation}
+
+\begin{theorem}\label{thm:nec}
+Let $d\ge1$ and $1\le p<\infty$, and suppose that $K_p(d)=\infty$. Then there are $V_n\in C^\infty(\T^d)$ with $V_n\ge0$ and $\|V_n\|_p\to0$ such that for every $T>0$ and every bounded real function $V_0$
+\[
+\sup_{0<t<T}\|U_{V_0+V_n}(t)-U_{V_0}(t)\|\ \longrightarrow\ 2\qquad(n\to\infty).
+\]
+\end{theorem}
+
+The limit $2$ is the largest possible one, because the operators are unitary.
+
+\begin{theorem}\label{thm:suff}
+Let $d\ge1$ and $1\le p_0<\infty$, and suppose that $K_{p_0}(d)<\infty$. Then $V\mapsto U_V$ is Lipschitz on bounded subsets of $L^p(\T^d)$ for every $p>p_0$.
+\end{theorem}
+
+\begin{theorem}\label{thm:arith}
+\textup{(a)} If $d\ge3$ and $1\le p<d/2$, then $K_p(d)=\infty$.
+
+\textup{(b)} If $d=3$ or if $d\ge4$ is even, then $K_{d/2}(d)=\infty$. That is, the $L^2$-normalized eigenfunctions on $\T^d$ are not bounded in $L^{2d/(d-2)}$.
+
+\textup{(c)} $K_1(2)=\infty$.
+\end{theorem}
+
+By (a), the hypothesis of Theorem~\ref{thm:suff} implies that $p_0\ge d/2$ if $d\ge3$. So in Theorem~\ref{thm:suff} we always have $p>\max(1,d/2)$, and $U_V$ is defined for $V\in L^p(\T^d)$. For $d=1$ we have $K_1(1)=\sqrt2$, and Theorem~\ref{thm:suff} applies to all $p>1$.
+
+For $0<s<1$ and $1\le r<\infty$ let $W^{s,r}(\T^d)$ be the space of all real $V$ for which the norm
+\begin{equation}\label{eq:sobolev}
+\|V\|_{s,r}=\Bigl(\|V\|_r^r+\iint\frac{|V(x)-V(y)|^r}{|x-y|^{d+sr}}\,d\mu(x)\,d\mu(y)\Bigr)^{1/r}
+\end{equation}
+is finite, where $|x-y|$ is the distance in $\T^d$.
+
+\begin{theorem}\label{thm:smooth}
+Let $d\ge1$, $0<s<1$ and $\frac{d+2}2\le r<\infty$. Then $V\mapsto U_V$ is Lipschitz on bounded subsets of $W^{s,r}(\T^d)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:answer}
+\textup{(i)} Let $d\ge2$ and $T>0$. The following statements are equivalent.
+\begin{itemize}
+\item[\textup{[A]}] Bourgain's conjecture \eqref{eq:conj} holds on $\T^d$.
+\item[\textup{[B]}] For every $p>d/2$ the map $V\mapsto U_V$ is Lipschitz on bounded subsets of $L^p(\T^d)$.
+\item[\textup{[C]}] For every $p>d/2$ and every sequence of real functions $V_n\in C^\infty(\T^d)$ with $\|V_n\|_p\to0$ we have $\sup_{0<t<T}\|U_{V_n}(t)-U_0(t)\|\to0$.
+\end{itemize}
+
+\textup{(ii)} Let $d=3$ or let $d\ge2$ be even. Then there are $V_n\in C^\infty(\T^d)$ with $V_n\ge0$ and $\|V_n\|_{d/2}\to0$ such that $\sup_{0<t<T}\|U_{V_0+V_n}(t)-U_{V_0}(t)\|\to2$ for every $T>0$ and every bounded real function $V_0$.
+\end{corollary}
+
+\begin{proof}
+(i) If [A] holds and $p>d/2$, then we apply Theorem~\ref{thm:suff} with some $p_0$ in the interval $(d/2,p)$ and get [B]. Clearly [B] implies [C]. If [C] holds, then $K_p(d)<\infty$ for every finite $p>d/2$ by Theorem~\ref{thm:nec}, and this is [A]. Part (ii) follows from Theorem~\ref{thm:nec} and Theorem~\ref{thm:arith}(b),(c).
+\end{proof}
+
+For $d\ge3$ the operator $H_0+V$ is also defined for all real $V\in L^{d/2}(\T^d)$ (see Section~\ref{sec:forms}), and bounded functions are dense in this space. Let $d=3$ or let $d\ge4$ be even. By (ii), for all $T,\eps>0$ every nonempty open subset of $L^{d/2}(\T^d)$ contains two bounded potentials $V,V'$ with $\sup_{0<t<T}\|U_V(t)-U_{V'}(t)\|\ge2-\eps$. So $V\mapsto U_V$ is discontinuous at every point of $L^{d/2}(\T^d)$.
+
+For $d\ge3$ no bound $K_{p_0}(d)<\infty$ with $p_0<\infty$ is known (see Section~\ref{subsec:known}). So in these dimensions Theorem~\ref{thm:suff} is conditional for every finite $p$, and Corollary~\ref{cor:answer}(i) is a reduction to an open problem. Unconditional for $d\ge3$ are only the failure at $p=d/2$ for $d=3$ and for even $d$, Theorem~\ref{thm:smooth}, and the failure for $p<d/2$, which is due to Kerdelhu\'e.
+
+\subsection{What was known}\label{subsec:known}
+\emph{Two dimensions.} For $\T^2$ and $p>2$ the Lipschitz property is stated in the remark quoted above, also for irrational tori. Our proof of Theorem~\ref{thm:suff} follows the scheme of \cite[Section~2]{BBZ13}: a bound for the resolvent at distance at least $1$ from the real axis, the Fourier transform in time, and Duhamel's formula. On the standard torus Theorem~\ref{thm:suff} gives the range $p>2$ again, because $K_2(2)<\infty$ by the $L^4$ bound of Zygmund and Cooke (see \cite[(2.12)]{BBZ13} and \cite[(0.5)]{Bo13}). Two recent preprints, both not refereed, contain stronger bounds for eigenfunctions. Xie and Zhang \cite[Theorem~1.2]{XZ26} prove \eqref{eq:conj} for $d=2$ and $q<6$; with Theorem~\ref{thm:suff} this gives $p>3/2$. Zhang and Zhang \cite[Theorem~A]{ZZ26} prove \eqref{eq:conj} for $d=2$ and all $q<\infty$, in a preprint that was developed with AI tools and uses a theorem from another recent preprint. If their proof is correct, then $V\mapsto U_V$ is Lipschitz on bounded subsets of $L^p(\T^2)$ for every $p>1$. This range would be the best possible one, because continuity at $V=0$ fails for $p=1$ by Corollary~\ref{cor:answer}(ii).
+
+\emph{The range $p<d/2$.} Kerdelhu\'e \cite[Theorem~4.1]{Ke13} proved the following in a preprint. On every Riemannian manifold of dimension $d\ge3$ there are smooth bounded potentials $W_n$ with $\|W_n\|_{L^p}\to0$ for all $p<d/2$ such that the distance of the propagators of $-\Delta+W_n$ and $-\Delta$ in $L^\infty((0,T);\cL(L^2))$ tends to $2$ for every $T>0$. So the failure for $p<d/2$ on $\T^d$ is his result, and Theorems~\ref{thm:nec} and~\ref{thm:arith}(a) only give another proof. About the stability on tori he writes that ``the problem is open for $d\ge3$'' \cite[Remark~2.3]{Ke13}.
+
+\emph{Eigenfunctions for $d\ge3$.} Conjecture~\eqref{eq:conj} is open. Burq, Germain, Sorella and Zhu \cite[Section~2.2]{BGSZ26} list open questions for $d\ge3$, and two of them concern us. Question~(5) is whether $\int g|u|^2\,d\mu\le C\|u\|^2$ for all eigenfunctions $u$ if $g\in L^p(\T^d)$ and $p>d/2$; this is the dual form of \eqref{eq:conj}. Question~(4) is whether there is a convex function $F$ of superlinear growth such that $\int F(|u|^2)\,d\mu\le C$ for all $L^2$-normalized eigenfunctions $u$. A bound $K_p(d)<\infty$ for a single $p<\infty$ would answer it.
+
+\emph{Theorem~\ref{thm:arith}.} Parts (a) and (c) are well known. For $d=3$ and $d=4$ the argument for part (b) is in \cite{BGSZ26}: some spheres contain more lattice points than the average by an unbounded factor \cite[Theorem~3.3]{BGSZ26}, and the exponential sums $f_\lambda$ in \eqref{eq:flambda} below have a peak at the origin \cite[(5.2), Proposition~5.3 and Remark~5.4]{BGSZ26}. For $d\ge4$ the result is stated without proof by Bourgain. He recalls that $|RS^{(n-1)}\cap\Z^n|\sim R^{n-2}$ for $n\ge4$ and large integers $R$, which is (3.10) in \cite{Bo13}. (For $n=4$ the quotient of the two sides is in fact unbounded.) Then he writes:
+
+\begin{quote}\small
+Thus Corollary 4 provides for any $p=\frac{2n}{n-1}$ an \emph{explicit} construction of an `almost' $\Lambda_p$-set which is not a $\Lambda_q$-set for $q\ge\frac{2n}{n-2}$.
+\end{quote}
+
+\noindent Read literally, this includes the endpoint $q=2n/(n-2)$ for all $n\ge4$. The estimate (3.10) alone gives the claim only for $q>2n/(n-2)$. For even $d\ge6$ we found no proof in the literature. In Section~\ref{sec:arith} we give complete proofs for $d=3$ and for all even $d\ge4$. The exponent $q=2d/(d-2)$ is not part of \eqref{eq:conj}. Bourgain and Demeter \cite[Conjecture~2.6]{BD15} include it in the conjecture for larger $q$, with an additional factor $E^\eps$. By Theorem~\ref{thm:arith}(b) an unbounded factor is necessary at this exponent if $d=3$ or if $d\ge4$ is even. So formulations without such a factor, for example \cite[Conjecture~1.1]{Pe26} for $d\ge5$, should be read with the exponent $2d/(d-2)$ excluded, at least for even $d$. According to \cite[Section~2.3]{BD15}, the conjecture with the factor $E^\eps$ goes back to Bourgain (Internat. Math. Res. Notices 1993, no.~3, 61--66).
+
+\emph{Theorem~\ref{thm:smooth}.} It is known that a small amount of smoothness compensates the loss of $N^\eps$ in decoupling inequalities. In this way Burq, Germain, Sorella and Zhu \cite[Theorem~8.1]{BGSZ26} prove that $\int g|u|^2\,d\mu\le C\|g\|_{W^{\eps,(d+1)/2}}\|u\|^2$ for all eigenfunctions $u$ on $\T^d$, $d\ge3$. Their exponent $(d+1)/2$ is better than our $(d+2)/2$. For the propagator we need such a bound for all functions $u$ with frequencies in a spherical shell, and we use the Strichartz inequality of Bourgain and Demeter \cite[Theorem~2.4]{BD15}. Theorem~\ref{thm:smooth} is of interest only for $d\ge3$ and $sr\le d$: if $sr>d$, then $W^{s,r}\subset L^\infty$, and if $d\le2$, then the $L^p$ results above are stronger. If Bourgain's conjecture is true, then Theorem~\ref{thm:smooth} follows from Theorem~\ref{thm:suff}.
+
+We found no earlier source for Theorem~\ref{thm:nec}, for Theorem~\ref{thm:suff} beyond the case stated in \cite{BBZ13}, for Theorem~\ref{thm:smooth}, or for the statements of Corollary~\ref{cor:answer} on propagators.
+
+\subsection{What stays open}\label{subsec:open}
+\emph{On the standard torus.} For $d\ge3$ the range $p>d/2$ is open; by Corollary~\ref{cor:answer} it is the same question as Bourgain's conjecture. The exponent $p=d/2$ is open for odd $d\ge5$. By Theorem~\ref{thm:nec} continuity fails there if $K_{d/2}(d)=\infty$, and this is what Bourgain's sentence says if it is read literally. We cannot prove it: for odd $d$ the character sums in Lemma~\ref{lem:cone} vanish if $k\not\equiv0$ mod~$p$. The exponent $p=p_0$ in Theorem~\ref{thm:suff} is also open: for $d\ge2$ we do not know whether $K_p(d)<\infty$ alone implies that $V\mapsto U_V$ is Lipschitz on bounded subsets of $L^p(\T^d)$ with the same $p$. (If \eqref{eq:conj} holds on $\T^d$ and $p>d/2$, then the answer is yes, because Theorem~\ref{thm:suff} can be applied with a smaller $p_0$. So for $d=2$ the question is settled if the result of \cite{ZZ26} is correct.)
+
+\emph{Other flat tori and other manifolds.} The proof of Theorem~\ref{thm:suff} uses that the eigenvalues are integers, and on other flat tori the statement can be false. Let $d\ge3$, let $\beta_1,\dots,\beta_d>0$ be linearly independent over $\Q$, and replace $\Delta$ by $\sum_j\beta_j\partial_j^2$, the Laplacian of another flat torus. The number $\sum_j\beta_jk_j^2$ determines $k_1^2,\dots,k_d^2$. So all eigenspaces have dimension at most $2^d$, and $\|f\|_\infty\le2^{d/2}\|f\|_2$ for all eigenfunctions. But by the theorem of Kerdelhu\'e continuity fails for all $p<d/2$. So on these tori bounds for eigenfunctions do not decide the question. We prove nothing about other manifolds.
+
+\section{\texorpdfstring{The operators $H_0+V$}{The operators H0+V}}\label{sec:forms}
+
+For bounded real $V$ the operator $H_0+V$ is self-adjoint with the domain of $H_0$. For bounded real $V_1$ and $V_2$ we have Duhamel's formula
+\begin{equation}\label{eq:duhamel}
+U_{V_1}(t)-U_{V_2}(t)=-i\int_0^tU_{V_1}(t-\tau)(V_1-V_2)U_{V_2}(\tau)\,d\tau ,
+\end{equation}
+and therefore $\|U_{V_1}(t)-U_{V_2}(t)\|\le t\|V_1-V_2\|_\infty$ for $t\ge0$. We also need unbounded potentials.
+
+\begin{lemma}\label{lem:forms}
+Let $p\ge1$ and $p>d/2$. There are $C,\beta>0$ such that for all real $V\in L^p(\T^d)$, all $c\ge1$ and all $\psi\in H^1(\T^d)$
+\begin{equation}\label{eq:form}
+\int|V||\psi|^2\,d\mu\le Cc^{-\beta}\|V\|_p\,\langle\psi,(H_0+c)\psi\rangle .
+\end{equation}
+So $V$ is form bounded with respect to $H_0$ with relative bound $0$, and $H_0+V$ is well defined as a form sum with form domain $H^1(\T^d)$. If $V^{(k)}\to V$ in $L^p$, then $U_{V^{(k)}}(t)\to U_V(t)$ strongly for all $t$.
+\end{lemma}
+
+\begin{proof}
+Choose $\alpha$ with $\frac d{2p}<\alpha<1$. By Sobolev's inequality $\|\psi\|_{2p'}\le C\|(H_0+1)^{\alpha/2}\psi\|$, and we have $(E+1)^\alpha\le c^{\alpha-1}(E+c)$ for $E\ge0$ and $c\ge1$. With H\"older's inequality we get \eqref{eq:form} with $\beta=1-\alpha$. Let $B_c(V)$ be the bounded self-adjoint operator given by the form $\int V\,\overline{(H_0+c)^{-1/2}\vphi}\,(H_0+c)^{-1/2}\psi\,d\mu$. It is linear in $V$, and $\|B_c(V)\|\le Cc^{-\beta}\|V\|_p$. If $c$ is so large that this is at most $\frac12$, then a comparison of the forms shows that
+\[
+(H_0+V+c)^{-1}=(H_0+c)^{-1/2}(1+B_c(V))^{-1}(H_0+c)^{-1/2} .
+\]
+If $V^{(k)}\to V$ in $L^p$, then we can use the same $c$ for all $V^{(k)}$, and $B_c(V^{(k)})\to B_c(V)$ in norm. So the operators $H_0+V^{(k)}$ converge to $H_0+V$ in the norm resolvent sense, and this implies the strong convergence of the unitary groups.
+\end{proof}
+
+If $d\ge3$ and $p=d/2$, then the same argument with $\alpha=1$ gives \eqref{eq:form} with $\beta=0$. We can write $V\in L^{d/2}$ as the sum of a bounded function and a function with small norm in $L^{d/2}$, and we see again that $V$ has relative form bound $0$. So $H_0+V$ is defined in this case, too.
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:nec}}{Proof of Theorem 1}}\label{sec:nec}
+
+If $K_p(d)=\infty$, then there is a potential $W\ge0$ with $\|W\|_p\le1$ for which $P_EWP_E$ has a very large eigenvalue. We use the potentials $cW(mx)$ with a large integer $m$. The map $x\mapsto mx$ does not change the $L^p$ norm, and on functions of $mx$ the fast free evolution averages $W$ to $P_EWP_E$.
+
+\emph{Step 1: choice of $W$.} For $f\in\cE_E$ we have, by duality and regularization,
+\[
+\sup\Bigl\{\int W|f|^2\,d\mu:W\in C^\infty(\T^d),\ W\ge0,\ \|W\|_p\le1\Bigr\}=\bigl\||f|^2\bigr\|_{p'}=\|f\|_{2p'}^2 .
+\]
+Since $K_p(d)=\infty$, for every $M$ there are $E$ and $W\in C^\infty(\T^d)$ with $W\ge0$, $\|W\|_p\le1$ and $a:=\|P_EWP_E\|\ge M$. The operator $P_EWP_E$ is nonnegative and $\cE_E$ has finite dimension. So there is $h\in\cE_E$ with $\|h\|=1$ and $P_E(Wh)=ah$. Clearly $a\le\|W\|_\infty$.
+
+\emph{Step 2: averaging.} Let $c>0$, let $m\ge1$ be an integer, and let $L=m^2(H_0-E)+cW$. We claim that for $t\ge0$
+\begin{equation}\label{eq:averaging}
+\|e^{-itL}h-e^{-itca}h\|\le\frac{2c}{m^2}\,\|W\|_\infty\bigl(1+ct\|W\|_\infty\bigr) .
+\end{equation}
+The function $b=Wh-ah$ is orthogonal to $\cE_E$. Since the eigenvalues of $H_0$ are integers, there is $w$ in the domain of $H_0$ with $(H_0-E)w=b$ and $\|w\|\le\|b\|\le\|Wh\|\le\|W\|_\infty$. We have $Lh=cah+cb$, and so Duhamel's formula gives
+\[
+e^{-itL}h-e^{-itca}h=-i\int_0^te^{-i(t-\tau)L}e^{-i\tau ca}\,cb\,d\tau,\qquad cb=c(H_0-E)w=\frac c{m^2}(L-cW)w .
+\]
+In the term with $Lw$ we integrate by parts, using $\frac d{d\tau}e^{-i(t-\tau)L}w=ie^{-i(t-\tau)L}Lw$. This term contributes at most $\frac c{m^2}(2+cat)\|w\|$, and the term with $cWw$ contributes at most $\frac c{m^2}\,ct\|W\|_\infty\|w\|$. Since $a\le\|W\|_\infty$, this proves \eqref{eq:averaging}.
+
+\emph{Step 3: scaling.} Let $V(x)=cW(mx)$. The map $x\mapsto mx$ preserves $\mu$. Hence $\|V\|_p=c\|W\|_p\le c$, and $(Sg)(x)=g(mx)$ defines an isometry $S$ of $L^2(\T^d)$ into itself. We have $H_0S=m^2SH_0$ and $V\cdot Sg=S(cWg)$. So $U_V(t)S=Se^{-it(m^2H_0+cW)}$ and $U_0(t)S=Se^{-itm^2H_0}$, and with $H_0h=Eh$ we get
+\begin{equation}\label{eq:scaling}
+\|(U_V(t)-U_0(t))Sh\|=\|e^{-itL}h-h\| .
+\end{equation}
+
+\emph{Step 4: conclusion.} Let $n\ge1$. We take $M=n^2$ in Step~1, $c=2\pi n/a\le2\pi/n$ and $t_n=\frac1{2n}$, so that $cat_n=\pi$. By \eqref{eq:scaling} and \eqref{eq:averaging}
+\[
+\|U_V(t_n)-U_0(t_n)\|\ge|e^{-i\pi}-1|-\frac{2c}{m^2}\,\|W\|_\infty\bigl(1+ct_n\|W\|_\infty\bigr)\ge2-\frac1n
+\]
+if $m$ is large enough. We call this potential $V_n$. Then $V_n\ge0$ is smooth and $\|V_n\|_p\le2\pi/n$. Let $V_0$ be bounded and real. By \eqref{eq:duhamel}, $U_{V_0+V_n}(t_n)$ differs from $U_{V_n}(t_n)$, and $U_{V_0}(t_n)$ from $U_0(t_n)$, by at most $t_n\|V_0\|_\infty$ in norm. Hence
+\[
+\|U_{V_0+V_n}(t_n)-U_{V_0}(t_n)\|\ge2-\frac1n-2t_n\|V_0\|_\infty\ \longrightarrow\ 2 .
+\]
+Since $t_n\to0$ and since the norms are at most $2$, the theorem is proved.\qed
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:suff}}{Proof of Theorem 2}}\label{sec:suff}
+
+\subsection{A criterion}\label{subsec:criterion}
+The following proposition is used for Theorem~\ref{thm:suff} and for Theorem~\ref{thm:smooth}.
+
+\begin{proposition}\label{prop:criterion}
+Let $X$ be a linear space of bounded real functions on $\T^d$ with a norm $\|\cdot\|_X$. Suppose that there are $C_1>0$ and $0<\theta\le1$ such that
+\begin{equation}\label{eq:res}
+\bigl\||F_1|^{1/2}(H_0-z)^{-1}|F_2|^{1/2}\bigr\|\le C_1|\Im z|^{-\theta}\|F_1\|_X^{1/2}\|F_2\|_X^{1/2}
+\end{equation}
+for all $F_1,F_2\in X$ and all $z$ with $|\Im z|\ge1$. Let $R,T>0$ and $\Lambda=\max(1,(2C_1R)^{1/\theta})$. Then for all $V_1,V_2\in X$ with $\|V_1\|_X,\|V_2\|_X\le R$
+\[
+\sup_{0\le t\le T}\|U_{V_1}(t)-U_{V_2}(t)\|\le4C_1e^{2\Lambda T}\|V_1-V_2\|_X .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $V,F\in X$ with $\|V\|_X\le R$, and put $H=H_0+V$ and $A=|F|^{1/2}$.
+
+\emph{Step 1: the perturbed resolvent.} We show that
+\begin{equation}\label{eq:pert}
+\|A(H-z)^{-1}A\|\le2C_1\|F\|_X\qquad(|\Im z|\ge\Lambda).
+\end{equation}
+Let $v=|V|^{1/2}$, $\sigma=\sgn V$ and $G_0=(H_0-z)^{-1}$. By \eqref{eq:res} we have $\|vG_0v\|\le C_1\Lambda^{-\theta}R\le\frac12$. The resolvent identity gives
+\[
+(H-z)^{-1}=G_0-G_0v\sigma\bigl(1+vG_0v\sigma\bigr)^{-1}vG_0 .
+\]
+So by \eqref{eq:res} the norm in \eqref{eq:pert} is at most $C_1\|F\|_X+2(C_1\Lambda^{-\theta})^2R\|F\|_X\le2C_1\|F\|_X$.
+
+\emph{Step 2: smoothing.} We show that for all $\vphi\in L^2(\T^d)$ and for both signs
+\begin{equation}\label{eq:smoothing}
+\int_0^T\|Ae^{\pm itH}\vphi\|^2\,dt\le4C_1e^{2\Lambda T}\|F\|_X\|\vphi\|^2 .
+\end{equation}
+For $t>0$ let $(\Phi\vphi)(t)=e^{-\Lambda t}Ae^{-itH}\vphi$. This defines a bounded operator $\Phi$ from $L^2(\T^d)$ to $L^2((0,\infty);L^2(\T^d))$, and
+\[
+(\Phi\Phi^*g)(t)=\int_0^\infty e^{-\Lambda(t+\tau)}Ae^{-i(t-\tau)H}Ag(\tau)\,d\tau .
+\]
+Let $J$ be the convolution with the operator-valued function $\one_{\{t>0\}}\,e^{-\Lambda t}Ae^{-itH}A$, and let $M$ be the multiplication by $e^{-2\Lambda t}$. We write $e^{-\Lambda(t+\tau)}$ as $e^{-\Lambda(t-\tau)}e^{-2\Lambda\tau}$ for $\tau<t$ and as $e^{-2\Lambda t}e^{-\Lambda(\tau-t)}$ for $\tau>t$, and we see that $\Phi\Phi^*=JM+MJ^*$. Since
+\[
+\int_0^\infty e^{i\lambda t}e^{-\Lambda t}Ae^{-itH}A\,dt=-iA(H-\lambda-i\Lambda)^{-1}A\qquad(\lambda\in\R),
+\]
+Plancherel's theorem and \eqref{eq:pert} give $\|J\|\le2C_1\|F\|_X$. Hence $\|\Phi\|^2=\|\Phi\Phi^*\|\le4C_1\|F\|_X$, and \eqref{eq:smoothing} follows for $e^{-itH}$. The case of $e^{itH}$ follows by complex conjugation, because $V$ is real.
+
+\emph{Step 3: Duhamel's formula.} Let $F=V_1-V_2$. By \eqref{eq:duhamel}, for $0\le t\le T$ and $\vphi,\psi\in L^2(\T^d)$,
+\[
+\bigl|\langle\psi,(U_{V_1}(t)-U_{V_2}(t))\vphi\rangle\bigr|\le\int_0^t\bigl\||F|^{1/2}U_{V_1}(\tau-t)\psi\bigr\|\,\bigl\||F|^{1/2}U_{V_2}(\tau)\vphi\bigr\|\,d\tau .
+\]
+We use the Cauchy--Schwarz inequality and then \eqref{eq:smoothing} for $V=V_1$ and for $V=V_2$. So the right-hand side is at most $4C_1e^{2\Lambda T}\|F\|_X\|\vphi\|\|\psi\|$.
+\end{proof}
+
+\subsection{\texorpdfstring{The resolvent bound in $L^p$}{The resolvent bound in Lp}}\label{subsec:resolvent}
+Let $K=K_{p_0}(d)<\infty$ and $p_0<p<\infty$. We put
+\[
+q_0=2p_0',\qquad q=2p',\qquad\theta=1-\frac{p_0}p\in(0,1),\qquad\text{so that}\quad\frac1q=\frac{1-\theta}{q_0}+\frac\theta2 .
+\]
+We show that there is $C_1$, depending only on $K$ and $\theta$, such that
+\begin{equation}\label{eq:lpres}
+\|(H_0-z)^{-1}g\|_q\le C_1|\Im z|^{-\theta}\|g\|_{q'}\qquad(g\in L^2(\T^d),\ |\Im z|\ge1).
+\end{equation}
+Let $z=x+iy$. We divide the set of integers $E\ge0$ into
+\begin{equation}\label{eq:windows}
+I_0=\{E:|E-x|<|y|\}\qquad\text{and}\qquad I_j=\{E:2^{j-1}|y|\le|E-x|<2^j|y|\}\quad(j\ge1),
+\end{equation}
+and we put $R_j=\sum_{E\in I_j}(E-z)^{-1}P_E$ for $j\ge0$. Since $2^j|y|\ge1$, the set $I_j$ has at most $3\cdot2^j|y|$ elements. For $E\in I_j$ we have $|E-z|\ge2^{j-1}|y|$. Moreover $\|P_E\|_{L^{q_0'}\to L^{q_0}}=\|P_EP_E^*\|_{L^{q_0'}\to L^{q_0}}=\|P_E\|_{L^2\to L^{q_0}}^2\le K^2$. Hence
+\[
+\|R_j\|_{L^{q_0'}\to L^{q_0}}\le6K^2,\qquad\|R_j\|_{L^2\to L^2}\le\frac2{2^j|y|},
+\]
+and by the Riesz--Thorin theorem $\|R_j\|_{L^{q'}\to L^q}\le(6K^2)^{1-\theta}\bigl(2/(2^j|y|)\bigr)^\theta$. The sum over $j\ge0$ converges because $\theta>0$, and $\sum_jR_jg=(H_0-z)^{-1}g$ in $L^2$. This proves \eqref{eq:lpres}.
+
+By H\"older's inequality $\||F|^{1/2}u\|\le\|F\|_p^{1/2}\|u\|_q$ and $\||F|^{1/2}u\|_{q'}\le\|F\|_p^{1/2}\|u\|$. So \eqref{eq:lpres} implies \eqref{eq:res} for the space $X$ of all bounded real functions with the norm $\|\cdot\|_p$.
+
+\subsection{Conclusion}\label{subsec:conclusion}
+For $p=\infty$ the theorem follows from \eqref{eq:duhamel}. Let $p_0<p<\infty$ and $R,T>0$. By Proposition~\ref{prop:criterion} there is $C$ such that $\|U_{V_1}(t)-U_{V_2}(t)\|\le C\|V_1-V_2\|_p$ for $0\le t\le T$ and all \emph{bounded} real $V_1,V_2$ with $\|V_i\|_p\le R$. Now let $V_1,V_2\in L^p(\T^d)$ be real with $\|V_i\|_p\le R$, and let $V_i^{(k)}=V_i\one_{\{|V_i|\le k\}}$. Then $\|V_i^{(k)}\|_p\le R$ and $V_i^{(k)}\to V_i$ in $L^p$. As we noted after Theorem~\ref{thm:arith}, $p>\max(1,d/2)$. (The proof of Theorem~\ref{thm:arith}(a) in Section~\ref{sec:arith} does not use the present section.) By Lemma~\ref{lem:forms} the operators $U_{V_i^{(k)}}(t)$ converge strongly to $U_{V_i}(t)$. So the inequality for $V_1^{(k)},V_2^{(k)}$ gives the inequality for $V_1,V_2$ as $k\to\infty$.\qed
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:arith}}{Proof of Theorem 3}}\label{sec:arith}
+
+For integers $\lambda\ge1$ let
+\begin{equation}\label{eq:flambda}
+r_d(\lambda)=\#\{k\in\Z^d:|k|^2=\lambda\},\qquad f_\lambda(x)=\sum_{|k|^2=\lambda}e^{ik\cdot x} .
+\end{equation}
+Then $f_\lambda\in\cE_\lambda$ and $\|f_\lambda\|=r_d(\lambda)^{1/2}$. Let $\omega_d$ be the volume of the unit ball in $\R^d$. In this section $c$ and $C$ denote positive constants that depend only on $d$ and $q$.
+
+\begin{lemma}\label{lem:average}
+Let $d\ge3$, let $Q\ge1$ and $b$ be integers, and suppose that the number $N$ of all $k\in(\Z/Q)^d$ with $|k|^2\equiv b$ mod $Q$ is positive. Then there are arbitrarily large $\lambda\equiv b$ mod $Q$ with
+\[
+r_d(\lambda)\ge\frac{\omega_d}2\,\frac N{Q^{d-1}}\,\lambda^{\frac d2-1} .
+\]
+\end{lemma}
+
+\begin{proof}
+As $Y\to\infty$, the number of $k\in\Z^d$ with $0<|k|^2\le Y$ and $|k|^2\equiv b$ mod $Q$ is asymptotic to $\omega_dY^{d/2}NQ^{-d}$. For these $k$ the number $|k|^2$ takes at most $Y/Q+1$ values. So if $Y$ is large, then one of these values $\lambda\le Y$ satisfies $r_d(\lambda)\ge\frac{\omega_d}2NQ^{1-d}Y^{d/2-1}$. This gives the inequality. Since $d\ge3$, the lower bound tends to infinity with $Y$, and so does $\lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:peak}
+If $r_d(\lambda)>0$ and $2\le q\le\infty$, then $\|f_\lambda\|_q/\|f_\lambda\|\ge c\,r_d(\lambda)^{1/2}\lambda^{-d/(2q)}$.
+\end{lemma}
+
+\begin{proof}
+If $|x|\le\lambda^{-1/2}$ and $|k|^2=\lambda$, then $\Re e^{ik\cdot x}\ge\cos1>\frac12$. So $|f_\lambda|\ge\frac12r_d(\lambda)$ on this ball, and $\|f_\lambda\|_q\ge c\,r_d(\lambda)\lambda^{-d/(2q)}$.
+\end{proof}
+
+\emph{Proof of \textup{(a)} and \textup{(c)}.} Let $d\ge3$, $1\le p<d/2$ and $q=2p'$. By Lemma~\ref{lem:average} with $Q=1$ we have $r_d(\lambda)\ge c\lambda^{d/2-1}$ for arbitrarily large $\lambda$. For these $\lambda$ the quotient in Lemma~\ref{lem:peak} is at least $c\lambda^\gamma$ with $\gamma=\frac{d-2}4-\frac d{2q}=\frac d{4p}-\frac12>0$. This proves (a). For (c) we note that $\|f_\lambda\|_\infty/\|f_\lambda\|=r_2(\lambda)^{1/2}$ if $d=2$, and that $r_2(5^j)=4(j+1)$ is unbounded.
+
+\emph{Preparations for \textup{(b)}.} By \eqref{eq:Kp}, $K_{d/2}(d)$ is the supremum of $\|f\|_q$ over all $L^2$-normalized eigenfunctions $f$, where $q=\frac{2d}{d-2}$. From now on $p$ denotes odd primes. Let $e_p(x)=e^{2\pi ix/p}$, let $(\frac\cdot p)$ be the Legendre symbol, and let $g_p=\sum_{x\in\F_p}e_p(x^2)=\sum_{a\in\F_p}(\frac ap)e_p(a)$ be the Gauss sum. Then $g_p^2=(\frac{-1}p)p$, and for $a\ne0$ and $\kappa$ in $\F_p$ we get by completing the square
+\begin{equation}\label{eq:gauss}
+\sum_{x\in\F_p}e_p(ax^2+\kappa x)=\Bigl(\frac ap\Bigr)\,g_p\,e_p\bigl(-(4a)^{-1}\kappa^2\bigr) .
+\end{equation}
+
+\emph{Proof of \textup{(b)} for $d=3$.} Here $q=6$. By \eqref{eq:gauss} the number of $k\in\F_p^3$ with $|k|^2=-1$ is
+\[
+\frac1p\sum_{a\in\F_p}\sum_{k\in\F_p^3}e_p\bigl(a(|k|^2+1)\bigr)=p^2+\frac{g_p^3}p\sum_{a\ne0}\Bigl(\frac ap\Bigr)e_p(a)=p^2+\frac{g_p^4}p=p^2+p .
+\]
+Let $Q$ be the product of all odd primes $p\le y$. By the Chinese remainder theorem and Lemma~\ref{lem:average} with $b=-1$ there are arbitrarily large $\lambda$ with
+\[
+r_3(\lambda)\ge\frac{\omega_3}2\,\lambda^{1/2}\prod_{3\le p\le y}\Bigl(1+\frac1p\Bigr) .
+\]
+By Lemma~\ref{lem:peak} we get $K_{3/2}(3)^2\ge c\prod_{3\le p\le y}(1+\frac1p)$, and the product tends to infinity with $y$.
+
+\emph{Proof of \textup{(b)} for even $d\ge4$.} For even $d\ge6$ we have $r_d(\lambda)\le C\lambda^{d/2-1}$ \cite[Theorem~3.3]{BGSZ26}, and the peak of $f_\lambda$ at the origin is not sufficient. We use that $f_\lambda$ also has peaks at other rational points. For $y\ge5$ let
+\[
+\cP=\{p\le y:p\equiv1\text{ mod }4\},\qquad Q=\prod_{p\in\cP}p,\qquad D=\sum_{p\in\cP}\frac1p .
+\]
+By Dirichlet's theorem $D\to\infty$ as $y\to\infty$. Let $S_p=\{l\in\F_p^d:|l|^2=0\}$ and $S_p^*=S_p\setminus\{0\}$.
+
+\begin{lemma}\label{lem:cone}
+Let $d\ge4$ be even and let $p\equiv1$ mod $4$ be a prime. If $k\in\Z^d$ and $|k|^2\equiv0$ mod $p$, then
+\[
+\sum_{l\in S_p}e_p(k\cdot l)=p^{\frac d2-1}(p-1)+p^{d-1}\,\one_{\{k\equiv0\text{ mod }p\}} .
+\]
+\end{lemma}
+
+\begin{proof}
+The sum is $\frac1p\sum_{a\in\F_p}\sum_{l\in\F_p^d}e_p(a|l|^2+k\cdot l)$. The term with $a=0$ is $p^{d-1}\one_{\{k\equiv0\}}$. For $a\ne0$ the sum over $l$ is $(\frac ap)^dg_p^d\,e_p(-(4a)^{-1}|k|^2)$ by \eqref{eq:gauss}. This is equal to $p^{d/2}$, because $d$ is even, $g_p^2=p$ and $|k|^2\equiv0$.
+\end{proof}
+
+With $k=0$ we see that $p^{d-1}\le|S_p|\le2p^{d-1}$. If $|k|^2\equiv0$ mod $p$, then, since $p\ge5$,
+\begin{equation}\label{eq:cone}
+\sum_{l\in S_p^*}e_p(k\cdot l)\ge p^{\frac d2-1}(p-1)-1\ge\tfrac12\,p^{d/2} .
+\end{equation}
+By the Chinese remainder theorem the number $N$ in Lemma~\ref{lem:average} for our $Q$ and $b=0$ is $\prod_{p\in\cP}|S_p|\ge Q^{d-1}$. So we can choose a multiple $\lambda$ of $Q$ with
+\begin{equation}\label{eq:lambda}
+r_d(\lambda)\ge\frac{\omega_d}2\,\lambda^{\frac d2-1}\qquad\text{and}\qquad\lambda^{1/2}>y^2 .
+\end{equation}
+
+We fix an even function $\phi\ge0$ in $C_c^\infty(\R^d)$ with support in $\{|u|\le\frac12\}$ and $\int\phi=1$. For $x\in\T^d$ let
+\[
+G(x)=\sum_{p\in\cP}p^{-\frac d2-1}\sum_{l\in S_p^*}\phi\Bigl(\lambda^{1/2}\Bigl(x-\frac{2\pi l}p\Bigr)\Bigr),
+\]
+where $x-\frac{2\pi l}p\in\T^d$ is represented by a vector in $[-\pi,\pi)^d$.
+The points $2\pi l/p$ with $p\in\cP$ and $l\in S_p^*$ are different points of $\T^d$. The coordinates of the difference of two of them are integer multiples of $2\pi/(pp')$ with $p,p'\le y$, so their distance is at least $2\pi/y^2$. By \eqref{eq:lambda} the terms of $G$ have disjoint supports. Let $q'=\frac{2d}{d+2}$ be the exponent conjugate to $q$. Since $(\frac d2+1)q'=d$ and $|S_p^*|\le2p^{d-1}$,
+\[
+\|G\|_{q'}^{q'}=C\lambda^{-d/2}\sum_{p\in\cP}p^{-d}\,|S_p^*|\le2C\lambda^{-d/2}\,D .
+\]
+On the other hand, let $|k|^2=\lambda$. Then $|k|^2\equiv0$ mod $p$ for all $p\in\cP$, and $\int\phi(u)e^{i\lambda^{-1/2}k\cdot u}\,du$ is a real number that is at least $\cos\frac12>\frac12$. So by \eqref{eq:cone}
+\[
+\int f_\lambda G\,d\mu\ge c\lambda^{-d/2}\sum_{|k|^2=\lambda}\ \sum_{p\in\cP}p^{-\frac d2-1}\sum_{l\in S_p^*}e_p(k\cdot l)\ge c\lambda^{-d/2}\,r_d(\lambda)\,D .
+\]
+By H\"older's inequality, and since $\frac d{2q}=\frac{d-2}4$,
+\[
+\|f_\lambda\|_q\ge\frac{\int f_\lambda G\,d\mu}{\|G\|_{q'}}\ge c\,r_d(\lambda)\,\lambda^{-\frac d2(1-\frac1{q'})}\,D^{1-\frac1{q'}}=c\,r_d(\lambda)\,\lambda^{-\frac{d-2}4}\,D^{\frac1q} .
+\]
+Together with \eqref{eq:lambda} this gives
+\[
+\frac{\|f_\lambda\|_q}{\|f_\lambda\|}\ge c\Bigl(\frac{r_d(\lambda)}{\lambda^{d/2-1}}\Bigr)^{1/2}D^{\frac1q}\ge c\,D^{\frac{d-2}{2d}} .
+\]
+The right-hand side tends to infinity with $y$, and so $K_{d/2}(d)=\infty$.\qed
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:smooth}}{Proof of Theorem 4}}\label{sec:smooth}
+
+If $r>r_0:=\frac{d+2}2$ and $0<s'<s$, then $\|V\|_{s',r_0}\le C\|V\|_{s,r}$ by H\"older's inequality. So we may assume that
+\[
+r=\frac{d+2}2,\qquad q:=2r'=\frac{2(d+2)}d,\qquad\theta:=1-\frac2q=\frac2{d+2} .
+\]
+In this section $C$ denotes constants that depend only on $d$ and $s$. By \eqref{eq:sobolev}, $\||V|\|_{s,r}\le\|V\|_{s,r}$.
+
+\begin{lemma}\label{lem:window}
+Let $W\ge0$ be a bounded function in $W^{s,r}(\T^d)$, let $I$ be a set of $M\ge1$ consecutive integers, and let $f\in\Ran\one_I(H_0)$. Then
+\[
+\int W|f|^2\,d\mu\le CM^{1-\theta}\|W\|_{s,r}\|f\|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: reduction to short times.} Let $E_0$ be the midpoint of $I$. Let $\chi\ge0$ be an even function in $C_c^\infty(-\frac12,\frac12)$ with integral $1$. Then $\hat\chi(\tau)=\int\chi(t)e^{-it\tau}\,dt\ge\cos\frac12>\frac12$ for $|\tau|\le1$. Put $g=\sum_{E\in I}\hat\chi\bigl(\frac{E-E_0}M\bigr)^{-1}P_Ef$ and $u(t)=e^{-itH_0}g$. Then $\|g\|\le2\|f\|$ and
+\[
+f=\int M\chi(Mt)\,e^{itE_0}\,u(t)\,dt .
+\]
+Since $M\chi(Mt)$ is a probability density and $W\ge0$, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:short}
+\int W|f|^2\,d\mu\le CM\int_{|t|\le1/M}\int W|u(t)|^2\,d\mu\,dt .
+\end{equation}
+
+\emph{Step 2: decomposition of $W$.} Let $\eta\in C_c^\infty((-1,1)^d)$ be real and even with $\eta=1$ near $0$, and let $\zeta_N(x)=\sum_{k\in\Z^d}\eta(k/N)e^{ik\cdot x}$. Then $\int\zeta_N\,d\mu=1$ and $|\zeta_N(x)|\le C_AN^d(1+N|x|)^{-A}$ for every $A$, where $|x|$ is the distance from $0$ in $\T^d$. By Minkowski's and H\"older's inequalities
+\begin{align*}
+\|W-\zeta_N*W\|_r&\le\int|\zeta_N(x)|\,\|W-W(\,\cdot-x)\|_r\,d\mu(x)\\
+&\le\|W\|_{s,r}\Bigl(\int\bigl(|\zeta_N(x)|\,|x|^{s+d/r}\bigr)^{r'}d\mu(x)\Bigr)^{1/r'}\le CN^{-s}\|W\|_{s,r} .
+\end{align*}
+Let $W_0=\zeta_1*W$ and $W_j=\zeta_{2^j}*W-\zeta_{2^{j-1}}*W$ for $j\ge1$. Then $W=\sum_{j\ge0}W_j$ in $L^r$, the frequencies of $W_j$ lie in $(-N,N)^d$ with $N=2^j$, and $\|W_j\|_r\le C2^{-js}\|W\|_{s,r}$.
+
+\emph{Step 3: one piece.} Fix $j$ and $N=2^j$. For $\nu\in\Z^d$ let $g_\nu$ be the part of $g$ with frequencies in $N\nu+[0,N)^d$, and let $u_\nu(t)=e^{-itH_0}g_\nu$. If $\int W_ju_\nu\overline{u_{\nu'}}\,d\mu\ne0$, then all coordinates of $\nu-\nu'$ belong to $\{-1,0,1\}$. So $\bigl|\int W_j|u|^2\,d\mu\bigr|\le3^d\sum_\nu\int|W_j||u_\nu|^2\,d\mu$. By H\"older's inequality, first in $x$ and then in $t$,
+\begin{equation}\label{eq:piece}
+\int_{|t|\le1/M}\int|W_j||u_\nu|^2\,d\mu\,dt\le\|W_j\|_r\int_{|t|\le1/M}\|u_\nu(t)\|_q^2\,dt\le\|W_j\|_r\Bigl(\frac2M\Bigr)^\theta\|u_\nu\|_{L^q([-\pi,\pi]\times\T^d)}^2 .
+\end{equation}
+Let $g_\nu=e^{iN\nu\cdot x}h_\nu$. The frequencies of $h_\nu$ lie in $[0,N)^d$, and $|u_\nu(t,x)|=|(e^{-itH_0}h_\nu)(x-2tN\nu)|$. We apply the Strichartz inequality of Bourgain and Demeter \cite[Theorem~2.4]{BD15} to $h_\nu$ (in their notation $n=d+1$, $\theta_i=1$ and $p=\frac{2(n+1)}{n-1}=q$) and get $\|u_\nu\|_{L^q([-\pi,\pi]\times\T^d)}\le C_\eps N^\eps\|g_\nu\|$ for every $\eps>0$. We take $\eps=s/4$ and add over $\nu$:
+\[
+\int_{|t|\le1/M}\Bigl|\int W_j|u|^2\,d\mu\Bigr|\,dt\le C\,2^{2\eps j}\,2^{-js}\,M^{-\theta}\|W\|_{s,r}\|g\|^2=C\,2^{-js/2}\,M^{-\theta}\|W\|_{s,r}\|g\|^2 .
+\]
+Since $g$ is a trigonometric polynomial, we may add over $j$ and get the same bound, without the factor $2^{-js/2}$, for $W$. Together with \eqref{eq:short} this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}]
+Let $X$ be the space of all bounded functions in $W^{s,r}(\T^d)$ with the norm $\|\cdot\|_{s,r}$. We verify \eqref{eq:res}. Let $z=x+iy$ with $|y|\ge1$, and let $I_j$ and $R_j$ be as in Section~\ref{subsec:resolvent}. The set $I_j$ is the union of at most two sets of consecutive integers with at most $3\cdot2^j|y|$ elements each. So Lemma~\ref{lem:window} with $W=|F|$ gives $\||F|^{1/2}\one_{I_j}(H_0)\|^2\le C(2^j|y|)^{1-\theta}\|F\|_{s,r}$ for $F\in X$. Since $|E-z|\ge2^{j-1}|y|$ for $E\in I_j$, we obtain for $F_1,F_2\in X$
+\[
+\bigl\||F_1|^{1/2}R_j|F_2|^{1/2}\bigr\|\le\frac2{2^j|y|}\,C(2^j|y|)^{1-\theta}\|F_1\|_{s,r}^{1/2}\|F_2\|_{s,r}^{1/2}=2C(2^j|y|)^{-\theta}\|F_1\|_{s,r}^{1/2}\|F_2\|_{s,r}^{1/2} .
+\]
+The sum over $j\ge0$ gives \eqref{eq:res}. By Proposition~\ref{prop:criterion} the estimate \eqref{eq:lip} holds for bounded $V_1,V_2$. For general $V_1,V_2\in W^{s,r}(\T^d)$ with $\|V_i\|_{s,r}\le R$ let $\rho_\eps\ge0$ be a smooth approximate identity on $\T^d$ with $\int\rho_\eps\,d\mu=1$. The norm \eqref{eq:sobolev} does not change if $V$ is translated, and since $r<\infty$, translations are continuous in this norm. So by Minkowski's inequality the smooth functions $\rho_\eps*V_i$ have norm at most $R$ in $W^{s,r}$, we have $\|\rho_\eps*(V_1-V_2)\|_{s,r}\le\|V_1-V_2\|_{s,r}$, and $\rho_\eps*V_i\to V_i$ in $W^{s,r}$ as $\eps\to0$. Since $r>\max(1,\frac d2)$, Lemma~\ref{lem:forms} shows that the estimate remains true in the limit.
+\end{proof}
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. A first version passed a hostile audit and a blind reconstruction by independent AI workers. In the blind reconstruction only the statements of Theorems~\ref{thm:nec}, \ref{thm:suff} and~\ref{thm:arith} were given; Theorem~\ref{thm:smooth} and the deduction of Corollary~\ref{cor:answer} were checked by the audit only. This audit changed the statements about scope and credit, but not the proofs. After it some proofs were changed: Lemma~\ref{lem:forms} and, for $d=3$ in Theorem~\ref{thm:arith}(b), the residue class $-1$ modulo $p$ were taken from the blind reconstruction; in Theorem~\ref{thm:arith}(b) the case $d=4$ is now treated together with the other even $d$; the common steps of Theorems~\ref{thm:suff} and~\ref{thm:smooth} are stated once, as Proposition~\ref{prop:criterion}; and the last step in the proof of Theorem~\ref{thm:smooth} is new. The new text was checked line by line in a second hostile audit by an AI worker, which led to small additions and corrections in the text, but to no change of an argument. The result of Theorem~\ref{thm:arith}(b) was also obtained in this project's work on uniform resolvent estimates on tori (Problem P291 of its collection), with similar arithmetic (for $d=3$ with the residue class $0$ modulo $p^2$ in place of $-1$ modulo $p$) and a different analytic argument. The paper is unrefereed, and no human has checked the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[BBZ13]{BBZ13} J.~Bourgain, N.~Burq and M.~Zworski, \emph{Control for Schr\"odinger operators on $2$-tori: rough potentials}, J. Eur. Math. Soc. (JEMS) \textbf{15} (2013), no.~5, 1597--1628; arXiv:1301.1282.
+
+\bibitem[BD15]{BD15} J.~Bourgain and C.~Demeter, \emph{The proof of the $l^2$ decoupling conjecture}, Ann. of Math. (2) \textbf{182} (2015), no.~1, 351--389; arXiv:1403.5335v3. We use the numbering of the arXiv version.
+
+\bibitem[BGSZ26]{BGSZ26} N.~Burq, P.~Germain, M.~Sorella and H.~Zhu, \emph{Trace and observability inequalities for Laplace eigenfunctions on the torus}, Forum Math. Sigma \textbf{14} (2026), e47, 1--26; arXiv:2507.16599.
+
+\bibitem[Bo13]{Bo13} J.~Bourgain, \emph{Moment inequalities for trigonometric polynomials with spectrum in curved hypersurfaces}, Israel J. Math. \textbf{193} (2013), no.~1, 441--458; arXiv:1107.1129. We use the numbering of the arXiv version.
+
+\bibitem[Ke13]{Ke13} P.~Kerdelhu\'e, \emph{Quasimodes and unstability for linear Schr\"odinger equation on manifolds}, arXiv:1312.4480v1, 16 December 2013. Preprint, not refereed.
+
+\bibitem[Pe26]{Pe26} D.~Pezzi, \emph{Sharp eigenfunction bounds on the torus for large $p$}, arXiv:2603.10927v2, 6 April 2026. Preprint, not refereed.
+
+\bibitem[XZ26]{XZ26} G.~Xie and C.~Zhang, \emph{Sharp bounds for toral eigenfunctions and threefold additive energy on circles}, arXiv:2610.37423v2, 20 November 2026. Preprint, not refereed.
+
+\bibitem[ZZ26]{ZZ26} L.~Zhang and W.~Zhang, \emph{Bourgain's conjecture for the two-torus via Vojta's height inequality}, arXiv:2612.21341v1, 14 December 2026. Preprint, not refereed. The authors used AI tools and report a formalization in Lean~4.
+
+\end{thebibliography}
+
+\end{document}

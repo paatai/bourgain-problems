@@ -1,0 +1,24 @@
+L=1: 2 functions on |T|=4 points, p=1.0
+   biorthogonality residual 0.0
+   diagonal of beta before scaling: min, max = 1.0 1.0
+   kappa=1.000000, eps=0.125000, largest off-diagonal |beta_nk|=0.0000 (between f_n and g_n: 0.0000)
+   max_k |<mu,psi_k^{x3}> - (theta_k - e_k)| = 0.0
+   max_k |e_k| = 0 (proved: <= 1/2)
+   ||mu||_1 = 0.2500 (proved: <= 4 kappa^2/eps = 32.00)
+   two-factor pairing main term theta_k + leak_k, k = f_1 and g_1: [ 1.+0.j -1.+0.j]  leak: [0.+0.j 0.+0.j]
+L=2: 6 functions on |T|=32 points, p=1.0
+   biorthogonality residual 0.0
+   diagonal of beta before scaling: min, max = 0.9283813728906053 0.9283813728906057
+   kappa=1.077144, eps=0.107736, largest off-diagonal |beta_nk|=0.0000 (between f_n and g_n: 0.0000)
+   max_k |<mu,psi_k^{x3}> - (theta_k - e_k)| = 1.1102230246251565e-15
+   max_k |e_k| = 5.666e-16 (proved: <= 1/2)
+   ||mu||_1 = 0.5859 (proved: <= 4 kappa^2/eps = 43.08)
+   two-factor pairing main term theta_k + leak_k, k = f_1 and g_1: [ 1.+0.j -1.-0.j]  leak: [-0.+0.j  0.-0.j]
+Lemma 2 by linear programming (no symmetry, correlated psi_1, psi_2):
+   seed 0: minimal kappa in [1.1395, 1.1450], dual value 1.1431, mu_4-constant 1.1462, RS constant alpha 1.2880: True
+   seed 1: minimal kappa in [1.9648, 1.9743], dual value 1.9697, mu_4-constant 1.9800, RS constant alpha 2.1450: True
+   seed 2: minimal kappa in [1.5178, 1.5252], dual value 1.5204, mu_4-constant 1.5204, RS constant alpha 1.7034: True
+   seed 3: minimal kappa in [0.5696, 0.5724], dual value 0.5713, mu_4-constant 0.5768, RS constant alpha 0.6700: True
+   seed 4: minimal kappa in [0.6662, 0.6694], dual value 0.6682, mu_4-constant 0.6690, RS constant alpha 0.7446: True
+   seed 5: minimal kappa in [0.7570, 0.7607], dual value 0.7594, mu_4-constant 0.7594, RS constant alpha 0.8425: True
+ALL CHECKS PASSED: True

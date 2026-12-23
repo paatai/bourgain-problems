@@ -1,0 +1,103 @@
+
+\section{Preparations}\label{sec:prep}
+
+\subsection{Reductions}\label{subsec:red}
+The operator $H$ does not change if $(\alpha,x,y)$ is replaced by $(-\alpha,-x,-y)$. The map $\psi(n)\mapsto(-1)^n\psi(n)$ and the shift $y\mapsto y+\frac12$ transform $H$ into $-H$. So $L_{\alpha,\lambda}(E)$ is even in $\alpha$ and in $E$. The second symmetry replaces $\kappa$ by $\pi-\kappa$ and the signed distance $\varrho$ of $\frac{q\kappa}\pi$ to the nearest integer by $-\varrho$. The condition $\|\frac{2q\kappa}\pi\|_\T\ge\rho$ means $\frac\rho2\le|\varrho|\le\frac12-\frac\rho2$. So we may assume that
+\begin{equation}\label{eq:param}
+\alpha=\frac pq+\eps,\quad\eps>0,\qquad\frac{q\kappa}\pi=\nk+\varrho,\quad\nk\in\Z,\quad\frac\rho2\le\varrho\le\frac12-\frac\rho2 .
+\end{equation}
+Put
+\begin{equation}\label{eq:scales}
+\ell=\frac1{q\eps},\qquad\vartheta=\frac\kappa\pi=\frac{\nk+\varrho}q,\qquad s=\frac A{2\sin\kappa},\qquad\text{so that}\quad\ell\,L_*(E)=\frac{s^2}4 .
+\end{equation}
+Since $\kappa$ and $\pi-\kappa$ are at least $\frac{\pi\rho}{2q}$, we have $\frac A2\le s\le s_1:=A_1/(2\sin\frac{\pi\rho}{2q})$.
+
+\emph{Constants.} The letters $C,c$ denote positive absolute constants. $C_1$ may depend on $q,\rho,A_1$, and $C_{1,T}$ may also depend on a number $T$. Their values change from line to line. No constant depends on $x,y$, on the index $K$ of a cell, or on $\tau\in[-1,1]$. In particular $C_1$ does not depend on $T$.
+
+\subsection{The complex phase}\label{subsec:complex}
+For $\tau\in\R$ let $V_\tau(n)=\lambda\cos(2\pi\theta_n+i\tau)$ with $\theta_n=y+nx+\frac{n(n-1)}2\alpha$, and let $M_n(x,y;\tau)\in SL(2,\C)$ be the transfer matrices of the equation $\psi(n+1)+\psi(n-1)+V_\tau(n)\psi(n)=E\psi(n)$. The map $(x,y)\mapsto(x+\alpha,y+x)$ preserves $dx\,dy$ and does not change the imaginary part of $y+\frac{i\tau}{2\pi}$. So by subadditivity
+\[
+\cL(\tau)=\lim_{n\to\infty}\frac1n\int_{\T^2}\log\|M_n(x,y;\tau)\|\,dx\,dy
+\]
+exists, and $\cL(0)=L(E)$.
+
+\begin{lemma}\label{lem:convex}
+The function $\cL$ is convex and even on $\R$.
+\end{lemma}
+
+\begin{proof}
+For fixed $x$ the entries of $M_n$ are trigonometric polynomials in $y+\frac{i\tau}{2\pi}$, and $\log\|M_n\|\ge0$. So $\log\|M_n\|$ is a subharmonic function of $y+\frac{i\tau}{2\pi}$ with period $1$ in $y$, and its mean over $y\in[0,1]$ is a convex function of $\tau$. This remains true after integration in $x$ and in the limit. Since $\lambda$ and $E$ are real, $M_n(x,y;-\tau)=\overline{M_n(x,y;\tau)}$. So $\cL$ is even.
+\end{proof}
+
+\subsection{The interaction picture}\label{subsec:interaction}
+Let $\psi$ be a solution. For each $n$ write $\psi(m)=a_ne^{i\kappa m}+b_ne^{-i\kappa m}$ for $m=n,n+1$, and let $u_n=(a_n,b_n)^T$. The change of variables $(\psi(n+1),\psi(n))\leftrightarrow u_n$ is bounded and has a bounded inverse, uniformly in $n$. Both $u_n$ and $u_{n-1}$ give the same value $\psi(n)$, so $(a_n-a_{n-1})e^{i\kappa n}=-(b_n-b_{n-1})e^{-i\kappa n}=:d$, and the equation gives $2i\sin\kappa\;d=-V_\tau(n)\psi(n)$. Hence
+\begin{equation}\label{eq:W}
+u_n=(1+W_n)u_{n-1},\qquad W_n=iv_n\begin{pmatrix}1&e(-\vartheta n)\\-e(\vartheta n)&-1\end{pmatrix},\qquad v_n=\frac{V_\tau(n)}{2\sin\kappa}.
+\end{equation}
+The matrix in \eqref{eq:W} has trace and determinant $0$, so $\det(1+W_n)=1$.
+
+\subsection{Gauss sums}\label{subsec:gauss}
+Let $\xi=qx+\frac{(q-1)p}2$ and $\beta_j=\frac1q\sum_{n=0}^{q-1}e\bigl(\frac{pn(n-q)}{2q}-\frac{nj}q\bigr)$ for $j\in\Z$. The summand is $q$-periodic in $n$, and $\beta_j$ is $q$-periodic in $j$. By Fourier inversion on $\Z/q\Z$ we have $e\bigl(nx+\frac{n(n-1)}{2q}p\bigr)=\sum_{j\bmod q}\beta_j\,e\bigl(\frac{n(\xi+j)}q\bigr)$. For $K\in\Z$ let
+\[
+c_K=\frac12-\frac{\xi+K}{q\eps},\qquad\psi_j(n)=\frac\eps2(n-c_K)^2+\frac{nj}q,\qquad J=\bigl\{j\in\Z:-\tfrac q2<j\le\tfrac q2\bigr\}.
+\]
+Completing the square we get for every $K$ and all $n\in\Z$
+\begin{equation}\label{eq:gauss}
+e(\theta_n)=e\bigl(y-\tfrac\eps2c_K^2\bigr)\sum_{j\in J}\beta_{K+j}\,e(\psi_j(n)).
+\end{equation}
+If we replace $n$ by $n+r$ in the definition of $\beta_j$ we get
+\begin{equation}\label{eq:betashift}
+\beta_{j-pr}=\beta_j\,e\Bigl(\frac{rj}q-\frac{pr(r-q)}{2q}\Bigr)\qquad(r\in\Z).
+\end{equation}
+Hence all $|\beta_j|$ are equal, and by Parseval's identity $|\beta_j|=q^{-1/2}$. Write $\beta_j=q^{-1/2}e^{ib_j}$. Let $r$ be an integer with $pr\equiv\nk$ modulo $q$. Then \eqref{eq:betashift} for $j$ and for $j+\nk$ gives
+\begin{equation}\label{eq:second}
+b_{j+\nk}+b_{j-\nk}-2b_j\equiv-\frac{2\pi r\nk}q\pmod{2\pi}\qquad\text{for all }j .
+\end{equation}
+So this second difference does not depend on $j$. Let
+\[
+\Gamma_K=2\pi\bigl(y-\tfrac\eps2c_K^2\bigr)+b_K,\qquad z_K=\Gamma_K+i\tau .
+\]
+Since $\frac\lambda{4\sin\kappa}=\frac s2\sqrt{q\eps}$, \eqref{eq:gauss} gives
+\begin{equation}\label{eq:v}
+v_n=\frac{s\sqrt\eps}2\sum_{j\in J}\sum_{\sigma=\pm1}e^{i\sigma(z_K+b_{K+j}-b_K)}\,e(\sigma\psi_j(n)).
+\end{equation}
+
+\subsection{Resonances}\label{subsec:resonances}
+The cell $\mathcal C_K$ is the set of all integers in $(c_K-\frac\ell2,c_K+\frac\ell2]$. Since $c_{K-1}=c_K+\ell$, the cells are a partition of $\Z$, and the right neighbour of $\mathcal C_K$ is $\mathcal C_{K-1}$. By \eqref{eq:v} the entries of $W_n$ are sums of terms $\sqrt\eps\,\mathfrak a_{\mathfrak t}\,e(\varphi_{\mathfrak t}(n))$ with $|\mathfrak a_{\mathfrak t}|\le C_1$. There are at most $8q$ of them. They are indexed by $\mathfrak t=(j,\sigma,\varsigma)$, where
+\[
+\varphi_{\mathfrak t}(n)=\sigma\psi_j(n)+\varsigma\vartheta n,\qquad\varsigma=0\text{ (diagonal entries)},\quad\varsigma=-1\text{ (entry 12)},\quad\varsigma=1\text{ (entry 21)}.
+\]
+For a function $\varphi$ on $\Z$ let $\dot\varphi(n)=\varphi(n)-\varphi(n-1)$. With $\omega_n=\eps(n-\frac12-c_K)$ we have
+\[
+\dot\varphi_{\mathfrak t}(n)=\sigma\Bigl(\omega_n+\frac jq\Bigr)+\varsigma\,\frac{\nk+\varrho}q .
+\]
+We regard $n-\frac12$ as a real variable for a moment. The number $\dot\varphi_{\mathfrak t}$ is an integer only if $\omega_n\in\frac1q\Z$ (for $\varsigma=0$) or $\omega_n\in\pm\frac\varrho q+\frac1q\Z$ (for $\varsigma\ne0$). So all resonances, that is the points $n-\frac12\in\R$ with $\dot\varphi_{\mathfrak t}\in\Z$, are in the set $\{c_{K'},c_{K'}\pm\varrho\ell:K'\in\Z\}$, and $\|\dot\varphi_{\mathfrak t}(n)\|_\T$ is $\eps$ times the distance of $n-\frac12$ to the resonances of $\mathfrak t$. The cell $\mathcal C_K$ contains three points of this set,
+\[
+n_+=c_K-\varrho\ell\ <\ n_0=c_K\ <\ n_-=c_K+\varrho\ell .
+\]
+Any two points of the set have distance at least $\frac{\rho\ell}2$, and so have the three points and the ends of the cell, and the points of the cell and the points of the set outside of the cell. With $r(n)=\min_\bullet|n-n_\bullet|$ we get for small $\eps$
+\begin{equation}\label{eq:nonres}
+\|\dot\varphi_{\mathfrak t}(n)\|_\T\ge\frac\rho5\,\eps\,r(n)\qquad(n\in\mathcal C_K,\ r(n)\ge\eps^{-1/2},\text{ all }\mathfrak t).
+\end{equation}
+The terms that are resonant at the three points are the following (note that $0<2\varrho<1$).
+\begin{itemize}
+\item At $n_0$: $\varsigma=0$, $j=0$, $\sigma=\pm1$.
+\item At $n_+$: $j=j_+\equiv-\nk$ modulo $q$, with $(\sigma,\varsigma)=(1,1)$ and $(-1,-1)$. For integers $n$ we have $\psi_{j_+}(n)+\vartheta n\equiv\frac\eps2(n-n_+)^2+\frac\varrho qc_K-\frac{\varrho^2\ell}{2q}$ modulo $1$.
+\item At $n_-$: $j=j_-\equiv\nk$ modulo $q$, with $(\sigma,\varsigma)=(1,-1)$ and $(-1,1)$. For integers $n$ we have $\psi_{j_-}(n)-\vartheta n\equiv\frac\eps2(n-n_-)^2-\frac\varrho qc_K-\frac{\varrho^2\ell}{2q}$ modulo $1$.
+\end{itemize}
+(For $n_+$ use $\frac{j_+}q+\vartheta\equiv\frac\varrho q$ modulo $1$ and $\eps\ell=\frac1q$.) Put
+\begin{equation}\label{eq:zpm}
+z_K^\pm=z_K+b_{K\mp\nk}-b_K\pm2\pi\frac\varrho qc_K-\pi\frac{\varrho^2\ell}q .
+\end{equation}
+Both numbers have imaginary part $\tau$, and by \eqref{eq:second}
+\begin{equation}\label{eq:sumphase}
+z_K^++z_K^-=2z_K+\chi',\qquad\chi'\in\R\text{ independent of }K,x,y,\tau .
+\end{equation}
+This identity is the main point of the proof. With $t=\sqrt\eps\,(n-n_\bullet)$ the resonant part of $W_n$ near $n_\bullet$ is $\sqrt\eps\,B_\bullet(t)$, where
+\begin{equation}\label{eq:B}
+\begin{gathered}
+B_+(t)=\frac{is}2\begin{pmatrix}0&e^{-iz_K^+}e^{-i\pi t^2}\\-e^{iz_K^+}e^{i\pi t^2}&0\end{pmatrix},\qquad
+B_-(t)=\frac{is}2\begin{pmatrix}0&e^{iz_K^-}e^{i\pi t^2}\\-e^{-iz_K^-}e^{-i\pi t^2}&0\end{pmatrix},\\
+B_0(t)=\frac{is}2\bigl(e^{iz_K}e^{i\pi t^2}+e^{-iz_K}e^{-i\pi t^2}\bigr)\sigma_3,\qquad\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{gathered}
+\end{equation}

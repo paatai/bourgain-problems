@@ -1,0 +1,50 @@
+A. character sums over the cone (exact)
+  d=4 p= 3 p mod 4=3 |S_p|=33 chi=1 tested 81 k (32 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 5, p^(d/2)/2 = 4.5
+  d=4 p= 5 p mod 4=1 |S_p|=145 chi=1 tested 625 k (144 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 19, p^(d/2)/2 = 12.5
+  d=4 p= 7 p mod 4=3 |S_p|=385 chi=1 tested 2401 k (384 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 41, p^(d/2)/2 = 24.5
+  d=4 p=11 p mod 4=3 |S_p|=1441 chi=1 tested 101 k (48 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 109, p^(d/2)/2 = 60.5
+  d=4 p=13 p mod 4=1 |S_p|=2353 chi=1 tested 101 k (42 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 155, p^(d/2)/2 = 84.5
+  d=6 p= 3 p mod 4=3 |S_p|=225 chi=-1 tested 729 k (224 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = -19, p^(d/2)/2 = 13.5
+  d=6 p= 5 p mod 4=1 |S_p|=3225 chi=1 tested 101 k (54 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 99, p^(d/2)/2 = 62.5
+  d=6 p= 7 p mod 4=3 |S_p|=16513 chi=-1 tested 101 k (49 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = -295, p^(d/2)/2 = 171.5
+  d=6 p=11 p mod 4=3 |S_p|=159841 chi=-1 tested 101 k (49 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = -1211, p^(d/2)/2 = 665.5
+  d=6 p=13 p mod 4=1 |S_p|=373321 chi=1 tested 101 k (46 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 2027, p^(d/2)/2 = 1098.5
+  d=8 p= 3 p mod 4=3 |S_p|=2241 chi=1 tested 101 k (65 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 53, p^(d/2)/2 = 40.5
+  d=8 p= 5 p mod 4=1 |S_p|=78625 chi=1 tested 101 k (55 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 499, p^(d/2)/2 = 312.5
+  d=8 p= 7 p mod 4=3 |S_p|=825601 chi=1 tested 101 k (47 on the cone, k!=0): formula OK; min over |k|^2=0 of sum over S_p^* = 2057, p^(d/2)/2 = 1200.5
+  d=3 p= 3 p mod 4=3 |S_p|=9 chi=n/a tested 27 k (8 on the cone, k!=0): formula OK
+  d=3 p= 5 p mod 4=1 |S_p|=25 chi=n/a tested 125 k (24 on the cone, k!=0): formula OK
+  d=3 p= 7 p mod 4=3 |S_p|=49 chi=n/a tested 343 k (48 on the cone, k!=0): formula OK
+  d=3 p=13 p mod 4=1 |S_p|=169 chi=n/a tested 2197 k (168 on the cone, k!=0): formula OK
+  d=5 p= 3 p mod 4=3 |S_p|=81 chi=n/a tested 243 k (80 on the cone, k!=0): formula OK
+  d=5 p= 5 p mod 4=1 |S_p|=625 chi=n/a tested 101 k (46 on the cone, k!=0): formula OK
+  d=5 p= 7 p mod 4=3 |S_p|=2401 chi=n/a tested 101 k (50 on the cone, k!=0): formula OK
+  d=5 p=13 p mod 4=1 |S_p|=28561 chi=n/a tested 101 k (45 on the cone, k!=0): formula OK
+B. sum over l in S_p^* of f_lambda(2 pi l/p), lattice points by enumeration, exact
+  d=4 lambda=65 r_d=672 p= 5 chi= 1: sum=12768 predicted=12768 OK;  mean of f_lambda/r over S_p^* = 0.13194, chi p^(-(d-2)/2) = 0.20000
+  d=4 lambda=65 r_d=672 p=13 chi= 1: sum=104160 predicted=104160 OK;  mean of f_lambda/r over S_p^* = 0.06590, chi p^(-(d-2)/2) = 0.07692
+  d=4 lambda=325 r_d=3472 p= 5 chi= 1: sum=79968 predicted=79968 OK;  mean of f_lambda/r over S_p^* = 0.15995, chi p^(-(d-2)/2) = 0.20000
+  d=4 lambda=325 r_d=3472 p=13 chi= 1: sum=538160 predicted=538160 OK;  mean of f_lambda/r over S_p^* = 0.06590, chi p^(-(d-2)/2) = 0.07692
+  d=6 lambda=65 r_d=53040 p= 5 chi= 1: sum=5250960 predicted=5250960 OK;  mean of f_lambda/r over S_p^* = 0.03071, chi p^(-(d-2)/2) = 0.04000
+  d=6 lambda=65 r_d=53040 p=13 chi= 1: sum=107512080 predicted=107512080 OK;  mean of f_lambda/r over S_p^* = 0.00543, chi p^(-(d-2)/2) = 0.00592
+  d=6 lambda=45 r_d=22776 p= 3 chi=-1: sum=-356928 predicted=-356928 OK;  mean of f_lambda/r over S_p^* = -0.06996, chi p^(-(d-2)/2) = -0.11111
+  d=6 lambda=45 r_d=22776 p= 5 chi= 1: sum=2254824 predicted=2254824 OK;  mean of f_lambda/r over S_p^* = 0.03071, chi p^(-(d-2)/2) = 0.04000
+  d=6 lambda=21 r_d=4608 p= 3 chi=-1: sum=-87552 predicted=-87552 OK;  mean of f_lambda/r over S_p^* = -0.08482, chi p^(-(d-2)/2) = -0.11111
+  d=6 lambda=21 r_d=4608 p= 7 chi=-1: sum=-1359360 predicted=-1359360 OK;  mean of f_lambda/r over S_p^* = -0.01787, chi p^(-(d-2)/2) = -0.02041
+  d=6 lambda=30 r_d=14144 p= 3 chi=-1: sum=-268736 predicted=-268736 OK;  mean of f_lambda/r over S_p^* = -0.08482, chi p^(-(d-2)/2) = -0.11111
+  d=6 lambda=30 r_d=14144 p= 5 chi= 1: sum=1400256 predicted=1400256 OK;  mean of f_lambda/r over S_p^* = 0.03071, chi p^(-(d-2)/2) = 0.04000
+C. D_Q by exact counting
+  D_p(d=4) = D_{p^2}(d=3) = 1 + 1/p - 1/p^2, D_p(d=3) = 1, D_p(d=6) = 1 + chi(p^-2 - p^-3): OK for p = 3,5,7,11,13
+  multiplicativity: Q = 15, 105 (d = 4), Q = 225 (d = 3): OK;  D_105(4) = 3509/2205  D_225(3) = 319/225
+D. true values of r_d along multiples of Q
+  d=3 Q=     1: sum r_3 over multiples <= X / predicted = 1.0000;  max r_3/sqrt(lambda) = 27.221 at lambda=5658329;  bound of Lemma 3.1: (1/2) omega_3 D_Q = 2.094;  max >= bound: True
+  d=3 Q=     9: sum r_3 over multiples <= X / predicted = 1.0000;  max r_3/sqrt(lambda) = 25.561 at lambda=5800266;  bound of Lemma 3.1: (1/2) omega_3 D_Q = 2.560;  max >= bound: True
+  d=3 Q=   225: sum r_3 over multiples <= X / predicted = 1.0000;  max r_3/sqrt(lambda) = 23.273 at lambda=5528025;  bound of Lemma 3.1: (1/2) omega_3 D_Q = 2.969;  max >= bound: True
+  d=3 Q= 11025: sum r_3 over multiples <= X / predicted = 0.9953;  max r_3/sqrt(lambda) = 20.670 at lambda=5479425;  bound of Lemma 3.1: (1/2) omega_3 D_Q = 3.333;  max >= bound: True
+  d=4 Q=     1: sum r_4 over multiples <= X / predicted = 1.0000;  max r_4/lambda = 29.598 at 1351350;  (1/2) omega_4 D_Q = 2.467;  max >= bound: True
+  d=4 Q=     3: sum r_4 over multiples <= X / predicted = 1.0000;  max r_4/lambda = 29.598 at 1351350;  (1/2) omega_4 D_Q = 3.016;  max >= bound: True
+  d=4 Q=    15: sum r_4 over multiples <= X / predicted = 1.0000;  max r_4/lambda = 29.598 at 1351350;  (1/2) omega_4 D_Q = 3.498;  max >= bound: True
+  d=4 Q=   105: sum r_4 over multiples <= X / predicted = 1.0000;  max r_4/lambda = 29.598 at 1351350;  (1/2) omega_4 D_Q = 3.927;  max >= bound: True
+  d=4 Q=  1155: sum r_4 over multiples <= X / predicted = 0.9999;  max r_4/lambda = 29.598 at 1351350;  (1/2) omega_4 D_Q = 4.251;  max >= bound: True
+  d=4 Q= 15015: sum r_4 over multiples <= X / predicted = 1.0012;  max r_4/lambda = 29.598 at 1351350;  (1/2) omega_4 D_Q = 4.553;  max >= bound: True
+ALL ASSERTIONS PASSED

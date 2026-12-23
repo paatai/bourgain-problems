@@ -1,0 +1,32 @@
+2.2            |z_0 + r zeta| < 2 + 12/120 = 2.1;  |grad V| <= 2 B_1 eps/400 <= 1 2.1  OK
+Lemma 6        36/400 = .09, 1/.91 < 1.1, .09/.91 < .1                            0.09 1.0989 0.098901  OK
+Lemma 7        |x_* - zeta_j| <= 3, D(x_*, 6) in D_7, |z - zeta_j| >= 5 on dD_7   3 7 5  OK
+Lemma 9        lam(x) <= 2 min(1,x) <= 4x/(1+x)                                   2  OK
+Lemma 9        x lam'(x) = min(x, 1/x) (difference quotient, relative error)      0.001721  OK
+Lemma 9        (2n + 3.5H)/2 <= n + 2H; 3.5 >= 1.5 + 2; pi (9/4) 2 = 9 pi/2       1.75  OK
+Lemma 10(a)    1/(1-d) <= 2, 4d/(1-3d) <= 5d                                      1.0101 4.1237  OK
+Lemma 10(a)    |delta_1| <= 7d: H + 5dA + H;  |delta_2| <= 10d: H + 8dS + H       7 10  OK
+Lemma 10(a)    .93^2 >= .86 >= .75, asin(.1) + 2 asin(.07) < pi/2                 0.8649 0.24028  OK
+Lemma 10(b)    2/.93 <= 3                                                         2.1505  OK
+Lemma 11(b)    2/cos(1/2) <= 3, cos(1/2) > .87, 1 - 2/8 = 3/4                     0.87758 2.279  OK
+Lemma 11(c)    (4/5)^4 (3/4) >= 1/4                                               0.3072  OK
+Lemma 11(d)    (1/4)(16/15) <= 1, 17/16 <= 2, 5/4 + 1/32 <= 11/8                  0.26667 1.0625  OK
+4.3            4 (2 sqrt(1/2) + 2 (1/2)) <= 10                                    9.6569  OK
+(4.8)          1 + |Y'| <= 5, 5 pi <= 16, 11/2 <= 16                              15.708  OK
+(4.9)          2m <= 4(m-1) for m >= 2;  (pi/2) 4n = 2 pi n;  (pi/2) 8 = 4 pi     6.2832 12.566  OK
+4.5(iii)       1 + 2/sqrt 3 <= 2.2, 2.2/8 <= 1/2                                  2.1547 0.275  OK
+4.5(iv)        2*2 + 2 = 6, 6*100 = 600                                           6 600  OK
+Lemma 13       max |7(z-s)/(49-sz)| on |z|,|s| <= 2 is 28/53, log(53/28) > 1/2    0.5283 0.5283 0.63809  OK
+Lemma 13       sup_a int_1^2 log(14/|t-a|) dt = log 14 + 1 + log 2 <= 2 pi        4.3322 4.3322 0.68949  OK
+Lemma 14       max on |x_1| <= 1, |zeta| <= 5 is 7/9;  |zeta|/|49 - conj(zeta) z| <= 5/44 0.77778 0.77778 0.11364  OK
+Lemma 14       (1/2pi) int_{D_7} G(z,.) dA = (49 - |z|^2)/4 (quadrature)          2.3427e-05  OK
+Lemma 15       7/120 < 1/16, 5/4 + 5/16 < 7/4 < 5/2                               0.058333 1.5625  OK
+Lemma 15       log(2 + 2^{k+1}) <= k + 2 for k >= 1                               1.7918  OK
+Lemma 16       sqrt(1 + t^2) <= 1 + t, t = (1+x)/(1-x), 1 + t = 2/(1-x)           2  OK
+Lemma 17       b = 8/R <= 4/5, a = 1/(2R) < b, (|zeta|: 11)                       0.8  OK
+7.1            11/120 < 1/2, 2 + 1/2 = 5/2                                        0.091667  OK
+8.1            int |sin 2a| - .05 > 3;  .01 + 1.01*.02/.99 <= .05;  .02/.99 <= .03 3.6858 0.030404  OK
+8.1            Borel-Caratheodory factor at |z| = 1/2 in D_1: 2r/(R-r) = 2        2  OK
+8.2            (a-1)(a-2)/a^2 >= 2/9 for a >= 3;  4 pi/9 > 1                      0.22222 1.3963  OK
+8.2            number of crossings with second function != 0 is 4(a-1)(a-2)       8 288  OK
+failed: 0

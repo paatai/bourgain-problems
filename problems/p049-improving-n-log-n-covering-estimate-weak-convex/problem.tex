@@ -36,53 +36,94 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} as ZA-048 (b), the survey IHES/M/86/17; also ICM 1986, p. 874 (quoted in PL-008). Link: as ZA-048 (b)
+\paragraph{Paper.} {\sloppy J. Bourgain, "Some recent discoveries related to high dimensional convex symmetric bodies", preprint IHES/M/86/17, April 1986 (survey). Link: see below. Also J. Bourgain, "Geometry of Banach spaces and harmonic analysis", Proc. ICM Berkeley 1986, Vol. 2, 871--878, 1987. Link: \url{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1986.2/ICM1986.2.ocr.pdf}\par}
 \paragraph{Location.} \S{}8, after Proposition 8.3, p. 16
 \paragraph{Year.} 1986.
 \paragraph{How the text was read.} IHES preprint (image-checked)
 \paragraph{Catalog heading.} J. Bourgain, "Some recent discoveries related to high dimensional convex symmetric bodies", preprint IHES/M/86/17, April 1986 (survey).
-\paragraph{Link.} \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_86_17/M_86_17_web.pdf}
+{\sloppy \paragraph{Link.} \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_86_17/M_86_17_web.pdf}\par}
 
 \subsection{Verbatim quotation}
 \begin{quote}
 "(2) $\sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*}\le C\,n\log n$ (C = constant) and $I_j=B_j\setminus(B_1\cup\cdots\cup B_{j-1})$ . One could hope to improve the second inequality." (image-checked; $B_j^*$ is the ball with the same centre and n-fold radius)
 \end{quote}
 
-\paragraph{Further quotation (PL-008).} Location: p. 874, after Theorem 2 ($C_{1,\infty}(B)\le Cn\log n$, Stein-Str{\"{o}}mberg) and Lemma 4.
+\paragraph{Further quotation (ICM 1986).} Location: p. 874, after Theorem 2 ($C_{1,\infty}(B)\le Cn\log n$, Stein-Str{\"{o}}mberg) and Lemma 4.
 \begin{quote}
 Lemma 4 ends with "$\sum_{j=1}^N \frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*} \le C n\log n$ (2.13) ($C$ = constant) where $I_j = B_j\backslash(B_1\cup\cdots\cup B_{j-1})$." followed by: "One might hope to improve the estimate (2.13)." (image-checked; $B_j^*$ is the ball with the same center and n-fold radius)
 \end{quote}
 
 
 \subsection{Restatement}
-The quotation is the statement as recorded. Cross-references inside the quotation are printed as the labels used in the source file. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
-\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Definitions.}
+\begin{itemize}
+\item \(B\) is a convex symmetric body in \(\R^n\) and \(m\) is Lebesgue measure. A "ball" is a translate of a dilate of \(B\). For a ball \(B_j\), \(B_j^*\) is the ball with the same centre and \(n\)-fold radius.
+\item \(C_{1,\infty}(B)\) is the best constant in the weak type (1,1) inequality for the centred maximal operator of \(B\): the least \(C\) such that \(m\{M_Bf>\lambda\}\le(C/\lambda)\|f\|_1\) for all \(f\in L^1(\R^n)\) and \(\lambda>0\), where \(M_Bf(x)=\sup_{r>0}m(rB)^{-1}\int_{rB}|f(x+y)|\,dy\) (see (2.3) on p.~872 of the lecture).
+\item The covering lemma of Stein and Str{\"{o}}mberg (Lemma 4 of the lecture): for \(n\ge2\) every finite collection \(\{B_\alpha\}\) of balls has a subcollection \(B_1,\dots,B_N\) with
+\[
+\text{(2.12)}\quad m\Bigl(\bigcup_\alpha B_\alpha\Bigr)\le C\,m\Bigl(\bigcup_{j=1}^NB_j\Bigr),
+\qquad
+\text{(2.13)}\quad \sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\,\chi_{B_j^*}\le C\,n\log n,
+\]
+where \(C\) is an absolute constant and \(I_j=B_j\setminus(B_1\cup\cdots\cup B_{j-1})\). Inequality (2) of the survey is (2.13). The lemma gives \(C_{1,\infty}(B)\le C\,n\log n\) for every \(B\) (Theorem 2 of the lecture).
+\end{itemize}
 \paragraph{Question.}
 \begin{question}
-Improving the n log n covering estimate behind the weak (1,1) bound
+Can the bound \(C\,n\log n\) in (2.13) be improved, with an absolute constant in (2.12)?
 \end{question}
 The catalog's one-line summary of the same question is: Improving the n log n covering estimate behind the weak (1,1) bound.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
-Pointer in the status table: BMSW arXiv:1812.00153; Spector--Stockdale arXiv:2609.05377.
+Pointer in the status table: BMSW arXiv:1812.00153; Spector--Stockdale arXiv:2609.05377 and Wang--Yu--Zhang--Zhang--Zhao arXiv:2612.15441 (Euclidean balls only; claimed).
 
 \paragraph{Catalog}
 Bourgain, survey IHES/M/86/17 \S{}8 (also ICM 1986 p. 874): "(2) $\sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*}\le C\,n\log n$ ... One could hope to improve the second inequality."
 \paragraph{Evidence}
 \begin{itemize}
-\item J. Bourgain, M. Mirek, E. M. Stein, B. Wr{\'{o}}bel, arXiv:1812.00153 (survey, 2018), \S{}3: [TeX] "In [\texttt{SteinStro}] the third author and Str\"omberg proved that for general symmetric convex bodies $G\subset\textbackslash RR ^d$ one has ... $C_1(d,G)\le Cd\log d$ ... This is the best known result to date".
-\item For Euclidean balls, Stein--Str{\"{o}}mberg's O(d) has now been improved (claimed) to O($\sqrt{}$d log d) by Spector--Stockdale, arXiv:2609.05377 (Sept 2026; see P418). That proof goes through the heat semigroup, not through the covering estimate.
-\item For cubes the weak (1,1) constant is $\gtrsim{}$ d$^{1/4}$ (Iakovlev--Str{\"{o}}mberg, per 1812.00153), so no dimension-free covering bound can hold for all bodies.
+\item\sloppy E. M. Stein, J.-O. Str{\"{o}}mberg, "Behavior of maximal functions in \(\mathbf R^n\) for large \(n\)", Ark. Mat. 21 (1983) 259--269. The covering lemma is on pp.~260--263, and it gives \(C_{1,\infty}(B)\le c\,n\log n\) for every \(B\) (Theorem 1). For Euclidean balls \(C_{1,\infty}(B)\le c\,n\) (Theorem 3, p.~264). The proof of Theorem 3 uses the heat semigroup and not the covering lemma. By itself it says nothing about (2.13).
+\item\sloppy J. Bourgain, M. Mirek, E. M. Stein, B. Wr{\'{o}}bel, arXiv:1812.00153 (survey, 2018), \S{}3: "the third author and Str{\"{o}}mberg proved that for general symmetric convex bodies \(G\subset\mathbb R^d\) one has [...] \(C_1(d,G)\le Cd\log d\), where \(C>0\) is a universal constant independent of \(d\in\mathbb N\). This is the best known result to date". Here \(C_1(d,G)\) is \(C_{1,\infty}(G)\).
+\item\sloppy For Euclidean balls the bound \(O(n)\) of Stein and Str{\"{o}}mberg has now been improved (claimed) to \(O(\sqrt n\log n)\) by D. Spector and C. B. Stockdale, arXiv:2609.05377 (Sept 2026; see P418). That proof goes through the heat semigroup, not through the covering estimate. A bound independent of the dimension is claimed by Z. Wang, J. Yu, F. Zhang, X. Zhang, S. Zhao, "The Lebesgue differentiation theorem in infinite dimensions", arXiv:2612.15441v3 (16 Dec 2026, unrefereed; AI-assisted, the authors take responsibility), Theorem B (see P418). Its proof uses Gaussian measures and heat maximal operators, not inequality (2.13), and the result does not concern general convex bodies.
+\item\sloppy For cubes the weak (1,1) constant is \(\gtrsim n^{1/4}\) (Iakovlev--Str{\"{o}}mberg, per 1812.00153), so no dimension-free covering bound can hold for all bodies. A larger lower bound, \(\liminf_d C_d/\sqrt d>0.28838\) for the weak (1,1) constant \(C_d\) of cubes, is claimed by Y. Peng, H. Tang, Z. Zheng, "A Square-Root Lower Bound for Centered Cubes from Finite Product Grids", hexagon:2612.03476v1 (17 Dec 2026, unrefereed; authorship mode "mixed"; only the abstract was read).
+\item A barrier for general metric spaces: A. Naor, T. Tao, "Random martingales and localization of maximal inequalities", J. Funct. Anal. 259 (2010) 731--779, arXiv:0912.1140, Theorem 1.4. For every \(n\ge2\) there is an Abelian group with an invariant measure and an invariant metric for which \(r^n\le\mu(B(x,r))\le81\,r^n\) for all \(x\) and \(r\), and for which the centred maximal operator has weak (1,1) norm at least \(c\,n\log n\). So the growth of the volume and the invariance are not enough for an improvement; one has to use the geometry of \(\mathbb R^n\).
+\item\sloppy P. Hagelstein, F. Nazarov, B. Radillo-Murguia, "Covering lemmas associated to maximal operators of weak type", arXiv:2610.30327 (Oct 2026, unrefereed), Theorem 2 and Corollary 1: for the uncentred maximal operator of a basis of sets, the weak type (1,1) inequality is equivalent to a covering property. There are no \(n\)-fold balls and no sets \(I_j\) in it, and (2.13) is not considered.
 \end{itemize}
 \paragraph{What remains}
-any o(n log n) bound for general symmetric convex bodies, or an improved covering inequality (2).
+any bound \(o(n\log n)\) in (2.13) for general convex symmetric bodies, or for cubes. By the theorem below this is the same problem as a bound \(o(n\log n)\) for \(C_{1,\infty}(B)\).
 \paragraph{Most recent source confirming openness}
-Spector--Stockdale, arXiv:2609.05377 (2026): [TeX] "to our knowledge, the order of growth in the general $O(n)$ Euclidean ball weak-type $(1,1)$ upper bound has not previously improved, and no lower bound diverging with the dimension is known." This concerns balls; for general bodies, 1812.00153 (2018) says d log d is "the best known result to date".
+for general bodies, arXiv:1812.00153 (2018) calls \(d\log d\) "the best known result to date"; a search on 21~December 2026 found no later improvement. J. M. Aldaz, J. Math. Anal. Appl. 449 (2017) 1741--1753, arXiv:1605.05596v2, asks after Theorem 4.4 whether "some additional selection process can lead to an improvement in the bounds. In general metric spaces this cannot be done, by [NaTa, Theorem 1.4], but it might be possible in \(\mathbb R^d\). However, I have not been able to find such a new selection argument." (For Euclidean balls see the evidence above.)
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: partial progress, verified (passed hostile audit and blind reconstruction).}
+
+In (2.13) one can replace \(n\log n\) by the weak type (1,1) constant \(C_{1,\infty}(B)\) of the body \(B\) itself, and up to constant factors no smaller bound is possible. So for Euclidean balls \(n\log n\) can be replaced by \(n\). For general convex bodies an improvement of (2.13) is equivalent to an improvement of \(C_{1,\infty}(B)\le C\,n\log n\), and this stays open.
+
+\emph{Theorem.} Let \(n\ge1\) and let \(B\subset\R^n\) be a convex symmetric body. Every finite collection \(\{B_\alpha\}\) of balls has a subcollection \(B_1,\dots,B_N\), in a suitable order, with
+\[
+m\Bigl(\bigcup_\alpha B_\alpha\Bigr)\le5\,m\Bigl(\bigcup_{j=1}^NB_j\Bigr)
+\qquad\text{and}\qquad
+\sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\,\chi_{B_j^*}(x)\le131\,C_{1,\infty}(B)\quad\text{for every }x\in\R^n.
+\]
+Conversely, if every finite collection of balls has a subcollection that satisfies (2.12) with a constant \(A\) and (2.13) with a bound \(K\) on the right side, then \(C_{1,\infty}(B)\le AK\).
+
+\emph{The constants.} The audited proof gives the constants \(13\) and \(38e^3\). The constants \(5\) and \(131\) are those of the blind reconstruction (a second proof, see below), which was not audited separately.
+
+By the theorem, if the constant in (2.12) is a fixed number \(A\ge5\), the best bound in (2.13) lies between \(C_{1,\infty}(B)/A\) and \(131\,C_{1,\infty}(B)\).
+
+\emph{Consequences.} (a) Euclidean balls: (2.13) holds with \(C\,n\), because \(C_{1,\infty}(B)\le c\,n\) by Theorem 3 of Stein and Str{\"{o}}mberg. (Their last estimate is written for large \(n\); for each of the remaining \(n\) the constant is finite.) With the dimension-free bound claimed in arXiv:2612.15441 (unrefereed) the right side of (2.13) would be an absolute constant. (b) Let \(\varphi(n)\ge1\). For all convex symmetric bodies together, or for a smaller class such as the cubes, the covering lemma holds with \(C\varphi(n)\) in (2.13) if and only if \(C_{1,\infty}(B)\le C'\varphi(n)\) for all bodies of the class.
+
+\emph{What the theorem does not give.} In the lecture the covering lemma is used to prove the weak type inequality. Here the covering estimate is deduced from the weak type inequality. So the theorem gives no new bound for \(C_{1,\infty}(B)\), for any \(B\).
+
+{\sloppy\emph{Credit.} The converse is the argument of Stein and Str{\"{o}}mberg (p.~261). The rule to discard a ball if the sum over the larger balls is already large at its centre is also theirs. The way to join the scales is known from A. Criado and F. Soria (J. Funct. Anal. 265 (2013) 2553--2583, proof of Theorem 2.1), who give a new proof of the localization theorem of A. Naor and T. Tao (J. Funct. Anal. 259 (2010) 731--779, Theorem 1.1).\par}
+
+{\sloppy The direct part has two proofs. The audited proof starts from the dual form of a weak type inequality, which is due to N. X. Uy (Ark. Mat. 17 (1979) 19--27) and to A. M. Davie and B. {\O}ksendal (Acta Math. 149 (1982) 127--152, Lemma 2); see J. Verdera, arXiv:2109.06690, Section 4. The blind reconstruction applies the weak type inequality to an exponential of the sum in (2.13).\par}
+
+{\sloppy Related work: linear programming duality is used to select subfamilies in arXiv:2610.30327, and for weighted coverings and Gaussian measures in arXiv:2612.15441, Lemma 3.56. For \(p>1\) the equivalence of weak type inequalities and covering properties is due to A. C{\'{o}}rdoba and R. Fefferman (Ann. of Math. 102 (1975) 95--100; quoted in arXiv:2610.30327 as Theorem 1). We did not find in the literature the step to a subcollection with its own sets \(I_j\), nor the equivalence for (2.13).\par}
+
+\emph{What stays open.} Any bound \(o(n\log n)\) in (2.13) for all convex symmetric bodies, or for cubes.
+
+{\sloppy AI-generated proof, audited internally, not peer reviewed. Both proofs can be read in the folder \texttt{source/hunt-2026-12-20/}\allowbreak\texttt{targets/scout-analysis/}\allowbreak\texttt{p049-covering-estimate} of the repository \url{https://github.com/paatai/bourgain-problems}.\par}
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

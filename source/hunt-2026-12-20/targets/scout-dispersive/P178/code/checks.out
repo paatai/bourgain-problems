@@ -1,0 +1,7 @@
+(6.2) min of (right - left)/right: 7.197487680545152e-13
+max_l 1/(l+1) = 0.5   (1/2)(10/9)^2 = 0.617283950617284
+solve_bvp: The algorithm converged to the desired accuracy.
+per unit length: int zeta^{1/2}|grad u|^2 = 6.71880494464441   int |Ju| = 3.1415719501490713 (exact pi)  int V = 1.570790632596844 (limit pi/2)
+identity (1/2)B + 2D = 2A: 2.138662686078873 2.1386620372208522    (6.3) B <= 4A: 0.6449508784800663 4.2773240744417045
+zeta^{1/2} * r at r = 10, 50, 200: [np.float64(1.0112407453442576), np.float64(1.0004014515542825), np.float64(1.000025005623515)]
+sum i^3 2^{-i/4} = 6654.109012611414

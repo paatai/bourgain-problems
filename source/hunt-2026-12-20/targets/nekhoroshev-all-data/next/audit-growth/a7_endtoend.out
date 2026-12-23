@@ -1,0 +1,21 @@
+sigma=40 A=2 nu=1: N=2 R=4 J=12800 eta=1.953e-06 t_*=160
+(1.9): True  M_J=39.772  sqrt(1+J/(2R^2))=20.025
+(4.1): 3J(2/R)^(2s)/eta^2 = 8.327e-09 <= 1;  true sum of the low modes / eta^2 = 3.311e-33
+integrated 2540 sites, 32000 steps, 33s; error in the conservation laws 1.6e-06; |z_Jc|/eta = 1.3e-144
+min_t X(t)/(32 eta^2 t^2) = 3.2964 (proved >= 1);  (2.4): sum j|z_j|^2/(J eta^2/200) = 25.449 (proved >= 1);  mean j = 1628.7
+(4.2): sum M_j^(2s)|z_j|^2/eta^2 = 1.404e+94 >= (1+N)^s = 1.216e+19: True
+quotient of the (homogeneous) H^sigma norms at t_* and 0, chain modes only: 1.185e+47  (required: at least 2^((s+1)/2) sqrt2 A = 4.194e+06)
+sigma=20 A=2 nu=2: N=2 R=6 J=28800 eta=8.681e-07 t_*=360
+(1.9): True  M_J=39.852  sqrt(1+J/(2R^2))=20.025
+(4.1): 3J(2/R)^(2s)/eta^2 = 9.431e-03 <= 1;  true sum of the low modes / eta^2 = 4.985e-15
+integrated 5340 sites, 36000 steps, 50s; error in the conservation laws 1.2e-04; |z_Jc|/eta = 2.6e-203
+min_t X(t)/(32 eta^2 t^2) = 3.3398 (proved >= 1);  (2.4): sum j|z_j|^2/(J eta^2/200) = 25.456 (proved >= 1);  mean j = 3665.7
+(4.2): sum M_j^(2s)|z_j|^2/eta^2 = 9.827e+46 >= (1+N)^s = 3.487e+09: True
+quotient of the (homogeneous) H^sigma norms at t_* and 0, chain modes only: 3.135e+23  (required: at least 2^((s+1)/2) sqrt2 A = 4096)
+sigma=15 A=2 nu=1: N=2 R=8 J=51200 eta=4.883e-07 t_*=640
+(1.9): True  M_J=39.892  sqrt(1+J/(2R^2))=20.025
+(4.1): 3J(2/R)^(2s)/eta^2 = 5.588e-01 <= 1;  true sum of the low modes / eta^2 = 3.195e-10
+integrated 9260 sites, 64000 steps, 240s; error in the conservation laws 2.1e-04; |z_Jc|/eta = 2.8e-293
+min_t X(t)/(32 eta^2 t^2) = 3.3551 (proved >= 1);  (2.4): sum j|z_j|^2/(J eta^2/200) = 25.458 (proved >= 1);  mean j = 6517.2
+(4.2): sum M_j^(2s)|z_j|^2/eta^2 = 1.634e+35 >= (1+N)^s = 1.435e+07: True
+quotient of the (homogeneous) H^sigma norms at t_* and 0, chain modes only: 4.042e+17  (required: at least 2^((s+1)/2) sqrt2 A = 724.1)

@@ -1,0 +1,27 @@
+(a) (C.6): 300 random cases, largest relative deviation 1.9e-12
+(b) Lemma C.3 with exact rational phases: largest |e^{-tau}e(Phi_nu(m))g_nu(m_bullet) - e^{i z} e(eta/2 (m-m_bullet)^2)|/eta; largest error of (C.4); spread of chi' over K, x, y
+    p/q =    0/1    eta = 1/1009: 0.000   0.0e+00   5.7e-16 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =    0/1    eta = 1/100003: 0.000   0.0e+00   5.6e-16 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =    1/2    eta = 1/1009: 0.555   0.0e+00   9.9e-16 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =    1/2    eta = 1/100003: 0.555   0.0e+00   1.2e-15 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =    8/13   eta = 1/1009: 1.705   0.0e+00   8.3e-15 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =    8/13   eta = 1/100003: 1.922   0.0e+00   1.0e-14 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =   55/89   eta = 1/1009: 1.916   0.0e+00   5.3e-14 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =   55/89   eta = 1/100003: 1.624   0.0e+00   1.4e-14 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =   29/70   eta = 1/1009: 1.684   0.0e+00   3.2e-14 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =   29/70   eta = 1/100003: 1.684   0.0e+00   5.2e-14 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =   14/785  eta = 1/1009: 2.557   0.0e+00   2.2e-13 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+    p/q =   14/785  eta = 1/100003: 2.359   0.0e+00   1.8e-13 (from the formula -2 pi r h/q - 2 pi varrho^2/eta, r = h/p mod q)
+(c) Lemma C.5: largest |paired(XX - Q X) + i d sigma_3| / (delta^2 (eta + 1/r + 1/(eta r^2))), delta = 1, 40 random blocks
+    p/q =    0/1    eta = 1e-03: 0.000
+    p/q =    0/1    eta = 1e-05: 0.000
+    p/q =    8/13   eta = 1e-03: 0.073
+    p/q =    8/13   eta = 1e-05: 0.102
+    p/q =   55/89   eta = 1e-03: 0.155
+    p/q =   55/89   eta = 1e-05: 0.056
+    p/q =  377/610  eta = 1e-03: 0.031
+    p/q =  377/610  eta = 1e-05: 0.037
+    p/q =   14/785  eta = 1e-03: 0.050
+    p/q =   14/785  eta = 1e-05: 0.055
+    p/q = 4181/6765 eta = 1e-03: 0.085
+    p/q = 4181/6765 eta = 1e-05: 0.096

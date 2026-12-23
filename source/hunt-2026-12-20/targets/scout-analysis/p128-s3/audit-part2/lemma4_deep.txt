@@ -1,0 +1,11 @@
+binary tree a=.1 eta=.1: J, points, grids, min d_tree/int|f_b-f_b'| (and the levels of the pair), min d_tree(root)/int dist(k-1/2), max m(Q)
+  3     7   200   0.1891 (levels 3,3; median over grids 0.2033)   0.1751   0.052
+  4    15   200   0.1484 (levels 4,4; median over grids 0.1662)   0.1394   0.095
+  5    31   200   0.1209 (levels 5,5; median over grids 0.1356)   0.1160   0.130
+  6    63   100   0.1055 (levels 3,6; median over grids 0.1175)   0.1024   0.152
+  7   127    40   0.0942 (levels 3,7; median over grids 0.1064)   0.0938   0.159
+  8   255    10   0.0952 (levels 8,8; median over grids 0.1011)   0.0941   0.160
+
+real	1m12.702s
+user	0m29.715s
+sys	0m6.340s

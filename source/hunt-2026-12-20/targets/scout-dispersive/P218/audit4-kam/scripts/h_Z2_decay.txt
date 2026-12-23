@@ -1,0 +1,11 @@
+one-mode coefficient of Z_2: from the nonlinear eigenvalue (N = .004,.002,.001): ['0.00127981', '0.00129692', '0.00130571']  extrapolated 0.00131466  zeta_mmm = 0.00131466
+40 chains of 13 sites, hopping 0.02, a = 0.15, I_l = e^(-4a|x_l|) (h = 1)
+mean log10 sum_n|d_n d_m Z_2|                  over m = 0..12: -2.10 -1.48 -1.86 -1.94 -2.44 -2.35 -2.44 -2.68 -3.55 -3.60 -3.79 -4.03 -4.83
+mean log10 sum_n|d_n d_m Z_2| e^{4a|x_m|}/h   over m = 0..12: -2.10 -1.22 -1.34 -1.16 -1.40 -1.05 -0.88 -0.86 -1.47 -1.25 -1.18 -1.17 -1.70
+max  log10 of the same                        over m = 0..12:  0.89  1.50  1.42  1.49  1.28  1.72  1.47  2.13  1.01  1.36  1.79  1.30  1.08
+slope per site of the mean = 0.017 (claim: no exponential growth; slope of sum itself -0.244, e^(-4a|x|) has -0.261)
+ALL OK
+
+real	0m16.874s
+user	0m14.107s
+sys	0m2.468s

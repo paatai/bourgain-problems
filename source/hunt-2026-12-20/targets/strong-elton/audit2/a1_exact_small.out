@@ -1,0 +1,30 @@
+== M=2 D=2 B=2: n=7 vectors on N=2^7 points; 1-D/B^2 = 1/2
+   (T1) values in {-1,0,1}, every sup norm equals 1
+   (T2) min P(G_w=1) = 1/2, never below 1-|w|/B^2
+   (T3) energy identity and |S_i| <= B on all 15 words, including the terminal ones
+   (T4) 188 coefficient vectors, RS average >= sum |l_w| P(G_w=1) every time; smallest ratio found 26/33 = 0.7879 at l=[-7, 3, -4, -8, 0, 2, -9]
+   (T5) all 128 colourings: Lemma 4.4 set found with |sum| <= B=2, size h+1=2; max over colourings of the best flat ratio = 1 (Lemma: <= 1)
+== M=1 D=9 B=3: n=10 vectors on N=2^10 points; 1-D/B^2 = 0
+   (T1) values in {-1,0,1}, every sup norm equals 1
+   (T2) min P(G_w=1) = 81/256, never below 1-|w|/B^2
+   (T3) energy identity and |S_i| <= B on all 11 words, including the terminal ones
+   (T4) 86 coefficient vectors, RS average >= sum |l_w| P(G_w=1) every time; smallest ratio found 33/40 = 0.8250 at l=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+   (T5) all 1 colourings: Lemma 4.4 set found with |sum| <= B=3, size h+1=10; max over colourings of the best flat ratio = 3/10 (Lemma: <= 3/10)
+== M=3 D=1 B=2: n=4 vectors on N=2^4 points; 1-D/B^2 = 3/4
+   (T1) values in {-1,0,1}, every sup norm equals 1
+   (T2) min P(G_w=1) = 1, never below 1-|w|/B^2
+   (T3) energy identity and |S_i| <= B on all 13 words, including the terminal ones
+   (T4) 182 coefficient vectors, RS average >= sum |l_w| P(G_w=1) every time; smallest ratio found 1 = 1.0000 at l=[1, 1, 1, 1]
+== M=2 D=2 B=3: n=7 vectors on N=2^7 points; 1-D/B^2 = 7/9
+   (T1) values in {-1,0,1}, every sup norm equals 1
+   (T2) min P(G_w=1) = 1, never below 1-|w|/B^2
+   (T3) energy identity and |S_i| <= B on all 15 words, including the terminal ones
+   (T4) 188 coefficient vectors, RS average >= sum |l_w| P(G_w=1) every time; smallest ratio found 1 = 1.0000 at l=[1, 1, 1, 1, 1, 1, 1]
+   (T5) all 128 colourings: Lemma 4.4 set found with |sum| <= B=3, size h+1=2; max over colourings of the best flat ratio = 1 (Lemma: <= 3/2)
+== M=1 D=9 B=4: n=10 vectors on N=2^10 points; 1-D/B^2 = 7/16
+   (T1) values in {-1,0,1}, every sup norm equals 1
+   (T2) min P(G_w=1) = 41/64, never below 1-|w|/B^2
+   (T3) energy identity and |S_i| <= B on all 11 words, including the terminal ones
+   (T4) 86 coefficient vectors, RS average >= sum |l_w| P(G_w=1) every time; smallest ratio found 583/640 = 0.9109 at l=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+   (T5) all 1 colourings: Lemma 4.4 set found with |sum| <= B=4, size h+1=10; max over colourings of the best flat ratio = 2/5 (Lemma: <= 2/5)
+ALL ASSERTIONS HOLD

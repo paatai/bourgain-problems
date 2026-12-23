@@ -1,0 +1,52 @@
+d=1 n=11 b=2 p=1 lam=1.0 eps=0.02 |rho|=1.0e-02 it=9 change=1.5e-17 residual=3.3e-17 min.div=1.4e-02 r1=4.62e-02 r2=6.28e-03 ODE: |u(T)-U(theta+T om)|=1.9e-12 (linear solution: 2.0e-01), T=300
+d=1 n=11 b=2 p=1 lam=1.0 eps=0.02 |rho|=1.0e-03 it=5 change=1.4e-18 residual=1.0e-17 min.div=6.9e-03 r1=9.95e-03 r2=1.32e-03
+d=1 n=11 b=2 p=1 lam=1.0 eps=0.02 |rho|=1.0e-04 it=4 change=3.3e-22 residual=3.4e-18 min.div=9.5e-03 r1=2.14e-03 r2=2.84e-04
+d=1 n=11 b=2 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-02 it=9 change=1.9e-17 residual=3.3e-17 min.div=3.1e-03 r1=4.62e-02 r2=5.97e-03
+d=1 n=11 b=2 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-03 it=5 change=1.4e-18 residual=1.4e-17 min.div=1.3e-02 r1=9.95e-03 r2=1.31e-03
+d=1 n=11 b=2 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-04 it=3 change=2.2e-18 residual=3.3e-18 min.div=1.0e-02 r1=2.14e-03 r2=2.84e-04
+d=1 n=11 b=2 p=2 lam=1.0 eps=0.02 |rho|=1.0e-02 it=4 change=1.1e-19 residual=3.3e-17 min.div=9.5e-03 r1=4.60e-04 r2=6.20e-05 ODE: |u(T)-U(theta+T om)|=1.5e-12 (linear solution: 3.0e-03), T=300
+d=1 n=11 b=2 p=2 lam=1.0 eps=0.02 |rho|=1.0e-03 it=2 change=5.4e-20 residual=1.1e-17 min.div=9.8e-03 r1=9.92e-06 r2=1.34e-06
+d=1 n=11 b=2 p=2 lam=1.0 eps=0.02 |rho|=1.0e-04 it=1 change=2.0e-19 residual=3.2e-18 min.div=9.8e-03 r1=2.14e-07 r2=2.88e-08
+d=1 n=11 b=2 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-02 it=4 change=3.1e-20 residual=3.3e-17 min.div=1.0e-02 r1=4.60e-04 r2=6.20e-05
+d=1 n=11 b=2 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-03 it=2 change=3.1e-20 residual=1.1e-17 min.div=9.8e-03 r1=9.92e-06 r2=1.34e-06
+d=1 n=11 b=2 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-04 it=1 change=1.9e-19 residual=3.5e-18 min.div=9.8e-03 r1=2.14e-07 r2=2.88e-08
+d=1 n=13 b=3 p=1 lam=1.0 eps=0.02 |rho|=1.0e-03 it=27 change=8.2e-17 residual=1.9e-17 min.div=1.4e-03 r1=9.94e-03 r2=1.33e-03 ODE: |u(T)-U(theta+T om)|=3.1e-12 (linear solution: 9.4e-03), T=300
+d=1 n=13 b=3 p=1 lam=1.0 eps=0.02 |rho|=1.0e-04 it=4 change=4.5e-17 residual=7.0e-18 min.div=1.2e-03 r1=2.14e-03 r2=2.85e-04
+d=1 n=13 b=3 p=1 lam=1.0 eps=0.02 |rho|=1.0e-05 it=2 change=1.5e-17 residual=1.1e-18 min.div=1.2e-03 r1=4.62e-04 r2=6.13e-05
+d=1 n=13 b=3 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-03 it=14 change=6.9e-17 residual=1.6e-17 min.div=9.6e-04 r1=9.94e-03 r2=1.32e-03
+d=1 n=13 b=3 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-04 it=4 change=4.4e-17 residual=5.1e-18 min.div=1.2e-03 r1=2.14e-03 r2=2.84e-04
+d=1 n=13 b=3 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-05 it=2 change=1.5e-17 residual=1.7e-18 min.div=1.2e-03 r1=4.62e-04 r2=6.13e-05
+d=1 n=13 b=3 p=2 lam=1.0 eps=0.02 |rho|=1.0e-03 it=2 change=5.4e-20 residual=1.4e-17 min.div=1.2e-03 r1=9.92e-06 r2=1.34e-06 ODE: |u(T)-U(theta+T om)|=3.0e-12 (linear solution: 9.4e-06), T=300
+d=1 n=13 b=3 p=2 lam=1.0 eps=0.02 |rho|=1.0e-04 it=2 change=2.7e-26 residual=6.3e-18 min.div=1.2e-03 r1=2.14e-07 r2=2.88e-08
+d=1 n=13 b=3 p=2 lam=1.0 eps=0.02 |rho|=1.0e-05 it=1 change=3.5e-26 residual=1.3e-18 min.div=1.2e-03 r1=4.60e-09 r2=6.20e-10
+d=1 n=13 b=3 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-03 it=2 change=3.1e-20 residual=1.6e-17 min.div=1.2e-03 r1=9.92e-06 r2=1.34e-06
+d=1 n=13 b=3 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-04 it=1 change=1.9e-19 residual=4.2e-18 min.div=1.2e-03 r1=2.14e-07 r2=2.88e-08
+d=1 n=13 b=3 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-05 it=1 change=3.5e-26 residual=1.3e-18 min.div=1.2e-03 r1=4.60e-09 r2=6.20e-10
+d=2 n=25 b=2 p=1 lam=1.0 eps=0.02 |rho|=1.0e-02 it=9 change=1.5e-17 residual=5.8e-17 min.div=7.1e-03 r1=4.61e-02 r2=6.27e-03 ODE: |u(T)-U(theta+T om)|=2.8e-12 (linear solution: 2.0e-01), T=300
+d=2 n=25 b=2 p=1 lam=1.0 eps=0.02 |rho|=1.0e-03 it=5 change=1.4e-18 residual=1.8e-17 min.div=6.6e-03 r1=9.93e-03 r2=1.32e-03
+d=2 n=25 b=2 p=1 lam=1.0 eps=0.02 |rho|=1.0e-04 it=3 change=2.2e-18 residual=5.8e-18 min.div=9.2e-03 r1=2.14e-03 r2=2.84e-04
+d=2 n=25 b=2 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-02 it=9 change=1.9e-17 residual=5.8e-17 min.div=4.6e-03 r1=4.61e-02 r2=5.97e-03
+d=2 n=25 b=2 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-03 it=5 change=1.4e-18 residual=1.8e-17 min.div=1.2e-02 r1=9.93e-03 r2=1.31e-03
+d=2 n=25 b=2 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-04 it=3 change=2.2e-18 residual=5.8e-18 min.div=9.8e-03 r1=2.14e-03 r2=2.84e-04
+d=2 n=25 b=2 p=2 lam=1.0 eps=0.02 |rho|=1.0e-02 it=3 change=6.2e-17 residual=5.8e-17 min.div=9.2e-03 r1=4.60e-04 r2=6.19e-05 ODE: |u(T)-U(theta+T om)|=2.2e-12 (linear solution: 3.0e-03), T=300
+d=2 n=25 b=2 p=2 lam=1.0 eps=0.02 |rho|=1.0e-03 it=2 change=5.4e-20 residual=1.8e-17 min.div=9.5e-03 r1=9.90e-06 r2=1.33e-06
+d=2 n=25 b=2 p=2 lam=1.0 eps=0.02 |rho|=1.0e-04 it=1 change=1.9e-19 residual=5.8e-18 min.div=9.5e-03 r1=2.13e-07 r2=2.87e-08
+d=2 n=25 b=2 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-02 it=3 change=6.2e-17 residual=5.8e-17 min.div=9.8e-03 r1=4.60e-04 r2=6.19e-05
+d=2 n=25 b=2 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-03 it=2 change=5.4e-20 residual=1.8e-17 min.div=9.5e-03 r1=9.90e-06 r2=1.33e-06
+d=2 n=25 b=2 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-04 it=1 change=2.2e-19 residual=5.8e-18 min.div=9.5e-03 r1=2.13e-07 r2=2.87e-08
+d=2 n=25 b=3 p=1 lam=1.0 eps=0.02 |rho|=1.0e-03 it=24 change=6.2e-17 residual=3.2e-17 min.div=3.0e-04 r1=9.94e-03 r2=1.33e-03 ODE: |u(T)-U(theta+T om)|=4.2e-12 (linear solution: 9.4e-03), T=300
+d=2 n=25 b=3 p=1 lam=1.0 eps=0.02 |rho|=1.0e-04 it=4 change=2.4e-17 residual=1.1e-17 min.div=5.1e-04 r1=2.14e-03 r2=2.86e-04
+d=2 n=25 b=3 p=1 lam=1.0 eps=0.02 |rho|=1.0e-05 it=2 change=8.5e-18 residual=3.3e-18 min.div=5.3e-04 r1=4.61e-04 r2=6.16e-05
+d=2 n=25 b=3 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-03 it=13 change=9.0e-17 residual=2.8e-17 min.div=7.7e-04 r1=9.94e-03 r2=1.32e-03
+d=2 n=25 b=3 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-04 it=4 change=2.4e-17 residual=9.3e-18 min.div=5.6e-04 r1=2.14e-03 r2=2.86e-04
+d=2 n=25 b=3 p=1 lam=-1.0 eps=0.02 |rho|=1.0e-05 it=3 change=2.9e-20 residual=2.6e-18 min.div=5.4e-04 r1=4.61e-04 r2=6.16e-05
+d=2 n=25 b=3 p=2 lam=1.0 eps=0.02 |rho|=1.0e-03 it=2 change=2.8e-18 residual=3.7e-17 min.div=5.3e-04 r1=9.91e-06 r2=1.78e-06 ODE: |u(T)-U(theta+T om)|=4.2e-12 (linear solution: 9.4e-06), T=300
+d=2 n=25 b=3 p=2 lam=1.0 eps=0.02 |rho|=1.0e-04 it=1 change=2.1e-19 residual=1.1e-17 min.div=5.4e-04 r1=2.13e-07 r2=3.84e-08
+d=2 n=25 b=3 p=2 lam=1.0 eps=0.02 |rho|=1.0e-05 it=1 change=6.5e-24 residual=2.5e-18 min.div=5.4e-04 r1=4.60e-09 r2=8.27e-10
+d=2 n=25 b=3 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-03 it=2 change=2.8e-18 residual=2.4e-17 min.div=5.4e-04 r1=9.91e-06 r2=1.78e-06
+d=2 n=25 b=3 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-04 it=1 change=2.1e-19 residual=1.0e-17 min.div=5.4e-04 r1=2.13e-07 r2=3.84e-08
+d=2 n=25 b=3 p=2 lam=-1.0 eps=0.02 |rho|=1.0e-05 it=1 change=6.6e-24 residual=3.2e-18 min.div=5.4e-04 r1=4.60e-09 r2=8.27e-10
+
+real	0m2.883s
+user	0m2.850s
+sys	0m0.032s

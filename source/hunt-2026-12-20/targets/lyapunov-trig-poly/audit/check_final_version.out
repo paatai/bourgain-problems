@@ -1,0 +1,26 @@
+1. Factorisation in the proof of Lemma 6 (largest relative error)
+   2.2e-11
+2. Lemma 6: K = 2, f = cos 2 pi x, R = 2 (maximum over 48 points of |x| = R)
+   E = 0.86  n = 200, 2000, 20000: 0.0790  0.0467  0.0494   (L = 0.0473)
+   E = 0.86  n = 200, 2000, 20000: 0.1142  0.0511  0.0506   (L = 0.0473)
+   E = 0.00  n = 200, 2000, 20000: 0.0826  0.0615  0.0505
+   E = 0.00  n = 200, 2000, 20000: 0.1175  0.0615  0.0496
+   E = 2.00  n = 200, 2000, 20000: 0.2793  0.2685  0.2695
+   E = 2.00  n = 200, 2000, 20000: 0.3085  0.2764  0.2777
+3. Lemma 11 with a known section
+   K = 2, L0 = 0.30: h_n(x0) 2e-15; difference formula 1e-15; limit 1e-11; (6.5) 1e-11; h in zeta 4e-15; log_K |h_(n+1)-h_n| / n = -0.97, -1.00, -1.00 (n = 50, 400, 3200)
+   K = 2, L0 = 0.05: h_n(x0) 1e-14; difference formula 4e-14; limit 7e-12; (6.5) 1e-11; h in zeta 4e-14; log_K |h_(n+1)-h_n| / n = -1.02, -0.98, -1.00 (n = 50, 400, 3200)
+   K = 2, L0 = 1.50: h_n(x0) 6e-16; difference formula 7e-16; limit 2e-12; (6.5) 3e-12; h in zeta 2e-15; log_K |h_(n+1)-h_n| / n = -1.08, -1.01, -1.00 (n = 50, 400, 3200)
+   K = 3, L0 = 0.30: h_n(x0) 7e-15; difference formula 5e-15; limit 7e-14; (6.5) 1e-13; h in zeta 2e-14; log_K |h_(n+1)-h_n| / n = -0.99, -1.00, -1.00 (n = 50, 400, 3200)
+   K = 3, L0 = 0.05: h_n(x0) 2e-14; difference formula 2e-14; limit 6e-13; (6.5) 5e-11; h in zeta 3e-13; log_K |h_(n+1)-h_n| / n = -0.86, -0.97, -1.00 (n = 50, 400, 3200)
+   K = 3, L0 = 1.50: h_n(x0) 2e-16; difference formula 9e-16; limit 2e-14; (6.5) 2e-15; h in zeta 1e-15; log_K |h_(n+1)-h_n| / n = -1.01, -1.01, -1.00 (n = 50, 400, 3200)
+4. Remark 12: K = 2, g = cos 2 pi x + delta h, minimum over E in [-3.1, 3.1] (step 0.025, 4.2e6 steps)
+   h = 0, delta = 0: min over E: L=0.0471717 +- 0.0001080 at E=0.92500   (L=4.717e-02 +- 1.1e-04)
+   h = sum_{j<=3} 2^{-j} sin(2 pi 3^j x), delta = 0.02: min over E: L=0.0472140 +- 0.0001014 at E=0.90000   (L=4.721e-02 +- 1.0e-04)
+   h = sum_{j<=3} 2^{-j} sin(2 pi 3^j x), delta = 0.1: min over E: L=0.0475962 +- 0.0001157 at E=0.90000   (L=4.760e-02 +- 1.2e-04)
+   h = cos(2 pi 31 x), delta = 0.02: min over E: L=0.0471497 +- 0.0001296 at E=0.95000   (L=4.715e-02 +- 1.3e-04)
+   h = cos(2 pi 31 x), delta = 0.1: min over E: L=0.0480868 +- 0.0001392 at E=0.95000   (L=4.809e-02 +- 1.4e-04)
+   h = cos(2 pi 2 x), delta = 0.02: min over E: L=0.0467830 +- 0.0000999 at E=0.90000   (L=4.678e-02 +- 1.0e-04)
+   h = cos(2 pi 2 x), delta = 0.1: min over E: L=0.0435017 +- 0.0000978 at E=0.00000   (L=4.350e-02 +- 9.8e-05)
+   h = -cos(2 pi 2 x), delta = 0.02: min over E: L=0.0475936 +- 0.0001036 at E=0.92500   (L=4.759e-02 +- 1.0e-04)
+   h = -cos(2 pi 2 x), delta = 0.1: min over E: L=0.0495033 +- 0.0001253 at E=0.87500   (L=4.950e-02 +- 1.3e-04)

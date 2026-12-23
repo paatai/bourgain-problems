@@ -1,0 +1,25 @@
+claimed exponents: dy 1.2933, dtheta 0.6267, dz 0.9700, dzdz 1.3133 (up to constants, which are visible for large r)
+d=1 ring 5..79, 150 sites, |S'|=53, eps=1e-04, max w = 7.2e+10, min_x dist(edge,S') = 13; w(x) <= exp(dist(x,S')): True
+   r=1e-10: exponents (w=1 | w=w_m): dy 1.263|1.263  dtheta 0.566|0.566  dz 1.228|1.217  dzdz 1.791|1.768 ;  |T_m| r^2 e^{ell'}: 7.0e-65|7.0e-65 (ell' = 13)
+   r=1e-20: exponents (w=1 | w=w_m): dy 1.278|1.278  dtheta 0.596|0.596  dz 1.099|1.094  dzdz 1.559|1.546 ;  |T_m| r^2 e^{ell'}: 1.9e-81|1.9e-81 (ell' = 13)
+   r=1e-40: exponents (w=1 | w=w_m): dy 1.286|1.286  dtheta 0.612|0.612  dz 1.034|1.032  dzdz 1.436|1.429 ;  |T_m| r^2 e^{ell'}: 1.4e-114|1.4e-114 (ell' = 13)
+   r=1e-80: exponents (w=1 | w=w_m): dy 1.290|1.290  dtheta 0.619|0.619  dz 1.002|1.001  dzdz 1.375|1.371 ;  |T_m| r^2 e^{ell'}: 7.5e-181|7.5e-181 (ell' = 13)
+   r=1e-120: exponents (w=1 | w=w_m): dy 1.291|1.291  dtheta 0.622|0.622  dz 0.991|0.991  dzdz 1.354|1.352 ;  |T_m| r^2 e^{ell'}: 4.1e-247|4.1e-247 (ell' = 13)
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-dispersive/P218/audit5d/opennorm.py:38: RuntimeWarning: divide by zero encountered in log
+  L = np.log(np.array(out)) / np.log(r)
+d=1 ring 5..119, 230 sites, |S'|=94, eps=1e-05, max w = 2.4e+17, min_x dist(edge,S') = 21; w(x) <= exp(dist(x,S')): True
+   r=1e-10: exponents (w=1 | w=w_m): dy 1.263|1.263  dtheta 0.566|0.566  dz 1.307|1.307  dzdz 1.895|1.895 ;  |T_m| r^2 e^{ell'}: 0.0e+00|0.0e+00 (ell' = 21)
+   r=1e-20: exponents (w=1 | w=w_m): dy 1.278|1.278  dtheta 0.596|0.596  dz 1.138|1.138  dzdz 1.635|1.635 ;  |T_m| r^2 e^{ell'}: 0.0e+00|0.0e+00 (ell' = 21)
+   r=1e-40: exponents (w=1 | w=w_m): dy 1.286|1.286  dtheta 0.612|0.612  dz 1.054|1.054  dzdz 1.474|1.474 ;  |T_m| r^2 e^{ell'}: 0.0e+00|0.0e+00 (ell' = 21)
+   r=1e-80: exponents (w=1 | w=w_m): dy 1.290|1.290  dtheta 0.619|0.619  dz 1.012|1.012  dzdz 1.394|1.394 ;  |T_m| r^2 e^{ell'}: 0.0e+00|0.0e+00 (ell' = 21)
+   r=1e-120: exponents (w=1 | w=w_m): dy 1.291|1.291  dtheta 0.622|0.622  dz 0.998|0.998  dzdz 1.367|1.367 ;  |T_m| r^2 e^{ell'}: 0.0e+00|0.0e+00 (ell' = 21)
+d=2 ring 4..16, 520 sites, |S'|=73, eps=1e-04, max w = 4.0e+02, min_x dist(edge,S') = 4; w(x) <= exp(dist(x,S')): True
+   r=1e-10: exponents (w=1 | w=w_m): dy 1.262|1.262  dtheta 0.565|0.565  dz 1.160|1.118  dzdz 1.663|1.580 ;  |T_m| r^2 e^{ell'}: 3.6e-31|2.3e-29 (ell' = 4)
+   r=1e-20: exponents (w=1 | w=w_m): dy 1.278|1.278  dtheta 0.596|0.596  dz 1.065|1.044  dzdz 1.489|1.447 ;  |T_m| r^2 e^{ell'}: 9.8e-48|6.2e-46 (ell' = 4)
+   r=1e-40: exponents (w=1 | w=w_m): dy 1.285|1.285  dtheta 0.611|0.611  dz 1.018|1.007  dzdz 1.401|1.380 ;  |T_m| r^2 e^{ell'}: 7.2e-81|4.5e-79 (ell' = 4)
+   r=1e-80: exponents (w=1 | w=w_m): dy 1.289|1.289  dtheta 0.619|0.619  dz 0.994|0.989  dzdz 1.357|1.347 ;  |T_m| r^2 e^{ell'}: 3.9e-147|2.4e-145 (ell' = 4)
+   r=1e-120: exponents (w=1 | w=w_m): dy 1.291|1.291  dtheta 0.622|0.622  dz 0.986|0.982  dzdz 1.343|1.336 ;  |T_m| r^2 e^{ell'}: 2.1e-213|1.3e-211 (ell' = 4)
+
+real	0m2.627s
+user	0m2.554s
+sys	0m0.069s

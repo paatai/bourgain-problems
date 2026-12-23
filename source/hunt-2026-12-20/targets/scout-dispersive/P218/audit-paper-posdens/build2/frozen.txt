@@ -1,0 +1,2086 @@
+        ALMOST-PERIODIC SOLUTIONS OF THE NONLINEAR RANDOM
+           SCHRÖDINGER EQUATION WITH A POSITIVE DENSITY
+                         OF EXCITED MODES
+
+                                        CURATED BY PAATA IVANISVILI
+
+
+        Abstract. We consider the equation i ∂t u = (ε∆ + V )u + λ|u|2p u on Zd , d ≥ 1, with an integer
+        p ≥ 1, a real λ and a random potential V with independent values that have uniformly bounded
+        densities and uniformly bounded supports. Let 0 < |ε| ≤ ε0 , where ε0 is very small and depends
+        only on d and on these bounds, and let 0 < α < 1. We prove that for almost every V there are
+        arbitrarily small solutions, localized in space and almost periodic in time, in which a set S of modes
+        of positive density is excited at the same time. The lower density of S is at least 1 − C|ε|1/8 .
+        The frequencies ωj , j ∈ S, are rationally independent and close to Vj , and the logarithm of the
+        squared amplitude at the site j is of the order of −|j|α for large |j|. Each of these solutions fills
+        an embedded torus of infinite dimension. The set S depends on V . It does not contain the sites
+        where the potential is unfavourable, nor the sites in certain thin shells. So the tori do not have
+        full dimension, and Bourgain’s question of 2006 about almost-periodic solutions on a full set of
+        frequencies stays open. We also show that for almost every V every finite set of favourable sites
+        can be excited, for a set of small amplitudes that has density one at 0; this refines the quantifiers of
+        known theorems on quasi-periodic solutions. The parameters of the KAM iteration are the values
+        of V at the excited sites, which, up to small corrections, do not enter the operator that governs the
+        other modes. No arithmetic information on the eigenvalues of ε∆ + V is needed (only localization
+        for small |ε|); their Diophantine properties are avoided, not proved. The proofs were generated
+        using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+
+
+
+
+                                                1. Introduction
+1.1. The question. On Zd , d ≥ 1, let |x| = |x1 | + · · · + |xd | and (∆u)x =
+                                                                               P
+                                                                                 |y−x|=1 uy . Let
+V = (Vx )x∈Zd be a family of independent real random variables such that, with constants D0 and
+V∗ ,
+(1.1)       Vx has a density that is bounded by D0 ,             and |Vx | ≤ V∗           for all x ∈ Zd .
+The Vx need not be identically distributed. We consider the equation
+                            dux
+(1.2)                     i      = ε(∆u)x + Vx ux + λ|ux |2p ux ,     x ∈ Zd ,
+                             dt
+with real ε (the hopping), real λ and an integer p ≥ 1. For λ = 0 and small ε ̸= 0 the operator
+H = ε∆ + V has almost surely an orthonormal basis of exponentially localized eigenfunctions. So
+every solution is a superposition of time periodic functions; it is almost periodic in time, in general
+with infinitely many frequencies. What remains of this for λ ̸= 0?
+   Bourgain and Wang [BW08] constructed quasi-periodic solutions, for small ε and a small non-
+linearity. The parameters are the values of V at finitely many given sites. They remark that their
+method, “as it stands, does not yet extend to a construction of almost-periodic solutions”, and
+that for such a construction “we will need more information on the spectrum of the linear operator
+H = ϵ∆ + V ” [BW08, p. 7]. In a survey of 2006 Bourgain had asked for more, namely for “almost-
+periodic solutions (on a full set of frequencies)” of (1.2) with ε ̸= 0 [Bo06, p. 184, problem (b)]; he
+   Date: 22 December 2026.
+   2020 Mathematics Subject Classification. Primary 37K55, 35Q55; Secondary 82B44, 37K60, 35B15.
+   Key words and phrases. nonlinear random Schrödinger equation, almost-periodic solutions, infinite-dimensional
+invariant tori, KAM theory, Anderson localization.
+                                                           1
+2                                    CURATED BY PAATA IVANISVILI
+
+writes the problem for d = p = 1 and for more general couplings of finite range. These words mean
+invariant tori of full dimension, with one frequency for each lattice site.
+   The companion paper [CP3] shows that for small |ε| and almost every V there are almost-periodic
+solutions with infinitely many rationally independent frequencies. But there the excited sites are
+extremely sparse: a ball of radius R contains only about log log R of them. In the present paper a
+set of sites of positive density is excited, and this density tends to 1 as ε → 0. This is still less than
+what Bourgain asked for in 2006.
+1.2. Results. Let T = R/2πZ. For a set S ⊂PZd let TS be the torus with the product topology,
+and for k ∈ ZS with finite support let k · ω = j∈S kj ωj . We write B(0, R) = {x ∈ Zd : |x| ≤ R}.
+Theorem 1 (a positive density of excited modes). There are ε0 > 0 and C0 , depending only on
+d, D0 , V∗ , with the following property. Let 0 < |ε| ≤ ε0 , 0 < α < 1, λ ∈ R and p ≥ 1. For almost
+every V and all sufficiently large integers L (how large, may depend on V ) there are a set S ⊂ Zd
+and numbers ρ0j > 0, j ∈ S, with
+                 |S ∩ B(0, R)|
+    (a) lim inf                 ≥ 1 − C0 |ε|1/8 ,
+          R→∞       |B(0, R)|
+    (b) exp(−C(L + |j|)α ) ≤ ρ0j ≤ exp(−2|j|α ) for all j ∈ S, where C depends only on α,
+and a measurable set T ⊂ [1, 2]S of product Lebesgue measure at least 1 − L1 such that for every
+τ ∈ T the following is true. Put ρj = τj ρ0j . There are a vector ω ∈ RS and a continuous injective
+map U : TS → ℓ2 (Zd ) with
+   (c) k · ω ̸= 0 for every k ∈ ZS \ {0} with finite support, and |ωj − Vj | ≤ |ε| for all j ∈ S.
+   (d) For every θ ∈ TS the function u(t) = U (θ + tω) belongs to C 1 (R; ℓ2 (Zd )) and solves (1.2).
+       It is Bohr almost periodic. The closure of its orbit is U (TS ), and this set is homeomorphic
+       to the infinite-dimensional torus TS .
+                                                      1/2
+   (e) For all j ∈ S and θ ∈ TS we have U (θ)j = ρj cj e−iθj + hj (θ) with a number cj ∈ [ 10     9
+                                                                         
+                                                                                                    , 1]
+                                                   1             1/2                1/2
+        and a continuous function hj with |hj | ≤ 100 . So 12 ρj≤ |uj (t)| ≤ 2ρj for each of these
+                                                                              RT
+        solutions and all t ∈ R, and the Fourier–Bohr coefficient limT →∞ T1 0 uj (t)eiωj t dt is not
+        zero.
+                          α
+    (f) |U (θ)x | ≤ Ce−|x| for all x and θ, where C does not depend on L, V and τ . Moreover,
+        supθ ∥U (θ)∥ → 0 as L → ∞.
+   So all modes of a set of density at least 1 − C0 |ε|1/8 are excited at the same time, with actions
+that decay like a stretched exponential function. What is not excited are, roughly speaking, the
+sites j for which H has no eigenfunction that is well concentrated at j, and all sites in thin shells
+near the spheres |x| = 2m L, m = 1, 2, . . . , whose union has density 0. The set S depends on V , ε,
+α and L, but not on λ, p and τ . If L is replaced by 2L, then S changes only in a finite ball.
+   Theorem 1 is a qualitative result, and it has clear limits. The bound ε0 that the proof gives is
+extremely small: for d = 1 and Vx uniformly distributed on [−1, 1] it is less than 1.3 · 10−6 . The
+number L is very large, and all actions ρj are smaller than exp(−Lα ). The set S depends on V . For
+every ε some modes are not excited, so the set of frequencies is not full, and Bourgain’s question of
+2006 remains open. Finally, the theorem says only that such solutions exist; it says nothing about
+typical initial data. Details are given in Section 1.5.
+   Theorem 1 implies that for small |ε| and almost every V almost-periodic solutions with infinitely
+many rationally independent frequencies exist. This is also the main statement of [CP3], where the
+actions decay in a different way.
+   The second theorem is about finitely many frequencies. Here the sites are given in advance, as
+long as they are good.
+                                   A POSITIVE DENSITY OF EXCITED MODES                                 3
+
+Theorem 2 (finitely many good modes). Let ε0 , C0 be the constants of Theorem 1, and let 0 <
+|ε| ≤ ε0 , λ ∈ R and p ≥ 1. There are random sets J (V ) ⊂ Zd , which do not depend on λ and p,
+with the following properties.
+     (i) P(j ∈ J (V )) ≥ 1 − C0 |ε|1/8 for every j ∈ Zd . For j ∈ J (V ) the operator H has a
+         simple eigenvalue Ej with |Ej − Vj | ≤ |ε| and a real normalized eigenfunction φj with
+         |φj (x) − δxj | ≤ |ε|1/2 e−6|x−j| for all x. If the Vx are identically distributed, then almost
+         surely J (V ) has a density, and it is at least 1 − C0 |ε|1/8 .
+    (ii) For almost every V the following is true for all finite sets ∅ ̸= S ⊂ J (V ). Let b = |S|
+         and |ρ|∞ = maxj ρj for ρ ∈ (0, 1)S . Let TS be the set of all ρ ∈ (0, 1)S for which there are
+         ω ∈ RS with k ·ω ̸= 0 for all k ∈ ZS \{0} and an injective real analytic map U : TS → ℓ2 (Zd )
+         with
+                                       |ωj − Ej | ≤ |ρ|1/3
+                                                       ∞     (j ∈ S),
+(1.3)            U (θ) −
+                           X    1/2                        1
+                               ρ e−iθj φ (x) ≤ |ρ|5/6 e− 2 dist(x,S)     (x ∈ Zd , θ ∈ TS )
+                     x         j          j        ∞
+                         j∈S
+
+        such that for every θ ∈ TS the function u(t) = U (θ + tω) belongs to C 1 (R; ℓ2 (Zd )) and
+        solves (1.2), and such that the Fourier–Bohr coefficient of ⟨φj , u(t)⟩ for the frequency ωj
+        is not zero for any j ∈ S. Then TS has density one at 0: the outer Lebesgue measure of
+        (0, δ)S \ TS , divided by δ b , tends to 0 as δ → 0.
+                                                                   P 1/2
+   In other words, for a large set of small amplitudes the solution j ρj e−i(θj +Ej t) φj of the linear
+equation continues to a solution of (1.2) with the same number of frequencies, and all b frequencies
+are present in this solution. The bound ε0 does not depend on λ, p, α or b. No smallness of λ is
+assumed; the solutions are small instead. This is the same thing: if u solves (1.2) and c > 0, then
+c−1 u solves (1.2) with λc2p in the place of λ. Both theorems are statements for fixed ε, λ, p (and
+α), and the set of potentials of measure zero that the proof excludes depends on these numbers.
+1.3. What was known, and what is new. Infinitely many frequencies, without hopping. If the
+linear part is diagonal and its frequencies can be used as parameters, then tori of full dimension
+are known, also with actions that decay more slowly than in Theorem 1. For ε = 0 and a small
+anharmonic coupling of finite range Fröhlich, Spencer and Wayne [FSW86] constructed such tori
+                              d+δ
+with actions of the size e−|j| , δ > 0, see [Bo06, Theorem 1.1] for d = 1 and [Yu12, (1.5)]. Pöschel
+[Pö90, Section 3] weakened this condition on the decay: the actions may be of the size e−|j| , and
+            b
+even e− log |j| with b > 1. In [Pö90] the coupling of neighbours must be O(|I|a ) with some a > 1,
+where I stands for the actions; a hopping term corresponds to the excluded case a = 1. The
+frequencies are independent random variables in [Pö90]; for the theorem of [FSW86] Yuan writes
+“weakly correlated” [Yu12, p. 1]. For the nonlinear Schrödinger equation on the circle with a
+random Fourier multiplier Bourgain [Bo05] obtained tori of full dimension with actions of the size
+      1/2                                                α
+e−r|n| ; in [Bo06, Theorem 4.1] he states this for e−|n| with 0 < α ≤ 1. Cong, Liu, Shi and Yuan
+[CLSY18] proved it for all exponents 0 < α < 1 and showed that these tori are linearly stable and
+                                                                   σ
+stable for long times. Cong [Co24] obtained the slower decay e− log |n| with σ > 2, Biasco, Massetti
+and Procesi [BMP21] constructed more general tori, and Bernier and Procesi [BP26] treat equations
+on the circle without external parameters. For couplings of long range see [DFP26] and [CDZZ26].
+Small divisor conditions with products over all modes, for all integer vectors, were introduced by
+Bourgain in [Bo05], see [CLSY18, (1.8)], [Co24, (1.5)] and [BMP21, Definition 1.1]; we use such
+conditions, too. So neither the decay of the actions in Theorem 1 nor the form of the small divisor
+conditions is new. What is new is the hopping term.
+   Cong, Liu, Zhang and Zhao [CLZZ26] construct tori of full dimension for every fixed V , if j Ij2
+                                                                                              P
+                             P
+is added to the linear part j Vj Ij of the Hamiltonian and the actions Ij are the parameters. We
+could read only the first two pages of this paper, and no hopping term is mentioned there. If p = 1
+4                                   CURATED BY PAATA IVANISVILI
+
+and H is written in the basis of its eigenfunctions, then (1.2) also gets a diagonal linear part with
+fixed frequencies and a quartic term with exponentially decaying coefficients. We do not know
+whether the theorem of [CLZZ26] can be applied to this form of the equation. If it can, it gives
+tori of full dimension for p = 1. But there are two differences. The quartic term contains terms
+like |zj |2 Re(zj z̄k ), while the perturbation in the related paper [CDZZ26, (1.6)] is a power series in
+the actions. And if the Vx are identically distributed, then almost surely there are infinitelyP   many
+resonant pairs of neighbouring sites, near which the quartic term is not close to a multiple of j Ij2 .
+   In the abstract of [Bo05] Bourgain distinguishes two kinds of tori of full dimension: those that
+are obtained by successive small perturbations of finite-dimensional tori, with actions that decay
+very fast and in a nonexplicit way, as in [Pö02], and those that are obtained by treating all modes
+at once, with an explicit decay. The present construction lies between the two. The modes of one
+ring after the other are excited, but all good modes of a ring at the same time, and the decay
+is explicit. In [BGR25] (equations on the circle without external parameters) one mode after the
+other is excited, and the excited modes form a sparse set.
+   Infinitely many frequencies, with hopping. For (1.2) with ε ̸= 0 we found no theorem with
+infinitely many frequencies in the literature, apart from the companion papers; for d = p = 1
+there are numerical results [JKA10]. We have to make a reservation about [FSW86], of which we
+could read only the abstract and the first two pages. The equations of motion in its introduction
+contain a random linear coupling of neighbouring oscillators, that is, an analogue of the hopping.
+According to Yuan [Yu12, p. 1–3] the theorem of [FSW86] is formulated for a diagonal linear part;
+for strong disorder it is applied after a passage to the eigenfunctions of the linear part, and it “can
+also be applied to the discrete nonlinear Schrödinger equation with a random potential”, with the
+linear part −∆ + v and a nonlinearity of convolution type. He refers to Section 4.2 of [FSW86]. So
+[FSW86] may contain a claim for ε ̸= 0. We do not know what is proved there and, in particular,
+how the small divisors of the eigenvalues, which are not independent, are treated. Later authors,
+among them authors of [FSW86], do not regard the case ε ̸= 0 as settled. Wayne [Wa90, p. 480]
+writes that in [FSW86] and in two other papers “infinite dimensional invariant tori were constructed
+for some approximate models of anharmonic, disordered, crystals”. Bourgain [Bo06, p. 184] states
+the theorem of [FSW86] for ε = 0 and then poses problem (b) for ε ̸= 0. According to Aubry
+[Au22, Section 3.1] the authors of [FSW86] conjectured that their theorem remains valid for lattice
+Hamiltonians whose linear part shows complete Anderson localization. More quotations are given
+in [CP3, Section 1.3]. With this reservation, Theorem 1 is new as far as we know. Before anyone
+claims priority for it, a person should read [FSW86] (mainly Sections 1, 2 and 4.2) and [CLZZ26].
+   Finitely many frequencies. Theorem 2 has to be compared with several known results. In [BW08]
+the sites are given in advance, the parameters are the values of V at these sites, and the probability
+of the set of admissible potentials tends to 1 when ε and the coupling constant tend to 0. In the
+following papers the potential is fixed and the amplitudes are the parameters, as in Theorem 2.
+Liu and Wang [LW24] consider independent and identically distributed Vx with a bounded density
+on a bounded interval. For every b and every ϵ′ > 0 there is an event of probability at least
+1 − ϵ′ on which any b eigenfunctions, whose centres lie near b given sites that are far from each
+other, can be excited: for amplitudes in [1, 2]b outside a small set and a small nonlinearity the
+solution of the linear equation continues to a quasi-periodic solution of (1.2). This is proved for
+d = 1 and every ε ̸= 0 [LW24, Theorem 1.1], and for every d under the assumption that H is
+localized and satisfies the estimates of Wegner and Minami [LW24, Theorem 7.1]; for small |ε| this
+is the case [LW24, Remark 16]. Geng, Sun and Wang [GSW23] also treat Zd and small ε; they
+“fix the random potential V in a good set” and “use small amplitudes as parameters to construct
+quasiperiodic solutions”. We could read only the abstract of [GSW23]. For a hopping term that
+decays exponentially in the position they prove a KAM theorem, which gives linearly stable quasi-
+periodic solutions [GSW26]. These results are more general than Theorem 2 in one respect: in
+[LW24] the eigenfunctions may have any shape, and for d = 1 no smallness of ε is needed. As far as
+we can see, what Theorem 2 adds is only in the quantifiers, for small |ε|. For almost every V every
+                               A POSITIVE DENSITY OF EXCITED MODES                                      5
+
+finite set of good sites can be excited: there is no condition on the distances of these sites or on
+the ratios of the amplitudes, and the set of admissible amplitudes has density one at 0. Two other
+features are not new: the bound for |ε| does not depend on b in [LW24] either, and if the sites may
+be chosen depending on V , then a statement for almost every V follows from [LW24] too.
+   Several sources were read only in part: of [BGR25], [BMP21], [BW08], [CLSY18] and [Co24] the
+introductions, of [Au22] Section 3.1, of [LW24] the introduction and Section 7, of [Pö90] Sections 1
+to 3, and of [Yu12] Section 1. Of [BP26], [CDZZ26], [CLZZ26], [DFP26], [FSW86], [GSW26] and
+[Wa90] we read the abstracts and the first two pages. The papers [AM93], [Bo05], [GSW23] and
+[Pö02] are known to us only from their abstracts or from other papers.
+1.4. Ideas of the proof. (1) The other modes do not see the parameters. As in [BW08] the
+parameters are the values Vj at the excited sites j ∈ S. The modes that are not excited are
+governed by the restriction of H to Zd \ S. This operator does not contain the parameters. So its
+eigenvalues µ, about which we know nothing, stay almost fixed when the parameters move, while
+k · ω moves if k ̸= 0. Hence lower bounds for |k · ω|, |k · ω ± µ| and |k · ω ± µ ± µ′ | with k ̸= 0 can
+be enforced by removing a small set of parameters, wherever µ and µ′ are. For k = 0 no condition
+is needed: by gauge invariance the terms with k = 0 that are quadratic in the other modes z have
+the form z̄x zy , and they are kept in the normal form. In this way the Diophantine properties of the
+eigenvalues of H are avoided; nothing is proved about them.
+   (2) All good sites of a ring at once. The stage m of the construction takes place in the box
+|x| ≤ Rm = 2m L. It begins with the opening of all good sites in the ring between the boxes with
+the numbers m − 1 and m, except those near the boundary of the ring. A site j is called good if H
+in this ring has an eigenfunction that is well concentrated at j; for small |ε| this has a probability
+close to 1. A unitary map, which is given by an explicit formula and is close to the identity with
+exponentially decaying errors, takes these eigenfunctions to coordinate vectors (Lemma 5). The
+actions of the new modes are of the size exp(−cRm   α ). This is so small that the new modes are only
+
+a small perturbation in stage m. Then a fixed number of KAM steps in the box follows, and the
+perturbation becomes so small that the next stage can begin.
+   (3) Many frequencies. In stage m there are about Rm    d frequencies, and the perturbation has the
+
+size βm = exp(−Rm    α ), where α may be small. If one works with strips | Im θ | < s of a fixed width
+                                                                                   j
+and imposes the same lower bound for all k with |k| ≤ K, then K must be at least of the size Rm       α,
+
+and the number of these k is larger than every power of 1/βm . This is too expensive. As in [Bo05],
+[CLSY18] and [BMP21] we use conditions with products,
+                                    γ                   Y
+                                                            1 + kj2 (2 + |j|)d+1 ,
+                                                                                
+                          |k · ω| ≥    , ...,    ϖk =
+                                    ϖk
+                                                         j
+
+for all k ̸= 0. The sum of 1/ϖk over all k is finite and does not depend on the number of modes.
+The price is a loss of powers of ϖk in the small divisors. It is paid for with wide strips: if the action
+of the mode j is ρj , then we may allow | Im θj | ≤ c log(1/ρj ) at the cost of a factor ρ−c
+                                                                                          j .
+   (4) One parameter at a time. To estimate the probability of a resonance for a given k we vary
+only one value Vi , where |ki | is maximal, and keep all other values of V fixed. So neither the volume
+of the parameter space nor the number of the possible sets S enters. But one has to know how often
+the set S changes when Vi is varied. Therefore good sites are defined with a rounded potential.
+Then in stage m the number of changes is at most a power of Rm (Lemma 12).
+   (5) Localization in a thin shell. The coupling between the box and its complement is not small. It
+causes only a small error if the transformations of stage m are close to the identity near the boundary
+of the box. For this purpose we need that the eigenfunctions of H in the shell Rm − ℓm ≤ |x| ≤ Rm ,
+         (1+α)/2
+ℓm = Rm          , are exponentially localized. This is true with high probability, by the estimate of
+Aizenman and Molchanov for small |ε| (Lemmas 1 and 2). The error is of the size exp(−ℓm ), and
+this is much smaller than exp(−Rm+1   α   ). In the rest of the box the localization of the modes that
+6                                   CURATED BY PAATA IVANISVILI
+
+are not excited is not needed. Apart from the existence of good sites this is all that we use about
+the spectral properties of H, and it is proved here.
+  The same scheme gives Theorem 2. Then all modes are opened in the first stage, and the boxes
+grow with a fixed set S.
+1.5. Limits of the results. (1) Small hopping only. For d = 1 the operator H is localized for
+every ε ̸= 0, but large |ε| is not covered. For d = 1 and every ε ̸= 0 almost-periodic solutions over
+sparse sets of modes are constructed in [CP2]. The number 1.3 · 10−6 after Theorem 1 comes from
+the condition q ≤ e−5 in Section 2.2 alone, and other conditions are more restrictive. We did not
+optimize the constants.
+   (2) Not of full dimension. For fixed ε the set S is not all of Zd . For example, if the Vx are
+uniformly distributed on an interval, then with a positive probability Vj is so close to the value of
+V at a neighbouring site that j is not good. So a positive fraction of the sites is not excited, and the
+modes near these sites only follow. In a torus of full dimension every mode of the linear equation
+would contribute its own frequency. So the last part of problem (b) of [Bo06] is not answered here.
+   (3) The set S and the amplitudes. In Theorem 1 the set S is chosen depending on V , and the
+                                  α
+actions decay at least like e−|j| with some α > 0. Without hopping a slower decay is known, see
+Section 1.3. We do not know whether it is possible for ε ̸= 0.
+   (4) No statement on typical initial data. The initial values of our solutions form a very small set.
+We do not know whether the solutions with typical small and exponentially decaying initial values
+stay localized for all times.
+1.6. Companion papers. Three other papers of this collection treat related questions. In [CP3]
+one mode at a time is excited, with the values of V at the excited sites as parameters. The general
+plan of the present paper is the same, but all steps are given here in full. The paper [CP2] constructs
+almost-periodic solutions of (1.2) for a fixed potential, with the amplitudes as parameters and sparse
+sets of modes; it uses lower bounds for integer linear combinations of the eigenvalues of H, which
+are proved in [CP1]. The proofs in the present paper do not use these three papers.
+   Section 2 contains the linear estimates and Section 3 the norms and flows. One KAM step is
+carried out in Section 4 and the scheme with infinitely many stages in Section 5, for both theorems
+at the same time. In Sections 6 and 7 probabilities are estimated and the proofs of the theorems
+are completed.
+
+                                        2. Linear estimates
+2.1. Conventions. B(x, R) = {y ∈ Zd : |y − x| ≤ R}, dist is the distance for the norm | · | on Zd ,
+and ⟨j⟩ = 2 + |j| for j ∈ Zd . For vectors a, b indexedPby sites, ⟨a, b⟩ = x ax bx and ∥a∥ = ⟨a, a⟩1/2 .
+                                                                          P
+Let ex be the unit vector of the site x, and let χj = |x−j|=1 ex . For finite sets | · | is the number of
+elements, for subsets of Rn it is the Lebesgue measure, and for vectors v ∈ Rn we use |v| = i |vi |.
+                                                                                                  P
+Put
+                                         I = [−V∗ − 1, V∗ + 1].
+For a complex function f on a set of real vectors let
+(2.1)                                   |f |∗ = sup |f | + Lip(f ),
+where Lip(f ) is the smallest Lipschitz constant. Then |f g|∗ ≤ |f |∗ |g|∗ .
+   C denotes constants that may change from line to line. In Section 2, and everywhere in front of
+a positive power of |ε|, they depend only on d, D0 , V∗ . Otherwise they may also depend on ε, λ, p,
+on the exponent α, and on the number τ∗ of Section 5. No constant depends on L, on the stage m
+of the construction, or on the number of modes.
+2.2. Green functions and eigenfunctions in P    finite sets. For Λ ⊂ Zd let HΛ be the restriction
+              2
+of ε∆ + V to ℓ (Λ), that is, (HΛ u)x = Vx ux + ε y∈Λ, |y−x|=1 uy . For finite Λ this is a symmetric
+                                A POSITIVE DENSITY OF EXCITED MODES                                      7
+
+matrix, and GΛ (x, y; E) are the entries of GΛ (E) = (HΛ − E)−1 . Put
+(2.2)                              D1 = 1 + 4D0 ,          q = 2dD1 |ε|1/2 .
+We assume from now on that ε ̸= 0 and q ≤ e−5 . Then 2d|ε| ≤ 21 . The next lemma is the fractional
+moment bound of Aizenman and Molchanov [AM93] for strong disorder, see also [St11, Theorem 3],
+for finite sets and with explicit constants.
+Lemma 1. Let Λ ⊂ Zd be finite, E ∈ R and x, y ∈ Λ. Almost surely HΛ − E is invertible, and
+                                      E|GΛ (x, y; E)|1/2 ≤ D1 q |x−y| .
+                                                                                              Q
+Proof. det(HΛ − E) is a polynomial in the variables Vx , x ∈ Λ, in which the monomial             x Vx has
+the coefficient 1. So it is almost surely not zero. For v ∈ R we have
+                                                      Z 1
+(2.3)                         E|Vx − v|−1/2 ≤ 1 + D0      |t|−1/2 dt = D1 .
+                                                               −1
+The equation (HΛ − E)GΛ (E) = 1 gives, by the Schur complement,
+                                             X                    −1
+                    GΛ (x, x) = Vx − E − ε2      GΛ\{x} (x′ , x′′ )    ,
+                                                     x′ ,x′′
+                                                    X
+                         GΛ (x, y) = −ε GΛ (x, x)         GΛ\{x} (x′ , y)      (y ̸= x),
+                                                    x′
+where x′ , x′′ run over the neighbours of x in Λ. The matrix GΛ\{x} does not depend on Vx . So we
+may first integrate over Vx , and (2.3) gives E|GΛ (x, x)|1/2 ≤ D1 and, for x ̸= y,
+                                                       X
+                           E|GΛ (x, y)|1/2 ≤ D1 |ε|1/2   E|GΛ\{x} (x′ , y)|1/2 .
+                                                           x′
+
+By induction on |Λ| the right side is at most D1 |ε|1/2 · 2dD1 q |x−y|−1 = D1 q |x−y| , because |x′ − y| ≥
+|x − y| − 1 and q ≤ 1.                                                                                  □
+Lemma 2. Let Λ ⊂ Zd be finite and 0 < δ < 1. With probability at least 1 − δ there are a real
+orthonormal basis (ψn ) of eigenvectors of HΛ and sites xn ∈ Λ such that for all n and all x ∈ Λ
+                       |ψn (x)| ≤ Cψ e−4|x−xn | ,        Cψ := (1 + D0 |I|) |Λ|5/2 δ −1 .
+Proof. Step 1. The discriminant of the characteristic polynomial of HΛ is a polynomial in the Vx .
+It is not the zero polynomial, since the eigenvalues are distinct if Vx = tnx with distinct integers
+nx and large t. PSo almost surely all eigenvalues of HΛ are simple. Then (ψn ) is unique up to signs,
+and Σ(x, y) = n |ψn (x)||ψn (y)| is well defined. It is a measurable function of   P V : if Pn is the
+orthogonal projection onto the eigenspace of the n-th eigenvalue, then Σ(x, y) = n |Pn (x, y)|, and
+the Pn depend continuously on V on the open set where all eigenvalues are simple. In the same
+way |ψn (x)| = Pn (x, x)1/2 is measurable.
+   Step 2: dependence on one value of V . Let x ̸= y be in Λ, and fix the values of V off x. Let
+H ′ = HΛ\{x} , let χ be the sum of the ex′ over the neighbours x′ of x in Λ, and
+                         F (E) = E + ε2 ⟨χ, (H ′ − E)−1 χ⟩,            / spec(H ′ ).
+                                                                      E∈
+Let ψ be a normalized real eigenvector of HΛ with the eigenvalue E, and let ψ ′ be its restriction
+to Λ \ {x}. The eigenvalue equation says
+(2.4)                 (H ′ − E)ψ ′ = −εψ(x)χ,            (Vx − E)ψ(x) + ε⟨χ, ψ ′ ⟩ = 0.
+  If E ∈/ spec(H ′ ), then ψ(x) ̸= 0, since otherwise ψ ′ = 0. Hence ψ ′ = −εψ(x)(H ′ − E)−1 χ and
+Vx = F (E), and since ∥ψ∥ = 1,
+(2.5)                         |ψ(x)|−2 = 1 + ε2 ∥(H ′ − E)−1 χ∥2 = F ′ (E).
+                             / spec(H ′ ) of F (E) = Vx is an eigenvalue of HΛ .
+Conversely, every solution E ∈
+8                                        CURATED BY PAATA IVANISVILI
+
+
+   If E ∈ spec(H ′ ) and ψ(x) ̸= 0, then Vx is determined by E: let ψe be an eigenvector for the same
+E and for another value Vex with ψ(x)   e     ̸= 0; if we take the scalar products of the two eigenvalue
+equations with ψ and ψ and subtract, we get (Vx − Vex )ψ(x)ψ(x)
+                 e                                                  e    = 0. So this case occurs only for
+finitely many values of Vx . For all other values the eigenvectors with E ∈ spec(H ′ ) vanish at x.
+   Therefore, for almost every Vx ,
+                                                                                        1/2
+               X                                   X
+                     |ψn (x)|3/2 |ψn (y)|1/2 =            F ′ (E)−1 ε (H ′ − E)−1 χ (y)
+                                                                                   
+(2.6)                                                                                       .
+                 n                              E: F (E)=Vx
+
+   Step 3: averaging. The set spec(H ′ ) divides R into finitely many intervals. On each of them F
+is smooth with F ′ ≥ 1. We integrate (2.6) over Vx , whose density is at most D0 , and substitute
+Vx = F (E) on each of these intervals. All eigenvalues E lie in I if |Vx | ≤ V∗ . So the conditional
+expectation of (2.6) is at most
+                                    Z
+                                                           1/2
+                                 D0      ε GΛ\{x} (E)χ (y)      dE.
+                                            I
+We take the expectation over the other values of V and use Lemma 1 and (2.2):
+                X
+              E    |ψn (x)|3/2 |ψn (y)|1/2 ≤ D0 |I| |ε|1/2 2dD1 q |x−y|−1 = D0 |I| q |x−y| .
+                     n
+The same holds with x and y exchanged. By the Cauchy–Schwarz inequality, applied to the sum
+over n and to E,
+                                 E Σ(x, y) ≤ D0 |I| q |x−y|   (x ̸= y),
+because |ψn (x)||ψn (y)| = |ψn (x)| |ψn (y)| · |ψn (x)| |ψn (y)|3/4 .
+                                   3/4      1/4           1/4
+
+  Step 4. Since Σ(x, x) = 1 and qe4 ≤ 1, Chebyshev’s inequality shows for t > 1 that
+                      P Σ(x, y) > te−4|x−y| for some x, y ∈ Λ ≤ |Λ|2 D0 |I| t−1 .
+                                                               
+
+Take t = (1+D0 |I|)|Λ|2 δ −1 ; then the right side is at most δ. Outside this event let xn be a site where
+|ψn | is maximal. Then |ψn (xn )| ≥ |Λ|−1/2 and |ψn (x)| ≤ Σ(x, xn )/|ψn (xn )| ≤ |Λ|1/2 te−4|x−xn | . □
+2.3. Good sites. Let Λ ⊂ Zd be finite or Λ = Zd . Let j ∈ Λ be a site whose 2d neighbours all
+belong to Λ, and put Λ′ = Λ \ {j}. Let V be a potential on Λ with |Vx | ≤ V∗ + 12 , and let 0 < A ≤ 4.
+We write Gj (A; Λ, V ) for the set of all E ∈ I for which there is a real symmetric kernel G = G(x, y),
+x, y ∈ Λ′ , with
+                                                                           4d+4 −8|x−y|
+(2.7) (HΛ′ −E)G(·, y) = ey ,       |G(x, y)| ≤ A|ε|−1/4 1+|x−j|+|y−j|           e          (x, y ∈ Λ′ ).
+For finite Λ this means that E ∈ / spec(HΛ′ ), that G = GΛ′ (E), and that the bound in (2.7) holds.
+The set Gj (A; Λ, V ) does not depend on Vj . For E ∈ Gj (A; Λ, V ) put
+                         fj (E) = −ε Gχj ∈ ℓ2 (Λ′ ),      ψj (E) = ej + fj (E) ∈ ℓ2 (Λ),
+(2.8)
+                         vj (E) = vj (E; Λ, V ) = E − ε⟨χj , fj (E)⟩ = E + ε2 ⟨χj , Gχj ⟩.
+The site j is called A-good for (Λ, V ) if Vj ∈ vj (Gj (A; Λ, V )). By part (b) of the next lemma HΛ
+then has an eigenvector that is concentrated at j.
+Lemma 3. There is ε0 = ε0 (d, D0 , V∗ ) > 0 such that the following holds for 0 < |ε| ≤ ε0 and
+0 < A ≤ 4, with constants C that do not depend on Λ.
+    (a) Let E ∈ Gj (A; Λ, V ). Then E is not an eigenvalue of HΛ′ , and the kernel G is unique.
+        We have |fj (E)x | ≤ C|ε|3/4 e−7|x−j| . If V ′ is a second potential with |Vx′ | ≤ V∗ + 21 , if
+        E ′ ∈ Gj (A; Λ, V ′ ), and if fj′ (E ′ ) belongs to V ′ , then for all x ∈ Λ′
+                                                                         X                       
+(2.9)          |fj (E)x − fj′ (E ′ )x | ≤ C|ε|1/2 e−6|x−j| |E − E ′ | +        e−|z−j| |Vz − Vz′ | .
+                                                                        z∈Λ′
+                               A POSITIVE DENSITY OF EXCITED MODES                                       9
+
+       In particular |vj (E) − E|∗ ≤ C|ε|3/2 on Gj (A; Λ, V ), and 12 |E − E ′ | ≤ |vj (E) − vj (E ′ )| ≤
+       2|E − E ′ | for E, E ′ ∈ Gj (A; Λ, V ).
+   (b) If Vj = vj (E) with E ∈ Gj (A; Λ, V ), then HΛ ψj (E) = Eψj (E), and E is a simple eigenvalue
+       of HΛ .
+   (c) Let V be random as in (1.1). If E ⊂ Gj (A; Λ, V ) is a measurable set that does not depend
+       on Vj , then P(Vj ∈ vj (E)) ≤ 2D0 E|E|. If A ≥ 14 , then E|I \ Gj (A; Λ, V )| ≤ C|ε|1/8 and
+       P(j is A-good for (Λ, V )) ≥ 1 − C|ε|1/8 .
+Proof. (a) By (2.7) the columns of G belong to ℓ2 (Λ′ ). If g ∈ ℓ2 (Λ′ ) and (HΛ′ − E)g = 0, then
+gy = ⟨(HΛ′ − E)G(·, y), g⟩ = ⟨G(·, y), (HΛ′ − E)g⟩ = 0 for all y. So E is not an eigenvalue. The
+columns of the difference of two kernels lie in the null space of HΛ′ − E, so G is unique. The bound
+for fj (E)x follows from (2.7), since only the entries G(x, y) with |y − j| = 1 occur.
+   Let G and G′ be the kernels for (E, V ) and (E ′ , V ′ ), and Dz = (E − E ′ ) − (Vz − Vz′ ). We claim
+                                                   X
+(2.10)                      G(x, y) − G′ (x, y) =      G(x, z) Dz G′ (z, y).
+                                                   z∈Λ′
+
+For fixed y both sides are functions of x in ℓ2 (Λ′ ), and the operator HΛ′ − E with the potential V
+maps both of them to the function z 7→ Dz G′ (z, y). As E is not an eigenvalue, they are equal. For
+|y − j| = 1 we have by (2.7)
+                                                    8d+8 −8|x−z|−8|z−j|
+|G(x, z)G′ (z, y)| ≤ C|ε|−1/2 2 + |x − j| + |z − j|      e               ≤ C|ε|−1/2 e−6|x−j|−|x−z|−|z−j| ,
+because |x − z| + |z − j| ≥ |x − j|. We multiply by |ε||Dz |, sum over z and y, and get (2.9). With
+V = V ′ this gives the bound for |vj (E) − E|∗ . If |ε| is small, then vj = id +h with |h| ≤ 21 and
+Lip(h) ≤ 12 , and the last statement follows.
+   (b) By (2.7) and (2.8), (HΛ′ − E)fj = −εχj . So (HΛ ψj )x = ε(χj )x + (HΛ′ fj )x = E(fj )x for
+x ∈ Λ′ , and (HΛ ψj )j = Vj + ε⟨χj , fj ⟩ = E, because Vj = vj (E). If the eigenspace had a dimension
+greater than 1, it would contain a vector g ̸= 0 with gj = 0. Then (HΛ′ − E)g = 0, in contradiction
+to (a).
+   (c) Vj is independent of all other values of V and has a density of at most D0 , and vj has the
+Lipschitz constant 2. This gives the first statement. Let A ≥ 14 . For finite Λ we use Lemma 1,
+Chebyshev’s inequality for |GΛ′ (x, y; E)|1/2 and Fubini’s theorem, and get
+                                  X                                   −2d−2 4|x−y|
+(2.11) E|I \ Gj (A; Λ, V )| ≤ |I|        2|ε|1/8 1 + |x − j| + |y − j|      e       D1 q |x−y| ≤ C|ε|1/8 ,
+                                 x,y∈Λ′
+
+because qe4 ≤ 1 and (x,y)∈Z2d (1 + |x| + |y|)−2d−2 < ∞. For Λ = Zd we apply this to the balls
+                       P
+
+B(j, n). If E ∈ Gj (A; B(j, n), V ) for infinitely many n, then a subsequence of the kernels converges
+pointwise, and the limit satisfies (2.7) for Λ = Zd . So I \ Gj (A; Zd , V ) is contained in the lower
+limit of the sets I \ Gj (A; B(j, n), V ), and Fatou’s lemma gives the same bound.
+   Finally we extend h from Gj = Gj (A; Λ, V ) to I with the same bounds: take inf E ′ ∈Gj (h(E ′ ) +
+1          ′                   1
+2 |E − E |), cut off at ± 2 , or h = 0 if Gj is empty. Then id +h is an increasing function on I
+with a Lipschitz constant of at most 2, and its image is an interval that contains [−V∗ , V∗ ]. So
+[−V∗ , V∗ ] \ vj (Gj ) is contained in the image of I \ Gj , and P(Vj ∈
+                                                                      / vj (Gj )) ≤ 2D0 E|I \ Gj |. □
+   Remark on measurability. The set of all (V, E) with |Vx | ≤ V∗ + 21 and E ∈ Gj (A; Λ, V ) is
+compact in the product topology, and G(x, y) is a continuous function on it. This follows from
+(2.7), because every limit of kernels satisfies (2.7) and the kernel is unique. So the set of all V for
+which j is A-good is closed, and on it the number E = vj−1 (Vj ) is a continuous function of V .
+2.4. Several good sites. Let Λ be as in Section 2.3, and let S ′ ⊂ Λ be a finite set such that all
+                                                                                              ′
+neighbours of its points belong to Λ. We fix the values of V on Λ \ S ′ . Let V ⊂ [−V∗ , V∗ ]S be a
+10                                              CURATED BY PAATA IVANISVILI
+
+set of vectors VS ′ = (Vj )j∈S ′ such that for VS ′ ∈ V all sites of S ′ are 4-good for (Λ, V ). For VS ′ ∈ V
+and j ∈ S ′ let
+(2.12)                          ξj ∈ Gj (4; Λ, V ) with vj (ξj ; Λ, V ) = Vj ,           ψ (j) = ψj (ξj ).
+By Lemma 3 the number ξj is unique, and HΛ ψ (j) = ξj ψ (j) . We consider ξj and ψ (j) as functions
+on V, and | · |∗ refers to this set. Note that Gj (4; Λ, V ) depends on the values Vl , l ∈ S ′ \ {j}. So ξj
+depends on all the variables Vl , l ∈ S ′ .
+Lemma 4. If ε0 is small enough, then for 0 < |ε| ≤ ε0 , with constants C that do not depend on
+Λ, S ′ and V:
+   (a) |ξj − Vj | ≤ C|ε|3/2 , and                                            ′            3/2 |V ′ − V ′ | for
+                                    P
+                                       j∈S ′ (ξj − Vj )(VS ′ ) − (ξj − Vj )(VS ′ ) ≤ C|ε|       S     S′
+              ′
+        VS , VS ′ ∈ V;
+           ′
+          (j)
+   (b) |ψx − δxj |∗ ≤ C|ε|1/2 e−6|x−j| for x ∈ Λ;
+   (c) the numbers ξj , j ∈ S ′ , are distinct, and the vectors ψ (j) , j ∈ S ′ , are pairwise orthogonal.
+Proof. (a) The first bound is contained in Lemma 3(a). Let H, ξj , ψ (j) belong to VS ′ and H ′ , ξj′ ,
+ψ ′(j) to VS′ ′ , where H = HΛ . Since these operators are symmetric,
+                                                                                                         (j) ′(j)
+                                                                                          X
+              (ξj − ξj′ )⟨ψ (j) , ψ ′(j) ⟩ = ⟨Hψ (j) , ψ ′(j) ⟩ − ⟨ψ (j) , H ′ ψ ′(j) ⟩ =   (Vl − Vl′ ) ψl ψl .
+                                                                                          l∈S ′
+
+By Lemma 3(a), ⟨ψ (j) , ψ ′(j) ⟩ = 1 + O(|ε|3/2 ), the term with l = j on the right side is Vj − Vj′ , and
+     (j)   ′(j)
+|ψl ψl            | ≤ C|ε|3/2 e−14|l−j| for l ̸= j. We sum over j and get
+                          X                                          X               X            
+                               |(ξj − ξj′ ) − (Vj − Vj′ )| ≤ C|ε|3/2    |ξj − ξj′ | +   |Vl − Vl′ | .
+                            j                                          j                      l
+
+If |ε| is small, this implies (a).
+   (b) follows from Lemma 3(a), from (2.9) with E = ξj , E ′ = ξj′ , and from |ξj − ξj′ | ≤ 2|VS ′ − VS′ ′ |.
+   (c) Let j ̸= l and suppose that ξj = ξl . By Lemma 3(b) this is a simple eigenvalue. So
+                                      (j)    (l)           (j)   (l)
+ψ = c ψ (j) with a number c. But ψj = ψl = 1 and |ψl |, |ψj | ≤ 12 , so that |c| ≥ 2 and |c| ≤ 12 ,
+  (l)
+
+a contradiction. Eigenvectors for different eigenvalues are orthogonal.                                  □
+2.5. Splitting off the modes of a set. In the situation of Section 2.4 let B be a finite set with
+S ′ ⊂ B ⊂ Λ. Put ϑ = 0 if B = Λ, and ϑ = exp(− dist(Λ \ B, S ′ )) if B ̸= Λ. If B ̸= Λ, then the
+vectors ψ (j) must be cut off, and this causes errors of the size ϑ. We construct a unitary map that
+takes ψ (j) |B , j ∈ S ′ , up to small corrections, to coordinate vectors.
+                                                                                                                    ′
+Lemma 5. If ε0 is small enough, then for 0 < |ε| ≤ ε0 there are real matrices X : CS → CB
+            ′
+and W : CB\S → CB , depending on VS ′ ∈ V, such that (ζ, z) 7→ Xζ + Wz is a unitary map from
+   ′      ′
+CS × CB\S onto CB and
+                                  X
+(2.13) ⟨Xζ + Wz, HB (Xζ + Wz)⟩ =      ξj |ζj |2 + ⟨z, (HB\S ′ + M )z⟩ + ⟨ζ, M1 ζ⟩ + 2 Re⟨z, M2 ζ⟩
+                                                    j∈S ′
+with real matrices M, M1 , M2 ; M and M1 are symmetric. With constants C that do not depend on
+Λ, B, S ′ , V we have ∥M (VS ′ ) − M (VS′ ′ )∥op ≤ C|ε||VS ′ − VS′ ′ | and
+                                                                                 ′                ′
+(2.14)                    |Mxy |∗ , |Wxy − δxy |∗ ≤ C|ε| e−|x−y|−2 dist(x,S )−2 dist(y,S ) ,
+(2.15)                                      |Wjy |∗ ≤ C|ε|1/2 e−4|y−j| ,
+                                                                                 X
+(2.16)                                |Xxj − δxj |∗ ≤ C|ε|1/2 e−4|x−j| ,                 |Xjl − δjl | ≤ C|ε|1/2 ,
+                                                                                 l∈S ′
+                                   ∗           ∗     −4|x−j|
+(2.17)                 |Xxj − φ(j)
+                               x | , |(M2 )xj | ≤ Cϑe        ,             |(M1 )lj |∗ ≤ Cϑe−4|l−j| .
+                                    A POSITIVE DENSITY OF EXCITED MODES                                      11
+
+Here φ(j) = ψ (j) /∥ψ (j) ∥ and j, l ∈ S ′ . We have x ∈ B in the estimates of X, and x, y ∈ B \ S ′ in
+                                                                    9
+(2.14), in (2.15) and in the estimate of M2 . In particular Xjj ≥ 10  , and M1 = 0, M2 = 0 if B = Λ.
+Proof. A norm. For a matrix Z = (Zxj ) with columns j ∈ S ′ and rows x in B, in B \ S ′ or in S ′ ,
+whose entries are functions on V, let
+                                 n    X                       X                o
+                     ∥Z∥• = max sup     e4|x−j| |Zxj |∗ , sup   e4|x−j| |Zxj |∗ .
+                                         x                         j   x
+                                             j
+
+By the triangle inequality for | · |, ∥ZZ ′ ∥• ≤ ∥Z∥• ∥Z ′ ∥• if Z ′ is an S ′ × S ′ matrix, and ∥Z T Z ′ ∥• ≤
+∥Z∥• ∥Z ′ ∥• . Since 4|x−j|+4|y −j| ≥ |x−y|+2 dist(x, S ′ )+2 dist(y, S ′ )+|x−j| and j e−|x−j| ≤ C,
+                                                                                               P
+we have for two such matrices
+                                                                                    ′            ′
+                                X
+(2.18)         |(ZZ ′T )xy |∗ ≤   |Zxj |∗ |Zyj
+                                            ′ ∗
+                                               | ≤ C ∥Z∥• ∥Z ′ ∥• e−|x−y|−2 dist(x,S )−2 dist(y,S ) .
+                                j
+
+Moreover, by Schur’s test, ∥(ZZ ′T )(VS ′ ) − (ZZ ′T )(VS′ ′ )∥op ≤ 2∥Z∥• ∥Z ′ ∥• |VS ′ − VS′ ′ |. For S ′ × S ′
+matrices with ∥Z∥• , ∥Z ′ ∥• ≤ 14 the matrices (1 + Z)±1/2 and (1 + Z)−1 are given by power series
+with coefficients in [−1, 1]. Hence, for each of these three functions Φ, ∥Φ(Z) − 1∥• ≤ 2∥Z∥• and
+∥Φ(Z) − Φ(Z ′ )∥• ≤ 2∥Z − Z ′ ∥• .
+  The matrix X. Let X0 be the matrix with the columns ψ (j) |B . Lemma 4(b) gives |(X0 )xj −δxj |∗ ≤
+C|ε|1/2 e−6|x−j| , so ∥X0 − (δxj )∥• ≤ C|ε|1/2 . Let N be the diagonal matrix with the entries ∥ψ (j) ∥,
+and G = XT0 X0 . By Lemma 4(c)
+                                                           X
+                                     Gjl = δjl ∥ψ (j) ∥2 −      ψx(j) ψx(l) .
+                                                           x∈Λ\B
+
+If x ∈ Λ \ B, then e4|j−l| e−6|x−j|−6|x−l| ≤ e−2|x−j|−2|x−l| ≤ ϑe−|x−j|−|x−l| . So ∥G − N2 ∥• ≤ C|ε|ϑ and
+∥N2 − 1∥• ≤ C|ε|. Define X = X0 G−1/2 . The columns of X are orthonormal, ∥X − (δxj )∥• ≤ C|ε|1/2 ,
+which is (2.16), and ∥X − X0 N−1 ∥• ≤ Cϑ, which is the first estimate in (2.17).
+   The matrix W. We write X = FA1 , where A contains the rows in S ′ and F1 the rows in B \ S ′ .
+Put
+       T = (AAT )1/2 ,       O = T−1 A,          F = F1 OT ,       Q = (1 + T)−1 ,
+                                                                            E = 1 − FQFT .
+Then O is orthogonal, and ∥T − 1∥• , ∥O − 1∥• , ∥F∥• ≤ C|ε|1/2 . We have X = TF O, and XT X = 1
+                                                                               
+                                T
+gives T2 + FT F = 1. Let W = −FE . Since T and Q commute and (1 + T)Q = 1,
+        WT W = FFT + E2 = 1 + F 1 − 2Q + Q(1 − T2 )Q FT = 1 + F 1 − (1 + T)Q FT = 1,
+                                                                              
+
+       WT TF = −FT + F − FQ(1 − T2 ) = F −T + 1 − (1 − T) = 0.
+                                                             
+
+So the map (ζ, z) 7→ Xζ + Wz is isometric, and it is unitary because both spaces have the same
+dimension. The bounds for W in (2.14) and (2.15) follow from (2.18) and ∥F∥• ≤ C|ε|1/2 .
+   The quadratic form. Since HΛ ψ (j) = ξj ψ (j) , we have HB X0 = X0 diag(ξ) + R with Rxj =
+    P (j)                                                                      ′              ′
+−ε ψx′ , where the sum is over the neighbours x′ ∈ Λ \ B of x. As e4|x−j| e−6|x −j| ≤ e4 ϑe−|x −j|
+for these x′ , we get ∥R∥• ≤ C|ε|ϑ. From WT X0 = 0 we obtain
+                                        M2 := WT HB X = WT RG−1/2 ,
+             M1 := XT HB X − diag(ξ) = G1/2 diag(ξ)G−1/2 − diag(ξ) + G−1/2 XT0 RG−1/2 .
+Since diag(ξ) commutes with N and ∥G±1/2 − N±1 ∥• ≤ Cϑ, this gives the bounds for M1 and M2
+in (2.17). Finally let Kxj = 1 if |x − j| = 1 and Kxj = 0 otherwise (x ∈ B \ S ′ , j ∈ S ′ ), and write
+B ′ = B \ S ′ . The matrix HB has the blocks HS ′ , εKT , εK, HB ′ . So
+  M := WT HB W − HB ′ = FHS ′ FT − εF(EK)T − ε(EK)FT
+                                                       − FQ(HB ′ F)T − (HB ′ F)QFT + FQ FT HB ′ F QFT .
+                                                                                                 
+12                                        CURATED BY PAATA IVANISVILI
+
+Here ∥HS ′ ∥• ≤ C and ∥εEK∥• ≤ C|ε|. The rows in B ′ of the equation HB X0 = X0 diag(ξ) + R
+express HB ′ X0 |B ′ by X0 |B ′ diag(ξ), εKX0 |S ′ and R; hence ∥HB ′ F∥• ≤ C|ε|1/2 . So every term of M
+has the form ZZ ′T with ∥Z∥• , ∥Z ′ ∥• ≤ C|ε|1/2 , and the bounds for M follow from (2.18) and the
+remark after it.                                                                                       □
+
+                                          3. Hamiltonian formalism
+3.1. The Hamiltonian and the bracket. Let g(t) = λtp+1 /(p + 1) and
+                                            X
+(3.1)              H(u) = ⟨u, (ε∆ + V )u⟩ +   g(|ux |2 ), u ∈ ℓ2 (Zd ).
+                                                       x
+The equation (1.2) is i dux /dt = ∂H/∂ ūx . The function H is invariant under the gauge transfor-
+mations u 7→ e−ia u, a ∈ R.
+   Let S, X ⊂ Zd be disjoint, and let S be finite. We use the variables θ ∈ TS , y ∈ RS and z ∈ CX .
+For functions of (θ, y, z, z̄) put
+                                 X                      X                      
+(3.2)                {F, G} =      Fθj Gyj − Fyj Gθj − i     Fzx Gz̄x − Fz̄x Gzx ,
+                                    j∈S                          x∈X
+where the indices denote partial derivatives. The equations of motion of a Hamiltonian H are
+F ′ = {F, H}, that is, θ′ = Hy , y ′ = −Hθ and izx′ = Hz̄x . If ρ > 0, |yj | < ρ and ζ = (ρ + yj )1/2 e−iθj ,
+then {ζ, ζ̄} = −i, as for the variables zx . So a pair (θj , yj ) may be replaced by the complex variable
+ζ. A map is called canonical if it preserves the bracket. (The set X will be finite, except in
+Section 5, where we also consider maps with infinitely many variables zx . But each of these maps
+changes only finitely many variables, and the changes depend only on finitely many variables.) XF
+                                                                   d
+is the Hamiltonian vector field of F , and XFt is its flow; so dt    G ◦ XFt = {G, F } ◦ XFt .
+3.2. Series and norms. We consider series
+                                                 ′
+                    X
+(3.3)           P =     Pklaa′ eik·θ y l z a z̄ a ,         k ∈ ZS , l ∈ NS0 , a, a′ ∈ NX
+                                                                                        0 ,
+                         k,l,a,a′
+
+with a finite set X , whose coefficients are functions of the parameters VS = (Vj )j∈S in a set Π ⊂ RS ,
+with the distance |VS − VS′ |. For functions of the parameters we use the norm (2.1). The variables
+z and z̄ are treated as independent complex variables.        A point is called real if θ and y are real
+and z̄ is the complex conjugate of z. With |a| = x ax , the number 2|l| + |a| + |a′ | is called the
+                                                      P
+degree of a monomial. All our Hamiltonians are real at real points and are gauge invariant, that is,
+invariant under θj 7→ θj + a (for all j simultaneously), z 7→ e−ia z, z̄ 7→ eia z̄. This means
+                                                       X
+(3.4)                           Pklaa′ = 0 unless          kj = |a| − |a′ |.
+                                                           j∈S
+Moreover, all Hamiltonians except the generating functions F below have real coefficients. This
+comes from the symmetry u 7→ ū of H, and it is used only to have real symmetric matrices in
+Section 4.
+    The widths
+         P      of the strips will be different for different angles. Let s = (sj )j∈S with sj > 0 and
+s · |k| = j sj |kj |. Let r > 0, and let w : X → [1, ∞) be a function, called a weight. Put
+                                        X                           Y r ax +a′x
+                            ∥P ∥s,r,w =     |Pklaa′ |∗ es·|k| r2|l|               ,
+                                                                    x
+                                                                      wx
+                            n                                                                       o
+(3.5)    |||P |||s,r,w = max max∥Pyj ∥, r−2 max∥Pθj ∥, r−1 max wx ∥∂x P ∥, max
+                                                                             ′
+                                                                               w x w x ′ ∥∂x ∂x′ P ∥ ,
+                               j                 j                 x              x,x
+
+where all norms ∥·∥ in (3.5) have the indices s, r, w, and ∂x stands for ∂/∂zx and for ∂/∂ z̄x (the
+maxima are taken over both). The first norm is submultiplicative. Constants do not contribute to
+|||P |||. Both norms are increasing functions of the sj .
+                                         A POSITIVE DENSITY OF EXCITED MODES                                                13
+
+  A monomial of degree m contributes to each term of |||P |||s,r,w a non-negative number times rm−2 .
+So for 0 < η < 1
+(3.6)     |||P |||s,ηr,w ≤ η −2 |||P |||s,r,w ,       |||P |||s,ηr,w ≤ η |||P |||s,r,w if all terms of P have degree ≥ 3.
+If w = w0t with a fixed weight w0 , then each norm in (3.5), with its factor, is a sum of functions
+    ′
+aea t with a ≥ 0 and a′ ∈ R. So it is a convex function of t, and
+                                                                                       
+(3.7)                           |||P |||s,r,w0t ≤ max |||P |||s,r,1 , |||P |||s,r,w0       (0 ≤ t ≤ 1).
+Let Dw (s, r) be the complex domain | Im θj | < sj , |yj | < r2 , |zx |, |z̄x | < r/wx . A number in the
+place of s stands for the vector with equal components.
+3.3. Flows.
+Lemma 6. There is an absolute constant C1 ≥ 1 with the following property. Let 0 < σ ≤ 41 , let
+σ = (σj )j∈S with σ ≤ σj < sj , let N = 1 + |S| + 2|X | ≥ 2, and let F satisfy
+                                                   f := C1 N σ −2 |||F |||s,r,w ≤ 12 .
+Then for |t| ≤ 1 the map XFt is defined on Dw (s − σ, (1 − σ)r) and maps it into Dw (s, r). It moves
+θj , yj and zx , z̄x at most by |||F |||s,r,w , r2 |||F |||s,r,w and (r/wx )|||F |||s,r,w . If |||G|||s,r,w < ∞, and if Gt ,
+0 ≤ t ≤ 1, is a continuous family with supt |||Gt |||s,r,w < ∞, then
+            |||G ◦ XFt − G|||s−σ,(1−σ)r,w ≤ 4f |||G|||s,r,w , |||G ◦ XFt |||s−σ,(1−σ)r,w ≤ 4 |||G|||s,r,w ,
+                              R1              t
+                               0 {Gt , F } ◦ XF dt s−σ,(1−σ)r,w ≤ 4f supt |||Gt |||s,r,w .
+
+Moreover ∥fθj ∥s−σ,r,w ≤ σ −1 ∥f ∥s,r,w for every series f .
+Proof. The last statement follows from ae−σj a ≤ σj−1 ≤ σ −1 for a ≥ 0. For 0 ≤ τ ≤ σ we write ∥·∥τ
+and |||·|||τ for the norms with s − στ σ, (1 − τ )r in the place of s, r. In this proof C is an absolute
+constant.
+   (i) Loss of derivatives. For 0 ≤ τ < τ +δ ≤ σ put r′′ = (1−τ −δ)r. We have 1−τ −δ ≤ (1−τ )e−δ
+                                                            ′                                        ′
+and σδ σ · |k| ≥ δ|k|. So a monomial f = aeik·θ y l z a z̄ a satisfies ∥f ∥τ +δ ≤ e−δ(|k|+2|l|+|a|+|a |) ∥f ∥τ .
+Hence for every series f
+                X                    X              X r′′
+                   ∥fθj ∥τ +δ + r′′2                      ∥fzx ∥τ +δ + ∥fz̄x ∥τ +δ ≤ δ −1 ∥f ∥τ .
+                                                                                  
+(3.8)                                  ∥fyj ∥τ +δ +
+                                                    x
+                                                      wx
+                 j                          j
+
+Indeed, for a monomial the left side is (|k| + |l| + |a| + |a′ |)∥f ∥τ +δ , and ne−δn ≤ δ −1 .
+  (ii) Brackets. From (3.8) and (3.5) we get
+(3.9)                          ∥{f, G}∥τ +δ ≤ 2δ −1 ∥f ∥τ |||G|||τ ′               for 0 ≤ τ ′ ≤ τ + δ.
+Here we use ∥·∥τ +δ ≤ ∥·∥τ ′ for the derivatives of G and ((1 − τ ′ )r)2 ≤ 16 ′′2
+                                                                           9 r .
+                                          σ
+  (iii) Brackets in the norm |||·|||. Let 2 ≤ τ < τ + δ ≤ σ. We claim
+(3.10)                                    |||{G, F }|||τ +δ ≤ CN (δσ)−1 |||G|||τ |||F |||0 .
+For a first derivative ∂ = ∂yj , ∂θj , ∂x we have ∂{G, F } = {∂G, F } + {G, ∂F }. We apply (3.9) to
+{∂G, F } with f = ∂G at the level τ (loss δ), and to {∂F, G} with f = ∂F at the level 0 (loss
+τ + δ ≥ σ2 ) and τ ′ = τ . This gives the bound C(δ −1 + σ −1 )|||G|||τ |||F |||0 for the first three terms of
+(3.5). For the second derivatives we use
+                ∂x ∂x′ {G, F } = {∂x ∂x′ G, F } + {G, ∂x ∂x′ F } + {∂x G, ∂x′ F } + {∂x′ G, ∂x F }.
+The first two brackets are treated in the same way. In {∂x G, ∂x′ F } the part with the derivatives
+in θ and y is, by (3.8) for ∂x G (loss δ) and for ∂x′ F (loss at least σ2 ), at most
+                       2 · δ −1 ∥∂x G∥τ · σ2 ∥∂x′ F ∥0 · r′′−2 ≤ C(δσ)−1 (wx wx′ )−1 |||G|||τ |||F |||0 ,
+14                                          CURATED BY PAATA IVANISVILI
+
+and the part with the derivatives in z, z̄ is, by the last term in (3.5), at most
+                  X
+                2   (wx wx′′ )−1 (wx′′ wx′ )−1 |||G|||τ |||F |||0 ≤ 2|X |(wx wx′ )−1 |||G|||τ |||F |||0 .
+                        x′′
+This proves (3.10).
+  (iv) Iteration. Let adn G = {. . . {{G, F }, F }, . . . , F } with n brackets. We apply (3.10) n times
+with δ = σ/(2n), starting from the level σ2 , and get |||adn G|||σ ≤ (2CN nσ −2 |||F |||0 )n |||G|||σ/2 . Since
+nn ≤ en n! and |||G|||σ/2 ≤ (1 − σ2 )−2 |||G|||0 ≤ 2|||G|||0 , we obtain with C1 = 2eC
+                                             1
+(3.11)                                         |||adn G|||σ ≤ 2 fn |||G|||0 .
+                                            n!
+    (v) The flow. As long as a trajectory of XF (for complex times) stays in Dw (s− 12 σ, (1− σ2 )r), the
+velocities of θj , yj and zx , z̄x are at most |||F |||0 , r2 |||F |||0 and (r/wx )|||F |||0 . By assumption |||F |||0 ≤
+σ 2 /(2C1 N ) ≤ σ/16. So a trajectory that starts in Dw (s − σ, (1 − σ)r) exists for all complex t with
+|t| ≤ 2 and does not leave the larger domain; for the y variables note            P that     (1 − σ2 )2 − (1 − σ)2 ≥ 13 16 σ.
+                         t                                                   t         n       n
+Therefore t 7→ G ◦ XF is analytic for |t| < 2, and G ◦ XF =                         n t    ad    G/n!   for  |t| ≤   1.   By
+                                                                                                              1
+(3.9)
+P andn (3.11) thisPseries converges          absolutely in the norms that we use. Since f ≤ 2 , the sums
+        2f ≤  4f  and        2f  n ≤ 4 give the first two estimates. For the third one,
+    n≥1                 n≥0
+                                Z 1                         X Z 1 tn
+                                                   t
+                                    {Gt , F } ◦ XF dt =                     adn+1 Gt dt,
+                                  0                                 0    n!
+                                                            n≥0
+                                                                      R1 n
+and by (3.11) the norm of the n-th term is at most (n+1)!      n!       0 t dt·2f
+                                                                                 n+1 sup |||G ||| = 2fn+1 sup |||G ||| .
+                                                                                           t     t 0               t     t 0
+                                                                                                                           □
+
+                                                  4. One KAM step
+                            d
+4.1. The setting. For k ∈ ZZ with finite support put
+                                                 Y
+                                                      1 + kj2 ⟨j⟩d+1 ;
+                                                                    
+                                          ϖk =                                then
+                                                  j
+(4.1)            X 1           Y         X          1                X           
+                                                                               −d−1
+                           =        1+2                         ≤ exp  4   ⟨j⟩        =: Cϖ < ∞.
+                      ϖk                        1 + a2 ⟨j⟩d+1
+                  k            j          a≥1                            d  j∈Z
+
+  Let Λ ⊂ Zd be finite, and let S and Ω be disjoint subsets of Λ. Put X = Λ \ S, so that Ω ⊂ X .
+We suppose that HΩ has a real orthonormal basis of eigenvectors ψn , with the eigenvalues En , and
+that there are sites xn ∈ Ω with
+(4.2)                                   |ψn (x)| ≤ Cψ e−4|x−xn |          (x ∈ Ω).
+We use the weight
+                                                               
+(4.3)                               w(x) = exp a dist(x, Λ \ Ω) ,             0 < a ≤ 1.
+So w = 1 on X \ Ω: localization is needed only in the set Ω. The values of V off S are fixed, and
+the parameters are the numbers Vj , j ∈ S, with VS = (Vj )j∈S in a measurable set Π ⊂ [−V∗ , V∗ ]S .
+The operators HX and HΩ do not depend on the parameters. Let
+                                            N = ω · y + ⟨z, (HX + M )z⟩,
+where the vector ω ∈ RS and the real symmetric matrix M on X are functions of V                             S ∈ Π such that
+     (N1) if VS , VS′ ∈ Π differ only in the coordinate Vi , then
+       X
+             (ωl − Vl )(VS ) − (ωl − Vl )(VS′ ) ≤ 18 |Vi − Vi′ | and ∥M (VS ) − M (VS′ )∥op ≤ 18 |Vi − Vi′ |;
+       l∈S
+     (N2) |ωl − Vl |∗ ≤ 1 for all l ∈ S, and wx wx′ |Mxx′ |∗ ≤ 1 for all x, x′ ∈ X .
+                                  A POSITIVE DENSITY OF EXCITED MODES                                     15
+
+Let P be a real, gauge invariant series with real coefficients. For such series we write
+                                                                                
+                                 |||P |||s,r = max |||P |||s,r,1 , |||P |||s,r,w .
+Finally let Q ≥ 2 be a number with Q ≥ 1 + |S| + 2|Λ| + Cψ + |I|.
+Proposition 7. There is an absolute constant κ0 such that the following is true. Let 0 < r ≤ 1,
+0 < σ ≤ 14 and σ = (σj )j∈S with σj ≥ σ and 2σj < sj , and let
+                                                            σ κ0
+(4.4)  L = sup (1 + |k|)2 ϖk6 e−σ·|k| ,  |||P |||s,r ≤ β ≤         , γ = β 1/100 , η = β 0.3 .
+             k∈ZS                                           QL
+Let Π+ be the set of all VS ∈ Π such that
+                           γ                      γ                                           γ
+(4.5)           |k · ω| ≥    ,     |k · ω + ςν| ≥    ,            |k · ω + ςν + ς ′ ν ′ | ≥
+                          ϖk                      ϖk                                          ϖk
+for all k ∈ ZS \ {0}, all ς, ς ′ ∈ {1, −1} and all ν, ν ′ ∈ spec(HX + M ) ∪ spec(HΩ ).
+    (a) For VS ∈ Π+ there is a real, gauge invariant function F , which contains only monomials of
+         degree at most 2, with |||F |||s−σ,r ≤ β 0.9 , such that (N + P ) ◦ XF1 = const + N+ + P+ , where
+         N+ = ω+ · y + ⟨z, (HX + M+ )z⟩, M+ is real symmetric, P+ is real and gauge invariant with
+         real coefficients, and, with the norms that belong to Π+ ,
+(4.6)        |ω+,l − ωl |∗ ≤ β,      wx wx′ |(M+ − M )xx′ |∗ ≤ β,            |||P+ |||s−2σ,ηr ≤ β 5/4 .
+   (b) Let k ̸= 0 be fixed. If the eigenvalues of HX + M are numbered in increasing order, then
+       (4.5) consists of conditions on at most 21|Λ|2 functions ϕ of VS . Let i ∈ S be a site with
+       |ki | = maxl |kl |. If VS , VS′ ∈ Π differ only in the coordinate Vi , then
+                                      |ϕ(VS ) − ϕ(VS′ )| ≥ 85 |Vi − Vi′ |.
+        So for given Vl , l ∈ S \ {i}, the set of all Vi with VS ∈ Π and |ϕ(VS )| < γ/ϖk has a diameter
+        of at most 4γ/ϖk .
+                 is no upper bound for |k|. Instead the lower bound depends on k through the
+  In (4.5) there P
+product ϖk , and k ϖk−1 is bounded independently of S. This is paid for with the factor L, which
+will be harmless because the strips are wide.
+4.2. Proof of Proposition 7. (b) There are at most 1 + 4|X | + 16|X |2 ≤ 21|Λ|2 functions. If Vi
+changes by ∆, then k · VS changes by ki ∆, and k · (ω − VS ) changes at most by 18 |ki ||∆|, by (N1).
+Every eigenvalue of HX + M changes at most by 18 |∆|, by (N1) and Weyl’s inequality, and the En
+do not change. Hence ϕ changes at least by 78 |ki ||∆| − 14 |∆| ≥ 58 |∆|. The last statement follows.
+   (a) In this proof C and A denote absolute constants. By (4.4) the numbers Q, L and σ −1 are at
+most β −1/κ0 , and β ≤ 8−κ0 . So for every fixed A
+(4.7)                         A (QLσ −1 )A ≤ β −1/100           if κ0 ≥ κ0 (A).
+Only finitely many values of A occur below; this determines κ0 . Let γk = γ/ϖk ≤ 1 and H    b =
+HX + M .
+   Step 1: the homological equation. Let R be the sum of all terms of P of degree at most 2, and
+let [R] be the sum of its terms with k = 0. By (3.4) a term with k = 0 and of degree at most 2 is
+a constant or a multiple of yj or of zx′ z̄x . So
+                                                    b · y + ⟨z, M
+                                      [R] = const + ω           cz⟩
+
+with ωb ∈ RS and a matrix M c that is real, since the coefficients are real, and symmetric, since P is
+real at real points. We look for F with
+(4.8)                                       {N , F } + R = [R].
+16                                              CURATED BY PAATA IVANISVILI
+
+By (3.2)                                                   X                             
+                                {N , F } = −ω · Fθ + i             b x Fzx − (H
+                                                                  (Hz)        b z̄)x Fz̄x .
+                                                             x
+                   eik·θ Rk with
+            P
+Write R =      k
+                          X
+(4.9)      Rk = R0k +            Rjk yj + (h+ , z) + (h− , z̄) + (z, Y ++ z) + (z, Y +− z̄) + (z̄, Y −− z̄),
+                            j
+
+where (a, b) = x ax bx , and where Y ++ and Y −− are symmetric. For k ̸= 0 we look for F k = iF∗k ,
+                   P
+
+where F∗k has the same form as (4.9) with unknown numbers F0k , Fjk , vectors g ± and matrices
+B ++ , B +− , B −− ; and F 0 = 0. If we insert this into (4.8) and compare coefficients, the equation
+splits into
+(4.10)                                          (−k · ω) F0k = R0k ,      (−k · ω) Fjk = Rjk ,
+(4.11)                                  (−k · ω + ς H)
+                                                    b g = h,
+
+(4.12)                                  b + ς ′BH
+                           −k · ω B + ς HB      b = Y,
+where ς = ±1 for (g, h) = (g ± , h± ), and where (ς, ς ′ ) is (1, 1) for the matrices with the index ++,
+(1, −1) for the index +−, and (−1, −1) for the index −−.
+   For VS ∈ Π+ these equations have unique solutions, because the eigenvalues of the operators on
+the left sides are the numbers −k · ω, −k · ω + ςν and −k · ω + ςν + ς ′ ν ′ with ν, ν ′ ∈ spec(H).
+                                                                                                 b The
+                           ++
+solutions are real, and B , B    −−   are symmetric. So F has purely imaginary coefficients. Since
+{N , ·} commutes with complex conjugation at real points and with the gauge transformations, and
+since F is the unique solution of (4.8) of this form with F 0 = 0, it is real and gauge invariant. A
+bracket of a series with real coefficients and of F has real coefficients, by (3.2).
+   Step 2: weighted bounds. We say that a vector h is w-bounded by D if wx |hx | ≤ D for all x, and
+that a matrix Y is w-bounded by D if wx wx′ |Yxx′ | ≤ D for all x, x′ . For k ̸= 0 let Dk be the smallest
+number such that
+(4.13)              r−2 |R0k |∗ ,   |Rjk |∗ ,     r−1 wx |h± ∗
+                                                           x| ,    wx wx′ |Yxx′ |∗   are at most Dk
+for all j, x, x′ and Y = Y ++ , Y +− , Y −− . In |||P |||s,r,w the coefficient R0k occurs in r−2 ∥Pθj ∥ with the
+factor |kj |, which is at least 1 for some j. The numbers Rjk , h±        x and Yxx′ occur in the other three
+terms of (3.5). Hence
+                             X
+                                 Dk es·|k| ≤ 2|S| + 2|X | + 3|X |2 β ≤ CQ2 β.
+                                                                       
+(4.14)
+                                 k̸=0
+
+   Claim. The coefficients of F∗k satisfy (4.13) on Π+ with C(1 + |k|)QA γk−6 Dk in the place of Dk .
+                                                                   |x−x′ | . If x ∈ Ω has a neighbour in
+   We use the following facts. Since  Pa ≤ 1 we have w  Px ≤ wx′ e
+X \ Ω, then wx ≤ e. By (N2), wx x′ |Mxx′ ||gx′ | ≤ x′ |gx′ |/wx′ ≤ Q∥g∥. Let wn = w(xn ). If a
+vector h on Ω is w-bounded by D, then (4.2) gives wn |⟨ψn , h⟩| ≤ x e|x−xn | |ψn (x)| wx |hx | ≤ Q2 D for
+                                                                   P
+
+all n. Conversely, if wn |⟨ψn , g⟩| ≤ D for all n, then wx |gx | ≤ n e|x−xn | |ψn (x)| wn |⟨ψn , g⟩| ≤ Q2 D
+                                                                  P
+for all x ∈ Ω. In the same way, with Q4 instead of Q2 , one passes between w-bounds of a matrix
+B on Ω and bounds of wn wn′ |(ψn , Bψn′ )|.
+   The numbers F0k , Fjk . They are bounded by γk−1 times the right sides.
+   The vectors g. Let µ ∈ R, let (µ + ς H)g
+                                          b = h on X , let h be w-bounded by D, and suppose that
+the eigenvalues of µ + ς Hb and of µ + ςHΩ have a modulus of at least γk . We show that
+(4.15)                                     g is w-bounded by CQ6 γk−2 D.
+                                   A POSITIVE DENSITY OF EXCITED MODES                                    17
+
+For (4.11) this is applied with µ = −k · ω. First, ∥g∥ ≤ γk−1 ∥h∥ ≤ γk−1 QD. This is the desired
+bound on X \ Ω, where w = 1. On Ω we have
+                                                         X
+                 (µ + ςHΩ ) g|Ω = h′ , h′x = hx − ςε               gx′ − ς(M g)x .
+                                                          x′ ∈X \Ω, |x′ −x|=1
+
+By the facts above and 2d|ε| ≤ 21 , h′ is w-bounded by D + 2e∥g∥ + Q∥g∥ ≤ CQ2 γk−1 D. So
+wn |⟨ψn , h′ ⟩| ≤ CQ4 γk−1 D. We divide by |µ + ςEn | ≥ γk and get wn |⟨ψn , g|Ω ⟩| ≤ CQ4 γk−2 D for all n,
+and this gives (4.15).
+  The matrices B. Let Y in (4.12) be w-bounded by D. Let χ be a real normalized eigenvector of
+H with the eigenvalue ν. Then
+b
+                                     (−k · ω + ς ′ ν + ς H)
+                                                         b Bχ = Y χ,
+and Y χ is w-bounded by QD. By (4.5) we can apply (4.15) with µ = −k · ω + ς ′ ν, and Bχ is
+w-bounded by CQ7 γk−2 D. We multiply with χx′ and sum over an orthonormal basis of eigenvectors
+      b This gives wx |Bxx′ | ≤ CQ8 γ −2 D for all x, x′ ∈ X . The transposed equation has the same
+χ of H.                                k
+form, so also wx′ |Bxx′ | ≤ CQ8 γk−2 D. If x ∈/ Ω or x′ ∈
+                                                        / Ω, then one of the two weights is 1, and we
+have a w-bound for Bxx′ . For x, x ∈ Ω we write (4.12) as an equation for the restriction B ′ of B
+                                     ′
+
+to Ω × Ω:
+                                  −k · ω B ′ + ςHΩ B ′ + ς ′ B ′ HΩ = Y ′ ,
+where Yxx′ is the sum of Y ′ , of terms −ςεB ′′ ′ with x′′ ∈ X \ Ω and |x′′ − x| = 1 (then w ≤ e),
+          ′                 xx                   x x                                           x
+of the corresponding terms −ς ′ εBxx′′ (then wx′ ≤ e), and of −ς(M B)xx′ − ς ′ (BM )xx′ . The bounds
+that we have just proved and
+                                            X
+                      wx wx′ |(M B)xx′ | ≤      wx |Mxx′′ | wx′ |Bx′′ x′ | ≤ CQ9 γk−2 D
+                                             x′′
+
+show that Y ′ is w-bounded by CQ9 γk−2 D. In the basis (ψn ) the divisors are −k · ω + ςEn + ς ′ En′ .
+So wn wn′ |(ψn , B ′ ψn′ )| ≤ CQ13 γk−3 D, and B is w-bounded by CQ17 γk−3 D.
+  Lipschitz constants. Let VS , VS′ ∈ Π+ , let B, B    e be the solutions of (4.12) at VS and V ′ , and
+                                                                                               S
+write dB = B − B,   e and in the same way dω, dM, dY for the other differences. We subtract the two
+equations:
+               −k · ω dB + ς H  b dB + ς ′ dB Hb = dY + (k · dω)B
+                                                                e − ς(dM )B e − ς ′ B(dM
+                                                                                    e    ),
+where ω and H      b are taken at VS . By (N2), |k · dω| ≤ 2|k||VS − V ′ |, and dM is w-bounded by
+                                                                              S
+|VS − VS |. The product of two matrices that are w-bounded by D and D′ is w-bounded by |X |DD′ .
+           ′
+
+So the right side is w-bounded by C(1 + |k|)QA γk−3 D|VS − VS′ | if D is a bound as in (4.13) for Y ,
+which includes the Lipschitz constants. By the estimate for the matrices B, dB is w-bounded by
+C(1 + |k|)QA γk−6 D|VS − VS′ |. The vectors g and the numbers F0k , Fjk are treated in the same way.
+This proves the claim.
+   The norm of F . F is a polynomial of degree at most 2 in y, z, z̄. Hence each of the terms in
+(3.5) for F is at most CQ2 times the sum over k of (1 + |k|)e(s−σ)·|k| times the bounds in the claim;
+the factor 1 + |k| comes from Fθj . This holds for the weight w and also for the weight 1, because
+w ≥ 1. With γk−6 = γ −6 ϖk6 , (4.14) and (4.7)
+                              X
+     |||F |||s−σ,r ≤ CQA γ −6   (1 + |k|)2 ϖk6 e−σ·|k| · Dk es·|k| ≤ CQA γ −6 Lβ ≤ β −0.01 γ −6 β = β 0.93 .
+                            k̸=0
+
+  Step 3: the new Hamiltonian. Taylor’s formula for N ◦ XFt and R ◦ XFt and (4.8) give
+                                            Z 1
+                1
+   (N + P ) ◦ XF = N + [R] + P+ ,     P+ =      {(1 − t)[R] + tR, F } ◦ XFt dt + (P − R) ◦ XF1 .
+                                                    0
+18                                        CURATED BY PAATA IVANISVILI
+
+
+So ω+ = ω + ω   b and M+ = M + M      c. The numbers ω bl and Mcxx′ are coefficients of P , which occur
+in the first and in the last term of (3.5). This gives the first two bounds in (4.6). The series
+(1 − t)[R] + tR and P − R arise from P if its coefficients are multiplied by numbers in [0, 1]. So
+their norms |||·|||s,r are at most β. By (4.7) the number f = C1 N σ −2 |||F |||s−σ,r in Lemma 6 is at most
+β 0.92 ≤ 21 . We apply this lemma with s − σ in the place of s and with the weights w and 1, use
+(3.6) to pass from the radius (1 − σ)r to ηr, and note that all terms of P − R have degree at least
+3. So
+     |||P+ |||s−2σ,ηr ≤ η −2 (4fβ + 4fβ) + |||P − R|||s,ηr ≤ 8β 0.92 β 1−0.6 + ηβ ≤ 8β 1.32 + β 1.3 ≤ β 5/4 .   □
+
+                                                 5. The scheme
+5.1. Two situations. Both theorems are proved with the same scheme of infinitely many stages.
+In stage m we work in a box Λm . First the modes of a finite set S (m) of sites are opened : after a
+linear change of variables near S (m) the variables that belong to these sites are replaced by angles
+and actions. Then Proposition 7 is applied a fixed number n of times. There are two situations.
+   (I) For Theorem 1. A number α ∈ (0, 1) is given, and modes are opened in every stage. We put
+τ∗ = 1.
+   (II) For Theorem 2. A finite set S ̸= ∅ is given, and all its modes are opened in the first stage.
+Here α = 12 , and τ∗ ∈ (0, 12 ) is a given number.
+   Constants. Let ε0 be so small that q ≤ e−5 , that Lemmas 3, 4 and 5 hold for 0 < |ε| ≤ ε0 , that
+    1/8
+C0 ε0 ≤ 12 , and that finitely many inequalities of the form C|ε|1/2 ≤ 10−3 below hold, where C
+and C0 depend only on d, D0 , V∗ . Here C0 is the constant C in the last inequality of Lemma 3(c).
+Let κ0 be the constant of Proposition 7, and
+                                        κ1 = 3d + 5,        κ2 = 14d + 13.
+Let ε, λ, p and α, τ∗ be given, 0 < |ε| ≤ ε0 . The only remaining constant is a large integer L.
+We write L0 for lower bounds of L that depend only on d, D0 , V∗ , ε, λ, p, α, τ∗ ; finitely many such
+bounds will be needed. (They tend to infinity as α → 0 or α → 1.)
+                                               (1+α)/2
+  Boxes and rings. Let Rm = 2m L and ℓm = Rm           for m ≥ 0. For m ≥ 1 let
+                Λm = B(0, Rm ),         Λ+
+                                         m = B(0, Rm + 1),            Λcm = Zd \ Λm ,        Λ0 = ∅,
+and
+       B1 = B(0, R1 − 1),                  Bm = {x : Rm−1 + 2 ≤ |x| ≤ Rm − 1}                       (m ≥ 2),
+       B1◦ = {x : |x| < R1 − ℓ1 },          ◦
+                                           Bm = {x : Rm−1 + ℓm−1 < |x| < Rm − ℓm }                  (m ≥ 2).
+So Bm ⊂ Λm \ Λm−1 , and Bm+1 does not meet Λ+      m.
+  Sites and weights. In situation (I) let S (m)    ◦ , m ≥ 1, be arbitrary sets, and let
+                                                ⊂ Bm
+                                                                                      
+          Ωm = {x : Rm − ℓm ≤ |x| ≤ Rm },               wm (x) = exp dist(x, Λm \ Ωm )          (x ∈ Λm ).
+In situation (II) let S ⊂ B(0, L/8), S (1) = S, S (m) = ∅ for m ≥ 2, and
+                                                                         1    1
+                 Ωm = Λm \ S,       wm (x) = exp am dist(x, S) ,      am = +      .
+                                                                          2 2m
+In both situations let Sm = S (1) ∪ · · · ∪ S (m) and S = m S (m) . So wm has the form (4.3) for
+                                                             S
+
+Λ = Λm , Ω = Ωm . Let w∞ = 1 in situation (I), and w∞ (x) = exp( 21 dist(x, S)) in situation (II).
+We put dist(x, ∅) = ∞ and e−∞ = 0. For L ≥ L0 the following is true for all m ≥ 1:
+ (W1) Sm ⊂ Λm \ Ωm . In situation (I) we have S ∩ Ωm = ∅ for all m.
+ (W2) wm (x) ≤ exp(dist(x, S (m) )) for x ∈ Bm . If x ∈ Bm has a neighbour outside Bm , then
+        dist(x, S (m) ) ≥ ℓm−1 − 2.
+ (W3) On Λm the weights wm+1 and w∞ are powers wm          t of w with exponents t ∈ [0, 1].
+                                                                  m
+ (W4) If |x| = Rm , |x | = Rm + 1 and |x − x | = 1, then wm (x) ≥ eℓm and wm+1 (x′ ) ≤ e−ℓm wm (x).
+                         ′                     ′
+                                 A POSITIVE DENSITY OF EXCITED MODES                                                             19
+
+In situation (I), (W1) and (W2) follow from the definitions, wm+1 = 1 on Λ+ m , because Rm + 1 <
+Rm+1 − ℓm+1 , and wm (x) ≥ eℓm for |x| = Rm . In situation (II) the second part of (W2) concerns
+only m = 1 and |x| = 2L − 1, and in (W3) the exponents are am+1 /am and 1/(2am ). For (W4) let
+                   15
+D = dist(x, S) ≥ 16   Rm . Then wm (x) ≥ eD/2 ≥ eℓm and
+             wm+1 (x′ )                                          15Rm     
+                                                                             ≤ e−ℓm ,
+                                                   
+                        ≤ exp am+1 (D + 1) − am D ≤ exp 1 −
+               wm (x)                                          32 m(m + 1)
+             3/4          1/4
+since ℓm = Rm and Rm = (2m L)1/4 ≥ 4m(m + 1) for L ≥ L0 .
+5.2. Sizes, radii and strips. Let
+                       α                        (5/4)    ν
+            βm = exp(−Rm ),             βm,ν = βm     ,          n = min{ν ∈ N : (5/4)ν ≥ 21+α }.
+                    α
+                2 and β          2                                 n    5   α
+Then βm+1 = βm          m,n ≤ βm+1 . Moreover 4 ≤ n ≤ 7, and (5/4) ≤ 2 · 2 , since n is minimal.
+The radii are
+                                                                              β
+                                                                                m,n 1.2
+                                                                                   
+        r1 = β12 ,   rm,0 = rm ,                0.3
+                                      rm,ν+1 = βm,ν rm,ν , rm+1 = rm,n = rm             .
+                                                                                βm
+              vm . Then v = 2 and v            −α v − 1.2 + 1.2 (5/4)n . If v ≥ 2, then v
+                                                                      
+Write rm = βm            1             m+1 = 2      m                        m            m+1 ≥
+ −α                                −α
+2 · 0.8 + 2.4 ≥ 2; and vm+1 ≤ 2 vm + 3. So with a constant C that depends only on α
+                                                    C         2
+(5.1)                                              βm ≤ rm ≤ βm .
+Since 1+α
+       2 > α, for every A there is L0 (A) such that for L ≥ L0 (A) and all m ≥ 1
+                            −1/1000
+                      A
+                                         (rm rm+1 βm+1 )−A ≤ exp 10 1
+                                                                          
+(5.2)               Rm  ≤ βm        ,                                 ℓm−1 .
+                                                1
+  The strips for the angles are wide. Put sm = 100 log(1/rm ); so
+                                               −1/100
+(5.3)                                   esm = rm      ,              1 α
+                                                                sm ≥ 50 Rm .
+For j ∈ S (q) and m ≥ q let
+                   (q)            (m)                sq                       (m+1)         (m)         (m)
+                 sj = sq ,       σj     =                      ,          sj          = sj        − 3n σj     ,
+                                              100 (m − q + 1)2
+              (m)                       (m)                             21 π            2                         (m)
+and s(m) = (sj      )j∈Sm , σ (m) = (σj       )j∈Sm . Since 3n ≤ 21 and 100 · 6 < 12 , we have sj                       ≥ 12 sq ≥ 2
+                                                                        (m)
+for all m ≥ q, if L ≥ L0 . Let σm = 1/(100m2 ); so σm ≤ σj                    . The product ϖk in (4.1) is harmless
+in these strips:
+Lemma 8. For L ≥ L0 and all m ≥ 1
+                                                                   (m) ·|k|
+                             Lm := sup (1 + |k|)2 ϖk6 e−σ                            α/2
+                                                                                         
+                                                                              ≤ exp Rm     .
+                                      k∈ZSm
+                                                                                                    (m)
+Proof. The expression is at most j pj (|kj |) with pj (a) = (1+a)2 (1+a2 ⟨j⟩d+1 )6 e−σj a and σj = σj .
+                                Q
+
+We have pj (0) = 1, and for a ≥ 1
+                                            pj (a) ≤ 28 a14 ⟨j⟩6d+6 e−σj a .
+Since ⟨j⟩ ≥ 2 and a ≤ 2a , this is at most ⟨j⟩(6d+28)a e−σj a . So pj (a) ≤ 1 for all a if σj ≥ (6d +
+28) log⟨j⟩. In every case pj (a) ≤ C⟨j⟩6d+6 m28 , because a14 e−σj a ≤ Cσj−14 and σj ≥ σm . Now
+let j ∈ S (q) , q ≤ m, and σj < (6d + 28) log⟨j⟩. Since |j| ≤ Rq and σj ≥ sq /(100m2 ), (5.3) gives
+Rqα ≤ Cm2 log(2 + Rq ), and therefore |j| ≤ Rq ≤ Cm3/α . So at most Cm3d/α factors can be greater
+than 1, and each of them is at most CmC . Hence log Lm ≤ Cm4d/α ≤ (2m L)α/2 for all m ≥ 1, if
+L ≥ L0 .                                                                                            □
+20                                          CURATED BY PAATA IVANISVILI
+
+     Amplitudes. For j ∈ S (m) let
+(5.4)                                         ρ0j = rm
+                                                     4/3
+                                                         ,    ρj = τj ρ0j ,
+                                                                                           2 ≤ ρ /100.
+with τj ∈ [1, 2] in situation (I) and τj ∈ [τ∗ , 1] in situation (II). For L ≥ L0 we have rm    j
+Finally let
+                                                κ1                0.9
+                                      Qm = Rm      ,     δm = 2βm     .
+Table 1 lists the scales.
+
+     quantity         definition or size          meaning
+     ε0               depends on d, D0 , V∗       bound for the hopping
+                                                                          κ1                              −κ2
+     κ1 , κ2          3d + 5, 14d + 13            exponents of Qm = Rm       and of the rounding hm = Rm
+     L                large integer               depends on ε, λ, p, α, τ∗ and on V
+                               (1+α)/2
+     Rm , ℓm          2m L, Rm                    radius of the box Λm , thickness of the shell in situation (I)
+                               α     (5/4)ν
+     βm , βm,ν        exp(−Rm    ), βm            perturbation in stage m, before the steps 0 and ν
+                        C            2                                                                 2
+     rm , rm,ν        βm    ≤ rm ≤ βm             size of the variables z; that of the variables y is rm
+                           4/3
+     ρj , j ∈ S (m)   τj rm                       squared amplitudes
+                       1
+     sm               100 log(1/rm )              width of the strips of the angles that are new in stage m
+       (m)                                  (m)
+     σj , σm          σm = 1/(100m2 ) ≤ σj        loss of width in one step of stage m
+                        1/100
+     γ                βm,ν                        small divisors: at least γ/ϖk
+                          0.9
+     δm               2βm                         relative displacement in stage m
+          Table 1. Constants and scales. The constants in the first two lines depend on
+          d, D0 , V∗ only, L is chosen last, and the other quantities are functions of L, m and
+          ν.
+
+
+5.3. Parameters and opening maps. The values of V off S are fixed, and the parameters are
+the numbers Vj , j ∈ S. In stage m only the vector VSm = (Vj )j∈Sm occurs. For every m let Vm be
+a measurable set of vectors VSm ∈ [−V∗ , V∗ ]Sm such that for VSm ∈ Vm and all q ≤ m the sites of
+S (q) are 4-good
+(5.5)                   for (Bq , V ) in situation (I),       for (Zd , V ) in situation (II),
+and such that VSm+1 ∈ Vm+1 implies VSm ∈ Vm . The sets Vm will be specified in Sections 6 and 7.
+  For j ∈ S (m) let ξj be the number in (2.12), and let
+                                                                   [m]        [m]
+                                           X(m) , W(m) , M [m] , M1 , M2
+be the matrices of Lemma 5 for S ′ = S (m) and B = Bm , where Λ = Bm in situation (I) and Λ = Zd
+                                                                                                [m]
+in situation (II). (For S (m) = ∅ this means W(m) = 1, M [m] = 0.) In situation (I) we have M1 = 0
+        [m]
+and M2 = 0, and all these objects depend only on the values of V in Bm . In situation (II) the
+matrices for m = 1 satisfy (2.17) with ϑ ≤ e−L . The operators HΛm \Sm and HΩm do not depend
+on the parameters.
+   The opening map Om is defined for (θ, y, z) with θ ∈ TSm , y ∈ RSm , z ∈ ℓ2 (Zd \ Sm ). Its value
+is (θj , yj )j∈Sm−1 , zb with zb ∈ ℓ2 (Zd \ Sm−1 ), where zbx = zx for x ∈
+                                                                         / Bm and
+               zb|Bm = X(m) ζ + W(m) z|Bm \S (m) ,       ζj = (ρj + yj )1/2 e−iθj (j ∈ S (m) ).
+                                                   
+(5.6)
+                                        2 , j ∈ S (m) , also for complex y and θ . Since unitary maps
+It is defined and analytic for |yj | < rm                                 j     j
+preserve the bracket, Section 3.1 shows that Om is canonical, and it commutes with the gauge
+transformations. If S (m) = ∅, then Om = id.
+                                       A POSITIVE DENSITY OF EXCITED MODES                                                            21
+
+  For Y ⊂ Zd and z = (zx ) let
+                                           X                                                    X
+(5.7)      HY (z) = ⟨zY , HY zY ⟩ +              g(|zx |2 ),       Γm = 2ε Re                                             z̄x zx′ ,
+                                           x∈Y                                   |x|=Rm   , |x′ |=R   m   +1, |x−x′ |=1
+
+where zY is the restriction of z to Y and HY               is the restriction of H to ℓ2 (Y ).
+5.4. The induction hypothesis.
+  (Jm ) There are a measurable set Πm ⊂ Vm and, for every VSm ∈ Πm , a map Ψ0m that is defined
+        for
+                             (m)                 2
+(5.8)           | Im θj | < sj     ,    |yj | < rm (j ∈ Sm ),            |zx |, |z̄x | < rm (x ∈ Λm \ Sm )
+         and for arbitrary (zx )x∈Λcm ∈ ℓ2 . It is analytic and canonical and commutes with the gauge
+         transformations. It does not change zx for x ∈ Λcm , and its other components do not depend
+         on these variables. Moreover
+(5.9)         H ◦ Ψ0m = const + ω (m) · y + ⟨z, (HΛm \Sm + M (m) )z⟩ + Pm + Γm + HΛcm .
+         Here M (m) is a real symmetric matrix on Λm \ Sm . The function Pm depends only on θ, y
+         and zx , x ∈ Λm \ Sm , it is real and gauge invariant with real coefficients, and
+(5.10)                       |||Pm |||s(m) ,rm ,w ≤ βm         for w = 1 and w = wm .
+         The vector ω (m) − ξ is the sum of all vectors ω
+                                                        b , and M (m) is the sum of M [1] , . . . , M [m] and
+         of all matrices M , where ω
+                         c          b = ω+ − ω and M = M+ − M are the changes in all applications
+                                                     c
+         of Proposition 7 in the stages before stage m.
+5.5. Opening of modes.
+                               op
+                                  = Tm + Ym + x∈Λm \(Λm−1 ∪Bm ) g(|zx |2 ) with
+                                                P
+Lemma 9. Let L ≥ L0 , and put Pm
+                                                            [m]              [m]
+                            X
+        Tm = 2ε Re                     zx − zx ) zx′ + ⟨ζ, M1 ζ⟩ + 2 Re⟨z, M2 ζ⟩,
+                                      (b
+                           x∈Bm , x′ ∈B
+                                     / m , |x−x′ |=1
+                                                               X
+                                                  Ym =                zx |2 ),
+                                                                   g(|b
+                                               x∈Bm
+                                            op
+where zb and ζ are given by (5.6). Then |||Pm |||s(m) ,rm ,w ≤ 12 βm for w = 1 and w = wm .
+
+Proof. We omit the index m at rm and write S ′ = S (m) . The norms ∥·∥ have the indices s(m) , r, w.
+By (W2) a site x ∈ Bm with a neighbour x′ ∈      / Bm does not belong to S ′ , so zx is a variable; and
+ ′                  ′
+x ∈ Λm \ Sm . If S = ∅, then zb = z and Tm = 0, and the following estimates remain true. Of the
+angles only θj , j ∈ S ′ , occur, and for these the strip has the width sm , so that ∥e±iθj ∥ = r−1/100 .
+Put                                                  2    1
+                                               ϱ = r 3 − 100 .
+   Preparations. Since τ∗ r4/3 ≤ ρj ≤ 2r4/3 and ∥yj ∥ = r2 ≤ ρj /100, the power series of (ρj + yj )±1/2
+give
+                                                                                     2    1
+(5.11)                           ∥ζj ∥, ∥∂θj ζj ∥ ≤ Cϱ,            ∥∂yj ζj ∥ ≤ Cr− 3 − 100 ,
+and the same holds for ζ̄j = (ρj + yj )1/2 eiθj . By (2.16), |Xxj |∗ ≤ Ce−4|x−j| . We claim that for
+x ∈ Bm and x1 ∈ Bm \ S ′
+                                                              ′      r 
+                          ∥b      zx ∥ ≤ Ax := C ϱ e−3 dist(x,S ) +
+                           zx ∥, ∥b                                       ,
+(5.12)                                                              w(x)
+                      w(x)Ax ≤ Cϱ,           w(x1 )|Wxx1 |∗ ≤ Cw(x)e−|x−x1 | .
+22                                           CURATED BY PAATA IVANISVILI
+
+                                                                          ′
+      / S ′ we use (2.14) and w(x), w(x1 ) ≤ edist(·,S ) from (W2): the last estimate is clear for
+For x ∈
+x1 = x, and for x1 ̸= x the left side is at most C|ε|e−|x−x1 | . Moreover
+                        X              r        r                    ′     Cr
+                           |Wxx1 |∗          ≤      + Cr e−2 dist(x,S ) ≤      .
+                        x
+                                    w(x  1 )   w(x)                       w(x)
+                               1
+
+For x ∈ S ′ we have w(x) = 1 and w(x1 ) ≤ e|x−x1 | , and we use (2.15).  The bound for zbx follows,
+                                                                                           ′
+and the second estimate in (5.12) is a consequence of the first one and of w(x) ≤ edist(x,S ) .
+  The term Tm . Let x ∈ Bm , x′ ∈ / Bm be neighbours, and D = dist(x, S ′ ) ≥ ℓm−1 − 2. We have
+                                        X           X
+                             zbx − zx =    Xxj ζj +    (W − 1)xx1 zx1 ,
+                                                    j                x1
+
+and w(x′ ) ≤ e w(x) ≤ e1+D .  So w(x′ )|Xxj |∗ ≤ Ce−3D and, by (2.14), w(x′ )w(x1 )|(W − 1)xx1 |∗ ≤
+Ce−D . By (2.17) and (W2) the entries of M1 and w(x1 )|(M2 )x1 j |∗ are at most Cϑ; these terms occur
+only for m = 1 in situation (II), and there ϑ ≤ e−L ≤ e−ℓ0 . We insert this and (5.11) into (3.5).
+                           C terms is at most Cr −2 e−ℓm−1 +2 , so that |||T ||| ≤ CRC r −2 e−ℓm−1 ≤
+Every one of the at most CRm                                                  m            m m
+1
+8 β m by (5.2).
+                                       λ
+                            zx |2 ) = p+1
+   The term Ym . We have g(|b              zx zbx )p+1 . By (5.11) and (5.12) the four parts of (3.5)
+                                          (b
+have the bounds
+                                         X                      2    1              2    1
+                          ∥∂yj Ym ∥ ≤ C      Ax2p+1 e−4|x−j| r− 3 − 100 ≤ Cϱ2p+1 r− 3 − 100 ,
+                                                        x
+                                                             X
+                                  −2                    −2
+                              r        ∥∂θj Ym ∥ ≤ Cr             A2p+1
+                                                                   x    e−4|x−j| ϱ ≤ Cr−2 ϱ2p+2 ,
+                                                              x
+                                                             X
+                       −1                               −1
+                   r        w(x1 )∥∂x1 Ym ∥ ≤ Cr                  w(x)Ax2p+1 e−|x−x1 | ≤ Cr−1 ϱ2p+1 ,
+                                                              x
+                                                    X
+                                                                       −|x−x1 |−|x−x2 |
+             w(x1 )w(x2 )∥∂x1 ∂x2 Ym ∥ ≤ C                   w(x)2 A2p
+                                                                    x e                 ≤ Cϱ2p .
+                                                        x
+
+Since p ≥ 1, all these exponents of r are at least 4 32 − 100
+                                                           1                                0.6 ≤ Cβ 1.2 ≤
+                                                              
+                                                                − 2 > 0.6. So |||Ym ||| ≤ Crm       m
+1
+8 β m , by (5.1).
+   The other terms. The sum over x ∈  / Bm gives at most Cr2p ≤ 18 βm , since w ≥ 1.                     □
+                                                                                            (1)
+5.6. The first stage: proof of (J1 ). Let Ψ01 = O1 , Π1 = V1 , ωj = ξj , M (1) = M [1] and
+P1 = P1op . By (2.13) the quadratic form ⟨u, Hu⟩ at u = O1 (θ, y, z) is
+                            X
+(5.13)                          ξj (ρj + yj ) + ⟨z, (HZd \S1 + M [1] )z⟩ + T1 ,
+                                   j∈S (1)
+
+because the coupling of zb|B1 to the sites outside B1 is the sum of the first part of T1 and of the
+coupling of z|B1 \S (1) to these sites. The form of HZd \S1 is the sum of the forms of HΛ1 \S1 and HΛc1
+and of Γ1 . This gives (5.9) for m = 1. The bound (5.10) is Lemma 9.
+5.7. The KAM steps of stage m. Assume (Jm ), and assume that HΩm has the property (4.2)
+with
+(5.14)                                        Cψ = (1 + D0 |I|) |Λm |5/2 Rm
+                                                                          4
+                                                                            .
+We apply Proposition 7 n times, for ν = 0, . . . , n − 1, with Λ = Λm , S = Sm , Ω = Ωm , w = wm and
+     Q = Qm ,      σ = σm ,               σ = σ (m) ,         β = βm,ν ,       r = rm,ν ,         s = s(m) − 3ν σ (m) ,
+to the part of (5.9) that contains only variables of Λm , that is, to the right side of (5.9) without
+Γm + HΛcm . In each step only 2σ (m) of the loss 3σ (m) is used here; the rest is needed in Lemma 10.
+We check the assumptions.
+                                    A POSITIVE DENSITY OF EXCITED MODES                                                 23
+
+                                                                      5
+  For L ≥ L0 we have Qm ≥ 1 + |Sm | + 2|Λ+
+                                         m | + Cψ + |I|, because κ1 > 2 d + 4. By Lemma 8
+            Q L κ0
+              m m                          α/2 κ0                  −1
+                      ≤ 100 m2 Rmκ1                         α
+                                                
+                                     exp(Rm   )   ≤ exp(Rm    ) = βm      (L ≥ L0 ),
+              σm
+                                                                                (m)                      (m+1)        (m)
+and βm,ν ≤ βm . This is the condition for β in (4.4). Also 2σj < sj , since sj ≥ sj              + 3σj .
+The conditions (N1) and (N2) are satisfied for the following reason. Let q ≤ m. The matrix
+M [q] is supported in Bq × Bq , and the sets Bq are disjoint. If only one parameter Vi , i ∈ S (q) ,
+                               ′
+varies, then of the ξj and M [q ] only those with j ∈ S (q) and q ′ = q change. By Lemma 4(a) and
+Lemma 5 they contribute at most C|ε||Vi − Vi′ | ≤ 100 1
+                                                        |Vi − Vi′ | in (N1). By (W3) and (W2) we have
+                         (q)                                                                1
+wm ≤ wq ≤ exp(dist(·, S )) on Bq . So (2.14) shows that they contribute at most 100            in (N2). A
+change ω    c from a step with β = βq,ν ′ , q ≤ m, satisfies (4.6) with the weight wq ≥ wm , and it is
+         b, M
+supported in Λq . So it contributes at most βq,ν ′ in (N2) and at most Qq βq,ν ′ |Vi − Vi′ | in (N1). The
+                                                        P               1
+sum of these contributions over all steps is at most q 7Qq βq ≤ 100        for L ≥ L0 .
+                                                          +
+  So all n steps can be carried out. We obtain a set Πm ⊂ Πm , functions Fm,ν , 0 ≤ ν < n, with
+                                                                   0.9
+(5.15)                   |||Fm,ν |||s(m) −(3ν+1)σ(m) , rm,ν , w ≤ βm,ν         (w = 1, w = wm )
+and the map
+                                     Φ(m) = XF1m,0 ◦ XF1m,1 ◦ · · · ◦ XF1m,n−1 ,
+such that for VSm ∈ Π+
+                     m the part of (5.9) in Λm , composed with Φ
+                                                                (m) , is
+
+(5.16) const + ω m,fin · y + ⟨z, (HΛm \Sm + M m,fin )z⟩ + Pm
+                                                           fin
+                                                               ,                     fin
+                                                                                 |||Pm                                2
+                                                                                         |||s(m+1) ,rm+1 ,w ≤ βm,n ≤ βm+1
+for w = 1 and w = wm . The map Φ(m) does not act on the variables zx , x ∈ Λcm . Since
+                                                                                            (m+1)
+rm,ν+1 ≤ (1−σm )rm,ν , Lemma 6 with the weight 1 shows that it maps the domain | Im θj | < sj     ,
+         2
+|yj | < rm+1 , |zx |, |z̄x | < rm+1 into the domain (5.8).
+5.8. Boundary terms.
+Lemma 10. For L ≥ L0 we have Γm ◦ Φ(m) = Γm + Pm         bd , where P bd depends only on θ, y and z ,
+                                                                     m                             x
+     +
+x ∈ Λm \ Sm , is real and gauge invariant with real coefficients, and
+                             bd                       2
+                         |||Pm  |||s(m+1) ,rm+1 ,w ≤ βm+1        for w = 1 and w = wm+1 .
+
+Proof. Let w = 1 or w = wm+1 . Let F = Fm,ν , r = rm,ν , σ = σ (m) , s = s(m) − 3νσ and
+                                                0.9 . By (3.2) and (5.7)
+p = max(|||F |||s−σ,r,1 , |||F |||s−σ,r,wm ) ≤ βm
+                                                         X                                  
+                          {Γm , F } = −iε                                z̄x′ Fz̄x − zx′ Fzx .
+                                            |x|=Rm , |x′ |=Rm +1, |x−x′ |=1
+
+F has degree at most 2. So {Γm , F } is a sum of at most C|Λ+   2
+                                                             m | terms of the following two types.
+Here z ± stands for z and z̄, x1 ∈ Λm \ Sm , and e(θ) is a function of θ whose norm ∥e∥s−σ is
+estimated by the third and the fourth term of (3.5) for F with the weight wm :
+                                        |ε|rp                                                   |ε|p
+            e(θ)zx±′ ,    ∥e∥s−σ ≤            ;              e(θ)zx±′ zx±1 ,    ∥e∥s−σ ≤                  .
+                                       wm (x)                                              wm (x)wm (x1 )
+By the last statement of Lemma 6, ∥eθj ∥s−2σ ≤ σm −1 ∥e∥
+                                                        s−σ . We insert this into (3.5) with the
+weight w, use 1 ≤ w ≤ wm on Λm , which follows from (W3), and find that each of these terms
+                      −1 p w(x′ )/w (x). By (W4) this quotient is at most e−ℓm for both weights.
+contributes at most Cσm            m
+So for L ≥ L0
+                                                           −1 + 2 0.9 −ℓm
+(5.17)                      |||{Γm , Fm,ν }|||s−2σ,r,w ≤ Cσm |Λm | βm e   ≤ e−ℓm .
+24                                     CURATED BY PAATA IVANISVILI
+
+   We apply Lemma 6 with X = Λ+        m \ Sm and the weight w, from the strips s − 2σ to s − 3σ. This
+is possible because |||F |||s−σ,r,w ≤ p by (3.7) and (W3), and because C1 Qm σm −2 β 0.9 ≤ 1 for L ≥ L .
+                                                                                    m      2          0
+Let P(ν) be defined by
+                       Γm ◦ XF1m,0 ◦ · · · ◦ XF1m,ν−1 = Γm + P(ν) ,   P(0) = 0.
+                              1
+Then P(ν+1) = P(ν) ◦ XF1 + 0 {Γm , F } ◦ XFt dt with F = Fm,ν . We write pν for the norm of P(ν)
+                            R
+
+with the indices s(m) − 3νσ, rm,ν , w. By Lemma 6, (5.17) and (3.6)
+                                               r      2
+                                                  m,ν
+                                                          pν + e−ℓm .
+                                                                    
+                                  pν+1 ≤ 4
+                                                rm,ν+1
+                             bd |||
+After n ≤ 7 steps we get |||Pm                                 7           2 −ℓm ≤ β 2
+                                   s(m+1) ,rm+1 ,w = pn ≤ 7 · 4 (rm /rm+1 ) e       m+1 , by (5.2).       □
+5.9. From stage m to stage m+1. We show that (Jm ) and the assumption on HΩm in Section 5.7
+imply (Jm+1 ). Let
+             Ψ0m+1 = Ψ0m ◦ Φ(m) ◦ Om+1 ,      Πm+1 = {VSm+1 ∈ Vm+1 : VSm ∈ Π+m },
+                                                                                        op
+ω (m+1) = ω m,fin , (ξj )j∈S (m+1) , M (m+1) = M m,fin + M [m+1] ,         fin    bd
+                                  
+                                                                   Pm+1 = Pm   + Pm  + Pm+1 .
+The forms of HΛm \Sm and HΛcm and Γm add up to the form of HZd \Sm . So the part of H ◦ Ψ0m ◦ Φ(m)
+that is quadratic in z, apart from Pm  fin + P bd , is ⟨z, (H             m,fin )z⟩. The set B
+                                               m             Zd \Sm + M                        m+1 does not
+meet Λm . Therefore Om+1 does not change the variables θj , yj , j ∈ Sm , and zx , x ∈ Λ+
+        +
+                                                                                                m \ Sm , and
+                        fin       bd
+so it changes neither Pm and Pm nor the term with M           m,fin . As in Section 5.6 the form of HZd \Sm
+becomes                 X
+                              ξj (ρj + yj ) + ⟨z, (HZd \Sm+1 + M [m+1] )z⟩ + Tm+1 ,
+                    j∈S (m+1)
+and the sum of g(|zx |2 ) over x ∈ Λcm becomes Ym+1 plus the sum over x ∈ Λcm \ Bm+1 . We split
+HZd \Sm+1 again into the parts in Λm+1 and Λcm+1 and Γm+1 , and obtain (5.9) for m + 1. The
+function Pm+1 depends only on variables of Λm+1 , because Λ+                     0
+                                                           m ⊂ Λm+1 . The map Ψm+1 is defined
+on the domain (5.8) for m + 1, by the last remark in Section 5.7.
+  It remains to prove (5.10). By (W3), (3.7) and (5.16), |||Pm fin |||                      2
+                                                                      s(m+1) ,rm+1 ,wm+1 ≤ βm+1 . With
+Lemmas 9 and 10
+                                                  2
+                   |||Pm+1 |||s(m+1) ,rm+1 ,w ≤ 2βm+1 + 12 βm+1 ≤ βm+1     (w = 1, wm+1 ).
+This is (Jm+1 ).
+5.10. The limit. We say that all stages can be carried out for V , τ and L if for all m ≥ 1 the
+operator HΩm has the property (4.2) with (5.14) and VSm ∈ Π+m . For x ∈ Λm \ Λm−1 , m ≥ 1, let
+                            2/3
+                        C3 rm                                             rm
+                Ax =           if x ∈ Bm and S (m) ̸= ∅,         Ax =           otherwise,
+                        w∞ (x)                                           w∞ (x)
+                                                                   (m)
+with a constant C3 that will be fixed in the proof. We put Xxj = 0 for x ∈
+                                                                         / Bm .
+Proposition 11. Let L ≥ L0 , and suppose that all stages can be carried out for V, τ and L. Then
+there are a vector ω ∈ RS and a continuous map U : TS → ℓ2 (Zd ) with the following properties.
+    (a) |ωj − ξj | ≤ 4βm for j ∈ S (m) , and k · ω ̸= 0 for every k ∈ ZS \ {0} with finite support.
+    (b) For every θ ∈ TS the function u(t)P   = U (θ + tω) belongs to C 1 (R; ℓ2 (Zd )) and solves (1.2).
+    (c) |U (θ)x | ≤ Ax for all x and θ, and x A2x is finite and tends to 0 as L → ∞.
+    (d) For x ∈ Λm \ Λm−1 , m ≥ 1, we have
+                                        X (m) 1/2              X
+                            U (θ)x =        Xxj ρj e−iθj +          hx,m′ (θ),
+                                        j∈S (m)                 m′ ≥m
+                                  A POSITIVE DENSITY OF EXCITED MODES                                       25
+
+         where hx,m′ depends only on the angles θl , l ∈ Sm′ , is analytic for | Im θl | < 12 and satisfies
+         |hx,m′ | ≤ Cδm′ Ax there.
+Proof. Domains. We call θj , yj , j ∈ Sm , and zx , z̄x , x ∈ Λm \ Sm , the variables of stage m. Let
+Dm (t, r) be the set of all points whose variables of stage m satisfy | Im θj | < t, |yj | < r2 and
+|zx |, |z̄x | < r/w∞ (x). By (W3) and (3.7) the estimates (5.15), (5.16) and Lemma 10 also hold for
+the weight w∞ , and all strips in them have a width of at least   P 2. 0.9
+                                                                        So we can apply Lemma 6 with
+s = 2, σ = 41 and the weight w∞ to Fm,n−1 , . . . , Fm,0 . Since ν βm,ν        0.9 = δ , we see that for
+                                                                           ≤ 2βm      m
+0 < t ≤ 1 the map Φ(m) maps Dm (t, rm+1 ) into Dm (t + δm , rm ) and that
+                                                                  2             rm
+(5.18)             it moves θj , yj and zx , z̄x at most by δm , rm δm and            δm .
+                                                                              w∞ (x)
+  A bound for all stages. Let Ψm = Ψ0m ◦ Φ(m) = O1 ◦ Φ(1) ◦ · · · ◦ Om ◦ Φ(m) . We claim that for
+m′ ≥ m
+                                                                              ′
+(5.19)              |(Ψm′ (v))x | ≤ Ax      if x ∈ Λm \ Λm−1 and v ∈ Dm ( 43 , rm′ +1 ).
+The maps Oq and Φ(q) with q < m do not change the coordinate with the index x, because x ∈           / Λm−1 .
+                                              ′         ′    (m)             (m+1)                      ′
+So (Ψm′ (v))x is the x-coordinate of Om (v ) with v = Φ          ◦ Om+1 ◦ Φ          ◦ · · · ◦ Om′ ◦ Φ(m ) (v).
+                                                                                              ′
+By downward     induction on q = m′ , m′ − 1, . . . , m the point Φ(q) ◦ Oq+1 ◦ · · · ◦ Φ(m ) (v) belongs to
+Dq ( 4 + q′ ≥q δq′ , rq ). For q = m′ this was shown above. If it holds for q + 1, then we use that Oq+1
+     3  P
+
+does not change the variables of stage q, so the argument of Φ(q) lies in Dq ( 43 + q′ >q δq′ , rq+1 ).
+                                                                                              P
+                                                                2/3
+Hence v ′ ∈ Dm (1, rm ) for L ≥ L0 . In particular |ζj | ≤ Crm in (5.6). If x ∈/ Bm or S (m) = ∅, then
+                                 (m)                             1         (m)
+(5.19) is clear. If x ∈ Bm and S       ̸= ∅, then w∞ (x) ≤ exp( 2 dist(x, S )), and as in the proof of
+(5.12) we get
+                            X               C         X |Wxx |          C
+                                                               1
+(5.20)                         |Xxj | ≤         ,                  ≤         .
+                                         w∞ (x)       x
+                                                          w  (x
+                                                            ∞ 1  )   w ∞ (x)
+                              j                           1
+
+
+This gives (5.19) if C3 is large enough. By (5.1) the sum x A2x is at most C m Rm          d β 8/3 . This is
+                                                              P                     P
+                                                                                              m
+finite and tends to 0 as L → ∞.
+   Convergence. For | Im θj | < 34 let Um (θ) = Ψm (θ, 0, 0). It depends on θj , j ∈ Sm , and Um (θ)x = 0
+for x ∈/ Λm . We claim that for | Im θj | ≤ 12
+(5.21)     |Um+1 (θ)x − Um (θ)x | ≤ 8δm+1 Ax (x ∈ Λm ),           |Um+1 (θ)x | ≤ Ax (x ∈ Λm+1 \ Λm ).
+The second estimate is contained in (5.19). For the first one let v = (θ, 0, 0), and let v ′ be the part
+of Om+1 (Φ(m+1) (θ, 0, 0)) that consists of the variables of stage m. The map Om+1 does not change
+these variables. So by (5.18) the components of v ′ − v are at most δm+1 for θj , rm+1 2     δm+1 for yj
+                                                                          ′
+and rm+1 δm+1 /w∞ (x) for zx . For x ∈ Λm we have Um+1 (θ)x = Ψm (v )x and Um (θ)x = Ψm (v)x .
+Let t0 = 1/(4δm+1 ) ≥ 2. For complex t with |t| < t0 the point v + t(v ′ − v) lies in Dm ( 34 , rm+1 ).
+By (5.19) the analytic function t 7→ Ψm (v + t(v ′ − v))x is bounded by Ax for |t| < t0 . By Cauchy’s
+estimate its derivative is at most Ax /(t0 − 1) ≤ 2Ax /t0 = 8δm+1 Ax for |t| ≤ 1. This gives (5.21).
+   If we apply (5.21) repeatedly, we get for m′ > m
+                                                 X 2 X               X
+                         ∥Um′ (θ) − Um (θ)∥2 ≤ 8        δq       A2x +     A2x .
+                                                      q>m        x        x∈Λ
+                                                                           / m
+
+So the maps Um , considered as functions of all angles, converge in ℓ2 (Zd ), uniformly on TS , to a
+continuous map U with |U (θ)x | ≤ Ax . This proves (c).
+  (d) Let x ∈ Λm \ Λm−1 and (θ′ , y ′ , z ′ ) = Φ(m) (θ, 0, 0). Then Um (θ)x is the x-coordinate of
+Om (θ′ , y ′ , z ′ ). We take hx,m′ = (Um′ − Um′ −1 )x for m′ > m and
+                                                                   1/2
+                                                         X
+                                     hx,m = Um (θ)x −         Xxj ρj e−iθj .
+                                                      j∈S (m)
+26                                       CURATED BY PAATA IVANISVILI
+
+                                                                     ′    1/2                 2/3
+For m′ > m the bound is (5.21). By (5.18), |(ρj + yj′ )1/2 e−iθj − ρj e−iθj | ≤ Cδm rm and |zx′ | ≤
+δm rm /w∞ (x). With (5.20) the bound for hx,m follows.
+                                           (m+1)                         (m)
+  (a) For j ∈ S (q) and m ≥ q the number ωj      = ωjm,fin differs from ωj at most by ν βm,ν ≤
+                                                                                       P
+                                   (m)                        (m)
+2βm , by (4.6). So ωj = limm ωj          exists, and |ωj − ωj| ≤ 4βm for m ≥ q. For m = q we have
+ (q)
+ωj = ξj . Now let k ̸= 0 have finite support in S. For all large m the support is contained in Sm ,
+                                                                     1/100
+and in the first step of stage m Proposition 7 gives |k · ω (m) | ≥ βm /ϖk . Hence
+                                                      1/100
+                                                βm
+                                          |k · ω| ≥   − 4|k|βm ,
+                                                  ϖk
+and this is positive for large m, because k is fixed.
+  (b) By (Jm ), (5.16) and Lemma 10
+ H ◦ Ψm = const + ω m,fin · y + ⟨z, (HΛm \Sm + M m,fin )z⟩ + P ′ + Γm + HΛcm ,           P ′ = Pm
+                                                                                                fin    bd
+                                                                                                    + Pm  .
+At the point (θ, 0, 0) with real θ the derivatives of all terms are zero, except for ω m,fin · y and P ′ .
+The map Ψm is canonical, and it is the identity in all but finitely many variables. So XH (Ψm (v)) =
+DΨm (v) XH◦Ψm (v), and
+                           X m,fin ∂Um
+(5.22)    XH (Um (θ)) =         ωj         (θ) + Zm (θ),      Zm (θ) = DΨm (θ, 0, 0) XP ′ (θ, 0, 0).
+                                       ∂θj
+                            j∈Sm
+
+Let   ′
+     βm   =    2
+             2βm+1 .    As noted above, |||P ′ ||| ≤ βm′ with the weight w , the radius r
+                                                                                  ∞                   m+1 and
+                                                                             ′           2      ′
+strips of width 2. So the components of XP ′ (θ, 0, 0) are at most βm for θj , rm+1 βm for yj and
+                  ′ for z , and they vanish for x ∈ / Λ+                                           m 3
+(rm+1 /w∞ (x))βm         x                              m . Hence (θ, 0, 0) + tXP ′ (θ, 0, 0) ∈ D ( 4 , rm+1 )
+for |t| < 1/(2βm′ ). By (5.19) and Cauchy’s estimate for the derivative at t = 0, |Z (θ) | ≤ 2β ′ A
+                                                                                            m     x      m x
+for x ∈ Λm . For x ∈ Λ+                                                                             ′
+                         m \ Λm the map Ψm does not change zx , and |Zm (θ)x | ≤ rm+1 βm . For the
+other x it is zero. Therefore supθ ∥Zm (θ)∥ → 0 as m → ∞.
+   Let θ ∈ TS , and let um (t) = Um (θ + tω m ) with ωjm = ωjm,fin for j ∈ Sm and ωjm = ωj for the
+other j ∈ S. By (5.22)
+                                          Z t
+                                                XH (um (t′ )) − Zm (θ + t′ ω m ) dt′ .
+                                                                                
+(5.23)                  um (t) − um (0) =
+                                      0
+The map XH    (u) = −i(ε∆u+V u+λ|u| u) is locally Lipschitz continuous on ℓ2 (Zd ). Since U
+                                   2p
+                                                                                          m →U
+uniformly, since U is uniformly continuous on the compact group TS and since ωjm → ωj for every
+j, the functions um (t) converge to u(t) = U (θ + tω), uniformly for bounded t. So we can pass to
+the limit in (5.23), and u ∈ C 1 (R; ℓ2 (Zd )) is a solution of (1.2).                         □
+5.11. Consequences of rational independence. Let ω and U be as in Proposition 11. By
+Kronecker’s theorem, and because the trigonometric polynomials in finitely many angles are dense
+in C(TS ), the line {θ + tω : t ∈ R} is dense and equidistributed in TS . So the closure of the orbit
+of u(t) = U (θ + tω) is U (TS ), and u is Bohr almost periodic, since U is continuous on the compact
+group TS . If U is injective, then it is a homeomorphism onto its image. For a continuous linear
+functional ℓ on ℓ2 (Zd ) and j ∈ S we have, with the normalized Haar measure dθ′ ,
+                              1 T
+                                 Z                               Z
+                                                                                   ′
+                                                            −iθj
+(5.24)                    lim        ℓ(u(t)) e iωj t
+                                                     dt = e          ℓ(U (θ′ )) eiθj dθ′ .
+                         T →∞ T 0                                 TS
+This is the Fourier–Bohr coefficient of ℓ(u) for the frequency ωj .
+5.12. Measurability. We need that the sets in the probabilistic arguments of Sections 6 and 7 are
+measurable. By the remark at the end of Section 2.3 the numbers ξj and the entries of the matrices
+in Lemma 5 are continuous functions of V on the closed set of all V for which the sites of S ′ are
+4-good. By Step 1 of the proof of Lemma 2 the condition (4.2) for HΩm is measurable up to a null
+                                 A POSITIVE DENSITY OF EXCITED MODES                                        27
+
+set. Let the sets S (1) , S (2) , . . . be fixed, and let the set of all V with VSm ∈ Vm be a Borel set for
+every m. We show by induction on m: if a null set of values of V off Sm is removed, then the set
+of all (V, τ ) such that HΩq , q ≤ m, have the property (4.2) with (5.14) and VSm ∈ Πm is a Borel
+set, on which ω (m) , M (m) and all coefficients of Pm are Borel functions; and the same holds for Π+       m
+and for the coefficients of Fm,ν , Pm      fin and P bd . For m = 1 we have Π = V , and the coefficients of
+                                                    m                           1   1
+P1 are given by explicit formulas in τ , ξj and the entries of the matrices in Lemma 5. In a KAM
+step the eigenvalues of HΩm and H         b are continuous functions of the entries of these matrices. So the
+countably many conditions (4.5) define a Borel set. On this set the coefficients of F are rational
+functions of ω, of the entries of HX and M and of finitely many coefficients of P , because for every
+k the finite linear systems (4.10)–(4.12) are uniquely solvable. The coefficients of P+ are given by
+the convergent series in the proof of Lemma 6. So they are limits of polynomials in the coefficients
+of P and F . In the same way the coefficients of Pm         bd are limits of polynomials in those of the F
+                                                                                                          m,ν .
+                                    op
+Finally, the coefficients of Pm+1 are given by explicit formulas as for m = 1, and Πm+1 is defined
+by Vm+1 and Π+    m . This completes the induction.
+
+                                        6. Proof of Theorem 1
+  We work in situation (I) of Section 5.1. Let 0 < |ε| ≤ ε0 and L ≥ L0 .
+6.1. The set of excited sites. A site j ∈ Bm   ◦ should be excited if it is good for (B , V ). This
+                                                                                       m
+property depends on all values of V in Bm , so the set of excited sites changes when one value Vi is
+varied. To limit the number of these changes we round the potential. Let
+                                                      −κ2
+                                                hm = Rm   ,
+let [V ]m be the potential whose values are obtained from the Vx by rounding down to integer
+multiples of hm , and put
+                                                ◦
+                           S (m) (V ) = {j ∈ Bm    : j is 2-good for (Bm , [V ]m )},
+(6.1)
+                                        [                           [
+                            Sm (V ) =       S (q) (V ),    S(V ) =     S (m) (V ).
+                                       q≤m                          m≥1
+
+Lemma 12. Let L ≥ L0 and m ≥ 1.
+  (a) Let A ∈ { 21 , 1, 2} and j ∈ Bm      ◦ , and let V, V ′ be potentials on B                  ′          1
+                                                                                 m with |Vx |, |Vx | ≤ V∗ + 2
+                        ′
+      and |Vx − Vx | ≤ hm for all x. If j is A-good for (Bm , V ), then j is 2A-good for (Bm , V ).        ′
+
+      In particular all sites of S (m) (V ) are 4-good for (Bm , V ), and S (m) (V ) contains all sites of
+      Bm◦ that are 1-good for (B , V ).
+                                        m
+  (b) If one value Vi varies in [−V∗ , V∗ ] and all other values of V are fixed, then the sequence
+       S (1) (V ), . . . , S (m) (V ) takes at most Rm κ2 +1 different values.
+
+Proof. (a) Let Vj = vj (E; Bm , V ) with E ∈ Gj (A; Bm , V ). Write h = hm , Y = Bm \ {j} and G =
+GY (E) for the potential V , and let |E ′ − E| ≤ 2h. By Lemma 3(a), |E − Vj | ≤ C|ε|3/2 , so E ′ ∈ I. If
+we pass from (V, E) to (V ′ , E ′ ), the matrix HY −E is replaced by HY −E +D with a diagonal matrix
+                                                                                      ′
+D whose entries are at most 3h. The Green function becomes G′ = n′ ≥0 G(−DG)n . For x, y ∈ Y
+                                                                       P
+
+we have 1 + |x − j| + |y − j| ≤ 1 + 4Rm . So |G(x, y)| ≤ ae−8|x−y| with a = A|ε|−1/4 (1 + 4Rm )4d+4 ,
+                                                            ′
+and the term with the index n′ is at most a(3ha|Bm |)n e−8|x−y| . Since a ≤ CRm  4d+4 , |B | ≤ CRd
+                                                                                            m         m
+and κ2 = 14d + 13, each of the numbers
+                        3ha|Bm |,       6h(1 + 4Rm )4d+4 a|Bm |,          18h a3 |Bm |2
+is at most CRm −1 ≤ 1 for L ≥ L . So the series converges, and the sum over n′ ≥ 1 is at most
+                     2             0
+6ha2 |Bm |e−8|x−y| ≤ A|ε|−1/4 e−8|x−y| . So E ′ ∈ Gj (2A; Bm , V ′ ).
+28                                         CURATED BY PAATA IVANISVILI
+
+     Next we compare vj (E ′ ) for V ′ with vj (E) for V . If x and y are neighbours of j, the term with
+n′ = 1 is at most
+                             X
+                        3h         A2 |ε|−1/2 (2 + |z − j|)8d+8 e−16(|z−j|−1) ≤ C|ε|−1/2 h,
+                             z∈Y
+
+and the sum over n′ ≥ 2 is at most 2a(3ha|B         2                    ′       ′         ′
+                                                m |) ≤ h. Hence vj (E ; Bm , V ) − E differs from
+vj (E; Bm , V ) − E = Vj − E at most by C|ε|3/2 h ≤ 21 h. So the function E ′ 7→ vj (E ′ ; Bm , V ′ ) − Vj′ ,
+which is continuous on [E − 2h, E + 2h], is at least 2h − 21 h − h > 0 for E ′ = E + 2h, and it is
+negative for E ′ = E − 2h. It has a zero in between, and j is 2A-good for (Bm , V ′ ). The other
+statements follow, since |V − [V ]m | ≤ hm .
+   (b) Vi influences only the set S (q) (V ) with i ∈ Bq , and it does so only through [Vi ]q , which takes
+at most 2V∗ /hq + 2 values.                                                                              □
+   By (a) and Lemma 3(c) every site j ∈ Bm        ◦ belongs to S(V ) with a probability of at least
+
+1 − C0 |ε|1/8 . The density of S(V ) is studied in Section 6.4.
+   For a sequence of sets S (m) ⊂ Bm ◦ , m ≥ 1, we use the scheme of Section 5 with
+
+                      Vm = VSm ∈ [−V∗ , V∗ ]Sm : S (q) (V ) = S (q) for all q ≤ m .
+                            
+(6.2)
+This set depends on the values of V off Sm , and only on those in B1 ∪ · · · ∪ Bm . By Lemma 12(a) it
+satisfies the condition (5.5). We call (S (1) , . . . , S (m) ) the history of V up to stage m if S (q) (V ) = S (q)
+for all q ≤ m. For a given V the scheme is applied with its own history, that is, with S (m) = S (m) (V )
+for all m.
+6.2. Probability.
+                                                                                           d
+Proposition 13. Let 0 < |ε| ≤ ε0 and L ≥ L0 . For every fixed τ ∈ [1, 2]Z , with probability at
+least 1 − L−4 all stages can be carried out for V , τ and L, with S (m) = S (m) (V ).
+Proof. By Lemma 2 with Λ = Ωm and δ = Rm        −4 , the operator H
+                                                                   Ωm has the property (4.2) with
+                                      −4
+(5.14) with probability at least 1 − Rm . This property depends only on the values of V in the shell
+Ωm , and by (W1) no shell contains a site of S(V ).
+   Suppose now that all HΩm have this property, and that stage m is the first one that cannot
+be carried out. Then VSm ∈ Πm \ Π+     m for the history of V . So in some step ν < n, for some
+k ∈ ZSm \ {0} and for one of the at most 21|Λm |2 functions ϕ of Proposition 7(b),
+                                                            1/100
+(6.3)                                          |ϕ(VSm )| < βm,ν   /ϖk .
+Fix ν, a vector k ∈ ZΛm \ {0} and the number of the function ϕ. Let i be the first site, in a fixed
+order of Λm , with |ki | = maxl |kl |, and fix all values Vx , x ̸= i. By Lemma 12(b) there are at most
+Rmκ2 +1 histories up to stage m when V varies. Consider one of them, such that S
+                                           i                                                m contains the
+support of k; so i ∈ Sm . The property of the operators HΩq does not depend on Vi . Let Π be the
+set of the parameters VSm of this history for which stage m is reached and its steps 0, . . . , ν − 1
+can be carried out. We apply Proposition 7(b) with this set Π: the set of all Vi for which V has
+                                                                            1/100
+this history, VSm ∈ Π and (6.3) holds has a diameter of at most 4βm,ν /ϖk . (The values of Vi that
+belong to one history need not form an interval, but the proposition compares only two points of
+Π.) Since Vi is independent of the other values of V and has a density of at most D0 , the probability
+of our event for fixed ν, k and ϕ is at most Rm     κ2 +1 · 4D β 1/100 /ϖ . By (4.1) the sum over ν, k and
+                                                               0 m        k
+ϕ is at most
+                                                                         −4
+                    7 · 21 |Λm |2 · 4D0 Cϖ Rmκ2 +1           1   α
+                                                                   
+                                                   exp − 100   Rm    ≤ Rm        (L ≥ L0 ).
+                 −4         −4       −4m      −4
+         P                     P
+Finally m 2Rm = 2L               m2      ≤ L . (For the measurability see Section 5.12. Because of
+the rounding, the set of all V with a given history up to stage m is a finite union of products of
+intervals.)                                                                                              □
+                                   A POSITIVE DENSITY OF EXCITED MODES                                   29
+
+  In this argument neither the number of excited modes nor the number of possible sets Sm enters,
+because only one value of V is varied at a time.
+                                                                                                     d
+6.3. End of the proof of (b)–(f ). Let µ be the product Lebesgue measure on [1, 2]Z , and let
+                                      d
+TL (V ) be the set of all τ ∈ [1, 2]Z such that all stages can be carried out for V, τ and L. By
+                                                                    d
+Proposition 13 and Fubini’s theorem the expectation of µ([1, 2]Z \ TL (V )) is at most L−4 . So this
+measure exceeds 1/L with probability at most L−3 . By the Borel–Cantelli lemma, for almost every
+V we have µ(TL (V )) ≥ 1 − 1/L for all sufficiently large integers L. The construction uses only the
+numbers τj with j ∈ S := S(V ). So TL (V ) is determined by a set T ⊂ [1, 2]S of the same measure.
+                                                                                   4/3
+Let τ ∈ T . We take ω and U from Proposition 11, with ρj = τj ρ0j and ρ0j = rm for j ∈ S (m) .
+   (b). Let j ∈ S (m) . Then |j| ≤ Rm ≤ 2(L + |j|), because |j| > Rm−1 for m ≥ 2. By (5.1),
+exp(−CRm   α ) ≤ ρ0 ≤ β 8/3 = exp(− 8 Rα ). This gives (b).
+                  j    m            3 m
+   (c). By Proposition 11(a) and Lemma 4(a), |ωj − Vj | ≤ 4β1 + C|ε|3/2 ≤ |ε| for L ≥ L0 .
+                                                             2/3                 α ) ≤ Ce−|x|α , where C
+   (f ). For x ∈ Λm \ Λm−1 we have |x| ≤ Rm and Ax ≤ Crm ≤ C exp(− 43 Rm
+does not depend on L. So (f) follows from Proposition 11(c).
+                                                  2/3     1/2
+   Lower bounds. Let j ∈ S (m) . By (5.4), rm ≤ ρj and ρl /ρj = τl /τj ≤ 2 for l ∈ S (m) .
+Proposition 11(d) with x = j gives
+                                                                  ρ 1/2
+                  1/2                                               l               −1/2
+                                                      X                                  X
+(6.4) U (θ)j = ρj Xjj e−iθj + hj (θ) ,                                    e−iθl + ρj
+                                        
+                                             hj =            Xjl                             hj,m′ (θ),
+                                                                   ρj                    ′
+                                                      (m)
+                                                        l∈S    , l̸=j                         m ≥m
+
+        9                       −1/2
+where 10  ≤ Xjj ≤ 1 and ρj |hj,m′ | ≤ Cδm′ for | Im θl | < 12 . Let | · |T be the distance on T. By
+(2.16) the first sum is at most C|ε|1/2 , and as a function of θ it has the Lipschitz constant C|ε|1/2
+with respect to supl |θl −θl′ |T . The function hj,m′ depends on |Sm′ | ≤ CRm
+                                                                            d angles, and by Cauchy’s
+                                                                             ′
+                                                                   1/2       P          d )δ ′ is small
+estimate its partial derivatives at real points are at most Cδm′ ρj . Since m′ (1 + Rm   ′  m
+for L ≥ L0 , we get for all j ∈ S and all real θ, θ  ′
+
+(6.5)                                  1
+                           |hj (θ)| ≤ 100 ,    |hj (θ) − hj (θ′ )| ≤ 100
+                                                                      1
+                                                                         sup |θl − θl′ |T .
+                                                                            l
+   (e). The formula in (e) is (6.4) with cj = Xjj ; the function hj is continuous, since the series in
+                                         1/2               1/2
+(6.4) converges uniformly. By (6.5), 12 ρj ≤ |U (θ)j | ≤ 2ρj . By (5.24) the Fourier–Bohr coefficient
+                                                         9    1/2
+                                                               1
+of uj for the frequency ωj has at least the modulus ρj ( 10 − 100 ) > 0.
+   (d). We show that U is injective. Suppose that U (θ) = U (θ′ ) and ∆ := supl |θl − θl′ |T > 0.
+Choose j ∈ S with |θj − θj′ |T ≥ 21 ∆. Then
+                                                    ′
+                                   Xjj e−iθj − e−iθj ≥ 10
+                                                       9
+                                                          · π2 · 12 ∆ > 100
+                                                                         1
+                                                                            ∆,
+                       ′
+while Xjj (e−iθj − e−iθj ) = hj (θ′ ) − hj (θ) by (6.4). This contradicts (6.5). Now (d) follows from
+                                                                                    1/8
+Proposition 11(b) and Section 5.11. By (a), which is proved next, and since C0 ε0 ≤ 12 , the set S
+is infinite, so TS is an infinite-dimensional torus.
+6.4. The density of S. It remains to prove (a). Since there are only countably many L, it is
+enough to show:
+Lemma 14. For every fixed L ≥ L0 , almost surely
+                                  |S(V ) ∩ B(0, R)|
+                          lim inf                   ≥ 1 − C0 |ε|1/8 .
+                           R→∞        |B(0, R)|
+Proof. The events j ∈ S(V ) are not independent, and we compare them with local events. For
+j ∈ Bm◦ let l = l = ⌊R1/4 ⌋. Then B(j, l + 1) ⊂ B
+                  m        m                          m for L ≥ L0 . Let Locj be the event that j is
+1
+4 -good for (B(j, l), V ). By Lemma 3(c) it fails with probability at most p0 := C0 |ε|1/8 .
+30                                      CURATED BY PAATA IVANISVILI
+
+                ◦ we have P(Loc and j ∈
+   (1) For j ∈ Bm                          / S(V )) ≤ Clm−2 . Put Y = B \ {j} and Y ′ = B(j, l) \ {j}.
+                                  j                                      m
+Let Nj be the set of all E ∈ I \ spec(HY ) such that
+                                                                     4d+4 −8|x−y|
+(6.6)               |GY (x, y; E)| ≤ 14 |ε|−1/4 1 + |x − j| + |y − j|     e
+for all x, y ∈ Y with |x − j| + |y − j| > 2l . The set Nj does not depend on Vj . As in (2.11), E|I \ Nj |
+is at most C times the sum of (1 + |x − j| + |y − j|)−2d−2 over all these pairs in Z2d , and this is
+at most Cl−2 . Suppose that Locj occurs, and let Vj = vj (E; B(j, l), V ) with E ∈ Gj ( 41 ; B(j, l), V ).
+By Lemma 3(c) the probability that Locj occurs and E ∈       / Nj is at most 2D0 E|I \ Nj | ≤ Cl−2 . We
+show that E ∈ Nj implies j ∈ S(V ). Let x, y ∈ Y with |x − j| + |y − j| ≤ 2l . By the resolvent
+identity
+                                                          X
+(6.7)         GY (x, y; E) = GY ′ (x, y; E) − ε                        GY ′ (x, z; E) GY (z ′ , y; E).
+                                                |z−j|=l, |z ′ −j|=l+1, |z−z ′ |=1
+
+The factors in the sum are bounded by (2.7) with A = 41 and by (6.6). Since |x − z| + |z ′ − y| ≥
+2l − 2l = 23 l and |x − y| ≤ 2l , the second term is at most
+               ClC |ε|1/2 e−12l ≤ ClC |ε|1/2 e−8l e−8|x−y| ≤ 41 |ε|−1/4 e−8|x−y|    (L ≥ L0 ).
+Hence E ∈ Gj ( 12 ; Bm , V ).   If x and y are neighbours of j, then |x − z| + |z ′ − y| ≥ 2l − 1, and the
+second term in (6.7) is at most ClC e−16l . So Vj′ := vj (E; Bm , V ) satisfies |Vj′ −Vj | ≤ ClC e−16l ≤ hm
+for L ≥ L0 . Let V ′ be the potential on Bm with the value Vj′ at j and the values of V elsewhere.
+Then j is 21 -good for (Bm , V ′ ). By Lemma 12(a), applied to V ′ and V , j is 1-good for (Bm , V ),
+and j ∈ S (m) (V ). This proves (1).
+   (2) By (1) the expected number of the sites j ∈ Bm     ◦ for which Loc occurs and j ∈       / S(V ) is at
+                                                                              j
+          d−1/2
+most CRm        . By Markov’s inequality and the Borel–Cantelli lemma this number is almost surely
+           d−1/4
+at most Rm        for all large m.
+   (3) Locj depends only on the values of V in B(j, lm ). So for sites j ∈ Bm     ◦ in a fixed residue class
+
+modulo 2lm + 1 these events are independent. Let κ > 0 and Rm−1 < R ≤ Rm . The class contains
+at most C(Rm /lm )d sites of Bm  ◦ ∩ B(0, R). By Hoeffding’s inequality the number of those for which
+
+Locj fails exceeds p0 times the number of all of them by more than κ(Rm /lm )d with probability at
+most exp(−cκ 2 (Rm /lm )d ), where c > 0 depends only on d. There are at most (2lm + 1)d classes
+                                             3d/4
+and Rm values of R, and (Rm /lm )d ≥ Rm . So the sum of these probabilities over the classes,
+over R and over m is finite. Hence almost surely, for all large m and all these R, the number of
+the sites in Bm◦ ∩ B(0, R) for which Loc fails is at most
+                                           j
+                                              ◦                 d
+                                         p0 |Bm ∩ B(0, R)| + CκRm .
+     (4) The number of the sites of B(0, R) that belong to no Bq◦ is at most C                    d−1 ℓ
+                                                                                          P
+                                                                                             q≤m Rq     q   ≤
+  d−1 ℓ for R                             d                  (1+α)/2
+CRm    m     m−1 < R ≤ Rm . This is o(R ), because ℓm = Rm           and Rm ≤ 2R.
+                                        ◦
+ We add the contributions of all rings Bq , q ≤ m; in (3) we take the radius Rq for q < m.              For
+Rm−1 < R ≤ Rm and R → ∞ we get
+                                      X
+                                        κRqd + Rqd−1/4 + o(Rd ) ≤ p0 |B(0, R)| + CκRd + o(Rd ).
+                                                      
+ |B(0, R) \ S(V )| ≤ p0 |B(0, R)| + C
+                                          q≤m
+
+Since κ > 0 is arbitrary and p0 = C0 |ε|1/8 , the lemma follows. The proof of Theorem 1 is
+complete.                                                                               □
+
+                                         7. Proof of Theorem 2
+7.1. The set of good eigenfunctions. Let 0 < |ε| ≤ ε0 and
+(7.1)                            J (V ) = {j ∈ Zd : j is 1-good for (Zd , V )}.
+                                A POSITIVE DENSITY OF EXCITED MODES                                        31
+
+By Lemma 3(c), P(j ∈ J (V )) ≥ 1 − C0 |ε|1/8 for every j. Let j ∈ J (V ). There is exactly one
+number Ej ∈ Gj (4; Zd , V ) with vj (Ej ; Zd , V ) = Vj , and it belongs to Gj (1; Zd , V ). By Lemma 3 it is
+a simple eigenvalue of H with the eigenvector ψj (Ej ) = ej +fj (Ej ), and |fj (Ej )x | ≤ C|ε|3/4 e−7|x−j| .
+With φj = ψj (Ej )/∥ψj (Ej )∥ we get (i), if ε0 is small. If the Vx are identically distributed, then V
+is a stationary and ergodic random field, and the ergodic theorem shows that almost surely J (V )
+has the density P(0 ∈ J (V )) ≥ 1 − C0 |ε|1/8 .
+7.2. Probability. We use the scheme in situation (II). Fix a finite set S ⊂ Zd with b = |S| ≥ 1
+elements and a number τ∗ ∈ { 31 , 41 , 15 , . . . }. Let L ≥ L0 with S ⊂ B(0, L/8), and for all m let
+                                 Vm = {VS ∈ [−V∗ , V∗ ]S : S ⊂ J (V )}.
+This set depends on the values of V off S, and by the remark at the end of Section 2.3 the set of
+all V with S ⊂ J (V ) is closed. The number ξj in (2.12) is Ej .
+Lemma 15. Let τ ∈ [τ∗ , 1]S be fixed. The probability that S ⊂ J (V ) and that not all stages can be
+carried out for V, τ and L is at most L−4 .
+Proof. This is a simpler version of the proof of Proposition 13. By Lemma 2 the operator HΩm =
+HΛm \S has the property (4.2) with (5.14) with probability at least 1 − Rm  −4 . Suppose that this is
+
+true for all m, that S ⊂ J (V ), and that stage m is the first one that cannot be carried out. Then
+(6.3) holds for some step ν < n, some k ∈ ZS \ {0} and one of the at most 21|Λm |2 functions ϕ.
+We fix ν, k and the number of ϕ, let i ∈ S be the first site with |ki | = maxl |kl |, and fix all values
+Vx , x ̸= i. The operators HΛq \S do not depend on Vi . By Proposition 7(b), the set of all Vi for
+                                                        1/100
+which this happens has a diameter of at most 4βm,νP /ϖk . So the probability of our event is at
+                                  1
+most 7 · 21|Λm |2 · 4D0 Cϖ exp(− 100  α ) ≤ R−4 , and     −4   −4
+                                     Rm      m        m 2Rm ≤ L .                            □
+7.3. End of the proof of (ii). Let TL (V ) be the set of all τ ∈ [τ∗ , 1]S such that all stages can
+be carried out for V, τ and L. By Lemma 15, Fubini’s theorem and Chebyshev’s inequality, the
+probability that S ⊂ J (V ) and |[τ∗ , 1]S \ TL (V )| > 1/L is at most L−3 . By the Borel–Cantelli
+lemma, for almost every V with S ⊂ J (V ) we have
+                                           1
+(7.2)               [τ∗ , 1]S \ TL (V ) ≤      for all sufficiently large integers L.
+                                           L
+There are only countably many finite sets S and numbers τ∗ . So almost every V has this property
+for all finite S ⊂ J (V ) and all τ∗ . Fix such a V and a set S ⊂ J (V ). By (5.4) the squared
+amplitudes are ρ = ρbL τ with
+                                          4/3  8/3
+                                   ρbL = r1 = β1 = exp − 38 (2L)1/2 .
+                                                                       
+
+   Claim. If L is large enough, depending on V , S and τ∗ , and τ ∈ TL (V ), then ρbL τ ∈ TS , where
+TS is the set in Theorem 2.
+   We take ω and U from Proposition 11. By part (a) of this proposition k · ω ̸= 0 for k ̸= 0, and
+                       3/8                    1/3
+|ωj − Ej | ≤ 4β1 = 4bρL ≤ (τ∗ ρbL )1/3 ≤ |ρ|∞ for large L. By part (d) the map U is the uniform
+limit of analytic functions on the set | Im θj | < 12 . So U is real analytic. Put
+                                                      X 1/2
+(7.3)                           R(θ)x = U (θ)x −          ρj e−iθj φj (x).
+                                                      j∈S
+
+We estimate it for | Im θj | < 21 . In Lemma 5 we have φ(j) = φj and ϑ ≤ e−L . So (2.17) gives
+|Xxj − φj (x)| ≤ Ce−L e−4|x−j| for x ∈ B1 . For x ∈
+                                                  / B1 we have |x − j| ≥ L and |φj (x)| ≤ e−6|x−j| ≤
+                                                    2/3
+e−L e−4|x−j| . With Proposition 11(d) and Ax ≤ Cr1 /w∞ (x) we obtain for all x ∈ Zd
+                                                2/3      1
+                               |R(θ)x | ≤ C δ1 r1 + e−L e− 2 dist(x,S) ,
+32                                        CURATED BY PAATA IVANISVILI
+
+                                            2/3      0.9+4/3       67/80
+where C may depend on b. Here δ1 r1 = 2β1                  = 2b ρL      , and e−L is smaller than every power
+                                                                                    5/6
+               67
+of ρbL . Since 80 > 65 , the right side is at most (τ∗ ρbL )5/6 e− dist(x,S)/2 ≤ |ρ|∞ e− dist(x,S)/2 for large L.
+This is (1.3).
+   The vectors φl , l ∈ S, are orthonormal, by Lemma 4(c). So for j ∈ S
+                          1/2
+                                                                                         X
+(7.4) ⟨φj , U (θ)⟩ = ρj e−iθj + gj (θ),         gj = ⟨φj , R⟩,                       5/6
+                                                                       |gj (θ)| ≤ |ρ|∞     |φj (x)| ≤ 2|ρ|5/6
+                                                                                                           ∞
+                                                                                          x
+                                                          5/3    5/3           1/2     5/6
+for | Im θl | < 12 . For large L we have ρj ≥ τ∗ ρbL > 4b
+                                                        ρL ≥ 4|ρ|∞ , that is, ρj > 2|ρ|∞ . By (5.24)
+the Fourier–Bohr coefficient of ⟨φj , u(t)⟩ for the frequency ωj is not zero.
+  Finally U is injective. Suppose that U (θ) = U (θ′ ) and ∆ := maxl |θl − θl′ |T = |θj − θj′ |T > 0. By
+                                                                                           5/6
+Cauchy’s estimate the partial derivatives of gj at real points are at most 4|ρ|∞ . So (7.4) gives
+                      1/2             1/2                ′
+                     ρj     · π2 ∆ ≤ ρj     e−iθj − e−iθj = |gj (θ′ ) − gj (θ)| ≤ 4b |ρ|∞
+                                                                                        5/6
+                                                                                            ∆,
+which is impossible for large L. With Proposition 11(b) and Section 5.11 the claim is proved.
+  Density. Let δ > 0 be small, and let L be the largest integer with ρbL ≥ δ. So ρbL+1 < δ ≤ ρbL ,
+and ρbL /δ → 1 as δ → 0, because (2L + 2)1/2 − (2L)1/2 → 0. By the claim
+                                (0, δ)S \ TS ⊂ ρbL (0, 1)S \ TL (V ) ,
+                                                                    
+
+and by (7.2) the measure of the right side is at most ρbLb (b τ∗ + 1/L). Hence the upper limit of
+δ −b |(0, δ)S \ TS | for δ → 0 is at most b τ∗ . Since τ∗ can be chosen arbitrarily small, the limit is 0.
+This completes the proof of Theorem 2.                                                                  □
+
+                                                   Provenance
+   The proofs were generated using Grok Bot using Grok Build. The proofs of Theorems 1 and 2
+were found by one AI agent. A second AI agent read them line by line and found no gap.
+   Theorem 1. The proof of Theorem 1 passed two independent hostile audits and was reconstructed
+independently, from the statement alone, by a further AI agent. The auditors were two AI agents
+with the task to find an error; one of them looked in particular at the KAM step. They found
+no error and no gap, and they asked for no change in the proof. The changes that they required
+concerned the statement, the limits and the credits, and they are included here.
+   The agent that reconstructed the theorem got no hint. (Before that it had reconstructed the
+main theorem of [CP3], also without a hint.) The statement that it received had L = 2n , and it
+did not contain the upper bound and the Fourier–Bohr coefficients in (e). Its proof has the same
+strategy: all good sites of a ring are opened at the same time, the strips for θj have a width that
+grows like |j|α , and only one value Vi is varied at a time. It differs in the details: the radii of the
+boxes grow by a factor that depends only on α, there is one KAM step for      P each    box, and in the
+                                                                                     α
+place of the product conditions there is one lower bound for all k with j |j| |kj | ≤ K. With
+another choice of the good sites it seems to give 1 − C|ε|1/2 in the place of 1 − C0 |ε|1/8 in (a). This
+improvement was not audited, and we do not claim it.
+   Theorem 2 was audited by another AI agent with the task to find an error. It found no error
+and no gap. Its remarks concerned an exponent, the credits, the measurability and the scope of
+the statement, and they are included here. There was no independent reconstruction of this proof.
+The audited proof used a slightly different scheme (a cut-off |k| ≤ K in the small divisor conditions,
+and boxes whose radii grow faster).
+   A further AI agent wrote this paper. It checked every step again and found no gap. It gave the
+proofs the present form, with the same KAM proposition and the same scheme for both theorems,
+and it added details that were short in the first version, for example the Lipschitz bounds in
+Section 4.2, the estimates in Lemma 9, the measurability remarks and the injectivity of U in
+Theorem 2.
+                                   A POSITIVE DENSITY OF EXCITED MODES                                            33
+
+  Finally another AI agent read the text of this paper as a referee, with the task to find an error,
+and in particular the new form of the proof of Theorem 2. It found no error and no gap. Its remarks
+concerned the introduction and this section, and they are included here.
+  The paper is unrefereed, and no human has checked the proofs.
+
+                                                  References
+[AM93]   M. Aizenman and S. Molchanov, Localization at large disorder and at extreme energies: an elementary
+         derivation, Comm. Math. Phys. 157 (1993), 245–278.
+[Au22]   S. Aubry, Diffusion without spreading of a wave packet in nonlinear random models, in: Chaos, Fractals
+         and Complexity, Springer Proc. Complexity, Springer, Cham, 2023, 3–35; arXiv:2212.05771.
+[BGR25] J. Bernier, B. Grébert and T. Robert, Infinite dimensional invariant tori for nonlinear Schrödinger equa-
+         tions, arXiv:2412.11845v2, 2025. Preprint.
+[BMP21] L. Biasco, J. E. Massetti and M. Procesi, Almost periodic invariant tori for the NLS on the circle, Ann.
+         Inst. H. Poincaré C Anal. Non Linéaire 38 (2021), 711–758; arXiv:1903.07576.
+[Bo05]   J. Bourgain, On invariant tori of full dimension for 1D periodic NLS, J. Funct. Anal. 229 (2005), 62–94.
+[Bo06]   J. Bourgain, Nonlinear Schrödinger equation with a random potential, Illinois J. Math. 50 (2006), 183–188.
+[BP26]   J. Bernier and M. Procesi, Lagrangian invariant tori for completely resonant nonlinear Schrödinger equa-
+         tions, arXiv:2610.26044, 2026. Preprint.
+[BW08] J. Bourgain and W.-M. Wang, Quasi-periodic solutions of nonlinear random Schrödinger equations, J. Eur.
+         Math. Soc. (JEMS) 10 (2008), 1–45; arXiv:0805.4632. The page numbers are those of the journal.
+[CDZZ26] H. Cong, W. Ding, Z. Zhang and J. Zhao, The existence of full dimensional KAM tori for infinite dimen-
+         sional Hamiltonian systems with long range interactions, arXiv:2607.10259, 2026. Preprint.
+[CLSY18] H. Cong, J. Liu, Y. Shi and X. Yuan, The stability of full dimensional KAM tori for nonlinear Schrödinger
+         equation, J. Differential Equations 264 (2018), 4504–4563; arXiv:1705.01658.
+[CLZZ26] H. Cong, Z. Liu, Z. Zhang and J. Zhao, The existence of full dimensional KAM tori for infinite dimensional
+         Hamiltonian systems without external parameters, J. Stat. Phys. 193 (2026), Paper No. 132.
+[Co24]   H. Cong, The existence of full dimensional KAM tori for nonlinear Schrödinger equation, Math. Ann. 390
+         (2024), 671–719; arXiv:2103.14777.
+[CP1]    Non-resonance of the eigenvalues of the Anderson model, and long-time localization for the non-linear
+         random Schrödinger equation at fixed hopping, curated by P. Ivanisvili, December 2026. Companion paper,
+         generated by AI, not refereed.
+[CP2]    Almost-periodic solutions of the nonlinear random Schrödinger equation with the amplitudes as parameters,
+         curated by P. Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+[CP3]    Almost-periodic solutions of the nonlinear random Schrödinger equation for small hopping, curated by
+         P. Ivanisvili, December 2026. Companion paper, generated by AI, not refereed.
+[DFP26] D. Dolgopyat, B. Fayad and J. Paradela, Kolmogorov invariant torus theorem for weakly interacting par-
+         ticles I: Full dimensional tori, arXiv:2605.15928, 2026. Preprint.
+[FSW86] J. Fröhlich, T. Spencer and C. E. Wayne, Localization in disordered, nonlinear dynamical systems, J. Stat.
+         Phys. 42 (1986), 247–274.
+[GSW23] J. Geng, Y. Sun and W.-M. Wang, Quasiperiodic solutions to nonlinear random Schrödinger equations at
+         fixed potential realizations, J. Math. Phys. 64 (2023), Paper No. 032701.
+[GSW26] J. Geng, Y. Sun and W.-M. Wang, KAM theorem for discrete nonlinear random equations at fixed potential
+         realizations, Potential Anal. 65 (2026), Paper No. 5, doi:10.1007/s11118-026-10279-8.
+[JKA10] M. Johansson, G. Kopidakis and S. Aubry, KAM tori in 1D random discrete nonlinear Schrödinger model?,
+         Europhys. Lett. EPL 91 (2010), 50001; arXiv:1007.1912.
+[LW24]   W. Liu and W.-M. Wang, Nonlinear Anderson localized states at arbitrary disorder, Comm. Math. Phys.
+         405 (2024), Paper No. 272; arXiv:2201.00173 (preprint of 2022, only d = 1). We used the accepted
+         manuscript of the published version, https://par.nsf.gov/servlets/purl/10580475.
+[Pö90]  J. Pöschel, Small divisors with spatial structure in infinite dimensional Hamiltonian systems, Comm. Math.
+         Phys. 127 (1990), 351–393.
+[Pö02]  J. Pöschel, On the construction of almost periodic solutions for a nonlinear Schrödinger equation, Ergodic
+         Theory Dynam. Systems 22 (2002), 1537–1549.
+[St11]   G. Stolz, An introduction to the mathematics of Anderson localization, in: Entropy and the quantum II,
+         Contemp. Math. 552, Amer. Math. Soc., Providence, RI, 2011, 71–108; arXiv:1104.2317.
+[Wa90]   C. E. Wayne, Periodic and quasi-periodic solutions of nonlinear wave equations via KAM theory, Comm.
+         Math. Phys. 127 (1990), 479–528.
+[Yu12]   X. Yuan, KAM theorems and open problems for infinite-dimensional Hamiltonian with short range, Sci.
+         China Math. 57 (2014), 1479–1486; arXiv:1212.4559. The page numbers are those of the preprint.
+

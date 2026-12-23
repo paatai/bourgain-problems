@@ -1,0 +1,31 @@
+# powers with small perturbations
+z^6 + 0.499^6                                              N=   5.17  K=    1.50 (coarser mesh     1.61)  length=  0.15  len/N=0.029  K/N= 0.291  K/(N log N)= 0.177  K/N^2=0.0562
+z^6 + 0.49^6                                               N=   5.28  K=    4.83 (coarser mesh     4.78)  length=  0.50  len/N=0.094  K/N= 0.915  K/(N log N)= 0.550  K/N^2=0.1735
+z^6 + 0.4^6                                                N=   6.44  K=   13.06 (coarser mesh    13.06)  length=  1.76  len/N=0.273  K/N= 2.027  K/(N log N)= 1.088  K/N^2=0.3145
+z^6 + 0.3^6                                                N=   7.94  K=   15.24 (coarser mesh    15.24)  length=  2.83  len/N=0.357  K/N= 1.921  K/(N log N)= 0.927  K/N^2=0.2420
+z^6 + 0.1^6                                                N=   9.31  K=   15.70 (coarser mesh    15.72)  length=  4.95  len/N=0.531  K/N= 1.686  K/(N log N)= 0.755  K/N^2=0.1810
+z^12 + 0.499^12                                            N=   9.34  K=    4.82 (coarser mesh     4.96)  length=  0.22  len/N=0.024  K/N= 0.516  K/(N log N)= 0.231  K/N^2=0.0552
+z^12 + 0.49^12                                             N=   9.56  K=   14.61 (coarser mesh    15.00)  length=  0.71  len/N=0.074  K/N= 1.528  K/(N log N)= 0.677  K/N^2=0.1598
+z^12 + 0.4^12                                              N=  11.99  K=   33.04 (coarser mesh    33.06)  length=  2.96  len/N=0.247  K/N= 2.756  K/(N log N)= 1.109  K/N^2=0.2298
+z^12 + 0.3^12                                              N=  15.34  K=   34.50 (coarser mesh    34.55)  length=  5.22  len/N=0.340  K/N= 2.249  K/(N log N)= 0.824  K/N^2=0.1466
+z^12 + 0.1^12                                              N=  17.64  K=   34.46 (coarser mesh    34.43)  length=  9.74  len/N=0.552  K/N= 1.954  K/(N log N)= 0.681  K/N^2=0.1108
+z^24 + 0.499^24                                            N=  17.68  K=   14.32 (coarser mesh    14.17)  length=  0.32  len/N=0.018  K/N= 0.810  K/(N log N)= 0.282  K/N^2=0.0458
+z^24 + 0.49^24                                             N=  18.12  K=   41.57 (coarser mesh    41.52)  length=  1.05  len/N=0.058  K/N= 2.294  K/(N log N)= 0.792  K/N^2=0.1266
+z^24 + 0.4^24                                              N=  22.99  K=   72.05 (coarser mesh    72.07)  length=  5.36  len/N=0.233  K/N= 3.134  K/(N log N)= 1.000  K/N^2=0.1363
+z^24 + 0.3^24                                              N=  29.88  K=   72.29 (coarser mesh    72.34)  length= 10.02  len/N=0.335  K/N= 2.419  K/(N log N)= 0.712  K/N^2=0.0810
+z^24 + 0.1^24                                              N=  34.27  K=   72.38 (coarser mesh    72.95)  length= 19.34  len/N=0.564  K/N= 2.112  K/(N log N)= 0.598  K/N^2=0.0616
+z^48 + 0.499^48                                            N=  34.37  K=   39.83 (coarser mesh    40.01)  length=  0.44  len/N=0.013  K/N= 1.159  K/(N log N)= 0.328  K/N^2=0.0337
+z^48 + 0.49^48                                             N=  35.24  K=  111.46 (coarser mesh   111.42)  length=  1.61  len/N=0.046  K/N= 3.163  K/(N log N)= 0.888  K/N^2=0.0897
+z^48 + 0.4^48                                              N=  44.98  K=  147.64 (coarser mesh   147.71)  length= 10.17  len/N=0.226  K/N= 3.282  K/(N log N)= 0.862  K/N^2=0.0730
+z^48 + 0.3^48                                              N=  58.79  K=  147.73 (coarser mesh   148.13)  length= 19.63  len/N=0.334  K/N= 2.513  K/(N log N)= 0.617  K/N^2=0.0427
+z^48 + 0.1^48                                              N=  67.54  K=  146.27 (coarser mesh   143.11)  length= 38.55  len/N=0.571  K/N= 2.166  K/(N log N)= 0.514  K/N^2=0.0321
+z^12 + z^6, z^3, 1 with transitions at .35, .25, .15       N=  14.76  K=   35.35 (coarser mesh    35.32)  length=  6.40  len/N=0.433  K/N= 2.394  K/(N log N)= 0.889  K/N^2=0.1621
+z^12 + small cubic polynomial                              N=  10.47  K=   28.24 (coarser mesh    28.22)  length=  1.83  len/N=0.175  K/N= 2.698  K/(N log N)= 1.149  K/N^2=0.2578
+z^24 + z^12, z^6, 1 with transitions at .35, .25, .15      N=  29.51  K=   74.21 (coarser mesh    74.10)  length= 11.49  len/N=0.389  K/N= 2.515  K/(N log N)= 0.743  K/N^2=0.0852
+z^24 + small cubic polynomial                              N=  20.13  K=   68.58 (coarser mesh    68.58)  length=  3.03  len/N=0.151  K/N= 3.407  K/(N log N)= 1.135  K/N^2=0.1693
+z^48 + z^24, z^12, 1 with transitions at .35, .25, .15     N=  58.77  K=  169.58 (coarser mesh   169.55)  length= 22.23  len/N=0.378  K/N= 2.885  K/(N log N)= 0.708  K/N^2=0.0491
+z^48 + small cubic polynomial                              N=  39.33  K=  147.14 (coarser mesh   146.59)  length=  5.43  len/N=0.138  K/N= 3.741  K/(N log N)= 1.019  K/N^2=0.0951
+
+real	0m23.135s
+user	0m21.107s
+sys	0m1.467s

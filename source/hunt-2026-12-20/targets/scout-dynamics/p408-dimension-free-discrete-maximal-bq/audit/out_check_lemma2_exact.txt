@@ -1,0 +1,58 @@
+C d<=600: C(d,s)/|t_sK cap Z^d| >= 1/5 for all s <= (d+1)/3; worst ratio 0.251809
+C first s for which the ratio drops below 1/5: [(2, 2), (5, 3), (8, 5), (11, 6), (30, 13), (100, 40), (300, 115), (600, 227)]
+A d=2 r=1 U=empty: 27 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=2 r=1 U=cube/2: 27 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=2 r=2 U=empty: 27 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=2 r=2 U=cube/2: 27 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=3 r=1 U=empty: 83 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=3 r=1 U=cube/2: 83 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=3 r=2 U=empty: 83 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=3 r=2 U=cube/2: 83 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=3 r=3 U=empty: 83 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 6/5
+A d=3 r=3 U=cube/2: 83 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 6/5
+A d=4 r=1 U=empty: 209 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=4 r=1 U=cube/2: 209 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=4 r=2 U=empty: 209 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=4 r=2 U=cube/2: 209 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=4 r=3 U=empty: 209 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 6/5
+A d=4 r=3 U=cube/2: 209 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 6/5
+A d=4 r=4 U=empty: 209 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 8/7
+A d=4 r=4 U=cube/2: 209 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 8/7
+A d=5 r=1 U=empty: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=5 r=1 U=cube/2: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=5 r=2 U=empty: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=5 r=2 U=cube/2: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=5 r=3 U=empty: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 6/5
+A d=5 r=3 U=cube/2: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 6/5
+A d=5 r=4 U=empty: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 8/7
+A d=5 r=4 U=cube/2: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 8/7
+A d=5 r=5 U=empty: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 10/9
+A d=5 r=5 U=cube/2: 461 sorted vectors in {-3..3}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 10/9
+A d=6 r=1 U=empty: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=6 r=1 U=cube/2: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 2
+A d=6 r=2 U=empty: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=6 r=2 U=cube/2: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 4/3
+A d=6 r=3 U=empty: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 6/5
+A d=6 r=3 U=cube/2: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 6/5
+A d=6 r=4 U=empty: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 8/7
+A d=6 r=4 U=cube/2: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 8/7
+A d=6 r=5 U=empty: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 10/9
+A d=6 r=5 U=cube/2: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 10/9
+A d=6 r=6 U=empty: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 12/11
+A d=6 r=6 U=cube/2: 209 sorted vectors in {-2..2}^d, all as in Lemma 2; min gauge/t_r of excluded vectors = 12/11
+B d=2: 12 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=3: 30 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=4: 64 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=5: 110 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=6: 180 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=7: 266 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=8: 384 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=9: 522 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=10: 700 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=11: 902 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=12: 1152 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=13: 1430 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=14: 1764 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=15: 2130 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+B d=16: 2560 pairs (type of z, body), all 1<=r<=d, both U: as in Lemma 2
+time 25s

@@ -1,0 +1,23 @@
+152 inequalities, all true: True
+smallest slacks (exponent of rho_m, or of the unit used in the line):
+  l. 1066  slack 0   (E) at rho_+^310: 990-620 >= 370
+  l. 1066  slack 0   (E) at rho_+
+  l. 1237  slack 0   measure: gamma: rho^(300/100) = rho^3
+  l. 1066  slack 0   (E) at rho_+^310: 990-620 >= 370
+  l. 1066  slack 0   (E) at rho_+
+  l. 1237  slack 0   measure: gamma: rho^(300/100) = rho^3
+  l. 1351  slack 9.995e-08   diff 1: R^C rho_{q-2}^110 rho_q^1/2 <= rho_{q-2}^108 rho_q^1/2
+  l. 1356  slack 1.4995e-07   all errors <= rho_{q-2}^105 rho_q^1/2
+  l. 1351  slack 1.999e-07   diff 1: R^C rho_{q-2}^110 rho_q^1/2 <= rho_{q-2}^108 rho_q^1/2
+  l. 1347  slack 2.4995e-07   claim f_a^1: 8 rho_{q-2}^120 rho_{q-1} + rho_{q-1}^201 <= rho_{q-2}^115 rho_{q-1}
+  l. 1349  slack 2.4995e-07   Cauchy z: rho_{q-2}^115 -> 110
+  l. 1356  slack 2.999e-07   all errors <= rho_{q-2}^105 rho_q^1/2
+
+KAM recursion: hat e_{j+1} = 2 hat e_j^(5/4), hat e_0 = 2 rho_+^300; N = min n with (6/5)^n >= 10 A^alpha
+  A^al=1e+07 N=102 N_*=2703 log(1/rho_+)=1e+03: hat e_N = rho_(m+2)^2.301e+05 (needs >= 2990: True); r_j<=e_j rbar_j: True; (1-sigma)^N_* >= 7/8: True
+  A^al=1e+07 N=102 N_*=2703 log(1/rho_+)=1e+10: hat e_N = rho_(m+2)^2.301e+05 (needs >= 2990: True); r_j<=e_j rbar_j: True; (1-sigma)^N_* >= 7/8: True
+  A^al=1e+07 N=102 N_*=2703 log(1/rho_+)=1e+30: hat e_N = rho_(m+2)^2.301e+05 (needs >= 2990: True); r_j<=e_j rbar_j: True; (1-sigma)^N_* >= 7/8: True
+  A^al=2e+07 N=105 N_*=2706 log(1/rho_+)=1e+03: hat e_N = rho_(m+2)^2.247e+05 (needs >= 2990: True); r_j<=e_j rbar_j: True; (1-sigma)^N_* >= 7/8: True
+  A^al=2e+07 N=105 N_*=2706 log(1/rho_+)=1e+10: hat e_N = rho_(m+2)^2.247e+05 (needs >= 2990: True); r_j<=e_j rbar_j: True; (1-sigma)^N_* >= 7/8: True
+  A^al=2e+07 N=105 N_*=2706 log(1/rho_+)=1e+30: hat e_N = rho_(m+2)^2.247e+05 (needs >= 2990: True); r_j<=e_j rbar_j: True; (1-sigma)^N_* >= 7/8: True
+strip loss: sum_j 2 N_* s/(8 N_* j^2) = s*(1/4)*pi^2/6 = 0.4112335167120566 <= 0.4125

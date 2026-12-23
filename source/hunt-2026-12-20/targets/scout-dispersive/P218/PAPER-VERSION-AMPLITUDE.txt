@@ -1,0 +1,121 @@
+Amplitude paper of P218: FINAL version (credit to Bourgain 1996)
+================================================================
+
+Files (written 17:38 UTC, 22 December 2026; 31 pages):
+  papers/p218-almost-periodic-solutions-random-nls.tex
+    sha256 4f4db8a889d61b6fffac21cf1cb9bd375d5674ed54f9c591530e5708d04645a4
+  papers/p218-almost-periodic-solutions-random-nls.pdf
+    sha256 c216eb5b902a700e0b9b23041f477aac8390fe001c2ca8eadef0811acd5996b0
+The same two files are in P218/paper-ext/.
+It replaces the version of 16:37 UTC (.tex a1f51a8a..., .pdf 82949e67...). Differences line by line: P218/paper-ext/changes-against-version-1637.diff
+
+Changes (order of the coordinator; texts of audit5b/NOTES-PAPER-D.md, point B1, word for word):
+  1. Section 1.3, paragraph on the circle and the interval (line 176): "see Bourgain [Bo96, Section 6], Poeschel ..."; "In all these papers the
+     frequencies are, up to a constant factor, perturbations of j^2, j in Z (for the wave equation in [Bo96]: of j)."
+     Section 1.4, point (2) (line 214): "is an idea that was used by Bourgain [Bo96, Section 6] and by Poeschel [Po02]."
+     Bibliography: new entry [Bo96]. I read the summary and Section 6 (p. 15-17 and 30-31) of the preprint IHES/M/95/80: (6.2), (6.6), the text after
+     (6.15) and Proposition 6.104 agree with these sentences.
+  2. Provenance: "Several of these agents use the same AI model, so common errors are possible."
+  3. "the same list of estimates": confirmed by the coordinator, no change.
+  Upper and lower margin 0.87in instead of 0.88in, so that the paper keeps 31 pages. All label numbers are unchanged. The version with \withDfalse compiles (31 pages).
+  Numbers in [CP1] compared again with its version bf9d1e51...: Theorem 5(iii), Proposition 6 and Theorem 3(i) are right.
+
+----------------------------------------------------------------------------------------------------------------
+Notes on the version of 16:37 UTC
+----------------------------------------------------------------------------------------------------------------
+Amplitude paper of P218: final version after the report of the referee
+======================================================================
+
+Files (written 16:37 UTC, 22 December 2026; 31 pages):
+  papers/p218-almost-periodic-solutions-random-nls.tex
+    sha256 a1f51a8a10d1ed5d291ba7bd25e7646a598d8e85291861e399b67662b300b750
+  papers/p218-almost-periodic-solutions-random-nls.pdf
+    sha256 82949e67bd0e352521437ad51f0d6c78ee538e4f936e2f5b841c300106bdd7ad
+The same two files are in P218/paper-ext/. Two compilations of the .tex file give the .pdf file.
+
+It replaces the version of 16:09 UTC (.tex cb08af3a1369af46..., .pdf 8e814f33c08c1420...), which the referee read as a whole
+(AUDIT-PAPER-AMPLITUDE.md: VALID WITH MINOR FIXES, conditional on Theorem A). Copy of that version:
+  P218/paper-draft/p218-almost-periodic-solutions-random-nls-version-1609.tex / .pdf
+Differences line by line:  P218/paper-ext/changes-against-version-1609.diff
+No statement, no constant and no step of a proof was changed. All 135 labels (theorems, equations, sections) have the same
+numbers as in the version of 16:09.
+
+Changes of 16:37 UTC (numbers R1 to R10: Section 6 of AUDIT-PAPER-AMPLITUDE.md, state of 16:35 UTC)
+  Entered word for word: R1 (Section 1.5), R2 (Provenance), R5 (Section 2.1), R7 (Section 10.1), R8 (Section 1.3).
+  R3  All GATE comments are deleted; line 1 is kept without the word GATE.
+  Entered with other words or with an addition (please compare):
+  R4  Lemma 5, end of Step 5. Added: "up to a null set", and the reason why weak continuity is enough: "the size of the
+      largest atom is upper semicontinuous for weak convergence". (So the event is closed, up to a null set.)
+  R6  After Theorem A. Second sentence: "(The proofs of Theorems 3 and 5 there do not use each other, but they share several
+      lemmas.)" Checked with all \ref in the source of [CP1]: they share the lemmas lem:box, lem:cube, lem:minami, lem:nb.
+  R9  Third companion paper [CP3]. (a) Section 1.1, end of the last paragraph: two sentences. (b) Section 1.3: "[CP2, CP3]" at both
+      places. (c) Bibliography. Added: one sentence in the second paragraph of Section 1.3, "In the companion paper [CP3] a similar
+      theorem is proved by another method" (finitely many modes; this is Theorem C of [CP3]).
+      Everything about [CP3] is behind the switch \withDtrue / \withDfalse in the preamble. With \withDfalse the paper compiles,
+      has 31 pages, too, and contains no trace of [CP3] (tested).
+  R10 Provenance, Theorem A. In the terms of this paper: "there is no independent proof of it in the sense explained above, and
+      none is planned. (The proof of [CP1, Theorem 3], which gives the value of tau_r mentioned after Theorem A, goes back to an
+      agent that had audited the proof of Theorem 5 there. So it is not an independent check.)"
+  Ordered by the coordinator (16:30 UTC):
+  C1  Section 1.3, "The companion paper on existence": the confirmed sentence on "independently", and in parentheses what both
+      agents had received (the list of spectral estimates and the short sketch, which the proof in [CP2] does not follow).
+  C2  Provenance, Theorem A: the proof in [CP2] was audited twice and found again by two agents (one without a hint, one with a hint
+      of one line).
+  My own changes:
+  M1  Section 10.3, before the proof of Lemma 19: "Two other proofs are mentioned in the section Provenance. One of them needs
+      neither ..." (before: "There is a second proof, which was found independently and needs neither ...").
+  M2  Lemma 19, Step 5, after the definition of B: four sentences in parentheses on the meaning of the two conditions. They answer
+      the question of the coordinator on the "second bad event" of BLIND8-B.md (see CHANGES6.md) and are not used in the proof.
+  M3  Layout: vertical margin 0.88in in the place of 0.9in, so that the number of pages stays 31.
+
+Numbers quoted from the companion papers, compared at 16:38 UTC with the new versions:
+  [CP1] eigenvalues, .tex 96a799ddfda5b9d9... (16:36 UTC, 36 pages): "Theorem 5(iii)", "Proposition 6", "Theorem 3(i)" and the title
+        are right. tau_r = d(4r+5)+1: Theorem 3(i) needs tau_* > d(2m+5), here with m <= 2r distinct eigenvalues.
+  [CP2] small hopping, .tex 5c026e7595133... (16:28 UTC): title and content are right; its Provenance has the same facts as C1 and C2.
+  [CP3] positive density, .tex 223a17c6fea85... (16:34 UTC): title right; Theorem D (positive density, decay exp(-|x|^alpha) with
+        alpha < 1) and Theorem C (finite sets of good sites) say what is quoted here. Nothing is quoted by number.
+If one of these three papers is changed again, compare these places once more.
+
+Earlier versions of today in papers/ (sha256 of .tex / .pdf): 14:49 UTC d53eff1d... / c7a5ac7d... (24 pages, copy in paper-draft/);
+15:58 UTC 2891a819... / 5111c285...; 16:02 UTC 45af8b26... / 172c5871...; 16:09 UTC cb08af3a... / 8e814f33....
+Differences between the earlier versions and that of 16:09 UTC: P218/paper-ext/changes-against-version-1449.diff, -1523.diff,
+-1558.diff, -1602.diff.
+
+What is where
+  Theorem 1, Corollary 2, Remark 3, Remark 4      Section 1.2
+  credit, reservations, companion papers          Section 1.3 and 1.4 (Theorem A)
+  derivation of (P2), (P3) from (L)               Section 2.1
+  density of good modes                           Lemma 5
+  normal form, twist, KAM, measure, limit         Sections 3 to 8
+  d = 1, every hopping                            Section 10: Theorem 15 (= Corollary G), Theorem 16 (= Theorem F),
+                                                  Proposition 17 (= Corollary 2 of CONSTRUCTOR6.md), Lemma 18 (= Lemma 3),
+                                                  Lemma 19 (= Lemma 1)
+
+Changes of 15:58 UTC (after the first version of AUDIT6.md and after BLIND8.md)
+  1. Credit. The published version of Liu and Wang (Comm. Math. Phys. 405 (2024), 272) has Theorem 7.1 for every d >= 1.
+     Section 1.3 (first two paragraphs), the text after Theorem 15 and the reference [LW24] are corrected.
+  2. Measurability (proof of Proposition 17): the ergodic theorem is applied to the event G_0 = {V in Omega_{N,eta},
+     mu_0(B) < c_*/4}. Proposition 17 says "positive lower density", as before.
+  3. The constant 4(p+1): exact remark after the proof of Lemma 18 (any number larger than 2(p+1) works; below that the
+     leading part can have the wrong sign).
+  4. (L) for d = 1: Remark 4 refers to the proof, not to the statement, of Theorem 4.1 in Damanik's notes.
+  5. Scope: Theorem 16 is for lacunary sets only (paragraph after the theorem); dominant modes are rare for large |eps|
+     (abstract, Remark 4, after Theorem 15, numbers after Proposition 17; script and output code/check6_rarity.py, .out).
+  6. Dependence on the lower bound of the companion paper: abstract, Remark 4, after Theorem 15, Provenance.
+  7. Provenance: one audit and one independent proof of Theorem 16 and Proposition 17. Only Theorem 16 uses Theorem A;
+     Proposition 17 does not.
+  8. The printed proof of Lemma 19 is the audited one (spectral averaging in V_0). The second proof (BLIND8.md, the energy
+     as parameter) is mentioned in one sentence before the proof.
+
+Changes of 16:02 UTC (points 1, 3 and 4 of the interim report AUDIT-PAPER-AMPLITUDE.md of 16:01; points 2, 5, 6 were done at 15:58)
+  a. Section 1.5: "(43) there" in the place of "(49) there" (Stolz, arXiv:1104.2317; compared with the source).
+  b. Abstract: "each of which is concentrated near a single site".
+  c. Section 1.6 (4): lacunarity is used for the twist if p >= 2, and for the modes of Section 10 for every p.
+  d. Remark 4: for the passage to infinite volume the reference is now Stolz, formula (49).
+
+Change of 16:09 UTC (ordered by the coordinator after BLIND8-B.md)
+  Provenance, paragraph on Section 10: both steps (Theorem 16, Proposition 17) now have two independent proofs (BLIND8.md,
+  BLIND8-B.md), by agents that saw only the statements and received no hint. Nothing else was changed.
+
+The final version of AUDIT6.md (15:54 UTC) has the same verdicts and fixes as the first one.
+Open: comparison of the places R4, R6, R9, R10, C1, C2, M1, M2 by the referee. The .tex file has no GATE comments any more.

@@ -36,7 +36,7 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} Bourgain, LNM 1469, 1991. Link: as ZB-033
+\paragraph{Paper.} {\sloppy J. Bourgain, "Remarks on Montgomery's conjectures on Dirichlet sums", Geometric Aspects of Functional Analysis (1989--90), Lecture Notes in Math. 1469 (1991), 153--165; preprint IHES/M/90/31. Link to the preprint: \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1990-1995/M_90_31/M_90_31_web.pdf}\par}
 \paragraph{Location.} \S{}1, after (1.11) (PDF p. 3)
 \paragraph{Year.} 1991.
 \paragraph{How the text was read.} IHES preprint (page image)
@@ -62,12 +62,14 @@ Improving the large-values counterexample (1.11)
 The catalog's one-line summary of the same question is: Improving the large-values counterexample (1.11).
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
-Pointer in the status table: Bourgain, LNM 1469 (1991); Guth arXiv:2503.07410.
+Pointer in the status table: Bourgain, LNM 1469 (1991); Guth arXiv:2503.07410; Radomskii arXiv:2612.26799 (a barrier only).
 
 \paragraph{Evidence}
-Bourgain, "Remarks on Montgomery's conjectures on Dirichlet sums", LNM 1469 (1991) 153-165 (doi 10.1007/BFb0089222): approximate-geometric-series example shows the N$^{e}$ps factor must multiply the whole bound, (1.11) with loss exp((log N)$^{r}$ho); "Improving this example seems a combinatorial problem." No later paper improves (1.11): Guth's survey still presents Bourgain's short-interval example as the only known obstruction.
+Bourgain, "Remarks on Montgomery's conjectures on Dirichlet sums", LNM 1469 (1991) 153-165 (doi 10.1007/BFb0089222): approximate-geometric-series example shows the N$^{\varepsilon}$ factor must multiply the whole bound, (1.11) with loss exp((log N)$^{\rho}$); "Improving this example seems a combinatorial problem." No later paper improves (1.11): Guth's survey still presents Bourgain's short-interval example as the only known obstruction.
+
+A newer result strengthens one of the barriers described under "Our progress" and does not improve (1.11): A. Radomskii, "Lattice points on short arcs and divisors in short intervals", arXiv:2612.26799v1 (16 Dec 2026, unrefereed; the proof uses the theorem \texttt{jointRadicalBound} of OpenAI's AI-produced Lean library), Theorem 1.2: for every \(\varepsilon>0\) there is a constant \(C(\varepsilon)\) such that every positive integer \(m\) has at most \(C(\varepsilon)\) divisors in \([x,x+xm^{-\varepsilon}]\), for every real \(x\ge1\) (claimed). Hence, for fixed \(\sigma<1\) and \(\delta>0\), the number of divisors of \(Q\) in \((a-a^\sigma,a]\) is bounded whenever \(a\ge Q^\delta\), so the many divisors in a short interval that the lattice route needs could occur only for \(a=Q^{o(1)}\) (our deduction, not audited).
 \paragraph{Most recent source confirming openness}
 Guth arXiv:2503.07410 (2025), Sec. 3.5: "no one has found a counterexample" (to the modified conjectures; Bourgain's example remains the benchmark).
 

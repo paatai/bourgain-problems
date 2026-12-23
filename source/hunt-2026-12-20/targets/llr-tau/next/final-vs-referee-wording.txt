@@ -1,0 +1,177 @@
+P217: word differences between the text that audit-paper/fixes.py --missing makes from next/version-1140.tex (the wording of the referee)
+and the final version. "-" is the wording of the referee, "+" is the final wording. Everything that is not listed is identical.
+
+=== final version, line 34 (deleted before this line)
+  ... 
+    - \newcommand{\gate}[1]{\textbf{[#1]}}
+
+=== final version, line 61 (deleted before this line)
+  ... 
+    - % GATE 1 of 2: replace the bracket in the last lines of the abstract by the result of the audits and of the blind reconstruction.
+
+=== final version, line 62
+  ... using Grok Bot using Grok Build.
+    + It was audited by
+  ... Build. It was audited by AI
+    - workers who
+    + agents that
+  ... that had no part in finding
+    - the proof audited it. Another
+    + it; a blind reconstruction by another
+  ... a blind reconstruction by another AI
+    - worker, who knew only the statement and two theorems on uniform expansion, found the proof
+    + agent is complete
+  ... is complete for subgroups of $\SL(2,\C)$
+    - independently.
+    + and, in general, conditional on an unrefereed theorem.
+
+=== final version, line 130
+  ... to the rational points of a
+    + non-trivial
+  ... non-trivial connected, simply connected, semisimple group
+    - over $\Q$
+    + over~$\Q$
+  ... uniformly in $p$, for all large
+    - primes $p$.
+    + primes~$p$.
+
+=== final version, line 190
+  ... Let $\mathbb G$ be semisimple. In
+    + \cite[Proposition~17]{SGV12} a finite list of non-trivial irreducible representations $\rho_1,\rho_2,\dots$ of $\mathbb G$ is constructed, and the claim is that every proper subgroup $\mathbb H$ of $\mathbb G$ leaves a line in one of them invariant. In
+  ... the first case of the proof
+    - of \cite[Proposition~17]{SGV12}
+  ... said that the line $\wedge^{\dim\mathfrak h}\mathfrak
+    + h$, where $\mathfrak
+  ... $\wedge^{\dim\mathfrak h}\mathfrak h$, where $\mathfrak h$
+    + is the Lie algebra of $\mathbb H$,
+  ... not invariant under $\mathbb G$ if
+    - the proper subgroup
+  ... under $\mathbb G$ if $\mathbb H$
+    - with the Lie algebra $\mathfrak h$
+  ... under the adjoint representation of $\mathbb
+    + G$ on the Lie algebra of $\mathbb
+  ... finite. This representation is in the
+    - list $\rho_1,\rho_2,\dots$ that is constructed
+    + list. All representations
+  ... the list. All representations in the
+    - same proof. All $\rho_i$
+    + list
+  ... in \cite[p.~12]{SG17}. So $\Gamma'\cap\mathbb H$ is
+    - a finite subgroup of a free group,
+    + finite,
+  ... $\Gamma'\cap\mathbb H$ is finite, and hence
+    - trivial. Since
+    + trivial, because $\Gamma'$ is free. In the proof of \cite[Proposition~7]{SGV12} the group $\mathbb H$ is the one of \cite[Proposition~16]{SGV12}, and it contains
+  ... it contains the set $\mathcal L_\delta(H^\sharp)$
+    + that is considered
+  ... $\mathcal L_\delta(H^\sharp)$ that is considered in
+    - \cite[Section~3.3]{SGV12}
+    + \cite[Section~3.3]{SGV12}. So if $\mathbb H^0$
+  ... \cite[Section~3.3]{SGV12}. So if $\mathbb H^0$ is
+    - contained in $\mathbb H$, it
+    + normal, this set
+  ... contains no element of $\Gamma'$ except
+    - possibly $1$,
+    + possibly~$1$,
+
+=== final version, line 320
+  ... with $\bigcap_jK_j=\{1\}$ \cite[Corollary~3]{Fe26}. This note is
+    - unrefereed and was developed with AI assistance.
+    + unrefereed.
+
+=== final version, line 723
+  ... the same argument is in \cite[Propositions~2.7
+    - and~5.2]{LM12}, where it
+    + and~5.2]{LM12}; there Proposition~2.7
+  ... the determinants above settle this point.
+    - A stronger version, uniform in the generating set, is \cite[Theorem~1.3]{BB25}, a preprint.
+  ... also pointed out in \cite[p.~3, Remark~(d)]{BB26}.
+    + A stronger version, uniform in the generating set, is \cite[Theorem~1.3]{BB25}, a preprint; with it Steps~1 and~2 could be replaced by a quotation.
+
+=== final version, line 830
+  ... product theorem; see also the note
+    + on the proof
+
+=== final version, line 851
+  ... \emph{Status of the sources.} We know
+    - \cite{AG25}
+    + \cite{AG25}, \cite{BB25}, \cite{BB26}
+  ... We know \cite{AG25}, \cite{BB25}, \cite{BB26} and
+    - \cite{BB26}
+    + \cite{Sa26}
+  ... not know of a publication. The
+    - preprint
+    + preprints \cite{BB25} and
+  ... publication. The preprints \cite{BB25} and \cite{BB26}
+    - has
+    + have
+  ... refereed, as far as we know.
+    - We know \cite{Sa26} only as a preprint.
+  ... not published. The note \cite{Fe26} is
+    - unrefereed and was, according to its text, developed with AI assistance.
+    + unrefereed.
+  ... \cite{Fe26} is unrefereed. We quote these
+    - five
+    + six
+  ... \cite{AE12}, \cite{BrG10}, \cite{SGV12}, \cite{SG17}, \cite{CM06}, \cite{BGGT15},
+    + \cite{BGT11},
+  ... \cite{Br15}, \cite{CLST22}, \cite{EJZ10}, \cite{KN06}, \cite{LM12}, \cite{LSG22},
+    - \cite{Lu12}
+    + \cite{Lu12}, \cite{PS16}
+  ... \cite{LSG22}, \cite{Lu12}, \cite{PS16} and \cite{Va12} were
+    - read
+    + used
+
+=== final version, line 853 (deleted before this line)
+  ... 
+    - % GATE 2 of 2: replace the bracket in the Provenance section by the results of the audits and of the blind reconstruction.
+
+=== final version, line 854-860
+  ... using Grok Bot using Grok Build.
+    - Four
+    + In December 2026 three
+  ... Build. In December 2026 three AI
+    - workers who
+    + agents that
+  ... no part in finding the proof
+    - examined it in December 2026.
+    + audited it. A fourth agent looked for a proof without seeing this one.
+  ... without seeing this one. The first
+    - one audited
+    + audit concerned
+  ... version of the proof of Theorem~\ref{thm:main}.
+    - This audit
+    + It found no gap in the argument itself, but it
+  ... Proposition~8]{SGV12} instead (see Remark~\ref{rem:oldroute}). The second
+    - one audited
+    + audit concerned
+  ... the introduction and the literature, and
+    + it
+  ... in the proof. The third one
+    - knew only the statement and two theorems on uniform expansion, \cite[Corollary~1.1]{BrG10} and \cite[Theorem~3.1]{BB26}. It found a proof of Theorem~\ref{thm:sl2} with the same idea, and a proof of Theorem~\ref{thm:main} that is conditional on the second of these theorems. The fourth one read
+    + concerned
+  ... The third one concerned the whole
+    - paper
+    + paper,
+  ... one concerned the whole paper, and
+    + it
+  ... are due to these audits. The
+    + fourth agent knew only the statements and two theorems on uniform expansion, \cite[Corollary~1.1]{BrG10} and \cite[Theorem~3.1]{BB26}. It found a complete proof of Theorem~\ref{thm:sl2} with the same idea, and a proof of Theorem~\ref{thm:main} that is conditional on the second of these theorems, which has not been refereed. So there is no blind reconstruction of the proof of Proposition~\ref{prop:most}, the main step for general~$n$. The
+
+=== final version, line 882
+  ... Funct. Anal. \textbf{21} (2011), no.~4, 774--819;
+    - arXiv:1005.1881.
+    + arXiv:1005.1881v1.
+
+=== final version, line 898
+  ... subgroups}, 4 October 2026, \url{https://doi.org/10.5281/zenodo.23137155}. Unrefereed
+    - note, developed with AI assistance.
+    + note.
+
+=== final version, line 916-917
+  ... 
+    + \bibitem[PS16]{PS16} L.~Pyber and E.~Szab\'o, \emph{Growth in finite simple groups of Lie type}, J. Amer. Math. Soc. \textbf{29} (2016), no.~1, 95--146; arXiv:1005.1858v2.
+
+=== final version, line 919 (deleted before this line)
+  ... 
+    - \bibitem[PS16]{PS16} L.~Pyber and E.~Szab\'o, \emph{Growth in finite simple groups of Lie type}, J. Amer. Math. Soc. \textbf{29} (2016), no.~1, 95--146.

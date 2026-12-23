@@ -36,7 +36,7 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} J. Bourgain, "On the local eigenvalue spacings for certain Anderson-Bernoulli Hamiltonians", arXiv:1308.4562 (in "Hamiltonian PDEs and applications", Fields Inst. Commun. 75 (2015)), 2013. Link:  \url{https://arxiv.org/abs/1308.4562} 
+\paragraph{Paper.} J. Bourgain, "On the local eigenvalue spacings for certain Anderson-Bernoulli Hamiltonians", arXiv:1308.4562 (in "Geometric Aspects of Functional Analysis", Israel Seminar (GAFA) 2011--2013, Lecture Notes in Math. 2116, Springer, 2014, 85--96, \url{https://doi.org/10.1007/978-3-319-09477-9_7}), 2013. Link:  \url{https://arxiv.org/abs/1308.4562} 
 \paragraph{Location.} Section 1 (Introduction), right after Proposition 2.
 \paragraph{Year.} 2013.
 \paragraph{How the text was read.} arXiv full text (TeX)
@@ -62,14 +62,18 @@ Poisson local eigenvalue statistics for the Anderson-Bernoulli model for all sma
 The catalog's one-line summary of the same question is: Poisson local eigenvalue statistics for the Anderson-Bernoulli model for all small coupling.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; revised on 22~December 2026: \textbf{PARTIALLY SOLVED (claimed)} (Poisson limit for every coupling \(\lambda\ne0\) in the scale unfolded by the integrated density of states; in the linear scale only where that function has a finite positive derivative).
 
-Pointer in the status table: Bourgain arXiv:1308.4562 (special lambda only).
+Pointer in the status table: Han arXiv:2610.21268; Bourgain arXiv:1308.4562 (special lambda only).
 
 \paragraph{Evidence}
-Bourgain arXiv:1308.4562 proves Poisson statistics for special algebraic small $\lambda{}$ (via the C$^{k}$ IDS of arXiv:1307.6867). The generic-$\lambda{}$ case needs Lipschitz IDS / Minami-type bounds (P183, P322), which are unavailable.
+Bourgain arXiv:1308.4562 proves Poisson statistics for special algebraic small $\lambda{}$ (via the C$^{k}$ IDS of arXiv:1307.6867).
+
+{\sloppy Y. Han, "Poisson statistics for one-dimensional Anderson--Bernoulli Schr\"odinger operators", arXiv:2610.21268v2 (3 Nov 2026), Theorem 1.1, treats every coupling \(\lambda\ne0\) and every energy \(E_0\) in the interior of the spectrum. Let \(\mathcal N\) be the integrated density of states (IDS). The eigenvalues of \(H_N\), unfolded as \(N[\mathcal N(E)-\mathcal N(E_0)]\), converge to a Poisson process of unit intensity; Bourgain's scaling \(N(E-E_0)\) gives the Poisson limit with intensity \(k(E_0)=\mathcal N'(E_0)\) wherever this derivative exists and is finite and positive (claimed; unrefereed; GPT-6 assisted with the mathematical discussions, the Lean formalization and the exposition, and the author takes responsibility; the main theorem is formalized in Lean, and we rebuilt the formalization on 21~December 2026). So neither a Lipschitz IDS nor a Minami-type bound (P183, P322) is needed for the unfolded statement.\par}
+\paragraph{What remains}
+the existence of a finite positive right derivative of the IDS at every \(E_0\in[-2+\delta_0,2-\delta_0]\), for all small \(\lambda\ne0\) (cf. P183). Given Han's unfolded limit, this is equivalent to Bourgain's statement in the linear scale (our remark).
 \paragraph{Most recent source confirming openness}
-none newer than the source (2013/2015).
+Han, arXiv:2610.21268v2 (3 Nov 2026), Section 1.3: "Our argument neither assumes nor proves that the density-of-states measure \(dN\) has a density."
 
 \section{Our progress}
 No progress yet.

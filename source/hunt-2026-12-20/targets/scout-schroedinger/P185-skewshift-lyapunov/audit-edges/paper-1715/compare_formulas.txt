@@ -1,0 +1,402 @@
+formulas in the text 732 in the paper 780 only in the text 125 only in the paper 142
+
+TEXT  line 50: \alpha=\tfrac pq+\varepsilon,\quad \varepsilon>0,\quad \eta=q^2\varepsilon\le\eta_0\le\tfrac1{16},\quad \lambda=\pi\mu\sqrt q\,\varepsilon,\quad 0\le\mu\le\mu_1,\quad E=-2-\pi\varepsilon k^2,\quad k_0\le k\le k_1 .
+PAPER line 161 (0.90): \label{eq:param} \begin{gathered} \alpha=\frac pq+\eps,\quad \eps>0,\quad \eta:=q^2\eps\le\eta_0\le\tfrac1{32},\quad\lambda=\pi\mu\sqrt q\,\eps,\quad0\le\mu\le\mu_1,\\ E=-2-\pi\eps k^2,\quad k_0\le k\le k_1 . \end{gathered}
+
+TEXT  line 53: \ell:=\frac1{q\varepsilon}=\frac q\eta\ge16q
+
+TEXT  line 53: \mu_1,k_0,k_1,\delta
+
+TEXT  line 53: \tau_0
+
+TEXT  line 53: p,q,\varepsilon,\mu,k,x,y
+
+TEXT  line 53: e(t)=e^{2\pi it}
+
+TEXT  line 53: (D\varphi)(n)=\varphi(n+1)-\varphi(n)
+
+TEXT  line 53: L=D^*D
+
+TEXT  line 55: (L+V+\pi\varepsilon k^2)\varphi=0
+PAPER line 171 (0.97): (L_0+V+\pi\eps k^2)\varphi=0
+
+TEXT  line 58: (L+V_\tau+\pi\varepsilon k^2)\varphi=0,\qquad\bigl(\varphi(n+1),\varphi(n)\bigr)^T=M_n\bigl(\varphi(1),\varphi(0)\bigr)^T .\tag{3.1}
+PAPER line 178 (0.84): \label{eq:sol} (L_0+V_\tau+\pi\eps k^2)\varphi=0,\qquad\binom{\varphi(n+1)}{\varphi(n)}=M_n\binom{\varphi(1)}{\varphi(0)} .
+
+TEXT  line 61: (x,y+\frac{i\tau}{2\pi})
+
+TEXT  line 61: \mathcal L(\tau)=\lim_n\frac1n\iint\log\|M_n(x,y;\tau)\|dxdy
+PAPER line 182 (0.82): \cL(\tau)=\lim_{n\to\infty}\frac1n\int_{\T^2}\log\|M_n(x,y;\tau)\|\,dx\,dy
+
+TEXT  line 65: |\beta_K|=q^{-1/2}
+PAPER line 200 (0.69): |\beta_j|^2
+
+TEXT  line 65: c_K=c_0-K\ell
+
+TEXT  line 66: e(\theta_n)=\gamma_K\sum_{j\in J}\beta_{K+j}e(\psi_j(n)),\qquad\psi_j(n)=\tfrac\varepsilon2(n-c_K)^2+\tfrac{nj}q .\tag{3.3}
+
+TEXT  line 69: \gamma_K=e(y-\frac\varepsilon2c_K^2)
+PAPER line 208 (0.89): \gamma_K=e(y-\frac\eps2c_K^2)
+
+TEXT  line 69: \Lambda_\tau(X)=\frac\lambda2\bigl(e^{-\tau}\gamma_KX+e^{\tau}\overline{\gamma_KX}\bigr)
+PAPER line 212 (0.99): \Lambda_\tau(X)=\frac\lambda2\bigl(e^{-\tau}\gamma_KX+e^\tau\overline{\gamma_KX}\bigr)
+
+TEXT  line 70: V_{K,\tau}(n)=\Lambda_\tau\bigl(\beta_Ke(\psi_0(n))\bigr)=\pi\varepsilon\,\mu\cos(s_n^2+\varphi_K+i\tau),\qquad s_n=s_{K,n}=\sqrt{\pi\varepsilon}(n-c_K),\tag{3.4}
+PAPER line 213 (0.76): V_{K,\tau}(n)&=\Lambda_\tau\bigl(\beta_Ke(\psi_0(n))\bigr)=\pi\eps\,\mu\cos(s_n^2+\vphi_K+i\tau),\qquad s_n=s_{K,n}=\sqrt{\pi\eps}\,(n-c_K),\label{eq:VK}\\ V'_{K,\tau}(n)&=\Lambda_\tau\Bigl(\sum_{j\in J\setminus\{0\}}\beta_{K+j}e(\psi_j(n))\Bigr),\label{eq:VKprime}
+
+TEXT  line 73: \varphi_K
+PAPER line 217 (0.64): \vphi_K-2\pi y
+
+TEXT  line 83: \mu\in[4,5]
+
+TEXT  line 83: |V_K|\le C\varepsilon
+PAPER line 451 (0.64): |D\chi|\le\frac CR\sqrt\eps
+
+TEXT  line 83: C=C(\mu_1)
+
+TEXT  line 83: \tau\ne0
+PAPER line 252 (0.64): \zeta_K(n)\ne0
+
+TEXT  line 83: \cos(2\pi\theta+i\tau)=\cosh\tau\cos(2\pi\theta)-i\sinh\tau\cos(2\pi(\theta-\frac14))
+
+TEXT  line 83: i\sinh\tau
+
+TEXT  line 83: y-\frac14
+
+TEXT  line 85: W_K=\{n:|n-c_K|\le\frac34\ell+q\}
+PAPER line 220 (0.86): W_K=\{n\in\Z:|n-c_K|\le\frac34\ell+q\}
+
+TEXT  line 85: a_j(n)=(e(\psi_j(n+1)-\psi_j(n))-1)^{-1}
+PAPER line 228 (0.73): e(\psi_j(n))=a_j(n)\bigl(e(\psi_j(n+1))-e(\psi_j(n))\bigr)
+
+TEXT  line 85: P=\sum_{j\in J\setminus\{0\}}\beta_{K+j}a_je(\psi_j)
+PAPER line 228 (0.76): P=\sum_j\beta_{K+j}a_je(\psi_j)
+
+TEXT  line 86: \sum_{j\in J\setminus\{0\}}\beta_{K+j}e(\psi_j(n))=(DP)(n)-Q(n),\quad|Q(n)|\le Cq^{3/2}\varepsilon\ (n,n+1\in W_K),\qquad\sum_{n\in\mathcal B}|P(n)|^2\le Cq^2
+PAPER line 229 (0.75): \label{eq:DP} \sum_j\beta_{K+j}e(\psi_j(n))=(DP)(n)-Q(n),\qquad|Q(n)|\le Cq^{3/2}\eps\qquad(n,n+1\in W_K),
+
+TEXT  line 89: \mathcal B\subset W_K
+
+TEXT  line 89: P=Q=0
+
+TEXT  line 91: \omega_0(n)=\psi_0(n+1)-\psi_0(n)=\varepsilon(n-c_K+\frac12)
+PAPER line 238 (0.78): \omega_0(n)=\eps(n-c_K+\frac12)
+
+TEXT  line 92: |a_0(n)|\le\frac C{S\sqrt\varepsilon},\qquad|a_0(n+1)-a_0(n)|\le\frac C{S^2} .
+PAPER line 239 (0.80): \label{eq:a0} |a_0(n)|\le\frac C{S\sqrt\eps},\qquad|a_0(n+1)-a_0(n)|\le2\pi\eps|a_0(n)a_0(n+1)|\le\frac C{S^2} ,
+
+TEXT  line 95: \frac12S\sqrt\varepsilon\le|\omega_0(n)|\le\frac78
+PAPER line 238 (0.76): \frac12S\sqrt\eps\le|\omega_0(n)|\le\frac3{4q}+\frac32\eps\le\frac78
+
+TEXT  line 102: V_\tau(n)=\mathcal P(n+1)-\mathcal P(n)+g(n),\qquad \mathcal P=\mathcal P_K=\Lambda_\tau\bigl(P+(1-\vartheta_S)\beta_Ka_0e(\psi_0)\bigr),\tag{3.7}
+PAPER line 292 (0.65): \cP_K=\Lambda_\tau\bigl(P+(1-\vartheta_S)\beta_Ka_0e(\psi_0)\bigr).
+
+TEXT  line 105: |g(n)|\le C\varepsilon\,\mathbf 1_{\{|s_n|\le2S\}}+C\varepsilon(\eta+S^{-2}),\qquad\sum_{n\in\mathcal B}|\mathcal P(n)|^2\le Cq\varepsilon\,(\eta+S^{-2})\tag{3.8}
+
+TEXT  line 108: \mathcal B\subset\{|n-c_K|\le\frac34\ell\}
+PAPER line 220 (0.68): W_K=\{n\in\Z:|n-c_K|\le\frac34\ell+q\}
+
+TEXT  line 108: g=\vartheta_SV_{K,\tau}+\Lambda_\tau(\dots)
+
+TEXT  line 108: \lambda^2\cdot q\cdot q^{-1}\cdot\frac1{S^2\varepsilon}\le\frac{Cq\varepsilon}{S^2}
+PAPER line 302 (0.93): \lambda^2\cdot q\cdot\frac1q\cdot\frac1{S^2\eps}\le\frac{Cq\eps}{S^2}
+
+TEXT  line 115: w(n)=\bigl(a\varphi(n+1),\,Z(n)\bigr)^T,\qquad Z(n)=D\varphi(n)-\mathcal P_K(n+1)\varphi(n+1).
+PAPER line 312 (0.86): w(n)=\binom{a\varphi(n+1)}{Z(n)},\qquad Z(n)=D\varphi(n)-\cP_K(n+1)\varphi(n+1).
+
+TEXT  line 118: p=\mathcal P_K(n+1)
+PAPER line 315 (0.75): p_n=\cP_K(n+1)
+
+TEXT  line 118: D\varphi(n)=D\varphi(n-1)+(G+p-\mathcal P_K(n))\varphi(n)=Z(n-1)+(G+p)\varphi(n)
+PAPER line 316 (0.94): D\varphi(n)=D\varphi(n-1)+(G+p_n-\cP_K(n))\varphi(n)=Z(n-1)+(G+p_n)\varphi(n) .
+
+TEXT  line 118: \varphi(n+1)=(1+G+p)\varphi(n)+Z(n-1)
+PAPER line 319 (0.97): \varphi(n+1)=(1+G+p_n)\varphi(n)+Z(n-1)
+
+TEXT  line 119: Z(n)=(1-p)D\varphi(n)-p\varphi(n)=(1-p)Z(n-1)+\bigl(G-pG-p^2\bigr)\varphi(n).
+PAPER line 320 (0.93): Z(n)=(1-p_n)D\varphi(n)-p_n\varphi(n)=(1-p_n)Z(n-1)+\bigl(G-p_nG-p_n^2\bigr)\varphi(n).
+
+TEXT  line 123: B_n=\begin{pmatrix}G+p&a\\ (G-pG-p^2)/a&-p\end{pmatrix}=a\begin{pmatrix}0&1\\1&0\end{pmatrix}+B_n',\qquad\|B_n'\|\le C\Bigl(\varepsilon+\frac{|g(n)|}{\sqrt\varepsilon}+|p|+\frac{|p|^2}{\sqrt\varepsilon}\Bigr);
+PAPER line 324 (0.95): B_n=\begin{pmatrix}G+p_n&a\\(G-p_nG-p_n^2)/a&-p_n\end{pmatrix}=a\begin{pmatrix}0&1\\1&0\end{pmatrix}+B_n',\qquad\|B_n'\|\le C\Bigl(\eps+\frac{|g(n)|}{\sqrt\eps}+|p_n|+\frac{|p_n|^2}{\sqrt\eps}\Bigr).
+
+TEXT  line 128: \eta\le\frac1{32}
+PAPER line 588 (0.64): \frac1{Q^2}
+
+TEXT  line 128: |\mathcal P_K(m+1)|+|\mathcal P_{K+1}(m+1)|\le C\sqrt\varepsilon
+PAPER line 329 (0.89): |\cP_K(m+1)|+|\cP_{K+1}(m+1)|\le C\sqrt\eps
+
+TEXT  line 128: m=m_K
+
+TEXT  line 128: |*|=|\mathcal P_{K+1}(m+1)-\mathcal P_K(m+1)|/a\le C
+PAPER line 329 (0.86): |*|=|\cP_{K+1}(m+1)-\cP_K(m+1)|/a\le C
+
+TEXT  line 130: \frac{2\ell}q+1\le\frac{3\ell}q
+
+TEXT  line 131: \sum|p|\le\frac{3\ell}q\,\sqrt q\,\bigl(Cq\varepsilon(\eta+S^{-2})\bigr)^{1/2}\le C\ell\sqrt\varepsilon\,(\sqrt\eta+S^{-1}),\qquad\sum\frac{|p|^2}{\sqrt\varepsilon}\le C\ell\sqrt\varepsilon\,(\eta+S^{-2}),
+PAPER line 332 (0.65): \sum|p_n|\le\frac{3\ell}q\,\sqrt q\,\bigl(Cq\eps(\eta+S^{-2})\bigr)^{1/2}\le C\ell\sqrt\eps\,(\sqrt\eta+S^{-1}),\qquad\sum\frac{|p_n|^2}{\sqrt\eps}\le C\ell\sqrt\eps\,(\eta+S^{-2}),\\ \sum\frac{|g(n)|}{\sqrt\eps}\le C\sqrt\eps\,\#\{n:|s_n|\le2S\}+C\ell\sqrt\eps(\eta+S^{-2})\le CS+C\ell\sqrt\eps(\eta+S^{-2}),\qquad\sum\eps\le C\ell\eps .
+
+TEXT  line 134: \sum\frac{|g|}{\sqrt\varepsilon}\le C\sqrt\varepsilon\,\#\{n:|s_n|\le2S\}+C\ell\sqrt\varepsilon(\eta+S^{-2})\le CS+C\ell\sqrt\varepsilon(\eta+S^{-2}),\qquad\sum\varepsilon\le C\ell\varepsilon .
+PAPER line 332 (0.66): \sum|p_n|\le\frac{3\ell}q\,\sqrt q\,\bigl(Cq\eps(\eta+S^{-2})\bigr)^{1/2}\le C\ell\sqrt\eps\,(\sqrt\eta+S^{-1}),\qquad\sum\frac{|p_n|^2}{\sqrt\eps}\le C\ell\sqrt\eps\,(\eta+S^{-2}),\\ \sum\frac{|g(n)|}{\sqrt\eps}\le C\sqrt\eps\,\#\{n:|s_n|\le2S\}+C\ell\sqrt\eps(\eta+S^{-2})\le CS+C\ell\sqrt\eps(\eta+S^{-2}),\qquad\sum\eps\le C\ell\eps .
+
+TEXT  line 137: a\cdot\#\text{steps}+C\ell\sqrt\varepsilon(\sqrt\eta+S^{-1})+CS
+
+TEXT  line 143: \sqrt\varepsilon\le S/24
+
+TEXT  line 143: \varepsilon\le\frac1{12}
+
+TEXT  line 155: K(z)=\Gamma v_{\mu,z}\Gamma=\frac\mu2(e^{iz}K_++e^{-iz}K_-)
+PAPER line 358 (0.76): \cK(z)=\Gamma v_{\mu,z}\Gamma=\frac\mu2\bigl(e^{iz}\cK_++e^{-iz}\cK_-\bigr),\qquad \cK_\pm=\Gamma e^{\pm is^2}\Gamma .
+
+TEXT  line 155: O(1/|s|)
+
+TEXT  line 182: f,f'
+
+TEXT  line 197: (L^\rho f)(n)=2f(n)-e^{-\rho}f(n+1)-e^\rho f(n-1),\qquad\text{formally } L^\rho=e^{\rho n}Le^{-\rho n},
+
+TEXT  line 200: B^\rho=L^\rho+V_\tau+\pi\varepsilon k^2,\qquad B^\rho_K=L^\rho+\zeta_KV_\tau+\pi\varepsilon k^2\qquad\text{on }\ell^2(\mathbb Z).
+PAPER line 418 (0.71): (L^\rho f)(n)=2f(n)-e^{-\rho}f(n+1)-e^\rho f(n-1),\qquad\text{formally }L^\rho=e^{\rho n}L_0e^{-\rho n},\\ B^\rho=L^\rho+V_\tau+\pi\eps k^2,\qquad B_K^\rho=L^\rho+\zeta_KV_\tau+\pi\eps k^2\qquad\text{on }\ell^2(\Z).
+
+TEXT  line 203: \tau\in\{\pm\tau_i\}
+PAPER line 422 (0.80): \tau\in\{\tau_i,-\tau_i\}
+
+TEXT  line 203: B^\rho_K
+
+TEXT  line 209: B^\rho_K
+
+TEXT  line 209: \|(B^\rho_K)^{-1}f\|\le\frac C\varepsilon\|f\|
+PAPER line 429 (0.96): \|(B_K^\rho)^{-1}f\|\le\frac C\eps\|f\|
+
+TEXT  line 209: \|D(B^\rho_K)^{-1}f\|\le\frac C{\sqrt\varepsilon}\|f\|
+PAPER line 429 (0.96): \|D(B_K^\rho)^{-1}f\|\le\frac C{\sqrt\eps}\|f\|
+
+TEXT  line 220: \Re\sum f(n\pm1)\overline{f(n)}=\|f\|^2-\frac12\|Df\|^2
+PAPER line 442 (0.98): \Re\sum_nf(n\pm1)\overline{f(n)}=\|f\|^2-\frac12\|Df\|^2
+
+TEXT  line 225: \Re\langle\vartheta^2f,L^\rho f\rangle=\Re\langle\vartheta f,L^\rho(\vartheta f)\rangle-\sum_n\Re\bigl(f(n+1)\overline{f(n)}\bigr)\,(D\vartheta)(n)\,\bigl(e^\rho\vartheta(n+1)-e^{-\rho}\vartheta(n)\bigr).\tag{6.4}
+PAPER line 447 (0.83): \label{eq:ims} \Re\langle\chi^2f,L^\rho f\rangle=\Re\langle\chi f,L^\rho(\chi f)\rangle-\sum_n\Re\bigl(f(n+1)\overline{f(n)}\bigr)\,(D\chi)(n)\,\bigl(e^\rho\chi(n+1)-e^{-\rho}\chi(n)\bigr).
+
+TEXT  line 229: \vartheta(n)=\min(1,\max(0,\frac{|s_{K,n}|}R-1))
+PAPER line 451 (0.90): \chi(n)=\min\bigl(1,\max(0,\frac{|s_{K,n}|}R-1)\bigr)
+
+TEXT  line 229: f_R=\vartheta f
+PAPER line 451 (0.61): f_R=\chi f
+
+TEXT  line 229: |D\vartheta|\le\frac CR\sqrt\varepsilon
+PAPER line 451 (0.87): |D\chi|\le\frac CR\sqrt\eps
+
+TEXT  line 229: |e^\rho\vartheta(n+1)-e^{-\rho}\vartheta(n)|\le C\sqrt\varepsilon
+PAPER line 451 (0.85): |e^\rho\chi(n+1)-e^{-\rho}\chi(n)|\le C\sqrt\eps
+
+TEXT  line 237: \varepsilon\|f_R\|^2\le\varepsilon\bigl(o(1)+\frac CR\bigr)
+PAPER line 459 (0.67): \|f_R\|^2\le o(1)+\frac CR
+
+TEXT  line 242: \varphi_K\to\varphi_*
+PAPER line 464 (0.89): \vphi_K\to\vphi_*
+
+TEXT  line 243: -u_0''+2r_*u_0'-r_*^2u_0+(v_{\mu_*,\varphi_*+i\tau}+k_*^2)u_0=0 .\tag{6.6}
+PAPER line 465 (0.98): \label{eq:limit} -u_0''+2r_*u_0'-r_*^2u_0+(v_{\mu_*,\vphi_*+i\tau}+k_*^2)u_0=0 .
+
+TEXT  line 247: L^\rho f(n)=(Lf)(n)+\rho\,\bigl(f(n+1)-f(n-1)\bigr)-\tfrac{\rho^2}2\bigl(f(n+1)+f(n-1)\bigr)+O(\varepsilon^{3/2})\bigl(|f(n+1)|+|f(n-1)|\bigr).
+PAPER line 469 (0.99): L^\rho f(n)=(L_0f)(n)+\rho\bigl(f(n+1)-f(n-1)\bigr)-\tfrac{\rho^2}2\bigl(f(n+1)+f(n-1)\bigr)+O(\eps^{3/2})\bigl(|f(n+1)|+|f(n-1)|\bigr).
+
+TEXT  line 250: \to2r_*\int\bar gu_0'\,ds
+
+TEXT  line 250: \to-r_*^2\int\bar gu_0\,ds
+
+TEXT  line 250: \frac{\rho}{\pi\varepsilon}(f(n+1)-f(n-1))=(\pi\varepsilon)^{1/4}\,r\,(u'(s_n^+)+u'(s_n^-))
+PAPER line 473 (0.99): \frac\rho{\pi\eps}\bigl(f(n+1)-f(n-1)\bigr)=(\pi\eps)^{1/4}\,r\,\bigl(u'(s_n^+)+u'(s_n^-)\bigr),
+
+TEXT  line 250: \int\bar gv_{\mu_*,\varphi_*+i\tau}u_0\,ds
+PAPER line 476 (0.97): \int\bar gv_{\mu_*,\vphi_*+i\tau}u_0\,ds
+
+TEXT  line 252: v=v_{\mu_*,\varphi_*+i\tau}
+PAPER line 478 (0.96): v=v_{\mu_*,\vphi_*+i\tau}
+
+TEXT  line 252: h_{\mu_*,\varphi_*+i\tau}+k_*^2
+PAPER line 478 (0.97): h_{\mu_*,\vphi_*+i\tau}+k_*^2
+
+TEXT  line 254: \omega(s)=O(1/s)
+PAPER line 480 (0.83): \omega(s)=O(\frac1s)
+
+TEXT  line 255: \xi_\pm'=\pm k_*\xi_\pm+\text{(error)},\qquad|\text{error}|\le\kappa(s)\,(|\xi_+|+|\xi_-|),\qquad\kappa(s)\to0 .
+PAPER line 481 (0.87): |\xi_\pm'\mp k_*\xi_\pm|\le\kappa(s)\,(|\xi_+|+|\xi_-|),\qquad\kappa(s)\to0\quad(s\to\infty).
+
+TEXT  line 258: \kappa(s)\le\kappa_*:=\min(\frac{\delta'}4,\frac{k_*}4)
+PAPER line 484 (0.77): \kappa(s)\le\kappa_*:=\frac14\min(\delta',k_*)
+
+TEXT  line 266: \eta_0>0
+
+TEXT  line 266: \eta\le\eta_0
+PAPER line 542 (0.73): 3\delta'\le\delta
+
+TEXT  line 268: R_K=(B^\rho_K)^{-1}
+PAPER line 498 (0.89): R_K=(B_K^\rho)^{-1}
+
+TEXT  line 268: \|G\|\le\frac C\varepsilon
+PAPER line 498 (0.86): \|\cG\|\le\frac C\eps
+
+TEXT  line 269: B^\rho G=1+T,\qquad T=\sum_KT_K,\quad T_K=[L^\rho,\chi_K]R_K\chi_K .
+PAPER line 499 (0.93): B^\rho\cG=1+T,\qquad T=\sum_KT_K,\qquad T_K=[L^\rho,\chi_K]R_K\chi_K .
+
+TEXT  line 280: (B^\rho)^{-1}=G(1+T)^{-1}
+PAPER line 511 (0.86): (B^\rho)^{-1}=\cG(1+T)^{-1}
+
+TEXT  line 284: \eta\le\eta_0
+PAPER line 542 (0.73): 3\delta'\le\delta
+
+TEXT  line 295: (\varphi(n+1),\varphi(n))^T=M_nM_m^{-1}(\varphi(m+1),\varphi(m))^T
+PAPER line 531 (0.79): \binom{\varphi(n+1)}{\varphi(n)}=M_nM_m^{-1}\binom{\varphi(m+1)}{\varphi(m)}
+
+TEXT  line 295: \le C'e^{-bn}
+
+TEXT  line 298: \mathcal L(0)\ge\frac{\mathcal L(\tau)-\tau\mathcal L(1)}{1-\tau}\ge\frac{(k-\delta')-\tau(k+\delta')}{1-\tau}\sqrt{\pi\varepsilon}=\Bigl(k-\frac{1+\tau}{1-\tau}\,\delta'\Bigr)\sqrt{\pi\varepsilon}\ge(k-3\delta')\sqrt{\pi\varepsilon}\ge(k-\delta)\sqrt{\pi\varepsilon}.\qquad\square
+
+TEXT  line 308: \int_{\mathbb R}\cos(s^2+\frac{3\pi}4)\,ds=\sqrt\pi\cos(\frac{3\pi}4+\frac\pi4)=-\sqrt\pi
+PAPER line 556 (0.99): \int_\R\cos(s^2+\frac{3\pi}4)\,ds=\sqrt\pi\cos(\frac{3\pi}4+\frac\pi4)=-\sqrt\pi
+
+TEXT  line 308: g(s)=G(s/M)
+PAPER line 556 (0.91): g(s)=G(s/N)
+
+TEXT  line 308: 0\ne G\in C_c^\infty(\mathbb R)
+PAPER line 478 (0.64): u_0\in H^1(\R)
+
+TEXT  line 308: M\to\infty
+PAPER line 556 (0.90): N\to\infty
+
+TEXT  line 308: \|g'\|^2=O(\frac1M)
+PAPER line 556 (0.95): \|g'\|^2=O(\frac1N)
+
+TEXT  line 310: \varphi_K-2\pi y
+PAPER line 217 (0.93): \vphi_K-2\pi y
+
+TEXT  line 310: \varphi_0=\frac{3\pi}4
+PAPER line 558 (0.95): \vphi_0=\frac{3\pi}4
+
+TEXT  line 310: \langle g_0,(L+V)g_0\rangle/(\pi\varepsilon\|g_0\|^2)
+PAPER line 558 (0.98): \langle g_0,(L_0+V)g_0\rangle/(\pi\eps\|g_0\|^2)
+
+TEXT  line 315: k_1>k_*
+PAPER line 564 (0.71): k^*>k_*
+
+TEXT  line 315: [-\pi\varepsilon k_1^2,\infty)
+PAPER line 564 (0.90): [-\pi\eps(k^*)^2,\infty)
+
+TEXT  line 316: \langle f,(L+V)f\rangle=\sum_K\langle\chi_Kf,(L+\zeta_KV)\chi_Kf\rangle-\sum_K\sum_n(D\chi_K)(n)^2\,\Re\bigl(f(n+1)\overline{f(n)}\bigr).
+PAPER line 565 (0.98): \langle f,(L_0+V)f\rangle=\sum_K\langle\chi_Kf,(L_0+\zeta_KV)\chi_Kf\rangle-\sum_K\sum_n(D\chi_K)(n)^2\,\Re\bigl(f(n+1)\overline{f(n)}\bigr).
+
+TEXT  line 321: 2+\omega\le|E|\le2+\pi\varepsilon k_1^2
+PAPER line 571 (0.92): 2+\omega\le|E|\le2+\pi\eps(k^*)^2
+
+TEXT  line 321: |E|>2+\pi\varepsilon k_1^2
+PAPER line 571 (0.88): |E|>2+\pi\eps(k^*)^2
+
+TEXT  line 326: \varepsilon_n=|\alpha-\frac{p_n}{q_n}|\in(\frac1{2q_nq_{n+1}},\frac1{q_nq_{n+1}})
+
+TEXT  line 326: q_n^2\varepsilon_n<\eta_0
+PAPER line 580 (0.84): q_n^2\eps_n<\eta_0
+
+TEXT  line 326: J_n=\{\pi\mu\sqrt{q_n}\varepsilon_n:1<\mu<2\}\subset\Lambda^+(\alpha)
+PAPER line 580 (0.95): J_n=\{\pi\mu\sqrt{q_n}\,\eps_n:1<\mu<2\}\subset\Lambda^+(\alpha)
+
+TEXT  line 330: \frac{\eta_0}{q^2}<\frac{4\eta_0}{Q^2}\le\frac1{4Q^2}
+PAPER line 588 (0.96): \frac{\eta_0}{q^2}<\frac{4\eta_0}{Q^2}<\frac1{4Q^2}
+
+TEXT  line 334: \mathcal M
+
+TEXT  line 334: j\ge2
+PAPER line 224 (0.80): q\ge2
+
+TEXT  line 334: -2-\pi\varepsilon k_j^2
+PAPER line 571 (0.73): |E|>2+\pi\eps(k^*)^2
+
+TEXT  line 334: k_2>k_3>\dots
+
+TEXT  line 334: \varepsilon,q
+
+TEXT  line 334: \mu\in\mathcal M
+
+TEXT  line 334: -2-\pi\varepsilon\kappa_N^2
+PAPER line 571 (0.67): |E|>2+\pi\eps(k^*)^2
+
+TEXT  line 334: \kappa_N>0
+
+TEXT  line 334: \mu_1=5
+
+TEXT  line 334: k_0=\kappa_N
+
+TEXT  line 334: \delta=\frac{\kappa_N}2
+
+TEXT  line 334: \mu\le5
+
+TEXT  line 334: E_N=-2-\pi\varepsilon\kappa_N^2
+PAPER line 571 (0.66): |E|>2+\pi\eps(k^*)^2
+
+===== only in the paper, no counterpart above
+PAPER line 160: \psi(n)\mapsto(-1)^n\psi(n)
+PAPER line 168: \label{eq:scales} q\sqrt\eps=\sqrt\eta\le\tfrac14,\qquad\eps\le\eta,\qquad\ell:=\frac1{q\eps}=\frac q\eta\ge32q .
+PAPER line 172: V(n)=\lambda\cos(2\pi\theta_n),\qquad\theta_n=y+nx+\tfrac{n(n-1)}2\alpha .
+PAPER line 196: b(n)=e\bigl(nx+\frac{n(n-1)}{2q}p\bigr)
+PAPER line 196: \xi=qx+\frac{q-1}2p
+PAPER line 196: b(n+q)=b(n)e(\xi)
+PAPER line 197: b(n)=\sum_{j=0}^{q-1}\beta_j\,e\Bigl(\frac{n(\xi+j)}q\Bigr),\qquad\beta_j=\frac1q\sum_{n=0}^{q-1}b(n)\,e\Bigl(-\frac{n(\xi+j)}q\Bigr),\qquad|\beta_j|=q^{-1/2}.
+PAPER line 200: q^{-2}
+PAPER line 200: e(\frac{nmp}q)
+PAPER line 200: q^{-2}\cdot q
+PAPER line 200: \beta_K=\beta_{K\bmod q}
+PAPER line 201: c_K=\frac12-\frac{\xi+K}{q\eps}\qquad(K\in\Z)
+PAPER line 205: \frac{n(\xi+K)}q+\frac{n(n-1)}2\eps=\frac\eps2(n-c_K)^2-\frac\eps2c_K^2 .
+PAPER line 208: \psi_j(n)=\frac\eps2(n-c_K)^2+\frac{nj}q
+PAPER line 217: \vphi_K\in\R
+PAPER line 217: \lambda|\beta_K|=\pi\eps\mu
+PAPER line 221: \omega_j(n)=\psi_j(n+1)-\psi_j(n)=\eps\bigl(n-c_K+\tfrac12\bigr)+\tfrac jq,\qquad a_j(n)=\bigl(e(\omega_j(n))-1\bigr)^{-1}.
+PAPER line 224: |\eps(n-c_K+\frac12)|\le\frac1q(\frac34+\frac54\eta)\le\frac7{8q}
+PAPER line 224: |\omega_j(n)|\ge\frac{|j|}{8q}
+PAPER line 224: 1-|\omega_j(n)|\ge\frac12-\frac7{8q}\ge\frac1{16}\ge\frac{|j|}{8q}
+PAPER line 224: |e(\omega)-1|\ge4\dist(\omega,\Z)
+PAPER line 225: \label{eq:aj} |a_j(n)|\le\frac{2q}{|j|},\qquad|a_j(n+1)-a_j(n)|\le2\pi\eps|a_j(n)a_j(n+1)|\le\frac{8\pi\eps q^2}{j^2}\qquad(n,n+1\in W_K).
+PAPER line 232: Q(n)=\sum_j\beta_{K+j}(a_j(n+1)-a_j(n))e(\psi_j(n+1))
+PAPER line 236: a_j(n_0)
+PAPER line 236: q^{-1/2}\sum_jq\cdot8\pi\eps q^2j^{-2}\le C\eta q^{1/2}
+PAPER line 236: C\eta^2q^2
+PAPER line 236: |\sum_j\beta_{K+j}a_j(n_0)e(\frac{nj}q)|
+PAPER line 236: \Z/q\Z
+PAPER line 236: \sum_j|a_j(n_0)|^2\le\sum_j4q^2j^{-2}\le Cq^2
+PAPER line 252: V'_{K,\tau}=0
+PAPER line 252: \lambda\sum_j\beta_{K+j}e(\psi_j)=\lambda(DP-Q)
+PAPER line 252: |f(n)|^2\le\frac2q\sum_\cB|f|^2+2q\sum_\cB|Df|^2
+PAPER line 252: \zeta_K(n-1)\ne0
+PAPER line 253: \label{eq:Pf} \sum_{n\in W_0}|P(n)|^2|f(n)|^2\le C\bigl(q\|f\|^2+q^3\|Df\|^2\bigr),
+PAPER line 256: f(\cdot-1)
+PAPER line 256: F=\zeta_Kfg
+PAPER line 256: \sum_nF\,DP=-\sum_nP(n)(F(n)-F(n-1))
+PAPER line 256: n\in W_0
+PAPER line 257: |F(n)-F(n-1)|\le Cq\eps|f(n)g(n)|+|f(n)||Dg(n-1)|+|g(n-1)||Df(n-1)| .
+PAPER line 261: \Bigl|\sum_nF\,DP\Bigr|&\le C\sqrt q\,\Bigl\{\bigl(\|f\|+q\|Df\|\bigr)\bigl(\|Dg\|+q\eps\|g\|\bigr)+\bigl(\|g\|+q\|Dg\|\bigr)\|Df\|\Bigr\},\\ \Bigl|\sum_nF\,Q\Bigr|&\le Cq^{3/2}\eps\|f\|\|g\| .
+PAPER line 266: q\eps\|f\|\|Dg\|=\sqrt\eta\cdot\sqrt\eps\|f\|\cdot\|Dg\|,\qquad q^2\eps\|Df\|\|Dg\|=\eta\|Df\|\|Dg\|,\\ q^2\eps^2\|f\|\|g\|=\eta\cdot\eps\|f\|\|g\|,\qquad q^3\eps^2\|Df\|\|g\|=\eta^{3/2}\|Df\|\cdot\sqrt\eps\|g\|,
+PAPER line 274: \{n:|s_{K,n}|\ge R\}
+PAPER line 281: F=\zeta_K|f|^2
+PAPER line 281: \lambda|\beta_K|=\pi\eps\mu
+PAPER line 282: C\eps\Bigl\{\frac1{R\sqrt\eps}\bigl(\|f\|\|Df\|+q\eps\|f\|^2\bigr)+\frac1{R^2}\|f\|^2\Bigr\}\le\frac CR\bigl(\|Df\|^2+\eps\|f\|^2\bigr).\qedhere
+PAPER line 296: \label{eq:prim} V_\tau(n)=\cP_K(n+1)-\cP_K(n)+g(n),\qquad|g(n)|\le C\eps\,\mathbf 1_{\{|s_n|\le2S\}}+C\eps(\eta+S^{-2}),
+PAPER line 299: \label{eq:primblock} \sum_{n\in\cB}|\cP_K(n)|^2\le Cq\eps(\eta+S^{-2})\qquad\text{for all blocks $\cB\subset\{|n-c_K|\le\tfrac34\ell\}$ of $q$ consecutive integers.}
+PAPER line 302: \Lambda_\tau(-Q)
+PAPER line 329: \bigl(\begin{smallmatrix}1&0\\ *&1\end{smallmatrix}\bigr)
+PAPER line 361: \cK_\pm
+PAPER line 365: -\int_s^\infty e^{\pm ir^2}dr=O(\frac1s)
+PAPER line 498: \cG=\sum_K\chi_KR_K\chi_K
+PAPER line 546: L(E,x)=\lim_n\frac1n\int_0^1\log\|M_n^E(x,y)\|\,dy
+PAPER line 546: L(E,x)
+PAPER line 558: \vphi_0-2\pi y
+PAPER line 558: L_0+V
+PAPER line 564: L_0+V
+PAPER line 564: \rho=0
+PAPER line 564: \sum_K\chi_K^2=1
+PAPER line 571: k_1=k^*
+PAPER line 576: H_{\alpha+1,\lambda,x,y}=H_{\alpha,\lambda,x,y}
+PAPER line 576: \alpha\in(0,1)
+PAPER line 576: \eps_n=|\alpha-\frac{p_n}{q_n}|
+PAPER line 577: \frac1{2q_nq_{n+1}}<\eps_n<\frac1{q_nq_{n+1}},\qquad a_{n+1}q_n\le q_{n+1}\le(a_{n+1}+1)q_n .
+PAPER line 583: \int_{\Lambda^+(\alpha)\cap(t,1)}\frac{d\lambda}\lambda\ge\log2\cdot\#\bigl\{n\in\cN:q_{n+1}\le t^{-2/3}\bigr\}\qquad(0<t<1).
+PAPER line 586: d\nu=\frac{dx}{(1+x)\log2}
+PAPER line 586: \nu(a_1\ge\frac1{\eta_0})>0
+PAPER line 586: \limsup_n\frac1n\log q_n\le\int\log(1+a_1)\,d\nu<\infty

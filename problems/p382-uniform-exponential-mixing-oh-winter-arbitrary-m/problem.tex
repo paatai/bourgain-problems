@@ -37,7 +37,7 @@
 \section{Statement}
 \subsection{Citation}
 \paragraph{Paper.} J. Bourgain, A. Kontorovich, M. Magee, "Thermodynamic expansion to arbitrary moduli", arXiv:1507.07993, 2015. Link:  \url{https://arxiv.org/abs/1507.07993} 
-\paragraph{Location.} \S{}1, after Theorem 2 (l.99--100)
+\paragraph{Location.} \S{}1, last sentence, after Theorem 1.2 (TeX lines 99--100)
 \paragraph{Year.} 2015.
 \paragraph{How the text was read.} arXiv full text (TeX)
 \paragraph{Catalog heading.} Jean Bourgain, Alex Kontorovich, Michael Magee, "Thermodynamic expansion to arbitrary moduli"; arXiv:1507.07993v1 (2015-07-29)
@@ -54,23 +54,59 @@ The quotation is the statement as recorded. Cross-references inside the quotatio
 \paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
 \paragraph{Question.}
 \begin{question}
-Uniform exponential mixing (Oh--Winter) for arbitrary moduli
+Let $\Gamma<\mathrm{SL}_2(\Z)$ be a non-elementary convex cocompact subgroup containing $-e$ and no other torsion,
+$\delta$ the critical exponent of $\Gamma$, $\Gamma(q)=\{\gamma\in\Gamma:\gamma\equiv e \bmod q\}$, $G=\mathrm{SL}_2(\R)$
+and $a_t=\mathrm{diag}(e^{t/2},e^{-t/2})$. Do there exist $\eta>0$, $C>0$ and $q_0>1$ such that for every integer
+$q\ge 1$ with $(q,q_0)=1$, not only square-free $q$, and all $\psi_1,\psi_2\in C^1_c(\Gamma(q)\backslash G)$,
+\[
+e^{(1-\delta)t}\langle a_t\psi_1,\psi_2\rangle_{\Gamma(q)\backslash G}
+=\frac{m^{\mathrm{BR}}_q(\psi_1)\,m^{\mathrm{BR}_*}_q(\psi_2)}{m^{\mathrm{BMS}}_q(\Gamma(q)\backslash G)}
++O\big(\|\psi_1\|_{C^1}\|\psi_2\|_{C^1}\,q^{C}e^{-\eta t}\big)\qquad(t\to+\infty),
+\]
+with the implied constant uniform over $\psi_1,\psi_2$ whose supports project into a fixed compact subset of
+$\Gamma\backslash G$? Oh--Winter (J. Amer. Math. Soc. 29 (2016), Theorem 1.1) prove this for square-free $q$.
+``Arbitrary moduli'' is meant as in Theorem 1.1 of the source: all integers $q$ coprime to a fixed $q_0$.
 \end{question}
 The catalog's one-line summary of the same question is: Uniform exponential mixing (Oh--Winter) for arbitrary moduli.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence corrected on 22~December 2026. The extension to arbitrary moduli is claimed, with the proof indicated but not written out; the verdict of 5~December 2026 missed this claim.
 
-Pointer in the status table: Sarkar arXiv:1903.00825.
+Pointer in the status table: Sarkar, Adv. Math. 409 (2022), arXiv:2006.07787 (remark after Theorem 1.3); Sarkar, arXiv:2606.18674, Theorem 1.1.
 
 \paragraph{Evidence}
 \begin{itemize}
-\item Source: "We expect analogous arguments will also prove the uniform exponential mixing result in [OhWinter2014, Theorem 1.1] for arbitrary moduli."
-\item Oh-Winter (JAMS 2016) and Sarkar arXiv:1903.00825 ("congruence covers ... avoiding finitely many prime ideals") cover square-free-type moduli. The counting (not mixing) analogue for arbitrary moduli is the Bourgain-Kontorovich-Magee appendix to Magee-Oh-Winter (Crelle 2019).
-\item No arbitrary-moduli mixing result was found.
+\item Oh--Winter, J. Amer. Math. Soc. 29 (2016) 1069--1115 (arXiv:1410.4401), Theorem 1.1 (Haar matrix
+coefficients) and Theorem 1.5 (BMS measure), for square-free $q$ coprime to $q_0$. Their final arXiv version (v3,
+21 Sep 2015) adds: ``After submission of this paper new arguments have been developed that allow Theorem 1.1 (and
+hence Theorems 1.3 and 1.4) to be proved without the assumption that $q$ be square free. The key point is to replace
+the $\ell^2$-flattening lemma with the expansion results of Bourgain and Varju [14] in the proofs of Propositions
+4.18 and 4.20. The new arguments are described in a recent preprint [11] for the setting of [24], and should require
+only minor modification to apply in our setting.'' Here [11] is the source of this problem.
+\item P. Sarkar, ``Generalization of Selberg's $3/16$ theorem for convex cocompact thin subgroups of
+$\mathrm{SO}(n,1)$'', Adv. Math. 409 (2022), Paper No. 108610 (arXiv:2006.07787; it supersedes arXiv:1903.00825,
+which is not intended for publication). Theorem 1.3 (BMS form) and Theorem 1.4 (Haar form) prove uniform exponential
+mixing of the frame flow for congruence covers, $n\ge 2$, for square-free ideals coprime to $\mathfrak q_0$. The
+remark after Theorem 1.3 says that with He--de Saxc\'e's super-approximation theorem in place of
+Golsefidy--Varj\'u's in the proof of Lemma 9.5, ``we can in fact remove the square-free hypothesis in Theorem 1.3
+for $n\neq 3$''; the remark after Lemma 9.8 cites Kelmer--Silberman, Prop.~4.2, for the dimension bound. Sarkar's
+Yale thesis (2022), Remark 3.2.2, says the same. Neither writes out a proof for $q$ that is not square-free.
+\item P. Sarkar, ``Generalization of Selberg's $3/16$ theorem for geometrically finite thin subgroups of
+$\mathrm{SO}(n,1)$'', arXiv:2606.18674v1 (17 Jun 2026, preprint), Theorem 1.1: the BMS form for all $q\in\N$
+coprime to $q_0$ (square-free only if $n=3$), for Zariski dense geometrically finite $\Gamma$. It is proved there
+for $\Gamma$ with cusps; for convex cocompact $\Gamma$ the paper refers to the 2022 paper and the thesis.
+\item H. Oh's ICM 2026 survey (arXiv:2510.10771v2, Theorem 7.7) states the result for square-free $q$. No erratum
+or dispute was found.
+\item The counting (not mixing) analogue for arbitrary moduli is the Bourgain-Kontorovich-Magee appendix to Magee-Oh-Winter (Crelle 2019).
 \end{itemize}
-\paragraph{Most recent source confirming openness}
-Sarkar 2019 (restricted moduli). Nothing later found.
+\paragraph{What remains}
+a written proof for convex cocompact $\Gamma$ and $q$ not square-free; the Haar form for such $q$; and functions on
+$\Gamma(q)\backslash\mathrm{SL}_2(\R)$ that are odd under $-e$ (Sarkar works on the adjoint group). For $n=2$ the
+inputs needed are Bourgain--Varj\'u, Invent. Math. 188 (2012), Theorem 1 (named in Oh--Winter's remark), and
+Kelmer--Silberman, Amer. J. Math. 135 (2013), Prop.~4.2 (named in Sarkar's remark after Lemma 9.8); a second reader
+found no other use of square-freeness in the 2022 proof.
+\paragraph{Most recent source}
+Sarkar, arXiv:2606.18674v1 (June 2026): Theorem 1.1 claims the extension and proves it only for $\Gamma$ with cusps.
 
 \section{Our progress}
 No progress yet.

@@ -1,0 +1,75 @@
+--- Section 2
+ok  M-1 = p/iota (>=)                                                          margin p=1: 0   p=inf: 0
+ok  M-1 = p/iota (<=)                                                          margin p=1: 0   p=inf: 0
+ok  largest index J+(J+1)J: degree <= r_+                                      margin p=1: 1.00000   p=inf: oo
+ok  kap <= mu/8 (divided by mu)                                                margin p=1: 0.124875   p=inf: 0.124875
+ok  4 a r_+ <= mu/8                                                            margin p=1: 0   p=inf: 0
+ok  Lemma 2: 2a <= mu/(16 r_+)                                                 margin p=1: 0   p=inf: 0
+ok  Lemma 2 (2.1): mu/(4r_+) > 2a (room for c)                                 margin p=1: 1.87500E-7   p=inf: 0
+ok  Lemma 2 (2.2): mu/(8r_+) > 2a                                              margin p=1: 6.24999E-8   p=inf: 0
+ok  Lemma 5: mu/(4r_+) > 4a                                                    margin p=1: 1.25000E-7   p=inf: 0
+ok  Lemma 6: 4a < mu/16                                                        margin p=1: 0.0624999   p=inf: 0.0625000
+ok  Lemma 6: 4a(p-1) < mu/16                                                   margin p=1: 0.0625000   p=inf: 0.0624999
+ok  action of Mat: beta = 4a <= mu/4                                           margin p=1: 0.250000   p=inf: 0.250000
+ok  Lemma 6, i>=2: ip-1 >= (p-1)+p at i=2                                      margin p=1: 0   p=inf: 0
+--- constants of Lemma 6
+ok  (1-theta_p)^{p+1} >= 0.99 for p<200 (min 0.9983340277777778 ), all p by Bernoulli: (p+1)theta_p <= 1/600
+ok  1/2-1/32-2/32 = 13/32 >= 1/4;  2*3^{p-1}+1 <= 3^p
+--- Section 3
+    e^{-4aL} = eps^x with x = 3/(1250*p)
+ok  w_n^2 >= eps^{3 iota}                                                      margin p=1: 0.000600000   p=inf: 0.00300000
+ok  delta^2 >= eps_0^{iota/p}                                                  margin p=1: 4.99750E-7   p=inf: 0
+ok  eta_s >= eps^{6 iota/p}                                                    margin p=1: 0.000200000   p=inf: 0
+ok  eta_s^p >= eps^{6 iota}                                                    margin p=1: 0.000200000   p=inf: 0.000200000
+ok  rho eta_s >= eps^{15 iota}                                                 margin p=1: 0.000200000   p=inf: 0.00600000
+ok  r_0 <= delta: (3/8)(2M-1) >= 1                                             margin p=1: 749.375   p=inf: oo
+ok  sqrt(5/2)*e = 4.29798095008885 < 5
+ok  sum 5 sig_nu = pi^2/24 = 0.411233516712057 < 1/2, so vs_nu > 1/2
+ok  Th_nu: sum_k e^{-sig|k|/2} = coth(sig/4) <= 5/sig for sig <= 1/20
+ok  e^{-kap L} = eps^{12/5} = eps_{nu+1}^2                                     margin p=1: 0   p=inf: 0
+--- Section 4
+ok  start: 4*(3/8) > 1                                                         margin p=1: 0.500000   p=inf: 0.500000
+ok  Qh entries: 1-2*(3/8)-3iota >= 1/4-3iota                                   margin p=1: 0   p=inf: 0
+ok  HS norm of Qh (slow N): 1/4-3iota > 1/4-4iota                              margin p=1: 0.00100000   p=inf: 0.00100000
+ok  dg/dy on half radius: 1-15iota                                             margin p=1: 0.000200000   p=inf: 0.00600000
+ok  dQh/dy: 1/4-3-15 > 1/4-19                                                  margin p=1: 0.00100000   p=inf: 0.00100000
+ok  (4.2) g: 1-15-9 > 1-25                                                     margin p=1: 0.00100000   p=inf: 0.00100000
+ok  (4.2) Qh: 1/4-4-9 > 1/4-14                                                 margin p=1: 0.00100000   p=inf: 0.00100000
+ok  rho_{nu+1} <= rho_nu/8 : (6/5)*9iota > 9iota                               margin p=1: 0.00180000   p=inf: 0.00180000
+ok  Step 2: rho K < al : 9iota > 8iota                                         margin p=1: 0.00100000   p=inf: 0.00100000
+ok  F0: 1-8 > 1-9                                                              margin p=1: 0.00100000   p=inf: 0.00100000
+ok  p_k l2: w_n^{-1} <= eps^{-2iota}                                           margin p=1: 0.000800000   p=inf: 0.00200000
+ok  F1: 1-2-8 (slow) >= 1-10                                                   margin p=1: 0   p=inf: 0
+ok  added term in P2: 1+3/4-8iota > 1                                          margin p=1: 0.742000   p=inf: 0.742000
+ok  F2: 1-3-8 >= 1-11                                                          margin p=1: 0   p=inf: 0
+ok  (4.8): 1-11 > 1-12                                                         margin p=1: 0.00100000   p=inf: 0.00100000
+ok  dF/dth: 1-12 > 1-13                                                        margin p=1: 0.00100000   p=inf: 0.00100000
+ok  dF/dy: 1-12-15 >= 1-27                                                     margin p=1: 0   p=inf: 0
+ok  flow stays, y: 1-13 > 15                                                   margin p=1: 0.972000   p=inf: 0.972000
+ok  flow stays, z: 1-12iota > 3/4+3iota                                        margin p=1: 0.235000   p=inf: 0.235000
+ok  I_n change: 1-13 > 1-14                                                    margin p=1: 0.00100000   p=inf: 0.00100000
+ok  |Phi-id|_*: y part 1-13-6 > 3/5                                            margin p=1: 0.381000   p=inf: 0.381000
+ok  |Phi-id|_*: z part 5/8-15iota > 3/5                                        margin p=1: 0.0100000   p=inf: 0.0100000
+ok  (4.10): 3/5-3/8 > 1/5                                                      margin p=1: 0.0250000   p=inf: 0.0250000
+ok  P^{>=3}: 1+3*(3/8)*(1/5) > 6/5                                             margin p=1: 0.0250000   p=inf: 0.0250000
+ok  cut-off in k: 2 > 6/5                                                      margin p=1: 0.800000   p=inf: 0.800000
+ok  Er: 1-13+3/4 > 3/2                                                         margin p=1: 0.237000   p=inf: 0.237000
+ok  {G,F} (y,th): 2-1-12-15 > 5/4-17                                           margin p=1: 0.739000   p=inf: 0.739000
+ok  {G,F} (z,zt): 2-3/4-3-1-12 > 5/4-17                                        margin p=1: 0.00100000   p=inf: 0.00100000
+ok  P^+ : 5/4-17iota > 6/5                                                     margin p=1: 0.0330000   p=inf: 0.0330000
+ok  Step 6(a): 2 > 1                                                           margin p=1: 1.00000   p=inf: 1.00000
+ok  Step 6(b): (5/12)(1-14iota)+3/4 > 1.1                                      margin p=1: 0.0608333   p=inf: 0.0608333
+ok     mu/4 >= kap                                                             margin p=1: 0.249875   p=inf: 0.249875
+ok     (5/24)(12/5) = 1/2                                                      margin p=1: 0   p=inf: 0
+ok  Step 6(c): 4*(3/8) > 1                                                     margin p=1: 0.500000   p=inf: 0.500000
+--- Section 5
+ok  non-diagonal part: 1/4-14 > 1/4-15 and 1-25 > 1/4-15                       margin p=1: 0.00100000   p=inf: 0.00100000
+ok  dominated by the twist: 1/4-15iota > 6iota                                 margin p=1: 0.229200   p=inf: 0.229200
+ok  al/eta^p : 8iota-6iota > iota                                              margin p=1: 0.00120000   p=inf: 0.00120000
+ok  sum: (2M-1) iota >= 2p                                                     margin p=1: 0.00100000   p=inf: 0.00100000
+--- Section 6
+ok  frequency change 1-15 > 1-16                                               margin p=1: 0.00100000   p=inf: 0.00100000
+ok  small divisor of om: 8iota < 1-16iota                                      margin p=1: 0.976000   p=inf: 0.976000
+ok  X_P: z part 5/8-3iota > 3/5                                                margin p=1: 0.0220000   p=inf: 0.0220000
+ok  eps_0^{3/5} <= delta^{2p+1}                                                margin p=1: 1197.60   p=inf: oo
+number of failed checks: 0

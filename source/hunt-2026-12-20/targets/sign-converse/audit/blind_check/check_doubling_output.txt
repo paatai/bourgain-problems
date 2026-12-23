@@ -1,0 +1,35 @@
+D=2: |F|=3, common denominator of the witnesses q=8
+   F = [(1, 1), (1, -1), (1, 0)]
+   pattern +++  x = ('5/8', '-1/8')
+   pattern ++-  x = ('13/8', '7/8')
+   pattern -++  x = ('1/8', '-5/8')
+   pattern -+-  x = ('9/8', '3/8')
+   pattern +-+  x = ('1/8', '3/8')
+   pattern +--  x = ('9/8', '11/8')
+   pattern --+  x = ('5/8', '7/8')
+   pattern ---  x = ('-3/8', '-1/8')
+   witnesses checked: 8; distinct patterns: 8 of 8
+   subset sums: 8, distinct: 8;  zero-sum maps c: 1 among 27 maps
+   time 0.0s
+D=4: |F|=8, common denominator of the witnesses q=48
+   F = [(1, 1, 1, 1), (1, -1, 1, -1), (1, 0, 1, 0), (1, 1, -1, -1), (1, -1, -1, 1), (1, 0, -1, 0), (1, 0, 0, 0), (0, 1, 0, 0)]
+   witnesses checked: 256; distinct patterns: 256 of 256
+   subset sums: 256, distinct: 256;  zero-sum maps c: 1 among 6561 maps
+   time 0.0s
+D=8: |F|=20, common denominator of the witnesses q=480
+   sample pattern ++++++++++++++++++++  x = (1/480)* (311, 431, 471, 471, -1, -1, 479, -1)
+   sample pattern -+++++++++++++++++++  x = (1/480)* (251, 371, 411, 411, -61, -61, 419, -61)
+   sample pattern ++++++-++-+++----+++  x = (1/480)* (851, 1091, 291, 411, -61, 299, 179, 59)
+   sample pattern --------------------  x = (1/480)* (-169, -49, -9, -9, -1, -1, -1, -1)
+   witnesses checked: 1048576; distinct patterns: 1048576 of 1048576
+   subset sums: 1048576, distinct: 1048576;  zero-sum maps c: 1 among 3486784401 maps
+   time 25.3s
+side checks
+   {e1,e2,e1+e2,e1-e2} in Z^2: patterns 16 of 16; zero-sum maps 5 (1 would mean quasi-independent)
+   {e1,e2,e1+e2} in Z^2: patterns 8 of 8; zero-sum maps 3
+   negative control {1,-1} in Z^1: patterns 2 of 4
+ALL CHECKS PASSED
+
+real	0m25.407s
+user	0m15.791s
+sys	0m0.088s

@@ -1,0 +1,1070 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={On the cotype of the dual of the bidisc algebra},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fk}{\mathfrak{k}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\vrho}{\varrho}
+\DeclareMathOperator{\spn}{span}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title{On the cotype of the dual of the bidisc algebra}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46E15; Secondary 46B07, 32A38, 42B30}
+\keywords{bidisc algebra, cotype, projective tensor product, Riesz projection, outer functions}
+
+\begin{abstract}
+In 1984 and 1985 Bourgain asked whether the dual $A(\D^2)^*$ of the bidisc algebra has cotype $2$, and whether it has finite cotype. We prove the cotype $2$ inequality for restricted families of functionals. For all finite sequences $a_j$, $b_j$ in $A(\D)^*$, $(\sum\|a_j\|^2\|b_j\|^2)^{1/2}\le C\,\E\|\sum\eps_j\,a_j\otimes b_j\|$ in $A(\D^2)^*$, where $\E$ is the mean over all signs $\eps_j=\pm1$ and $C$ is an absolute constant; for functionals of tensor rank at most $k$ the cotype $2$ inequality holds with the constant $C(1+\log k)$. This is partial progress only: the same inequality with a constant that does not depend on $k$ is equivalent to cotype $2$ of $A(\D^2)^*$, and both questions (cotype $2$ and finite cotype) stay open. With the maximum over all signs in place of the mean, the first inequality was known for multiples of characters (Kislyakov, 1981) and for the tensors $e^{-imx}\otimes b_m$ with arbitrary $b_m\in L^1(\T)$ (Bourgain, 1984 and 1985). With an additional factor $C_\kappa n^\kappa$, where $n$ is the number of tensors and $\kappa>0$ is arbitrary, it follows from an inequality of Bourgain (1985). The proof follows the scheme of Kislyakov's proof (1987) of an extension theorem of Bourgain for one fixed reflexive subspace. The step that we have not found in the literature is an inequality for random signs and changing subspaces (Proposition~\ref{prop:onevar}). We prove similar results for functionals that are dominated by product densities, and for $1<p<\infty$ we prove the analogous inequality for the twofold Riesz projection in $L^p(\T^2)$ without any restriction. For functionals $f_j$ that are represented by functions which vanish outside the strip $|x-y|<\delta$, or outside $|x+y|<\delta$, and are bounded by $K\|f_j\|/\delta$, the cotype $2$ inequality holds with the constant $C(1+\log K)$, which does not depend on $\delta$. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The questions}\label{subsec:questions}
+A Banach space $X$ has \emph{cotype} $q$, $2\le q<\infty$, if there is $c>0$ such that
+\[
+\E\Bigl\|\sum_j\eps_jx_j\Bigr\|\ge c\Bigl(\sum_j\|x_j\|^q\Bigr)^{1/q}
+\]
+for all finite sequences $x_1,\dots,x_n$ in $X$. Here $\E$ is the expectation over independent symmetric signs $\eps_1,\dots,\eps_n$. Let $A(\D)$ be the disc algebra and $A(\D^2)$ the bidisc algebra, that is, the space of all continuous functions on $\overline\D\times\overline\D$ that are analytic in $\D\times\D$, with the supremum norm. Bourgain \cite{Bo84a} proved that $A(\D)^*$ has cotype $2$. In \cite[p.~285]{Bo85} he writes:
+\begin{quote}\small
+This problem is open for $A(D^2)^*$. In fact, it seems even unknown whether or not $A(D^2)^*$ has a finite cotype, which means equivalently that the space $c_0$ is not finitely representable in $A(D^2)^*$.
+\end{quote}
+The same two questions, cotype $2$ and finite cotype of $A(\D^2)^*$, are Problem~1 in \cite[Section~6]{Bo84b}; for cotype $2$ see also \cite[p.~177]{DG85}. The question on cotype $2$ is the case $X=A(\D)$ of a problem of Pisier \cite[Problem~8.5]{Pi92}: for which Banach spaces $X$ does the dual of the $X$-valued disc algebra have cotype $2$? We did not find an answer to either question in the literature, and we do not answer them. We prove the cotype $2$ inequality for functionals of finite tensor rank, with a constant that depends on the rank only logarithmically, and for some related classes.
+
+\subsection{Notation}\label{subsec:notation}
+Let $\T=\R/2\pi\Z$ with normalized Lebesgue measure. If no other measure is written, integrals over $\T$ and $\T^2$ are taken with respect to this measure. We identify the elements of $A(\D)$ and $A(\D^2)$ with their boundary values. So $A(\D^2)$ is the closure in $C(\T^2)$ of the span of the functions $e^{i(mx+ny)}$ with $m,n\ge0$. All pairings are bilinear, $\langle f,g\rangle=\int fg$. For $1\le p\le\infty$ let
+\[
+H^p=\{f\in L^p(\T):\hat f(m)=0\text{ for all }m<0\},\qquad H^p_0=\{f\in L^p(\T):\hat f(m)=0\text{ for all }m\le0\}.
+\]
+We write $R_-$ for the projection onto the frequencies $\le0$. The operators $R_-^x$ and $R_-^y$ act in the variables $x$ and $y$, and $\cK=R_-^xR_-^y$. By $C$ and $c$ we denote positive absolute constants, which may change from line to line; $C_r$ depends only on $r$, and so on.
+
+For $f\in L^1(\T)$ put $\|f\|_E=\sup\{|\int fg|:g\in A(\D),\ \|g\|_\infty\le1\}$. This is the norm of $f$ in the space $E=L^1(\T)/H^1_0$, which is a subspace of $A(\D)^*$, and $E^*=H^\infty$. For $f\in L^1(\T^2)$ let $\|f\|_*$ be the norm of the functional $g\mapsto\iint fg$ on $A(\D^2)$, and let
+\[
+\cZ=\{h\in L^1(\T^2):\hat h(-m,-n)=0\text{ for all }m,n\ge0\}
+\]
+be the set of all $h$ that vanish as functionals on $A(\D^2)$. We say that $f\in L^1(\T^2)$ \emph{represents} the functional $g\mapsto\iint fg$.
+
+For $a,b\in A(\D)^*$ the \emph{elementary tensor} $a\otimes b\in A(\D^2)^*$ is the functional with $(a\otimes b)(g\otimes h)=a(g)b(h)$. If the measures $\mu$ and $\nu$ on $\T$ represent $a$ and $b$, then $\mu\otimes\nu$ represents $a\otimes b$, and $\|a\otimes b\|=\|a\|\,\|b\|$. A functional on $A(\D^2)$ has \emph{rank at most} $k$ if it is a sum of $k$ elementary tensors. For a linear subspace $W\subset A(\D)^*$ let $A(\D)^*\otimes W\subset A(\D^2)^*$ be the set of all finite sums of tensors $a\otimes b$ with $a\in A(\D)^*$ and $b\in W$.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{definition}\label{def:summing}
+Let $1<s<\infty$ and $K\ge1$. A linear subspace $W\subset A(\D)^*$ is \emph{$(s,K)$-summing} if there is a probability measure $\nu$ on $\T$ such that
+\begin{equation}\label{eq:summing}
+|b(g)|\le K\|b\|\Bigl(\int|g|^s\,d\nu\Bigr)^{1/s}\qquad\text{for all }b\in W,\ g\in A(\D).
+\end{equation}
+\end{definition}
+
+By Pietsch's theorem this means that the restriction operator $A(\D)\to W^*$ is $s$-summing with constant at most $K$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ with the following property. Let $1<s<\infty$ and $K\ge1$, let $W_1,\dots,W_n\subset A(\D)^*$ be $(s,K)$-summing subspaces, and let $f_j\in A(\D)^*\otimes W_j$ for $1\le j\le n$. Then
+\[
+\Bigl(\sum_{j=1}^n\|f_j\|^2\Bigr)^{1/2}\le Cs(1+\log K)\,\E\Bigl\|\sum_{j=1}^n\eps_jf_j\Bigr\|_{A(\D^2)^*}.
+\]
+\end{theorem}
+
+The spaces $W_j$ may have infinite dimension and may depend on $j$.
+
+\begin{corollary}\label{cor:elementary}
+For all finite sequences $a_j,b_j\in A(\D)^*$
+\[
+\Bigl(\sum_j\|a_j\|^2\|b_j\|^2\Bigr)^{1/2}\le C\,\E\Bigl\|\sum_j\eps_j\,a_j\otimes b_j\Bigr\|_{A(\D^2)^*}
+\]
+with an absolute constant $C$.
+\end{corollary}
+
+With the maximum over all signs in place of the mean, this was known for special families of elementary tensors. With an additional factor $C_\kappa n^\kappa$ for $n$ tensors, $\kappa>0$, it follows from an inequality of Bourgain \cite[Proposition~9]{Bo85}. See Section~\ref{subsec:known}.
+
+\begin{corollary}\label{cor:rank}
+If $f_1,\dots,f_n\in A(\D^2)^*$ have rank at most $k$, then
+\[
+\Bigl(\sum_{j=1}^n\|f_j\|^2\Bigr)^{1/2}\le C(1+\log k)\,\E\Bigl\|\sum_{j=1}^n\eps_jf_j\Bigr\|_{A(\D^2)^*}.
+\]
+\end{corollary}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:elementary} and~\ref{cor:rank}]
+Let $W\subset A(\D)^*$ have dimension $k$. Take an Auerbach basis $e_1,\dots,e_k$ of $W$ with biorthogonal functionals $e_i^*\in W^*$, so that $\|e_i\|=\|e_i^*\|=1$, and let the measure $\nu_i$ with $\|\nu_i\|=1$ represent $e_i$. Put $\nu=k^{-1}\sum_i|\nu_i|$. For $b\in W$ and $g\in A(\D)$ we get
+\[
+|b(g)|\le\sum_i|e_i^*(b)|\,|e_i(g)|\le\|b\|\sum_i\int|g|\,d|\nu_i|=k\|b\|\int|g|\,d\nu\le k\|b\|\Bigl(\int|g|^2\,d\nu\Bigr)^{1/2} .
+\]
+So $W$ is $(2,k)$-summing. A functional of rank at most $k$ belongs to $A(\D)^*\otimes W$ for some $W$ with $\dim W\le k$. Hence Theorem~\ref{thm:main} with $s=2$ and $K=k$ gives Corollary~\ref{cor:rank}, and the case $k=1$ is Corollary~\ref{cor:elementary}.
+\end{proof}
+
+\begin{corollary}\label{cor:copies}
+Let $\|f_j\|\ge1$ for $1\le j\le n$ and $\E\|\sum_j\eps_jf_j\|\le C_0$. Then more than $n/2$ of the functionals $f_j$ have rank larger than $\exp(c\sqrt n/C_0-1)$.
+\end{corollary}
+
+\begin{proof}
+Let $k\ge1$ be an integer, let $J$ be the set of all $j$ such that $f_j$ has rank at most $k$, and suppose that $|J|\ge n/2$. Then $(n/2)^{1/2}\le C(1+\log k)\,\E\|\sum_{j\in J}\eps_jf_j\|\le C(1+\log k)\,C_0$ by Corollary~\ref{cor:rank}. So $1+\log k\ge 2c\sqrt n/C_0$ with an absolute constant $c>0$. Hence $|J|<n/2$ if $k\le\exp(c\sqrt n/C_0-1)$. If there is no such integer $k\ge1$, then the claim holds because $f_j\ne0$ for all $j$.
+\end{proof}
+
+The next class contains all functionals of finite rank and all functionals with a bounded representing function.
+
+\begin{definition}\label{def:dominated}
+Let $1<r<\infty$ and $K\ge1$. A functional $f\in A(\D^2)^*$ is \emph{$(r,K)$-dominated} if there are a probability measure $\nu$ on $\T$, a finite positive measure $m$ on $\T$ and a Borel function $\psi$ on $\T^2$ with
+\[
+f(g)=\iint g(x,y)\psi(x,y)\,d\nu(y)\,dm(x)\quad(g\in A(\D^2)),\qquad\int\Bigl(\int|\psi(x,y)|^r\,d\nu(y)\Bigr)^{1/r}dm(x)\le K\|f\| ,
+\]
+or if this holds with the roles of $x$ and $y$ interchanged.
+\end{definition}
+
+There are two basic examples.
+\begin{itemize}
+\item[(i)] Let $f$ be represented by $F$ with $|F(x,y)|\le K\|f\|\,u(x)V(y)$, where $u$ and $V$ are probability densities on $\T$. Then $f$ is $(r,K)$-dominated for every $r$. Take $dm=u\,dx$, $d\nu=V\,dy$ and $\psi=F/(u\otimes V)$, with $\psi=0$ where $uV=0$.
+\item[(ii)] A functional $f$ of rank at most $k$ is $(r,k^2)$-dominated for every $r$. To see this, let $f\in A(\D)^*\otimes W$ with $d=\dim W\le k$, and let $e_i$, $e_i^*$, $\nu_i$ be as in the proof of Corollary~\ref{cor:rank}, with $d$ in place of $k$. Then $f=\sum_{i\le d}a_i\otimes e_i$, where $a_i(g)=e_i^*(f(g\otimes\cdot\,))$ and so $\|a_i\|\le\|f\|$. Let $\mu_i$ represent $a_i$ with $\|\mu_i\|\le\|f\|$, and let $m=\sum_i|\mu_i|$, $\nu=d^{-1}\sum_i|\nu_i|$ and $\psi(x,y)=\sum_i\frac{d\mu_i}{dm}(x)\frac{d\nu_i}{d\nu}(y)$. Since $|\frac{d\nu_i}{d\nu}|\le d$, we have $\int\|\psi(x,\cdot)\|_{L^r(\nu)}\,dm(x)\le d\sum_i\|\mu_i\|\le d^2\|f\|$.
+\end{itemize}
+
+\begin{theorem}\label{thm:dominated}
+Let $1<r<\infty$. There is a constant $C_r$ such that, if $f_1,\dots,f_n\in A(\D^2)^*$ are $(r,K)$-dominated with $K\ge1$, then
+\[
+\Bigl(\sum_{j=1}^n\|f_j\|^2\Bigr)^{1/2}\le C_r(1+\log K)\,\E\Bigl\|\sum_{j=1}^n\eps_jf_j\Bigr\|_{A(\D^2)^*}.
+\]
+\end{theorem}
+
+By example (ii), Corollary~\ref{cor:rank} follows also from Theorem~\ref{thm:dominated}. In fact Theorem~\ref{thm:main} follows from Theorem~\ref{thm:dominated}, except for the explicit dependence of the constant on $s$; see Section~\ref{subsec:single}.
+
+\begin{corollary}\label{cor:majorant}
+Let $C_0,K\ge1$. For each $\eps\in\{-1,1\}^n$ let $F(\eps)\in L^1(\T^2)$ represent $\sum_j\eps_jf_j$. Suppose that $\|f_j\|\ge1$ for all $j$, that $\E\|F(\eps)\|_1\le C_0$, and that $\E|F(\eps;x,y)|\le C_0K\,u(x)V(y)$ with probability densities $u$ and $V$. Then $n\le CC_0^2\bigl(1+\log(C_0K)\bigr)^2$.
+\end{corollary}
+
+\begin{proof}
+The function $F_j=\E\,\eps_jF(\eps)$ represents $f_j$, and $|F_j|\le C_0K\,u\otimes V$. So $f_j$ is $(2,C_0K)$-dominated by example (i), and Theorem~\ref{thm:dominated} gives $\sqrt n\le C(1+\log(C_0K))\,C_0$.
+\end{proof}
+
+The next theorem is an analogue in $L^p$. For $p=1$ the corresponding statement would be the following: if $H(\eps)-\sum_j\eps_jf_j\in\cZ$ for all $\eps$, then there are $\psi_j\in f_j+\cZ$ with $\|(\sum_j|\psi_j|^2)^{1/2}\|_1\le C\,\|\,\E|H(\eps)|\,\|_1$. This would imply that $A(\D^2)^*$ has cotype $2$, and it is open.
+
+\begin{theorem}\label{thm:Lp}
+Let $1<p<\infty$. Let $H(\eps)\in L^p(\T^2)$, $\eps\in\{-1,1\}^n$, and suppose that $\cK H(\eps)=\sum_j\eps_jF_j$ for all $\eps$. Then
+\[
+\Bigl\|\Bigl(\sum_j|F_j|^2\Bigr)^{1/2}\Bigr\|_{L^p(\T^2)}\le C_p\,\bigl\|\,\E|H(\eps)|\,\bigr\|_{L^p(\T^2)} .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:outer}
+Let $f_j$ be trigonometric polynomials on $\T^2$ and let $F(\eps)-\sum_j\eps_jf_j\in\cZ$ for all $\eps\in\{-1,1\}^n$. Suppose that $\E|F(\eps)|\le|\Phi|^2$ a.e.\ on $\T^2$, where $\Phi$ and $1/\Phi$ belong to $H^\infty(\D^2)$. Then there are $\psi_j\in f_j+\cZ$ with
+\[
+\Bigl(\sum_j\|f_j\|_*^2\Bigr)^{1/2}\le\iint\Bigl(\sum_j|\psi_j|^2\Bigr)^{1/2}\le C\iint|\Phi|^2 .
+\]
+\end{corollary}
+
+\subsection{What remains open}\label{subsec:open}
+Both questions of Bourgain. Theorems~\ref{thm:main} and~\ref{thm:dominated} say nothing about general families, because $k$ and $K$ tend to infinity if general functionals are approximated by functionals of finite rank or by polynomials. More precisely, the following three statements are equivalent: $A(\D^2)^*$ has cotype $2$; Corollary~\ref{cor:rank} holds with a constant that does not depend on $k$; for some $r$, Theorem~\ref{thm:dominated} holds with a constant that does not depend on $K$. Indeed, by Section~\ref{subsec:reduction} it is enough to prove the cotype $2$ inequality for functionals that are represented by trigonometric polynomials, and these have finite rank and are $(r,K)$-dominated for some finite $K$. We do not know whether the logarithm is needed. In Section~\ref{sec:strips} we show that in our estimates only those scales of $x$ contribute to it on which the density of $y$ for given $x$ changes with $x$, and that for functionals carried by a strip of width $\delta$ around the diagonal, or around the graph of an inner function or of its complex conjugate, the constant does not depend on $\delta$ (Corollary~\ref{cor:strips}).
+
+Suppose that $A(\D^2)^*$ does not have finite cotype. Then for some $C_0$ and all $n$ there are $f_1,\dots,f_n$ with $\|f_j\|\ge1$ and $\|\sum_j\pm f_j\|\le C_0$ for all signs. By Corollary~\ref{cor:copies} more than half of the $f_j$ have rank larger than $\exp(c\sqrt n/C_0-1)$. By Corollary~\ref{cor:majorant} no representing functions $F(\eps)$ with $\E\|F(\eps)\|_1\le C_0$ satisfy $\E|F(\eps;x,y)|\le e^{c\sqrt n/C_0-C}u(x)V(y)$ with probability densities $u$ and $V$. So in such an example the variables $x$ and $y$ are strongly coupled under the density $\E|F(\eps)|$.
+
+\subsection{Known results}\label{subsec:known}
+\emph{A fixed reflexive subspace.} Let $W$ be a reflexive subspace of $E=L^1(\T)/H^1_0$. Bourgain \cite[Theorem~5.1]{Bo84b} proved that every bounded operator from $W$ to $H^\infty$ extends to a bounded operator from $E$ to $H^\infty$; see also \cite[Th\'eor\`eme~1.6]{DG85}. Kislyakov \cite{Ki87} gave a simpler proof; see also \cite[Section~4.2]{Ki91}. He proves the dual form of the theorem: on $E\otimes W$ the norm of $A(\D^2)^*$ is equivalent to the norm of the projective tensor product of $E$ and $W$. After Problem~1 in \cite[Section~6]{Bo84b} Bourgain remarks that Corollary~5.2 of that paper gives the cotype $2$ inequality for functionals $\sum_\alpha x_\alpha\otimes y_\alpha$ with all $y_\alpha$ in one fixed reflexive subspace of $A(\D)^*$. In Theorem~\ref{thm:main} the subspace may depend on $j$. We compare the hypotheses. By \cite[Corollary~2.8]{Bo84a} every bounded operator from $A(\D)$ to a space $Y$ of finite cotype is $s$-summing for some $s<\infty$. Suppose that all spaces $W_j^*$ have cotype $q<\infty$ with the same constant $B$. Then all $W_j$ are $(s,K)$-summing, where $s$ and $K$ depend only on $q$ and $B$, and Theorem~\ref{thm:main} gives the cotype $2$ inequality with a constant $C(q,B)$. This contains the case of one reflexive subspace $W$ of $E$, because $W$ is isomorphic to a subspace of $L^1(\T)$ by \cite[Proposition~13]{Bo85}, so it has type $p>1$ by a theorem of Rosenthal, and $W^*$ has finite cotype. The uniformity follows from Bourgain's result for the direct sum: otherwise there are spaces $W_i$ of this type such that the restriction operators $\rho_i:A(\D)\to W_i^*$ are not $i$-summing with constant $4^i$, and then the operator $(2^{-i}\rho_i)_i$ from $A(\D)$ to the $\ell^q$-sum of the spaces $W_i^*$, which has cotype $q$, is not $s$-summing for any $s<\infty$.
+
+\emph{Special elementary tensors.} Suppose that $\sum_{m,n}|\lambda_{mn}|\,|\hat g(m,n)|\le\|g\|_\infty$ for all $g\in A(\D^2)$. Then all signed sums of the elementary tensors $\lambda_{mn}e^{-imx}\otimes e^{-iny}$ have norm at most $1$, and Corollary~\ref{cor:elementary} gives $\sum_{m,n}|\lambda_{mn}|^2\le C$. This result is due to Kislyakov; it follows at once from \cite[Theorem~4]{Ki81}. Bourgain gave another proof in \cite[Section~6]{Bo84b}; see also \cite[Section~2]{Bo85}. He also considered the elementary tensors $e^{-imx}\otimes b_m$ with arbitrary $b_m\in L^1(\T)$, one for each $m\ge0$. For $g\in A(\D^2)$ let $g_m(y)=\int g(x,y)e^{-imx}\,dx$. By \cite[Corollary~6.2]{Bo84b}, which is also \cite[Proposition~7]{Bo85} and \cite[Corollaire~1.8]{DG85}, the map $g\mapsto(\int g_mb_m)_{m\ge0}$ is bounded from $A(\D^2)$ to $\ell^1$ if and only if $\int(\sum_m|b_m+h_m|^2)^{1/2}<\infty$ for some $h_m\in H^1_0$. In particular, if all signed sums of these tensors are bounded in norm, then $\sum_m\|b_m\|_E^2<\infty$. So for these tensors the inequality of Corollary~\ref{cor:elementary}, with the maximum over all signs in place of the mean, was known. The method of \cite{Ki87} gives more: the inequality of Corollary~\ref{cor:elementary} for arbitrary $b_j$, with a constant that depends on $K$, if $\|a_j\|=1$ and every $a_j$ is represented by a function whose $L^2$ norm is at most $K$. We do not use this and omit the proof. In Corollary~\ref{cor:elementary} there is no condition on $a_j$ and $b_j$.
+
+\emph{Product densities.} Let $f_j$ be represented by $F_j$, and let $|F_j(x,y)|\le K\|f_j\|\,u(x)V(y)$ with probability densities $u$ and $V$ that do not depend on $j$. For such functionals an inequality of Bourgain for product measures \cite[Proposition~9]{Bo85} implies
+\[
+\Bigl(\sum_j\|f_j\|^2\Bigr)^{1/2}\le C_\kappa K^\kappa\,\E\Bigl\|\sum_j\eps_jf_j\Bigr\|_{A(\D^2)^*}\qquad\text{for every }\kappa>0 .
+\]
+This is not stated in \cite{Bo85}, so we give the argument. We may assume that $u,V\ge\frac12$. By the proposition there are outer functions $\phi_1(x)$ and $\phi_2(y)$ such that $\Phi=\phi_1\otimes\phi_2$ satisfies $|\Phi|\ge u\otimes V$ and $\iint|\Phi|\le C$, and there is a linear operator $Q$ with the following property. For bounded $\alpha$ the functions $\Phi\alpha$ and $\Phi\,Q\alpha$ represent the same functional $f$, and
+\[
+\|\Phi\,Q\alpha\|_1\le C_\theta\,\|f\|_*^\theta\Bigl(\iint|\alpha|^2|\Phi|\Bigr)^{(1-\theta)/2}\qquad(0<\theta<1) .
+\]
+We use this for $\alpha=\sum_j\eps_jF_j/\Phi$ and take the mean over $\eps$. Let $\Lambda=(\sum_j\|f_j\|^2)^{1/2}$ and $M=\E\|\sum_j\eps_jf_j\|$. Then the inequalities of Khinchin, Minkowski and H\"older give $\Lambda\le C_\theta M^\theta(K\Lambda)^{1-\theta}$, which is the claim with $\kappa=(1-\theta)/\theta$. If the densities $u_j$ and $V_j$ depend on $j$, then $u_j\otimes V_j\le n^2\,u\otimes V$ for the mean values $u=\frac1n\sum_ju_j$ and $V=\frac1n\sum_jV_j$, and the constant becomes $C_\kappa(nK)^\kappa$. So for $n$ elementary tensors the inequality of Corollary~\ref{cor:elementary} with an additional factor $C_\kappa n^\kappa$ follows from Bourgain's inequality, and for $n$ functionals of rank at most $k$ we get the constant $C_\kappa(nk)^\kappa$. For elementary tensors this gives the cotype $q$ inequality for every $q>2$, and Corollary~\ref{cor:elementary} is the case $q=2$. In Theorem~\ref{thm:dominated} the densities may depend on $j$, the constant does not depend on $n$, and $K^\kappa$ is replaced by $1+\log K$. For the functionals in Corollary~\ref{cor:strips} the inequality of Bourgain gives only the constant $C_\kappa(K/\delta)^\kappa$.
+
+\emph{No formal proof.} Corollary~\ref{cor:elementary} is not a formal consequence of properties of the two factors. This is shown by an example of Kislyakov \cite[Theorem~4.3.5]{Ki91}; see also \cite[Section~11]{Ki99}. Let $S=\{0,1,2,\dots\}\cup\{-2^n:n\ge0\}$, and let $C_S(\T)$ be the space of all continuous functions on $\T$ with spectrum in $S$. The spaces $A(\D)$ and $C_S(\T)$ satisfy Grothendieck's theorem, and their duals have cotype $2$. The injective tensor product of $A(\D)$ and $C_S(\T)$ is the space of all continuous functions on $\T^2$ with spectrum in $\{0,1,2,\dots\}\times S$. In its dual the functionals $g\mapsto\hat g(2^n,-2^n)$ are elementary tensors of norm $1$, but all their signed sums have norm at most $C$. The reason is that the restriction of the spectrum to the line $\{(k,-k):k\in\Z\}$ is the convolution with a measure, and that $\{2^n\}$ is a Sidon set. The space $A(\D^2)$ is the injective tensor product of $A(\D)$ with itself. So Corollary~\ref{cor:elementary} must use more than cotype $2$ and Grothendieck's theorem for the factors.
+
+\emph{Grothendieck's theorem.} Kislyakov \cite[p.~64]{Ki95} writes that it is not known whether every bounded operator from $A(\D^2)$ to a space $L^1(\mu)$ is $2$-summing. If this is true, then $A(\D^2)^*$ has cotype $2$. Indeed, the implication holds for every space that is isomorphic to its $c_0$-sum \cite[p.~65]{Ki95}, and $A(\D^2)$ has this property because $A(\D)$ has it \cite[p.~66]{Ki95}. In the same paper Kislyakov proves that the dual of the injective tensor product of $A(\D)$ and $X$ has cotype $2$ if $X$ is a subspace of a space $C(Q)$ with a reflexive annihilator \cite[Theorem~2 and p.~66]{Ki95}.
+
+As far as we know, Theorems~\ref{thm:main}--\ref{thm:Lp} and their corollaries are new. We did not find Theorem~\ref{thm:local} and Corollary~\ref{cor:strips} in these sources either. We have not had access to the paper \cite{Ki00}. According to its abstract it contains applications to ``free interpolation by Fourier coefficients of bounded bianalytic functions''. So extensions of \cite[Corollary~6.2]{Bo84b} may be found there.
+
+\subsection{Idea of the proofs}\label{subsec:idea}
+The proof follows the scheme of Kislyakov's proof (1987) of an extension theorem of Bourgain for one fixed reflexive subspace \cite{Ki87}. The step that we have not found in the literature is an inequality for random signs and changing subspaces (Proposition~\ref{prop:onevar}). The first half of the scheme, which is the projection in one variable with the help of an outer function and of an inequality between $L^1$ and $L^q$, $q<1$, is due to Bourgain. It is printed in \cite[pp.~177--180]{DG85}.
+
+Let $M=\E\|\sum_j\eps_jf_j\|$, and let $F(\eps)$ represent $\sum_j\eps_jf_j$ with $\E\|F(\eps)\|_1\le2M$. We first project in the variable $x$, after multiplication by a suitable outer function of $x$. The result $a(\eps)$ is in general not integrable. By a theorem of Bourgain (Lemma~\ref{lem:BD}) it is controlled in $L^q$, $q<1$, with respect to $(\eps,y)$, with a constant of order $1/(1-q)$. For this step the reference measure in the variable $y$ must be the same for all $x$, and here the hypotheses on $f_j$ are used: they provide one weight $w(y)$ that works for all $x$. For fixed $x$ we then have a problem in one variable: $a(\eps)(x,\cdot)$ is a sum $\sum_j\eps_jc_j$ up to functions in $H^1_0$, and we need a lower bound for its $L^q$ norm with the weight $w$. Proposition~\ref{prop:onevar} gives such a bound. Its proof is a duality argument with test functions in $H^\infty$. The test functions are multiplied by analytic functions that are small where the function to be tested is large. Lemma~\ref{lem:cutoff} gives such functions for a majorant of any weight. The choice $1-q\approx1/(1+\log K)$ gives the logarithm.
+
+Apart from Proposition~\ref{prop:onevar} there are two differences from \cite{Ki87}. The first is the explicit constant $C/(1-q)$ in Lemma~\ref{lem:BD}, which leads to the logarithm. The second is the weight $w(y)\,dy$ together with cutoff functions for weights without any regularity. In this way we can treat every $(s,K)$-summing subspace.
+
+\section{Tools}\label{sec:tools}
+
+\subsection{Duality}\label{subsec:duality}
+We use two facts.
+
+\emph{Fact 1.} For $f\in L^1(\T)$ there is $\psi\in H^\infty$ with $\|\psi\|_\infty\le1$ and $\int f\psi=\|f\|_E$. Indeed, by Fej\'er means the supremum in the definition of $\|f\|_E$ does not change if we replace the unit ball of $A(\D)$ by the unit ball of $H^\infty$, which is weak$^*$ compact.
+
+\emph{Fact 2.} Let $J$ be a finite set and $c_j\in L^1(\T)$ for $j\in J$. There are $\kappa_j\in c_j+H^1_0$ and $\vphi_j\in H^\infty$ with
+\begin{equation}\label{eq:extremal}
+\sum_{j\in J}|\vphi_j|^2\le1\quad\text{and}\quad\sum_{j\in J}\kappa_j\vphi_j=|\kappa|:=\Bigl(\sum_{j\in J}|\kappa_j|^2\Bigr)^{1/2}\qquad\text{a.e.}
+\end{equation}
+For the proof let $N=\inf\int(\sum_j|c_j-h_j|^2)^{1/2}$, where the infimum is taken over all $h_j\in H^1_0$. A minimizing sequence is bounded in the space of $\ell^2_J$-valued measures on $\T$. Let $\mu=(\mu_j)$ be a weak$^*$ cluster point. Then $\|\mu\|\le N$, and the Fourier coefficients of $\mu_j-c_j\,dy$ of index $\le0$ vanish. By the theorem of F. and M. Riesz $\mu_j-c_j\,dy$ is absolutely continuous with a density in $H^1_0$. Let $\kappa_j$ be the density of $\mu_j$. Then $\int|\kappa|=N$. The dual space of $L^1(\T;\ell^2_J)/H^1_0(\T;\ell^2_J)$ is $H^\infty(\T;\ell^2_J)$. So by the Hahn--Banach theorem there are $\vphi_j\in H^\infty$ with $\sum_j|\vphi_j|^2\le1$ a.e.\ and $\sum_j\int c_j\vphi_j=N$. Since $\kappa_j-c_j\in H^1_0$, we get $N=\int\sum_j\kappa_j\vphi_j\le\int|\kappa|=N$. This proves \eqref{eq:extremal}.
+
+\subsection{An inequality of Bourgain}\label{subsec:BD}
+Let $X$ be a Banach space. For bounded measurable functions $g:\T\to X$ with values in a finite-dimensional subspace, $R_-g$ is defined coordinatewise. We say that $X$ has \emph{constant} $A$ if $|\{\|R_-g\|_X>t\}|\le\frac At\int\|g\|_X$ for all such $g$ and all $t>0$. The space $\C$ has an absolute constant $A$ by Kolmogorov's theorem. The space $L^r(\mu)$, $1<r<\infty$, has a constant $A_r$: by the theorem of M. Riesz and Fubini's theorem $R_-$ is bounded on $L^r(\T;L^r(\mu))$, and the weak type inequality follows from the Calder\'on--Zygmund decomposition.
+
+For $X_\sigma=\C$ and without a formula for the constant the next lemma is due to Bourgain. A proof is given in \cite[Th\'eor\`eme~1.9]{DG85}; see also Bourgain and Davis \cite[Corollary~1.4]{BD86}. We need the constant $C/(1-q)$, and in Section~\ref{sec:proof2} we need spaces $X_\sigma$ that depend on $\sigma$. So we give a complete proof of this version.
+
+\begin{lemma}\label{lem:BD}
+Let $1<P<\infty$ and $\frac12\le q<1$. Let $(\Sigma,m)$ be a probability space and let $X_\sigma$, $\sigma\in\Sigma$, be Banach spaces with constants at most $A$. For each $\sigma$ let $F(\cdot,\sigma):\T\to X_\sigma$ be bounded and measurable, with values in a finite-dimensional subspace, and suppose that the functions of $(x,\sigma)$ below are measurable. Then with $U(x)=\int_\Sigma\|F(x,\sigma)\|\,dm(\sigma)$
+\[
+\Bigl(\int_\T\Bigl(\int_\Sigma\|R_-F(x,\sigma)\|^q\,dm(\sigma)\Bigr)^{P/q}dx\Bigr)^{1/P}\le\frac{C(P,A)}{1-q}\,\|U\|_{L^P(\T)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Upsilon(x)=\int_\Sigma\|R_-F(x,\sigma)\|^q\,dm(\sigma)$, and let $\cM$ be the Hardy--Littlewood maximal operator. Let $g$ be as in the definition of the constant and let $I$ be an arc. If $B=A|I|^{-1}\int\|g\|$, then the weak type inequality gives
+\begin{equation}\label{eq:kolm}
+\frac1{|I|}\int_I\|R_-g\|^q\le\int_0^\infty qt^{q-1}\min(1,B/t)\,dt=\frac{B^q}{1-q} .
+\end{equation}
+Let $I$ be an arc with centre $x_I$, and let $2I$ be the concentric arc of double length ($2I=\T$ if $|I|\ge\frac12$). Put $F_1=F\one_{2I}$, $F_2=F-F_1$ and $c_I(\sigma)=R_-F_2(x_I,\sigma)$. The kernel of $R_-$ is $k(x-t)$ with $k(s)=(1-e^{-is})^{-1}$, and $|k'(s)|\le C|s|^{-2}$. Since $|\alpha^q-\beta^q|\le|\alpha-\beta|^q$ for $\alpha,\beta\ge0$, we have for $x\in I$
+\[
+\bigl|\,\|R_-F(x,\sigma)\|^q-\|c_I(\sigma)\|^q\bigr|\le\|R_-F_1(x,\sigma)\|^q+\|R_-F_2(x,\sigma)-c_I(\sigma)\|^q .
+\]
+We use \eqref{eq:kolm} and then Jensen's inequality in $\sigma$. For the latter we need $q<1$ and $m(\Sigma)=1$. This gives
+\begin{align*}
+\frac1{|I|}\int_I\int_\Sigma\|R_-F_1\|^q\,dm\,dx&\le\frac1{1-q}\int_\Sigma\Bigl(\frac A{|I|}\int_{2I}\|F(t,\sigma)\|\,dt\Bigr)^qdm(\sigma)\\
+&\le\frac1{1-q}\Bigl(\frac A{|I|}\int_{2I}U\Bigr)^q\le\frac{C(A)}{1-q}\inf_I(\cM U)^q ,
+\end{align*}
+and for $x\in I$
+\begin{align*}
+\int_\Sigma\|R_-F_2(x,\sigma)-c_I(\sigma)\|^q\,dm(\sigma)&\le\int_\Sigma\Bigl(C\int_{\T\setminus2I}\frac{|I|}{|t-x_I|^2}\|F(t,\sigma)\|\,dt\Bigr)^qdm(\sigma)\\
+&\le\Bigl(C\int_{\T\setminus2I}\frac{|I|}{|t-x_I|^2}U(t)\,dt\Bigr)^q\le C\inf_I(\cM U)^q .
+\end{align*}
+So the sharp maximal function satisfies $\Upsilon^\#\le\frac{C(A)}{1-q}(\cM U)^q$. By \eqref{eq:kolm} with $I=\T$ and Jensen's inequality $\int\Upsilon\le\frac{C(A)}{1-q}(\int U)^q$. The Fefferman--Stein inequality $\|\Upsilon\|_\vrho\le C_\vrho(\|\Upsilon^\#\|_\vrho+\|\Upsilon\|_1)$ with $\vrho=P/q\in[P,2P]$ and the maximal theorem in $L^P$ give $\|\Upsilon\|_{P/q}\le\frac{C(P,A)}{1-q}\|U\|_P^q$. We take the $q$-th root and note that $(1-q)^{-1/q}=(1-q)^{-1}\bigl((1-q)^{-(1-q)}\bigr)^{1/q}\le C(1-q)^{-1}$.
+\end{proof}
+
+\subsection{Rademacher liftings}\label{subsec:lifting}
+The next lemma is a dual form of the fact that $L^1/H^1_0$ has cotype $2$; see \cite[p.~284]{Bo85}. We give a proof from Lemma~\ref{lem:BD}. Its main step, with an outer function $\Theta$ and the operator $\Theta^{1/2}R_-(\Theta^{-1/2}\,\cdot\,)$, is the argument of \cite[pp.~179--180]{DG85} and \cite[Section~2]{BD86}.
+
+\begin{lemma}[Bourgain]\label{lem:lifting}
+There is an absolute constant $C_0$ with the following property. Let $J$ be finite, $\vphi_j\in H^\infty$ for $j\in J$, and $\sum_{j\in J}|\vphi_j|^2\le1$ a.e. Then there are $U_\eps\in H^\infty$, $\eps\in\{-1,1\}^J$, with $\|U_\eps\|_\infty\le C_0$ and $\E\,\eps_jU_\eps=\vphi_j$ for all $j\in J$.
+\end{lemma}
+
+\begin{proof}
+First let $b_j$, $j\in J$, be polynomials in $e^{-iy}$ and suppose that $\mu=\E\|\sum_j\eps_jb_j\|_E>0$. Choose trigonometric polynomials $G_\eps$ with $G_\eps-\sum_j\eps_jb_j\in H^1_0$ and $\E\|G_\eps\|_1\le2\mu$. Let $u=\E|G_\eps|$, let $\Theta$ be the outer function with $|\Theta|=u+\mu$ on $\T$, and let $B_j=\Theta^{1/2}R_-(\Theta^{-1/2}b_j)$. The function $u+\mu$ is continuous and at least $\mu$, so $\Theta^{\pm1/2}\in H^\infty$. Since $R_-$ vanishes on $\Theta^{-1/2}h$ for every polynomial $h\in H^1_0$, we have $\Theta^{1/2}R_-(\Theta^{-1/2}G_\eps)=\sum_j\eps_jB_j$. Moreover $B_j-b_j=-\Theta^{1/2}(1-R_-)(\Theta^{-1/2}b_j)\in H^1_0$. By the Khinchin--Kahane inequalities and Lemma~\ref{lem:BD} with $P=2$, $q=\frac12$, $X_\sigma=\C$ and $\Sigma=\{-1,1\}^J$,
+\[
+\int|\Theta|^{-1}\sum_j|B_j|^2\le C\int\bigl(\E|R_-(\Theta^{-1/2}G_\eps)|^{1/2}\bigr)^4\le C\int|\Theta|^{-1}u^2\le C\mu .
+\]
+So $\int(\sum_j|B_j|^2)^{1/2}\le(\int|\Theta|)^{1/2}(C\mu)^{1/2}\le C\mu$, and consequently
+\[
+\Bigl|\sum_j\int b_j\vphi_j\Bigr|=\Bigl|\int\sum_jB_j\vphi_j\Bigr|\le C_0\,\E\Bigl\|\sum_j\eps_jb_j\Bigr\|_E .
+\]
+By density this holds for all $b_j\in E$. So $\sum_j\eps_jb_j\mapsto\sum_j\langle b_j,\vphi_j\rangle$ is a functional of norm at most $C_0$ on a subspace of $L^1(\{-1,1\}^J;E)$. By the Hahn--Banach theorem it is given by some $(U_\eps)\in L^\infty(\{-1,1\}^J;H^\infty)$ of norm at most $C_0$. If we test it on $\eps_jb$ with $b\in E$, we get $\E\,\eps_jU_\eps=\vphi_j$.
+\end{proof}
+
+\subsection{Analytic cutoff functions}\label{subsec:cutoff}
+For $0\le g\in L^2(\T)$, $g\not\equiv0$, let $G_g$ be the analytic function in $\D$ whose real part is the Poisson integral of $g$ and whose imaginary part vanishes at $0$. Then $G_g\in H^2$, $\Re G_g>0$ in $\D$, $G_g(0)>0$, $\Re G_g=g$ and $|G_g|\ge g$ a.e.\ on $\T$, and $\int|G_g|^2\le2\int g^2$.
+
+\begin{lemma}\label{lem:cutoff}
+Let $G=G_{g_0}$ for some $0\le g_0\in L^2(\T)$, $g_0\not\equiv0$, and let $w=|G|^2$ on $\T$. Let $X\ge0$ be measurable with $\int Xw<\infty$, and let $T>0$. Then there are $\rho,\vartheta\in H^\infty$ and a measurable function $Z\ge0$ on $\T$ such that a.e.\ on $\T$
+\begin{gather}
+|\rho|\le C\min(1,T/X),\qquad|1-\rho|\le C\min(1,Z^2),\label{eq:rho}\\
+|\vartheta|\le\min\bigl(1,(T/X)^{1/4}\bigr),\qquad\Re\vartheta\ge(1+Z^{1/2})^{-2},\label{eq:theta}
+\end{gather}
+and
+\begin{equation}\label{eq:Z}
+\int Z^{7/4}w\le C\int_{\{X>T\}}(X/T)^{7/8}\,w .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $f=|G|(X/T)^{1/2}\one_{\{X>T\}}\in L^2(\T)$. If $f=0$ a.e., we take $\rho=\vartheta=1$ and $Z=0$. Otherwise $G_f/G$ is a quotient of two analytic functions with positive real part. So its values lie in $\C\setminus(-\infty,0]$, and $z=(G_f/G)^{1/2}$ (principal branch) is analytic in $\D$ with $\Re z>0$. Put
+\[
+\vartheta=\frac1{1+z},\qquad\zeta=\frac z{1+z}=1-\vartheta,\qquad\rho=(1-\zeta^4)^4 .
+\]
+Since $|1+z|^2\ge1+|z|^2$, we have $|\vartheta|\le\min(1,|z|^{-1})$ and $|\zeta|\le\min(1,|z|)$. So these are bounded analytic functions, and the inequalities hold also for the nontangential boundary values, for which $|z|^2=Z:=|G_f|/|G|$ a.e. Moreover $\Re\vartheta=(1+\Re z)|1+z|^{-2}\ge(1+|z|)^{-2}$. From $1-\zeta^4=(1-\zeta)(1+\zeta+\zeta^2+\zeta^3)$ we get $|1-\zeta^4|\le4\min(1,|z|^{-1})$ and $|\rho|\le4^4\min(1,Z^{-2})$. From $1-(1-\eta)^4=\eta(4-6\eta+4\eta^2-\eta^3)$ with $\eta=\zeta^4$ we get $|1-\rho|\le15|\zeta|^4\le15\min(1,Z^2)$. Finally $Z\ge f/|G|=(X/T)^{1/2}$ on $\{X>T\}$. This proves \eqref{eq:rho} and \eqref{eq:theta}.
+
+For \eqref{eq:Z} consider $\Xi=G_f^{7/4}G^{1/4}$ (principal branches). Since $|\Xi|\le|G_f|^2+|G|^2$, we have $\Xi\in H^1$ and $\int_\T\Re\Xi=\Xi(0)>0$. On $\T$ let $\alpha=\arg G_f$ and $\beta=\arg G$; both are in $[-\frac\pi2,\frac\pi2]$, and $\arg\Xi=\frac74\alpha+\frac14\beta$. If $|\alpha|\ge\frac{3\pi}7$, then $\frac{5\pi}8\le|\arg\Xi|\le\pi$, and so $\Re\Xi\le-\sin(\frac\pi8)|\Xi|$. If $|\alpha|<\frac{3\pi}7$, then $|G_f|=f/\cos\alpha\le5f$. Therefore
+\[
+\sin(\tfrac\pi8)\int_{\{|\alpha|\ge3\pi/7\}}|\Xi|\le\int_{\{|\alpha|<3\pi/7\}}|\Xi|\le5^{7/4}\int f^{7/4}|G|^{1/4} ,
+\]
+and so $\int|G_f|^{7/4}|G|^{1/4}\le C\int f^{7/4}|G|^{1/4}$. This is \eqref{eq:Z}, because
+\[
+Z^{7/4}w=|G_f|^{7/4}|G|^{1/4}\qquad\text{and}\qquad f^{7/4}|G|^{1/4}=(X/T)^{7/8}\one_{\{X>T\}}w .\qedhere
+\]
+\end{proof}
+
+There is no Muckenhoupt condition on $w$. Every $v\in L^1(\T)$ with $v\ge0$, $v\not\equiv0$, has a majorant $w=|G_{\sqrt v}|^2$ of the form used in the lemma, with $\int w\le2\int v$. Bourgain has a different tool for general weights: every $\Delta\ge0$ in $L^1(\T)$ has a majorant $\Delta_1$ with $\int\Delta_1\le C\int\Delta$ such that there is a projection from $L^2(\Delta_1)$ to $H^2(\Delta_1)$ which is bounded in $L^p(\Delta_1)$ for $1<p<\infty$ and of weak type $(1,1)$ with respect to $\Delta_1$; see \cite[Th\'eor\`eme~1.2]{DG85}. We do not use it.
+
+\section{The one-variable proposition}\label{sec:onevar}
+
+In this section all functions are functions of $y\in\T$.
+
+\begin{proposition}\label{prop:onevar}
+There are absolute constants $c>0$ and $C_1\ge1$ with the following property. Let $1<r<\infty$, $r'=\frac r{r-1}$, $K\ge1$ and $\frac{63}{64}\le q<1$. Let $G=G_{g_0}$ and $w=|G|^2$ be as in Lemma~\ref{lem:cutoff}, with $w>0$ a.e.\ and $\int w\le4$. Let $J\ne\emptyset$ be finite and for $j\in J$ let $\lambda_j>0$, $0\le V_j\in L^1(\T)$ and $c_j,\tilde c_j\in L^1(\T)$ with
+\begin{gather}
+p:=\sum_{j\in J}\lambda_j^2\le1,\qquad\sum_{j\in J}\lambda_j^2V_j\le w\ \text{ a.e.},\qquad\|c_j\|_E\ge\lambda_j,\label{eq:hyp1}\\
+\tilde c_j-c_j\in H^1_0,\qquad\tilde c_j=0\text{ on }\{V_j=0\},\qquad\Bigl(\int_{\{V_j>0\}}|\tilde c_j|^rV_j^{1-r}\Bigr)^{1/r}\le K\lambda_j.\label{eq:hyp2}
+\end{gather}
+Let $\Omega$ be a finite probability space with independent symmetric signs $\eps_j=\eps_j(\omega)$, $j\in J$, and let $a_\omega\in L^1(\T)$ satisfy $a_\omega-\sum_{j\in J}\eps_j(\omega)c_j\in H^1_0$ for every $\omega\in\Omega$. Then
+\begin{equation}\label{eq:lower}
+S:=\E\int|a_\omega|^qw^{1-q}\ge c\,\Bigl(\frac p{(C_1K)^{r'}}\Bigr)^{4(1-q)}p^{1/2} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: truncated mass.} Let $\kappa=(\kappa_j)$ and $\vphi=(\vphi_j)$ be given by Fact~2 of Section~\ref{subsec:duality} for $(c_j)_{j\in J}$, and let $N=\int|\kappa|\in(0,\infty)$. For $s>0$ put
+\[
+D(s)=\int\min(|\kappa|,sw),\qquad h(s)=\int_{\{|\kappa|>sw\}}w .
+\]
+The function $D$ is nondecreasing, $D\le N$, and $s\,h(s)\le D(s)$. For $t>0$ we have
+\begin{equation}\label{eq:layer}
+\int_{\{|\kappa|>tw\}}\Bigl(\frac{|\kappa|}{tw}\Bigr)^{7/8}w=h(t)+\frac78t^{-7/8}\int_t^\infty s^{-1/8}h(s)\,ds .
+\end{equation}
+
+\emph{Step 2: a lower bound for $D$.} Let $s_0=(C_1K)^{r'}/p\ge1$. We claim: if $C_1$ is a suitable large and $c_1\in(0,1]$ a suitable small absolute constant, then there is $s\ge s_0$ with $D(s)\ge c_1(s/s_0)^{1/16}p^{1/2}$.
+
+Suppose not. Then $h(s)\le D(s)/s\le c_1p^{1/2}s^{-1}(s/s_0)^{1/16}$ for all $s\ge s_0$, and \eqref{eq:layer} with $t=s_0$ gives
+\[
+\int_{\{|\kappa|>s_0w\}}\Bigl(\frac{|\kappa|}{s_0w}\Bigr)^{7/8}w\le\frac{c_1p^{1/2}}{s_0}\Bigl(1+\frac78\int_1^\infty\tau^{-1-\frac1{16}}\,d\tau\Bigr)=\frac{15c_1p^{1/2}}{s_0}\le\frac{15}{s_0} .
+\]
+We apply Lemma~\ref{lem:cutoff} with $X=|\kappa|/w$ and $T=s_0$. This gives $\rho\in H^\infty$ and $Z$ with $|\kappa||\rho|\le C\min(|\kappa|,s_0w)$, $|1-\rho|\le15\min(1,Z^2)$ and $\int Z^{7/4}w\le C_4/s_0$, where $C_4\ge1$ is absolute. Let $\psi_j\in H^\infty$ with $\|\psi_j\|_\infty\le1$ and $\int c_j\psi_j=\|c_j\|_E$, and consider
+\[
+B=\sum_{j\in J}\lambda_j\int\kappa_j\psi_j\rho .
+\]
+On the one hand $|B|\le\int(\sum_j\lambda_j^2|\psi_j|^2)^{1/2}|\kappa||\rho|\le p^{1/2}C_5D(s_0)<C_5c_1p$. On the other hand $\kappa_j-\tilde c_j\in H^1_0$ and $\psi_j\rho\in H^\infty$, so
+\[
+B=\sum_j\lambda_j\int\tilde c_j\psi_j\rho=\sum_j\lambda_j\|c_j\|_E-\sum_j\lambda_j\int\tilde c_j\psi_j(1-\rho) .
+\]
+The first sum is at least $\sum_j\lambda_j^2=p$. By \eqref{eq:hyp2} and H\"older's inequality $\int|\tilde c_j||1-\rho|\le K\lambda_j(\int|1-\rho|^{r'}V_j)^{1/r'}$. We use H\"older's inequality for the weights $\lambda_j^2$, the second condition in \eqref{eq:hyp1} and $\min(1,Z^2)^{r'}\le Z^{7/4}$, and get
+\begin{align*}
+\Bigl|\sum_j\lambda_j\int\tilde c_j\psi_j(1-\rho)\Bigr|&\le K\sum_j\lambda_j^2\Bigl(\int|1-\rho|^{r'}V_j\Bigr)^{1/r'}\le Kp^{1/r}\Bigl(\int|1-\rho|^{r'}\sum_j\lambda_j^2V_j\Bigr)^{1/r'}\\
+&\le15Kp^{1/r}\Bigl(\int Z^{7/4}w\Bigr)^{1/r'}\le15Kp^{1/r}\Bigl(\frac{C_4p}{(C_1K)^{r'}}\Bigr)^{1/r'}=\frac{15C_4^{1/r'}}{C_1}\,p .
+\end{align*}
+This is at most $p/2$ if $C_1=30C_4$. Hence $\frac p2\le|B|<C_5c_1p$, which is a contradiction if $c_1=\min(1,1/(2C_5))$. This proves the claim.
+
+\emph{Step 3: choice of the height $R$.} The function $s\mapsto(s_0/s)^{1/16}D(s)$ is bounded by $N$ on $[s_0,\infty)$. Choose $R\ge s_0$ where it is at least one half of its supremum. By Step~2
+\begin{equation}\label{eq:R}
+D(R)\ge\frac{c_1}2\Bigl(\frac R{s_0}\Bigr)^{1/16}p^{1/2},\qquad D(s)\le2\Bigl(\frac sR\Bigr)^{1/16}D(R)\quad(s\ge R) .
+\end{equation}
+So $h(s)\le D(s)/s\le2D(R)R^{-1/16}s^{-15/16}$ for $s\ge R$, and \eqref{eq:layer} gives for $t\ge R$
+\begin{equation}\label{eq:tail}
+\int_{\{|\kappa|>tw\}}\Bigl(\frac{|\kappa|}{tw}\Bigr)^{7/8}w\le30\Bigl(\frac Rt\Bigr)^{15/16}\frac{D(R)}R .
+\end{equation}
+
+\emph{Step 4: two cutoff functions for $\kappa$.} Let $\vartheta$ and $Z_1$ be the functions $\vartheta$ and $Z$ of Lemma~\ref{lem:cutoff} for $X=|\kappa|/w$ and $T=R$. Let $\rho$ (a new function) and $Z_2$ be the functions $\rho$ and $Z$ of Lemma~\ref{lem:cutoff} for $X=|\kappa|/w$ and $T=LR$, where $L\ge1$ is an absolute constant. We claim that for suitable absolute constants $L$ and $c_2>0$
+\begin{equation}\label{eq:main}
+\Re\int|\kappa|\,\vartheta\rho\ge c_2D(R) .
+\end{equation}
+By \eqref{eq:Z} and \eqref{eq:tail} $\int Z_1^{7/4}w\le CD(R)/R$. So for a suitable absolute constant $L_1\ge1$
+\[
+\int_{\{Z_1>L_1\}}\min(|\kappa|,Rw)\le R\int_{\{Z_1>L_1\}}w\le CL_1^{-7/4}D(R)\le\tfrac12D(R) .
+\]
+Hence by \eqref{eq:theta}
+\[
+\Re\int|\kappa|\vartheta\ge(1+L_1^{1/2})^{-2}\int_{\{Z_1\le L_1\}}\min(|\kappa|,Rw)\ge2c_2D(R)\qquad\text{with }c_2=\tfrac14(1+L_1^{1/2})^{-2} .
+\]
+It remains to bound $\int|\kappa||\vartheta||1-\rho|$. On $\{|\kappa|\le L^{1/2}Rw\}$ we use $|\vartheta|\le1$ and $|1-\rho|\le CZ_2^{7/4}$. By \eqref{eq:Z} and \eqref{eq:tail} with $t=LR$
+\[
+\int_{\{|\kappa|\le L^{1/2}Rw\}}|\kappa||\vartheta||1-\rho|\le CL^{1/2}R\int Z_2^{7/4}w\le CL^{\frac12-\frac{15}{16}}D(R) .
+\]
+On $\{|\kappa|>L^{1/2}Rw\}$ we use $|1-\rho|\le C$ and $|\vartheta|\le(Rw/|\kappa|)^{1/4}$. For $s=2^iL^{1/2}R$ with $i\ge0$ we have $\int_{\{sw<|\kappa|\le2sw\}}|\kappa|\le D(2s)\le2(2s/R)^{1/16}D(R)$ by \eqref{eq:R}, and so
+\[
+\int_{\{|\kappa|>L^{1/2}Rw\}}|\kappa||\vartheta||1-\rho|\le C\sum_{i\ge0}(2^iL^{1/2})^{-\frac14}(2^{i+1}L^{1/2})^{\frac1{16}}D(R)\le CL^{-\frac3{32}}D(R) .
+\]
+If $L$ is a large absolute constant, then the sum of the two bounds is at most $c_2D(R)$, and \eqref{eq:main} follows. We fix this $L$.
+
+\emph{Step 5: cutoff functions for $a_\omega$.} If $S\ge1$, then \eqref{eq:lower} holds with any $c\le1$. Let $S<1$, and let $T\ge1$. For each $\omega$ we apply Lemma~\ref{lem:cutoff} with $X=|a_\omega|/w$ and with this $T$; note that $\int Xw=\int|a_\omega|<\infty$. We write $\tau_\omega$ for the function $\rho$ and $Z_\omega$ for the function $Z$ of the lemma. Then $|a_\omega||\tau_\omega|\le C\min(|a_\omega|,Tw)$, and since $q\ge\frac78$,
+\begin{equation}\label{eq:Zomega}
+\E\int Z_\omega^{7/4}w\le C\,\E\int_{\{|a_\omega|>Tw\}}\Bigl(\frac{|a_\omega|}{Tw}\Bigr)^{7/8}w\le C\,\E\int\Bigl(\frac{|a_\omega|}{Tw}\Bigr)^qw=CT^{-q}S\le CT^{-7/8} .
+\end{equation}
+
+\emph{Step 6: the test function.} Let $U_\eps$, $\eps\in\{-1,1\}^J$, be the functions of Lemma~\ref{lem:lifting} for $(\vphi_j)$, and let $U_\omega=U_{(\eps_j(\omega))_{j\in J}}$. Consider
+\[
+\cI=\E\int a_\omega\,U_\omega\,\vartheta\rho\,\tau_\omega .
+\]
+First, $|\cI|\le C\,\E\int\min(|a_\omega|,Tw)\le C\,\E\int|a_\omega|^q(Tw)^{1-q}=CT^{1-q}S$. For a lower bound we note that $a_\omega-\sum_j\eps_j\kappa_j\in H^1_0$ and $U_\omega\vartheta\rho\tau_\omega\in H^\infty$. So we may replace $a_\omega$ by $\sum_j\eps_j\kappa_j$:
+\[
+\cI=\E\int\Bigl(\sum_j\eps_j\kappa_j\Bigr)U_\omega\,\vartheta\rho-\E\int\Bigl(\sum_j\eps_j\kappa_j\Bigr)U_\omega\,\vartheta\rho\,(1-\tau_\omega)=:\cI_1-\cI_2 .
+\]
+Here $\cI_1=\int\sum_j\kappa_j\vphi_j\,\vartheta\rho=\int|\kappa|\vartheta\rho$, and so $\Re\cI_1\ge c_2D(R)$ by \eqref{eq:main}. For $\cI_2$ we use the Cauchy--Schwarz inequality in $\omega$ and $\E|\sum_j\eps_j\kappa_j|^2=|\kappa|^2$, then $|\kappa||\rho|\le CLRw$, then the Cauchy--Schwarz inequality in $y$, and finally $|1-\tau_\omega|^2\le CZ_\omega^{7/4}$ and \eqref{eq:Zomega}:
+\[
+|\cI_2|\le C\int|\kappa||\rho|\bigl(\E|1-\tau_\omega|^2\bigr)^{1/2}\le CR\Bigl(\int w\Bigr)^{1/2}\Bigl(\E\int|1-\tau_\omega|^2w\Bigr)^{1/2}\le C_6RT^{-7/16} .
+\]
+By \eqref{eq:R} and $R\ge s_0\ge1/p$ we have $D(R)\ge\frac{c_1}2p^{1/2}\ge\frac{c_1}2R^{-1/2}$. We take $T=C_7R^4$ with an absolute constant $C_7\ge1$. Since $R\cdot R^{-7/4}=R^{-3/4}\le R^{-1/2}$, we have $|\cI_2|\le\frac{c_2}2D(R)$ if $C_7$ is large enough. With this $T$
+\[
+CT^{1-q}S\ge|\cI|\ge\tfrac{c_2}2D(R)\ge c\Bigl(\frac R{s_0}\Bigr)^{1/16}p^{1/2},\qquad\text{so}\qquad S\ge c\,R^{-4(1-q)}\Bigl(\frac R{s_0}\Bigr)^{1/16}p^{1/2} .
+\]
+Since $4(1-q)\le\frac1{16}$ and $R\ge s_0$, we have $R^{-4(1-q)}(R/s_0)^{1/16}\ge s_0^{-4(1-q)}$. As $s_0^{-1}=p/(C_1K)^{r'}$, this proves \eqref{eq:lower}.
+\end{proof}
+
+The height $R$ in Step~3 is not bounded in terms of $K$ and $p$. The argument works because the lower bound for $D(R)$ in \eqref{eq:R} grows like $(R/s_0)^{1/16}$, and this pays for the loss $R^{4(1-q)}$ that comes from the truncation in $L^q$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof1}
+
+The scheme of the proof is that of Kislyakov \cite[pp.~147--149]{Ki87}; see also \cite[pp.~70--71]{Ki91}. He considers one tensor and one fixed reflexive subspace of $L^1/H^1_0$. Sections~\ref{subsec:projection} and~\ref{subsec:weight} correspond to the part of his proof that goes back to Bourgain \cite[pp.~177--180]{DG85}; the first claim in \eqref{eq:slices} is due to Kislyakov \cite[p.~148]{Ki87}. At the step that corresponds to Section~\ref{subsec:pointwise} he uses that on a reflexive subspace the norms of $L^1/H^1_0$ and $L^q/H^q_0$ are equivalent. Here we have random signs and subspaces that depend on $j$, and we use Proposition~\ref{prop:onevar} instead.
+
+\subsection{Reduction to polynomials}\label{subsec:reduction}
+Let $F_N\ge0$ be the Fej\'er kernel with $\int F_N=1$. For $g\in A(\D^2)$ let $\sigma_Ng$ be the convolution of $g$ with $F_N(x)F_N(y)$. Then $\sigma_N$ is a contraction of $A(\D^2)$ and $\sigma_Ng\to g$ uniformly. We use the same letter for the operator $g\mapsto F_N*g$ on $A(\D)$. For a functional $f$ on $A(\D^2)$ or $A(\D)$ put $f^N(g)=f(\sigma_Ng)$. Then $\|\sum_j\eps_jf_j^N\|\le\|\sum_j\eps_jf_j\|$ and $\|f_j^N\|\to\|f_j\|$ as $N\to\infty$. Moreover $(a\otimes b)^N=a^N\otimes b^N$, and $f^N$ is represented by the trigonometric polynomial
+\[
+\sum_{0\le k,l<N}\Bigl(1-\frac kN\Bigr)\Bigl(1-\frac lN\Bigr)f(e^{i(kx+ly)})\,e^{-i(kx+ly)} ,
+\]
+with which we identify it. So it suffices to prove the inequality for the functionals $f_j^N$ for all large $N$, with a constant that does not depend on $N$.
+
+Now let $f_j$, $W_j$, $s$ and $K$ be as in Theorem~\ref{thm:main}. We may assume that $f_j\ne0$. Write $f_j=\sum_ia_{ji}\otimes b_{ji}$ with $b_{ji}\in W_j$ and let $W_j'=\spn_ib_{ji}$. This is a finite-dimensional subspace of $W_j$. The functions $b\mapsto\|b^N\|$ converge to $\|b\|$, uniformly on the compact unit sphere of $W_j'$. So $\|b\|\le2\|b^N\|$ for all $b\in W_j'$ and all $j$ if $N$ is large. Let $\nu_j$ be the measure in \eqref{eq:summing} for $W_j$, and let
+\[
+V_j=\tfrac12(1+F_N*\nu_j) ,
+\]
+which is a trigonometric polynomial with $V_j\ge\frac12$ and $\int V_j=1$. By \eqref{eq:summing} and Jensen's inequality we have for $b\in W_j'$ and $g\in A(\D)$
+\begin{align*}
+|b^N(g)|=|b(\sigma_Ng)|&\le K\|b\|\Bigl(\int|F_N*g|^s\,d\nu_j\Bigr)^{1/s}\\
+&\le K\|b\|\Bigl(\int|g|^s(F_N*\nu_j)\,dy\Bigr)^{1/s}\le4K\|b^N\|\Bigl(\int|g|^sV_j\,dy\Bigr)^{1/s} .
+\end{align*}
+Let $r=s'=\frac s{s-1}$. By the Hahn--Banach theorem in $L^s(V_j\,dy)$ there is $\eta\in L^r(V_j\,dy)$ of norm at most $4K\|b^N\|$ with $b^N(g)=\int g\eta V_j\,dy$ for all $g\in A(\D)$. Put $\tilde c=\eta V_j\in L^1(\T)$ for $c=b^N$. We have shown the following.
+\begin{equation}\label{eq:lift}
+\parbox{0.82\textwidth}{Every $c$ in the space $\{b^N:b\in W_j'\}$ of polynomials in $e^{-iy}$ has a lift $\tilde c\in c+H^1_0$ with $\bigl(\int|\tilde c\,|^rV_j^{1-r}\,dy\bigr)^{1/r}\le4K\|c\|_E$, where $r=s'$.}
+\end{equation}
+From now on we write $f_j$ for $f_j^N$ and $W_j$ for $\{b^N:b\in W_j'\}$. So $f_j(x,y)=\sum_ia_{ji}(x)b_{ji}(y)\ne0$, where $a_{ji}$ is a polynomial in $e^{-ix}$ and $b_{ji}\in W_j$ is a polynomial in $e^{-iy}$.
+
+\subsection{Normalization and projection in \texorpdfstring{$x$}{x}}\label{subsec:projection}
+Let
+\[
+\Lambda=\Bigl(\sum_j\|f_j\|_*^2\Bigr)^{1/2},\qquad\lambda_j=\|f_j\|_*/\Lambda,\qquad M=\E\Bigl\|\sum_j\eps_jf_j\Bigr\|_*>0 ,
+\]
+so that $\sum_j\lambda_j^2=1$. For each $\eps$ there is a trigonometric polynomial $F(\eps)=F(\eps;x,y)$ with $F(\eps)-\sum_j\eps_jf_j\in\cZ$ and $\|F(\eps)\|_1\le2\|\sum_j\eps_jf_j\|_*$. To find it, we represent the functional by a measure of the same norm and convolve this measure with a product of two de la Vall\'ee-Poussin kernels of $L^1$ norm at most $\sqrt2$ whose Fourier coefficients are $1$ at all frequencies that occur in the $f_j$. Let
+\[
+u(x)=\E\int|F(\eps;x,y)|\,dy,\qquad\int u\le2M ,
+\]
+and let $\Psi$ be the outer function in $\D$ with $|\Psi|=u+M$ on $\T$. Since $|\Psi|$ is continuous and at least $M$, we have $\Psi^{\pm1/2}\in H^\infty$. Moreover $\int|\Psi|\le3M$. For a finite sum $h(x,y)=\sum_nh_n(x)e^{iny}$ with bounded $h_n$ put
+\[
+\cR h=\Psi^{1/2}(x)\,R_-^x\bigl(\Psi^{-1/2}h\bigr) .
+\]
+Let $a(\eps)=\cR F(\eps)$ and $c_j^x=(\cR f_j)(x,\cdot)$. For a.e.\ $x$ the functions $a(\eps)(x,\cdot)$ and $c_j^x$ are trigonometric polynomials in $y$, and we claim that
+\begin{equation}\label{eq:slices}
+a(\eps)(x,\cdot)-\sum_j\eps_jc_j^x\in H^1_0,\qquad c_j^x\in W_j,\qquad\int\|c_j^x\|_E\,dx\ge\|f_j\|_* .
+\end{equation}
+For the first claim let $h=\sum_nh_n(x)e^{iny}\in\cZ$ be a trigonometric polynomial. For $n\le0$ the function $h_n$ has only frequencies $\ge1$. So $\Psi^{-1/2}h_n\in H^\infty_0$ and $R_-(\Psi^{-1/2}h_n)=0$, and in $\cR h$ only the frequencies $n\ge1$ in $y$ occur. We apply this to $h=F(\eps)-\sum_j\eps_jf_j$. The second claim holds because $\cR f_j=\sum_i\bigl(\Psi^{1/2}R_-(\Psi^{-1/2}a_{ji})\bigr)(x)\,b_{ji}(y)$. For the third claim note that
+\[
+f_j-\cR f_j=\sum_i\bigl(\Psi^{1/2}(1-R_-)(\Psi^{-1/2}a_{ji})\bigr)(x)\,b_{ji}(y) ,
+\]
+and that $\Psi^{1/2}(1-R_-)(\Psi^{-1/2}a_{ji})\in\Psi^{1/2}H^2_0\subset H^2_0$. So for every polynomial $g\in A(\D^2)$ with $\|g\|_\infty\le1$
+\[
+\Bigl|\iint f_jg\Bigr|=\Bigl|\iint(\cR f_j)\,g\Bigr|\le\int\Bigl|\int c_j^x(y)g(x,y)\,dy\Bigr|\,dx\le\int\|c_j^x\|_E\,dx .
+\]
+
+\subsection{One weight in \texorpdfstring{$y$}{y} for all \texorpdfstring{$x$}{x}}\label{subsec:weight}
+Put
+\begin{equation}\label{eq:weight}
+v=1+\sum_j\lambda_j^2V_j,\qquad g_0=v^{1/2},\qquad G=G_{g_0},\qquad w=|G|^2\ge v .
+\end{equation}
+Then $w\ge1$, $\sum_j\lambda_j^2V_j\le w$ and $\int w\le2\int v=4$. The weight $w$ does not depend on $x$. For $\frac12\le q<1$ let
+\[
+\cS(x)=\Bigl(\E\int|a(\eps)(x,y)|^qw(y)^{1-q}\,dy\Bigr)^{1/q} .
+\]
+We claim that
+\begin{equation}\label{eq:S}
+\int_\T\cS(x)\,dx\le\frac C{1-q}\,M .
+\end{equation}
+Let $W_0=\int w\in[1,4]$. We apply Lemma~\ref{lem:BD} in the variable $x$ with $P=2$ and $X_\sigma=\C$, on the probability space $\Sigma=\{-1,1\}^n\times\T$ of all $(\eps,y)$ with the product $m$ of the uniform measure and $W_0^{-1}w\,dy$, to the function
+\[
+\widetilde F(x;\eps,y)=\Psi(x)^{-1/2}F(\eps;x,y)/w(y) .
+\]
+We have $\int|\widetilde F|\,dm=W_0^{-1}|\Psi|^{-1/2}u$. Moreover $R_-^x\widetilde F=\Psi^{-1/2}a(\eps)/w$, and the norm of this function in $L^q(m)$ is $W_0^{-1/q}|\Psi|^{-1/2}\cS$. Hence
+\[
+\int|\Psi|^{-1}\cS^2\,dx\le W_0^{\frac2q-2}\Bigl(\frac C{1-q}\Bigr)^2\int|\Psi|^{-1}u^2\,dx\le\Bigl(\frac C{1-q}\Bigr)^2\int u\,dx\le\Bigl(\frac C{1-q}\Bigr)^22M ,
+\]
+and \eqref{eq:S} follows from $\int\cS\le(\int|\Psi|)^{1/2}(\int|\Psi|^{-1}\cS^2)^{1/2}$.
+
+\subsection{The inequality for fixed \texorpdfstring{$x$}{x}}\label{subsec:pointwise}
+Let $1-q=\bigl(192\,s(1+\log K)\bigr)^{-1}$. We claim that for a.e.\ $x$
+\begin{equation}\label{eq:pointwise}
+\sum_j\lambda_j\|c_j^x\|_E\le C\,\cS(x)
+\end{equation}
+with an absolute constant $C$. Fix $x$ outside the null set where \eqref{eq:slices} fails, and write $\alpha_j=\|c_j^x\|_E$ and $a_\eps=a(\eps)(x,\cdot)$. For $\ell\in\Z$ let
+\[
+J_\ell=\{j:2^\ell\lambda_j\le\alpha_j<2^{\ell+1}\lambda_j\},\qquad p_\ell=\sum_{j\in J_\ell}\lambda_j^2 .
+\]
+Then $\sum_\ell p_\ell\le1$. Let $J_\ell\ne\emptyset$. For $\eps\in\{-1,1\}^n$ let $\eps'_j=\eps_j$ if $j\in J_\ell$ and $\eps'_j=-\eps_j$ if $j\notin J_\ell$, and put
+\[
+a'_\eps=2^{-\ell}\tfrac12(a_\eps+a_{\eps'}),\qquad\text{so that}\qquad a'_\eps-\sum_{j\in J_\ell}\eps_j2^{-\ell}c_j^x\in H^1_0 .
+\]
+Since $\eps\mapsto\eps'$ preserves the uniform measure, $\E\int|a'_\eps|^qw^{1-q}\le2\cdot2^{-\ell q}\cS(x)^q$. We apply Proposition~\ref{prop:onevar} with $J=J_\ell$, $r=s'$ (so that $r'=s$), the numbers $\lambda_j$, the functions $V_j$, the functions $2^{-\ell}c_j^x$ in place of $c_j$, their lifts from \eqref{eq:lift}, and $8K$ in place of $K$. This is possible because $\|2^{-\ell}c_j^x\|_E\ge\lambda_j$, $4K\|2^{-\ell}c_j^x\|_E\le8K\lambda_j$ and $1-q\le\frac1{192}\le\frac1{64}$. We obtain
+\[
+2\cdot2^{-\ell q}\cS(x)^q\ge c\,\Bigl(\frac{p_\ell}{(8C_1K)^s}\Bigr)^{4(1-q)}p_\ell^{1/2}\ge c'p_\ell^{9/16} ,
+\]
+because $4(1-q)\le\frac1{48}$ and $(8C_1K)^{4s(1-q)}=\exp\frac{\log(8C_1)+\log K}{48(1+\log K)}\le C$. Since $\frac9{16q}\le\frac47$ and $p_\ell\le1$, this gives $2^\ell p_\ell^{4/7}\le C_8\cS(x)$ for every $\ell$. Therefore
+\[
+\sum_j\lambda_j\alpha_j\le\sum_\ell2^{\ell+1}p_\ell\le2\sum_\ell2^\ell\min\Bigl(1,\Bigl(\frac{C_8\cS(x)}{2^\ell}\Bigr)^{7/4}\Bigr)\le C\,\cS(x) .
+\]
+This proves \eqref{eq:pointwise}.
+
+\subsection{End of the proof}\label{subsec:end1}
+By \eqref{eq:slices}, \eqref{eq:pointwise}, \eqref{eq:S} and the choice of $q$
+\[
+\Lambda=\sum_j\lambda_j\|f_j\|_*\le\int\sum_j\lambda_j\|c_j^x\|_E\,dx\le C\int\cS(x)\,dx\le\frac C{1-q}\,M=192\,C\,s(1+\log K)\,M .
+\]
+This is Theorem~\ref{thm:main}.\qed
+
+\subsection{One functional}\label{subsec:single}
+For $n=1$ the proof gives more. Let $W\subset A(\D)^*$ be $(s,K)$-summing and let $0\ne f\in A(\D)^*\otimes W$. We make the reduction of Section~\ref{subsec:reduction} and write again $f$ and $W$ for $f^N$ and for the corresponding space of polynomials. Let $c^x=(\cR f)(x,\cdot)\in W$. Then \eqref{eq:pointwise} and \eqref{eq:S} with $n=1$ give
+\begin{equation}\label{eq:single}
+\int\|c^x\|_E\,dx\le Cs(1+\log K)\,\|f\|_* .
+\end{equation}
+The left side is at least the norm of $f$ in the projective tensor product of $A(\D)^*$ and $W$, because $f-\cR f$ is a finite sum of products $h(x)b(y)$ with $h\in H^1_0$ and $b\in W$. So \eqref{eq:single} is a form of the theorem of Bourgain and Kislyakov quoted in Section~\ref{subsec:known}, with an explicit constant.
+
+We can also conclude that $f$ is dominated in the sense of Definition~\ref{def:dominated}. For each $x$ let $\tilde c^{\,x}$ be the lift of $c^x$ for which the norm in \eqref{eq:lift} is as small as possible. By uniform convexity it is unique and depends continuously on $c^x\in W$. The function $(x,y)\mapsto\tilde c^{\,x}(y)$ represents $f$, and by \eqref{eq:lift} and \eqref{eq:single} the functional $f$ is $(s',K')$-dominated with $K'=4CKs(1+\log K)$. The constant $K'$ enters Theorem~\ref{thm:dominated} only through $\log K'$. So Theorem~\ref{thm:main} follows from Theorem~\ref{thm:dominated}, except for the explicit dependence of the constant on $s$.
+
+\section{Proof of Theorem~\ref{thm:dominated}}\label{sec:proof2}
+
+The scheme is the same as in Section~\ref{sec:proof1}. But now the lifts of $c_j^x$ are not controlled by $\|c_j^x\|_E$ for each $x$. Their size is controlled on average over $j$ and $x$, by Lemma~\ref{lem:BD} for vector-valued functions.
+
+\subsection{Reductions}\label{subsec:reductions2}
+If $J\subset\{1,\dots,n\}$, then $\E\|\sum_{j\in J}\eps_jf_j\|\le\E\|\sum_j\eps_jf_j\|$. So we may treat separately the $f_j$ for which the condition of Definition~\ref{def:dominated} holds as displayed, and those for which it holds with $x$ and $y$ interchanged. By symmetry we may assume that all $f_j$ are of the first kind, with $\nu_j$, $m_j$ and $\psi_j$. We may also assume that $f_j\ne0$.
+
+Let $f_j^N$ be as in Section~\ref{subsec:reduction}. It is represented also by the trigonometric polynomial
+\[
+\psi_j^N(x,y)=\iint F_N(x-t)F_N(y-u)\psi_j(t,u)\,d\nu_j(u)\,dm_j(t) ,
+\]
+because $\iint g\psi_j^N=\iint(\sigma_Ng)\psi_j\,d\nu_j\,dm_j=f_j(\sigma_Ng)$. Let $V_j=\frac12(1+F_N*\nu_j)\ge\frac12$, so that $\int V_j=1$, and for functions $\eta$ on $\T$ put
+\[
+\|\eta\|_{(j)}=\Bigl(\int|\eta|^rV_j^{1-r}\,dy\Bigr)^{1/r} .
+\]
+By H\"older's inequality for the measure $F_N(y-u)\,d\nu_j(u)$
+\[
+\Bigl|\int F_N(y-u)\psi_j(t,u)\,d\nu_j(u)\Bigr|^r\le\bigl(2V_j(y)\bigr)^{r-1}\int F_N(y-u)|\psi_j(t,u)|^r\,d\nu_j(u) .
+\]
+So the norm $\|\cdot\|_{(j)}$ of the inner integral is at most $2\|\psi_j(t,\cdot)\|_{L^r(\nu_j)}$, and by Minkowski's inequality
+\[
+\int\|\psi_j^N(x,\cdot)\|_{(j)}\,dx\le2\int\|\psi_j(t,\cdot)\|_{L^r(\nu_j)}\,dm_j(t)\le2K\|f_j\|\le4K\|f_j^N\|
+\]
+for large $N$. As in Section~\ref{subsec:reduction} it suffices to prove the inequality for the functionals $f_j^N$. From now on we write $f_j$ and $\psi_j$ for $f_j^N$ and $\psi_j^N$. So $f_j\ne0$ is a trigonometric polynomial with spectrum in $\{(-m,-n):m,n\ge0\}$, $\psi_j$ is a trigonometric polynomial, $\psi_j-f_j\in\cZ$, and
+\begin{equation}\label{eq:kj}
+k_j(x):=\|\psi_j(x,\cdot)\|_{(j)}\text{ is continuous},\qquad\int k_j\,dx\le4K\|f_j\|_* .
+\end{equation}
+
+\subsection{The function \texorpdfstring{$\Psi$}{Psi}}\label{subsec:Psi2}
+Define $\Lambda$, $\lambda_j$, $M$, $F(\eps)$ and $u$ as in Section~\ref{subsec:projection}, and put
+\[
+\fk(x)=\frac1{4K\Lambda}\sum_j\lambda_jk_j(x),\qquad\int\fk\le\sum_j\lambda_j^2=1 .
+\]
+Let $\Psi$ be the outer function with $|\Psi|=u+M(1+\fk)$. Then $|\Psi|$ is continuous and at least $M$, and $\int|\Psi|\le4M$. With this $\Psi$ define $\cR$, $a(\eps)$ and $c_j^x$ as in Section~\ref{subsec:projection}, and let $\tilde c_j^{\,x}=(\cR\psi_j)(x,\cdot)$. As in the proof of \eqref{eq:slices} we have for a.e.\ $x$
+\[
+a(\eps)(x,\cdot)-\sum_j\eps_jc_j^x\in H^1_0,\qquad \tilde c_j^{\,x}-c_j^x\in H^1_0,\qquad\int\|c_j^x\|_E\,dx\ge\|f_j\|_* .
+\]
+Let $\tilde k_j(x)=\|\tilde c_j^{\,x}\|_{(j)}$ and $\cN(x)=\bigl(\sum_j\lambda_j^2(\tilde k_j(x)/\lambda_j)^{1/2}\bigr)^2$. We claim that
+\begin{equation}\label{eq:N}
+\int\cN(x)\,dx\le C_rK\Lambda .
+\end{equation}
+We apply Lemma~\ref{lem:BD} with $P=2$, $q=\frac12$ and the set $\Sigma=\{1,\dots,n\}$ with $m(\{j\})=\lambda_j^2$. The spaces are $X_j=L^r(\T,V_j\,dy)$, whose constants are at most $A_r$, and the function is $\widetilde F(x,j)=\Psi(x)^{-1/2}\psi_j(x,\cdot)/(\lambda_jV_j)$. Since $\|\eta/V_j\|_{L^r(V_jdy)}=\|\eta\|_{(j)}$, we have
+\[
+\int\|\widetilde F(x,j)\|\,dm(j)=|\Psi|^{-1/2}\sum_j\lambda_jk_j=4K\Lambda|\Psi|^{-1/2}\fk,\qquad\|R_-^x\widetilde F(x,j)\|=|\Psi|^{-1/2}\tilde k_j(x)/\lambda_j .
+\]
+So, because $|\Psi|\ge M\fk$,
+\[
+\int|\Psi|^{-1}\cN^2\,dx\le C_r\int|\Psi|^{-1}(4K\Lambda\fk)^2\,dx\le C_r\frac{(K\Lambda)^2}M\int\fk\,dx\le C_r\frac{(K\Lambda)^2}M ,
+\]
+and $\int\cN\le(\int|\Psi|)^{1/2}(\int|\Psi|^{-1}\cN^2)^{1/2}\le C_rK\Lambda$. This proves \eqref{eq:N}.
+
+\subsection{The weight and the inequality for fixed \texorpdfstring{$x$}{x}}\label{subsec:pointwise2}
+Define $v$, $G$, $w$ and $\cS$ as in Section~\ref{subsec:weight}, with the present $V_j$ and $a(\eps)$. The proof of \eqref{eq:S} used only $|\Psi|\ge u$ and $\int|\Psi|\le CM$. So \eqref{eq:S} holds. Let $H\ge1$ and
+\[
+1-q=\bigl(192\,r'(1+\log H)\bigr)^{-1} .
+\]
+We claim that for a.e.\ $x$
+\begin{equation}\label{eq:pointwise2}
+\sum_j\lambda_j\|c_j^x\|_E\le C\,\cS(x)+\frac2H\,\cN(x)
+\end{equation}
+with an absolute constant $C$. Fix $x$, and let $\alpha_j=\|c_j^x\|_E$, $J_\ell$ and $p_\ell$ be as in Section~\ref{subsec:pointwise}. If $2^\ell<\cN(x)/H$, then $\sum_{j\in J_\ell}\lambda_j\alpha_j\le2^{\ell+1}p_\ell\le\frac2H\cN(x)p_\ell$. The sum over these $\ell$ is at most $\frac2H\cN(x)$.
+
+Now let $2^\ell\ge\cN(x)/H$ and $J_\ell\ne\emptyset$. If $\cN(x)=0$, then all $\tilde c_j^{\,x}$ vanish, so $\alpha_j=0$ for all $j$, and there is nothing to prove. Let $\cN(x)>0$. Since $\sum_j\lambda_j^2(\tilde k_j(x)/\lambda_j)^{1/2}=\cN(x)^{1/2}$, Chebyshev's inequality shows that the sum of $\lambda_j^2$ over all $j$ with $(\tilde k_j(x)/\lambda_j)^{1/2}>\frac2{p_\ell}\cN(x)^{1/2}$ is less than $\frac{p_\ell}2$. Hence the set
+\[
+J_\ell'=\Bigl\{j\in J_\ell:\tilde k_j(x)\le\frac4{p_\ell^2}\cN(x)\lambda_j\Bigr\}\qquad\text{satisfies}\qquad p'_\ell:=\sum_{j\in J'_\ell}\lambda_j^2\ge\frac{p_\ell}2 .
+\]
+For $j\in J'_\ell$ the function $2^{-\ell}\tilde c_j^{\,x}$ is a lift of $2^{-\ell}c_j^x$ with
+\[
+\|2^{-\ell}\tilde c_j^{\,x}\|_{(j)}\le\frac4{p_\ell^2}2^{-\ell}\cN(x)\lambda_j\le\frac{4H}{p_\ell^2}\lambda_j .
+\]
+We form $a'_\eps$ as in Section~\ref{subsec:pointwise} with $J'_\ell$ instead of $J_\ell$ and apply Proposition~\ref{prop:onevar} with $J=J'_\ell$ and with $4H/p_\ell^2$ in place of $K$. This gives
+\[
+2\cdot2^{-\ell q}\cS(x)^q\ge c\Bigl(\frac{p_\ell}2\Bigl(\frac{p_\ell^2}{4C_1H}\Bigr)^{r'}\Bigr)^{4(1-q)}\Bigl(\frac{p_\ell}2\Bigr)^{1/2}\ge c'p_\ell^{4(1-q)(1+2r')+\frac12}\ge c'p_\ell^{9/16} .
+\]
+Here we used $(4C_1H)^{4r'(1-q)}=\exp\frac{\log(4C_1)+\log H}{48(1+\log H)}\le C$ and $4(1-q)(1+2r')\le12r'(1-q)\le\frac1{16}$. As in Section~\ref{subsec:pointwise} we get $2^\ell p_\ell^{4/7}\le C\cS(x)$ for all these $\ell$, and the sum of $2^{\ell+1}p_\ell$ over them is at most $C\cS(x)$. This proves \eqref{eq:pointwise2}.
+
+\subsection{End of the proof}\label{subsec:end2}
+We integrate \eqref{eq:pointwise2} and use \eqref{eq:S} and \eqref{eq:N}:
+\[
+\Lambda\le\int\sum_j\lambda_j\|c_j^x\|_E\,dx\le\frac C{1-q}\,M+\frac{2C_rK}H\,\Lambda .
+\]
+Choose $H=\max(1,4C_rK)$. Then $\Lambda\le\frac{2C}{1-q}M=384\,C\,r'(1+\log H)M\le C'_r(1+\log K)M$. This is Theorem~\ref{thm:dominated}.\qed
+
+\section{Proof of Theorem~\ref{thm:Lp} and Corollary~\ref{cor:outer}}\label{sec:proof3}
+
+\begin{lemma}\label{lem:onevarLp}
+Let $1<p<\infty$ and let $a_\eps$, $\eps\in\{-1,1\}^n$, be trigonometric polynomials on $\T$ with $R_-a_\eps=\sum_j\eps_jS_j$ for all $\eps$. Then
+\[
+\Bigl\|\Bigl(\sum_j|S_j|^2\Bigr)^{1/2}\Bigr\|_{L^p(\T)}\le C_p\|Q\|_{L^p(\T)},\qquad Q:=\bigl(\E|a_\eps|^{7/8}\bigr)^{8/7} .
+\]
+\end{lemma}
+
+\begin{proof}
+The $S_j$ are polynomials in $e^{-iy}$. Let $|S|=(\sum_j|S_j|^2)^{1/2}$ and $\sigma=\|S\|_{L^p}$. We may assume that $\sigma>0$, and then $Q\not\equiv0$ and we may assume that $\|Q\|_p=1$. There are $b_j\in L^{p'}$ with $\|(\sum_j|b_j|^2)^{1/2}\|_{p'}=1$ and $\sum_j\int S_jb_j=\sigma$. Let $q_j$ be the projection of $b_j$ onto the frequencies $\ge0$. Then $\sum_j\int S_jq_j=\sigma$, and $|\bq|:=(\sum_j|q_j|^2)^{1/2}$ satisfies $\|\bq\|_{p'}\le C_p$ by the theorems of M. Riesz and of Marcinkiewicz and Zygmund. Since the $q_j\in H^{p'}$ do not all vanish, $\log|\bq|\in L^1$. Let $O\in H^{p'}$ be the outer function with $|O|=|\bq|$, and let $\vphi_j=q_j/O$. Then $\vphi_j\in H^\infty$ and $\sum_j|\vphi_j|^2=1$ a.e. Let $U_\eps$ be the functions of Lemma~\ref{lem:lifting} for $(\vphi_j)$.
+
+Put $g_0=(|O|^{p'}+Q^p)^{1/2}$, $G=G_{g_0}$ and $w=|G|^2$. Then $w\ge|O|^{p'}$, $w\ge Q^p$, $\int w\le C_p$ and $w>0$ a.e. Let $X_\eps=|a_\eps|w^{-1/p}$. Then
+\[
+\E X_\eps^{7/8}=(Qw^{-1/p})^{7/8}\le1\ \text{ a.e.},\qquad\int X_\eps w=\int|a_\eps|w^{1/p'}<\infty .
+\]
+For $T\ge1$ let $\tau_\eps$ and $Z_\eps$ be the functions $\rho$ and $Z$ of Lemma~\ref{lem:cutoff} for $X=X_\eps$ and this $T$. By \eqref{eq:Z}
+\begin{equation}\label{eq:Zeps}
+\E\int Z_\eps^{7/4}w\le C\,\E\int(X_\eps/T)^{7/8}w\le C_pT^{-7/8} .
+\end{equation}
+Consider $\cI=\E\int a_\eps\,OU_\eps\tau_\eps$. As $OU_\eps\tau_\eps\in H^{p'}$, we may replace $a_\eps$ by $R_-a_\eps$:
+\[
+\cI=\E\int\sum_j\eps_jS_j\,OU_\eps-\E\int\sum_j\eps_jS_j\,OU_\eps(1-\tau_\eps)=\sigma-\cI_2 .
+\]
+Let $\xi=\E|1-\tau_\eps|^2\le C$. By the Cauchy--Schwarz inequality in $\eps$ and H\"older's inequality in $y$
+\[
+|\cI_2|\le C\int|S||O|\xi^{1/2}\le C\sigma\Bigl(\int|O|^{p'}\xi^{p'/2}\Bigr)^{1/p'}\le C\sigma\Bigl(\int w\,\xi^{p'/2}\Bigr)^{1/p'} .
+\]
+By \eqref{eq:rho} and \eqref{eq:Zeps} $\int w\xi\le C\,\E\int Z_\eps^{7/4}w\le C_pT^{-7/8}$. Since $\int w\le C_p$ and $\xi\le C$, it follows that $\int w\,\xi^{p'/2}\le C_pT^{-\delta}$ with some $\delta=\delta(p)>0$. Hence $|\cI_2|\le\sigma/2$ if $T=T(p)$ is large. On the other hand
+\[
+|\cI|\le C\,\E\int|a_\eps||\tau_\eps||O|\le C\int w^{1/p}|O|\,\E\min(X_\eps,T)\le CT\Bigl(\int w\Bigr)^{1/p}\|O\|_{p'}\le C_p .
+\]
+So $\sigma\le2C_p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Lp}]
+First let all $H(\eps)$ be trigonometric polynomials, and let $a(\eps)=R_-^xH(\eps)$. For fixed $y$ Lemma~\ref{lem:BD} with $P=p$, $q=\frac78$, $\Sigma=\{-1,1\}^n$ and $X_\sigma=\C$ gives
+\[
+\int\bigl(\E|a(\eps)|^{7/8}\bigr)^{8p/7}dx\le C_p\int\bigl(\E|H(\eps)|\bigr)^p\,dx ,
+\]
+and we integrate this in $y$. For fixed $x$ we have $R_-^ya(\eps)(x,\cdot)=\sum_j\eps_jF_j(x,\cdot)$. So Lemma~\ref{lem:onevarLp} gives
+\[
+\int\Bigl(\sum_j|F_j|^2\Bigr)^{p/2}dy\le C_p\int\bigl(\E|a(\eps)|^{7/8}\bigr)^{8p/7}dy ,
+\]
+and we integrate this in $x$. For general $H(\eps)\in L^p(\T^2)$ we apply the result to the convolutions of $H(\eps)$ with $F_N(x)F_N(y)$ and let $N\to\infty$. The convolution with this positive kernel of integral $1$ does not increase $\|\E|H(\eps)|\|_p$, and it commutes with $\cK$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:outer}]
+Let $H(\eps)=\Phi^{-1}F(\eps)$. Since $|F(\eps)|\le2^n|\Phi|^2$, this is a bounded function. Multiplication by $\Phi^{-1}\in H^\infty(\D^2)$ maps $\cZ\cap L^2(\T^2)$ into $\cZ$: if at least one coordinate of a frequency is positive, then this coordinate stays positive if we add an element of $\{0,1,2,\dots\}^2$. So $\cK H(\eps)=\sum_j\eps_j\cK(\Phi^{-1}f_j)$, and Theorem~\ref{thm:Lp} with $p=2$ gives
+\[
+\iint\sum_j|\cK(\Phi^{-1}f_j)|^2\le C\iint\bigl(\E|\Phi^{-1}F(\eps)|\bigr)^2\le C\iint|\Phi|^2 .
+\]
+Let $\psi_j=\Phi\,\cK(\Phi^{-1}f_j)=f_j-\Phi(1-\cK)(\Phi^{-1}f_j)$. Then $\psi_j\in f_j+\cZ$ and
+\[
+\iint\Bigl(\sum_j|\psi_j|^2\Bigr)^{1/2}\le\|\Phi\|_2\,\Bigl\|\Bigl(\sum_j|\cK(\Phi^{-1}f_j)|^2\Bigr)^{1/2}\Bigr\|_2\le C\iint|\Phi|^2 .
+\]
+Finally $\bigl(\sum_j\|f_j\|_*^2\bigr)^{1/2}\le\bigl(\sum_j\|\psi_j\|_1^2\bigr)^{1/2}\le\iint(\sum_j|\psi_j|^2)^{1/2}$ by Minkowski's inequality.
+\end{proof}
+
+\section{Where the logarithm comes from, and strips}\label{sec:strips}
+
+In Sections~\ref{sec:proof1} and~\ref{sec:proof2} one weight $w(y)$ is used for all $x$. In this section we use a weight that changes with $x$. We show that only those scales of $x$ contribute to the logarithm on which the density of $y$ for given $x$ changes with $x$. For functionals that are carried by a strip of width $\delta$ around the diagonal we get the cotype $2$ inequality with a constant that does not depend on $\delta$. Proposition~\ref{prop:onevar} is not used in this section.
+
+\subsection{Results}\label{subsec:stripresults}
+For $\zeta\in\D$ let $P_\zeta(x)=(1-|\zeta|^2)\,|e^{ix}-\zeta|^{-2}$ be the Poisson kernel. For $0<\delta\le1$ and $g\in H^\infty(\D^2)$ let
+\[
+(\cP_\delta g)(x,y)=g\bigl((1-\delta)e^{ix},y\bigr) .
+\]
+This is the convolution in $x$ with the kernel $P_{1-\delta}$, so $\cP_\delta$ is a contraction. All functionals in this section are represented by functions in $L^1(\T^2)$. Therefore they act also on $H^\infty(\D^2)$, with the same norm (Fej\'er means). If $f$ is represented by $F$ and $\eta\in H^\infty$ is a function of $x$, then $\eta f$ denotes the functional that is represented by $\eta(x)F(x,y)$. So $(\eta f)(g)=f(\eta g)$.
+
+\begin{definition}\label{def:regular}
+Let $0<\delta\le1$ and $B\ge1$. A measurable function $\varpi_x(y)\ge0$ on $\T^2$ is a \emph{$\delta$-regular density} with constant $B$ if $\int\varpi_x(y)\,dy\le1$ for every $x$, and if $\varpi_x(y)\le B\varpi_{x'}(y)$ for all $y$ whenever $|e^{ix}-e^{ix'}|\le\delta$. Let $K\ge1$. A functional $f$ is \emph{$K$-dominated by $\varpi$} if it is represented by a function $F$ that vanishes where $\varpi$ vanishes, and
+\begin{equation}\label{eq:domvarpi}
+\iint|F(x,y)|^2\,\varpi_x(y)^{-1}\,dx\,dy\le K^2\|f\|^2 .
+\end{equation}
+\end{definition}
+
+For example, \eqref{eq:domvarpi} holds if $|F(x,y)|\le K\|f\|\,\varpi_x(y)$.
+
+\begin{theorem}\label{thm:local}
+There are absolute constants $C$ and $C_0$ with the following property. Let $\varpi$ be a $\delta$-regular density with constant $B$, let $K\ge1$, and let $f_1,\dots,f_n$ be $K$-dominated by $\varpi$. Then there is $\eta\in H^\infty$ with $\|\eta\|_\infty\le C_0$ and
+\begin{equation}\label{eq:local}
+\Bigl(\sum_j\|f_j\|^2\Bigr)^{1/2}\le C(1+\log B+\log K)\,\E\Bigl\|\sum_j\eps_jf_j\Bigr\|+2\Bigl(\sum_j\bigl\|(\eta f_j)\circ\cP_\delta\bigr\|^2\Bigr)^{1/2} .
+\end{equation}
+\end{theorem}
+
+The functionals $(\eta f_j)\circ\cP_\delta$ contain only the scales of $x$ above $\delta$, because the Fourier coefficient $\hat g(k,l)$ enters $\cP_\delta g$ with the factor $(1-\delta)^k$. So the scales below $\delta$ cost only the factor $C(1+\log B+\log K)$, no matter how much $\varpi_x$ changes on the coarser scales. By Lemma~\ref{lem:onescale} below each dyadic scale above $\delta$ costs at most a constant. Hence the last term in \eqref{eq:local} is always at most $C(1+\log\frac1\delta)\,\E\|\sum_j\eps_jf_j\|$; see \eqref{eq:scales}. For strips this loss does not occur.
+
+\begin{corollary}\label{cor:strips}
+There is an absolute constant $C$ with the following property. Let $b$ be an inner function on $\D$ with $b(0)=0$, and let $\gamma=b$ or $\gamma=\bar b$ on $\T$; for instance $\gamma(y)=e^{iy}$ or $\gamma(y)=e^{-iy}$. Let $0<\delta\le1$ and $K\ge1$, and let $f_1,\dots,f_n$ be represented by functions $F_j$ with
+\begin{equation}\label{eq:strip}
+F_j(x,y)=0\ \text{ if }\ |e^{ix}-\gamma(y)|\ge\delta,\qquad\Bigl(\delta\iint|F_j|^2\,dx\,dy\Bigr)^{1/2}\le K\|f_j\| .
+\end{equation}
+Then
+\[
+\Bigl(\sum_j\|f_j\|^2\Bigr)^{1/2}\le C(1+\log K)\,\E\Bigl\|\sum_j\eps_jf_j\Bigr\|_{A(\D^2)^*} .
+\]
+\end{corollary}
+
+For fixed $y$ the set of all $x$ with $|e^{ix}-\gamma(y)|<\delta$ has measure at most $\delta/2$. So \eqref{eq:strip} holds if $|F_j|\le K\|f_j\|\,\delta^{-1}$ on the strip $\{|e^{ix}-\gamma(y)|<\delta\}$ and $F_j=0$ outside the strip. There is no bound for the rank of such functionals, and Theorem~\ref{thm:dominated} gives only the constant $C(1+\log K+\log\frac1\delta)$. In Corollary~\ref{cor:strips} the constant does not depend on $\delta$. By symmetry Theorem~\ref{thm:local} and Corollary~\ref{cor:strips} hold also with $x$ and $y$ interchanged.
+
+These results do not answer the questions of Section~\ref{subsec:questions}. A strip has only one scale. We do not know what happens for couplings of $x$ and $y$ on many scales, for instance for densities $\varpi_x(y)=\rho(x-y)$ with an arbitrary probability density $\rho$ on $\T$ and a constant that does not depend on $\rho$.
+
+The idea of the proof is the following. The kernel of $R_-$ decays only like $|x-t|^{-1}$. Therefore points $x$ and $t$ at all distances interact in the first step of Section~\ref{sec:proof1}, and the weight must be the same for all $x$. Now we use $(1-\cP_\delta)R_-$ instead of $R_-$. The kernel of this operator decays like $\delta|x-t|^{-2}$, and so the weight may change with $x$ on the scale $\delta$.
+
+\subsection{Two lemmas}\label{subsec:striplemmas}
+
+\begin{lemma}\label{lem:onefunction}
+There is an absolute constant $C$ with the following property. Let $w=|G_{g_0}|^2$ be as in Lemma~\ref{lem:cutoff}, let $H\ge1$ and $1-q=\bigl(8(1+\log H)\bigr)^{-1}$. Let $a,c\in L^1(\T)$ with $a-c\in H^1_0$ and $(\int|c|^2w^{-1})^{1/2}\le H\|c\|_E$. Then $\|c\|_E\le C\bigl(\int|a|^qw^{1-q}\bigr)^{1/q}$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\|c\|_E=1$ and that $s:=\int|a|^qw^{1-q}\le1$. By Fact~1 of Section~\ref{subsec:duality} there is $\psi\in H^\infty$ with $\|\psi\|_\infty\le1$ and $\int c\psi=1$. Let $T\ge1$. We apply Lemma~\ref{lem:cutoff} with $X=|a|/w$ and with this $T$, and write $\tau$ for the function $\rho$ of the lemma. Since $q\ge\frac78$,
+\[
+\int Z^{7/4}w\le C\int_{\{|a|>Tw\}}\Bigl(\frac{|a|}{Tw}\Bigr)^{7/8}w\le C\int\Bigl(\frac{|a|}{Tw}\Bigr)^qw=CT^{-q}s\le CT^{-7/8} .
+\]
+Since $c-a\in H^1_0$ and $\psi\tau\in H^\infty$, we have $1=\int c\psi=\int a\psi\tau+\int c\psi(1-\tau)$. Here
+\begin{gather*}
+\Bigl|\int a\psi\tau\Bigr|\le C\int\min(|a|,Tw)\le C\int|a|^q(Tw)^{1-q}=CT^{1-q}s,\\
+\Bigl|\int c\psi(1-\tau)\Bigr|\le H\Bigl(\int|1-\tau|^2w\Bigr)^{1/2}\le CH\Bigl(\int Z^{7/4}w\Bigr)^{1/2}\le C'HT^{-7/16} .
+\end{gather*}
+For $T=(2C'H)^{16/7}$ the last quantity is $\frac12$. So $s\ge cT^{-(1-q)}=c\,(2C'H)^{-\frac{16}7(1-q)}\ge c'$ by the choice of $q$, and $s^{1/q}\ge c''$.
+\end{proof}
+
+\begin{lemma}\label{lem:onescale}
+There is an absolute constant $C$ with the following property. For $\chi\in H^1$ let
+\[
+(\cT g)(x,y)=\int\chi(t)g(x-t,y)\,dt .
+\]
+Then for all functionals $f_1,\dots,f_n$ that are represented by functions $F_1,\dots,F_n\in L^1(\T^2)$
+\[
+\Bigl(\sum_j\|f_j\circ\cT\|^2\Bigr)^{1/2}\le C\|\chi\|_1\,\E\Bigl\|\sum_j\eps_jf_j\Bigr\| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $M=\E\|\sum_j\eps_jf_j\|$. We may assume that $M>0$. Let $F(\eps)\in L^1(\T^2)$ represent $\sum_j\eps_jf_j$ with $\E\|F(\eps)\|_1\le2M$. For $F\in L^1(\T^2)$ put $F^\chi(x,y)=\int\chi(t)F(x+t,y)\,dt$. If $F$ represents $f$, then $F^\chi$ represents $f\circ\cT$, and $F^\chi$ has only frequencies $\le0$ in $x$. Let $h=F(\eps)-\sum_j\eps_jF_j\in\cZ$. For $l\ge0$ the function $x\mapsto\int h(x,y)e^{ily}\,dy$ has only frequencies $\ge1$. So $\int h^\chi(x,y)e^{ily}\,dy=0$ for a.e.\ $x$, that is, $h^\chi(x,\cdot)\in H^1_0$ for a.e.\ $x$. Since $E$ has cotype $2$, Minkowski's inequality gives
+\begin{align*}
+2\|\chi\|_1M&\ge\int\E\Bigl\|\sum_j\eps_jF_j^\chi(x,\cdot)\Bigr\|_E\,dx\ge c\int\Bigl(\sum_j\|F_j^\chi(x,\cdot)\|_E^2\Bigr)^{1/2}dx\\
+&\ge c\Bigl(\sum_j\Bigl(\int\|F_j^\chi(x,\cdot)\|_E\,dx\Bigr)^2\Bigr)^{1/2}\ge c\Bigl(\sum_j\|f_j\circ\cT\|^2\Bigr)^{1/2} .\qedhere
+\end{align*}
+\end{proof}
+
+We use the lemma for differences of the operators $\cP_\delta$.
+\begin{itemize}
+\item[(a)] Let $2\delta\le1$ and $\cT=\cP_\delta-\cP_{2\delta}$. Then
+\[
+\chi(x)=\frac1{1-(1-\delta)e^{ix}}-\frac1{1-(1-2\delta)e^{ix}}=\frac{\delta e^{ix}}{\bigl(1-(1-\delta)e^{ix}\bigr)\bigl(1-(1-2\delta)e^{ix}\bigr)} ,
+\]
+and $\|\chi\|_1\le\delta\,\delta^{-1/2}(2\delta)^{-1/2}\le1$ by the Cauchy--Schwarz inequality.
+\item[(b)] Let $\frac12\le\delta\le1$ and $\cT=\cP_\delta-\cP_1$. Then $\chi(x)=(1-\delta)e^{ix}\bigl(1-(1-\delta)e^{ix}\bigr)^{-1}$ and $|\chi|\le1$.
+\item[(c)] We have $(\cP_1g)(x,y)=g(0,y)$. Let $m_j(y)=\int F_j(x,y)\,dx$. Then $\|\sum_jt_jf_j\circ\cP_1\|=\|\sum_jt_jm_j\|_E$ for all scalars $t_j$. So the cotype $2$ of $E$ gives $(\sum_j\|f_j\circ\cP_1\|^2)^{1/2}\le C\,\E\|\sum_j\eps_jf_j\|$.
+\end{itemize}
+By (a)--(c) and the triangle inequality we have, with $M=\E\|\sum_j\eps_jf_j\|$,
+\begin{equation}\label{eq:scales}
+\begin{aligned}
+\Bigl(\sum_j\bigl\|f_j\circ(\cP_\delta-\cP_{2^i\delta})\bigr\|^2\Bigr)^{1/2}&\le C\,i\,M\qquad(i\ge1,\ 2^i\delta\le1),\\
+\Bigl(\sum_j\|f_j\circ\cP_\delta\|^2\Bigr)^{1/2}&\le C\Bigl(1+\log\frac1\delta\Bigr)M .
+\end{aligned}
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:local}}\label{subsec:proof4}
+
+\emph{Step 0: reductions and notation.} Let $\Lambda=(\sum_j\|f_j\|^2)^{1/2}$ and $M=\E\|\sum_j\eps_jf_j\|$. We may assume that $f_j\ne0$ for all $j$. Since $f_j=\E\,\eps_j\sum_k\eps_kf_k$, we have $\|f_j\|\le M$, and so $M>0$. Let $F_j$ be the function in Definition~\ref{def:regular} for $f_j$. If we replace $F_j$ by $F_j\one_{\{|F_j|\le R\}}$ with a large $R$, then $\Lambda$, $M$ and the last term in \eqref{eq:local} change as little as we please, uniformly for all $\eta$ with $\|\eta\|_\infty\le C_0$, and the new functionals are $2K$-dominated by $\varpi$. Since $M>0$, these errors are absorbed by the first term on the right side of \eqref{eq:local}. So we may assume that all $F_j$ are bounded.
+
+Let $\vrho=1-\delta$ and $d(x,t)=|e^{ix}-e^{it}|$. Divide $\T$ into $\lceil1/\delta\rceil$ arcs of equal length, and let $\cD$ be the set of these arcs. Then $\frac\delta2\le|I|\le\delta$ for $I\in\cD$. For $I,J\in\cD$ let $r_{IJ}-1$ be the distance of $I$ and $J$ in the cyclic order, so that $r_{II}=1$ and $r_{IJ}=2$ for neighbours. Let $3I$ be the union of all $J\in\cD$ with $r_{IJ}\le2$. Then
+\begin{equation}\label{eq:arcs}
+\sum_{J\in\cD}r_{IJ}^{-3/2}\le C,\qquad d(x,t)\ge c\,\delta\,r_{IJ}\ \ (x\in I,\ t\in J\not\subset3I),\qquad d(x,t)\le C\delta\ \ (x,t\in3I) .
+\end{equation}
+We say that a function $\phi\ge0$ on $\T$ is \emph{slowly varying} if $\phi(x)\le100\,\phi(x')$ whenever $x$ and $x'$ belong to the same arc of $\cD$. Examples are $P_\zeta$ with $|\zeta|\le1-\delta$, the functions $x\mapsto\delta(\delta+d(x,t))^{-2}$, and all sums and integrals of such functions with nonnegative coefficients.
+
+By the Hahn--Banach theorem the norm of the functional that is represented by $P\in L^1(\T^2)$ is $\inf\{\|P+h\|_1:h\in\cZ\}$, because $H^\infty(\D^2)$ is the annihilator of $\cZ$ in $L^\infty(\T^2)$. Trigonometric polynomials are dense in $\cZ$ (Fej\'er means). So there are trigonometric polynomials $h(\eps)\in\cZ$ such that
+\[
+F(\eps):=\sum_j\eps_jF_j+h(\eps)\qquad\text{satisfies}\qquad\E\|F(\eps)\|_1\le2M .
+\]
+All functions $F_j$ and $F(\eps)$ are bounded.
+
+\emph{Step 1: the outer function.} Let
+\[
+u(x)=\E\int|F(\eps;x,y)|\,dy,\qquad u^\sharp(x)=M+\int\frac{\delta}{(\delta+d(x,t))^2}\,u(t)\,dt .
+\]
+Then $\int u\le2M$ and $\int u^\sharp\le CM$. For $I\in\cD$ we have $u^\sharp(x)\le Cu^\sharp(x')$ if $x,x'\in3I$, and $u^\sharp\ge c\,\delta^{-1}\int_Iu$ on $I$. Let $\Psi$ be the outer function with
+\[
+|\Psi|=1+u/u^\sharp\quad\text{on }\T .
+\]
+Since $u$ is bounded and $u^\sharp\ge M$, all powers $\Psi^s$, $s\in\R$, belong to $H^\infty$. We have $|\Psi|\ge1$, $|\Psi|\ge u/u^\sharp$ and $\int_I|\Psi|\le|I|+C\delta\le C|I|$ for $I\in\cD$. Therefore
+\begin{equation}\label{eq:slow}
+\int\phi\,|\Psi|\,dx\le C\int\phi\,dx\qquad\text{for every slowly varying }\phi .
+\end{equation}
+In particular $\int|\Psi|\le C$. With $\phi=P_\zeta$ and Jensen's inequality we get
+\begin{equation}\label{eq:Psidisc}
+1\le|\Psi(\zeta)|=\exp\int P_\zeta\log|\Psi|\,dx\le\int P_\zeta|\Psi|\,dx\le C\qquad(|\zeta|\le1-\delta) .
+\end{equation}
+Let $\eta(x)=\Psi^{1/2}(\vrho e^{ix})\,\Psi^{-1/2}(e^{ix})$. Then $\eta\in H^\infty$ and $\|\eta\|_\infty\le C_0$ with an absolute constant $C_0$.
+
+\emph{Step 2: the projection.} On functions of $x\in\T$ let $\cP_\delta$ also denote the convolution with the even kernel $P_{1-\delta}$. It has the multiplier $\vrho^{|k|}$. For bounded $F$ put
+\[
+\cR_\delta F=\Psi^{1/2}(x)\,(1-\cP_\delta)R_-^x\bigl(\Psi^{-1/2}F\bigr)\in L^2(\T^2) .
+\]
+We first show: if $F$ represents $f$, then $\cR_\delta F$ represents $f-(\eta f)\circ\cP_\delta$. We have
+\[
+1-(1-\cP_\delta)R_-=(1-\cP_\delta)(1-R_-)+\cP_\delta .
+\]
+The function $\Psi^{1/2}(1-\cP_\delta)(1-R_-^x)(\Psi^{-1/2}F)$ belongs to $\cZ$, because for almost every $y$ it belongs to $\Psi^{1/2}H^2_0\subset H^2_0$ as a function of $x$. Hence for $g\in A(\D^2)$
+\[
+\iint Fg-\iint(\cR_\delta F)g=\iint\Psi^{1/2}\cP_\delta(\Psi^{-1/2}F)\,g=\iint\Psi^{-1/2}F\,\cP_\delta(\Psi^{1/2}g)=\iint F\,\eta\,\cP_\delta g ,
+\]
+because $\cP_\delta(\Psi^{1/2}g)(x,y)=\Psi^{1/2}(\vrho e^{ix})\,g(\vrho e^{ix},y)$. This proves the claim.
+
+Let $a(\eps)=\cR_\delta F(\eps)$ and $c_j^x=(\cR_\delta F_j)(x,\cdot)$. For a.e.\ $x$
+\begin{equation}\label{eq:slices4}
+a(\eps)(x,\cdot)-\sum_j\eps_jc_j^x\in H^1_0,\qquad\bigl\|f_j-(\eta f_j)\circ\cP_\delta\bigr\|\le\int\|c_j^x\|_E\,dx .
+\end{equation}
+The difference in the first claim is $(\cR_\delta h(\eps))(x,\cdot)$. If $h(\eps)=\sum_nh_n(x)e^{iny}$, then for $n\le0$ the function $h_n$ has only frequencies $\ge1$, and $R_-(\Psi^{-1/2}h_n)=0$. So only the frequencies $n\ge1$ in $y$ occur in $\cR_\delta h(\eps)$. The second claim follows from the first part of this step.
+
+The operator $\cP_\delta R_-$ has the kernel $(1-\vrho e^{-i(x-t)})^{-1}$, which is bounded by $\delta^{-1}$. The operator $(1-\cP_\delta)R_-$ has for $x\ne t$ the kernel $k_\delta(x-t)$ with
+\begin{equation}\label{eq:kdelta}
+k_\delta(s)=\frac1{1-e^{-is}}-\frac1{1-\vrho e^{-is}}=\frac{\delta e^{-is}}{(1-e^{-is})(1-\vrho e^{-is})},\qquad|k_\delta(x-t)|\le\frac{3\delta}{d(x,t)\,(\delta+d(x,t))} .
+\end{equation}
+For the estimate note that $|1-\vrho e^{-is}|$ is at least $\delta$ and at least $|1-e^{-is}|-\delta$, so it is at least $\frac13(\delta+|1-e^{-is}|)$.
+
+\emph{Step 3: the weight.} For $J\in\cD$ let $x_J$ be the centre of $J$ and $\varpi_J=\varpi_{x_J}$. If $x\in J$, then we can go from $x$ to $x_J$ in at most four steps of size at most $\delta$. So $B^{-4}\varpi_J\le\varpi_x\le B^4\varpi_J$ for $x\in J$. For $I\in\cD$ let
+\[
+v_I=1+\sum_{J\in\cD}r_{IJ}^{-3/2}\varpi_J,\qquad g_I=v_I^{1/2},\qquad w_I=|G_{g_I}|^2 .
+\]
+By Section~\ref{subsec:cutoff} and \eqref{eq:arcs} we have $w_I\ge v_I\ge1$ and $\int w_I\le2\int v_I\le C$. For $x\in I$ we put $w_x=w_I$.
+
+\emph{Step 4: the size of the $c_j^x$.} Let $\mathfrak K(x)=\bigl(\sum_j\int|c_j^x(y)|^2w_x(y)^{-1}\,dy\bigr)^{1/2}$. We claim that
+\begin{equation}\label{eq:frakK}
+\int\mathfrak K(x)\,dx\le CB^2K\Lambda .
+\end{equation}
+Fix $j$ and $y$. Let $\mu(t)=\Psi^{-1/2}(t)F_j(t,y)$ and $A_J=\bigl(\int_J|F_j(t,y)|^2\varpi_t(y)^{-1}\,dt\bigr)^{1/2}$. Since $|\Psi|\ge1$, we have $\int_J|\mu|^2\le B^4\varpi_J(y)A_J^2$. For $x\in I\in\cD$ we write $c_j^x(y)=\Psi^{1/2}(x)\bigl(\alpha(x)+\beta(x)\bigr)$ with
+\[
+\alpha=(1-\cP_\delta)R_-(\mu\one_{3I}),\qquad\beta(x)=\int_{\T\setminus3I}k_\delta(x-t)\mu(t)\,dt .
+\]
+The operator $(1-\cP_\delta)R_-$ is a contraction of $L^2(\T)$, and $w_I\ge v_I\ge c\,\varpi_J$ for $J\subset3I$. So
+\[
+\int_I|\alpha|^2w_I(y)^{-1}\,dx\le w_I(y)^{-1}\sum_{J\subset3I}B^4\varpi_J(y)A_J^2\le CB^4\sum_{J\subset3I}A_J^2 .
+\]
+By \eqref{eq:kdelta} and \eqref{eq:arcs} we have for $x\in I$
+\begin{align*}
+|\beta(x)|&\le C\sum_Jr_{IJ}^{-2}\,\delta^{-1}\int_J|\mu|\le CB^2\delta^{-1/2}\sum_Jr_{IJ}^{-2}\,\varpi_J(y)^{1/2}A_J\\
+&\le CB^2\delta^{-1/2}\Bigl(\sum_Jr_{IJ}^{-3/2}\varpi_J(y)\Bigr)^{1/2}\Bigl(\sum_Jr_{IJ}^{-5/2}A_J^2\Bigr)^{1/2} ,
+\end{align*}
+and so $|\beta(x)|^2w_I(y)^{-1}\le CB^4\delta^{-1}\sum_Jr_{IJ}^{-5/2}A_J^2$. We integrate over $I$, whose length is at most $\delta$, sum over $I\in\cD$ and integrate in $y$:
+\[
+\iint|\Psi(x)|^{-1}|c_j^x(y)|^2w_x(y)^{-1}\,dy\,dx\le CB^4\int\sum_JA_J^2\,dy=CB^4\iint|F_j|^2\varpi^{-1}\le CB^4K^2\|f_j\|^2 .
+\]
+We sum over $j$ and get $\int|\Psi|^{-1}\mathfrak K^2\le CB^4K^2\Lambda^2$. Since $\int|\Psi|\le C$, the Cauchy--Schwarz inequality $\int\mathfrak K\le(\int|\Psi|)^{1/2}(\int|\Psi|^{-1}\mathfrak K^2)^{1/2}$ gives \eqref{eq:frakK}.
+
+\emph{Step 5: the inequality for fixed $x$.} Let $H\ge1$, $1-q=\bigl(8(1+\log H)\bigr)^{-1}$ and
+\[
+\cS(x)=\Bigl(\E\int|a(\eps)(x,y)|^qw_x(y)^{1-q}\,dy\Bigr)^{1/q} .
+\]
+We claim that for a.e.\ $x$
+\begin{equation}\label{eq:pointwise4}
+\Bigl(\sum_j\|c_j^x\|_E^2\Bigr)^{1/2}\le C\,\cS(x)+\frac CH\,\mathfrak K(x) .
+\end{equation}
+Fix $x$ outside a null set. Let $a_\eps=a(\eps)(x,\cdot)$, $c_\eps=\sum_j\eps_jc_j^x$, $N_\eps=\|c_\eps\|_E$ and $L_\eps=(\int|c_\eps|^2w_x^{-1})^{1/2}$. If $L_\eps\le HN_\eps$, then \eqref{eq:slices4} and Lemma~\ref{lem:onefunction} give $N_\eps^q\le C\int|a_\eps|^qw_x^{1-q}$. Otherwise $N_\eps<L_\eps/H$. So in both cases
+\[
+N_\eps^q\le C\int|a_\eps|^qw_x^{1-q}+(L_\eps/H)^q .
+\]
+We take the mean over $\eps$. Since $\E L_\eps^q\le(\E L_\eps^2)^{q/2}=\mathfrak K(x)^q$, we get $(\E N_\eps^q)^{1/q}\le C(\cS(x)+\mathfrak K(x)/H)$. By Kahane's inequality and the cotype $2$ of $E$ the left side is at least $c(\sum_j\|c_j^x\|_E^2)^{1/2}$.
+
+\emph{Step 6: the integral of $\cS$.} We claim that for $\frac12\le q<1$
+\begin{equation}\label{eq:S4}
+\int\cS(x)\,dx\le\frac C{1-q}\,M .
+\end{equation}
+Fix $\eps$ and $y$, and let $\mu(t)=\Psi^{-1/2}(t)F(\eps;t,y)$. For $x\in I\in\cD$ we write $a(\eps)(x,y)=a_1+a_2$ with $a_1=\Psi^{1/2}(x)R_-(\mu\one_{3I})(x)$ and
+\[
+a_2=\Psi^{1/2}(x)\Bigl(\int_{\T\setminus3I}k_\delta(x-t)\mu(t)\,dt-\int_{3I}\frac{\mu(t)\,dt}{1-\vrho e^{-i(x-t)}}\Bigr) .
+\]
+By \eqref{eq:kdelta} and \eqref{eq:arcs}
+\[
+|a_2|\le C|\Psi(x)|^{1/2}\int\frac\delta{(\delta+d(x,t))^2}\,|F(\eps;t,y)|\,dt .
+\]
+Let $\cS_1$ and $\cS_2$ be defined like $\cS$, with $a_1$ and $a_2$ in place of $a(\eps)$. Then $\cS\le2(\cS_1+\cS_2)$.
+
+For $\cS_2$ we use H\"older's inequality and $\int w_x\le C$:
+\[
+\cS_2(x)\le\Bigl(\int w_x\Bigr)^{(1-q)/q}\,\E\int|a_2|\,dy\le C|\Psi(x)|^{1/2}\int\frac\delta{(\delta+d(x,t))^2}\,u(t)\,dt .
+\]
+We integrate in $x$ and use $|\Psi|^{1/2}\le|\Psi|$ and \eqref{eq:slow}. This gives $\int\cS_2\le C\int u\le CM$.
+
+For $\cS_1$ we fix $I\in\cD$ and put $W_I=\int w_I\in[1,C]$. We apply Lemma~\ref{lem:BD} with $P=2$ and $X_\sigma=\C$, on the probability space $\{-1,1\}^n\times\T$ with the product of the uniform measure and $W_I^{-1}w_I\,dy$, to the bounded function
+\[
+\widetilde F(t;\eps,y)=\one_{3I}(t)\,\Psi(t)^{-1/2}F(\eps;t,y)/w_I(y) .
+\]
+As in the proof of \eqref{eq:S} this gives
+\[
+\int_I|\Psi|^{-1}\cS_1^2\,dx\le\Bigl(\frac C{1-q}\Bigr)^2\int_{3I}|\Psi|^{-1}u^2\,dx\le\Bigl(\frac C{1-q}\Bigr)^2\int_{3I}u^\sharp u\,dx ,
+\]
+because $|\Psi|\ge u/u^\sharp$. Since $\int_I|\Psi|\le C\delta$ and $\delta\sup_{3I}u^\sharp\le C\int_Iu^\sharp$, we get
+\begin{align*}
+\int_I\cS_1&\le\Bigl(\int_I|\Psi|\Bigr)^{1/2}\Bigl(\int_I|\Psi|^{-1}\cS_1^2\Bigr)^{1/2}\\
+&\le\frac C{1-q}\Bigl(\delta\,\sup_{3I}u^\sharp\int_{3I}u\Bigr)^{1/2}\le\frac C{1-q}\Bigl(\int_Iu^\sharp+\int_{3I}u\Bigr) .
+\end{align*}
+The sum over $I\in\cD$ is at most $\frac C{1-q}M$. This proves \eqref{eq:S4}.
+
+\emph{Step 7: end of the proof.} By \eqref{eq:slices4}, Minkowski's inequality, \eqref{eq:pointwise4}, \eqref{eq:S4} and \eqref{eq:frakK}
+\[
+\Bigl(\sum_j\bigl\|f_j-(\eta f_j)\circ\cP_\delta\bigr\|^2\Bigr)^{1/2}\le\int\Bigl(\sum_j\|c_j^x\|_E^2\Bigr)^{1/2}dx\le C(1+\log H)M+\frac{C_9B^2K}H\,\Lambda .
+\]
+We choose $H=\max(1,2C_9B^2K)$. Then the triangle inequality gives
+\[
+\Lambda\le C(1+\log B+\log K)M+\tfrac12\Lambda+\Bigl(\sum_j\bigl\|(\eta f_j)\circ\cP_\delta\bigr\|^2\Bigr)^{1/2} .
+\]
+Since $\Lambda<\infty$, this proves \eqref{eq:local}.\qed
+
+\subsection{Proof of Corollary~\ref{cor:strips}}\label{subsec:proofstrips}
+
+\emph{Reduction.} Let $\Lambda$ and $M$ be as before. Since $b$ is inner and $b(0)=0$, the maps $b$ and $\bar b$ of $\T$ preserve the normalized Lebesgue measure (L\"owner's lemma). So for a suitable absolute constant $c_3>0$ the function
+\[
+\varpi_x(y)=c_3\,\delta\,\bigl(\delta+|e^{ix}-\gamma(y)|\bigr)^{-2}
+\]
+is a $\delta$-regular density with constant $B=4$. By \eqref{eq:strip} the $f_j$ are $CK$-dominated by $\varpi$, and $\|F_j\|_1\le K\|f_j\|$ by the Cauchy--Schwarz inequality. With the function $\eta$ from Theorem~\ref{thm:local} let $f_j'=\eta f_j$. It is represented by $F_j'=\eta(x)F_j$, which vanishes if $|e^{ix}-\gamma(y)|\ge\delta$, and
+\begin{equation}\label{eq:fprime}
+\|F_j'\|_1\le C_0K\|f_j\|,\qquad\E\Bigl\|\sum_j\eps_jf_j'\Bigr\|\le C_0M .
+\end{equation}
+We claim that for every $\theta\in(0,1]$
+\begin{equation}\label{eq:coarse}
+\Bigl(\sum_j\|f_j'\circ\cP_\delta\|^2\Bigr)^{1/2}\le C\Bigl(1+\log K+\log\frac1\theta\Bigr)M+C\theta\Lambda ,
+\end{equation}
+where $C$ does not depend on $\theta$. If this is known, then \eqref{eq:local} gives $\Lambda\le C(1+\log K+\log\frac1\theta)M+2C\theta\Lambda$. We choose the absolute constant $\theta$ with $2C\theta\le\frac12$, and since $\Lambda<\infty$ we get $\Lambda\le C(1+\log K)M$. So it remains to prove \eqref{eq:coarse}.
+
+Let $L$ be the largest power of $2$ with $L\le K/\theta$ and $L\delta\le1$. By \eqref{eq:scales} and \eqref{eq:fprime} we have $(\sum_j\|f_j'\circ(\cP_\delta-\cP_{L\delta})\|^2)^{1/2}\le C(1+\log K+\log\frac1\theta)M$. So we may replace $\cP_\delta$ by $\cP_{L\delta}$ in \eqref{eq:coarse}. If $L\delta>\frac12$, then the second inequality in \eqref{eq:scales} with $L\delta$ in place of $\delta$ gives $(\sum_j\|f_j'\circ\cP_{L\delta}\|^2)^{1/2}\le CM$, and \eqref{eq:coarse} is proved. From now on let $L\delta\le\frac12$. Then $2L>K/\theta$.
+
+\emph{Passage to the graph.} Let $z(y)=(1-L\delta)\gamma(y)$ and $m_j(y)=\int F_j'(t,y)\,dt$, and let
+\[
+\tilde f_j(g)=\int m_j(y)\,g(z(y),y)\,dy\qquad(g\in A(\D^2)) .
+\]
+If $\|g\|_\infty\le1$, then $|\partial_\zeta g(\zeta,y)|\le(1-|\zeta|)^{-1}$. So $|g((1-L\delta)e^{it},y)-g(z(y),y)|\le\delta/(L\delta)=1/L$ if $|e^{it}-\gamma(y)|<\delta$, and by \eqref{eq:fprime}
+\begin{equation}\label{eq:graph}
+\bigl\|f_j'\circ\cP_{L\delta}-\tilde f_j\bigr\|\le\frac1L\|F_j'\|_1\le\frac{C_0K}L\|f_j\|\le C\theta\|f_j\| .
+\end{equation}
+
+\emph{The case $\gamma=b$.} Now $z\in H^\infty$. So $(\Gamma g)(x,y)=g(z(y),y)$ defines a contraction $\Gamma$ from $A(\D^2)$ to $H^\infty(\D^2)$, and $\Gamma g$ does not depend on $x$. We have $\tilde f_j=f_j'\circ\Gamma$, and $\|\sum_jt_j\tilde f_j\|=\|\sum_jt_jm_j\|_E$ for all scalars $t_j$; for ``$\ge$'' take $g$ independent of $x$. Since $E$ has cotype $2$, we get $(\sum_j\|\tilde f_j\|^2)^{1/2}\le C\,\E\|\sum_j\eps_jf_j'\circ\Gamma\|\le CM$. Together with \eqref{eq:graph} this proves \eqref{eq:coarse}.
+
+\emph{The case $\gamma=\bar b$: low frequencies.} Now $g(z(y),y)$ is in general not analytic in $y$. Let $N=\lceil1/(L\delta)\rceil$, so that $1\le NL\delta\le2$. For $\psi\in A(\D)$ with $\|\psi\|_\infty\le1$ we use the test function $e^{iNx}\psi(y)$. Since $e^{iNt}=(e^{it}b(y))^N\,\bar b(y)^N$,
+\[
+\Bigl(\sum_j\eps_jf_j'\Bigr)\bigl(e^{iNx}\psi\bigr)=\int\sum_j\eps_j\,\bar b^Nm_j'\,\psi\,dy,\qquad m_j'(y)=\int F_j'(t,y)\,\bigl(e^{it}b(y)\bigr)^N\,dt .
+\]
+So $\E\|\sum_j\eps_j\bar b^Nm_j'\|_E\le C_0M$, and since $E$ has cotype $2$, $(\sum_j\|\bar b^Nm_j'\|_E^2)^{1/2}\le CM$. If $|e^{it}-\bar b(y)|<\delta$, then $|(e^{it}b(y))^N-1|\le N\delta\le2/L$. Hence $\|m_j-m_j'\|_1\le\frac2L\|F_j'\|_1\le C\theta\|f_j\|$, and
+\begin{equation}\label{eq:shifted}
+\Bigl(\sum_j\|\bar b^Nm_j\|_E^2\Bigr)^{1/2}\le CM+C\theta\Lambda .
+\end{equation}
+For $N'\ge1$ let $\cV_{N'}$ be the convolution in $x$ with the de la Vall\'ee-Poussin kernel whose multiplier is
+\begin{equation}\label{eq:VP}
+\min\bigl(1,2(1-|k|/N')_+\bigr)=2(1-|k|/N')_+-(1-2|k|/N')_+ .
+\end{equation}
+Its norm is at most $3$. Let $\|g\|_\infty\le1$ and $\cV_Ng=\sum_{0\le k<N}e^{ikx}g_k(y)$. Then
+\[
+b(y)^N\,(\cV_Ng)(z(y),y)=\sum_{0\le k<N}(1-L\delta)^k\,b(y)^{N-k}g_k(y)
+\]
+belongs to $H^\infty$ and has norm at most $3$. So $|\tilde f_j(\cV_Ng)|=|\int\bar b^Nm_j\cdot b^N(\cV_Ng)(z(y),y)\,dy|\le3\|\bar b^Nm_j\|_E$. With \eqref{eq:graph} and \eqref{eq:shifted} we get
+\begin{equation}\label{eq:low}
+\Bigl(\sum_j\|f_j'\circ\cP_{L\delta}\circ\cV_N\|^2\Bigr)^{1/2}\le CM+C\theta\Lambda .
+\end{equation}
+
+\emph{The case $\gamma=\bar b$: high frequencies.} We have $1-\cV_N=\sum_{i\ge0}(\cV_{2^{i+1}N}-\cV_{2^iN})$ on $A(\D^2)$. Let
+\[
+\cT_i=\cP_{L\delta}\circ(\cV_{2^{i+1}N}-\cV_{2^iN}) .
+\]
+On $k\ge0$ its multiplier is $\tau(k)=(1-L\delta)^k\tau_i(k)$, where $\tau_i$ is piecewise linear with $0\le\tau_i\le1$ and with slopes at most $C(2^iN)^{-1}$, and $\tau_i=0$ outside $[2^{i-1}N,2^{i+1}N]$. Since $L\delta(1-L\delta)^{k-1}\le k^{-1}$, we have $|\tau(k)-\tau(k-1)|\le C(2^iN)^{-1}$. Let $\chi=\sum_k\tau(k)e^{ikx}$. Then
+\[
+\|\chi\|_1\le C\|\chi\|_2^{1/2}\,\|(1-e^{ix})\chi\|_2^{1/2}\le C(2^iN)^{1/4}(2^iN)^{-1/4}=C .
+\]
+Here the first inequality follows from the Cauchy--Schwarz inequality on $\{|x|<r\}$ and on $\{|x|\ge r\}$, with a suitable $r$. So Lemma~\ref{lem:onescale} and \eqref{eq:fprime} give
+\begin{equation}\label{eq:highone}
+\Bigl(\sum_j\|f_j'\circ\cT_i\|^2\Bigr)^{1/2}\le CM\qquad(i\ge0) .
+\end{equation}
+On the other hand let $\|g\|_\infty\le1$ and $g_i=(\cV_{2^{i+1}N}-\cV_{2^iN})g$. Then $\|g_i\|_\infty\le6$, and $g_i$ has only frequencies $\ge2^{i-1}N$ in $x$. The maximum principle for $\zeta\mapsto\zeta^{-\lceil2^{i-1}N\rceil}g_i(\zeta,y)$ gives $\|\cP_{L\delta}g_i\|_\infty\le6(1-L\delta)^{2^{i-1}N}\le6e^{-2^{i-1}}$. Hence
+\begin{equation}\label{eq:hightwo}
+\|f_j'\circ\cT_i\|\le6e^{-2^{i-1}}\|F_j'\|_1\le CKe^{-2^{i-1}}\|f_j\| .
+\end{equation}
+Let $i_0\ge1$ be the smallest integer with $e^{-2^{i_0-1}}\le\theta/K$. Then $i_0\le C(1+\log K+\log\frac1\theta)$. We use \eqref{eq:highone} for $i<i_0$ and \eqref{eq:hightwo} for $i\ge i_0$ and get
+\[
+\Bigl(\sum_j\bigl\|f_j'\circ\cP_{L\delta}\circ(1-\cV_N)\bigr\|^2\Bigr)^{1/2}\le Ci_0M+\sum_{i\ge i_0}CKe^{-2^{i-1}}\Lambda\le C\Bigl(1+\log K+\log\frac1\theta\Bigr)M+C\theta\Lambda .
+\]
+Together with \eqref{eq:low} this proves \eqref{eq:coarse}.\qed
+
+This proof contains three error terms: the difference in \eqref{eq:graph}, the difference of $m_j$ and $m_j'$, and the left side of \eqref{eq:hightwo}. Each of them is small in comparison with $\|f_j\|$ for a single $f_j$, but we have no such bound for the signed sums. Therefore we use these errors only in sums of squares over $j$, where they are absorbed by $\Lambda$.
+
+\subsection{The loss is real for the method of Section~\ref{sec:proof1}}\label{subsec:lossreal}
+The next proposition shows that the first step in Section~\ref{sec:proof1} loses a logarithm already for one functional.
+
+\begin{proposition}\label{prop:loss}
+Let $0<\delta\le\frac12$ and $\vrho=1-\delta$, let $N\ge\delta^{-2}$ be an integer, and let $f$ be the functional that is represented by $F(x,y)=P_{\vrho e^{iy}}(x)\,e^{-iNy}$. Then $\|f\|_*=\|F\|_1=1$ and $\int|F(x,y)|\,dy=1$ for every $x$, but
+\[
+\|(R_-^xF)(x,\cdot)\|_E\ge c\log\frac1\delta\qquad\text{for every }x .
+\]
+\end{proposition}
+
+\begin{proof}
+It is clear that $\int|F(x,y)|\,dy=1$, so $\|F\|_1=1$, and $g(x,y)=e^{iNy}$ gives $f(g)=1$. We have
+\[
+(R_-^xF)(x,y)=e^{-iNy}\sum_{l\ge0}\vrho^le^{-il(x-y)}=e^{-iNy}\phi(y-x),\qquad\phi(s)=(1-\vrho e^{is})^{-1} .
+\]
+Let $G\in L^\infty(\T)$ have norm at most $1$ and only frequencies $\ge-N$. Then $g(y)=e^{iNy}G(y-x)$ belongs to the unit ball of $H^\infty$, and $\int(R_-^xF)(x,y)g(y)\,dy=\int\phi G$. We take $G=\frac13\cV_N(\bar\phi/|\phi|)$ with the operator $\cV_N$ from \eqref{eq:VP}. Then $\int\phi G=\frac13\int(\cV_N\phi)\,\bar\phi/|\phi|$. The multiplier of $\cV_N$ is $1$ for $|k|\le N/2$, so
+\[
+\|\phi-\cV_N\phi\|_\infty\le\sum_{l>N/2}\vrho^l\le\delta^{-1}e^{-\delta N/2}\le\delta^{-1}e^{-1/(2\delta)}\le C .
+\]
+Hence $\|(R_-^xF)(x,\cdot)\|_E\ge\frac13\int|\phi|-C\ge c\log\frac1\delta-C$. The choice $g(y)=e^{iNy}$ gives the lower bound $\int\phi=1$. Together these two bounds prove the claim for all $\delta\le\frac12$.
+\end{proof}
+
+In Section~\ref{sec:proof1} take $n=1$, $f_1=f$ and $F(\eps)=\eps_1F$. Then $u\equiv1$, so $\Psi$ is constant and $c_1^x=(R_-^xF)(x,\cdot)$. The method is based on the inequality $\|f\|_*\le\int\|c_1^x\|_E\,dx$ in \eqref{eq:slices}, and here the right side is at least $c\log\frac1\delta$ times the left side. The same happens for functionals of finite rank. We have $f(g)=\sum_{0\le k\le N}\vrho^k\hat g(k,N-k)$. Let $k_0=\lceil2\delta^{-1}\log\frac1\delta\rceil$. If we omit all terms with $k\ge k_0$, then we get a functional of rank at most $k_0$, and $F$ and $\phi$ change by at most $\sum_{k\ge k_0}\vrho^k\le\delta$ in the supremum norm. So for this functional the loss is again $c\log\frac1\delta$, and $\log k_0\le C\log\frac1\delta$.
+
+\section{Where the method stops}\label{sec:obstacles}
+
+In the proofs of Theorems~\ref{thm:main} and~\ref{thm:dominated} we first project in $x$, with values in an $L^q$ space with respect to $(\eps,y)$ and the measure $w(y)\,dy$. Lemma~\ref{lem:BD} requires that this measure is the same for all $x$. The natural density in $y$ is $\E|F(\eps;x,\cdot)|$, and it depends on $x$. The logarithm is the price for replacing it by a fixed weight. For example, let $0<\delta<1$ and suppose that $f_j$ is represented by a function $F_j$ with $|F_j(x,y)|\le C\|f_j\|\,\delta^{-1}\one_{\{|x-y|<\delta\}}$. Then $f_j$ is $(r,C\delta^{-1})$-dominated, and Theorem~\ref{thm:dominated} gives only the constant $C_r(1+\log(1/\delta))$. In this example the loss comes only from the fixed weight: by Corollary~\ref{cor:strips} the inequality holds with a constant that does not depend on $\delta$.
+
+The order $1/(1-q)$ of the constant in Lemma~\ref{lem:BD} is sharp. To see this, let $\Sigma=\T$ with the normalized Lebesgue measure and let $F(x,\sigma)$ be the Poisson kernel with parameter $\vrho<1$ at the point $x-\sigma$. Then $U\equiv1$ and $R_-F(x,\sigma)=(1-\vrho e^{-i(x-\sigma)})^{-1}$. If $\vrho\to1$, then the left side of the inequality in Lemma~\ref{lem:BD} tends to $(\int|1-e^{is}|^{-q}\,ds)^{1/q}\ge\frac c{1-q}$. So the logarithm cannot be removed by improving the constant in Lemma~\ref{lem:BD}.
+
+One can also try to multiply by functions that are analytic in both variables, as in Corollary~\ref{cor:outer}. This does not help for such densities. Let $\Phi^{\pm1}\in H^\infty(\D^2)$ and $|\Phi(x,y)|^2\ge\delta^{-1}$ for $|x-y|<\delta$. We show that $\iint|\Phi|^2\ge\delta^{-1}$, so that Corollary~\ref{cor:outer} gives only the constant $C\delta^{-1}$. For almost every $(x,y)$ the function $\zeta\mapsto\log|\Phi(\zeta e^{ix},\zeta e^{iy})|$ is bounded and harmonic in $\D$, and its boundary values are the boundary values of $\log|\Phi|$ on the circle $\{(x+t,y+t):t\in\T\}$. So the mean of $\log|\Phi|$ over this circle is $\log|\Phi(0)|$. For $|x-y|<\delta$ we get $|\Phi(0)|^2\ge\delta^{-1}$, and $\iint|\Phi|^2\ge|\Phi(0)|^2$.
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build. Another AI worker audited the proofs of Theorems~\ref{thm:main}--\ref{thm:Lp} and of their corollaries line by line, in an earlier version of this text, found no gap, and compared the statements and proofs of the paper with that version. The audit led to corrections of side remarks and references. Section~\ref{sec:strips} was added later. It was audited separately, and there is no independent reconstruction of it. The other proofs have not been independently reconstructed either; one attempt to do so was stopped by the platform before it gave a result, and it was not repeated. The paper is unrefereed, and no human has checked the proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem[BD86]{BD86} J.~Bourgain and W.~J.~Davis, \emph{Martingale transforms and complex uniform convexity}, Trans. Amer. Math. Soc. \textbf{294} (1986), no.~2, 501--515.
+
+\bibitem[Bo84a]{Bo84a} J.~Bourgain, \emph{New Banach space properties of the disc algebra and $H^\infty$}, Acta Math. \textbf{152} (1984), 1--48.
+
+\bibitem[Bo84b]{Bo84b} J.~Bourgain, \emph{Bilinear forms on $H^\infty$ and bounded bianalytic functions}, Trans. Amer. Math. Soc. \textbf{286} (1984), no.~1, 313--337.
+
+\bibitem[Bo85]{Bo85} J.~Bourgain, \emph{Some results on the bidisc algebra}, Colloque en l'honneur de Laurent Schwartz, vol.~1, Ast\'erisque \textbf{131} (1985), 279--298.
+
+\bibitem[DG85]{DG85} M.~D\'echamps-Gondim, \emph{Analyse harmonique, analyse complexe et g\'eom\'etrie des espaces de Banach (d'apr\`es Jean Bourgain)}, S\'eminaire Bourbaki, vol.~1983/84, exp.~623, Ast\'erisque \textbf{121--122} (1985), 171--195.
+
+\bibitem[Ki81]{Ki81} S.~V.~Kislyakov, \emph{Fourier coefficients of boundary values of functions that are analytic in the disc and bidisc} (in Russian), Trudy Mat. Inst. Steklov. \textbf{155} (1981), 77--94.
+
+\bibitem[Ki87]{Ki87} S.~V.~Kislyakov, \emph{A simplified proof of a theorem of J.~Bourgain on extension of operators} (in Russian), Zap. Nauchn. Sem. LOMI \textbf{157} (1987), 146--150.
+
+\bibitem[Ki91]{Ki91} S.~V.~Kislyakov, \emph{Absolutely summing operators on the disc algebra} (in Russian), Algebra i Analiz \textbf{3} (1991), no.~4, 1--77.
+
+\bibitem[Ki95]{Ki95} S.~V.~Kislyakov, \emph{Some more spaces for which an analogue of the Grothendieck theorem holds} (in Russian), Algebra i Analiz \textbf{7} (1995), no.~1, 62--91.
+
+\bibitem[Ki99]{Ki99} S.~V.~Kislyakov, \emph{Banach spaces and classical harmonic analysis}, Preprint ESI 711, Erwin Schr\"odinger International Institute for Mathematical Physics, Vienna, 1999.
+
+\bibitem[Ki00]{Ki00} S.~V.~Kislyakov, \emph{Interpolation involving bounded bianalytic functions}, Complex Analysis, Operators, and Related Topics, Oper. Theory Adv. Appl. \textbf{113}, Birkh\"auser, Basel, 2000, 135--149.
+
+\bibitem[Pi92]{Pi92} G.~Pisier, \emph{Factorization of operator valued analytic functions}, Adv. Math. \textbf{93} (1992), no.~1, 61--125.
+
+\end{thebibliography}
+
+\end{document}

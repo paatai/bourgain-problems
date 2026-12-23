@@ -39,13 +39,13 @@
 \paragraph{Paper.} J. Bourgain, "On the Furstenberg measure and density of states for the Anderson-Bernoulli model at small disorder", J. Anal. Math. 117 (2012); arXiv:1101.2148, 2011. Link:  \url{https://arxiv.org/abs/1101.2148} 
 \paragraph{Location.} Section 5 ("Further comments"), (5.5)-(5.6).
 \paragraph{Year.} 2011.
-\paragraph{How the text was read.} arXiv full text (TeX). Note: the frequency condition reads "$\hat f(n)=0$ for $|n|>K$" both here and in (5.2); since constants violate (5.4)/(5.6), the intended condition must be $\hat f(n)=0$ for $|n|\le K$ (high-frequency functions). Flag for audit.
+\paragraph{How the text was read.} arXiv full text (TeX). Note: the frequency condition reads "$\hat f(n)=0$ for $|n|>K$" both here and in (5.2); since constants violate (5.4)/(5.6), the intended condition must be $\hat f(n)=0$ for $|n|\le K$ (high-frequency functions).
 \paragraph{Catalog heading.} Jean Bourgain, "On the Furstenberg measure and density of states for the Anderson-Bernoulli model at small disorder", J. Anal. Math. 117 (2012) 273-295; arXiv:1101.2148v1 (2011-01-11)
 \paragraph{Link.} \url{https://arxiv.org/abs/1101.2148}
 
 \subsection{Verbatim quotation}
 \begin{quote}
-"It seems reasonable to believe that $$ \Big\Vert\sum_g \nu^{(\ell)}_{\lambda, E} (g) (f\circ \tau_g)\Big\Vert_2 \leq \frac 12\Vert f\Vert_2\textbackslash tag  5.6 $$ for $f\in L^2(\textbackslash Bbb  T), \hat f(n) =0$ for $|n|>K(\lambda)$ and where $\ell$ is some positive integer independent of $\lambda$, or at least $\ell =o(\lambda^{-2})$. Such property would then again imply a.c. and a certain smoothness of the Furstenberg measure. Unfortunately, available technology to establish spectral gaps (as developed in [BG1]) so far requires algebraic matrix elements of bounded height and hence does not apply to (5.5)."
+"It seems reasonable to believe that \[ \Big\Vert\sum_g \nu^{(\ell)}_{\lambda, E} (g) (f\circ \tau_g)\Big\Vert_2 \leq \frac 12\Vert f\Vert_2\tag{5.6} \] for $f\in L^2(\mathbb T)$, $\hat f(n)=0$ for $|n|>K(\lambda)$ and where $\ell$ is some positive integer independent of $\lambda$, or at least $\ell =o(\lambda^{-2})$. Such property would then again imply a.c. and a certain smoothness of the Furstenberg measure. Unfortunately, available technology to establish spectral gaps (as developed in [BG1]) so far requires algebraic matrix elements of bounded height and hence does not apply to (5.5)."
 \end{quote}
 
 
@@ -53,7 +53,7 @@
 The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
 \paragraph{Definitions in the quotation.}
 \begin{itemize}
-\item "It seems reasonable to believe that $$ \Big\Vert\sum_g \nu^{(\ell)}_{\lambda, E} (g) (f\circ \tau_g)\Big\Vert_2 \leq \frac 12\Vert f\Vert_2\textbackslash tag  5.6 $$ for $f\in L^2(\textbackslash Bbb  T), \hat f(n) =0$ for $|n|>K(\lambda)$ and where $\ell$ is some positive integer independent of $\lambda$, or at least $\ell =o(\lambda^{-2})$.
+\item "It seems reasonable to believe that \[ \Big\Vert\sum_g \nu^{(\ell)}_{\lambda, E} (g) (f\circ \tau_g)\Big\Vert_2 \leq \frac 12\Vert f\Vert_2\tag{5.6} \] for $f\in L^2(\mathbb T)$, $\hat f(n)=0$ for $|n|>K(\lambda)$ and where $\ell$ is some positive integer independent of $\lambda$, or at least $\ell =o(\lambda^{-2})$.
 \end{itemize}
 \paragraph{Question.}
 \begin{question}
@@ -69,13 +69,43 @@ Pointer in the status table: Bourgain arXiv:1101.2148 (source).
 \paragraph{Evidence}
 \begin{itemize}
 \item Source: "available technology to establish spectral gaps (as developed in [BG1]) so far requires algebraic matrix elements of bounded height and hence does not apply".
-\item Non-arithmetic spectral gaps in SL$_{2}$(R) remain unavailable. Kittle's a.c. criterion (P262) bypasses spectral gaps and gives no contraction estimate (5.6).
+\item For the matrices \(g_\pm\) the lower bound \(c|\lambda|\,\|f\|_2\) for \(\|f-\rho_{g_+}f\|_2+\|f-\rho_{g_-}f\|_2\) holds for all \(f\) ((0.13) of arXiv:1307.6867). A bound \(\lambda^\tau\), much larger than \(\lambda\), for all high frequencies is known only for algebraic \(\lambda\) with further conditions. (In compact groups a bound with a loss of a power of the logarithm of the frequency needs no arithmetic condition: P.~Varj\'u, Doc. Math. 18 (2013), 1137--1175, Theorem~6.) Kittle's a.c. criterion (P262) bypasses spectral gaps and gives no contraction estimate (5.6).
+\item\sloppy Added on 22~December 2026. For algebraic \(\lambda\) with conditions on degree, height and conjugates Bourgain proves contraction estimates of this type in arXiv:1307.6867, Section~2 (refereed: Geom. Funct. Anal. 24 (2014), 49--62), and deduces that the density of states is \(C^k\).
+\item\sloppy Added on 22~December 2026 (refereed). E.~Hart, B.~Vir\'ag, ``H\"older continuity of the integrated density of states in the one-dimensional Anderson model'', Comm. Math. Phys. 355 (2017), 839--863, arXiv:1506.06385, Theorem~1: for \(\gamma<|E|<2-\gamma\) the number \(\mathcal N(E+h)-\mathcal N(E)\) is at most \(\frac2{\lambda^3}h^{1-O(\lambda/\gamma)}\). This is a Lipschitz bound with the constant \(C_\gamma\lambda^{-3}\) at all scales \(h\ge e^{-1/\lambda}\). It gives no contraction estimate.
 \end{itemize}
+\paragraph{What remains}
+For a fixed small \(\lambda\) that is not covered by arithmetic conditions: the contraction for functions with arbitrarily high frequencies; the Lipschitz regularity of the integrated density of states; the absolute continuity of the Furstenberg measure. If \(\ell\) must not depend on \(\lambda\): any cut-off \(K(\lambda)\), which then has to grow faster than every power of \(1/\lambda\).
 \paragraph{Most recent source confirming openness}
 Kittle arXiv:2305.05757 (2023) still describes Bourgain's spectral-gap examples as needing algebraic entries: "Bourgain [8] gave examples of absolutely continuous Furstenberg measures generated by measures on PSL2 (R) supported on finitely many points" (Section 1, comparison with Kogler's Theorem 1.8, which needs near-identity support).
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: partial progress. Passed one hostile audit (22 December 2026). Theorem 2 was also reconstructed independently, with the gap theorem of P311 as a hypothesis; Theorems 1, 3 and 4 have the audit only.}
+
+For every sufficiently small coupling \(\lambda>0\) and \(|E|\le2-\delta\), averages over \(\lceil\lambda^{-\tau}\rceil\) steps contract all functions with frequencies between \(\lambda^{-m}\) and \(\exp(\lambda^{-\tau/12})\) by the factor \(\lambda^k\), where \(m\) depends on \(\delta\), \(\tau\) and \(k\). For each fixed \(\lambda\) these are finitely many frequencies, so the question stays open. If the number of steps must not depend on \(\lambda\), then the cut-off \(K(\lambda)\) has to grow faster than every power of \(1/\lambda\).
+
+Bourgain wants the contraction (5.6) because it would give absolute continuity and ``a certain smoothness'' of the Furstenberg measure. He sees this as a step to the conjectured Lipschitz regularity of the integrated density of states for small \(\lambda\). We prove such consequences for every small \(\lambda\), without arithmetic conditions, but only at scales above \(\exp(-\lambda^{-1/12})\). All smaller scales and all higher frequencies stay open. For a fixed \(\lambda\) the window contains only finitely many frequencies, so (5.6) is not proved for any new \(\lambda\).
+
+\emph{Setting.} Let \(H=\Delta+\lambda V\) with independent signs \(V_n=\pm1\). Let \(\mathcal N(E)\) be its integrated density of states, \(L(E)\) its Lyapunov exponent and \(\nu_E\) the Furstenberg measure on \(P_1(\R)\). Let \(P_\ell f=\sum_g\nu^{(\ell)}_{\lambda,E}(g)\,(f\circ\tau_g)\) be the average in (5.6). Frequencies are counted on the circle \(\R/2\pi\Z\), as in the source; functions and measures on \(P_1(\R)\) have only even frequencies there. Fix \(0<\delta<1\). All constants below depend on \(\delta\).
+
+\emph{Theorem 1 (contraction).} For \(0<\tau<1\) and \(k\ge1\) there are \(m,\lambda_0>0\) such that for \(0<\lambda<\lambda_0\), \(|E|\le2-\delta\) and \(\ell=\lceil\lambda^{-\tau}\rceil\)
+\[\|P_\ell f\|_2\le\lambda^k\|f\|_2\qquad\text{if }\hat f(n)=0\text{ unless }\lambda^{-m}\le|n|\le\exp(\lambda^{-\tau/12}).\]
+
+\emph{Theorem 2 (density of states).} For every \(k\ge1\) there are \(C,\lambda_0>0\) with the following property. If \(0<\lambda<\lambda_0\), then on \([-2+\delta,2-\delta]\) each of the functions \(\mathcal N\) and \(L\) differs by at most \(\exp(-\lambda^{-1/12})\) from a function with \(C^k\) norm at most \(\lambda^{-C}\).
+
+So \(\mathcal N\) behaves like a \(C^k\) function with norm at most a power of \(1/\lambda\) at all scales above \(\exp(-\lambda^{-1/12})\). For \(k=1\) and away from \(E=0\) the statement on \(\mathcal N\) is not new. It follows from a theorem of E.~Hart and B.~Vir\'ag (Comm. Math. Phys. 355 (2017), 839--863, Theorem~1), even at smaller scales.
+
+\emph{Theorem 3 (Furstenberg measure).} For every \(k\ge1\) there are \(m,C,\lambda_0>0\) such that for \(0<\lambda<\lambda_0\) and \(|E|\le2-\delta\): \(|\hat\nu_E(n)|\le|n|^{-k}\) for \(\lambda^{-m}\le|n|\le\exp(\lambda^{-1/12})\), and there is a probability density \(p\) with \(C^k\) norm at most \(\lambda^{-C}\) and
+\[\Big|\int F\,d\nu_E-\int Fp\,\Big|\le\exp\big(-\tfrac12\lambda^{-1/12}\big)\,\sup|F'|\qquad\text{for all }F\in C^1(P_1(\R)).\]
+
+\emph{Theorem 4 (the cut-off must be large).} Let \(-2<E<2\), \(\ell\ge1\), \(k\ge1\) and \(\eta>0\). For all sufficiently small \(\lambda\) there is \(f\ne0\) with \(\hat f(n)=0\) for \(|n|\le\lambda^{-k}\) and \(\|P_\ell f-f\|_2\le\eta\|f\|_2\). So if (5.6) holds with \(\ell\) independent of \(\lambda\), then \(K(\lambda)\) grows faster than every power of \(1/\lambda\). For \(\ell=\lceil\lambda^{-\tau}\rceil\) a power of \(1/\lambda\) is enough as the lower end of the window, by Theorem~1.
+
+\emph{Ideas of the proofs.} The starting point is a lower bound for \(\|f-\rho_{g_+}f\|_2+\|f-\rho_{g_-}f\|_2\) in the window (see P311). The parallelogram law turns it into a contraction, in the coordinates of Figotin and Pastur, in which \(g_\pm\) are perturbations of size \(\lambda\) of a rotation. For Theorem~2 one follows the random walk on the circle for \(\lambda^{-3}\) steps. This is enough for the convergence to equilibrium up to \(\exp(-\lambda^{-1/12})\), and in this time smooth functions do not reach the frequencies above the window. For Theorem~4 one uses that modulo \(\lambda^k\) the matrices \(g_\pm\) generate a solvable, hence amenable group. An average of a wave packet over a F\o lner set is almost invariant.
+
+\emph{What was known.} Bourgain (arXiv:1307.6867) proved estimates of this type for all high frequencies, and the \(C^k\) smoothness of \(\mathcal N\), for small algebraic \(\lambda\) with conditions on degree, height and conjugates. The way from the lower bound to Theorems 1 to 3 follows his plan. Ch.~Sadel and H.~Schulz-Baldes (Ann. Probab. 38 (2010), 2224--2257) approximate stationary measures by smooth densities with errors that are powers of the coupling. For a fixed \(\lambda\) the decay \(\hat\nu_E(n)=O(|n|^{-\varepsilon})\) for all \(n\), with some \(\varepsilon>0\) that depends on \(\lambda\) and \(E\), is known (J.~Li, Ann. Sci. \'Ec. Norm. Sup\'er. 55 (2022), 1613--1686). For general small \(\lambda\) we found no earlier result of the type of Theorem 1, and none of the type of Theorem 2 for \(k\ge2\) or for energies near \(0\).
+
+\emph{What stays open.} The contraction for functions with arbitrarily high frequencies, and everything at scales below \(\exp(-\lambda^{-1/12})\). In particular it does not follow that \(\mathcal N\) is Lipschitz or that \(\nu_E\) is absolutely continuous, for any \(\lambda\) for which this was not known (for rational and some algebraic \(\lambda\) see P262). The strong form of (5.6), with \(\ell\) independent of \(\lambda\), is open too.
+
+{\sloppy The proofs are written up in the paper ``The Anderson--Bernoulli model at small coupling: a spectral gap in a window of frequencies and the density of states at finite scales'' (18 pages, 2026, \texttt{papers/}\allowbreak\texttt{p311-gap-}\allowbreak\texttt{window-}\allowbreak\texttt{anderson-}\allowbreak\texttt{bernoulli.pdf} in the repository). They were generated by an AI system (Grok Bot using Grok Build). Another AI agent checked all proofs line by line in a hostile audit and found no error in them. A third AI agent, which saw only the statement of Theorem~2 and the gap theorem of P311 as a hypothesis, found an independent proof of Theorem~2, by a different argument; it gives the error \(\exp(-\lambda^{-c})\) for every \(c<\frac15\). Theorems 1, 3 and 4 have the audit only. The proofs are AI-generated, not refereed, and not checked by a human.\par}
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

@@ -1,0 +1,22 @@
+# CHANGES4.md: changes of CONSTRUCTOR4.md after the frozen copy
+
+Frozen copy: audit4/CONSTRUCTOR4-frozen-1350.md (sha256 1df94b02..., state of 13:24 UTC).
+All times UTC, 22 December 2026. Kind: T = text only (no change of the mathematics), C = correction of the mathematics.
+
+## 13:26 (made before the order to freeze was read; all are clarifications)
+
+1. Section 0, Theorem D, case (I). T. Old: "where R_0 = R_0(V,p)". New: "where R_0 = R_0(V,p) >= 1". Reason: used silently (|x_{s_i}| >= 2^{i-1}).
+2. Section 2, Proposition 4 (i). T. New clause: "and ||DPhi(v)-1||_{Mat} <= 1/2". Reason: this is used in Section 6 (injectivity); it follows from Lemma 3 (the generators are small in Mat).
+3. Section 2, Lemma 5, first line. T. New: "(the lemma and its proof hold for every a <= a_*, and will also be used with a/2 in the place of a)". Reason: Section 6 uses X_{a/2}.
+4. Section 3, definition of the modes. T. New: "in case (I) so small that S_0 is not empty".
+5. Section 6, dynamics. T. New parenthesis after "X_{H_0+Z+R} is a continuous map from a ball of X_{a/2} to X_{a/2}": the reason for X_R (analytic components, bound C e^{-kap|x_k|}, Schwarz lemma).
+6. Section 6, injectivity. C (small). Old: "th-th'' = g(th'')-g(th) ... so th = th'' (g is continuous in the product topology and periodic in each variable, hence g(th'') = g(th'))". New: g is a uniform limit of functions that depend on finitely many angles only, so g(th'') = g(th') is stated first and used. Reason: order of the argument.
+
+## Noted later, NOT changed in CONSTRUCTOR4.md; written out in the paper (papers/p218-almost-periodic-solutions-random-nls)
+
+7. 14:08. Section 2, derivatives in the space X_a (weighted sup norm). T. Finite sequences are not dense in X_a, so the formula Dg(v)h = sum_k d_kg(v)h_k is not automatic for an analytic function on a ball of X_a. It is true for all functions that are used (absolutely convergent power series in the coordinates with the bounds (2.1), and their compositions with the maps of Proposition 4). The paper states this once ("regular" functions, Section 3) and proves the chain rule for them. No estimate changes.
+8. 14:21. Points of AUDIT4-KAM.md, Section 8 (none needed for correctness): "for every p there is a = a(p,mu)" (point 1), the name eps_0 for two things (point 2; the paper writes beta_nu for the KAM errors), the Lipschitz bound of Qh comes from the bound of the entries (point 3), a sentence on the size of a and delta_0 (point 4), a remark on the factor 2 in the definition of S_nu (point 5). All five are in the paper.
+9. 14:42. Theorem D, dependence of the constants. Correct, but stated too weakly: "delta_0 and C depend on V, p, lam, S". T/C (stronger statement, no new estimate). In case (I) they depend on V, p, lam only. Reason: in case (I) C_w = 1; b_nu <= C(1+log L_nu) and N_nu <= C L_nu^{d+1} for every S; R_0 = R_0(V,p); all sums over S are bounded by sums over all modes ((P2)). The only condition on delta that involves S was "S_0 is not empty" (change 4 above), and it is not needed: if S_nu is empty, there are no variables y, th; Kk_nu is empty; by gauge invariance P^low has only terms with k = 0; so F = 0, Phi_nu = id, P^+ = P^{[>=3]}, and Steps 5 and 6 hold as they stand. (Found by the author of AUDIT4-KAM.md, Section 8, remark 6; BLIND4.md says the same for C.) In case (F) delta_0 and C depend on S; for C in |U| <= C delta e^{-a|x|} this cannot be avoided. Both are now stated in the paper (Theorem 1 and the paragraph after it, Sections 1.4, 1.7, 5.2).
+10. 14:42. Lemma 1, last statement. Stronger with the same proof: if there is no mode with psi_n(0)^2 >= 1/(1+theta), then the sum in the lemma is 1, so this event has probability <= C theta^{-1/4}|eps|^{1/2}. Hence the density is >= 1-C theta^{-1/4}|eps|^{1/2}, and it tends to 1 for eps -> 0 (noticed in BLIND4.md, Section 3). In the paper: Lemma 5 and Corollary 2 (i).
+11. 14:43. Dependence on (P4) (AUDIT4.md, Section 6, point 1): the paper says in the abstract, after Theorem A and in the section Provenance that Theorem A comes from an unrefereed paper of the same project, that it was audited but not reconstructed independently, and that it is used for r = jp+1, 1 <= j <= 999.
+12. 14:43. History and credit (AUDIT4.md, Section 6, point 4): the paper now quotes Albanese and Froehlich 1988 (introduction, Remark (2)), Yuan, arXiv:1212.4559, and Bernier-Grebert-Robert, Section 1.2 (scheme), and says openly that Section 4.2 of Froehlich-Spencer-Wayne 1986 was not accessible to us.

@@ -1,0 +1,6 @@
+control n=2 q=8 scales=6: with the rule: all assertions hold; without the rule: AssertionError: band argument violated
+control n=2 q=8 scales=8: with the rule: all assertions hold; without the rule: AssertionError: band argument violated
+control n=2 q=16 scales=4: with the rule: all assertions hold; without the rule: AssertionError: band argument violated
+control n=2 q=16 scales=6: with the rule: all assertions hold; without the rule: AssertionError: band argument violated
+control n=3 q=9 scales=4: with the rule: all assertions hold; without the rule: AssertionError: band argument violated
+negative control: 5 of 5 families violate the band estimate when the rule is switched off

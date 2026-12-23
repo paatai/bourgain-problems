@@ -1,0 +1,32 @@
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/maximize_ratio.py:41: RuntimeWarning: divide by zero encountered in power
+  G1 = S1 ** (1 / p - 1) * a2 ** (p / 2 - 1) * h
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/maximize_ratio.py:41: RuntimeWarning: invalid value encountered in multiply
+  G1 = S1 ** (1 / p - 1) * a2 ** (p / 2 - 1) * h
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/maximize_ratio.py:42: RuntimeWarning: divide by zero encountered in power
+  G2 = S2 ** (1 / p - 1) * d2 ** (p / 2 - 1) * (xm + 1j * y)
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/maximize_ratio.py:42: RuntimeWarning: invalid value encountered in multiply
+  G2 = S2 ** (1 / p - 1) * d2 ** (p / 2 - 1) * (xm + 1j * y)
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/maximize_ratio.py:44: RuntimeWarning: divide by zero encountered in log
+  return np.log(I1) - np.log(I2), analyse(g, c.shape[1])
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/maximize_ratio.py:44: RuntimeWarning: invalid value encountered in scalar subtract
+  return np.log(I1) - np.log(I2), analyse(g, c.shape[1])
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/maximize_ratio.py:91: RuntimeWarning: invalid value encountered in divide
+  c = c + lr * (m1 / (1 - 0.9 ** it)) / (np.sqrt(m2 / (1 - 0.99 ** it)) + 1e-12)
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/min-norm-lifting/scripts/maximize_ratio.py:43: RuntimeWarning: invalid value encountered in divide
+  g = G1 / I1 - G2 / I2
+==== lattice l^2
+n=  1 M=  64  best ratio 1.570 (tree)   all: random 1.51, random smooth 1.54, arcs 1.54, power 3/4 1.55, log bump 0.00, tree 1.57, nested 0.00
+n=  2 M=  64  best ratio 1.612 (tree)   all: random 1.58, random smooth 1.57, arcs 1.54, power 3/4 1.61, log bump 0.00, tree 1.61, nested 1.57
+n=  4 M=  64  best ratio 1.642 (arcs)   all: random 1.58, random smooth 1.58, arcs 1.64, power 3/4 1.56, log bump 1.54, tree 1.62, nested 1.60
+n=  8 M=  64  best ratio 1.662 (power 3/4)   all: random 1.60, random smooth 1.62, arcs 1.66, power 3/4 1.66, log bump 1.60, tree 1.62, nested 1.62
+n= 16 M= 128  best ratio 1.722 (arcs)   all: random 1.67, random smooth 1.68, arcs 1.72, power 3/4 1.62, log bump 1.63, tree 1.67, nested 1.66
+n= 32 M= 128  best ratio 1.713 (arcs)   all: random 1.66, random smooth 1.67, arcs 1.71, power 3/4 1.71, log bump 1.65, tree 1.66, nested 1.64
+n= 64 M= 256  best ratio 1.752 (arcs)   all: random 1.69, random smooth 1.71, arcs 1.75, power 3/4 1.71, log bump 1.70, tree 1.72, nested 1.69
+==== lattice l^infinity (control; ascent uses l^24)
+n=  1 M=  64  best ratio 1.570 (tree)   all: random 1.54, random smooth 1.56, arcs 1.54, power 3/4 1.55, log bump 0.00, tree 1.57, nested 0.00
+n=  2 M=  64  best ratio 1.748 (power 3/4)   all: random 1.66, random smooth 1.74, arcs 1.62, power 3/4 1.75, log bump 0.00, tree 1.71, nested 1.53
+n=  4 M=  64  best ratio 2.074 (log bump)   all: random 2.02, random smooth 1.91, arcs 1.99, power 3/4 1.99, log bump 2.07, tree 1.95, nested 1.81
+n=  8 M=  64  best ratio 2.372 (random smooth)   all: random 2.32, random smooth 2.37, arcs 2.36, power 3/4 2.36, log bump 2.31, tree 2.30, nested 2.22
+n= 16 M= 128  best ratio 2.754 (arcs)   all: random 2.72, random smooth 2.72, arcs 2.75, power 3/4 2.75, log bump 2.54, tree 2.39, nested 2.69
+n= 32 M= 128  best ratio 3.057 (power 3/4)   all: random 2.91, random smooth 2.93, arcs 3.05, power 3/4 3.06, log bump 2.82, tree 2.41, nested 2.94
+n= 64 M= 256  best ratio 3.396 (power 3/4)   all: random 3.22, random smooth 3.32, arcs 3.39, power 3/4 3.40, log bump 3.37, tree 2.46, nested 3.25

@@ -1,0 +1,16 @@
+noise 0.0
+  1.5/i                      stop i=100000: Y=2.88e+07 lambda=2e+04  max (lhs-rhs)/min(x^2,1) = -0.493 (must be <=0);  no errors: |lhs-rhs|/s <= 3.2e-16, lambda=6.93e+04
+  2/(l+3) recounted          stop i=100000: Y=2.41e+05 lambda=23.8  max (lhs-rhs)/min(x^2,1) = -0.000 (must be <=0);  no errors: |lhs-rhs|/s <= 2.2e-16, lambda=82.5
+  i^-1/2                     stop i=378: Y=1.05e+14 lambda=71.8  max (lhs-rhs)/min(x^2,1) = -0.346 (must be <=0);  no errors: |lhs-rhs|/s <= 2.4e-16, lambda=248
+  e=1/2                      stop i=64: Y=1.27e+14 lambda=9  max (lhs-rhs)/min(x^2,1) = -0.493 (must be <=0);  no errors: |lhs-rhs|/s <= 1.2e-16, lambda=31.2
+  1/i+2/(i log i)            stop i=100000: Y=1.38e+07 lambda=2e+04  max (lhs-rhs)/min(x^2,1) = -0.493 (must be <=0);  no errors: |lhs-rhs|/s <= 3.2e-16, lambda=6.93e+04
+  random/i^.7                stop i=2712: Y=1.01e+14 lambda=539  max (lhs-rhs)/min(x^2,1) = -0.320 (must be <=0);  no errors: |lhs-rhs|/s <= 3.0e-16, lambda=1.87e+03
+  1.5/i, not maximal         stop i=10000: Y=3.04e+03 lambda=1.43e+03  max (lhs-rhs)/min(x^2,1) = -1.135 (must be <=0);  no errors: |lhs-rhs|/s <= 3.0e-16, lambda=6.92e+03
+noise 1.0
+  1.5/i                      stop i=100000: Y=2.89e+07 lambda=2e+04  max (lhs-rhs)/min(x^2,1) = -0.473 (must be <=0);  no errors: |lhs-rhs|/s <= 3.2e-16, lambda=6.93e+04
+  2/(l+3) recounted          stop i=100000: Y=2.41e+05 lambda=23.8  max (lhs-rhs)/min(x^2,1) = -0.000 (must be <=0);  no errors: |lhs-rhs|/s <= 2.2e-16, lambda=82.5
+  i^-1/2                     stop i=377: Y=1.03e+14 lambda=71.6  max (lhs-rhs)/min(x^2,1) = -0.320 (must be <=0);  no errors: |lhs-rhs|/s <= 2.4e-16, lambda=248
+  e=1/2                      stop i=64: Y=1.3e+14 lambda=9  max (lhs-rhs)/min(x^2,1) = -0.378 (must be <=0);  no errors: |lhs-rhs|/s <= 1.2e-16, lambda=31.2
+  1/i+2/(i log i)            stop i=100000: Y=1.38e+07 lambda=2e+04  max (lhs-rhs)/min(x^2,1) = -0.483 (must be <=0);  no errors: |lhs-rhs|/s <= 3.2e-16, lambda=6.93e+04
+  random/i^.7                stop i=3246: Y=1e+14 lambda=645  max (lhs-rhs)/min(x^2,1) = -0.256 (must be <=0);  no errors: |lhs-rhs|/s <= 2.8e-16, lambda=2.23e+03
+  1.5/i, not maximal         stop i=10000: Y=3.01e+03 lambda=1.42e+03  max (lhs-rhs)/min(x^2,1) = -1.132 (must be <=0);  no errors: |lhs-rhs|/s <= 3.0e-16, lambda=6.92e+03

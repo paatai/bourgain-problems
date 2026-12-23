@@ -1,0 +1,16 @@
+seed=1 lam=1.0 p=1 S=[-3, -2, -1, -10, -9, 8] it=2 residual=1.4e-18 min.div=1.5e-05 c in [0.99999,1.00000] h(ring1)=2.8e-03 h(ring2)=8.1e-04 |om-V|/eps=1.8e-02 ODE T=200: err=2.5e-13, |u_j|/rho_j^(1/2) in [0.9972,1.0028]
+seed=2 lam=1.0 p=1 S=[-4, -1, 0, -10, -9, 7] it=2 residual=1.3e-18 min.div=1.5e-05 c in [0.99999,1.00000] h(ring1)=1.9e-03 h(ring2)=6.9e-04 |om-V|/eps=2.0e-02 ODE T=200: err=1.4e-13, |u_j|/rho_j^(1/2) in [0.9981,1.0019]
+seed=3 lam=1.0 p=1 S=[-4, -3, 1, -10, -9, -8] it=2 residual=5.4e-19 min.div=1.2e-05 c in [0.99999,1.00000] h(ring1)=8.4e-04 h(ring2)=2.9e-03 |om-V|/eps=1.8e-02 ODE T=200: err=1.8e-13, |u_j|/rho_j^(1/2) in [0.9971,1.0029]
+seed=4 lam=1.0 p=1 S=[-4, -3, -2, -10, -9, -8] it=2 residual=8.5e-19 min.div=1.3e-05 c in [1.00000,1.00000] h(ring1)=3.1e-03 h(ring2)=1.6e-03 |om-V|/eps=2.2e-02 ODE T=200: err=1.5e-13, |u_j|/rho_j^(1/2) in [0.9969,1.0031]
+seed=5 lam=1.0 p=1 S=[-3, -2, -1, -10, -9, -8] it=2 residual=1.5e-18 min.div=4.8e-07 c in [1.00000,1.00000] h(ring1)=3.3e-03 h(ring2)=5.7e-03 |om-V|/eps=2.1e-02 ODE T=200: err=2.8e-13, |u_j|/rho_j^(1/2) in [0.9948,1.0052]
+seed=6 lam=1.0 p=1 S=[-4, -1, 0, -8, 7, 8] it=2 residual=2.2e-18 min.div=1.7e-05 c in [1.00000,1.00000] h(ring1)=7.7e-04 h(ring2)=2.7e-03 |om-V|/eps=1.8e-02 ODE T=200: err=2.7e-13, |u_j|/rho_j^(1/2) in [0.9973,1.0027]
+seed=1 lam=-1.0 p=1 S=[-3, -2, -1, -10, -9, 8] it=2 residual=1.4e-18 min.div=2.3e-05 c in [0.99999,1.00000] h(ring1)=2.8e-03 h(ring2)=8.1e-04 |om-V|/eps=1.9e-02 ODE T=200: err=2.5e-13, |u_j|/rho_j^(1/2) in [0.9972,1.0028]
+seed=2 lam=-1.0 p=1 S=[-4, -1, 0, -10, -9, 7] it=2 residual=1.3e-18 min.div=9.6e-06 c in [0.99999,1.00000] h(ring1)=1.9e-03 h(ring2)=6.9e-04 |om-V|/eps=1.8e-02 ODE T=200: err=1.4e-13, |u_j|/rho_j^(1/2) in [0.9981,1.0019]
+seed=3 lam=-1.0 p=1 S=[-4, -3, 1, -10, -9, -8] it=2 residual=5.6e-19 min.div=1.4e-05 c in [0.99999,1.00000] h(ring1)=8.4e-04 h(ring2)=2.9e-03 |om-V|/eps=1.8e-02 ODE T=200: err=1.8e-13, |u_j|/rho_j^(1/2) in [0.9971,1.0029]
+seed=4 lam=-1.0 p=1 S=[-4, -3, -2, -10, -9, -8] it=2 residual=8.5e-19 min.div=7.8e-06 c in [1.00000,1.00000] h(ring1)=3.1e-03 h(ring2)=1.6e-03 |om-V|/eps=1.8e-02 ODE T=200: err=1.5e-13, |u_j|/rho_j^(1/2) in [0.9969,1.0031]
+seed=5 lam=-1.0 p=1 S=[-3, -2, -1, -10, -9, -8] it=2 residual=1.5e-18 min.div=2.0e-05 c in [1.00000,1.00000] h(ring1)=3.3e-03 h(ring2)=5.7e-03 |om-V|/eps=2.3e-02 ODE T=200: err=2.8e-13, |u_j|/rho_j^(1/2) in [0.9948,1.0052]
+seed=6 lam=-1.0 p=1 S=[-4, -1, 0, -8, 7, 8] it=2 residual=3.4e-18 min.div=1.1e-06 c in [1.00000,1.00000] h(ring1)=7.7e-04 h(ring2)=2.7e-03 |om-V|/eps=2.0e-02 ODE T=200: err=2.7e-13, |u_j|/rho_j^(1/2) in [0.9973,1.0027]
+
+real	0m5.976s
+user	0m4.849s
+sys	0m1.007s

@@ -21,15 +21,15 @@ Counts: SOLVED 28 (of which 15 rest on unrefereed claims), PARTIALLY SOLVED 13, 
 Attackability ≥ 4: P024, P083, P145 (details at the end).
 | Problem # | short name | verdict | key citation | attackability |
 |---|---|---|---|---|
-| P010 | Translation-invariant L¹-isomorphs: complemented? | STILL OPEN | Kalton–Pełczyński, Math. Ann. 309 (1997) (restatement; no later progress) | 2 |
+| P010 | Translation-invariant L¹-isomorphs: complemented? | STILL OPEN | Dor, Ann. of Math. 102 (1975) (nearly isometric case); Lefèvre–Li, Colloq. Math. 89 (2001) (necessary condition); Host–Parreau, seminar 1978 and Astérisque 135–136 (1986) (criterion for quasi-Cohen sets); Kalton–Pełczyński, Math. Ann. 309 (1997) (restatement); Speckhofer, arXiv:2609.16735 (Haar levels, unrefereed) | 2 |
 | P017 | Type p > 1 and distance to Hilbert space | STILL OPEN | Milman–Wolfson, Israel J. Math. 29 (1978) (qualitative only) | 1 |
 | P020 | Sine-sum problem (Bohr; "Bourgain–Konyagin") | PARTIALLY SOLVED | X. Hu, arXiv:2612.02554 (2026): N^{4/7−o(1)}; exact order open | 3 |
 | P023 | Sidon sets = finite unions of quasi-independent sets? | PARTIALLY SOLVED | Lewko, arXiv:2606.06669 (2026): bounded torsion; ℤ open | 1 |
-| P024 | Worst Hilbert-transform bound in dimension d | STILL OPEN | Lorist–van Neerven, arXiv:2609.10444 (2026); √d upper bound | 4 |
+| P024 | Worst Hilbert-transform bound in dimension d | STILL OPEN | Bourgain, Publ. Math. Orsay 83-01 (1983), exposé 3 (Hilbert-transform constant at least c d^{1/3}); √d upper bound | 4 |
 | P025 | C_Λ failing the Dunford–Pettis property | STILL OPEN | Castillo–González (1994), Question 3 | 2 |
 | P028 | Converse of Bourgain's sign-sequence theorem for Sidon sets | STILL OPEN | Pisier review (1984/85); no later work | 3 |
 | P032 | Grothendieck property of U* | STILL OPEN | Saccone, JFA 148 (1997); no answer for U* | 2 |
-| P034 | Pigno–Saeki problem: A(Λ) = B₀(Λ) forces Sidon? | STILL OPEN | Graham–McGehee (1979); Bourgain (1984–85) | 1 |
+| P034 | Pigno–Saeki problem: A(Λ) = B₀(Λ) forces Sidon? | STILL OPEN | Pigno–Saeki (1975); Graham–McGehee (1979); Bourgain (1984–85); Ramsey (1996) | 1 |
 | P036 | Sidon sets in the dual of ∏ℤ(4) | SOLVED (claimed; unrefereed) | Lewko, arXiv:2606.06669 (2026), Thm 1.1 | n/a |
 | P045 | Weights Δ₁ admitting the bidisc projection | UNCLEAR | no precise statement; no follow-up found | n/a |
 | P046 | ℓ¹-multipliers of A(D³) and the 3-fold Riesz projection | STILL OPEN | Kislyakov, AIF 38 (1988) (open for 𝕋³) | 2 |
@@ -38,7 +38,7 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 | P054 | Dimension-free maximal bounds for all symmetric convex bodies, 1 < p ≤ 3/2 | STILL OPEN | BMSW arXiv:1812.00153; Niksiński arXiv:2608.17302 (2026) | 2 |
 | P056 | Chowla's cosine problem | PARTIALLY SOLVED | Bedert arXiv:2509.05260 (n^{1/5}); Yip arXiv:2610.01657 | 2 |
 | P059 | Dichotomy conjecture for restriction algebras | STILL OPEN | Kahane–Katznelson, C. R. 345 (2007) | 1 |
-| P063 | Nonlinear Roth on the real line: which maps α? | PARTIALLY SOLVED | Durcik–Guo–Roos, TAMS 371 (2019); Gaitan–Lie (2020) | 3 |
+| P063 | Nonlinear Roth on the real line: which maps α? | PARTIALLY SOLVED | Joly–Métivier–Rauch, Ann. of Math. 142 (1995); Durcik–Guo–Roos, TAMS 371 (2019); Gaitan–Lie (2020) | 3 |
 | P064 | Wiener–Wintner theorem for arithmetic sets (squares) | PARTIALLY SOLVED (claimed for primes; squares open) | Fornal et al., arXiv:2601.10459 (primes); BJT arXiv:2601.03999 | 2 |
 | P072 | Differentiation along C^∞ vector fields (Zygmund/Stein problem) | STILL OPEN | L. Zhang, arXiv:2605.04394v3 (2026) | 1 |
 | P073 | Open-problem list in "Almost sure convergence in ergodic theory" | UNCLEAR | problem list not obtained | n/a |
@@ -48,7 +48,7 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 | P083 | Bourgain's multi-frequency lemma: sharp K-dependence | STILL OPEN | Demeter RMI 26 (2010) (log^{1/4} lower bd); JFAA (2026) | 4 |
 | P084 | Bourgain–Wolff boundary unique continuation, smooth case | SOLVED (negative; claimed, unrefereed) | Qin–Zhan, arXiv:2608.01683 (2026) | n/a |
 | P085 | Double recurrence a.e. for two commuting transformations | SOLVED (claimed; unrefereed) | Guo–Xiao–Zhang, arXiv:2610.26388 (2026) | n/a |
-| P087 | Absolute continuity of Bernoulli convolutions | PARTIALLY SOLVED | Solomyak (1995); Kittle–Kogler arXiv:2611.17277 (2026) | 1 |
+| P087 | Absolute continuity of Bernoulli convolutions | PARTIALLY SOLVED | Solomyak (1995); Kittle–Kogler arXiv:2611.17277 (2026); Cheng–Fang–Ma–Zhang arXiv:2610.12072 and arXiv:2612.33422 (2026) | 1 |
 | P090 | General conditions for L²-maximal inequalities for multiplier sequences | UNCLEAR | programmatic (Bourgain entropy criterion, 1988) | n/a |
 | P091 | Kakeya conjectures (set and maximal) | SOLVED (claimed; unrefereed in general; R³ set case by Wang–Zahl 2025) | Wang–Zahl arXiv:2502.17655 (R³); Oct 2026 manuscript, Cor 9.1 | n/a |
 | P093 | Nikodym sets and the radial multiplier fact | SOLVED (claimed; unrefereed) for the Nikodym conjecture; radial-multiplier fact (5.5) not checked | Oct 2026 manuscript, (9.7) | n/a |
@@ -99,7 +99,7 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 | P421 | Small-scale case: can the Krawtchouk-type bound (eq:123) give ℓ^p, p < 2? | SOLVED (superseded; claimed in three independent unrefereed 2026 preprints) | Mao 2609.10083; Jin–Su 2609.08433; HNW 2609.10763 | n/a |
 | P424 | Bourgain–Demeter–Kemp Conjecture 9: ℓ⁴ decoupling for arbitrary real-analytic surfaces in R³ | SOLVED | Li–Yang, Amer. J. Math. 147 (2025) | n/a |
 | P425 | Decoupling the cone in R³ into square-like caps for 2 ≤ p ≤ 4 | SOLVED | Guth–Maldague, arXiv:2206.01093 (small caps) | n/a |
-| P426 | Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) | STILL OPEN (partial progress) | KMPWW arXiv:2411.09478v4; Guo–Xiao–Zhang arXiv:2610.26388 | 1 |
+| P426 | Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) | STILL OPEN (partial progress); revised 22 December 2026: PARTIALLY SOLVED (part claimed) | Ionescu–Magyar–Mirek–Szarek arXiv:2612.30203; Paik–Shmalo, Zenodo 25243773; KMPWW arXiv:2411.09478v4; Guo–Xiao–Zhang arXiv:2610.26388 | 1 |
 | P427 | Multi-parameter linear polynomial averages: Conjecture con:1, and characterize the good polynomials | SOLVED (claimed; unrefereed) | Hejna-Łyżwa et al., arXiv:2607.18160 (2026) | n/a |
 
 ---
@@ -107,15 +107,21 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 ## Entries
 
 ### P010 Translation-invariant L¹-isomorphs: complemented? (ZA-007) -- STATUS: STILL OPEN
+- Update of 22 December 2026: The closest known result is a criterion of B. Host and F. Parreau for quasi-Cohen sets
+  (Séminaire sur la géométrie des espaces de Banach, École Polytechnique, 1977–1978, exposés 21–22, Proposition 5;
+  Astérisque 135–136 (1986), p. 158, Lemme 10). Project result of 22 December 2026 (AI-generated proof, audited by AI,
+  not refereed, not checked by a human): the answer is yes for every compact abelian group; see the sheet and
+  papers/p010-translation-invariant-subspaces-isomorphic-l1.pdf. The status line above is the literature verdict.
 
 - Catalog: J. Bourgain, "A counterexample to a complementation problem", Compositio Math. 43 (1981) 133–144, p. 142: [pdf] "PROBLEM 5: Let G be an uncountable compact abelian group and E a translation invariant subspace of L¹(G), such that E is isomorphic to L¹(G). Must E be complemented?"
 - Evidence:
   - N. J. Kalton, A. Pełczyński, "Kernels of surjections from L1-spaces with an application to Sidon sets", Math. Ann. 309 (1997) 135–158 (arXiv:math/9610211). They restate the question: [pdf] "In that paper, he raises the question of whether it is possible to find an uncomplemented translation invariant subspace of L 1(G), where G is a compact abelian group, which is isomorphic to L 1."
   - They answer only Pisier's test case (Bourgain's Problem 6), and negatively: [pdf] "Answering in negative questions (a) and (b), we shall show that if S ⊂ Γ is an infinite Sidon set, then the canonical image of L 1 S˜ (G) is uncomplemented in its second dual and it is not an L1-space (Corollary 5.1)."
-  - So the natural candidate (the span of the complement of a Sidon set) is not isomorphic to L¹. It gives no counterexample, and Problem 5 is untouched.
+  - So the natural candidate (the span of the complement of a Sidon set) is not isomorphic to L¹. It gives no counterexample, and it does not settle Problem 5.
+  - Partial results (added 22 December 2026): E is complemented if its Banach–Mazur distance to L¹(G) is less than √2 (L. E. Dor, Ann. of Math. 102 (1975) 463–474, as quoted by Bourgain on p. 133), and if E is isomorphic to L¹(G), then its spectrum Λ is quasi-Cohen, that is, some measure μ with spectrum in Λ has |μ̂| ≥ 1 on Λ (F. Lust-Piquard, Publ. Math. Orsay 81-08 (1981), exposé 6, Théorème IV.1; P. Lefèvre, D. Li, Colloq. Math. 89 (2001) 169–178, Theorem 2.1; for consequences see B. Host, J.-F. Méla, F. Parreau, Astérisque 135–136 (1986)). Two families give no counterexample: spans of Haar levels (T. Speckhofer, arXiv:2609.16735, 2026, unrefereed, AI-assisted), and, on the circle, the sets Λ that contain all primes and only numbers ±n with at most r distinct prime factors (P. Lefèvre, É. Matheron, O. Ramaré, Acta Math. Hungar. 143 (2014) 75–80), and the problem was also stated as open in Publ. Math. Orsay 81-08 (1981), p. II.6, and 89-02 (1989), p. IV.44.
 - Searches done: arXiv API `abs:"translation invariant" AND abs:complemented AND abs:L1` (0 hits); arXiv API `abs:Sidon AND abs:uncomplemented AND abs:L1` (0 hits); WebSearch "translation invariant subspace of L^1(G) isomorphic to L^1 uncomplemented Bourgain problem compact abelian group" (finds only Bourgain 1981, Kalton–Pełczyński 1997 and a 1981 Orsay seminar).
 - Most recent source confirming openness: Kalton–Pełczyński 1997 (quoted above) is the latest explicit discussion found. No later paper settling Problem 5 was found.
-- Attackability: 2. The question is precise, but it needs a new idea in L¹ isomorphic theory, and no partial results exist to build on.
+- Attackability: 2. The question is precise, but it needs a new idea in L¹ isomorphic theory; the partial results above do not reach the general case.
 
 ### P017 Type p > 1 and distance to Hilbert space (ZA-015) -- STATUS: STILL OPEN
 
@@ -157,8 +163,9 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Catalog: J. Bourgain, "Some remarks on Banach spaces in which martingale difference sequences are unconditional", Ark. Mat. 21 (1983) 163–168, p. 167: [pdf] "It might be interesting to determine the worse bound on the Hilbert transform for dim X=d<∞. In particular, what is $\sup_{\dim X=d}\sup_{\delta>0}(\delta\log N_\delta)$?"
 - Evidence:
   - Upper bound: S(d) ≤ ‖H‖_{∞,1} ≤ C d(X, ℓ₂^d) ≤ C√d (John's theorem).
-  - Lower bound, sharpness of the UMD/Hilbert-transform comparison: E. Lorist, J. van Neerven, arXiv:2609.10444 (Sept 2026, unrefereed): [abs] "we construct explicit $2^n$-dimensional Banach spaces for which the Hilbert transform constant grows like $n$ and the UMD constant like $\sqrt n$, and a second family with the reverse behaviour."
-  - This gives Hilbert-transform constants ≳ log d in dimension d. It does not determine the worst constant, nor S(d) itself.
+  - Lower bound for the worst Hilbert-transform constant (added 22 December 2026): J. Bourgain, "Sur les sommes de sinus", exposé 3, Publ. Math. Orsay 83-01 (1983), pp. III.1–III.2, proves α_n(H) ≥ c n^{1/3}, where α_n(H) is the largest norm of the Hilbert transform on L²(E) for dim E ≤ n. S(d) is a different, smaller quantity.
+  - Sharpness of the UMD/Hilbert-transform comparison: E. Lorist, J. van Neerven, arXiv:2609.10444 (Sept 2026, unrefereed): [abs] "we construct explicit $2^n$-dimensional Banach spaces for which the Hilbert transform constant grows like $n$ and the UMD constant like $\sqrt n$, and a second family with the reverse behaviour."
+  - These spaces give Hilbert-transform constants ≳ log d in dimension d, less than Bourgain's bound of 1983. They do not determine the worst constant, nor S(d) itself.
   - The cataloger sketches an unverified lower bound S(d) ≳ d^{1/3} via approximate-rank factorizations of the half-graph matrix.
   - The same question (growth of the worst UMD/Hilbert constant in dimension d) is MathOverflow question 401621, which was unanswered when checked during this run.
 - Searches done: arXiv API `abs:"Hilbert transform" AND abs:UMD AND abs:dimensional AND abs:constant` (1 hits; first listed: 2609.10444); arXiv API `abs:UMD AND abs:"finite-dimensional" AND abs:growth` (0 hits); an earlier WebSearch in this run on the worst Hilbert-transform/UMD constant of d-dimensional spaces (query string not logged) located MathOverflow question 401621 and the Lorist–van Neerven preprint.
@@ -185,6 +192,16 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: 3. It is precise and little explored. A counterexample (a non-Sidon set whose sign sequence is still an ℓ¹ basis) could come from random or lacunary-type constructions, which can be tested numerically on finite sets.
 
 ### P032 Grothendieck property of U* (PL-004, ZA-024) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Project result of 22 December 2026 (AI-generated proof, audited by AI, reconstructed
+  twice by other AI agents, not refereed, not checked by a human): the answer is no. U contains uniformly complemented
+  copies of the spaces l^1_n, so U* contains the spaces l^infinity_n uniformly, has no finite cotype and does not have
+  the Grothendieck property; see the sheet and papers/p032-uniformly-convergent-taylor-series-dual.pdf. We found no
+  earlier answer, but the full text of Lefèvre and Rodríguez-Piazza, Math. Ann. 338 (2007), 11–31, was not accessible.
+  The status line above is the literature verdict.
+- Update of 22 December 2026: the question means the property (GP) defined at the beginning of the same paper (p.
+  945): every bounded operator from the space to ℓ² is absolutely summing. So the question asks whether U* is a GT
+  space in the sense of Pisier. For the other property of the same name (weak* null sequences in the dual are weakly
+  null) the answer is trivially negative. The definition was checked at the source; the question stays open.
 
 - Catalog: J. Bourgain (ICM 1983 paper, PL-001), p. 948: "It is not known whether or not $U^*$ has the Grothendieck property."
 - Evidence:
@@ -200,11 +217,11 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 
 - Catalog: J. Bourgain, "Subspaces of ℓ^∞_N, arithmetical diameter and Sidon sets", LNM 1153 (1985) 96–127 (IHES/M/85/11), last section: [pdf] "In the last section of the paper, some partial results to the A(Λ) = Bo(A) problem are presented. ... This problem may be seen as a strong version of the "tilde problem"".
 - Evidence:
-  - Graham–McGehee, "Unsolved Problems" chapter (Essays in Commutative Harmonic Analysis, 1979), via the search snippet: [pdf] "Pigno and Saeki [1] have a curious characterization ofthe sets E such that A(E) ~ BiE)."
+  - The question was asked by L. Pigno and S. Saeki, "Fourier-Stieltjes transforms which vanish at infinity", Math. Z. 141 (1975) 83–91, p. 91: "We do not know whether or not property (α) characterizes Sidon sets if G is compact" ((α) is A(E) = B₀(E); every Sidon set has it, p. 90). C. C. Graham, O. C. McGehee, Essays in Commutative Harmonic Analysis (1979), Chapter 13: "Perhaps A(E) = C_o(E) whenever A(E) = B_o(E)." (Corrected 22 December 2026: the sentence quoted here before, on a "curious characterization", concerns another paper of Pigno and Saeki and another class of sets.)
   - Bourgain's partial results (1984, 1985) stand.
   - No later resolution was found.
 - Searches done: arXiv API `abs:Sidon AND abs:"Fourier-Stieltjes" AND abs:restriction AND abs:algebra` (0 hits); arXiv API `abs:Pigno AND abs:Saeki` (0 hits); WebSearch "Pigno Saeki problem A(E)=B_0(E) Sidon set open problem Fourier algebra restriction" (finds Pigno–Saeki 1973–74, Graham–McGehee's unsolved problems, and Ramsey 1995 on Sidon versus I₀ sets).
-- Most recent source confirming openness: no recent explicit statement was found; open by default.
+- Most recent source confirming openness: L. T. Ramsey, "Comparisons of Sidon and I₀ sets", Colloq. Math. 70 (1996) 103–132, remark after Proposition 5.
 - Attackability: 1. This is a thin-set problem close to the dichotomy and tilde problems, which have resisted for 50 years.
 
 ### P036 Sidon sets in the dual of ∏ℤ(4) (ZA-033) -- STATUS: SOLVED (claimed; unrefereed)
@@ -215,6 +232,11 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Searches done: arXiv API `abs:Sidon AND abs:dissociated AND abs:"finite union"` (0 hits); arXiv API `au:Lewko AND abs:Sidon` (2 hits; first listed: 2606.06669, 1504.05290).
 - Attackability: n/a (claimed solved). Worth a referee-style check of Lewko's prime-power decomposition (Theorem 1.2: at most ⌈s log₂ p / δ⌉ quasi-independent pieces).
 ### P045 Weights Δ₁ admitting the bidisc projection (ZA-037) -- STATUS: UNCLEAR
+- Update of 22 December 2026: now listed as SOLVED (see the Solution column of README.md). for log Δ₁ in L¹ such a
+  projection exists if and only if log Δ₁ is in BMO: S. V. Kislyakov, 'Bourgain's analytic projection revisited',
+  Proc. Amer. Math. Soc. 126 (1998), 3307–3314, Theorem 2; the necessity is Corollary 2.2 of S. V. Kisliakov and Q.
+  Xu, Trans. Amer. Math. Soc. 343 (1994), 1–34. If the integral of log Δ₁ is −∞, then H^p(Δ₁) = L^p(Δ₁) and the
+  identity works.
 
 - Catalog: J. Bourgain, "Some results on the bidisc algebra", Astérisque 131 (1985) 279–298, p. 281: [pdf] "It ray [may] be an interesting question to decide for what functions A^ [Δ₁] (if there is any restriction) a projection P verifying these conditions can be found. The proof of Th. 1 does net [not] clarify this point." Also p. 279: "several questions remain unsettled which seem natural."
 - Evidence: no follow-up literature addressing which weights Δ₁ (with Δ₁ ≥ Δ, log Δ ∈ L¹) admit a projection onto H^p(Δ₁) bounded on L^p(Δ₁) for 1 < p < ∞ and of weak type (1,1) was found.
@@ -223,21 +245,37 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: n/a (vague). A sharper sub-question, such as whether Δ₁ = Δ always works when Δ ∈ A_p, is close to classical weighted Riesz-projection theory and may already be known.
 
 ### P046 ℓ¹-multipliers of A(D³) and the 3-fold Riesz projection (ZA-038) -- STATUS: STILL OPEN
+- Update of 22 December 2026: remark of this project (both gates passed, not checked by a human; no answer to (a) or
+  (b)): every ℓ¹-multiplier of A(D³) is square summable over the set of all n in which two of the three frequencies
+  are positive and comparable. Added to the evidence: Kislyakov, Trudy MIAN 155 (1981), Theorem 6: for every n the ℓ²
+  norm over max k_i <= N is at most C K (n log(Nn))^{1/2}.
+- Update of 22 December 2026: the quotation of Kislyakov (1988), garbled before, is repaired (it is on p. 157), and
+  the two questions are written out. Fournier (1979) with two partial results and newer sources for openness (up to
+  2023) are added. The question stays open for all n ≥ 3.
 
 - Catalog: Bourgain, Astérisque 131 (1985), p. 283: "Curiously, the characterization of ℓ¹-multipliers given in Cor. 4 seems unknown for the algebra A(D³). The validity of Prop. 3 for the 3-fold Riesz-projection is not settled."
-- Evidence: S. V. Kislyakov, "Fourier coefficients of continuous functions and a class of multipliers", Ann. Inst. Fourier 38 (1988) 147–183, p. 150: [pdf] "the most natural questions on interpolation inequalities for multipliers in the case of multidimensional tori 1" are open. It is unknown, for example, whether the inequality [formula garbled in the OCR] is true for M = ^(Z+)H ^d n ^ 3. ... For n = 2 this inequality was proved by the author [7]." From context, M is the Riesz projection onto (ℤ₊)ⁿ and n ≥ 3.
+- Evidence: S. V. Kislyakov, "Fourier coefficients of continuous functions and a class of multipliers", Ann. Inst. Fourier 38 (1988) 147–183, p. 157: "the most natural questions on interpolation inequalities for multipliers in the case of multidimensional tori 𝕋ⁿ are open. It is unknown, for example, whether the inequality" ‖Mf‖_p ≤ C ‖f‖_1^α ‖Mf‖_2^{1−α} "is true for M = M_{(ℤ₊)ⁿ} and n ≥ 3. [...] For n = 2 this inequality was proved by the author [7]." Here M is the Riesz projection onto (ℤ₊)ⁿ.
+  - J. J. F. Fournier, Studia Math. 64 (1979) 33–63: the multiplier question stands there already (p. 33). Partial results for every ℓ¹-multiplier of A(D^N): it is square summable on every proper cone (Theorem 5) and on every totally ordered subset of ℤ₊^N (Corollary 2).
 - Searches done: arXiv API `abs:polydisc AND abs:"Riesz projection"` (1 hits; first listed: 1107.0175); arXiv API `abs:polydisc AND abs:multipliers AND abs:"disc algebra"` (0 hits).
-- Most recent source confirming openness: Kislyakov 1988 (quoted). No later solution was found for n = 3; the polydisc literature found (e.g. Ortega-Cerdà–Seip 2012 on Nehari) does not address it.
+- Most recent source confirming openness: D. V. Rutsky, Zap. Nauchn. Sem. POMI 527 (2023) 155–182, p. 158 (in Russian): the case of the polydisc n ≥ 3 "remains an open problem"; also O. Bakas, arXiv:2001.09368, Remark 9, and Kislyakov–Zlotnikov, arXiv:1903.09959. No solution was found for n = 3; the polydisc literature found (e.g. Ortega-Cerdà–Seip 2012 on Nehari) does not address it.
 - Attackability: 2. It is precise, but the two-dimensional methods (Kislyakov's interpolation, Bourgain's bilinear forms on H^∞) are known not to extend easily.
 
 ### P049 Improving the n log n covering estimate (weak (1,1) for convex bodies) (PL-008, ZA-049) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project, verified (passed hostile audit and blind
+  reconstruction). In the covering estimate (2), which is (2.13) in the ICM lecture, n log n can be replaced by an
+  absolute constant times the weak type (1,1) constant of the centred maximal operator of the body, and up to
+  constants no smaller bound is possible. So for Euclidean balls it holds with Cn (Stein and Strömberg 1983, Theorem
+  3). For general convex bodies an improvement of (2) is equivalent to an improvement of the bound Cn log n for the
+  weak type (1,1) constant, and this stays open. The covering estimate is deduced from the maximal inequality, so
+  there is no new bound for the maximal operator. AI-generated proof, audited internally, not peer reviewed. Also
+  added to the evidence: Hagelstein, Nazarov and Radillo-Murguia, arXiv:2610.30327 (unrefereed). See the sheet.
 
 - Catalog: Bourgain, survey IHES/M/86/17 §8 (also ICM 1986 p. 874): "(2) $\sum_{j=1}^N\frac{m(I_j)}{m(B_j^*)}\chi_{B_j^*}\le C\,n\log n$ ... One could hope to improve the second inequality."
 - Evidence:
   - J. Bourgain, M. Mirek, E. M. Stein, B. Wróbel, arXiv:1812.00153 (survey, 2018), §3: [TeX] "In \cite{SteinStro} the third author and Str\"omberg proved that for general symmetric convex bodies $G\subset\RR^d$ one has ... $C_1(d,G)\le Cd\log d$ ... This is the best known result to date".
   - For Euclidean balls, Stein–Strömberg's O(d) has now been improved (claimed) to O(√d log d) by Spector–Stockdale, arXiv:2609.05377 (Sept 2026; see P418). That proof goes through the heat semigroup, not through the covering estimate.
   - For cubes the weak (1,1) constant is ≳ d^{1/4} (Iakovlev–Strömberg, per 1812.00153), so no dimension-free covering bound can hold for all bodies.
-- What remains: any o(n log n) bound for general symmetric convex bodies, or an improved covering inequality (2).
+- What remains: any o(n log n) bound in (2) for general symmetric convex bodies or for cubes. By our result of 22 December 2026 this is the same problem as an o(n log n) bound for the weak (1,1) constant.
 - Searches done: arXiv API `abs:"weak type (1,1)" AND abs:"maximal function" AND abs:dimension AND abs:balls` (1 hits; first listed: 2010.07379); arXiv API `abs:"Stein" AND abs:"Stromberg" AND abs:maximal` (1 hits; first listed: 1502.06836).
 - Most recent source confirming openness: Spector–Stockdale, arXiv:2609.05377 (2026): [TeX] "to our knowledge, the order of growth in the general $O(n)$ Euclidean ball weak-type $(1,1)$ upper bound has not previously improved, and no lower bound diverging with the dimension is known." This concerns balls; for general bodies, 1812.00153 (2018) says d log d is "the best known result to date".
 - Attackability: 2. It is precise, but the covering inequality is tight for its method, and the cube lower bound d^{1/4} limits what is possible.
@@ -292,9 +330,10 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
   - Non-flat smooth curves: A. Gaitan, V. Lie, "The boundedness of the (sub)bilinear maximal function along 'non-flat' smooth curves", arXiv:1903.11002 (J. Fourier Anal. Appl. 2020).
   - Related smoothing inequalities: M. Christ, P. Durcik, J. Roos, Adv. Math. 390 (2021), arXiv:2008.10140; P. Durcik, J. Roos, "A new proof of an inequality of Bourgain", Math. Res. Lett. 31 (2024), arXiv:2210.01326.
   - Linear α fails (Bourgain's 3-AP counterexample).
-- What remains: a characterization of the admissible α, for example curves with flat points or infinitely many degeneracies, and sharp quantitative forms.
+  - Smooth α with nonzero web curvature (added 22 December 2026): J.-L. Joly, G. Métivier, J. Rauch, "Trilinear compensated compactness and nonlinear geometric optics", Ann. of Math. 142 (1995) 121–169 (not read; announcement: Séminaire EDP (Polytechnique) 1993–1994, exposé III, Théorème 4.1). With a cut-off and a partition of unity (own remark, unaudited) it gives the compactness for every smooth α with α' ∉ {0, 1} and κ' ≠ 0 almost everywhere, κ = α''/(α'(α'−1)); for real-analytic α this answers the question.
+- What remains: a characterization of the admissible smooth α (the open case is that κ' vanishes on a set of positive measure), and sharp quantitative forms.
 - Searches done: arXiv API `abs:"nonlinear Roth" AND abs:"positive density"` (0 hits); arXiv API `abs:Roth AND abs:curves AND abs:"positive density" AND abs:real` (0 hits); arXiv `ti:"Roth" AND ti:"real line"` (1 hit: 1704.01546); arXiv `au:Durcik AND au:Roos`.
-- Most recent source confirming openness: no source states a full characterization. The partial results above cover polynomial and "non-flat" classes only.
+- Most recent source confirming openness: no source states a full characterization for smooth α.
 - Attackability: 3. Specific borderline classes (for example α(y) = y log y-type, or curves with a single flat point) are concrete and checkable with the existing smoothing-inequality machinery.
 
 ### P064 Wiener–Wintner theorem for arithmetic sets (squares) (ZB-007) -- STATUS: PARTIALLY SOLVED (claimed for primes; squares open)
@@ -385,7 +424,8 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
   - S. Kittle, C. Kogler, arXiv:2611.17277 (Nov 2026), §1: [TeX] "Another important result is due to Shmerkin \cite{Shm19}*{Theorem~1.3}, who showed that $\nu_\lambda$ has a density in $L^p$ for every finite $p>1$ and all parameters $\lambda\in(1/2,1)$ outside a set of Hausdorff dimension zero."
   - Explicit parameters: Varjú (JAMS 2019) and Kittle–Kogler (2025), as recorded in the same paper: [TeX] "There was no progress on understanding absolute continuity for explicit $\lambda$ until Varjú \cite{Var19} proved in 2019 that $\nu_{\lambda}$ is absolutely continuous if $\lambda > 1 - c\min\{\log M_{\lambda}, (\log M_{\lambda})^{-2}\}$".
   - Kittle–Kogler 2026 give the first explicit non-Garsia examples with continuous density.
-- What remains: the full characterization, for example whether Pisot reciprocals are the only singular parameters, and whether every rational ξ ∈ (1/2, 1) gives an absolutely continuous measure.
+  - Claimed since then (added 22 December 2026; all unrefereed): the reciprocals of the two quartic Salem numbers in (1, 2) are singular parameters, so Pisot reciprocals are not the only ones (Cheng–Fang–Ma–Zhang, arXiv:2610.12072v2, Theorem 1.1); every rational ξ ∈ (1/2, 1) gives an absolutely continuous measure (the same authors, arXiv:2612.33422v1, Corollary C); ξ = 3^{-1/2} and ξ = 3^{-1/4} give absolutely continuous measures (Jiang–Xi, arXiv:2612.30267v1, Corollary 3.4).
+- What remains: a characterization of the singular parameters, for example Salem numbers of degree at least 6.
 - Searches done: none run here; this is a famous problem, and the key citations come from the Kittle–Kogler introduction.
 - Most recent source confirming openness: Kittle–Kogler, arXiv:2611.17277 (Nov 2026). It establishes only explicit examples, and its survey of results stops short of a characterization.
 - Attackability: 1. This is a famous problem.
@@ -480,7 +520,7 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 ### P121 Cone multipliers: for which surfaces is (μ*μ)^∧ ρ in L^p, p < 2? (ZB-055) -- STATUS: UNCLEAR (programmatic)
 
 - Catalog: J. Bourgain, "Estimates for cone multipliers", Oper. Theory Adv. Appl. 77 (1995) 41–60: "This fact and especially an understanding for what surfaces this phenomenon holds, seems of independent interest."
-- Evidence: the phenomenon (L^p bounds for (μ*μ)^∧, p < 2, away from the surface) is what bilinear restriction theory quantifies. Key works: Tao–Vargas–Vega (JAMS 1998); Wolff (Ann. of Math. 2001, cone); Tao (GAFA 2003, paraboloid); Lee and Vargas for general surfaces with transversality. These give sharp bilinear L^p bounds, p > (n+3)/(n+1), for surfaces with suitable curvature and transversality.
+- Evidence: the phenomenon (L^p bounds for (μ*μ)^∧, p < 2, away from the surface) is what bilinear restriction theory quantifies. Key works: Tao–Vargas–Vega (JAMS 1998); Wolff (Ann. of Math. 2001, cone); Tao (GAFA 2003, paraboloid); Lee and Vargas for general surfaces with transversality. These give sharp bilinear L^p bounds, p > (n+3)/(n+1), for surfaces with suitable curvature and transversality. A sufficient condition for general hypersurfaces (transversality and a condition on the shape operators): I. Bejenaru, IMRN 2017, 7109–7147, arXiv:1601.01000, Theorem 1.1 (added 22 December 2026). In the formula of the question ρ must multiply μ*μ before the Fourier transform is taken.
 - Searches done: arXiv API `abs:"cone multipliers" AND abs:convolution` (2 hits; first listed: 2511.05243, 2202.13584); arXiv API `abs:"bilinear restriction" AND abs:cone` (6 hits; first listed: 2208.02911, 2106.15619, 2005.10944).
 - Why UNCLEAR: the question is an invitation to understand a phenomenon rather than a precise statement. It is largely answered by bilinear restriction theory for curved and conical surfaces.
 - Attackability: n/a.
@@ -534,13 +574,22 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: n/a (claimed answered).
 
 ### P168 Which spaces X, W^{1,d} ⊂ X ⊂ BMO, admit F = Σ R_j Y_j with Y_j ∈ L^∞ ∩ X? (ZC-006, LD-046) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: Partial progress of this project (AI-generated proofs, audited by AI, the main part
+  reconstructed independently by a second AI agent, not refereed, not checked by a human), 22 December 2026: for the
+  critical Besov and Triebel–Lizorkin spaces with Morrey norms (among them Q_α) and for Sobolev spaces over
+  rearrangement-invariant spaces it is decided which of them have the weak and which have the strong form; see the
+  sheet and papers/p168-bounded-riesz-decompositions.pdf. Close earlier sources: Van Schaftingen (J. Funct. Anal. 236
+  (2006); Proc. AMS 138 (2010)), Cohen–DeVore–Tadmor (arXiv:2405.12703), Curcă (Ann. Sc. Norm. Super. Pisa 2025;
+  arXiv:2604.23158), Zhang (arXiv:2610.35882). A condition on a general X is not known.
 
 - Catalog: Bourgain–Brezis, JAMS 16 (2003), pp. 395–396: "This raises the question what are the function spaces X, W^{1,d} ⊂ X ⊂ BMO, such that every F ∈ X has a decomposition (1.10) F = Σ_{j=1}^d R_j Y_j where Y_j ∈ L^∞ or (assuming the Riesz transforms bounded on X) the stronger property Y_j ∈ L^∞ ∩ X."
 - Evidence:
-  - The weak form (Y_j ∈ L^∞) holds for all of BMO by the Fefferman–Stein decomposition.
+  - The weak form (Y_j ∈ L^∞) does not hold for all of BMO (corrected 22 December 2026). The Fefferman–Stein decomposition has an extra bounded term Y_0 (Bourgain–Brezis, p. 395, (1.9)), and for BMO it cannot be dropped: Uchiyama, Acta Math. 148 (1982) 215–241, Theorem 1 and Remark 1.2 (after Janson, Math. Scand. 41 (1977) 140–152); the symbols of the Riesz transforms are odd, so his rank condition fails without the identity.
+  - Weak form, description by duality: Liu–Xiao, Appl. Comput. Harmon. Anal. 51 (2021) 17–55 (arXiv:1904.03994v2, Theorem 4.4).
   - The strong form for X = W^{1,d} is Bourgain–Brezis (2003, 2007).
   - Critical fractional and Triebel–Lizorkin spaces: P. Bousquet, E. Russ, Y. Wang, P.-L. Yung, arXiv:1709.01762: [abs] "Bourgain and Brezis also asked whether this result can be extended to differential forms with coefficients in the fractional Sobolev space $\dot{W}^{s,p}$ with $sp=d$. We give a positive answer to this question, in the more general context of Triebel-Lizorkin spaces, provided that $d-κ\leq l\leq d-1$".
   - A. Cohen, R. DeVore, E. Tadmor, arXiv:2405.12703 (2024): constructive bounded solutions of div u = f in critical spaces.
+  - Strong form, new examples by real interpolation: E. Curcă, arXiv:2604.23158v1 (2026, unrefereed), Theorem 2.
 - What remains: there is no characterization of the admissible X.
 - Searches done: arXiv API `abs:"div Y" AND abs:Bourgain AND abs:Brezis` (1 hits; first listed: 2405.12703); arXiv API `abs:"Riesz transforms" AND abs:"L^\infty" AND abs:BMO AND abs:decomposition` (3 hits; first listed: 2611.36081, 1904.03994, 1505.04375).
 - Attackability: 2. The question is programmatic. A specific new X (for example a Lorentz–Sobolev or Besov space) might be checkable, but no such target has been identified.
@@ -743,6 +792,11 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: 2.
 
 ### P368 Tensor powers of ψ₂ / Rademacher–Sidon systems (AX3-006, LD-011, E2-2f) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (part claimed) (see the Solution column of README.md). the two-fold
+  tensor of a uniformly bounded ψ₂ orthonormal system is Sidon: G. Pisier, Math. Res. Lett. 24 (2017), 893–932,
+  Theorem 1.1. For Rademacher–Sidon systems (the note added in the source) the four-fold tensor is Sidon by the same
+  paper; the three-fold tensor is Sidon and the two-fold tensor need not be, by L. Eriksson, AIRR working paper
+  ARR-2026-7PS6KN0T34826TC6, 15 December 2026 (claimed, unrefereed), with a second proof by this project (see P372).
 
 - Copied from `catalog/status_early.md`:
   - E2-2f is SOLVED: G. Pisier, Math. Res. Lett. 24 (2017) 893–932, arXiv:1602.02430, Thm 1.1 (the two-fold tensor of a ψ₂ orthonormal system is Sidon).
@@ -752,6 +806,12 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Attackability: 2.
 
 ### P370 Is a uniformly bounded ψ₂ orthonormal system a finite union of Sidon systems? (AX3-008, E2-Decomp) -- STATUS: STILL OPEN
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed),
+  negative answer: L. Eriksson, AIRR working paper ARR-2026-2BW50K12FP9PRBJT, version 1, 15 December 2026 (unrefereed,
+  AI-developed), Theorem 1, constructs a real orthonormal system bounded by √2 and ψ₂ with constant at most 4/√3 that
+  is not a finite union of Sidon systems. This project audited the proof (our audit) and proved the statement a second
+  time from the statement alone (blind reconstruction). The Lean files of the author cover only a finite combinatorial
+  core, not the theorem.
 
 - Copied from `catalog/status_early.md`, entry E2-Decomp (STILL OPEN, attackability 3). Key citation: Pisier, J. Fourier Anal. Appl. 25 (2019) 995–1007 ("Problem" paragraph).
 - Catalog: [TeX] "Is a uniformly bounded $\psi_2(C)$ OS a finite union of Sidon systems?"
@@ -851,12 +911,13 @@ Attackability ≥ 4: P024, P083, P145 (details at the end).
 - Searches done: arXiv API `abs:"small cap decoupling" AND abs:cone` (3 hits; first listed: 2305.00125, 2206.01093, 1908.09166); arXiv API `abs:decoupling AND abs:cone AND abs:"square-like"` (1 hits; first listed: 1908.09166); local reading of the Guth–Maldague TeX.
 - Attackability: n/a.
 
-### P426 Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) (AX3-070) -- STATUS: STILL OPEN (partial progress)
+### P426 Furstenberg–Bergelson–Leibman conjecture (pointwise convergence of multiple polynomial averages, nilpotent actions) (AX3-070) -- STATUS: STILL OPEN (partial progress); revised 22 December 2026: PARTIALLY SOLVED (part claimed)
 
 - Catalog: Bourgain–Mirek–Stein–Wright, Forum Math. Pi 11 (2023), Conjecture con:3 ("Furstenberg--Bergelson--Leibman conjecture"), with the comment "Conjecture \ref{con:3} is one of the major open problems in pointwise ergodic theory, which seems to be very difficult due to its multilinear nature."
 - Evidence:
   - D. Kosz, M. Mirek, S. Peluse, R. Wan, J. Wright, arXiv:2411.09478v4 (rev. Sept 2026): pointwise convergence for commuting T₁,…,T_k and polynomials of distinct degrees; [abs] "This answers a question of Bergelson from 1996 in the affirmative for any polynomials with distinct degrees, and makes progress on the Furstenberg--Bergelson--Leibman conjecture."
   - Z. Guo, R. Xiao, S. Zhang, arXiv:2610.26388 (Oct 2026, unrefereed): [abs] "We prove that, for every fixed $F\in L^p(μ)$ and $G\in L^q(μ)$, the averages $$ \frac1N\sum_{n=1}^N F(S^nx)G(Q^nx) $$ converge almost everywhere as $N\to\infty$." This is the linear bilinear case for two commuting maps.
+  - Added 22 December 2026: one function and one parameter. Nilpotent groups of step two: Ionescu–Magyar–Mirek–Szarek, Invent. Math. 231 (2023), 1023–1140, arXiv:2112.03322 (refereed). Every step (claimed, unrefereed): Paik–Shmalo, Zenodo, doi:10.5281/zenodo.25243773 (15 Dec 2026, AI-generated, proof written out), Theorem 1; Ionescu–Magyar–Mirek–Szarek, arXiv:2612.30203 (16 Dec 2026, announcement without proof).
 - What remains: the general multilinear polynomial and nilpotent case.
 - Searches done: arXiv API `abs:"Furstenberg-Bergelson-Leibman"` (3 hits; first listed: 2411.09478, 2112.03322, 2008.00857); arXiv API `abs:"polynomial ergodic averages" AND abs:"pointwise convergence" AND abs:nilpotent` (0 hits); arXiv id lookups for 2411.09478 and 2610.26388.
 - Most recent source confirming openness: KMPWW v4 (Sept 2026), "makes progress on" the conjecture.

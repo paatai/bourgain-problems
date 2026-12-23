@@ -1,0 +1,24 @@
+n=3: ball: max|rho''(s)/c - s/sqrt(1+s^2)|=4.659e-04, base radius/c=1.0000, half-height/c=1.0000; P(ball) formula 7.4022 numeric 7.4023; P(cylinder)=8.0000
+   consistency half-height: direct 73.0863, belt+int p''dr 73.0883
+   consistency half-height: direct 71.6620, belt+int p''dr 71.6648
+   consistency half-height: direct 41.0437, belt+int p''dr 41.0453
+   (3.1), K=ball: min of lhs/rhs over 300 random M: 1.00013 (theory >=1); M=ball: 1.00000
+   orbit from near cylinder, flat top+belt: P: [8.    8.    7.999 7.997 7.979 7.772 7.462 7.405] sup|f-f_ball|: [0.817 0.811 0.724 0.36  0.081 0.017]
+   orbit from double cone: P: [9.    7.47  7.418 7.408 7.404 7.403 7.403 7.403] sup|f-f_ball|: [0.128 0.045 0.022 0.018 0.017 0.017]
+   orbit from truncated cone: P: [7.813 7.488 7.422 7.406 7.403 7.403 7.403 7.403] sup|f-f_ball|: [0.119 0.021 0.014 0.017 0.017 0.017]
+n=4: ball: max|rho''(s)/c - s/sqrt(1+s^2)|=5.273e-04, base radius/c=1.0000, half-height/c=0.9999; P(ball) formula 12.6420 numeric 12.6421; P(cylinder)=14.8044
+   consistency half-height: direct 1158.4541, belt+int p''dr 1158.4904
+   consistency half-height: direct 45.0777, belt+int p''dr 45.0798
+   consistency half-height: direct 1337.6416, belt+int p''dr 1337.6824
+   (3.1), K=ball: min of lhs/rhs over 300 random M: 1.00003 (theory >=1); M=ball: 1.00000
+   orbit from near cylinder, flat top+belt: P: [14.804 14.801 14.784 14.7   13.723 12.658 12.643 12.643] sup|f-f_ball|: [0.849 0.798 0.25  0.007 0.011 0.012]
+   orbit from double cone: P: [16.041 12.684 12.648 12.644 12.643 12.643 12.643 12.643] sup|f-f_ball|: [0.068 0.018 0.012 0.012 0.012 0.012]
+   orbit from truncated cone: P: [13.702 12.69  12.643 12.642 12.643 12.643 12.643 12.643] sup|f-f_ball|: [0.073 0.01  0.012 0.012 0.012 0.012]
+n=5: ball: max|rho''(s)/c - s/sqrt(1+s^2)|=5.989e-04, base radius/c=0.9999, half-height/c=0.9997; P(ball) formula 20.0657 numeric 20.0654; P(cylinder)=25.2834
+   consistency half-height: direct 4334.5674, belt+int p''dr 4334.7311
+   consistency half-height: direct 21700.3006, belt+int p''dr 21700.9670
+   consistency half-height: direct 7642.5475, belt+int p''dr 7642.8367
+   (3.1), K=ball: min of lhs/rhs over 300 random M: 1.00001 (theory >=1); M=ball: 1.00000
+   orbit from near cylinder, flat top+belt: P: [25.281 25.263 25.108 24.227 20.521 20.066 20.066 20.066] sup|f-f_ball|: [0.865 0.719 0.05  0.009 0.01  0.01 ]
+   orbit from double cone: P: [25.858 20.098 20.069 20.067 20.066 20.066 20.066 20.066] sup|f-f_ball|: [0.046 0.012 0.01  0.01  0.01  0.01 ]
+   orbit from truncated cone: P: [22.05  20.085 20.066 20.066 20.066 20.066 20.066 20.066] sup|f-f_ball|: [0.043 0.009 0.01  0.01  0.01  0.01 ]

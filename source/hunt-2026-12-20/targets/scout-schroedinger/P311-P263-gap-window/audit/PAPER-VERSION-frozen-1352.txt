@@ -1,0 +1,31 @@
+Paper: papers/p311-gap-window-anderson-bernoulli.tex / .pdf
+Title: The Anderson--Bernoulli model at small coupling: a restricted spectral gap without
+arithmetic conditions and the density of states at finite scales
+
+Version 1, 22 December 2026, 13:46 UTC, 17 pages
+  tex sha256 2617fe84471f441cdcef7e774f3d69964a14597431673563321291070bab0d2f
+  pdf sha256 9d0d8d197e91edbbb6740b31f839deff5142a3ed3b1e81c7f0cef308e5ad6666
+Open: the two gate texts in "Provenance".
+
+Theorems of the paper and the texts of this folder
+  Theorem 1 (gap)            = Corollary A' of CHANGES.md; with (1.6) it contains Theorem A.
+  Theorem 2 (contraction)    = Theorem B, with the explicit window lambda^{-m} <= |n| <= exp(lambda^{-tau/12})
+                               (Proposition 6' of CONSTRUCTOR-3).
+  Theorem 3(a) (Furstenberg) = Theorem C, with the explicit window up to exp(lambda^{-1/12}).
+  Theorem 3(b)               = Theorem F of CONSTRUCTOR-3.
+  Theorem 4 (IDS, Lyapunov)  = Theorem E of CONSTRUCTOR-2.
+  Theorem 5(a), (b)          = Theorem D(a), (b).
+
+Places where the paper differs from the frozen texts (please read them with care)
+  1. Section 5: the contraction is proved in the conjugated (Figotin--Pastur) coordinates. The new Lemma 12
+     (gap for D(rho_q F), ||q|| <= B) replaces the change of the cut-off that was done by hand.
+     Proposition 14 uses the linear recursion ||F_{j+2}|| <= (1 - c lambda^theta) ||F_j|| + error, theta = 7 tau/8 < 1,
+     with tau' = tau/48, and holds for all C_0 lambda^{-7 tau/8} log N_1 <= j <= 1/lambda.
+  2. Section 4: Proposition 9 has the factor 2 and the power (log N)^{-5}; every dyadic block has its own words.
+  3. Lemma 16 (D(f) >= (lambda/18) ||f|| for all f) has a short proof (ping-pong); [Bo14, (0.13)] is only cited for history.
+  4. Section 6: Sobolev index sigma, parameters tau = 1/44, N_2 = exp(lambda^{-1/11}), J = ceil(lambda^{-3}).
+  5. Section 7: the proof of (b) uses R = floor(lambda^{-1/(48k)}/15), L = 5R, and J_0 for the rotation by pi/2.
+     Remark 23: the same lower bound for the pair u = 1 + sX, v = 1 + sY.
+  6. Section 1.4 (what was known) also cites Dolgopyat, Theorems A.2 and A.3 (polynomial loss, compact groups),
+     Varju, Theorem 6 and the discussion after it, and Sadel--Schulz-Baldes, Ann. Probab. 38 (2010),
+     Theorems 1, 2 and (8) (smooth approximations of the stationary measure with errors that are powers of lambda).

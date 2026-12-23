@@ -1,0 +1,49 @@
+% MESSAGE 31. Section 14 in LaTeX, Part 1: (A) the subsection with the hypothesis (Loc), for the place where Section 12 starts (it defines the label eq:Loc and ν); (B) the list for the writer: how ν enters Section 12. The appendix (complete proofs for small |ε| and for d = 1) follows as Message 32.
+
+=== (A) LaTeX ===
+
+\subsection{The localization hypothesis}\label{sec:loc}
+For a finite set $\Lambda\subset\mathbb Z^d$ let $H_\Lambda$ be the restriction of $H=\varepsilon\Delta+V$ to $\ell^2(\Lambda)$. The discriminant of $H_\Lambda$ is a polynomial in $(V_x)_{x\in\Lambda}$ which does not vanish identically; so almost surely the spectrum of $H_\Lambda$ is simple. Let $\psi_n^\Lambda$ be the real normalized eigenfunctions of $H_\Lambda$. Smallness of $\varepsilon$ is not needed in this paper; we use only the following hypothesis on $\varepsilon$ and on the distribution of $V$. There are $C,\mu>0$ such that for all cubes $\Lambda=\{|x|_\infty\le R\}$ and all rings $\Lambda=\{R<|x|_\infty\le R'\}$
+\begin{equation}\tag{Loc}\label{eq:Loc}
+\mathbb E\sum_n|\psi_n^\Lambda(x)|\,|\psi_n^\Lambda(y)|\le Ce^{-\mu|x-y|}\qquad(x,y\in\Lambda).
+\end{equation}
+($C$, $\mu$ do not depend on $R$, $R'$.) Put
+\[
+\nu:=\tfrac14\min\{\mu,4\}\in(0,1].
+\]
+By Chebyshev's inequality, applied to all pairs $x,y\in B_m$, \eqref{eq:Loc} implies that the eigenfunctions $\psi_n$, $n\in\mathcal N_m$, of $H_{B_m}$ satisfy
+\begin{equation}\label{eq:G1nu}
+\sum_{n\in\mathcal N_m}|\psi_n(x)|\,|\psi_n(y)|\le R_m^{2d+2}e^{-4\nu|x-y|}\qquad(x,y\in B_m)
+\end{equation}
+with probability $\ge1-CR_m^{-2}$. This is the only consequence of \eqref{eq:Loc} which is used for the construction of the tori.
+
+\begin{prop}\label{prop:loc}
+\textup{(a)} For every $d\ge1$ there is an $\varepsilon_0=\varepsilon_0(d,D_0)>0$ such that \eqref{eq:Loc} holds with $\mu=4$ for $0<|\varepsilon|\le\varepsilon_0$. \textup{(b)} If $d=1$, then \eqref{eq:Loc} holds for every $\varepsilon\ne0$.
+\end{prop}
+
+The proof is given in Appendix~\ref{app:loc}. The $V_x$ need not be identically distributed. For $d\ge2$ and large $|\varepsilon|$ the hypothesis \eqref{eq:Loc} concerns all eigenfunctions, also those in the middle of the spectrum; it is not known, and for $d\ge3$ and large $|\varepsilon|$ it is expected to be false.
+
+=== (B) List for the writer (not a part of the paper) ===
+
+Rule: every factor $e^{-c\,\mathrm{dist}}$ in Section 12 (and in the parts of Section 11 which it uses) becomes $e^{-c\nu\,\mathrm{dist}}$, and the weights are $w_m(n)=e^{\nu h(n)}$. NOT changed: $R_m,\ell_m,\rho_m$, $h(n)=\max(\ell_m-d^+(n),0)$, $\mathrm{out}_m$, $\mathrm{in}_m$, $\mathcal Y_m$, active/inactive ($h(n)\ge\ell_m/2$), the strips, all powers of $\rho_m$, $R_m$, $\hat e$, and all numbers without a distance. $C$, $L_0$, $L(V)$ depend now also on $\varepsilon$ and on $C,\mu$ in (Loc). Numbers of statements are those of my Sections 11, 12:
+
+1. Scales (12.1): $R_{m+2}^C\le\rho_m^{-1/1000}$ as before, but $\rho_{m+2}^{-C}\le e^{\nu\ell_m/10}$ (true for $L\ge L_0(\nu)$, because $\beta<(1+\beta)/2$).
+2. (G1): replace it by \eqref{eq:G1nu}. For $\hat B_m$ only (G3') is used, no localization. "V is not good" still has probability $\le C/L$.
+3. Lemma 20(a): $|\psi_n(x)|^*\le R_m^Ce^{-4\nu|x-x_n|}$. In the proof: $ae^{-4\nu|x-y|}$, $2ae^{-4\nu|x-y|}$, $4a^2|V-V'|_1e^{-4\nu|x-y|}$, $|P_n(x,y)|^*\le R_m^Ce^{-4\nu|x-y|}$.
+4. Lemma 23: (a) $\|\mathrm{Err}\|\le R_m^Ce^{-4\nu\ell_{m-1}}$. (b) $|\partial\mu_c^0/\partial V_x-\psi_c(x)^2|\le e^{-\nu\ell_{m-1}}$; $|\psi_c(x)|\le e^{-\nu\ell_m}$ at distance $\ge2\ell_m$ from the other ring.
+5. Weights: $w_m(n)=e^{\nu h(n)}$; (11.1) becomes $w_m(a)\le w_m(b)e^{\nu|x_a-x_b|}$.
+6. Lemma 28: (a) $\delta:=\rho_m^{1/2}+R_{m+1}^Ce^{-4\nu\ell_m}+R_{m+1}^Ch_{m+1}$. (b) $|\eta_c(a)|\le e^{-\nu\ell_m}$; in the proof $|\psi_a(x)|\le R_m^Ce^{-2\nu\ell_m}$ for $x$ next to $B_{m+1}$, and $R_{m+1}^Ce^{-2\nu\ell_m}$ for the entries of $\mathfrak B$. (c) $T_{la}\le e^{-\nu\ell_m}$ and $R_{m+1}^C(\max|D_a|+e^{-\nu\ell_m})$; in the proof $|\psi_a\psi_l|\le R_m^Ce^{-2\nu\ell_m}$, $|\psi_a(x)|\le e^{-\nu R_m/2}$. (d) $e^{3\nu h(x)/2}$ and $e^{-3\nu h(x)/2}$ on the right sides; in the proof $|\psi_n^D(x)|^*\le e^{-\nu R_{m+1}/2}$ for shell modes and $h(x)>0$. ($|h(n)-h(x)|\le|x-x_n|$ is not changed, and $\frac32\nu<4\nu$.)
+7. (E_m)(b): $|P^{\mathrm{bd}}|_{s,\rho_m/2,1}\le e^{-\nu\ell_m/2}$.
+8. (12.4), the term $Y$: $w(n)|\psi_n(x')|^*\le R_{m+1}^Ce^{-2.5\nu(\ell_{m+1}-1)}$.
+9. Prop. 30: (d) $|P^{\mathrm e,1}|\le e^{-1.5\nu\ell_{m+1}}$; in its proof $|\psi_n^D(x)|^*\le R_{m+1}^Ce^{-2\nu\ell_{m+1}}$ and $r_f^{-3}R_{m+1}^Ce^{-2\nu\ell_{m+1}}$. Proof of (e): $e^{-\nu\ell_m}$ in the formula for $z_a$ and in the contribution of $\mathcal A$.
+10. Lemma 31: (a) $|P^{\mathrm e,2}|_{\rho,1}\le e^{-\nu\ell_{m+1}}$; class (C): $\mathrm{om}_{w^t}(M)\le e^{-\nu\ell_{m+1}/4}\mathrm{om}_{w^{3/2}}(M)$, and the sum is $\le R_{m+2}^C(r_f/r)^2e^{-\nu\ell_{m+1}/4}\le e^{-\nu\ell_{m+1}/5}$; $P^{\mathrm e,1}\circ\mathrm{Op}$: $R_{m+2}^C\rho^{-2}e^{-1.5\nu\ell_{m+1}}$; (b) $T^D_{la},T_{la}\le e^{-\nu\ell_{m+1}}$.
+11. KAM steps, (d): $T_{ac}\le e^{-\nu\ell_{m+1}}$. Lemma 32: $|P^{\mathrm{bd}}|\le e^{-\nu\ell_{m+1}/2}$; in the proof $|\psi_a(x)|^*/w_{m+1}(a)\le R_{m+1}^C\exp(\nu(-4d^+(a)+4-\ell_{m+1}+d^+(a)))\le R_{m+1}^Ce^{-\nu\ell_{m+1}}$, then $R_{m+2}^Ce^{-\nu\ell_{m+1}}$ and $5^NR_{m+2}^Ce^{-\nu\ell_{m+1}}$.
+12. Prop. 33: $\partial E_n/\partial V_x=\psi_n(x)^2+O(e^{-\nu\ell_{q(n)-1}})$ (the error only for shell modes).
+13. Lemma 35: (a) $e^{-2\nu\ell_{m-1}}$ for $m\ge2$, $e^{-\nu\ell_1}$ for $n\in S^{(1)}$. (b) $\|\psi_n-\phi_{j(n)}\|\le e^{-\nu\ell_{m-1}/2}$, resp. $e^{-\nu\ell_1/4}$; at the end $|S^{(1)}|e^{-\nu\ell_1/2}+\sum_{m\ge2}|S^{(m)}|e^{-\nu\ell_{m-1}}<1$. Theorem F(i): $\|(H-E_n)\psi_n\|\le e^{-\nu\ell_{m-1}}$, $\|\psi_n-\phi_n\|\le e^{-\nu\ell_{m-1}/3}$; for (v) use $\rho_m^{-1}\le e^{\nu\ell_{m-1}/10}$.
+14. No change in: Prop. 24, 29, 34, the sizes in (12.1)-(12.12), (iii)-(v) of the theorem, $|U(\theta)_x|\le Ce^{-|x|_\infty^\beta/3}$.
+
+Proof of Lemma 35(a) with ν and with the correction of the audit, in LaTeX:
+
+If $n\in\mathcal N_m$, then $(H-E_n)\psi_n$ consists only of the hopping terms from $B_m$ to its complement; as $d^\pm(n)>\ell_m$, its norm is $\le R_m^Ce^{-4\nu\ell_m}$. Let $n=(m,c)^*$. By the proof of Lemma~\ref{lem:shell}(a), $\|(H_{\hat B_m}-E_n)\psi_n\|\le R_m^Ce^{-4\nu\ell_{m-1}}$. It remains to estimate the hopping terms from $\hat B_m$ to its complement. $\psi_n$ is a combination of the $\psi_a$ with $a\in\mathrm{out}_{m-1}\cup\mathrm{in}_m$. If $a\in\mathrm{out}_{m-1}$, then $\psi_a$ is supported in $B_{m-1}$, its centre has a distance $\le\ell_{m-1}$ from $B_m$, and so a distance $\ge R_{m-1}/2$ from $\Lambda_{m-2}$. If $a\in\mathrm{in}_m$, then $\psi_a$ is supported in $B_m$, its centre has a distance $\le\ell_m$ from $B_{m-1}$, and so a distance $\ge R_m/2$ from the complement of $\Lambda_m$. So these hopping terms are $\le R_m^Ce^{-\nu R_{m-1}}$.
+
+(Remark: for (i) one needs besides (Loc) also the facts (P2)-(P4) for pairs on $\mathbb Z^d$. They follow from (Loc) for cubes and (P5) for pairs; I shall send a short complete proof as Message 33, so that (P5) is the only quoted input of the whole paper.)

@@ -1,0 +1,33 @@
+(1) derivative of e_eps(g) with respect to s=log(1/eps) against 2*int V, radial maps in the disc
+   eps=0.400  dE/ds=2.073430  2V=2.073428  V=1.03671 (pi/2=1.57080)  comparison True True
+   eps=0.200  dE/ds=3.008233  2V=3.008231  V=1.50412 (pi/2=1.57080)  comparison True True
+   eps=0.100  dE/ds=3.121381  2V=3.121380  V=1.56069 (pi/2=1.57080)  comparison True True
+   eps=0.050  dE/ds=3.137191  2V=3.137190  V=1.56859 (pi/2=1.57080)  comparison True True
+   eps=0.020  dE/ds=3.140936  2V=3.140935  V=1.57047 (pi/2=1.57080)  comparison True True
+(6) radial degree one: Lambda(g)=pi; int|Ju|, int_{|u|<1/2}|grad u|^2, int(1-|u|^2)|grad u|^2, (8.3)
+   eps=0.200  J=3.141592 (>=pi: True)  S=1.58176  W_1=3.66438  M=1.78996<=1.5*W_1=5.49656  J<=W_1/2=5.38370
+   eps=0.050  J=3.141592 (>=pi: True)  S=1.58178  W_1=3.82884  M=1.75375<=1.5*W_1=5.74326  J<=W_1/2=6.41349
+   eps=0.020  J=3.141592 (>=pi: True)  S=1.58218  W_1=3.83600  M=1.75359<=1.5*W_1=5.75400  J<=W_1/2=6.60775
+(2) mean over |a|<1/4 of E_t(pi_a^t(U)), U(z)=z in the disc, against the two terms of Lemma 8.3
+   t=  1e-01  mean energy=  10.8253  pi*log(1/t)=   7.2338
+   t=  1e-02  mean energy=  18.1733  pi*log(1/t)=  14.4676  slope=3.1912
+   t=  1e-03  mean energy=  25.5213  pi*log(1/t)=  21.7014  slope=3.1912
+   t=  1e-04  mean energy=  32.8693  pi*log(1/t)=  28.9351  slope=3.1912
+   t=  1e-06  mean energy=  47.5652  pi*log(1/t)=  43.4027  slope=3.1912
+   slope = pi*(mean over a of (1/2pi) int |d_theta pi_a|^2) >= pi = Lambda(g);  int_{|U|<1/2}|grad U|^2 = pi/2
+(3) int over the annulus {q<|z|<1} of det grad U = pi*D, D=d_outer-d_inner, exact
+   degrees outer  1, inner  0: integral/pi = 1
+   degrees outer  2, inner -1: integral/pi = 3
+   degrees outer  3, inner  1: integral/pi = 2
+   degrees outer  1, inner  1: integral/pi = 0
+   degrees outer -2, inner  1: integral/pi = -3
+    min sum d_i^2 for D=0..4: [0, 1, 2, 3, 4]
+(4) u=tanh(x/(sqrt2 eps)) on an interval with u>=0.6: int|grad|u||^2 against 1.5*int(1-u^2)|grad u|^2
+   0.13864 > 0.09267: the inequality fails: True
+(5) kink f=tanh(x/sqrt2): residual of Modica's equality, f'^2/2-(1-f^2)^2/4, and the equation
+   0 0
+   N=2: E/R^(N-1) = 1.8607 1.8841 1.8855 1.8856 |  E/(R^(N-2)log^2R) = 3.592 4.199 7.855 18.134
+   N=3: E/R^(N-1) = 2.8855 2.9571 2.9616 2.9619 |  E/(R^(N-2)log^2R) = 5.570 6.590 12.339 28.485
+   N=4: E/R^(N-1) = 3.8001 3.9397 3.9486 3.9492 |  E/(R^(N-2)log^2R) = 7.335 8.780 16.451 37.980
+   N=5: E/R^(N-1) = 4.4237 4.6376 4.6516 4.6525 |  E/(R^(N-2)log^2R) = 8.539 10.335 19.380 44.744
+all assertions passed

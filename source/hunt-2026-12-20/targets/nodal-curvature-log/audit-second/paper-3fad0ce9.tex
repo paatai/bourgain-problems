@@ -1,0 +1,851 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A linear bound for the total curvature of nodal lines on real-analytic surfaces},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\good}{\mathfrak{G}}
+\newcommand{\bad}{\mathfrak{B}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\GK}{\mathsf{K}}
+\newcommand{\Zreg}{Z_{\mathrm{reg}}}
+\newcommand{\nn}{\mathbf{n}}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\dv}{div}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Total curvature of nodal lines]{A linear bound for the total curvature of nodal lines\\ on real-analytic surfaces}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 58J50; Secondary 35P20, 35J05, 30C15}
+\keywords{Laplace eigenfunctions, nodal sets, total curvature, real-analytic surfaces, doubling exponent, critical points}
+
+\begin{abstract}
+Let $M$ be a compact real-analytic Riemannian surface without boundary, and let $\vphi$ be a real eigenfunction of its Laplacian with eigenvalue $E\ge1$. We prove that the total curvature of the nodal set of $\vphi$ is at most $C_ME$. For the flat torus this is a theorem of Bourgain and Rudnick (2011). They wrote that it was not clear to them whether there is such an estimate for general real-analytic surfaces, or even any explicit bound. The order $E$ is attained on the torus. We do not compute the constant $C_M$. On smooth surfaces we prove the bound $C_M(E+\sqrt E\,L)$, where $L$ is the length of the nodal set; in the real-analytic case $L\le C_M\sqrt E$ by a theorem of Donnelly and Fefferman. The proof has two parts. In a disc of radius comparable to $E^{-1/2}$ in which $\vphi$ has the doubling exponent $N$, the total curvature is at most $C(1+N)\log(2+N)$; in this local bound the logarithm is necessary, already for harmonic functions. Then we show that discs with many critical points are rare, and this removes the logarithm. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $M$ be a compact connected surface without boundary with a smooth Riemannian metric, and let $\Delta_M$ be its Laplacian. A real eigenfunction is a real function $\vphi\not\equiv0$ on $M$ with $\Delta_M\vphi+E\vphi=0$, and $E$ is its eigenvalue. The set $Z=\{\vphi=0\}$ is called the nodal set of $\vphi$. Bourgain and Rudnick \cite{BR11} study nodal sets on the flat torus. In \cite[Section~1.2]{BR11} they recall definitions of total curvature:
+
+\begin{quote}\small
+For $C^2$ curves in $\R^3$, if $\gamma:[0,\ell]\to C$ is a $C^2$ arc length parametrization then the total curvature is
+\[
+\textup{(1.13)}\qquad K(C)=\int_0^\ell\|\ddot\gamma(s)\|\,ds .
+\]
+When one varies the curve $C$, the formula (1.13) is clearly continuous in the $C^2$ topology and hence can be used to define the total curvature of any continuous curve as the limit of the total curvature of its smooth perturbations. However, there is definition of total curvature which makes sense for any continuous curve, which starts with defining the total curvature of a polygon as the sum of the angles subtended by the prolongation of any of its sides and the next one, and then for any continuous curve $C$ setting
+\[
+\textup{(1.14)}\qquad K(C)=\sup_PK(P)
+\]
+where the supremum is over all polygons $P$ inscribed in $C$.
+\end{quote}
+
+\noindent A footnote gives a third definition: ``Alternatively one can take (1.15) $K(C)=\lim_PK(P)$ where the limit is over all polygons $P$ inscribed in $C$ for which the maximal distance between adjacent vertices tends to zero; this definition works for curves in arbitrary Riemannian manifolds [CL].'' Their reference [CL] is our \cite{CL10}. For the flat torus Bourgain and Rudnick prove that the total curvature $K_\vphi$ of the nodal set of $\vphi$ satisfies $K_\vphi\ll E$, which is (1.16) in their paper. About other surfaces they write \cite[Section~1.3, Remark~(3)]{BR11}:
+
+\begin{quote}\small
+One can easily obtain the analogue of (1.16) for the total curvature of the nodal sets on the sphere using similar arguments to those on the torus. At the time of this writing, it is not clear to us if there is an estimate of the type (1.16) for general real-analytic surfaces, or even, more modestly, any explicit bound $K_\vphi<K(E)$ for the total curvature.
+\end{quote}
+
+\subsection{Results}\label{subsec:results}
+Let $\Sing$ be the set of all $x\in Z$ with $\nabla\vphi(x)=0$, and let $m_x\ge2$ be the order of vanishing of $\vphi$ at $x\in\Sing$. The set $\Zreg=Z\setminus\Sing$ is a smooth one-dimensional submanifold. Let $\kappa$ be its geodesic curvature; its modulus takes the place of $\|\ddot\gamma\|$ in (1.13). Let $\cH^1$ be the length on $M$, and put
+\begin{equation}\label{eq:defK}
+K_\vphi=\int_{\Zreg}|\kappa|\,d\cH^1,\qquad S_\vphi=\sum_{x\in\Sing}(m_x-1).
+\end{equation}
+We will see that $\Sing$ is finite and that near $x\in\Sing$ the set $Z$ consists of $2m_x$ arcs which leave $x$ at equal angles $\pi/m_x$.
+
+\begin{theorem}[smooth metrics]\label{thm:smooth}
+There is a constant $C_M$, which depends only on $M$ and its metric, such that for every real eigenfunction $\vphi$ with $E\ge1$
+\begin{equation}\label{eq:thm1}
+K_\vphi\le C_M\bigl(E+\sqrt E\,\cH^1(Z)\bigr)\qquad\text{and}\qquad S_\vphi\le C_ME .
+\end{equation}
+\end{theorem}
+
+It is known that $\cH^1(Z)\ge c_M\sqrt E$ with a constant $c_M>0$ (Br\"uning and Yau, see \cite{Don92}). So Theorem~\ref{thm:smooth} says that the mean value of $|\kappa|$ over $Z$ is at most $C_M\sqrt E$.
+
+For the definitions with polygons we need some words. A \emph{geodesic polygon} $P$ is a closed curve that consists of finitely many minimising geodesic segments of positive length, its sides. Its total curvature $K(P)$ is the sum of the exterior angles, that is, of the angles in $[0,\pi]$ between the prolongation of a side and the next side. The polygon is \emph{inscribed} in a closed curve $\Gamma$ if its vertices lie on $\Gamma$ in the cyclic order in which $\Gamma$ passes them. At each point of $\Sing$ an even number of arcs of $Z$ ends. So $Z$ is a union of finitely many closed curves $\Gamma_1,\dots,\Gamma_l$ that together pass every point of $\Zreg$ exactly once. We call such a family a \emph{decomposition of $Z$ into closed curves}.
+
+\begin{theorem}[real-analytic metrics]\label{thm:analytic}
+Let $M$ and its metric be real-analytic. There is a constant $C_M$, which depends only on $M$ and its metric, such that for every real eigenfunction $\vphi$ with $E\ge1$
+\[
+K_\vphi\le C_ME .
+\]
+Moreover, if $\Gamma_1,\dots,\Gamma_l$ is a decomposition of $Z$ into closed curves and if $P_i$ is a geodesic polygon inscribed in $\Gamma_i$, then $\sum_iK(P_i)\le C_ME$.
+\end{theorem}
+
+So the bound of Bourgain and Rudnick for the torus holds on all compact real-analytic surfaces. The first statement is about (1.13), applied to the regular part of $Z$, and the second one covers (1.14) and (1.15). (If $M$ is isometrically immersed in some $\R^k$ and the curves are regarded as curves in $\R^k$, then $\|\ddot\gamma\|\le|\kappa|+C$ with a bound $C$ for the second fundamental form. So the total curvature in $\R^k$ is at most $K_\vphi+C\,\cH^1(Z)$, and this is at most $C'E$, where $C'$ depends also on the immersion.) If $Z$ has singular points, then Bourgain and Rudnick pass to smooth nodal sets by a small perturbation in the eigenspace. Since $C_M$ does not depend on the eigenfunction, the first statement covers limits of this kind, too. (If the eigenspace is one-dimensional, then there is no such perturbation, but the second statement applies.) We do not compute $C_M$. The condition $E\ge1$ is only a normalization: if the metric is multiplied by a constant $c>0$, then the eigenvalues are divided by $c$, and the total curvature does not change.
+
+The only result on nodal sets that we take from the literature is the bound $\cH^1(Z)\le C_M\sqrt E$ of Donnelly and Fefferman \cite[Theorem~1.2]{DF88} for real-analytic metrics. With this bound the first part of Theorem~\ref{thm:analytic} follows from Theorem~\ref{thm:smooth}.
+
+The proof is based on an estimate in small discs. In the next theorem $\Delta$ is the Laplacian of the plane, $d\ell$ is arc length, and $\kappa_0$ is the curvature of plane curves. If $V=0$, then the theorem is about harmonic functions.
+
+\begin{theorem}[local bound]\label{thm:local}
+There is an absolute constant $C$ with the following property. Let $V$ be real and smooth in a neighbourhood of the disc $\{|z|\le12\}$ in the plane, with $0\le V\le\frac1{400}$ and $|\nabla V|\le1$. Let $u$ be a real smooth solution of $\Delta u+Vu=0$ in this neighbourhood that does not vanish identically in $\{|z|<1\}$, and let
+\begin{equation}\label{eq:defN}
+N=\log\frac{\max_{|z|\le8}|u|}{\max_{|z|\le1}|u|}.
+\end{equation}
+Then
+\[
+\int_{\{|z|<1,\ u=0,\ \nabla u\ne0\}}|\kappa_0|\,d\ell\le C(1+N)\log(2+N).
+\]
+\end{theorem}
+
+We call $N$ the doubling exponent. In \eqref{eq:localsharp} below we prove a more precise bound, in which the logarithm appears only together with the number of critical points. In the local theorem the logarithm is necessary, already for harmonic functions:
+
+\begin{proposition}\label{prop:log}
+There are an absolute constant $c>0$ and harmonic functions $u$ on $\C$ with arbitrarily large $N$ for which the integral in Theorem~\ref{thm:local} is at least $c(1+N)\log(2+N)$.
+\end{proposition}
+
+In Theorem~\ref{thm:analytic} there is no logarithm, and the order $E$ is attained:
+
+\begin{proposition}\label{prop:order}
+On the torus $(\R/2\pi\Z)^2$ there is for every integer $a\ge3$ a real eigenfunction with $E=a^2+(a-1)^2$ and $K_\vphi\ge E$.
+\end{proposition}
+
+\subsection{What was known}\label{subsec:known}
+\emph{Total curvature.} The proof of Bourgain and Rudnick for the torus uses that $Z$ is, in suitable coordinates, contained in a real algebraic curve of degree at most $C\sqrt E$. This is not available on a general surface. Two weaker bounds on real-analytic surfaces, both AI-generated, are recorded in the repository that contains this paper (\url{https://github.com/paatai/bourgain-problems}): $K_\vphi\le\exp(C_M\sqrt E)$, from an earlier note, and $K_\vphi\le C_ME^{3/2}$. For the question of Bourgain and Rudnick they are superseded by Theorem~\ref{thm:analytic}. As far as we know, no other bound for general real-analytic surfaces has been published. Dang and Rivi\`ere \cite[Section~2.3]{DR18} ask for upper bounds on the conormal cycle of a deterministic nodal set. If $Z$ is a smooth curve on a surface, then its unit conormal bundle has the length $2\int_Z\sqrt{1+\kappa^2}\,d\cH^1\le2(\cH^1(Z)+K_\vphi)$, so Theorem~\ref{thm:analytic} gives such a bound for eigenfunctions on real-analytic surfaces.
+
+\emph{Length.} For smooth metrics Logunov and Malinnikova \cite[(1.1)]{LM18} proved $\cH^1(Z)\le C_ME^{3/4-\beta}$ with a universal $\beta\in(0,\frac14)$. This improved the exponent $\frac34$, which is due to Donnelly and Fefferman \cite[Corollary~1.3]{DF90} and to Dong \cite[Theorem~4.2]{Don92}. So Theorem~\ref{thm:smooth} gives $K_\vphi\le C_ME^{5/4-\beta}$ for all smooth metrics. The recent manuscript \cite{OAI26} claims $\cH^1(Z)\le C_M\sqrt E$ for all smooth metrics on closed connected surfaces. It was produced by an AI model and is not refereed; its authors report a formalization in Lean, which we have not checked. If this result is correct, then Theorem~\ref{thm:smooth} gives $K_\vphi\le C_ME$ for all smooth metrics, too.
+
+\emph{Dong's function.} In the global part of the proof we use the function $\log(|\nabla\vphi|^2+\frac E2\vphi^2)$ of Dong \cite{Don92}. The lower bound for its Laplacian is \cite[Theorem~3.3]{Don92}. The bound for $S_\vphi$ in \eqref{eq:thm1} is due to Donnelly and Fefferman \cite[Corollary~3.4]{DF90}. Dong derived it from the properties of his function \cite[Corollary~3.6]{Don92}, and we include this short proof.
+
+\emph{Growth.} Nazarov, Polterovich and Sodin \cite[Section~7.3]{NPS05} discuss the relation between the length of $Z$ and the mean value of local growth exponents at the scale $E^{-1/2}$. Roy-Fortin \cite[Theorem~1]{RF15} proved that $c_M\sqrt E\,a\le\cH^1(Z)\le C_M\sqrt E(1+a)$, where $a$ is this mean value. We need one half of this result, with other radii, and we include a proof. The main step, the bound for the growth of a harmonic function by the number of its sign changes on a circle (Lemma~\ref{lem:carath}), is classical. It goes back to Gelfond and to Robertson; see \cite[(1.7)]{NPS05} and Lemma~3.2.1 in the arXiv version of \cite{RF15}. The other half follows from a bound for the length of $Z$ in one disc, like the second bound in \eqref{eq:localsharp}; this bound is known, too, see formula~(4) in \cite[Section~3.4]{LM19}. The left inequality there is a version of Lemma~\ref{lem:growth}. The positive solution $p$ in Lemma~\ref{lem:positive} and the use of the quotient $u/p$ are also in \cite[Section~3]{NPS05}.
+
+\subsection{Idea of the proof}\label{subsec:idea}
+\emph{Local part.} Let $u=\Re f$ be harmonic, and put $g=f'$, $W=g'/g$ and $Y=1/W$. The curvature of a nodal line is $|d\arg g/d\ell|$. If the line is oriented so that its unit tangent $\tau$ satisfies $g\tau=i|g|$, then a computation gives for $X=g/W$
+\[
+\frac d{d\ell}\arg g=|g|\Re\frac1X,\qquad
+\frac d{d\ell}\arg X=(1+\Re Y')\,|g|\Re\frac1X-|g|\Im Y'\,\Im\frac1X .
+\]
+Let $\vartheta(X)=\arctan(\Im X/|\Re X|)$. This is a bounded function, and up to an error $|W||\Im Y'|$ its derivative along the line is at least $(1+\Re Y')|\kappa_0|$. So where $1+\Re Y'\ge\frac12$, the curvature is at most twice the increase of a bounded function plus an error. (For $f=z^m-1$ there is no error at all.) Both the error and the set where $1+\Re Y'<\frac12$ are controlled by one functional of the critical points $\zeta_1,\dots,\zeta_n$ of $u$. With $a_j=1/(z-\zeta_j)$ it is essentially
+\[
+\cQ(z)=\frac{\sum_{j,k}|a_j-a_k||a_j||a_k|}{\sum_j|a_j|} .
+\]
+It vanishes if all critical points coincide. Its area integral is at most $Cn\log n$ for every configuration, because in polar coordinates around $\zeta_j$ the $j$-th part of the integral is bounded by the integral of a logarithmic derivative in the radial variable. A variable coefficient $V$ changes little: $u$ is divided by a positive solution $p$, and the complex gradient of $u/p$ is $e^sF$ with $F$ holomorphic and $s$ bounded.
+
+\emph{Global part.} We cover $M$ by about $E$ discs of radius $r\approx E^{-1/2}$. The mean value of $N$ over these discs is at most $C(1+E^{-1/2}\cH^1(Z))$. So we have to estimate the mean value of $n\log n$. Let $v$ be Dong's function. (On $\Zreg$ we have $|\kappa|=\frac12|\partial_\nn v|$ with the unit normal $\nn$. This explains why $v$ appears, but we do not use this formula. A formula of this kind, with $\log|\nabla\vphi|^2$, and its relation to Dong's function are in Zelditch's manuscript \cite[Section~13.2, (13.5) and Remark~13.2]{Zel17}.) The measure $\Delta v+CE$ is nonnegative, and up to a constant the number $n$ of critical points in a disc is bounded by the mass $\nu$ of this measure in a larger disc of radius $7r$. If $\nu$ is large, then the flux of $\nabla v$ through circles of radius up to about $\sqrt\nu\,r$ is also large. On the other hand, the integral of $|\nabla v|$ over $M$ is at most $C\sqrt E$ times the mean value of $1+N$. It follows that discs with large $\nu$ are rare: up to a negligible term, the sum of $\nu$ over the discs with $\nu\approx2^k$ is at most $C2^{-k/2}$ times the sum of $1+N$ over all discs. Since $\sum_kk2^{-k/2}<\infty$, the logarithm disappears.
+
+\subsection{What stays open}\label{subsec:open}
+We do not know the size of $C_M$, and we did not study how it depends on $M$. For smooth metrics the question is reduced to the upper bound $\cH^1(Z)\le C_M\sqrt E$ in Yau's conjecture, which is claimed in \cite{OAI26}. There is no lower bound for $K_\vphi$ in terms of $E$ alone, because $K_\vphi=0$ for $\vphi=\sin kx$ on the flat torus \cite[Section~1.2]{BR11}. We do not know whether every compact real-analytic surface has eigenfunctions with $K_\vphi\ge c_ME$ for arbitrarily large $E$. We prove nothing for surfaces with boundary, and nothing for the curvature of nodal hypersurfaces in higher dimensions. In a single disc the bound of Theorem~\ref{thm:local} has the right order in terms of $N$, but we do not know a quantity that is comparable to the total curvature in the disc.
+
+\section{Charts, scaling and the complex gradient}\label{sec:setup}
+
+In this section $C$ denotes absolute constants $\ge1$ that may change from line to line. The constants $\eps$ and $B_1$ depend only on $M$ and its metric.
+
+\subsection{Notation}\label{subsec:notation}
+$D(a,t)$ is the open disc in $\C$ with centre $a$ and radius $t$, and $D_t=D(0,t)$. We write $dA$ for the area in the plane, $d\ell$ for Euclidean arc length, $|\Gamma|$ for the Euclidean length of a set $\Gamma$, and $\kappa_0$ for the Euclidean curvature of plane curves. Let $\partial=\partial_z$ and $\dbar=\partial_{\bar z}$, so that $\Delta=4\partial\dbar$ is the Laplacian of the plane. For a function $f$ let $\|f\|_t=\max_{\bar D_t}|f|$.
+
+\subsection{Charts and scaling}\label{subsec:charts}
+By the existence of isothermal coordinates and by compactness there are finitely many smooth charts $\chi_i:U_i\to\C$ with $\bar D_3\subset\chi_i(U_i)$ and $M=\bigcup_i\chi_i^{-1}(D_1)$ in which the metric has the form $e^{2\psi_i}|dz|^2$, and there is a constant $B_1\ge1$ with $|\psi_i|+|\nabla\psi_i|\le B_1$ on $D_{5/2}$. We fix one of the charts, omit the index $i$, and write $\vphi$ and $Z$ also for the images in the chart. Then $\Delta\vphi+Ee^{2\psi}\vphi=0$.
+
+Let $r=\eps E^{-1/2}$, where $\eps\in(0,1)$ depends only on $M$ and is so small that
+\begin{equation}\label{eq:eps}
+120\,\eps\le1,\qquad\eps^2e^{2B_1}\le\tfrac1{400},\qquad2B_1\eps\le1 .
+\end{equation}
+For $z_0\in D_2$ let $u(\zeta)=\vphi(z_0+r\zeta)$ and $V(\zeta)=\eps^2e^{2\psi(z_0+r\zeta)}$. If $|\zeta|\le12$, then $|z_0+r\zeta|<2.1$. So the following conditions are satisfied.
+
+\begin{itemize}
+\item[(S)] $V$ and $u$ are real and smooth near $\bar D_{12}$, $0\le V\le\frac1{400}$, $|\nabla V|\le1$, $\Delta u+Vu=0$, and $u\not\equiv0$ on $D_1$.
+\end{itemize}
+
+\noindent The last condition holds, because eigenfunctions do not vanish on open sets (unique continuation). For the functions $u$ that come from $\vphi$ we also have
+\begin{equation}\label{eq:V0}
+V\ge V_0:=\eps^2e^{-2B_1}>0 .
+\end{equation}
+In (S) we write $Z=\{u=0\}$, $\Sing=\{u=0,\nabla u=0\}$, $\Zreg=Z\setminus\Sing$ and $N=\log(\|u\|_8/\|u\|_1)\ge0$, as in \eqref{eq:defN}.
+
+\subsection{A positive solution}\label{subsec:positive}
+In the rest of this section we assume (S). We use the interior estimate
+\begin{equation}\label{eq:interior}
+|\nabla f(a)|\le C\Bigl(t^{-1}\sup_{D(a,t)}|f|+t\sup_{D(a,t)}|\Delta f|\Bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:positive}
+There is a real function $p\in C^\infty(D_{12})$ with $\Delta p+Vp=0$ and $0.9\le p\le1.1$, and with $|\nabla\log p|+|\nabla^2\log p|\le C$ on $D_{11}$. If $V=0$, then $p=1$.
+\end{lemma}
+
+\begin{proof}
+Let $\cG f$ be the solution of $-\Delta(\cG f)=f$ in $D_{12}$ with $\cG f=0$ on $\partial D_{12}$. We have $\cG1=(144-|z|^2)/4\le36$, so the operator $f\mapsto\cG(Vf)$ has norm at most $0.09$ on $C(\bar D_{12})$. Hence there is $p\in C(\bar D_{12})$ with $p=1+\cG(Vp)$, $|p|\le1/0.91<1.1$ and $|p-1|\le0.09\max|p|<0.1$. By elliptic regularity $p$ is smooth in $D_{12}$, and $\Delta p=-Vp$. By \eqref{eq:interior}, $|\nabla p|\le C$ on $D_{11.5}$. So $|\Delta\partial_ip|=|\partial_i(Vp)|\le C$ there, and \eqref{eq:interior} gives $|\nabla^2p|\le C$ on $D_{11}$.
+\end{proof}
+
+Let $w=u/p$ in $D_{12}$. It has the same zeros and the same signs as $u$. From $0=\Delta(pw)+Vpw=p\Delta w+2\nabla p\cdot\nabla w$ we get
+\begin{equation}\label{eq:w}
+\Delta w+2\nabla\log p\cdot\nabla w=0,\qquad\text{that is,}\qquad\dv(p^2\nabla w)=0 .
+\end{equation}
+So $w$ satisfies the maximum principle, and we have:
+\begin{equation}\label{eq:maxpr}
+\text{if $0<t<12$ and $w\ne0$ on $\partial D_t$, then $w\ne0$ in $D_t$.}
+\end{equation}
+By \eqref{eq:interior}, applied to $u$, and by Lemma~\ref{lem:positive}
+\begin{equation}\label{eq:gradw}
+|\nabla w|\le C\|u\|_8\ \text{ on }\bar D_7,\qquad|\nabla w|\le C\|u\|_1\ \text{ on }\bar D_{1/2}.
+\end{equation}
+
+\subsection{The complex gradient}\label{subsec:gradient}
+Let $g=2\partial w=w_x-iw_y$. Then $|g|=|\nabla w|$ and $dw=\Re(g\,dz)$. For real functions $f_1,f_2$ we have $\nabla f_1\cdot\nabla f_2=2(\partial f_1\,\dbar f_2+\dbar f_1\,\partial f_2)$. Let $\beta=-\dbar\log p$. Then \eqref{eq:w} gives
+\begin{equation}\label{eq:dbarg}
+\dbar g=\tfrac12\Delta w=-\nabla\log p\cdot\nabla w=\beta g+\bar\beta\bar g .
+\end{equation}
+Let $q=\beta+\bar\beta\,\bar g/g$ where $g\ne0$, and $q=0$ where $g=0$. Then $\dbar g=qg$ and $|q|\le2|\beta|\le C$ in $D_{11}$. We put
+\[
+s(z)=\frac1\pi\int_{D_8}\frac{q(\xi)}{z-\xi}\,dA(\xi),\qquad F=e^{-s}g\ \text{ in }D_8 .
+\]
+By standard estimates for the Cauchy transform of a bounded function there is an absolute constant $B_0$ with
+\begin{equation}\label{eq:s}
+|s(z)|\le B_0,\qquad|s(z)-s(z')|\le B_0|z-z'|^{1/2}\qquad(z,z'\in D_8),
+\end{equation}
+and $\dbar s=q$ in $D_8$ in the sense of distributions. Up to the sign, $\partial s$ is the Beurling transform of $q\one_{D_8}$. This operator is an isometry of $L^2(\C)$ and is bounded on $L^3(\C)$, so $\|\partial s\|_{L^3(\C)}\le C$. Near a point with $g\ne0$ the function $q$ is smooth, and so $s$ is smooth, too. In the sense of distributions $\dbar F=e^{-s}(\dbar g-qg)=0$ in $D_8$. So \emph{$F$ is holomorphic in $D_8$}. If $V=0$ and $u=\Re f$ with $f$ holomorphic, then $p=1$, $q=s=0$ and $F=g=f'$.
+
+\begin{lemma}[critical points]\label{lem:crit}
+Suppose that $Z\cap D_1\ne\emptyset$. Then $F\not\equiv0$. Let $\zeta_1,\dots,\zeta_n$ be the zeros of $F$ in $\bar D_2$, repeated according to multiplicity. There is an absolute constant $C_0\ge1$ such that with $H=C_0(1+N)$
+\[
+n\le H\qquad\text{and}\qquad\frac{F'(z)}{F(z)}=\sum_{j=1}^n\frac1{z-\zeta_j}+h(z)\quad\text{in }D_2 ,
+\]
+where $h$ is holomorphic in $D_2$ and $|h|+|h'|\le H$ on $D_{3/2}$.
+\end{lemma}
+
+\begin{proof}
+Take $x_1\in\bar D_1$ with $|u(x_1)|=\|u\|_1$ and $x_2\in D_1$ with $w(x_2)=0$. The segment from $x_2$ to $x_1$ lies in $\bar D_1$ and has length at most $2$, and $|w(x_1)|\ge\|u\|_1/1.1$. So $\|g\|_1\ge\|u\|_1/2.2>0$. By \eqref{eq:gradw}, $\|g\|_7\le C\|u\|_8$. Let $x_*\in\bar D_1$ be a point with $|F(x_*)|=\|F\|_1$. By \eqref{eq:s}
+\[
+\log\frac{\|F\|_7}{|F(x_*)|}\le2B_0+\log\frac{\|g\|_7}{\|g\|_1}\le N+C .
+\]
+Jensen's formula in $D(x_*,6)\subset D_7$ gives $\sum_j\log\frac6{|x_*-\zeta_j|}\le N+C$. Since $|x_*-\zeta_j|\le3$, we get $n\le C(1+N)$. The function $F_1=F/\prod_j(z-\zeta_j)$ is holomorphic in $D_8$ and has no zeros near $\bar D_2$. On $\partial D_7$ we have $|z-\zeta_j|\ge5$, so $|F_1|\le\|F\|_7$ in $\bar D_7$ by the maximum principle, and $|F_1(x_*)|\ge3^{-n}|F(x_*)|$. Hence $L=\log(\|F\|_7/|F_1|)$ is harmonic and nonnegative near $\bar D_2$, and $L(x_*)\le C(1+N)$. By Harnack's inequality $L\le C(1+N)$ in $D_{15/8}$, and so $|\nabla L|+|\nabla^2L|\le C(1+N)$ on $D_{3/2}$. The function $h=F_1'/F_1$ satisfies $|h|=|\nabla L|$ and $|h'|\le|\nabla^2L|$. It remains to take $C_0$ large enough.
+\end{proof}
+
+\begin{lemma}[singular points]\label{lem:sing}
+Suppose that $Z\cap D_1\ne\emptyset$, and let $\zeta\in D_2\cap\Sing$. Then $F(\zeta)=0$. If $m-1$ is the multiplicity of this zero, then $m\ge2$ is the order of vanishing of $u$ at $\zeta$, and for some $t_0>0$ the set $Z\cap\{0<|z-\zeta|<t_0\}$ consists of $2m$ disjoint $C^1$ arcs of $\Zreg$ that join $\zeta$ to the circle $|z-\zeta|=t_0$. These arcs are $C^1$ up to $\zeta$, and they leave $\zeta$ at equal angles $\pi/m$. Moreover, as $z\to\zeta$,
+\[
+|\nabla w(z)|=b_0|z-\zeta|^{m-1}(1+o(1))\ \text{ with }b_0>0,\qquad w(z)=O(|z-\zeta|^m).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\nabla u=p\nabla w+w\nabla p$, we have $w(\zeta)=0$ and $g(\zeta)=0$, and so $F(\zeta)=0$. As $s$ is continuous, there is $b\ne0$ such that
+\[
+g(\zeta+te^{i\alpha})=bt^{m-1}\bigl(e^{i(m-1)\alpha}+o(1)\bigr)\qquad(t\to0),
+\]
+uniformly in $\alpha$. We have $\partial_tw=\Re(ge^{i\alpha})$ and $\partial_\alpha w=\Re(ig\,te^{i\alpha})$ at $\zeta+te^{i\alpha}$. Hence
+\[
+w=\tfrac{t^m}m\bigl(\Re(be^{im\alpha})+o(1)\bigr),\qquad\partial_\alpha w=t^m\bigl(-\Im(be^{im\alpha})+o(1)\bigr).
+\]
+The first formula shows that $m$ is the order of vanishing of $w$ and of $u=pw$. For small $t$ the zeros of $w$ on the circle $|z-\zeta|=t$ are close to the $2m$ directions with $\Re(be^{im\alpha})=0$. There is exactly one zero near each of these directions, and $\partial_\alpha w\ne0$ there. By the implicit function theorem $Z$ consists near $\zeta$ of $2m$ arcs $\alpha=\alpha_i(t)$, and $\alpha_i(t)$ converges to the $i$-th direction as $t\to0$. By the formula for $g$, $\arg g$ converges along each arc. So the tangent, which is orthogonal to $\nabla w$, converges, too.
+\end{proof}
+
+\section{\texorpdfstring{The functional $\cQ$}{The functional Q}}\label{sec:Q}
+
+This section is about one complex variable only. All constants are absolute. Let $n\ge0$, let $\zeta_1,\dots,\zeta_n\in\bar D_2$ (repetitions are allowed), let $H\ge\max(1,n)$, and let $h$ be holomorphic in $D_{3/2}$ with $|h|+|h'|\le H$. We put
+\[
+W(z)=\sum_{j=1}^n\frac1{z-\zeta_j}+h(z),\qquad D^*=D_{3/2}\setminus\{\zeta_1,\dots,\zeta_n\},
+\]
+and for $z\in D^*$ and $a_j=1/(z-\zeta_j)$
+\begin{equation}\label{eq:defQ}
+\begin{gathered}
+A=\sum_j|a_j|+H,\qquad S=\sum_j|a_j|^2+H,\\
+T=\sum_{j,k}|\zeta_j-\zeta_k||a_j|^2|a_k|^2,\qquad\cQ=\frac{T+HS}A+H .
+\end{gathered}
+\end{equation}
+Since $a_j-a_k=(\zeta_j-\zeta_k)a_ja_k$, we also have
+\begin{equation}\label{eq:T}
+T=\sum_{j,k}|a_j-a_k||a_j||a_k| .
+\end{equation}
+Clearly
+\begin{equation}\label{eq:WAS}
+|W|\le A,\qquad|W'|\le S,\qquad S\le A^2 .
+\end{equation}
+
+\begin{lemma}[integral bound]\label{lem:integral}
+$\displaystyle\int_{D_{3/2}}\cQ\,dA\le C\bigl(n\log(2+n)+H\bigr)$.
+\end{lemma}
+
+\begin{proof}
+If $n=0$, then $\cQ=2H$. Let $n\ge1$. We fix $j$ and put $d_k=|\zeta_j-\zeta_k|$.
+
+\emph{Step 1: one function of the scale.} Let $\lambda(x)=x$ for $0\le x\le1$ and $\lambda(x)=2-\frac1x$ for $x\ge1$. This is a $C^1$ function with $x\lambda'(x)=\min(x,\frac1x)$. For $t>0$ let
+\[
+L_j(t)=\sum_{k=1}^n\lambda\Bigl(\frac t{d_k}\Bigr)+Ht ,
+\]
+where the terms with $d_k=0$ are equal to $2$. Then
+\begin{equation}\label{eq:tL}
+tL_j'(t)=\sum_{k:\,d_k>0}\min\Bigl(\frac t{d_k},\frac{d_k}t\Bigr)+Ht .
+\end{equation}
+Since $L_j(0+)\ge2$ (the term $k=j$) and $L_j(\frac72)\le2n+\frac72H$, we get
+\begin{equation}\label{eq:telescope}
+\int_0^{7/2}\frac{L_j'(t)}{L_j(t)}\,dt=\log\frac{L_j(7/2)}{L_j(0+)}\le\log(n+2H).
+\end{equation}
+
+\emph{Step 2: a pointwise bound.} Let $z\in D^*$ and $t_j=|z-\zeta_j|=1/|a_j|<\frac72$. If $|a_k|\le|a_j|$, then $|z-\zeta_k|\ge t_j$ and $|z-\zeta_k|\ge d_k-t_j$. So $|z-\zeta_k|\ge\frac12\max(t_j,d_k)$, and
+\[
+d_k|a_k|^2\le\frac{4d_k}{\max(t_j,d_k)^2}=\frac4{t_j}\min\Bigl(\frac{t_j}{d_k},\frac{d_k}{t_j}\Bigr)
+\]
+if $d_k>0$. With \eqref{eq:tL} we get $\sum_{k:|a_k|\le|a_j|}d_k|a_k|^2\le4L_j'(t_j)-4H$. As $T$ is symmetric in $j$ and $k$,
+\[
+T+H\sum_j|a_j|^2\le\sum_j|a_j|^2\Bigl(2\sum_{k:|a_k|\le|a_j|}|\zeta_j-\zeta_k||a_k|^2+H\Bigr)\le8\sum_j|a_j|^2L_j'(t_j).
+\]
+On the other hand $|z-\zeta_k|\le t_j+d_k$ for all $k$, and $\lambda(x)\le2\min(1,x)\le\frac{4x}{1+x}$. So $|a_k|\ge\lambda(t_j/d_k)/(4t_j)$ for all $k$, and therefore $A\ge L_j(t_j)/(4t_j)$ for every $j$. Since $H^2/A\le H$, we obtain
+\begin{equation}\label{eq:pointwise}
+\cQ\le\frac{T+H\sum_j|a_j|^2}A+2H\le32\sum_{j=1}^n\frac1{t_j}\,\frac{L_j'(t_j)}{L_j(t_j)}+2H .
+\end{equation}
+
+\emph{Step 3: integration.} We integrate the $j$-th term of \eqref{eq:pointwise} in polar coordinates around $\zeta_j$ and use \eqref{eq:telescope}:
+\[
+\int_{D_{3/2}}\cQ\,dA\le32\cdot2\pi\,n\log(n+2H)+\tfrac92\pi H .
+\]
+If $n^2\le H$, then $n\log(n+2H)\le\sqrt H\log(3H)\le CH$. If $n^2>H$, then $\log(n+2H)\le\log(3n^2)\le C\log(2+n)$.
+\end{proof}
+
+For $z\in D^*$ with $W(z)\ne0$ let $Y=1/W$, so that $Y'=-W'/W^2$. Let $\delta=\frac1{100}$.
+
+\begin{lemma}[dichotomy]\label{lem:dichotomy}
+Let $z\in D^*$.
+
+\textup{(a)} If $\cQ<\delta S$ at $z$, then $|W|\ge0.93\,A$, $|W|^2\ge\frac34S$ and $\Re Y'>0$ at $z$.
+
+\textup{(b)} If $W(z)\ne0$, then $|W|^2|\Im Y'|\le100\,\cQ$ at $z$.
+\end{lemma}
+
+\begin{proof}
+(a) By the definition of $\cQ$ we have $H<\delta S$, $H<\delta A$ and $T<\delta SA$. In particular $n\ge1$ and $\sum_k|a_k|=A-H\ge(1-\delta)A$. By \eqref{eq:T}, $T=\sum_k|a_k|\bigl(\sum_j|a_j||a_j-a_k|\bigr)$. So there is an index $k$ such that for $a:=a_k$
+\begin{equation}\label{eq:center}
+\sum_j|a_j||a_j-a|\le\frac T{(1-\delta)A}\le2\delta S .
+\end{equation}
+Hence $S\le H+\sum_j|a_j|(|a|+|a_j-a|)\le A|a|+3\delta S$, that is, $A|a|\ge(1-3\delta)S$.
+
+Let $e=a/|a|$ and $e_j=a_j/|a_j|$. Then $|e_j-e|\le2|a_j-a|/\max(|a|,|a_j|)$, and \eqref{eq:center} gives
+\[
+\sum_j|a_j||e_j-e|\le\frac{4\delta S}{|a|}\le\frac{4\delta A}{1-3\delta}\le5\delta A,\qquad
+\sum_j|a_j|^2|e_j^2-e^2|\le4\sum_j|a_j||a_j-a|\le8\delta S .
+\]
+We have $W=\sum_j|a_j|e_j+h$ and $W'=-\sum_j|a_j|^2e_j^2+h'$. Together with $|h|\le H<\delta A$ and $|h'|\le H<\delta S$ this gives
+\[
+W=Ae(1+\delta_1),\quad|\delta_1|\le7\delta,\qquad\qquad W'=-Se^2(1+\delta_2),\quad|\delta_2|\le10\delta .
+\]
+So $|W|\ge0.93A$ and $|W|^2\ge0.86A^2\ge\frac34S$. Finally $Y'=\frac S{A^2}\cdot\frac{1+\delta_2}{(1+\delta_1)^2}$, and the argument of the last fraction is in modulus at most $\arcsin(0.1)+2\arcsin(0.07)<\frac\pi2$.
+
+(b) By \eqref{eq:WAS} the left side is at most $|W'|\le S$, and this is at most $100\,\cQ$ if $\cQ\ge\delta S$. Let $\cQ<\delta S$. The left side is equal to $|\Im(W'\bar W^2)|/|W|^2$. Put $\alpha_j=\Re(a_j\bar W)$. As $W=\sum_ka_k+h$,
+\[
+\Im\Bigl(\sum_ja_j^2\,\bar W^2\Bigr)=2\sum_j\alpha_j\Im(a_j\bar W)=2\sum_{j,k}\alpha_j\Im(a_j\bar a_k)+2\sum_j\alpha_j\Im(a_j\bar h).
+\]
+Since $\Im(a_j\bar a_k)$ is antisymmetric in $j$ and $k$, the first sum on the right (with its factor $2$) is equal to $\sum_{j,k}(\alpha_j-\alpha_k)\Im(a_j\bar a_k)$, and this is at most $|W|T$ in modulus. The second one is at most $2|W|HS$. With $|h'|\le H$ and $|W|\ge0.93A$ we get
+\[
+|W|^2|\Im Y'|\le\frac{T+2HS}{|W|}+H\le\frac{3(T+HS)}A+H\le3\,\cQ .\qedhere
+\]
+\end{proof}
+
+We define the bad set and the good set by
+\[
+\bad=\bigl\{z\in D^*:\cQ\ge\delta S\text{ and }|W|^2\le2S\bigr\},\qquad\good=D^*\setminus\bad .
+\]
+Then
+\begin{equation}\label{eq:goodbad}
+\text{on $\good$: }\ |W|^2\ge\tfrac34S\ \text{ and }\ 1+\Re Y'\ge\tfrac12;\qquad\quad\text{on $\bad$: }\ |W|^2\le2S\ \text{ and }\ S\le100\,\cQ .
+\end{equation}
+Indeed, at a point of $\good$ either $\cQ<\delta S$, and Lemma~\ref{lem:dichotomy}(a) applies, or $|W|^2>2S$, and then $|Y'|\le S/|W|^2<\frac12$.
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:local}}{Proof of Theorem 3}}\label{sec:local}
+
+In this section we assume (S). All constants are absolute. If $Z\cap D_1=\emptyset$, then there is nothing to prove. So we assume that $Z\cap D_1\ne\emptyset$, and we use Section~\ref{sec:Q} with the points $\zeta_j$, the function $h$ and the number $H=C_0(1+N)$ of Lemma~\ref{lem:crit}. Thus $W=F'/F$ in $D^*$. We will prove that
+\begin{equation}\label{eq:localsharp}
+\int_{\Zreg\cap D_1}|\kappa_0|\,d\ell\le C\bigl(1+N+n\log(2+n)\bigr)\qquad\text{and}\qquad|Z\cap D_1|\le C(1+N).
+\end{equation}
+Since $n\le H$, Theorem~\ref{thm:local} follows from the first bound.
+
+\subsection{Cells}\label{subsec:cells}
+Let
+\[
+\rho(z)=\frac1{|W(z)|+\sqrt{S(z)}}\quad\text{for }z\in D^*,\qquad\rho(\zeta_j)=0\quad\text{for }\zeta_j\in D_{3/2}.
+\]
+
+\begin{lemma}\label{lem:cells}
+\textup{(a)} $\rho$ is Lipschitz on $D_{3/2}$ with constant $2$, and $\rho\le1$ and $\rho(z)\le|z-\zeta_j|$ for all $j$.
+
+\textup{(b)} There is an absolute constant $c_1\in(0,\frac18]$ such that for every $z\in D^*\cap D_{11/8}$ the disc $D(z,c_1\rho(z))$ contains no zero of $g$, the continuous branch of $\arg g$ on this disc satisfies
+\begin{equation}\label{eq:argg}
+|\arg g(\xi)-\arg g(z)|\le\frac{4|\xi-z|}{3\rho(z)}+B_0|\xi-z|^{1/2}\le\frac12 ,
+\end{equation}
+and $|Z\cap D(z,c_1\rho(z))|\le3c_1\rho(z)$.
+
+\textup{(c)} If $z\in D^*\cap D_{5/4}$ and $|z'-z|\le\frac14\rho(z)$, then $\cQ(z')\ge\frac14\cQ(z)$ and $\frac12\rho(z)\le\rho(z')\le\frac32\rho(z)$.
+
+\textup{(d)} Let $B(z)=D(z,\frac14c_1\rho(z))$. For every measurable function $\Psi\ge0$ on $D_{3/2}$
+\begin{equation}\label{eq:tonelli}
+\int_{\Zreg\cap D_{5/4}}\frac1{\rho(z)}\Bigl(\int_{B(z)}\Psi\,dA\Bigr)d\ell(z)\le C\int_{D_{3/2}}\Psi\,dA .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(a) In $D^*$ the function $|W|$ is locally Lipschitz with constant $|W'|\le S$. Since $|a_j|\le\sqrt S$, we have $|\nabla S|\le2\sum_j|a_j|^3\le2S^{3/2}$ and $|\nabla\sqrt S|\le S$. Hence $|\nabla(1/\rho)|\le2S\le2\rho^{-2}$, and $|\nabla\rho|\le2$ almost everywhere. As $\rho$ is continuous in $D_{3/2}$, it is Lipschitz with constant $2$. Finally $\rho\le S^{-1/2}$, and $S\ge H\ge1$ and $S\ge|a_j|^2$.
+
+(b) By (a) the disc $D(z,c_1\rho(z))\subset D_{3/2}$ contains no $\zeta_j$, and $\rho\ge\frac34\rho(z)$ on it. So $F\ne0$ and $|(\log F)'|=|W|\le\frac4{3\rho(z)}$ on this disc. Since $\arg g=\Im s+\arg F$, the first inequality in \eqref{eq:argg} follows from \eqref{eq:s}. The second one holds if $\frac43c_1+B_0c_1^{1/2}\le\frac12$. Let $\omega=\arg g(z)$. On segments in this disc with direction $e^{-i\omega}$ the derivative of $w$ is $\Re(ge^{-i\omega})\ge|g|\cos\frac12>0$. So each such segment contains at most one point of $Z$. A unit tangent $\tau$ of $Z$ satisfies $\Re(g\tau)=0$, so by \eqref{eq:argg} it makes an angle at most $\frac12$ with the line $\R ie^{-i\omega}$. Hence the orthogonal projection of $Z\cap D(z,c_1\rho(z))$ to this line is injective, it shortens lengths at most by the factor $\cos\frac12>0.87$, and its image has length at most $2c_1\rho(z)$.
+
+(c) We have $|z'-z|\le\frac14|z-\zeta_j|$ for all $j$. So $\frac45|a_j|\le|a_j(z')|\le\frac43|a_j|$, where $a_j=a_j(z)$. By the definition \eqref{eq:defQ}, $T(z')\ge(\frac45)^4T(z)$, $S(z')\ge(\frac45)^2S(z)$ and $A(z')\le\frac43A(z)$. This gives $\cQ(z')\ge(\frac45)^4\,\frac34\,\cQ(z)\ge\frac14\cQ(z)$. The statement on $\rho$ follows from (a).
+
+(d) If $\xi\in B(z)$, then $|\rho(\xi)-\rho(z)|\le\frac12c_1\rho(z)\le\frac1{16}\rho(z)$. So $|z-\xi|<c_1\rho(\xi)$ and $\frac1{\rho(z)}\le\frac2{\rho(\xi)}$, and $\xi\in D_{11/8}$. By Tonelli's theorem and (b) the left side of \eqref{eq:tonelli} is at most
+\[
+\int_{D_{11/8}}\Psi(\xi)\,\frac2{\rho(\xi)}\,\bigl|Z\cap D(\xi,c_1\rho(\xi))\bigr|\,dA(\xi)\le6c_1\int_{D_{3/2}}\Psi\,dA .\qedhere
+\]
+\end{proof}
+
+\subsection{\texorpdfstring{The angle $\vartheta$}{The angle}}\label{subsec:angle}
+On $\Zreg$ we have $w=0$ and $\nabla u=p\nabla w$. So $g\ne0$ and $F\ne0$ on $\Zreg$, $s$ is smooth near $\Zreg$, and $\bar g/|g|$ is a unit normal. Therefore $|\kappa_0|=|\frac{d}{d\ell}\arg g|$, and since $\arg g=\Im s+\arg F$,
+\begin{equation}\label{eq:kappaF}
+|\kappa_0|\le\Bigl|\frac d{d\ell}\arg F\Bigr|+|\nabla s|,\qquad\text{where }|\nabla s|:=|\partial s|+|\dbar s| .
+\end{equation}
+We orient $\Zreg$ so that its unit tangent $\tau$ satisfies $g\tau=i|g|$. A dot denotes the derivative with respect to $\ell$. Where $W\ne0$, let $X=g/W$. Then
+\begin{equation}\label{eq:dargF}
+\frac d{d\ell}\arg F=\Im(W\tau)=\Im\frac{i|g|W}g=|g|\Re\frac1X .
+\end{equation}
+Moreover $\dot g/g=W\tau+\dot s$ and $\dot W/W=W'\tau/W=-Y'W\tau$. So $\dot X/X=(1+Y')W\tau+\dot s$, and since $W\tau=i|g|/X$,
+\begin{equation}\label{eq:dargX}
+\frac d{d\ell}\arg X=|g|(1+\Re Y')\Re\frac1X-|g|\Im Y'\,\Im\frac1X+\Im\dot s .
+\end{equation}
+
+For $X\in\C\setminus\{0\}$ let $\vartheta(X)=\arctan(\Im X/|\Re X|)\in[-\frac\pi2,\frac\pi2]$, with $\vartheta(X)=\pm\frac\pi2$ if $\Re X=0$ and $\pm\Im X>0$. As a function of $\arg X$ this is Lipschitz with constant $1$: it is $\arg X$ on $[-\frac\pi2,\frac\pi2]$ and $\pi-\arg X$ on $[\frac\pi2,\frac{3\pi}2]$. So $\vartheta(X)$ is locally Lipschitz along $\Zreg\cap\{W\ne0\}$. Where $\Re X\ne0$, its derivative is $\sgn(\Re X)\frac d{d\ell}\arg X$. As $\sgn\Re X=\sgn\Re\frac1X$ and $|g|/|X|=|W|$, \eqref{eq:dargF} and \eqref{eq:dargX} give
+\begin{equation}\label{eq:dtheta}
+\frac d{d\ell}\vartheta(X)\ge(1+\Re Y')\Bigl|\frac d{d\ell}\arg F\Bigr|-|W||\Im Y'|-|\nabla s|
+\end{equation}
+for almost every $\ell$. This holds also on the set where $\Re X=0$: there the first term on the right is $0$ by \eqref{eq:dargF}, and $\frac d{d\ell}\vartheta(X)=0$ wherever this derivative exists, because $\vartheta(X)$ has an extreme value.
+
+\subsection{\texorpdfstring{Cut-off near the zeros of $W$}{Cut-off near the zeros of W}}\label{subsec:cutoff}
+Let $\chi_0(x)=0$ for $x\le\frac14$, $\chi_0(x)=4x-1$ for $\frac14\le x\le\frac12$, $\chi_0(x)=1$ for $x\ge\frac12$, and let $\chi=\chi_0(|W|^2/S)$ on $D^*$. By \eqref{eq:goodbad}, $\chi=1$ in a neighbourhood of every point of $\good$. If $\frac14S\le|W|^2\le\frac12S$, then by $|W'|\le S$ and $|\nabla S|\le2S^{3/2}$
+\[
+|\nabla\chi|\le4\Bigl(\frac{2|W|S}S+\frac{|W|^2\,2S^{3/2}}{S^2}\Bigr)\le10\sqrt S ,
+\]
+and $\nabla\chi=0$ almost everywhere else. On $\{\chi>0\}$ we have $|Y'|\le S/|W|^2<4$. Let $\vartheta^\chi=\chi\,\vartheta(X)$ on $\Zreg\cap D_{5/4}$, and $\vartheta^\chi=0$ where $\chi=0$. This function is locally Lipschitz along $\Zreg$, because on $\{\chi>0\}$ the derivatives of $\vartheta(X)$ and $\chi$ are bounded by $5|W|+|\nabla s|$ and by $10\sqrt S$, and $\vartheta^\chi\to0$ at the boundary of $\{\chi>0\}$. We have $|\vartheta^\chi|\le\frac\pi2$.
+
+We claim that for almost every $\ell$ along $\Zreg\cap D_{5/4}$
+\begin{equation}\label{eq:claim}
+\frac12\Bigl|\frac d{d\ell}\arg F\Bigr|\le\frac d{d\ell}\vartheta^\chi+|\nabla s|+\one_\good|W||\Im Y'|+\one_\bad\frac{16}\rho .
+\end{equation}
+On $\good$ this follows from \eqref{eq:dtheta}, because $1+\Re Y'\ge\frac12$. On $\bad$ we have $|\frac d{d\ell}\arg F|\le|W|$ and $|\frac d{d\ell}\vartheta^\chi|\le5|W|+|\nabla s|+5\pi\sqrt S$, and $\frac{11}2|W|+5\pi\sqrt S\le16/\rho$.
+
+\subsection{Integration}\label{subsec:integration}
+Let $\eta\in C_c^\infty(D_{5/4})$ with $0\le\eta\le1$, $\eta=1$ on $D_1$ and $|\nabla\eta|\le8$. We multiply \eqref{eq:claim} by $\eta$, use $\eta\,\frac d{d\ell}\vartheta^\chi=\frac d{d\ell}(\eta\vartheta^\chi)-\vartheta^\chi\dot\eta$, and integrate over each component $\gamma$ of $\Zreg\cap D_{5/4}$.
+
+If $\gamma$ is a closed curve, then $\int_\gamma d(\eta\vartheta^\chi)=0$. Otherwise $\gamma$ is an open arc. It is a closed subset of $D_{5/4}\setminus\Sing$, so each of its two ends leaves every compact subset of $D_{5/4}\setminus\Sing$. By Lemma~\ref{lem:sing} the set $\Sing\cap D_2$ consists of zeros of $F$, so $\Sing\cap\bar D_{5/4}$ is finite. The limit set of an end is connected. So either the end converges to a point of $\Sing\cap D_{5/4}$, or $\eta\to0$ along the end. Hence the integral of $d(\eta\vartheta^\chi)$ over compact arcs that exhaust $\gamma$ has an upper limit of at most $\frac\pi2$ times the number of ends of $\gamma$ at singular points. For $x\in\Sing\cap D_{5/4}$ let $m_x$ be the number $m$ of Lemma~\ref{lem:sing}. The total number of ends at singular points in $D_{5/4}$ is $\sum2m_x\le4\sum(m_x-1)\le4n$. We sum over $\gamma$ and use $|\vartheta^\chi\dot\eta|\le4\pi$:
+\begin{equation}\label{eq:sum}
+\begin{aligned}
+\frac12\int_{\Zreg\cap D_1}\Bigl|\frac d{d\ell}\arg F\Bigr|d\ell\le{}&2\pi n+4\pi\,|Z\cap D_{5/4}|\\
+&+\int_{\Zreg\cap D_{5/4}}\Bigl(|\nabla s|+\one_\good|W||\Im Y'|+\one_\bad\frac{16}\rho\Bigr)d\ell .
+\end{aligned}
+\end{equation}
+
+\subsection{Four estimates}\label{subsec:four}
+We estimate the terms in \eqref{eq:sum}. Note that $|B(z)|=c\rho(z)^2$ with an absolute constant $c>0$, and that $\Zreg\subset D^*$ in $D_{3/2}$.
+
+\emph{(i) Length:} $|Z\cap D_{5/4}|\le CH$. We apply \eqref{eq:tonelli} with $\Psi=1/\rho$. By Lemma~\ref{lem:cells}(c) the inner integral is at least $c\rho(z)$. So $|Z\cap D_{5/4}|\le C\int_{D_{3/2}}\frac1\rho\,dA$. Since $\frac1\rho=|W|+\sqrt S\le2A$ and $\int_{D_{3/2}}|z-\zeta_j|^{-1}dA\le3\pi$, this is at most $C(n+H)\le CH$. This also proves the second bound in \eqref{eq:localsharp}.
+
+\emph{(ii) The function $s$:} $\int_{\Zreg\cap D_{5/4}}|\nabla s|\,d\ell\le CH$. We first show that
+\begin{equation}\label{eq:ds}
+|\partial s(z)|\le C+\frac C{\rho(z)^2}\int_{B(z)}|\partial s|\,dA\qquad(z\in\Zreg\cap D_{5/4}).
+\end{equation}
+Let $B=B(z)$ and $\rho=\rho(z)$. On $B$ we have $g\ne0$ and $q=\beta+\bar\beta e^{-2i\arg g}$, and $\beta$ is Lipschitz by Lemma~\ref{lem:positive}. So \eqref{eq:argg} gives $|q(\xi)-q(z)|\le C(|\xi-z|^{1/2}+|\xi-z|/\rho)$ on $B$. Let
+\[
+s_1(z')=\frac1\pi\int_B\frac{q(\xi)-q(z)}{z'-\xi}\,dA(\xi)+q(z)\,\overline{(z'-z)} .
+\]
+Then $\dbar s_1=q$ in $B$, so $s-s_1$ is holomorphic in $B$. At the centre
+\[
+|\partial s_1(z)|\le\frac1\pi\int_B\frac{|q(\xi)-q(z)|}{|\xi-z|^2}\,dA(\xi)\le C(\rho^{1/2}+1)\le C .
+\]
+Since the Beurling transform is an isometry of $L^2$ and $q$ is bounded, $\int_B|\partial s_1|\,dA\le|B|^{1/2}\|(q-q(z))\one_B\|_{L^2}\le C|B|$. The mean value property of $(s-s_1)'$ gives $|\partial s(z)|\le|\partial s_1(z)|+|B|^{-1}\int_B(|\partial s|+|\partial s_1|)\,dA$, and this proves \eqref{eq:ds}.
+
+Now $|\dbar s|=|q|\le C$. By \eqref{eq:ds}, (i), Lemma~\ref{lem:cells}(c), \eqref{eq:tonelli} with $\Psi=|\partial s|/\rho$, and H\"older's inequality
+\[
+\int_{\Zreg\cap D_{5/4}}|\nabla s|\,d\ell\le CH+C\int_{D_{3/2}}\frac{|\partial s|}\rho\,dA\le CH+C\|\partial s\|_{L^3(D_{3/2})}\|A\|_{L^{3/2}(D_{3/2})}\le CH ,
+\]
+because $|z-\zeta_j|^{-1}$ is bounded in $L^{3/2}(D_{3/2})$.
+
+\emph{(iii) The good set:} $\int_{\Zreg\cap D_{5/4}\cap\good}|W||\Im Y'|\,d\ell\le C\int_{D_{3/2}}\cQ\,dA$. Let $z$ be in the domain of integration and $\rho=\rho(z)$. By \eqref{eq:goodbad}, $\frac1\rho\le(1+\frac2{\sqrt3})|W(z)|\le2.2\,|W(z)|$. On $B(z)$ we have $|W'|\le S\le4\rho^{-2}$, so $|W-W(z)|\le\frac{c_1}\rho\le\frac1{8\rho}\le\frac12|W(z)|$. Hence $Y$ is holomorphic and $\Im Y'$ is harmonic in $B(z)$. By the mean value property and Lemma~\ref{lem:dichotomy}(b)
+\[
+|W(z)||\Im Y'(z)|\le\frac{|W(z)|}{|B(z)|}\int_{B(z)}\frac{100\,\cQ}{|W|^2}\,dA\le\frac C{\rho^2|W(z)|}\int_{B(z)}\cQ\,dA\le\frac C\rho\int_{B(z)}\cQ\,dA ,
+\]
+and we apply \eqref{eq:tonelli} with $\Psi=\cQ$.
+
+\emph{(iv) The bad set:} $\int_{\Zreg\cap D_{5/4}\cap\bad}\rho^{-1}\,d\ell\le C\int_{D_{3/2}}\cQ\,dA$. On $\bad$ we have $\rho^{-2}\le2|W|^2+2S\le6S\le600\,\cQ$ by \eqref{eq:goodbad}. By Lemma~\ref{lem:cells}(c), $\cQ(z)\le C\rho(z)^{-2}\int_{B(z)}\cQ\,dA$. So
+\[
+\frac1{\rho(z)}\le600\,\rho(z)\cQ(z)\le\frac C{\rho(z)}\int_{B(z)}\cQ\,dA ,
+\]
+and we apply \eqref{eq:tonelli} with $\Psi=\cQ$.
+
+\subsection{Conclusion}\label{subsec:conclusion}
+By \eqref{eq:kappaF}, \eqref{eq:sum}, the four estimates, $n\le H$ and Lemma~\ref{lem:integral}
+\[
+\int_{\Zreg\cap D_1}|\kappa_0|\,d\ell\le CH+C\int_{D_{3/2}}\cQ\,dA\le C\bigl(H+n\log(2+n)\bigr).
+\]
+As $H=C_0(1+N)$, this proves \eqref{eq:localsharp} and Theorem~\ref{thm:local}.\qed
+
+\section{Discs with many critical points are rare}\label{sec:global}
+
+In this section the constants $C\ge1$ depend only on $M$, its metric, and the charts and the number $\eps$ of Section~\ref{subsec:charts}. We fix a chart. For $z_0\in D_2$ let $N(z_0)$ be the number $N$ of the function $u(\zeta)=\vphi(z_0+r\zeta)$. It is a continuous function of $z_0$.
+
+\subsection{Dong's function}\label{subsec:dong}
+On $M$ let $\Lambda=|\nabla\vphi|^2+\frac E2\vphi^2$ and $v=\log\Lambda$, where the gradient and its norm are those of the metric. Let $\GK$ be the Gauss curvature of $M$ and $b_M=\max_M|\GK|$. We have $\Lambda=0$ exactly on $\Sing$. By Lemma~\ref{lem:sing} the points of $\Sing$ are isolated, so $\Sing$ is finite.
+
+\begin{lemma}[Dong \cite{Don92}]\label{lem:dong}
+$v\in L^1(M)$, and $\Delta_Mv\ge-(E+2b_M)$ in the sense of distributions on $M$. The measure $\Delta_Mv$ has the atom $4\pi(m_x-1)$ at each $x\in\Sing$, and its total mass is $0$. Hence $4\pi S_\vphi\le(E+2b_M)\Area(M)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Off $\Sing$.} Let $\nabla^2\vphi=-\frac E2\vphi I+J$. Then $J$ is symmetric and has trace $0$, so $|\nabla^2\vphi|^2=\frac{E^2}2\vphi^2+|J|^2$ and $|J\xi|^2=\frac12|J|^2|\xi|^2$ for all tangent vectors $\xi$. Bochner's formula gives
+\[
+\tfrac12\Delta_M\Lambda=|\nabla^2\vphi|^2-E|\nabla\vphi|^2+\GK|\nabla\vphi|^2+\tfrac E2\bigl(|\nabla\vphi|^2-E\vphi^2\bigr)=|J|^2-\bigl(\tfrac E2-\GK\bigr)|\nabla\vphi|^2 .
+\]
+Moreover $\nabla\Lambda=2\nabla^2\vphi\nabla\vphi+E\vphi\nabla\vphi=2J\nabla\vphi$, so $|\nabla\Lambda|^2=2|J|^2|\nabla\vphi|^2$. Hence
+\[
+\Delta_Mv=\frac{\Delta_M\Lambda}\Lambda-\frac{|\nabla\Lambda|^2}{\Lambda^2}=\frac{2|J|^2}{\Lambda^2}\bigl(\Lambda-|\nabla\vphi|^2\bigr)-\frac{(E-2\GK)|\nabla\vphi|^2}\Lambda\ge-(E+2b_M).
+\]
+\emph{Near $x\in\Sing$.} We use a chart, scaled as in Section~\ref{subsec:charts} with $z_0=x$. By Lemma~\ref{lem:sing}, $\Lambda=c|z-x|^{2m_x-2}(1+o(1))$ with $c>0$, so $v=2(m_x-1)\log|z-x|+O(1)$. Thus $v\in L^1(M)$. Let $\upsilon$ be a smooth function near $x$ whose flat Laplacian is $(E+2b_M)e^{2\psi}$. Then $v+\upsilon$ is subharmonic in a punctured neighbourhood of $x$ and tends to $-\infty$ at $x$. So it is subharmonic in the full neighbourhood. This is the claimed inequality near $x$. The atom of the Riesz measure at $x$ is $2\pi\cdot2(m_x-1)$.
+
+The total mass of $\Delta_Mv$ is $\int_Mv\,\Delta_M1=0$. So the nonnegative measure $\Delta_Mv+(E+2b_M)$ has total mass $(E+2b_M)\Area(M)$, and this gives the bound for $S_\vphi$.
+\end{proof}
+
+In the chart the measure $\Delta_Mv$ (with respect to the area of $M$) is $\Delta v\,dA$ with the flat Laplacian, by conformal invariance. Let $C_3=(1+2b_M)e^{2B_1}$ and
+\[
+\mu=\Delta v+C_3E\,dA\ge0\qquad\text{on }D_{5/2} .
+\]
+By Lemma~\ref{lem:dong}
+\begin{equation}\label{eq:mumass}
+\mu(D_{5/2})\le CE .
+\end{equation}
+By $\nabla v$ we mean the classical gradient off $\Sing$. If $\bar D(y,t)\subset D_{5/2}$ and $\partial D(y,t)\cap\Sing=\emptyset$, then the divergence theorem gives
+\begin{equation}\label{eq:flux}
+\int_{\partial D(y,t)}\partial_\nn v\,d\ell=(\Delta v)(D(y,t))=\mu(D(y,t))-\pi C_3E\,t^2 ,
+\end{equation}
+where $\nn$ is the outer normal.
+
+\emph{Scaling.} For $z_0\in D_2$ let $\hat v(\zeta)=v(z_0+r\zeta)$, and let $\hat\mu$ be the image of $\mu$ under the map $z\mapsto(z-z_0)/r$. Since $r^2E=\eps^2$, we have $\Delta\hat v=\hat\mu-C_3\eps^2dA$ in $D_{12}$. In terms of $u(\zeta)=\vphi(z_0+r\zeta)$ we have $|\nabla\vphi|^2=e^{-2\psi}r^{-2}|\nabla u|^2$ and $\frac E2\vphi^2=e^{-2\psi}r^{-2}\frac V2u^2$. So
+\[
+\hat v=\log\bigl(|\nabla u|^2+\tfrac V2u^2\bigr)-2\psi(z_0+r\,\cdot)-2\log r .
+\]
+By \eqref{eq:V0}, $u=pw$ and $|\nabla p|\le C$, the functions $|\nabla u|^2+\frac V2u^2$ and $|g|^2+w^2$ are comparable on $D_{11}$. With $c_0=2\psi(z_0)+2\log r$ we get
+\begin{equation}\label{eq:vhat}
+\bigl|\hat v+c_0-\log(|g|^2+w^2)\bigr|\le C\qquad\text{on }D_{11} .
+\end{equation}
+
+We will use the Green function $G(z,\zeta)=\log\bigl|\frac{49-\bar\zeta z}{7(z-\zeta)}\bigr|$ of $D_7$ and the Poisson integral $\cP$ on $D_7$. Here $\cP[f]$ is the harmonic function in $D_7$ with boundary values $f$. We have $0\le G(z,\zeta)\le\log\frac{14}{|z-\zeta|}$.
+
+\subsection{Critical points and mass}\label{subsec:mass}
+For $z_0\in D_2$ let
+\[
+\nu(z_0)=\mu(D(z_0,7r))=\hat\mu(D_7).
+\]
+
+\begin{lemma}\label{lem:nmu}
+Let $z_0\in D_2$ and $Z\cap D(z_0,r)\ne\emptyset$, and let $n(z_0)$ be the number $n$ of Lemma~\ref{lem:crit} for the function $u(\zeta)=\vphi(z_0+r\zeta)$. Then $n(z_0)\le C+\nu(z_0)$.
+\end{lemma}
+
+\begin{proof}
+If $|z|,|\zeta|\le2$, then $\bigl|\frac{7(z-\zeta)}{49-\bar\zeta z}\bigr|\le\frac{2/7+2/7}{1+4/49}=\frac{28}{53}$, and so $G(z,\zeta)\ge\log\frac{53}{28}>\frac12$. The Poisson--Jensen formula for $F$ in $D_7$, the relation $\log|g|^2=2\log|F|+2\Re s$ with $|s|\le B_0$, and \eqref{eq:vhat} give in $D_7$
+\[
+\log|g|^2\le\cP[\log|g|^2]+4B_0-2\sum_{j=1}^nG(\cdot,\zeta_j)\le\cP[\hat v+c_0]+C-2\sum_{j=1}^nG(\cdot,\zeta_j).
+\]
+The Riesz formula for $\hat v$ in $D_7$ and $\Delta\hat v\le\hat\mu$ give
+\[
+\hat v+c_0\ge\cP[\hat v+c_0]-U,\qquad U(z)=\frac1{2\pi}\int_{D_7}\log\frac{14}{|z-\zeta|}\,d\hat\mu(\zeta).
+\]
+Let $|z|\le2$ and $U(z)<\infty$. Then $\hat v(z)>-\infty$, and with \eqref{eq:vhat} we get at $z$
+\begin{equation}\label{eq:lower}
+\log(|g|^2+w^2)-\log|g|^2\ge n-C_4-U(z),
+\end{equation}
+where $C_4$ depends only on $M$, and the left side is $+\infty$ if $g(z)=0$.
+
+For $1<t<2$ we have $U\le U_1(t):=\frac1{2\pi}\int_{D_7}\log\frac{14}{|t-|\zeta||}\,d\hat\mu(\zeta)$ on $\partial D_t$, and
+\[
+\int_1^2U_1(t)\,dt\le\frac{\hat\mu(D_7)}{2\pi}\,\sup_{a\ge0}\int_1^2\log\frac{14}{|t-a|}\,dt=\frac{\log14+1+\log2}{2\pi}\,\hat\mu(D_7)\le\hat\mu(D_7).
+\]
+So there is $t\in(1,2)$ with $U\le\nu(z_0)$ on $\partial D_t$. Suppose that $n>C_4+\nu(z_0)$. Then the left side of \eqref{eq:lower} is positive on $\partial D_t$, so $w\ne0$ on $\partial D_t$. By \eqref{eq:maxpr}, $w\ne0$ in $D_t\supset D_1$. This contradicts $Z\cap D(z_0,r)\ne\emptyset$.
+\end{proof}
+
+\subsection{\texorpdfstring{The gradient of $v$}{The gradient of v}}\label{subsec:gradv}
+
+\begin{lemma}\label{lem:gradv}
+For $z_0\in D_2$ we have $\displaystyle\int_{D(z_0,r)}|\nabla v|\,dA\le Cr(1+N(z_0))$.
+\end{lemma}
+
+\begin{proof}
+By scaling we have to show that $\int_{D_1}|\nabla\hat v|\,dA\le C(1+N)$ for $N=N(z_0)$. Take $x_1\in\bar D_1$ with $|u(x_1)|=\|u\|_1$, and let $M_7=\sup_{D_7}(\hat v+c_0)$. By \eqref{eq:vhat} and \eqref{eq:gradw}, $M_7\le2\log\|u\|_8+C$ and $(\hat v+c_0)(x_1)\ge2\log\|u\|_1-C$. So $M_7-(\hat v+c_0)(x_1)\le2N+C$. The Riesz formula in $D_7$ is
+\[
+\hat v+c_0=M_7-L-\frac1{2\pi}\int_{D_7}G(\cdot,\zeta)\,d\hat\mu(\zeta)+C_3\eps^2\,\frac{49-|z|^2}4,\qquad L=M_7-\cP[\hat v+c_0] .
+\]
+Since $\hat v$ is the logarithm of a continuous function, $\hat v+c_0\le M_7$ also on $\partial D_7$, and so $L\ge0$. At $x_1$ we obtain
+\begin{equation}\label{eq:atx1}
+L(x_1)+\frac1{2\pi}\int_{D_7}G(x_1,\zeta)\,d\hat\mu(\zeta)\le2N+C .
+\end{equation}
+The function $L$ is harmonic and nonnegative in $D_7$, so $|\nabla L|\le CL(x_1)\le C(1+N)$ on $D_1$ by Harnack's inequality. Hence for almost every $z\in D_1$
+\[
+|\nabla\hat v(z)|\le C(1+N)+\frac1{2\pi}\int_{D_7}|\nabla_zG(z,\zeta)|\,d\hat\mu(\zeta).
+\]
+By \eqref{eq:atx1} it remains to show that
+\begin{equation}\label{eq:green}
+\int_{D_1}|\nabla_zG(z,\zeta)|\,dA(z)\le CG(x_1,\zeta)\qquad(\zeta\in D_7).
+\end{equation}
+If $|\zeta|\le5$, then $\bigl|\frac{7(x_1-\zeta)}{49-\bar\zeta x_1}\bigr|\le\frac{1/7+5/7}{1+5/49}=\frac79$, so $G(x_1,\zeta)\ge\log\frac97$. On the other hand $|\nabla_zG(z,\zeta)|\le\frac1{|z-\zeta|}+\frac5{44}$ for $z\in D_1$, so the left side of \eqref{eq:green} is at most $C$. If $5<|\zeta|<7$, then $G(\cdot,\zeta)$ is positive and harmonic in $D_5$, and \eqref{eq:green} follows from Harnack's inequality.
+\end{proof}
+
+\subsection{Concentrated mass is rare}\label{subsec:rare}
+
+\begin{lemma}\label{lem:rare}
+Let $I=\int_{D_2}(1+N(z_0))\,dA(z_0)$. Then $\displaystyle\int_{D_{5/4}}\nu\log(2+\nu)\,dA\le CI$.
+\end{lemma}
+
+\begin{proof}
+Choose $c_2\in(0,1]$ with $16\pi C_3\eps^2c_2^2\le\frac12$, and let $k_0\ge1$ be the smallest integer with $c_22^{k_0/2}\ge7$. Both depend only on $M$. For $k\ge k_0$ let
+\[
+\Omega_k=\{z_0\in D_{5/4}:2^k\le\nu(z_0)<2^{k+1}\},\qquad R_k=\min\bigl(c_22^{k/2}r,\tfrac1{16}\bigr).
+\]
+By \eqref{eq:eps}, $7r\le\frac7{120}<\frac1{16}$, and so $R_k\ge7r$.
+
+\emph{Step 1.} Let $y\in D_{5/4+R_k}$, and suppose that $\Omega_k\cap D(y,R_k)$ contains a point $z_0$. Then $D(z_0,7r)\subset D(y,2R_k)$, and so $\mu(D(y,2R_k))\ge\nu(z_0)\ge2^k$. On the other hand,
+\[
+\pi C_3E(4R_k)^2\le16\pi C_3E\,c_2^22^kr^2=16\pi C_3\eps^2c_2^22^k\le2^{k-1} .
+\]
+By \eqref{eq:flux}, for all but finitely many $t\in(2R_k,4R_k)$
+\[
+\int_{\partial D(y,t)}|\nabla v|\,d\ell\ge\mu(D(y,t))-\pi C_3Et^2\ge\mu(D(y,2R_k))-2^{k-1}\ge\tfrac12\mu(D(y,2R_k)).
+\]
+Integration over $t$ gives $\int_{D(y,4R_k)}|\nabla v|\,dA\ge R_k\,\mu(D(y,2R_k))$. By Tonelli's theorem
+\begin{equation}\label{eq:step1}
+\int_{\Omega_k\cap D(y,R_k)}\nu\,dA\le49\pi r^2\mu(D(y,R_k+7r))\le\frac{49\pi r^2}{R_k}\int_{D(y,4R_k)}|\nabla v|\,dA .
+\end{equation}
+If $\Omega_k\cap D(y,R_k)=\emptyset$, then \eqref{eq:step1} between the first and the last term is trivial.
+
+\emph{Step 2.} We integrate \eqref{eq:step1} over $y\in D_{5/4+R_k}$. As $\frac54+5R_k<\frac74$, we get
+\[
+\pi R_k^2\int_{\Omega_k}\nu\,dA\le\frac{49\pi r^2}{R_k}\cdot16\pi R_k^2\int_{D_{7/4}}|\nabla v|\,dA .
+\]
+By Tonelli's theorem and Lemma~\ref{lem:gradv}
+\[
+\pi r^2\int_{D_{7/4}}|\nabla v|\,dA\le\int_{D_2}\Bigl(\int_{D(z_0,r)}|\nabla v|\,dA\Bigr)dA(z_0)\le CrI .
+\]
+Together this gives
+\begin{equation}\label{eq:step2}
+\int_{\Omega_k}\nu\,dA\le C\,\frac r{R_k}\,I\le C(2^{-k/2}+r)I .
+\end{equation}
+
+\emph{Step 3.} By \eqref{eq:mumass}, $\nu\le CE$. So $\Omega_k=\emptyset$ for $k>k_1$ with some $k_1\le C\log(2+E)$. The set where $\nu<2^{k_0}$ contributes at most $C\le CI$ to the integral in the lemma. On $\Omega_k$ we have $\log(2+\nu)\le k+2$. Hence
+\[
+\int_{D_{5/4}}\nu\log(2+\nu)\,dA\le CI+C\sum_{k=k_0}^{k_1}(k+2)(2^{-k/2}+r)I\le C\bigl(1+r(2+k_1)^2\bigr)I\le CI ,
+\]
+because $r\le E^{-1/2}$ and $E^{-1/2}\log^2(2+E)\le C$.
+\end{proof}
+
+\section{The growth is bounded by the length}\label{sec:growth}
+
+In this section all constants are absolute.
+
+\begin{lemma}\label{lem:carath}
+Let $\Phi$ be holomorphic in $D_1$ and continuous on $\bar D_1$. Suppose that $\Re\Phi$ has only finitely many zeros on $\partial D_1$ and changes its sign at exactly $2m$ of them. Then for $0<a<b<1$
+\[
+\|\Phi\|_b\le\Bigl(\frac2{1-b}+2m\Bigr)\Bigl(\frac4a\Bigr)^m(1-b)^{-2m}\,\|\Phi\|_a .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $e^{i\theta_1},\dots,e^{i\theta_{2m}}$ be the points where the sign changes. For $z=e^{i\alpha}$ we have $z-e^{i\theta_j}=2i\,e^{i(\alpha+\theta_j)/2}\sin\frac{\alpha-\theta_j}2$. So there is a constant $c$ with $|c|=1$ such that $\Theta(z)=c\,z^{-m}\prod_j(z-e^{i\theta_j})$ is real on $\partial D_1$, changes its sign there exactly at the points $e^{i\theta_j}$, and satisfies $\Theta\Re\Phi\ge0$ on $\partial D_1$. Let $\Theta\Phi=\sum_{k\ge-m}d_kz^k$ be the Laurent series, let $R_1(z)=\sum_{k=1}^md_{-k}z^{-k}$, and
+\[
+\Phi_1(z)=\Theta(z)\Phi(z)-R_1(z)+\overline{R_1(1/\bar z)} .
+\]
+This function is holomorphic in $D_1$ and continuous on $\bar D_1$, and $\Phi_1(0)=d_0$. On $\partial D_1$ the difference $\overline{R_1}-R_1$ is imaginary, so $\Re\Phi_1=\Theta\Re\Phi\ge0$. Hence $\Re\Phi_1\ge0$ in $D_1$, and by Carath\'eodory's inequality
+\[
+|\Phi_1(z)|\le|\Im d_0|+\frac{1+|z|}{1-|z|}\Re d_0\le\frac{2|d_0|}{1-|z|} .
+\]
+Let $K=\max_{|z|=a}|\Theta\Phi|$. By Cauchy's estimates $|d_{-k}|\le a^kK$ for $0\le k\le m$. So on $|z|=b$
+\[
+|\Theta\Phi|\le|\Phi_1|+\sum_{k=1}^m|d_{-k}|(b^{-k}+b^k)\le K\Bigl(\frac2{1-b}+2m\Bigr).
+\]
+Finally $|\Theta|\le a^{-m}2^{2m}$ on $|z|=a$, and $|\Theta|\ge(1-b)^{2m}$ on $|z|=b$.
+\end{proof}
+
+\begin{lemma}\label{lem:growth}
+If \textup{(S)} holds, then $N\le C(1+|Z\cap D_{11}|)$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $|Z\cap D_{11}|<\infty$. By \eqref{eq:w} there is a real function $\tilde w\in C^\infty(D_{12})$ with $\tilde w_x=-p^2w_y$, $\tilde w_y=p^2w_x$ and $\tilde w(0)=0$. Then $\dbar\tilde w=ip^2\dbar w$. Let $f=pw+\frac ip\tilde w=u+\frac ip\tilde w$. We compute
+\[
+\dbar f=w\dbar p+p\dbar w+\frac ip\,ip^2\dbar w-\frac{i\tilde w}{p^2}\dbar p=(\dbar\log p)\Bigl(pw-\frac ip\tilde w\Bigr)=(\dbar\log p)\bar f .
+\]
+By Eilenberg's inequality for the function $|z|$ there is $R\in(10,11)$ such that the number of points in $Z\cap\partial D_R$ is at most $C|Z\cap D_{11}|$. Let $q_1=(\dbar\log p)\bar f/f$ where $f\ne0$ and $q_1=0$ where $f=0$. Then $\dbar f=q_1f$, and $|q_1|\le C$ on $D_R$. Let
+\[
+\cT(z)=\frac1\pi\int_{D_R}\frac{q_1(\xi)}{z-\xi}\,dA(\xi),\qquad\sigma(z)=\cT(z)+\overline{\cT(R^2/\bar z)}\quad(z\in\bar D_R).
+\]
+The function $\cT$ is continuous on $\C$ and bounded by $C$, it is holomorphic outside $\bar D_R$, and it tends to $0$ at infinity. So the second term of $\sigma$ is holomorphic in $D_R$ and continuous on $\bar D_R$. Hence $\dbar\sigma=q_1$ in $D_R$ and $|\sigma|\le C$, and $\sigma=2\Re\cT$ is real on $\partial D_R$. As in Section~\ref{subsec:gradient}, $\Phi=e^{-\sigma}f$ is holomorphic in $D_R$. It is continuous on $\bar D_R$, and $\Re\Phi=e^{-\sigma}u$ on $\partial D_R$. So on $\partial D_R$ the function $\Re\Phi$ has the zeros and the signs of $u$, and the number $2m$ of its sign changes is at most $C|Z\cap D_{11}|$. We apply Lemma~\ref{lem:carath} to $z\mapsto\Phi(Rz)$ with $a=\frac1{2R}$ and $b=\frac8R\le\frac45$ and get
+\[
+\|u\|_8\le\|f\|_8\le C\|\Phi\|_8\le C^{1+m}\|\Phi\|_{1/2}\le C^{1+m}\|f\|_{1/2} .
+\]
+By \eqref{eq:gradw}, $|\tilde w|\le\frac12\max_{\bar D_{1/2}}p^2|\nabla w|\le C\|u\|_1$ on $\bar D_{1/2}$, and so $\|f\|_{1/2}\le C\|u\|_1$. Hence $N\le C(1+m)$.
+\end{proof}
+
+\section{\texorpdfstring{Proofs of Theorems~\ref{thm:smooth} and~\ref{thm:analytic}}{Proofs of Theorems 1 and 2}}\label{sec:proofs}
+
+In this section the constants $C\ge1$ depend only on $M$, its metric, and the choices of Section~\ref{subsec:charts}.
+
+\subsection{Smooth metrics}\label{subsec:smooth}
+The bound for $S_\vphi$ is in Lemma~\ref{lem:dong}. We fix a chart. Let $z_0\in D_{5/4}$. The integral $\int|\kappa_0|\,d\ell$ does not change under scaling. By \eqref{eq:localsharp} for the function $u(\zeta)=\vphi(z_0+r\zeta)$ and by Lemma~\ref{lem:nmu}
+\begin{equation}\label{eq:onedisc}
+\int_{\Zreg\cap D(z_0,r)}|\kappa_0|\,d\ell\le C\bigl(1+N(z_0)+\nu(z_0)\log(2+\nu(z_0))\bigr).
+\end{equation}
+(If $Z\cap D(z_0,r)=\emptyset$, then the left side is $0$.) We integrate over $z_0\in D_{5/4}$. If $z\in D_1$, then $D(z,r)\subset D_{5/4}$. So Tonelli's theorem and Lemma~\ref{lem:rare} give
+\[
+\pi r^2\int_{\Zreg\cap D_1}|\kappa_0|\,d\ell\le CI,\qquad I=\int_{D_2}(1+N)\,dA .
+\]
+Lemma~\ref{lem:growth} says that $N(z_0)\le C(1+r^{-1}|Z\cap D(z_0,11r)|)$. Since $11r<\frac12$,
+\[
+I\le C\bigl(1+r^{-1}\cdot121\pi r^2\,|Z\cap D_{5/2}|\bigr)\le C\bigl(1+E^{-1/2}\cH^1(Z)\bigr).
+\]
+As $r^{-2}=\eps^{-2}E$, we obtain
+\begin{equation}\label{eq:chartbound}
+\int_{\Zreg\cap D_1}|\kappa_0|\,d\ell\le C\bigl(E+\sqrt E\,\cH^1(Z)\bigr).
+\end{equation}
+If a curve in the chart has the Euclidean unit normal $\nn$, then its geodesic curvature for the metric $e^{2\psi}|dz|^2$ satisfies $|\kappa|\,d\cH^1=|\kappa_0\pm\partial_\nn\psi|\,d\ell$, and therefore
+\begin{equation}\label{eq:geodesic}
+\bigl||\kappa|\,d\cH^1-|\kappa_0|\,d\ell\bigr|\le B_1\,d\ell\le C\,d\cH^1 .
+\end{equation}
+So the integral of $|\kappa|$ over the part of $\Zreg$ in $\chi_i^{-1}(D_1)$ satisfies the bound \eqref{eq:chartbound}, too. These finitely many sets cover $M$, and Theorem~\ref{thm:smooth} is proved.\qed
+
+\subsection{Real-analytic metrics}\label{subsec:analytic}
+By \cite[Theorem~1.2]{DF88} we have $\cH^1(Z)\le C\sqrt E$ if $M$ and its metric are real-analytic. So Theorem~\ref{thm:smooth} gives $K_\vphi\le CE$. (This bound is of interest for large eigenvalues. There are only finitely many eigenvalues in a bounded interval $[1,E_0]$. For them $N(z_0)$ is bounded by continuity and compactness, and the second bound in \eqref{eq:localsharp}, used in finitely many discs, gives $\cH^1(Z)\le C$.)
+
+\subsection{Inscribed polygons}\label{subsec:polygons}
+It remains to prove the second part of Theorem~\ref{thm:analytic}.
+
+\begin{lemma}\label{lem:polygon}
+Let $\Gamma$ be a closed curve in $M$ that consists of finitely many arcs. Suppose that each arc is $C^2$ in its interior and $C^1$ up to its end points and that $\int_\Gamma|\kappa|\,d\cH^1<\infty$, and let $\omega_1,\dots,\omega_q\in[0,\pi]$ be the exterior angles of $\Gamma$ at the points where two of the arcs meet. Then for every geodesic polygon $P$ inscribed in $\Gamma$
+\begin{equation}\label{eq:polygon}
+K(P)\le C\Bigl(\int_\Gamma(|\kappa|+1)\,d\cH^1+\sum_{i=1}^q\omega_i\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $t_M>0$ be so small that every closed ball of radius $t_M$ in $M$ is contained in one of the sets $\chi_i^{-1}(D_2)$. Let $x_1,\dots,x_k$ be the vertices of $P$, and $x_{k+1}=x_1$. They divide $\Gamma$ into arcs $\gamma_j$ from $x_j$ to $x_{j+1}$. Let $\sigma_j$ be the side of $P$ from $x_j$ to $x_{j+1}$, and let $\alpha_j$ and $\alpha_j'$ be the angles between $\gamma_j$ and $\sigma_j$ at $x_j$ and at $x_{j+1}$. By the triangle inequality for angles, the exterior angle of $P$ at $x_j$ is at most $\alpha_{j-1}'+\omega(x_j)+\alpha_j$, where $\omega(x_j)$ is the exterior angle of $\Gamma$ at $x_j$ (and $0$ if $x_j$ is an interior point of an arc). So
+\[
+K(P)\le\sum_j(\alpha_j+\alpha_j')+\sum_i\omega_i .
+\]
+
+If $\gamma_j$ is longer than $t_M$, then we use $\alpha_j+\alpha_j'\le2\pi$. There are at most $\cH^1(\Gamma)/t_M$ such $j$. Otherwise $\gamma_j$ and $\sigma_j$ lie in the closed ball of radius $t_M$ around $x_j$, because $\sigma_j$ is not longer than $\gamma_j$. So they lie in one of the sets $\chi_i^{-1}(D_2)$. The chart is conformal, so we can measure the angles in the chart. For a plane curve $\gamma$ that consists of finitely many arcs as above let $K_0(\gamma)$ be the integral of $|\kappa_0|$ plus the sum of the exterior angles between consecutive arcs. By \eqref{eq:geodesic}
+\[
+K_0(\gamma_j)\le\int_{\gamma_j}(|\kappa|+C)\,d\cH^1+\sum\omega_i,\qquad K_0(\sigma_j)\le C\cH^1(\sigma_j)\le C\cH^1(\gamma_j),
+\]
+where the sum is over the points between two arcs in the interior of $\gamma_j$.
+
+\emph{A plane curve $\gamma$ of this kind with different end points makes at each end an angle of at most $2K_0(\gamma)$ with its chord.} This is clear if $K_0(\gamma)\ge\frac\pi2$. If $K_0(\gamma)<\frac\pi2$, then all tangent vectors of $\gamma$ make an angle of at most $K_0(\gamma)$ with the tangent vector at the given end. These vectors form a convex cone. The chord is an integral of tangent vectors, so it lies in this cone.
+
+Since $\gamma_j$ and $\sigma_j$ have the same chord, $\alpha_j+\alpha_j'\le4K_0(\gamma_j)+4K_0(\sigma_j)$. Summation over $j$ gives \eqref{eq:polygon}.
+\end{proof}
+
+Let $\Gamma_1,\dots,\Gamma_l$ be a decomposition of $Z$ into closed curves. By Lemma~\ref{lem:sing}, $2m_x$ arcs of $\Zreg$ leave a point $x\in\Sing$ at equal angles $\pi/m_x$, and they are $C^1$ up to $x$. The curves $\Gamma_i$ connect these arcs in pairs. So there are $m_x$ passages through $x$, and each has an exterior angle of at most $\pi-\pi/m_x$. The sum of all exterior angles of the curves $\Gamma_i$ is therefore at most
+\begin{equation}\label{eq:corners}
+\sum_{x\in\Sing}m_x\Bigl(\pi-\frac\pi{m_x}\Bigr)=\pi S_\vphi .
+\end{equation}
+If $P_i$ is a geodesic polygon inscribed in $\Gamma_i$, then Lemma~\ref{lem:polygon} gives
+\begin{equation}\label{eq:allpolygons}
+\sum_iK(P_i)\le C\bigl(K_\vphi+S_\vphi+\cH^1(Z)\bigr).
+\end{equation}
+By Theorem~\ref{thm:smooth} and the bound for the length this is at most $CE$ in the real-analytic case. This completes the proof of Theorem~\ref{thm:analytic}.\qed
+
+\medskip
+\emph{Remark.} For the limit (1.15) there is an exact formula: it is the integral of $|\kappa|$ plus the sum of the exterior angles \cite[Corollary~3.6]{CL10}. (The arcs in Lemma~\ref{lem:sing} are smooth up to $\zeta$, because $t^{-m}u(\zeta+te^{i\alpha})$ is a smooth function of $(t,\alpha)$ up to $t=0$, and at $t=0$ its zeros are simple.) So for a decomposition of $Z$ into closed curves the sum of these limits is between $K_\vphi$ and $K_\vphi+\pi S_\vphi$. For the supremum (1.14) this formula is false in general; an example on the round sphere is given after Theorem~4.5 in \cite{CL10}. Here is another one. Let $\vphi=\sin kx$ on the torus $(\R/2\pi\Z)^2$. Then $Z$ consists of $2k$ closed geodesics, and $K_\vphi=S_\vphi=0$. Take a triangle inscribed in one of them whose vertices are close to each other. It runs along the geodesic forward and back, so two of its exterior angles are $\pi$, and $K(P)=2\pi$. So the left side of \eqref{eq:allpolygons} can be $4\pi k=\cH^1(Z)$, and the term $\cH^1(Z)$ on the right cannot be omitted.
+
+\section{Examples}\label{sec:examples}
+
+\subsection{\texorpdfstring{Proof of Proposition~\ref{prop:log}}{Proof of Proposition 4}}\label{subsec:log}
+In this proof the constants are absolute. Let $n$ be large, and let $\xi_1,\dots,\xi_n$ be the points of a square grid $t\Z^2$ in the disc $D_{1/4}$, so that $C^{-1}t^{-2}\le n\le Ct^{-2}$. (We consider only the numbers $n$ that occur here.) Let
+\[
+f(z)=e^{C_5nz}\prod_{j=1}^n(z-\xi_j),\qquad u_\theta=\Re(e^{i\theta}f),\qquad Z_\theta=\{u_\theta=0\},
+\]
+with a large constant $C_5$, and let $K_\theta$ be the integral of $|\kappa_0|$ over the regular part of $Z_\theta\cap D_1$.
+
+\emph{An identity.} Let
+\[
+b(z)=\frac{f'(z)}{f(z)}=C_5n+\sum_j\frac1{z-\xi_j},\qquad b'(z)=-\sum_j\frac1{(z-\xi_j)^2} .
+\]
+Where $f\ne0$, a branch of $\log f$ exists locally, and $Z_\theta$ is given by $\Im\log f\equiv\frac\pi2-\theta$ mod $\pi$. The level lines of the function $\Im\log f=\Re(-i\log f)$ have the normal direction $\overline{-ib}$, so their curvature is the derivative of $\arg b$ along the line. As in \eqref{eq:dargF} we get $|\kappa_0|=|b||\Re(\frac{(-ib)'}{(-ib)^2})|=|b||\Im(b'/b^2)|$. The gradient of $\Im\log f$ has the norm $|b|$. So the coarea formula gives
+\begin{equation}\label{eq:coarea}
+\int_0^\pi K_\theta\,d\theta=\int_{D_1}|b|^2\Bigl|\Im\frac{b'}{b^2}\Bigr|\,dA=\int_{D_1}\Bigl|\Im\Bigl(b'\,\frac{\bar b}b\Bigr)\Bigr|\,dA .
+\end{equation}
+
+\emph{Lower bound.} Fix $j$, let $z=\xi_j+de^{i\alpha}$ and $\frac1n<d<c_5(n\log n)^{-1/2}$ with a small constant $c_5$. Then $d<\frac t2$, so $|z-\xi_k|\ge\frac12|\xi_j-\xi_k|$ for $k\ne j$, and
+\[
+\sum_{k\ne j}\frac1{|z-\xi_k|}\le Cn,\qquad\sum_{k\ne j}\frac1{|z-\xi_k|^2}\le Cn\log n .
+\]
+If $C_5$ is large and $c_5$ is small, then $|b-C_5n|\le\frac1{100}C_5n$ and $|b'+d^{-2}e^{-2i\alpha}|\le\frac1{100}d^{-2}$. So $|\bar b/b-1|\le0.03$ and
+\[
+\Bigl|\Im\Bigl(b'\,\frac{\bar b}b\Bigr)\Bigr|\ge\bigl(|\sin2\alpha|-0.05\bigr)d^{-2} .
+\]
+Since $\int_0^{2\pi}(|\sin2\alpha|-0.05)\,d\alpha>3$, the integral over this annulus is at least $3\log(c_5n^{1/2}(\log n)^{-1/2})\ge\frac34\log n$ if $n$ is large. The $n$ annuli are disjoint and lie in $D_1$. By \eqref{eq:coarea}, $\int_0^\pi K_\theta\,d\theta\ge\frac34n\log n$, and so there is $\theta$ with $K_\theta\ge\frac3{4\pi}n\log n$. We fix this $\theta$.
+
+\emph{Growth.} On $D_8$ we have $|f|\le e^{8C_5n}9^n$. Let $a=\|u_\theta\|_1$. Since $0$ is a point of the grid, $f(0)=0$, and the Borel--Carath\'eodory inequality gives $|f(\frac12)|\le2a$. On the other hand $|f(\frac12)|\ge e^{C_5n/2}4^{-n}\ge1$. So $a\ge\frac12$, and the doubling exponent of $u_\theta$ satisfies $N\le8C_5n+n\log9+\log2\le Cn$. Hence $(1+N)\log(2+N)\le Cn\log n\le CK_\theta$. As $n\to\infty$, we have $K_\theta\to\infty$, and so $N\to\infty$ by Theorem~\ref{thm:local}.\qed
+
+\subsection{\texorpdfstring{Proof of Proposition~\ref{prop:order}}{Proof of Proposition 5}}\label{subsec:order}
+For small $t>0$ let
+\[
+\vphi_t(x,y)=\sin ax\,\sin(a-1)y+t\sin(a-1)x\,\sin ay .
+\]
+This is an eigenfunction with $E=a^2+(a-1)^2$. The nodal set of $\vphi_0$ consists of vertical and horizontal lines. They cross at the points $\bigl(\frac{\pi j}a,\frac{\pi k}{a-1}\bigr)$ with $0\le j<2a$ and $0\le k<2(a-1)$. At such a point the second function $\sin(a-1)x\sin ay$ is equal to $\pm\sin\frac{\pi j}a\,\sin\frac{\pi k}{a-1}$. So it vanishes only if $a\mid j$ or $(a-1)\mid k$, and there are $(2a-2)(2a-4)=4(a-1)(a-2)$ crossings where it does not vanish. Consider a small disc around such a crossing. As $t\to0$, the nodal set of $\vphi_t$ converges in $C^1$ to the two lines away from the crossing, and in the disc $\vphi_t$ has only one critical point, a saddle with a value $\ne0$. So the nodal set of $\vphi_t$ in the disc consists of two disjoint arcs, and each of them connects an end that is almost horizontal to an end that is almost vertical. The total curvature of each arc is at least $\frac\pi2-o(1)$. Hence
+\[
+K_{\vphi_t}\ge4\pi(a-1)(a-2)-o(1)\qquad(t\to0).
+\]
+For $a\ge3$ we have $(a-1)(a-2)\ge\frac29a^2\ge\frac19E$, and $\frac{4\pi}9>1$. So $K_{\vphi_t}\ge E$ if $t$ is small enough.\qed
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. The local set-up in Section~\ref{sec:setup}, with the positive solution and the holomorphic function $F$, and the two lemmas in Section~\ref{sec:growth} come from the earlier proof of the weaker bound $C_ME^{3/2}$ that is mentioned in Section~\ref{subsec:known}. The inequality of Theorem~\ref{thm:local}, the identities behind it and Lemma~\ref{lem:integral} were tested numerically for many configurations of critical points; the proof does not depend on these computations.
+
+Two other AI agents checked every step of the paper. The second one gave its verdict before it had read the report of the first one. Neither of them found a gap. After the first check only credits, remarks and the wording about the logarithm were changed, and after the second check only credits, quotations and remarks. A further AI agent, which had seen only the statements, with the local bound in the form of the first inequality in \eqref{eq:localsharp}, found a different proof of Theorem~\ref{thm:smooth}, of the bound $K_\vphi\le C_ME$ and, for harmonic functions, of Theorem~\ref{thm:local}. The two proofs differ in the local bound and in the summation over the discs. The charts, the function $F$, the use of Dong's function and the idea of Section~\ref{sec:growth} are the same. The two agents that checked the paper also read the second proof and found no gap in it. The second part of Theorem~\ref{thm:analytic} (polygons), Theorem~\ref{thm:local} with $V\ne0$ and Propositions~\ref{prop:log} and~\ref{prop:order} passed the two checks, but they are not part of the second proof.
+
+Theorem~\ref{thm:analytic} depends on Theorem~1.2 of Donnelly and Fefferman \cite{DF88}. The constant $C_M$ is not computed. The paper is unrefereed and has not been checked by a human.
+
+\begin{thebibliography}{99}
+
+\bibitem[BR11]{BR11} J.~Bourgain and Z.~Rudnick, \emph{On the geometry of the nodal lines of eigenfunctions of the two-dimensional torus}, Ann. Henri Poincar\'e \textbf{12} (2011), no.~6, 1027--1053; arXiv:1012.3843. We quote the arXiv version~v2.
+
+\bibitem[CL10]{CL10} M.~Castrill\'on L\'opez, V.~Fern\'andez Mateos and J.~Mu\~noz Masqu\'e, \emph{Total curvature of curves in Riemannian manifolds}, Differential Geom. Appl. \textbf{28} (2010), no.~2, 140--147. We use the numbering of the version in the repository of the Universidad Complutense de Madrid (E-Prints 21620).
+
+\bibitem[DR18]{DR18} N.~V.~Dang and G.~Rivi\`ere, \emph{Equidistribution of the conormal cycle of random nodal sets}, J. Eur. Math. Soc. \textbf{20} (2018), no.~12, 3017--3071; arXiv:1509.00228. We use the numbering of the arXiv version~v2.
+
+\bibitem[Don92]{Don92} R.-T.~Dong, \emph{Nodal sets of eigenfunctions on Riemann surfaces}, J. Differential Geom. \textbf{36} (1992), no.~2, 493--506.
+
+\bibitem[DF88]{DF88} H.~Donnelly and C.~Fefferman, \emph{Nodal sets of eigenfunctions on Riemannian manifolds}, Invent. Math. \textbf{93} (1988), no.~1, 161--183.
+
+\bibitem[DF90]{DF90} H.~Donnelly and C.~Fefferman, \emph{Nodal sets for eigenfunctions of the Laplacian on surfaces}, J. Amer. Math. Soc. \textbf{3} (1990), no.~2, 333--353.
+
+\bibitem[LM18]{LM18} A.~Logunov and E.~Malinnikova, \emph{Nodal sets of Laplace eigenfunctions: estimates of the Hausdorff measure in dimensions two and three}, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl. \textbf{261}, Birkh\"auser/Springer, 2018, 333--344; arXiv:1605.02595. We use the numbering of the arXiv version.
+
+\bibitem[LM19]{LM19} A.~Logunov and E.~Malinnikova, \emph{Review of Yau's conjecture on zero sets of Laplace eigenfunctions}, in: Current Developments in Mathematics 2018, 179--212; arXiv:1908.01639. We use the numbering of the arXiv version.
+
+\bibitem[NPS05]{NPS05} F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412. We use the numbering of the arXiv version.
+
+\bibitem[OAI26]{OAI26} OpenAI, \emph{Sharp nodal length on smooth surfaces}, manuscript, 23 September 2026, available at \url{https://github.com/openai/math}. Generated by an AI model, not refereed.
+
+\bibitem[RF15]{RF15} G.~Roy-Fortin, \emph{Nodal sets and growth exponents of Laplace eigenfunctions on surfaces}, Anal. PDE \textbf{8} (2015), no.~1, 223--255; arXiv:1408.7101.
+
+\bibitem[Zel17]{Zel17} S.~Zelditch, \emph{Eigenfunctions of the Laplacian of Riemannian manifolds}, manuscript, version of 15 August 2017, available at \url{https://sites.math.northwestern.edu/~zelditch/Eigenfunction.pdf}. The book appeared as \emph{Eigenfunctions of the Laplacian on a Riemannian Manifold}, CBMS Regional Conf. Ser. in Math. \textbf{125}, Amer. Math. Soc., 2017. We have seen only the manuscript, and we use its numbering.
+
+\end{thebibliography}
+
+\end{document}

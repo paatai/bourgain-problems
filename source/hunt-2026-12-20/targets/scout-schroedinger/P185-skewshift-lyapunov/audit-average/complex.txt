@@ -1,0 +1,370 @@
+# alpha=golden lambda=0.03 E=0.5 n=4e+07 runs=6   1/(4(4-E^2))=0.06667
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.07966 +- 0.00049  formula 0.06667  difference +0.01299  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.07217 +- 0.00026  formula 0.06667  difference +0.00551  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06770 +- 0.00008  formula 0.06667  difference +0.00103  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06675 +- 0.00002  formula 0.06666  difference +0.00008  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06666 +- 0.00001  formula 0.06659  difference +0.00007  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=golden lambda=0.1 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.06923 +- 0.00013  formula 0.06250  difference +0.00673  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06128 +- 0.00004  formula 0.06250  difference -0.00122  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06277 +- 0.00002  formula 0.06248  difference +0.00030  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06194 +- 0.00001  formula 0.06210  difference -0.00017  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05680 +- 0.00001  formula 0.05669  difference +0.00010  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=golden lambda=0.03 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.06706 +- 0.00025  formula 0.06250  difference +0.00456  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.06254 +- 0.00007  formula 0.06250  difference +0.00004  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06276 +- 0.00010  formula 0.06250  difference +0.00026  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06227 +- 0.00004  formula 0.06250  difference -0.00022  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06255 +- 0.00002  formula 0.06245  difference +0.00010  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=golden lambda=0.01 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.06518 +- 0.00091  formula 0.06250  difference +0.00268  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.06430 +- 0.00051  formula 0.06250  difference +0.00180  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06207 +- 0.00021  formula 0.06250  difference -0.00043  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06268 +- 0.00011  formula 0.06250  difference +0.00018  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06258 +- 0.00006  formula 0.06250  difference +0.00008  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=golden lambda=0.1 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.07013 +- 0.00007  formula 0.06667  difference +0.00346  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06794 +- 0.00009  formula 0.06666  difference +0.00128  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06656 +- 0.00003  formula 0.06663  difference -0.00007  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06650 +- 0.00002  formula 0.06610  difference +0.00040  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05889 +- 0.00003  formula 0.05871  difference +0.00018  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=golden lambda=0.03 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.08031 +- 0.00008  formula 0.06667  difference +0.01364  difference*lambda^2/(lambda^3/sqrt t)=+0.007
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.07245 +- 0.00014  formula 0.06667  difference +0.00579  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06773 +- 0.00005  formula 0.06667  difference +0.00107  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06678 +- 0.00003  formula 0.06666  difference +0.00012  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06675 +- 0.00002  formula 0.06659  difference +0.00015  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=golden lambda=0.01 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.09056 +- 0.00129  formula 0.06667  difference +0.02390  difference*lambda^2/(lambda^3/sqrt t)=+0.012
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.07462 +- 0.00052  formula 0.06667  difference +0.00796  difference*lambda^2/(lambda^3/sqrt t)=+0.008
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06940 +- 0.00017  formula 0.06667  difference +0.00273  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06732 +- 0.00011  formula 0.06667  difference +0.00065  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06687 +- 0.00004  formula 0.06667  difference +0.00021  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+# alpha=golden lambda=0.1 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.07377 +- 0.00010  formula 0.08333  difference -0.00956  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.08205 +- 0.00007  formula 0.08333  difference -0.00128  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.08478 +- 0.00006  formula 0.08323  difference +0.00155  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.08135 +- 0.00004  formula 0.08171  difference -0.00036  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.06442 +- 0.00008  formula 0.06427  difference +0.00016  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=golden lambda=0.03 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.07241 +- 0.00032  formula 0.08333  difference -0.01092  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.08039 +- 0.00022  formula 0.08333  difference -0.00294  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.08301 +- 0.00013  formula 0.08333  difference -0.00032  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.08342 +- 0.00007  formula 0.08332  difference +0.00010  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.08333 +- 0.00006  formula 0.08312  difference +0.00021  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+# alpha=golden lambda=0.01 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.08110 +- 0.00117  formula 0.08333  difference -0.00224  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.08800 +- 0.00079  formula 0.08333  difference +0.00467  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.08219 +- 0.00028  formula 0.08333  difference -0.00114  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.08321 +- 0.00016  formula 0.08333  difference -0.00012  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.08343 +- 0.00007  formula 0.08333  difference +0.00010  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=golden lambda=0.1 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.24040 +- 0.00008  formula 0.22521  difference +0.01519  difference*lambda^2/(lambda^3/sqrt t)=+0.008
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.24286 +- 0.00014  formula 0.22499  difference +0.01787  difference*lambda^2/(lambda^3/sqrt t)=+0.018
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.22204 +- 0.00010  formula 0.22158  difference +0.00046  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.17839 +- 0.00015  formula 0.17906  difference -0.00067  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05441 +- 0.00021  formula 0.05393  difference +0.00048  difference*lambda^2/(lambda^3/sqrt t)=+0.004
+# alpha=golden lambda=0.03 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.26555 +- 0.00068  formula 0.22523  difference +0.04033  difference*lambda^2/(lambda^3/sqrt t)=+0.020
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.22685 +- 0.00045  formula 0.22522  difference +0.00162  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.22760 +- 0.00023  formula 0.22520  difference +0.00241  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.22729 +- 0.00014  formula 0.22475  difference +0.00254  difference*lambda^2/(lambda^3/sqrt t)=+0.010
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.21842 +- 0.00023  formula 0.21781  difference +0.00060  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+# alpha=golden lambda=0.01 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.18378 +- 0.00110  formula 0.22523  difference -0.04145  difference*lambda^2/(lambda^3/sqrt t)=-0.021
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.22324 +- 0.00080  formula 0.22523  difference -0.00199  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.22950 +- 0.00035  formula 0.22522  difference +0.00427  difference*lambda^2/(lambda^3/sqrt t)=+0.009
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.22522 +- 0.00020  formula 0.22522  difference +0.00000  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.22602 +- 0.00011  formula 0.22513  difference +0.00089  difference*lambda^2/(lambda^3/sqrt t)=+0.007
+# alpha=sqrt2 lambda=0.1 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.05240 +- 0.00003  formula 0.06250  difference -0.01010  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06403 +- 0.00003  formula 0.06250  difference +0.00153  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06232 +- 0.00002  formula 0.06248  difference -0.00016  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06185 +- 0.00000  formula 0.06210  difference -0.00025  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05682 +- 0.00000  formula 0.05669  difference +0.00013  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=sqrt2 lambda=0.03 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.07502 +- 0.00021  formula 0.06250  difference +0.01252  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.06280 +- 0.00012  formula 0.06250  difference +0.00030  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06111 +- 0.00003  formula 0.06250  difference -0.00139  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06253 +- 0.00002  formula 0.06250  difference +0.00003  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06252 +- 0.00002  formula 0.06245  difference +0.00007  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=sqrt2 lambda=0.01 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.05572 +- 0.00106  formula 0.06250  difference -0.00678  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.05834 +- 0.00015  formula 0.06250  difference -0.00416  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06317 +- 0.00019  formula 0.06250  difference +0.00067  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06238 +- 0.00013  formula 0.06250  difference -0.00012  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06247 +- 0.00002  formula 0.06250  difference -0.00003  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+# alpha=sqrt2 lambda=0.1 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.05588 +- 0.00003  formula 0.06667  difference -0.01078  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06615 +- 0.00003  formula 0.06666  difference -0.00051  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06870 +- 0.00002  formula 0.06663  difference +0.00207  difference*lambda^2/(lambda^3/sqrt t)=+0.004
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06660 +- 0.00001  formula 0.06610  difference +0.00050  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05883 +- 0.00004  formula 0.05871  difference +0.00011  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=sqrt2 lambda=0.03 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.06436 +- 0.00026  formula 0.06667  difference -0.00231  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.06520 +- 0.00018  formula 0.06667  difference -0.00147  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06531 +- 0.00007  formula 0.06667  difference -0.00135  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06674 +- 0.00003  formula 0.06666  difference +0.00008  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06684 +- 0.00001  formula 0.06659  difference +0.00024  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+# alpha=sqrt2 lambda=0.01 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.08138 +- 0.00128  formula 0.06667  difference +0.01471  difference*lambda^2/(lambda^3/sqrt t)=+0.007
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.07048 +- 0.00079  formula 0.06667  difference +0.00381  difference*lambda^2/(lambda^3/sqrt t)=+0.004
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06657 +- 0.00033  formula 0.06667  difference -0.00010  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06647 +- 0.00016  formula 0.06667  difference -0.00020  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06672 +- 0.00008  formula 0.06667  difference +0.00006  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=sqrt2 lambda=0.1 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.08487 +- 0.00021  formula 0.08333  difference +0.00154  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.07824 +- 0.00012  formula 0.08333  difference -0.00509  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.08062 +- 0.00006  formula 0.08323  difference -0.00261  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.08140 +- 0.00005  formula 0.08171  difference -0.00031  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.06425 +- 0.00009  formula 0.06427  difference -0.00001  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+# alpha=sqrt2 lambda=0.03 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.10030 +- 0.00063  formula 0.08333  difference +0.01697  difference*lambda^2/(lambda^3/sqrt t)=+0.008
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.09141 +- 0.00028  formula 0.08333  difference +0.00808  difference*lambda^2/(lambda^3/sqrt t)=+0.008
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.08475 +- 0.00018  formula 0.08333  difference +0.00141  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.08282 +- 0.00010  formula 0.08332  difference -0.00050  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.08305 +- 0.00008  formula 0.08312  difference -0.00007  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+# alpha=sqrt2 lambda=0.01 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.07442 +- 0.00176  formula 0.08333  difference -0.00891  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.08381 +- 0.00066  formula 0.08333  difference +0.00048  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.08598 +- 0.00032  formula 0.08333  difference +0.00265  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.08400 +- 0.00023  formula 0.08333  difference +0.00066  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.08346 +- 0.00016  formula 0.08333  difference +0.00013  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=sqrt2 lambda=0.1 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.29351 +- 0.00049  formula 0.22521  difference +0.06829  difference*lambda^2/(lambda^3/sqrt t)=+0.034
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.27106 +- 0.00030  formula 0.22499  difference +0.04607  difference*lambda^2/(lambda^3/sqrt t)=+0.046
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.23005 +- 0.00017  formula 0.22158  difference +0.00847  difference*lambda^2/(lambda^3/sqrt t)=+0.017
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.17872 +- 0.00019  formula 0.17906  difference -0.00034  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05397 +- 0.00024  formula 0.05393  difference +0.00004  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=sqrt2 lambda=0.03 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.23683 +- 0.00102  formula 0.22523  difference +0.01161  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.24016 +- 0.00066  formula 0.22522  difference +0.01494  difference*lambda^2/(lambda^3/sqrt t)=+0.015
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.23325 +- 0.00040  formula 0.22520  difference +0.00805  difference*lambda^2/(lambda^3/sqrt t)=+0.016
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.22853 +- 0.00026  formula 0.22475  difference +0.00378  difference*lambda^2/(lambda^3/sqrt t)=+0.015
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.21841 +- 0.00030  formula 0.21781  difference +0.00060  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+# alpha=sqrt2 lambda=0.01 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.24876 +- 0.00386  formula 0.22523  difference +0.02353  difference*lambda^2/(lambda^3/sqrt t)=+0.012
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.24814 +- 0.00112  formula 0.22523  difference +0.02292  difference*lambda^2/(lambda^3/sqrt t)=+0.023
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.23073 +- 0.00068  formula 0.22522  difference +0.00550  difference*lambda^2/(lambda^3/sqrt t)=+0.011
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.22734 +- 0.00064  formula 0.22522  difference +0.00212  difference*lambda^2/(lambda^3/sqrt t)=+0.008
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.22591 +- 0.00038  formula 0.22513  difference +0.00078  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+# alpha=e lambda=0.1 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.05214 +- 0.00008  formula 0.06250  difference -0.01036  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06045 +- 0.00004  formula 0.06250  difference -0.00205  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06153 +- 0.00002  formula 0.06248  difference -0.00094  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06194 +- 0.00001  formula 0.06210  difference -0.00016  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05674 +- 0.00000  formula 0.05669  difference +0.00004  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=e lambda=0.03 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.05705 +- 0.00049  formula 0.06250  difference -0.00545  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.06021 +- 0.00025  formula 0.06250  difference -0.00229  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06142 +- 0.00008  formula 0.06250  difference -0.00108  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06236 +- 0.00004  formula 0.06250  difference -0.00013  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06249 +- 0.00002  formula 0.06245  difference +0.00004  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=e lambda=0.01 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.06223 +- 0.00119  formula 0.06250  difference -0.00027  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.06012 +- 0.00065  formula 0.06250  difference -0.00238  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06083 +- 0.00040  formula 0.06250  difference -0.00167  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06210 +- 0.00016  formula 0.06250  difference -0.00040  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06258 +- 0.00007  formula 0.06250  difference +0.00008  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=e lambda=0.1 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.05440 +- 0.00006  formula 0.06667  difference -0.01227  difference*lambda^2/(lambda^3/sqrt t)=-0.006
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06436 +- 0.00005  formula 0.06666  difference -0.00230  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06756 +- 0.00002  formula 0.06663  difference +0.00093  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06611 +- 0.00001  formula 0.06610  difference +0.00002  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05878 +- 0.00004  formula 0.05871  difference +0.00007  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=e lambda=0.03 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.03947 +- 0.00010  formula 0.06667  difference -0.02720  difference*lambda^2/(lambda^3/sqrt t)=-0.014
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.05607 +- 0.00010  formula 0.06667  difference -0.01060  difference*lambda^2/(lambda^3/sqrt t)=-0.011
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06487 +- 0.00007  formula 0.06667  difference -0.00179  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06658 +- 0.00003  formula 0.06666  difference -0.00008  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06672 +- 0.00002  formula 0.06659  difference +0.00013  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=e lambda=0.01 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.06067 +- 0.00051  formula 0.06667  difference -0.00600  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.05957 +- 0.00026  formula 0.06667  difference -0.00710  difference*lambda^2/(lambda^3/sqrt t)=-0.007
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06278 +- 0.00027  formula 0.06667  difference -0.00389  difference*lambda^2/(lambda^3/sqrt t)=-0.008
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06592 +- 0.00015  formula 0.06667  difference -0.00075  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06659 +- 0.00005  formula 0.06667  difference -0.00008  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+# alpha=e lambda=0.1 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.08264 +- 0.00012  formula 0.08333  difference -0.00069  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.07941 +- 0.00004  formula 0.08333  difference -0.00392  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.08361 +- 0.00003  formula 0.08323  difference +0.00038  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.08217 +- 0.00003  formula 0.08171  difference +0.00046  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.06432 +- 0.00010  formula 0.06427  difference +0.00005  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=e lambda=0.03 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.10766 +- 0.00058  formula 0.08333  difference +0.02433  difference*lambda^2/(lambda^3/sqrt t)=+0.012
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.09206 +- 0.00032  formula 0.08333  difference +0.00872  difference*lambda^2/(lambda^3/sqrt t)=+0.009
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.08470 +- 0.00007  formula 0.08333  difference +0.00137  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.08307 +- 0.00003  formula 0.08332  difference -0.00025  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.08326 +- 0.00003  formula 0.08312  difference +0.00014  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=e lambda=0.01 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.07560 +- 0.00126  formula 0.08333  difference -0.00774  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.08403 +- 0.00050  formula 0.08333  difference +0.00069  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.08596 +- 0.00024  formula 0.08333  difference +0.00263  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.08431 +- 0.00016  formula 0.08333  difference +0.00098  difference*lambda^2/(lambda^3/sqrt t)=+0.004
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.08354 +- 0.00005  formula 0.08333  difference +0.00021  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+# alpha=e lambda=0.1 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.27657 +- 0.00005  formula 0.22521  difference +0.05136  difference*lambda^2/(lambda^3/sqrt t)=+0.026
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.25848 +- 0.00009  formula 0.22499  difference +0.03349  difference*lambda^2/(lambda^3/sqrt t)=+0.033
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.22649 +- 0.00009  formula 0.22158  difference +0.00491  difference*lambda^2/(lambda^3/sqrt t)=+0.010
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.17855 +- 0.00021  formula 0.17906  difference -0.00050  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05377 +- 0.00032  formula 0.05393  difference -0.00017  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+# alpha=e lambda=0.03 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.18536 +- 0.00036  formula 0.22523  difference -0.03986  difference*lambda^2/(lambda^3/sqrt t)=-0.020
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.21746 +- 0.00034  formula 0.22522  difference -0.00776  difference*lambda^2/(lambda^3/sqrt t)=-0.008
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.22579 +- 0.00013  formula 0.22520  difference +0.00060  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.22700 +- 0.00008  formula 0.22475  difference +0.00226  difference*lambda^2/(lambda^3/sqrt t)=+0.009
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.21813 +- 0.00028  formula 0.21781  difference +0.00032  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+# alpha=e lambda=0.01 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.16765 +- 0.00061  formula 0.22523  difference -0.05757  difference*lambda^2/(lambda^3/sqrt t)=-0.029
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.20005 +- 0.00050  formula 0.22523  difference -0.02518  difference*lambda^2/(lambda^3/sqrt t)=-0.025
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.22016 +- 0.00048  formula 0.22522  difference -0.00507  difference*lambda^2/(lambda^3/sqrt t)=-0.010
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.22438 +- 0.00032  formula 0.22522  difference -0.00084  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.22532 +- 0.00018  formula 0.22513  difference +0.00019  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+# alpha=cbrt3 lambda=0.1 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.06104 +- 0.00014  formula 0.06250  difference -0.00146  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.05547 +- 0.00003  formula 0.06250  difference -0.00703  difference*lambda^2/(lambda^3/sqrt t)=-0.007
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06092 +- 0.00002  formula 0.06248  difference -0.00155  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06204 +- 0.00002  formula 0.06210  difference -0.00006  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05684 +- 0.00001  formula 0.05669  difference +0.00014  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=cbrt3 lambda=0.03 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.08098 +- 0.00051  formula 0.06250  difference +0.01848  difference*lambda^2/(lambda^3/sqrt t)=+0.009
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.06981 +- 0.00030  formula 0.06250  difference +0.00731  difference*lambda^2/(lambda^3/sqrt t)=+0.007
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06280 +- 0.00012  formula 0.06250  difference +0.00031  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06195 +- 0.00003  formula 0.06250  difference -0.00055  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06249 +- 0.00002  formula 0.06245  difference +0.00004  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=cbrt3 lambda=0.01 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.04770 +- 0.00078  formula 0.06250  difference -0.01480  difference*lambda^2/(lambda^3/sqrt t)=-0.007
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.05456 +- 0.00024  formula 0.06250  difference -0.00794  difference*lambda^2/(lambda^3/sqrt t)=-0.008
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06269 +- 0.00029  formula 0.06250  difference +0.00019  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06307 +- 0.00021  formula 0.06250  difference +0.00057  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06261 +- 0.00007  formula 0.06250  difference +0.00012  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=cbrt3 lambda=0.1 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.05336 +- 0.00006  formula 0.06667  difference -0.01331  difference*lambda^2/(lambda^3/sqrt t)=-0.007
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06143 +- 0.00004  formula 0.06666  difference -0.00524  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06599 +- 0.00002  formula 0.06663  difference -0.00065  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06619 +- 0.00001  formula 0.06610  difference +0.00009  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05884 +- 0.00003  formula 0.05871  difference +0.00013  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=cbrt3 lambda=0.03 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.05814 +- 0.00044  formula 0.06667  difference -0.00853  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.05796 +- 0.00025  formula 0.06667  difference -0.00871  difference*lambda^2/(lambda^3/sqrt t)=-0.009
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06467 +- 0.00004  formula 0.06667  difference -0.00199  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06637 +- 0.00004  formula 0.06666  difference -0.00029  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06669 +- 0.00001  formula 0.06659  difference +0.00010  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=cbrt3 lambda=0.01 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.06953 +- 0.00089  formula 0.06667  difference +0.00286  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.06980 +- 0.00031  formula 0.06667  difference +0.00313  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06535 +- 0.00033  formula 0.06667  difference -0.00132  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06588 +- 0.00019  formula 0.06667  difference -0.00079  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06669 +- 0.00005  formula 0.06667  difference +0.00002  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=cbrt3 lambda=0.1 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.08999 +- 0.00012  formula 0.08333  difference +0.00666  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.08647 +- 0.00005  formula 0.08333  difference +0.00314  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.08084 +- 0.00002  formula 0.08323  difference -0.00239  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.08092 +- 0.00001  formula 0.08171  difference -0.00079  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.06432 +- 0.00007  formula 0.06427  difference +0.00005  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=cbrt3 lambda=0.03 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.07409 +- 0.00054  formula 0.08333  difference -0.00925  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.07879 +- 0.00016  formula 0.08333  difference -0.00454  difference*lambda^2/(lambda^3/sqrt t)=-0.005
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.08308 +- 0.00011  formula 0.08333  difference -0.00025  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.08351 +- 0.00004  formula 0.08332  difference +0.00019  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.08306 +- 0.00001  formula 0.08312  difference -0.00006  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+# alpha=cbrt3 lambda=0.01 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.11322 +- 0.00213  formula 0.08333  difference +0.02989  difference*lambda^2/(lambda^3/sqrt t)=+0.015
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.08878 +- 0.00089  formula 0.08333  difference +0.00545  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.08231 +- 0.00026  formula 0.08333  difference -0.00102  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.08311 +- 0.00013  formula 0.08333  difference -0.00022  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.08355 +- 0.00009  formula 0.08333  difference +0.00022  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+# alpha=cbrt3 lambda=0.1 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.22355 +- 0.00018  formula 0.22521  difference -0.00166  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.22062 +- 0.00009  formula 0.22499  difference -0.00437  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.22375 +- 0.00010  formula 0.22158  difference +0.00216  difference*lambda^2/(lambda^3/sqrt t)=+0.004
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.18009 +- 0.00016  formula 0.17906  difference +0.00104  difference*lambda^2/(lambda^3/sqrt t)=+0.004
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05420 +- 0.00020  formula 0.05393  difference +0.00027  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+# alpha=cbrt3 lambda=0.03 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.23726 +- 0.00075  formula 0.22523  difference +0.01204  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.23308 +- 0.00031  formula 0.22522  difference +0.00786  difference*lambda^2/(lambda^3/sqrt t)=+0.008
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.22830 +- 0.00005  formula 0.22520  difference +0.00310  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.22439 +- 0.00012  formula 0.22475  difference -0.00035  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.21841 +- 0.00025  formula 0.21781  difference +0.00059  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+# alpha=cbrt3 lambda=0.01 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.27355 +- 0.00406  formula 0.22523  difference +0.04832  difference*lambda^2/(lambda^3/sqrt t)=+0.024
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.25976 +- 0.00254  formula 0.22523  difference +0.03454  difference*lambda^2/(lambda^3/sqrt t)=+0.035
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.23769 +- 0.00061  formula 0.22522  difference +0.01246  difference*lambda^2/(lambda^3/sqrt t)=+0.025
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.22681 +- 0.00018  formula 0.22522  difference +0.00159  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.22559 +- 0.00013  formula 0.22513  difference +0.00046  difference*lambda^2/(lambda^3/sqrt t)=+0.004
+# alpha=pi lambda=0.1 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.04985 +- 0.00009  formula 0.06250  difference -0.01265  difference*lambda^2/(lambda^3/sqrt t)=-0.006
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06012 +- 0.00006  formula 0.06250  difference -0.00238  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06152 +- 0.00004  formula 0.06248  difference -0.00095  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06191 +- 0.00002  formula 0.06210  difference -0.00019  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05676 +- 0.00001  formula 0.05669  difference +0.00007  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=pi lambda=0.03 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.04356 +- 0.00025  formula 0.06250  difference -0.01894  difference*lambda^2/(lambda^3/sqrt t)=-0.009
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.05199 +- 0.00027  formula 0.06250  difference -0.01051  difference*lambda^2/(lambda^3/sqrt t)=-0.011
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06068 +- 0.00017  formula 0.06250  difference -0.00182  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06234 +- 0.00006  formula 0.06250  difference -0.00015  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06246 +- 0.00004  formula 0.06245  difference +0.00001  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=pi lambda=0.01 E=0 n=2e+07 runs=4   1/(4(4-E^2))=0.06250
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.06253 +- 0.00077  formula 0.06250  difference +0.00003  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.05872 +- 0.00055  formula 0.06250  difference -0.00378  difference*lambda^2/(lambda^3/sqrt t)=-0.004
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.05961 +- 0.00050  formula 0.06250  difference -0.00289  difference*lambda^2/(lambda^3/sqrt t)=-0.006
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06189 +- 0.00031  formula 0.06250  difference -0.00061  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06262 +- 0.00010  formula 0.06250  difference +0.00012  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=pi lambda=0.1 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.07220 +- 0.00011  formula 0.06667  difference +0.00554  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.06764 +- 0.00004  formula 0.06666  difference +0.00097  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.06641 +- 0.00002  formula 0.06663  difference -0.00022  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.06615 +- 0.00002  formula 0.06610  difference +0.00006  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05878 +- 0.00002  formula 0.05871  difference +0.00006  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=pi lambda=0.03 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.06610 +- 0.00021  formula 0.06667  difference -0.00057  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.06878 +- 0.00003  formula 0.06667  difference +0.00212  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.06752 +- 0.00009  formula 0.06667  difference +0.00085  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.06681 +- 0.00004  formula 0.06666  difference +0.00015  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.06675 +- 0.00002  formula 0.06659  difference +0.00016  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=pi lambda=0.01 E=0.5 n=2e+07 runs=4   1/(4(4-E^2))=0.06667
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.08480 +- 0.00123  formula 0.06667  difference +0.01813  difference*lambda^2/(lambda^3/sqrt t)=+0.009
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.06943 +- 0.00043  formula 0.06667  difference +0.00276  difference*lambda^2/(lambda^3/sqrt t)=+0.003
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.06713 +- 0.00007  formula 0.06667  difference +0.00046  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.06695 +- 0.00004  formula 0.06667  difference +0.00028  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.06691 +- 0.00006  formula 0.06667  difference +0.00024  difference*lambda^2/(lambda^3/sqrt t)=+0.002
+# alpha=pi lambda=0.1 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.07904 +- 0.00004  formula 0.08333  difference -0.00429  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.08162 +- 0.00004  formula 0.08333  difference -0.00171  difference*lambda^2/(lambda^3/sqrt t)=-0.002
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.08364 +- 0.00002  formula 0.08323  difference +0.00041  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.08170 +- 0.00001  formula 0.08171  difference -0.00002  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.06436 +- 0.00004  formula 0.06427  difference +0.00010  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=pi lambda=0.03 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.08336 +- 0.00008  formula 0.08333  difference +0.00003  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.08323 +- 0.00005  formula 0.08333  difference -0.00010  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.08325 +- 0.00004  formula 0.08333  difference -0.00008  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.08322 +- 0.00004  formula 0.08332  difference -0.00010  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.08323 +- 0.00001  formula 0.08312  difference +0.00011  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+# alpha=pi lambda=0.01 E=1 n=2e+07 runs=4   1/(4(4-E^2))=0.08333
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.06598 +- 0.00069  formula 0.08333  difference -0.01735  difference*lambda^2/(lambda^3/sqrt t)=-0.009
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.08067 +- 0.00027  formula 0.08333  difference -0.00266  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.08333 +- 0.00004  formula 0.08333  difference -0.00000  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.08337 +- 0.00003  formula 0.08333  difference +0.00003  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.08338 +- 0.00002  formula 0.08333  difference +0.00004  difference*lambda^2/(lambda^3/sqrt t)=+0.000
+# alpha=pi lambda=0.1 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=  0.0025 =   0.25 lambda^2: (L-L0)/lambda^2=0.27820 +- 0.00018  formula 0.22521  difference +0.05299  difference*lambda^2/(lambda^3/sqrt t)=+0.026
+  t=    0.01 =      1 lambda^2: (L-L0)/lambda^2=0.25553 +- 0.00008  formula 0.22499  difference +0.03053  difference*lambda^2/(lambda^3/sqrt t)=+0.031
+  t=    0.04 =      4 lambda^2: (L-L0)/lambda^2=0.23078 +- 0.00008  formula 0.22158  difference +0.00920  difference*lambda^2/(lambda^3/sqrt t)=+0.018
+  t=    0.16 =     16 lambda^2: (L-L0)/lambda^2=0.17706 +- 0.00012  formula 0.17906  difference -0.00200  difference*lambda^2/(lambda^3/sqrt t)=-0.008
+  t=    0.64 =     64 lambda^2: (L-L0)/lambda^2=0.05381 +- 0.00012  formula 0.05393  difference -0.00012  difference*lambda^2/(lambda^3/sqrt t)=-0.001
+# alpha=pi lambda=0.03 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t=0.000225 =   0.25 lambda^2: (L-L0)/lambda^2=0.12363 +- 0.00058  formula 0.22523  difference -0.10160  difference*lambda^2/(lambda^3/sqrt t)=-0.051
+  t=  0.0009 =      1 lambda^2: (L-L0)/lambda^2=0.20058 +- 0.00041  formula 0.22522  difference -0.02464  difference*lambda^2/(lambda^3/sqrt t)=-0.025
+  t=  0.0036 =      4 lambda^2: (L-L0)/lambda^2=0.22558 +- 0.00011  formula 0.22520  difference +0.00038  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0144 =     16 lambda^2: (L-L0)/lambda^2=0.22618 +- 0.00007  formula 0.22475  difference +0.00143  difference*lambda^2/(lambda^3/sqrt t)=+0.006
+  t=  0.0576 =     64 lambda^2: (L-L0)/lambda^2=0.21841 +- 0.00014  formula 0.21781  difference +0.00060  difference*lambda^2/(lambda^3/sqrt t)=+0.005
+# alpha=pi lambda=0.01 E=1.7 n=2e+07 runs=4   1/(4(4-E^2))=0.22523
+  t= 2.5e-05 =   0.25 lambda^2: (L-L0)/lambda^2=0.22694 +- 0.00122  formula 0.22523  difference +0.00171  difference*lambda^2/(lambda^3/sqrt t)=+0.001
+  t=  0.0001 =      1 lambda^2: (L-L0)/lambda^2=0.22174 +- 0.00084  formula 0.22523  difference -0.00349  difference*lambda^2/(lambda^3/sqrt t)=-0.003
+  t=  0.0004 =      4 lambda^2: (L-L0)/lambda^2=0.21948 +- 0.00087  formula 0.22522  difference -0.00574  difference*lambda^2/(lambda^3/sqrt t)=-0.011
+  t=  0.0016 =     16 lambda^2: (L-L0)/lambda^2=0.22514 +- 0.00036  formula 0.22522  difference -0.00007  difference*lambda^2/(lambda^3/sqrt t)=-0.000
+  t=  0.0064 =     64 lambda^2: (L-L0)/lambda^2=0.22563 +- 0.00010  formula 0.22513  difference +0.00050  difference*lambda^2/(lambda^3/sqrt t)=+0.004
+
+real	1m7.186s
+user	1m7.121s
+sys	0m0.050s

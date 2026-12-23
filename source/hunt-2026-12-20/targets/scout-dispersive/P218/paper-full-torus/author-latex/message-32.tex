@@ -1,0 +1,121 @@
+% MESSAGE 32. Section 14 in LaTeX, Part 2: the appendix "Localization on intervals in dimension one" (complete; it proves both parts of Proposition prop:loc from Message 31). Assumptions used: the V_x are independent, their densities are ≤ D_0 and vanish outside of [-V_*,V_*]; Δ is the sum over the nearest neighbours (no diagonal). Citation keys \cite{KS}, \cite{Minami}, \cite{HSS}, \cite{DG}, \cite{GK}: the \bibitem entries are at the end. I have reread every step again.
+
+\section{Localization on intervals in dimension one}\label{app:loc}
+
+We prove Proposition~\ref{prop:loc}. The proof consists of two well-known steps: the reduction to Green's functions with the variable $V_x$ (compare \cite{Minami,HSS}) and, for $d=1$, the method of Kunz and Souillard \cite{KS} (compare \cite{DG,GK}). We have not found the statement in the form in which we need it, namely for all eigenfunctions of all finite intervals and for distributions which depend on the site; so we give the complete proof. Put $A_0:=1+4D_0$ and $I:=[-V_*-2d|\varepsilon|,V_*+2d|\varepsilon|]$; the spectra of all $H_\Lambda$ are contained in $I$. For finite $\Lambda$ let $G_\Lambda(x,y;E)$ be the matrix elements of $(H_\Lambda-E)^{-1}$. For fixed $E$ they exist almost surely, because $\det(H_\Lambda-E)$ is a non-zero polynomial in $(V_x)_{x\in\Lambda}$. For $x=y$ the sum in \eqref{eq:Loc} is $1$; so let always $x\ne y$.
+
+\subsection{From Green's functions to eigenfunctions}
+\begin{lem}\label{lem:green}
+Let $\Lambda$ be finite, $x\ne y$ in $\Lambda$, and
+\[
+a(x,y):=D_0\int_I\mathbb E\,\Bigl|\varepsilon\sum_{x'}G_{\Lambda\setminus\{x\}}(x',y;E)\Bigr|^{1/2}dE ,
+\]
+where $x'$ runs through the neighbours of $x$ in $\Lambda$. Then $\mathbb E\sum_n|\psi_n^\Lambda(x)||\psi_n^\Lambda(y)|\le\bigl(a(x,y)a(y,x)\bigr)^{1/2}$.
+\end{lem}
+\begin{proof}
+We fix all $V_{x'}$, $x'\ne x$. Let $K:=H_{\Lambda\setminus\{x\}}$, let $\chi$ be the sum of the $\delta_{x'}$ over the neighbours $x'$ of $x$ in $\Lambda$, and
+\[
+F(E):=E+\varepsilon^2\langle\chi,(K-E)^{-1}\chi\rangle\quad(E\notin\operatorname{spec}K);\qquad F'(E)=1+\varepsilon^2\|(K-E)^{-1}\chi\|^2 .
+\]
+Let $E\notin\operatorname{spec}K$ be an eigenvalue of $H_\Lambda$ with the real normalized eigenfunction $\psi$. Then $\psi=-\varepsilon\psi(x)(K-E)^{-1}\chi$ on $\Lambda\setminus\{x\}$. So $E$ is simple, $\psi(x)\ne0$, $V_x=F(E)$ and $\psi(x)^2=1/F'(E)$. Conversely, every solution $E\notin\operatorname{spec}K$ of $F(E)=V_x$ is an eigenvalue of $H_\Lambda$. Let now $E\in\operatorname{spec}K$ be an eigenvalue of $H_\Lambda$ with an eigenfunction $\psi$ such that $\psi(x)\ne0$. Then $V_x$ is determined by $E$: if $\psi'$ is such an eigenfunction for the same $E$ and another value $V_x'$, then the difference of the two eigenvalue equations gives $(V_x-V'_x)\psi(x)\psi'(x)=0$. So this happens only for finitely many $V_x$. For all other $V_x$
+\[
+\sum_n|\psi_n^\Lambda(x)|^{3/2}|\psi_n^\Lambda(y)|^{1/2}=\sum_{E:\,F(E)=V_x}\frac1{F'(E)}\bigl|\varepsilon\bigl((K-E)^{-1}\chi\bigr)(y)\bigr|^{1/2}.
+\]
+We integrate over $V_x$, whose density is $\le D_0$ and vanishes outside of $[-V_*,V_*]$. Between two consecutive points of $\operatorname{spec}K$ the function $F$ is strictly increasing, and we can take $E$ as the new variable, $dV_x=F'(E)\,dE$; only $E\in I$ occur. So the integral is at most $D_0\int_I|\varepsilon((K-E)^{-1}\chi)(y)|^{1/2}dE$, and taking the expectation with respect to the other $V_{x'}$ we get
+\[
+\mathbb E\sum_n|\psi_n^\Lambda(x)|^{3/2}|\psi_n^\Lambda(y)|^{1/2}\le a(x,y).
+\]
+As $|\psi(x)\psi(y)|=(|\psi(x)|^{3/2}|\psi(y)|^{1/2})^{1/2}(|\psi(x)|^{1/2}|\psi(y)|^{3/2})^{1/2}$, the lemma follows from the Cauchy--Schwarz inequality for the sum and for the expectation.
+\end{proof}
+
+\subsection{Small $|\varepsilon|$: proof of Proposition~\ref{prop:loc}(a)}
+For all real $v$ we have $\mathbb E|V_x-v|^{-1/2}\le1+D_0\int_{-1}^1|t|^{-1/2}dt=A_0$. Let $|\varepsilon|$ be so small that $q:=2dA_0|\varepsilon|^{1/2}\le e^{-4}$ and $2d|\varepsilon|\le1$. We claim that for all finite $\Lambda$, all $E\in\mathbb R$ and $x,y\in\Lambda$
+\begin{equation}\label{eq:smalleps}
+\mathbb E|G_\Lambda(x,y;E)|^{1/2}\le A_0q^{|x-y|}.
+\end{equation}
+By the Schur complement
+\begin{gather*}
+G_\Lambda(x,x;E)=\Bigl(V_x-E-\varepsilon^2\sum_{x',x''}G_{\Lambda\setminus\{x\}}(x',x'';E)\Bigr)^{-1},\\
+G_\Lambda(x,y;E)=-\varepsilon\,G_\Lambda(x,x;E)\sum_{x'}G_{\Lambda\setminus\{x\}}(x',y;E)\qquad(y\ne x),
+\end{gather*}
+where $x'$, $x''$ run through the neighbours of $x$ in $\Lambda$. $G_{\Lambda\setminus\{x\}}$ does not depend on $V_x$. This gives \eqref{eq:smalleps} for $y=x$. For $y\ne x$ we get by induction on $|\Lambda|$
+\[
+\mathbb E|G_\Lambda(x,y;E)|^{1/2}\le A_0|\varepsilon|^{1/2}\sum_{x'}\mathbb E|G_{\Lambda\setminus\{x\}}(x',y;E)|^{1/2}\le A_0|\varepsilon|^{1/2}\,2dA_0q^{|x-y|-1}=A_0q^{|x-y|}.
+\]
+In the same way $a(x,y)\le D_0|I||\varepsilon|^{1/2}2dA_0q^{|x-y|-1}=D_0|I|q^{|x-y|}\le D_0|I|e^{-4|x-y|}$, and Lemma~\ref{lem:green} gives \eqref{eq:Loc} with $\mu=4$. \qed
+
+\subsection{A contraction}
+From now on let $d=1$ and let $\varepsilon\ne0$ be arbitrary. The following operators were introduced by Kunz and Souillard.
+
+\begin{lem}\label{lem:contraction}
+Let $D,M_0>0$ and let $\mathcal R$ be the set of all probability densities $r$ on $\mathbb R$ with $r\le D$ and $r=0$ outside of $[-M_0,M_0]$. For $r\in\mathcal R$ and $g\in L^2(\mathbb R)$ let
+\[
+(T_rg)(u):=\int r(v)\,|v-u|^{-1}g\Bigl(\frac1{v-u}\Bigr)dv .
+\]
+Then $\|T_r\|\le1$, and there is a $\kappa<1$, depending only on $D$ and $M_0$, such that $\|T_{r_1}T_{r_2}\|\le\kappa$ for all $r_1,r_2\in\mathcal R$.
+\end{lem}
+\begin{proof}
+Put $(\mathsf Jg)(t):=|t|^{-1}g(1/t)$ and $(C_rg)(u):=\int r(u+t)g(t)\,dt$. Then $T_r=C_r\mathsf J$. The substitution $s=1/t$ shows that $\mathsf J$ is unitary, and $\mathsf J^2=1$. With $\hat g(\xi):=\int e^{-i\xi t}g(t)\,dt$ we have $|\widehat{C_rg}(\xi)|=|\hat r(\xi)||\hat g(-\xi)|$, and $|\hat r|\le1$; so $\|T_r\|\le1$.
+
+(i) Let $\xi_0:=1/10$. There is an $\eta_0\in(0,1)$, depending only on $D$ and $M_0$, with $|\hat r(\xi)|^2\le1-\eta_0$ for all $r\in\mathcal R$, $|\xi|\ge\xi_0$. Indeed, $|\hat r(\xi)|=\int r(t)\cos(\xi t-\phi)\,dt$ for some $\phi$. If this is $>1-\eta_0$, then $\int r(t)(1-\cos(\xi t-\phi))\,dt<\eta_0$. So the set of all $t\in[-M_0,M_0]$ with $1-\cos(\xi t-\phi)<2\eta_0$ has $r$-measure $>1/2$, hence Lebesgue measure $>1/(2D)$. But its Lebesgue measure is at most
+\[
+\Bigl(\frac{M_0|\xi|}\pi+2\Bigr)\frac{2\arccos(1-2\eta_0)}{|\xi|}\le2\Bigl(\frac{M_0}\pi+20\Bigr)\arccos(1-2\eta_0),
+\]
+and this is $<1/(2D)$ if $\eta_0$ is small enough.
+
+(ii) Suppose that $\|f\|=1$ and $\|T_{r_1}T_{r_2}f\|^2>1-\eta_0/100$. Put $g:=\mathsf Jf$, $h:=C_{r_2}g$, $h':=\mathsf Jh$; so $T_{r_1}T_{r_2}f=C_{r_1}h'$. For $G\in L^2(\mathbb R)$ let $\mathrm{hi}(G):=\frac1{2\pi}\int_{|\xi|\ge\xi_0}|\hat G(\xi)|^2d\xi$. By (i)
+\begin{gather*}
+1-\tfrac{\eta_0}{100}<\|C_{r_1}h'\|^2\le\|h'\|^2-\eta_0\,\mathrm{hi}(h')\le1-\eta_0\,\mathrm{hi}(h'),\\
+1-\tfrac{\eta_0}{100}<\|h'\|^2=\|h\|^2=\|C_{r_2}g\|^2\le1-\eta_0\,\mathrm{hi}(g).
+\end{gather*}
+So $\mathrm{hi}(h')\le1/100$ and $\mathrm{hi}(h)\le\mathrm{hi}(g)\le1/100$. Let $G$ be $h$ or $h'$, and let $G_1$ be the part of $G$ with the frequencies $|\xi|<\xi_0$. As $\|G\|\le1$, we have $|G_1(t)|\le\frac1{2\pi}(2\xi_0)^{1/2}(2\pi)^{1/2}=(\xi_0/\pi)^{1/2}$ for all $t$, and so
+\[
+\Bigl(\int_{-1}^1|G|^2\Bigr)^{1/2}\le\Bigl(\frac{2\xi_0}\pi\Bigr)^{1/2}+\|G-G_1\|\le0.26+0.1=0.36 .
+\]
+Since $\int_{|t|>1}|h|^2=\int_{-1}^1|\mathsf Jh|^2=\int_{-1}^1|h'|^2$, we get $\|h\|^2\le2\cdot0.36^2<0.3$. This contradicts $\|h\|^2>1-\eta_0/100$. So the lemma holds with $\kappa:=(1-\eta_0/100)^{1/2}$.
+\end{proof}
+
+\subsection{Green's functions on intervals}
+\begin{lem}\label{lem:interval}
+There are $C,\mu>0$, depending only on $\varepsilon$, $D_0$ and $V_*$, such that for all $E\in I$, all intervals $[a,b]\subset\mathbb Z$ and all $y\in[a,b]$
+\begin{equation}\label{eq:interval}
+\mathbb E|G_{[a,b]}(a,y;E)|^{1/2}\le Ce^{-\mu(y-a)},\qquad\mathbb E|G_{[a,b]}(b,y;E)|^{1/2}\le Ce^{-\mu(b-y)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+By reflection it is enough to prove the first bound. Put $D:=|\varepsilon|D_0$, $M_0:=(2V_*+2|\varepsilon|)/|\varepsilon|$ and let $\mathcal R$, $T_r$, $\kappa$ be as in Lemma~\ref{lem:contraction}. Let $v_j:=(V_j-E)/\varepsilon$; its density $r_j$ belongs to $\mathcal R$. Let $u_j:=\varepsilon G_{[j,b]}(j,j;E)$ for $a\le j\le b$ and $u_{b+1}:=0$. By the Schur complement
+\begin{gather*}
+u_j=\frac1{v_j-u_{j+1}},\\
+G_{[j,b]}(j,y;E)=-\varepsilon\,G_{[j,b]}(j,j;E)\,G_{[j+1,b]}(j+1,y;E)\qquad(j<y),
+\end{gather*}
+and therefore $|\varepsilon G_{[a,b]}(a,y;E)|=\prod_{j=a}^y|u_j|$. The number $u_{y+1}$ depends only on the $V_j$ with $j>y$. For functions $g\ge0$ let
+\[
+(A_rg)(u):=\int r(v)\,|v-u|^{-1/2}g\Bigl(\frac1{v-u}\Bigr)dv .
+\]
+Integrating successively over $v_a,v_{a+1},\dots,v_y$ we get
+\[
+\mathbb E\Bigl(\prod_{j=a}^y|u_j|^{1/2}\,\Big|\,u_{y+1}=u\Bigr)=(A_{r_y}A_{r_{y-1}}\cdots A_{r_a}1)(u).
+\]
+Let $\varphi:=A_{r_a}1$. Then $\varphi\le1+4D$, and $\varphi(u)\le(2/|u|)^{1/2}$ for $|u|\ge2M_0$. This proves the first bound in \eqref{eq:interval} for $y=a$, and it shows that $g_0:=\varphi^2$ is in $L^2(\mathbb R)$ with a norm $\le C$. By the Cauchy--Schwarz inequality with respect to the measure $r(v)dv$ we have $A_r(g^{1/2})\le(T_rg)^{1/2}$ for $g\ge0$. The operators $A_r$ are monotone. So for $y>a$
+\[
+A_{r_{y-1}}\cdots A_{r_{a+1}}\varphi\le g^{1/2},\qquad g:=T_{r_{y-1}}\cdots T_{r_{a+1}}g_0,\qquad\|g\|\le C\kappa^{(y-a-2)/2}
+\]
+by Lemma~\ref{lem:contraction}, and for all $u$
+\[
+(A_{r_y}g^{1/2})(u)^2\le(T_{r_y}g)(u)\le\|r_y\|_{L^2}\|\mathsf Jg\|\le D^{1/2}\|g\| .
+\]
+This gives \eqref{eq:interval} with $\mu:=\frac14\log(1/\kappa)$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:loc}(b)}
+Let first $\Lambda=[a,b]$ be an interval and $x<y$. In $\Lambda\setminus\{x\}$ the site $y$ is connected with only one neighbour of $x$, namely $x+1$. So Lemma~\ref{lem:interval} for the interval $[x+1,b]$ gives $a(x,y)\le Ce^{-\mu(y-x)}$, and for the interval $[a,y-1]$ it gives $a(y,x)\le Ce^{-\mu(y-x)}$. By Lemma~\ref{lem:green}, \eqref{eq:Loc} holds for $\Lambda$. A ring in dimension one is the union of two intervals which are not neighbours, and $H_\Lambda$ is the direct sum of the operators of these intervals. Almost surely its spectrum is simple; then every $\psi_n^\Lambda$ vanishes on one of the two intervals, and \eqref{eq:Loc} for $\Lambda$ follows from \eqref{eq:Loc} for the two intervals. \qed
+
+(End of the appendix. Bibliography:)
+
+\bibitem{KS} H.~Kunz, B.~Souillard, \emph{Sur le spectre des op\'erateurs aux diff\'erences finies al\'eatoires}, Comm. Math. Phys. \textbf{78} (1980), 201--246.
+\bibitem{Minami} N.~Minami, \emph{Local fluctuation of the spectrum of a multidimensional Anderson tight binding model}, Comm. Math. Phys. \textbf{177} (1996), 709--725.
+\bibitem{HSS} E.~Hamza, R.~Sims, G.~Stolz, \emph{A note on fractional moments for the one-dimensional continuum Anderson model}, J. Math. Anal. Appl. \textbf{365} (2010), 435--446.
+\bibitem{DG} D.~Damanik, A.~Gorodetski, \emph{An extension of the Kunz--Souillard approach to localization in one dimension and applications to almost-periodic Schr\"odinger operators}, Adv. Math. \textbf{297} (2016), 149--173.
+\bibitem{GK} A.~Gorodetski, V.~Kleptsyn, \emph{Non-stationary Anderson localization} (please check the exact title: arXiv:2403.15970), Comm. Amer. Math. Soc. \textbf{5} (2025), 81--143.
+
+(Please let somebody check the titles and page numbers of the five entries once against the arXiv or the journals: I give KS, Minami and the page numbers of DG from memory.)

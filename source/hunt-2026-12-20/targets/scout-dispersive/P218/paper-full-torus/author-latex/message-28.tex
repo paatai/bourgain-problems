@@ -1,0 +1,67 @@
+% MESSAGE 28. LaTeX of Section 13, Part 3 (of 5; I split at proof boundaries): proof of Proposition prop:gnf; statement of the opening lemma. It starts directly after \end{prop} of Part 2. Compiled together with Parts 1, 2. While writing I rechecked all exponents; no error found.
+
+\begin{proof}[Proof of Proposition~\ref{prop:gnf}]
+\emph{The step $D$} $(D=3,\dots,2J+2)$. Put $\bar\rho_3:=r_0$, $\bar\rho'_D:=\rho_m^{b_0}\bar\rho_D$, $\bar\rho_{D+1}:=(1-\varsigma_m)\bar\rho'_D$ and $s_D:=s-2(D-3)\sigma^{(m)}$. After the steps $3,\dots,D-1$ let $\mathcal N_0+K$ have become $\mathcal N_0+K^{(D)}$, where $K^{(D)}$ has only terms of degree $\ge3$,
+\begin{equation}\label{eq:gstep}
+|K^{(D)}|^{\mathrm{sp}}_{s_D,\bar\rho_D,w}\le1+(D-3)\rho_m\qquad(w\in\{1,w_{m+1}\}),
+\end{equation}
+and where the first statement of (b) holds for all monomials of degree $<D$. For $D=3$ this is \eqref{eq:gsizes}, $K^{(3)}=K$. Let $K'_D$ be the sum of all monomials of $K^{(D)}$ of degree $D$ which contain only active variables $q_n^\pm$ and have $|l|\le1$, $(k,\alpha-\beta)\ne(0,0)$ (also of those which have been produced in the preceding steps). Define $\chi_D$ by $\{\mathcal N_0,\chi_D\}=-K'_D$: each coefficient of $K'_D$ is divided by $\pm i\mathsf d$, $\mathsf d:=k\cdot\omega-(\alpha-\beta)\cdot\Omega$. If $k\ne0$, then by \eqref{eq:gdiv} and Lemma~\ref{lem:dd}(b)
+\[
+|1/\mathsf d|^*\le(W_k/\rho_m^{p+2})^{p+1}\bigl(R_{m+1}^C(1+|k|)\bigr)^p .
+\]
+If $k=0$, then $\sum_n(\alpha_n-\beta_n)=0$ by gauge invariance, and $|1/\mathsf d|^*\le R_{m+1}^C$ by Lemma~\ref{lem:modes}(a). As $(p+1)(p+2)=P_0$ and $K'_D$ is homogeneous of degree $D$,
+\begin{equation}\label{eq:gchi}
+|\chi_D|^{\mathrm{sp}}_{s_D-\sigma^{(m)},\bar\rho'_D,w}\le\rho_m^{-P_0-0.1}|K'_D|^{\mathrm{sp}}_{s_D,\bar\rho'_D,w}\le2\rho_m^{b_0(D-2)-P_0-0.1}\le\rho_m^{3.5}.
+\end{equation}
+So Lemma~\ref{lem:spread} applies to the flow of $\chi_D$, with a small number $\mathfrak f\le\rho_m^{3.4}$, and
+\[
+K^{(D+1)}:=K^{(D)}-K'_D+\bigl(K^{(D)}\circ X^1_{\chi_D}-K^{(D)}\bigr)-\int_0^1(1-t)\{K'_D,\chi_D\}\circ X^t_{\chi_D}\,dt
+\]
+satisfies \eqref{eq:gstep} for $D+1$, because $16\mathfrak f\le\rho_m$. A bracket of terms of the degrees $D'$, $D''$ has the degree $D'+D''-2$; so $K^{(D+1)}$ differs from $K^{(D)}-K'_D$ only by terms of degree $\ge D+1$, and the induction goes on. Let $K^f:=K^{(2J+3)}$. Since $\bar\rho_{2J+3}\ge r_f$ and $s_{2J+3}=s'$, we get (a) and the first statement of (b). The first bound in (c) follows from $|\chi_D|_{s',\bar\rho'_D,1}\le1$, $\bar\rho'_D\ge r_f$ and homogeneity.
+
+\emph{Proof of (d).} In each step the norm of a function at the new radius $\bar\rho_{D+1}$ is at most $4(\bar\rho_D/\bar\rho'_D)^2$ times its norm at the old radius $\bar\rho_D$; so all steps together give at most a factor $r_f^{-3}$. This is the bound for $P^{\mathrm{sm},1}:=P^{\mathrm{sm}}\circ\Phi^{\mathrm{nf}}$. Let $x\in B_{m+1}$ be next to $\mathbb Z^d\setminus\Lambda_{m+1}$. For active $n\in\mathcal W_{m+1}$ we have $|\psi_n^D(x)|^*\le R_{m+1}^Ce^{-2\nu\ell_{m+1}}$. So the sum $G'$ of the terms of $G_{m+1}$ with active $n$, the sum $\Gamma'$ of the terms of $\Gamma_{m+1}$ with active $a$, and $G'\circ\Phi^{\mathrm{nf}}$ are at most $r_f^{-3}R_{m+1}^Ce^{-2\nu\ell_{m+1}}$. The variables $q_a$ with inactive $a$ are not changed by $\Phi^{\mathrm{nf}}$, and the terms of $G_{m+1}$ which contain them are the terms of $\Gamma_{m+1}$ with inactive $a$. So (d) holds with $P^{\mathrm e,1}:=G'\circ\Phi^{\mathrm{nf}}-\Gamma'$.
+
+\emph{The degrees $\le2p+2$.} We claim: for $3\le D\le2J+3$ all monomials of $K^{(D)}$ of degree $\le2p+1$ contain only old variables, and in the degrees $\le2p+2$
+\[
+K^{(D)}=K-\sum_{D'<D}K'_{D'}+X_D,
+\]
+where $X_3=0$ and $X_D$ contains only old variables. For $D=3$ this is clear, since $K_{\mathrm{new}}$ has only terms of degree $\ge2p+2$. Let it be true for $D$. If $D\le2p+1$, then $K'_D$ and $\chi_D$ contain only old variables, and to the degrees $\le2p+2$ of the new terms of $K^{(D+1)}$ only the parts of degree $\le2p+1$ of $K^{(D)}$ and $K'_D$ contribute; so the claim is true for $D+1$. If $D\ge2p+2$, all new terms have a degree $\ge2p+3$. This proves the claim, the second statement of (b), and the last statement of (e), because $K_{\mathrm{old}}$ contains only old variables.
+
+\emph{The size of $X_D$.} For $3\le D\le2p+2$ let $\xi_D:=|X_D|_{s_D,\bar\rho_D,1}$. Let $D\le2p+1$. Then $K'_D$ is a part of the sum of the terms of degree $D$ with $|l|\le1$ of $X_D$ and of $K_{\mathrm{old}}$; for $K_{\mathrm{old}}$ this sum is $(Z_D+\mathrm{Err}_D)\circ\mathrm{Rot}$ by (c1). By Lemma~\ref{lem:gmodes}(a), for active $a\in\mathrm{out}_m$ the variable $z_a$ is a multiple of the single variable $q_{(m+1,c(a))^*}$, up to a combination of the other $q$'s with coefficients $\le e^{-\nu\ell_m}$ in $|\cdot|^*$. So $Z_D\circ\mathrm{Rot}$ is a function of $y$ and of the $|q_n|^2$, up to terms of norm $\le R_{m+1}^Ce^{-\nu\ell_m}$. Hence $|K'_D|_{s_D,\bar\rho_D,1}\le\rho_m^{M/2-0.1}+\xi_D$, and by \eqref{eq:gchi} (with $w=1$ and without spread) and Lemma~\ref{lem:flow}
+\[
+\xi_{D+1}\le\xi_D+\rho_m^{-P_0-0.4}\bigl(\rho_m^{M/2-0.1}+\xi_D\bigr).
+\]
+So $\xi_D\le\rho_m^{M/2-(D-3)(P_0+1)-0.1}$ for $D\le2p+2$, and $|\chi_D|_{s',\bar\rho'_D,1}\le\rho_m^{M/2-2p(P_0+1)}$ for $D\le2p+1$. For these $D$ we have $\bar\rho'_D\ge\rho_m^{2pb_0}$, and by homogeneity for $r\le r_f$
+\[
+|\chi_D|_{s',r,1}\le\frac r{\bar\rho'_D}|\chi_D|_{s',\bar\rho'_D,1}\le\rho_m^{M/2-2p(P_0+1)-2pb_0}r\le\rho_m^{M/4}r,
+\]
+because $M/4=25p^2P_0\ge2p(2P_0+5)$. This is (c).
+
+\emph{Proof of (e).} As $\bar\rho_{2p+2}\ge\rho_m^{2pb_0}$, the coefficients of the monomials of degree $2p+2$ of $X_{2p+2}$ are at most $\xi_{2p+2}\rho_m^{-4p^2b_0}\le\rho_m$. The $K'_D$ contain no terms with $k=0$, $\alpha=\beta$, $|l|\le1$. So, up to an error $\rho_m$, the numbers $C_{nn_0}$ can be computed from the terms of degree $2p+2$ of $K_{\mathrm{old}}+K_{\mathrm{new}}$.
+
+Let $n\in S_m$. $K_{\mathrm{new}}$ does not contain $y$, and $K_{\mathrm{old}}$, $X_{2p+2}$ contain only shell modes. So $C_{nn_0}=0$ if $n_0\notin\mathcal Y^*_{m+1}$, and then also $T^{(p)}_{nn_0}=0$. Let $n_0=(m+1,c)^*$. For $x\in B_m$ we have $v_x\circ\mathrm{Rot}=\sum_{n'\in\mathcal Y^*_{m+1}}\psi^D_{n'}(x)q_{n'}$. So the first term in (c2) gives the coefficient $\lambda(p+1)\sum_x\psi_n(x)^2\psi^D_{n_0}(x)^{2p}$, and $\mathrm{Err}$ gives $O(R_{m+1}^C\rho_m^{0.7})$. As $a\mapsto c(a)$ is injective, a monomial $y_nz^\alpha\bar z^\beta$ of $\mathcal A_1$ becomes a multiple of a monomial $y_nq^{\alpha'}\bar q^{\beta'}$ with $\alpha'\ne\beta'$, up to terms with coefficients $\le R_{m+1}^Ce^{-\nu\ell_m}$; so $\mathcal A_1$ contributes only $O(R_{m+1}^Ce^{-\nu\ell_m})$.
+
+Let $n\in\mathcal W_{m+1}$ be active. On $B_m$ only the $\psi^D_{n'}$ with $n'\in\mathcal Y^*_{m+1}$ do not vanish. So in the same way, by (c3) and the definition of $K_{\mathrm{new}}$, $Z^f$ is, up to coefficients $O(\rho_m^{0.65})$, the sum of the monomials with $\alpha=\beta$ of $\frac\lambda{p+1}\sum_{x\in\hat B_{m+1}}|\sum_{n'\in\mathcal W_{m+1}}\psi^D_{n'}(x)q_{n'}|^{2p+2}$, and we use \eqref{eq:coeff}. Finally $|\psi_{n'}^D-\psi_{n'}|\le R_{m+1}^C\delta\le\rho_m^{0.8}$ by Lemma~\ref{lem:gshell}. This proves (e).
+\end{proof}
+
+\subsection{Opening of the new modes}\label{sec:gopen}
+Assume \eqref{eq:gdiv}. Put $\rho:=\rho_{m+1}$ and $r_{m+1}:=\rho^{M+10}$. As for $p=1$ let $\mathrm{Op}$ be the canonical map
+\[
+q_c=(\rho\tau_c+y_c)^{1/2}e^{-i\theta_c}\quad(c\in S^{(m+1)}),\qquad q_a=z_a\quad(a\in\mathrm{out}_{m+1}),
+\]
+and $s^{(m+1)}_l:=s'_l-2\sigma^{(m)}_l$ for $l\in S_m$, $s^{(m+1)}_c:=\mathrm{Str}_{m+1}$ for $c\in S^{(m+1)}$; so $e^{\mathrm{Str}_{m+1}}=\rho^{-1/10}$. We write $|\cdot|_{r,w}$ for $|\cdot|_{s^{(m+1)},r,w}$.
+
+\begin{lem}\label{lem:gopening}
+We have
+\[
+\mathcal H\circ\Psi_m\circ\mathrm{Rot}\circ\Phi^{\mathrm{nf}}\circ\mathrm{Op}=\mathrm{const}+\omega^\circ\cdot y+\sum_{a\in\mathrm{out}_{m+1}}\Omega^\circ_a|z_a|^2+P^\circ+P^{\mathrm e,2}+\Gamma_{m+1}+\mathcal H_{\Lambda_{m+1}^c},
+\]
+where $P^\circ$ depends only on $\theta_l,y_l$ $(l\in S_{m+1})$ and $z_a$ $(a\in\mathrm{out}_{m+1})$, and:
+\begin{enumerate}
+\item[(a)] $|P^{\circ\,\mathrm{low}}|_{r_{m+1},w}\le\rho^{M+50}$ and $|P^{\circ\,\mathrm{high}}|_{\rho,w}\le\rho^{1.9}$ for $w\in\{1,w_{m+1}\}$; $P^{\mathrm e,2}$ is linear in the $u_{x'}^\pm$, $x'\in B_{m+2}$ next to $\Lambda_{m+1}$, and $|P^{\mathrm e,2}|_{\rho,1}\le e^{-\nu\ell_{m+1}}$.
+\item[(b)] $P^{\circ\,\mathrm{high}}$ has the properties \textup{(c1)--(c3)} of $(\mathrm E_{m+1})$, even with $|\mathrm{Err}_D|_{\rho,1}\le\rho^{2M}$ and with $\rho^{0.75}$ instead of $\rho^{0.7}$.
+\item[(c)] Let $d_n:=\omega^\circ_n-\omega_n$ for $n\in S_m$, $d_n:=\omega^\circ_n-\Omega_n$ for $n\in S^{(m+1)}$, $d_n:=\Omega^\circ_n-E_n$ for $n\in\mathrm{out}_{m+1}$. Then $|d_n|^*\le\rho^{0.96}$, and $|d_n|^*\le\rho^{p-0.04}$ for $n\in\mathrm{out}_{m+1}$; $d_n=0$ for inactive $n\in\mathrm{out}_{m+1}$. For all other $n$, all $n_0\in S^{(m+1)}$ and $p+1$ points which differ only in $\tau_{n_0}$ we have $|\Delta^pd_n-\rho^pC_{nn_0}|\le\rho^{p+0.9}$.
+\end{enumerate}
+\end{lem}
+
+(End of Part 3. Part 4: proof of this lemma, KAM steps, end of (E_m) => (E_{m+1}).)

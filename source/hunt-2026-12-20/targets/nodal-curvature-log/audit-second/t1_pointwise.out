@@ -1,0 +1,16 @@
+points tested: 87276  good: 34421  bad: 52079
+|W|/A                            max ratio 1.0000   n=1 H=1.0 z=-0.1561-0.0186j 
+|W'|/S                           max ratio 1.0000   n=1 H=1.0 z=-0.1561-0.0186j 
+S/A^2                            max ratio 1.0000   n=1 H=1.0 z=-0.1561-0.0186j 
+pointwise bound of Q             max ratio 0.9499   n=1 H=30.0 z=1.01+0.8742j 
+Lemma 10(b)                      max ratio 0.0134   n=40 H=1200.0 z=-1.351+0.6015j 
+bad: S/(100Q)                    max ratio 0.9997   n=4 H=120.0 z=0.4808-0.6681j 
+Lemma 11(a) |grad rho|/2         max ratio 0.9852   n=40 H=1200.0 z=1.066-0.3053j 
+Lemma 11(c) .25Q(z)/Q(z')        max ratio 0.3527   n=20 H=600.0 z=0.03672+0.04707j 
+grad chi/(10 sqrt S)             max ratio 0.9370   n=40 H=1200.0 z=-0.07958+0.171j 
+good: .75S/|W|^2                 max ratio 0.7573   n=2 H=2.0 z=0.0009905+1.344e-06j 
+good: .5/(1+Re Y')               max ratio 0.7911   n=40 H=40.0 z=0.6511-0.3785j 
+Lemma 10(a) 0.93A/|W|            max ratio 0.9421   n=1 H=30.0 z=0.4133-0.5555j 
+Lemma 10(a) .75S/|W|^2           max ratio 0.7573   n=2 H=2.0 z=0.0009905+1.344e-06j 
+Lemma 10(a) |arg Y'|/(pi/2)      max ratio 0.0060   n=10 H=10.0 z=-5.07e-05-1.519e-07j 
+5.5|W| + 5 pi sqrt(S) <= 16(|W|+sqrt S): True

@@ -1,0 +1,18 @@
+(B) eps = 1 uniform  E =   0.00: E|eps G(a,y)|^(1/2) at y-a = (20, 60, 100, 140): 9.19e-01 5.11e-01 2.88e-01 1.59e-01  rate 0.01449  proved lower bound with ||T^2||: 0.00937
+(B) eps = 1 uniform  E =   1.30: E|eps G(a,y)|^(1/2) at y-a = (20, 60, 100, 140): 6.95e-01 2.27e-01 7.40e-02 2.38e-02  rate 0.02800  proved lower bound with ||T^2||: 0.00937
+(B) eps = 1 uniform  E =  -1.90: E|eps G(a,y)|^(1/2) at y-a = (20, 60, 100, 140): 3.45e-01 3.01e-02 2.58e-03 2.18e-04  rate 0.06120  proved lower bound with ||T^2||: 0.00937
+(B) eps = 1 uniform  E =   2.95: E|eps G(a,y)|^(1/2) at y-a = (20, 60, 100, 140): 9.88e-05 2.34e-12 5.54e-20 1.27e-27  rate 0.43896  proved lower bound with ||T^2||: 0.00937
+(B) eps = 1 mixed    E =   0.00: E|eps G(a,y)|^(1/2) at y-a = (20, 60, 100, 140): 9.14e-01 4.85e-01 2.27e-01 1.33e-01  rate 0.01741
+(B) eps = 1 mixed    E =   1.30: E|eps G(a,y)|^(1/2) at y-a = (20, 60, 100, 140): 8.52e-01 3.19e-01 1.04e-01 4.91e-02  rate 0.02625
+(B) eps = 1 mixed    E =  -1.90: E|eps G(a,y)|^(1/2) at y-a = (20, 60, 100, 140): 1.73e-01 5.22e-03 1.87e-04 2.70e-06  rate 0.08540
+(B) eps = 1 mixed    E =   2.95: E|eps G(a,y)|^(1/2) at y-a = (20, 60, 100, 140): 3.15e-04 4.48e-11 7.62e-18 1.45e-24  rate 0.39192
+(B) eps = 5 uniform  E =   0.00: E|eps G(a,y)|^(1/2) at y-a = (300, 1000, 2000, 2900): 1.08e+00 7.16e-01 4.21e-01 2.11e-01  rate 0.00055  proved lower bound with ||T^2||: 0.00038
+(B) eps = 5 uniform  E =   6.50: E|eps G(a,y)|^(1/2) at y-a = (300, 1000, 2000, 2900): 9.52e-01 4.39e-01 1.35e-01 5.34e-02  rate 0.00115  proved lower bound with ||T^2||: 0.00038
+(B) eps = 5 uniform  E =  -9.50: E|eps G(a,y)|^(1/2) at y-a = (300, 1000, 2000, 2900): 1.95e-01 2.37e-03 2.82e-06 9.83e-09  rate 0.00655  proved lower bound with ||T^2||: 0.00038
+/agent/repos/bourgain-problems/source/hunt-2026-12-20/targets/scout-dispersive/P218/audit8-loc/t2_correlator.py:67: RuntimeWarning: divide by zero encountered in log
+  rate = -np.log(m[2]/m[0])/(dist[2]-dist[0])
+(B) eps = 5 uniform  E =  10.95: E|eps G(a,y)|^(1/2) at y-a = (300, 1000, 2000, 2900): 4.16e-28 0.00e+00 0.00e+00 0.00e+00  rate inf  proved lower bound with ||T^2||: 0.00038
+(B) eps = 5 mixed    E =   0.00: E|eps G(a,y)|^(1/2) at y-a = (300, 1000, 2000, 2900): 1.06e+00 6.92e-01 3.72e-01 2.44e-01  rate 0.00062
+(B) eps = 5 mixed    E =   6.50: E|eps G(a,y)|^(1/2) at y-a = (300, 1000, 2000, 2900): 9.14e-01 4.42e-01 1.70e-01 6.61e-02  rate 0.00099
+(B) eps = 5 mixed    E =  -9.50: E|eps G(a,y)|^(1/2) at y-a = (300, 1000, 2000, 2900): 2.86e-02 3.45e-06 3.36e-12 6.20e-17  rate 0.01345
+(B) eps = 5 mixed    E =  10.95: E|eps G(a,y)|^(1/2) at y-a = (300, 1000, 2000, 2900): 2.55e-25 0.00e+00 0.00e+00 0.00e+00  rate inf

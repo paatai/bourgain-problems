@@ -1,0 +1,11 @@
+|U| = 112  p = 7/8
+max_z P(x in U | z) = 1  min = 0
+beta is exactly [[I, I], [I, I]]: True
+max |H~_k| = 2.2857142857142856 <= kappa C' = 4.571428571428571
+theta = (+ on f, - on g): two factors  <mu2, psi_k x psi_k> in [-0.0000, +0.0000], main term theta_k + theta_partner in [np.float64(0.0)]
+      three factors theta_k <mu, psi_k^x3> in [1.000001, 1.000001], max |e_k| = 7.30e-07 (bound 1/2)
+      ||mu||_1 = 2.179 <= 2 kappa^2 / e = 873.4; resulting 3-fold constant (original system) = 6.16
+theta random: two factors  <mu2, psi_k x psi_k> in [-2.0000, +2.0000], main term theta_k + theta_partner in [np.float64(-2.0), np.float64(0.0), np.float64(2.0)]
+      three factors theta_k <mu, psi_k^x3> in [1.000000, 1.000000], max |e_k| = 2.61e-08 (bound 1/2)
+      ||mu||_1 = 2.188 <= 2 kappa^2 / e = 873.4; resulting 3-fold constant (original system) = 6.19
+ALL CHECKS PASSED: True

@@ -1,0 +1,36 @@
+audited  49d8a4f09fc5b14624084d8e0d4926ce24f4b8fc722ef06643cfbdb2333f6353
+combined 814869788f52900a5f26750f95270ced0b292a7acd6d95fc6f90dd9c45ad44a8
+
+theorem thm:three (line 72) <-> thm:three (line 109): 1 differences, tokens 616 / 630
+    ... \T ^ 2 $ [  ] -> [ . For the potentials \eqref { eq : model 2 } the following holds ] . \begin { ...
+
+corollary cor:cosine (line 92) <-> cor:cosine (line 160): 1 differences, tokens 364 / 384
+    ...  [  ] -> [ Let $ A $ and $ f $ be as in Theorem ~ \ref { thm : three } . ] Suppose that $ ...
+
+lemma lem:herman (line 154) <-> lem:herman (line 726): IDENTICAL, tokens 40 / 40
+
+lemma lem:ld (line 164) <-> lem:ld (line 736): IDENTICAL, tokens 70 / 70
+
+lemma lem:hol (line 187) <-> lem:hol (line 759): IDENTICAL, tokens 195 / 195
+
+proposition prop:measure (line 212) <-> prop:measure (line 784): IDENTICAL, tokens 121 / 121
+
+lemma lem:cross (line 297) <-> lem:cross (line 869): IDENTICAL, tokens 180 / 180
+
+proposition prop:rational (line 327) <-> prop:rational (line 899): IDENTICAL, tokens 257 / 257
+
+proposition prop:algebra (line 389) <-> prop:algebra (line 961): 2 differences, tokens 537 / 537
+    ... ^ u | \le [ w ] -> [ d ] _ u / ...
+    ... ^ s | \le [ w ] -> [ d ] _ s / ...
+
+remark None (line 497) <-> None (line 1069): IDENTICAL, tokens 106 / 106
+
+lemma lem:compact (line 505) <-> lem:compact (line 1077): 2 differences, tokens 105 / 105
+    ... a finite set $ [ Z ] -> [ \Sigma ] \subset D _ ...
+    ... D _ R \setminus [ Z ] -> [ \Sigma ] $ along the ...
+
+lemma lem:unstable (line 513) <-> lem:unstable (line 1085): IDENTICAL, tokens 149 / 149
+
+proposition prop:limit (line 539) <-> prop:limit (line 1111): IDENTICAL, tokens 52 / 52
+
+proposition prop:second (line 601) <-> prop:second (line 1188): IDENTICAL, tokens 114 / 114

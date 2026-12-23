@@ -1,0 +1,141 @@
+\section{Three quantitative lemmas}\label{sec:lemmas}
+
+From now on we assume (D). $\Lam$ is a non-empty subset of $\Z^d$, and $\mu_y$ is the spectral measure of $H_\Lam$ for the vector $\delta_y$, $y\in\Lam$.
+
+\subsection{Joint spectral averaging}\label{subsec:avg}
+For $y_1,\dots,y_m\in\Lam$ let
+\[
+D_{y_1\dots y_m}=\sum_{\pi\in S_m}\sgn(\pi)\,\mu_{y_{\pi(1)}}\times\dots\times\mu_{y_{\pi(m)}} .
+\]
+This is a finite signed measure on $\R^m$, and $D_{y_1\dots y_m}(I_1\times\dots\times I_m)=\det(\mu_{y_k}(I_j))_{j,k}$. Let $|D_{y_1\dots y_m}|$ be its total variation measure. If $E_1,\dots,E_m$ are distinct simple eigenvalues of $H_\Lam$ with normalized eigenfunctions $\psi_j$, then $\mu_y(\{E_j\})=|\psi_j(y)|^2$, hence
+\begin{equation}\label{eq:atom}
+D_{y_1\dots y_m}\bigl(\{(E_1,\dots,E_m)\}\bigr)=\det\bigl(|\psi_j(y_k)|^2\bigr)_{j,k=1}^m .
+\end{equation}
+
+\begin{lemma}\label{lem:avg}
+Let $\Lam$ be finite or $\Lam=\Z^d$, and let $y_1,\dots,y_m\in\Lam$ be distinct. Then
+\begin{equation}\label{eq:avg}
+\EE\,|D_{y_1\dots y_m}|(B)\le m!\,\rho^m|B|\qquad\text{for all Borel sets }B\subset\R^m .
+\end{equation}
+Moreover, for every $\Lam$ and $y\in\Lam$ we have $\EE\,\mu_y(S)\le\rho\,\EE|S|$ if the Borel set $S\subset\R$ depends measurably on the $V_x$ with $x\ne y$.
+\end{lemma}
+
+\begin{proof}
+First let $\Lam$ be finite. By \eqref{eq:AW}, \eqref{eq:avg} holds for $\EE|D(B)|$ in the place of $\EE|D|(B)$ if $B$ is a product of intervals. For an open set $O$ let $\Sigma_n$ be the sum of $|D(q)|$ over all half-open dyadic cubes $q\subset O$ of side $2^{-n}$. Then $\Sigma_n$ increases to $|D|(O)$ as $n\to\infty$. So $\EE|D|(O)\le m!\rho^m|O|$. The finite measure $\EE|D|(\cdot)$ is outer regular, and \eqref{eq:avg} follows for Borel sets.
+
+Now let $\Lam=\Z^d$, $\Lam_N=\{|x|\le N\}$, and let $H_N$ be equal to $H_{\Lam_N}$ on $\ell^2(\Lam_N)$ and to $0$ on the orthogonal complement. $H_N\to H$ strongly and $\|H_N\|\le W_1$. So the spectral measures of $H_N$ converge weakly to those of $H$, and the corresponding signed measures $D^N$ converge weakly to $D$. For open sets $O$ this gives $|D|(O)\le\liminf_N|D^N|(O)$. By Fatou's lemma $\EE|D|(O)\le m!\rho^m|O|$, and \eqref{eq:avg} follows as before.
+
+The last claim is the classical spectral averaging. Fix the $V_x$ with $x\ne y$, let $A$ be $H_\Lam$ with $V_y$ replaced by $0$, and $F(z)=\ska{\delta_y,(A-z)^{-1}\delta_y}$. Then $\ska{\delta_y,(H_\Lam-z)^{-1}\delta_y}=(V_y+F(z)^{-1})^{-1}$, and so $\int_\R\Im\ska{\delta_y,(H_\Lam-z)^{-1}\delta_y}\,dV_y=\pi$ for $\Im z>0$. This says that the measure $\int_\R\mu_y\,dV_y$ has the same Poisson integral as the Lebesgue measure. So it is the Lebesgue measure, and the claim follows because the density of $V_y$ is at most $\rho$.
+\end{proof}
+
+\subsection{An eigenfunction is not small next to a site where it is large}\label{subsec:nb}
+
+\begin{lemma}\label{lem:nb}
+Let $a_d=\min(4^{-d},1/(8d+4))$. Let $x,y\in\Lam$ be neighbours and $0<\theta\le h\le1$. Then
+\[
+\PP\bigl(H_\Lam\text{ has a normalized eigenfunction $\psi$ with $|\psi(y)|^2\ge h$ and $|\psi(x)|^2\le\theta$}\bigr)\le C\,h^{-1}(\theta/h)^{a_d} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\theta_1=(\theta/h)^{1/2}/(2W_1)$. We may assume that $\theta_1$ is smaller than a constant that depends only on $d,\eps,W$, since otherwise the claim is trivial.
+
+\emph{Step 1.} Let $K_0=3W_1$, and let $A$ be the operator $H_\Lam$ with $V_y$ replaced by $K_0$. Let $g(z)=\ska{\delta_x,(A-z)^{-1}\delta_y}$ for $\Im z>0$. Let $N_1$ be the set of all $E\in\R$ that are eigenvalues of $A$ or for which the limit $g(E+i0)$ does not exist in $\C$. $N_1$ is a null set, and it depends only on the $V_{x'}$ with $x'\ne y$. By Lemma~\ref{lem:avg} almost surely $\mu_y(N_1)=0$. So almost surely no eigenfunction $\psi$ with $\psi(y)\ne0$ has its eigenvalue in $N_1$. Let $H_\Lam\psi=E\psi$, $\|\psi\|=1$, $|\psi(y)|^2\ge h$, $|\psi(x)|^2\le\theta$ and $E\notin N_1$. Then $(A-E)\psi=(K_0-V_y)\psi(y)\delta_y$, and as in Section~\ref{subsec:a} we get
+\[
+\psi(x)=(K_0-V_y)\psi(y)\,g(E+i0) .
+\]
+Since $K_0-V_y\ge2W_1$, this implies $|g(E+i0)|\le\theta_1$. So $E$ belongs to
+\[
+S=\{E\in[-W_1,W_1]\setminus N_1:|g(E+i0)|\le\theta_1\},
+\]
+and $\mu_y(S)\ge|\psi(y)|^2\ge h$. By Chebyshev's inequality and Lemma~\ref{lem:avg} the probability in the lemma is at most $h^{-1}\rho\,\EE|S|$.
+
+\emph{Step 2 (Schur complement).} Let $w_1,\dots,w_n$ be the neighbours of $x$ in $\Lam$ different from $y$, $0\le n\le2d-1$, and $U=\{x,y,w_1,\dots,w_n\}$. Two neighbours of $x$ are never neighbours of each other. Let $A'$ be the restriction of $A$ to $\ell^2(\Lam\setminus U)$. For $\Im z>0$ the $U\times U$ block of $(A-z)^{-1}$ is $M(z)^{-1}$ with $M(z)=A_{UU}-z-\eps^2\Gamma(z)$ and
+\[
+\Gamma_{vv'}(z)=\ska{f_v,(A'-z)^{-1}f_{v'}},\qquad f_v=\sum\{\delta_u:u\in\Lam\setminus U,\ |u-v|_1=1\} .
+\]
+All neighbours of $x$ in $\Lam$ are in $U$, so $f_x=0$ and $\Gamma_{xv}=\Gamma_{vx}=0$. $\Gamma$ does not depend on the $V_v$ with $v\in U$. By Cramer's rule
+\begin{equation}\label{eq:cramer}
+g(z)\det M(z)=\pm\det M'(z),
+\end{equation}
+where $M'$ is $M$ without the row of $y$ and without the column of $x$. The row of $x$ in $M'$ is $(\eps,\dots,\eps)$. For the columns $y,w_1,\dots,w_n$ the row of $w_i$ has the entries $-\eps^2\Gamma_{w_iy}$ and $(V_{w_i}-z)\delta_{ij}-\eps^2\Gamma_{w_iw_j}$. So $\det M'$ is a polynomial in $V_{w_1},\dots,V_{w_n}$ of degree at most $1$ in each variable. The coefficient of $V_{w_1}\cdots V_{w_n}$ is $\pm\eps$, and all coefficients are functions of $z$ and $\Gamma(z)$.
+
+\emph{Step 3 (size of $\Gamma$).} For $R\ge1$ let $X_R$ be the set of all $E\in[-W_1,W_1]$ for which some boundary value $\Gamma_{vv'}(E+i0)$ does not exist or has modulus larger than $R$. We claim that $|X_R|\le C/R$. Since $A'$ and the $f_v$ are real, $\Gamma_{vv'}=(F_+-F_-)/4$, where $F_\pm(z)=\int(r-z)^{-1}d\nu_\pm(r)$ with positive measures of mass $\|f_v\pm f_{v'}\|^2\le8d$. So the claim follows from
+\begin{equation}\label{eq:weak}
+\bigl|\{E\in\R:|F(E+i0)|>R\}\bigr|\le4\nu(\R)/R\qquad\text{for }F(z)=\int\frac{d\nu(r)}{r-z} .
+\end{equation}
+This is well known; here is a proof. Let $\nu\ne0$. The function $k(w)=1-\frac1\pi\arg\frac{w-R}{w+R}$ is harmonic on the upper half plane with values in $[0,1]$ and with boundary values $1$ on $\{|r|>R\}$ and $0$ on $(-R,R)$. If $|w|\ge R$, then the segment $[-R,R]$ is seen from $w$ under an angle of at most $\pi/2$, so $k(w)\ge1/2$. For $w\to0$ we have $k(w)=\frac2{\pi R}\Im w+O(|w|^2)$. $F$ maps the upper half plane into itself, so $k\circ F$ is a bounded harmonic function and the Poisson integral of its boundary values. Since $F(iY)=i\nu(\R)/Y+o(1/Y)$ for $Y\to\infty$,
+\[
+\frac1\pi\int_\R\frac Y{E^2+Y^2}\cdot\frac12\one_{\{|F(E+i0)|>R\}}\,dE\le k(F(iY))=\frac{2\nu(\R)}{\pi RY}+o(1/Y).
+\]
+Multiply by $\pi Y$ and let $Y\to\infty$.
+
+\emph{Step 4 (small ball estimate).} Let $R\ge1$ and $E\in S\setminus X_R$. All entries of $M(E+i0)$ have modulus at most $CR$, so $|\det M(E+i0)|\le C_1R^{n+2}$, and \eqref{eq:cramer} gives $|\det M'(E+i0)|\le C_1R^{n+2}\theta_1$. We use the following fact. Let $P(v_1,\dots,v_n)$, $n\ge1$, be a polynomial with complex coefficients and of degree at most $1$ in each variable, let $c_1\ne0$ be the coefficient of $v_1\cdots v_n$, and let $v_1,\dots,v_n$ be independent with densities at most $\rho$. Then
+\begin{equation}\label{eq:affine}
+\PP(|P|\le t)\le C(t/|c_1|)^{2^{-(n-1)}}\qquad\text{for }0<t\le|c_1| .
+\end{equation}
+For $n=1$ this is clear, because $\{v\in\R:|c_1v+c'|\le t\}$ is contained in an interval of length $2t/|c_1|$. For $n\ge2$ write $P=v_nP_1+P_0$. The polynomial $P_1$ has the coefficient $c_1$ at $v_1\cdots v_{n-1}$. With $t_1=(t|c_1|)^{1/2}$ we get by induction $\PP(|P|\le t)\le\PP(|P_1|\le t_1)+2\rho t/t_1\le C(t_1/|c_1|)^{2^{-(n-2)}}+2\rho(t/|c_1|)^{1/2}$, and this gives \eqref{eq:affine}.
+
+Fix $E$ and all $V_v$ with $v\notin\{w_1,\dots,w_n\}$, and let $n\ge1$. By \eqref{eq:affine} the conditional probability of $E\in S\setminus X_R$ is at most $C(R^{n+2}\theta_1)^{4^{-(d-1)}}$ if $C_1R^{n+2}\theta_1\le|\eps|$ and $R^{n+2}\theta_1\le1$. By Fubini's theorem $\EE|S|\le C/R+C(R^{n+2}\theta_1)^{4^{-(d-1)}}$. We choose $R=\theta_1^{-1/(2(n+2))}$. Then $R^{n+2}\theta_1=\theta_1^{1/2}$ is small, and since $n+2\le2d+1$,
+\[
+\EE|S|\le C\theta_1^{1/(4d+2)}+C\theta_1^{2\cdot4^{-d}}\le C(\theta/h)^{a_d} .
+\]
+For $n=0$ we have $\det M'=\pm\eps$, so $S\setminus X_R=\emptyset$ for the same $R$, and the bound holds as well. With Step~1 the lemma follows.
+\end{proof}
+
+\subsection{Linear combinations of squares on a cube of fixed size}\label{sec:cube}
+
+\begin{lemma}\label{lem:cube}
+Let $m\ge1$ and $P_0\ge1$. There are an integer $L_0=L_0(m,d,P_0)$ and constants $C,c>0$, which may depend also on $P_0$, with the following property. Let $Q$ be a cube of side $L_0$, let $Q^+$ be the union of $Q$ and of all neighbours of its points, let $\eta_1,\eta_2\in(0,1]$ and
+\begin{equation}\label{eq:zeta}
+0<\zeta\le c\,(\eta_1\eta_2^{m-1})^2 .
+\end{equation}
+Let $\Bad(\eta_1,\eta_2,\zeta)$ be the set of all $v\in[-W,W]^Q$ for which there are $E_1,\dots,E_m\in[-W_1,W_1]$, $\sigma_1,\dots,\sigma_m\in[-1,1]$ and $\psi_1,\dots,\psi_m:Q^+\to[-1,1]$ with
+\begin{align}
+&(\eps\Delta+v)\psi_j=E_j\psi_j\ \text{ on }Q\ \ (1\le j\le m),\qquad|E_1-E_j|\ge\eta_2\ \ (2\le j\le m),\label{eq:bad1}\\
+&|\sigma_1|\psi_1(x)^2\ge\eta_1\quad\text{and}\quad\Bigl|\sum_{j=1}^m\sigma_j\psi_j(x)^2\Bigr|\le\zeta\qquad\text{for all }x\in Q.\label{eq:bad2}
+\end{align}
+Then $\PP(V|_Q\in\Bad(\eta_1,\eta_2,\zeta))\le C\zeta^{P_0}$.
+\end{lemma}
+
+\begin{proof}
+Let $r_0=\lceil(m+1)/2\rceil$, $r=2r_0+1$ and $L_0=rS$ with an integer $S$ that is chosen at the end of Step~2. We may assume that $Q=\{1,\dots,L_0\}^d$.
+
+\emph{Step 1 (parameters and a net).} Let $\theta$ consist of the numbers $E_j$ and $\sigma_j$ and of the values of the $\psi_j$ at the points listed in Step~1 of the proof of Proposition~\ref{prop:indep}, with $L_0$ in the place of $L$. These are $q=m(2+2dL_0^{d-1})$ numbers, and $\theta$ lies in a compact box $\Theta\subset\R^q$. By \eqref{eq:rec}, for $x\in Q$ the value $\psi_j(x)$ is a polynomial $\Psi_j(x;\theta,v)$ in $\theta$ and in the $v_y$ with $y\in Q$, $y_1<x_1$. Let $\Phi(x;\theta,v)=\sum_j\sigma_j\Psi_j(x;\theta,v)^2$. On $\Theta\times[-W,W]^Q$ the functions $\Phi(x;\cdot)$ and $\sigma_1\Psi_1(x;\cdot)^2$ are Lipschitz continuous in $\theta$ with a constant $K_1\ge1$. Let $\Theta_0\subset\Theta$ be a finite set with at most $(C/\zeta)^q$ elements such that every point of $\Theta$ has distance at most $\zeta/K_1$ to $\Theta_0$. If $v\in\Bad(\eta_1,\eta_2,\zeta)$ and $\theta$ belongs to a corresponding solution, choose $\theta^*\in\Theta_0$ with $|\theta-\theta^*|\le\zeta/K_1$. If $c$ in \eqref{eq:zeta} is small, then
+\begin{gather}
+|E_1^*-E_j^*|\ge\eta_2/2\quad(2\le j\le m),\label{eq:star1}\\
+|\sigma_1^*|\Psi_1(x;\theta^*,v)^2\ge\eta_1/2\quad\text{and}\quad|\Phi(x;\theta^*,v)|\le2\zeta\qquad\text{for all }x\in Q.\label{eq:star2}
+\end{gather}
+So $\Bad(\eta_1,\eta_2,\zeta)$ is contained in the union, over all $\theta^*\in\Theta_0$ with \eqref{eq:star1}, of the sets $\Bad(\theta^*)$ of all $v\in[-W,W]^Q$ with \eqref{eq:star2}. We fix such a $\theta^*$, write $\theta$ for it, and estimate $\PP(V|_Q\in\Bad(\theta))$.
+
+\emph{Step 2 (independent trials).} Divide $Q$ into $S^d$ disjoint cubes $Q_i=a_i+\{1,\dots,r\}^d$. The cubes with the same first coordinate of $a_i$ form a slab; there are $S$ slabs. Let $z_i=a_i+(1,r_0+1,\dots,r_0+1)$, and let $\Bad_i$ be the set of all $v$ with
+\[
+|\sigma_1|\Psi_1(z_i;\theta,v)^2\ge\eta_1/2\qquad\text{and}\qquad|\Phi(z_i+lb_1;\theta,v)|\le2\zeta\quad\text{for }1\le l\le r_0 .
+\]
+The set $K$ of Lemma~\ref{lem:two} for $z=z_i$ and the points $z_i+lb_1$ are in $Q_i$. The values of the $\Psi_j$ on the layers up to that of $z_i$ depend only on $v$ in the earlier slabs. So by \eqref{eq:rec} $\Bad_i$ depends only on $v$ in the earlier slabs and in $Q_i$. In Step~3 we show that
+\begin{equation}\label{eq:trial}
+\PP(\Bad_i\mid v\text{ in the earlier slabs})\le C_2\zeta^{1/8} .
+\end{equation}
+Given $v$ in the earlier slabs, the $S^{d-1}$ events $\Bad_i$ of one slab are independent. We go from the last slab to the first one and get $\PP(V|_Q\in\Bad(\theta))\le(C_2\zeta^{1/8})^{S^d}$. Hence
+\[
+\PP(V|_Q\in\Bad(\eta_1,\eta_2,\zeta))\le(C/\zeta)^q(C_2\zeta^{1/8})^{S^d}=C'\zeta^{S^d/8-q} .
+\]
+Since $q=m(2+2dr^{d-1}S^{d-1})$, we can choose $S=S(m,d,P_0)$ with $S^d/8-q\ge P_0$. This proves the lemma, up to \eqref{eq:trial}.
+
+\emph{Step 3 (dependence on two sites).} Let $z=z_i$. Fix $v$ in the earlier slabs and all $v_y$ with $y\in Q_i$, except $v_z$ and $v_{z+b_1}$. Let $p_1=-v_z/\eps$, $p_2=-v_{z+b_1}/\eps$, $e_j=E_j/\eps$ and $c_j=\Psi_j(z;\theta,v)$; the $c_j$ are fixed. By \eqref{eq:two}, $\Phi(z+lb_1)$ is a polynomial of degree at most $2$ in $p_1$, and the coefficient of $p_1^2$ is
+\begin{equation}\label{eq:Kl}
+K_l(p_2)=\sum_{j=1}^m\sigma_jc_j^2\bigl(A_l(e_j)+B_l(e_j)p_2\bigr)^2=k_{l,0}+k_{l,1}p_2+k_{l,2}p_2^2 ,
+\end{equation}
+where $k_{l,0}$ and $k_{l,1}$ are the numbers \eqref{eq:kl} with $\sigma_jc_j^2$ in the place of $\kappa_j$. If the first condition in the definition of $\Bad_i$ holds, then by \eqref{eq:star1} and Lemma~\ref{lem:alg}
+\[
+\frac{\eta_1}2\Bigl(\frac{\eta_2}{2|\eps|}\Bigr)^{m-1}\le|\sigma_1|c_1^2\prod_{j=2}^m|e_1-e_j|\le C\max_{l\le r_0,\ \iota\in\{0,1\}}|k_{l,\iota}| .
+\]
+So there are $l\le r_0$ and $\iota\in\{0,1\}$ with $|k_{l,\iota}|\ge\eta_3:=c\,\eta_1\eta_2^{m-1}$, and $l$ and $\iota$ depend only on the fixed quantities. We use the following fact: \emph{if $P$ is a real polynomial of degree at most $2$ that has a coefficient of modulus at least $\kappa>0$, and if $p$ is a random variable with density at most $C$ and $|p|\le C$, then}
+\begin{equation}\label{eq:quad}
+\PP(|P(p)|\le t)\le C(t/\kappa)^{1/2}\qquad\text{for all }t>0 .
+\end{equation}
+Proof: let $\ell>0$ be the measure of the closed set $\{p:|p|\le C,\ |P(p)|\le t\}$. This set contains three points with mutual distances at least $\ell/3$, namely its smallest and its largest point and a point with distance at least $\ell/3$ from both. By Lagrange interpolation at these points the coefficients of $P$ are at most $Ct/\ell^2$. So $\kappa\le Ct/\ell^2$.
+
+By \eqref{eq:quad} for $K_l$ we have $\PP(|K_l(p_2)|\le t)\le C(t/\eta_3)^{1/2}$. If $|K_l(p_2)|>t$, then \eqref{eq:quad} for $\Phi(z+lb_1)$ as a polynomial in $p_1$ shows that the conditional probability of $|\Phi(z+lb_1)|\le2\zeta$ is at most $C(\zeta/t)^{1/2}$. For $t=(\zeta\eta_3)^{1/2}$ the sum of the two bounds is $C(\zeta/\eta_3)^{1/4}$. By \eqref{eq:zeta} $\zeta^{1/2}\le C\eta_3$, so $\zeta/\eta_3\le C\zeta^{1/2}$, and \eqref{eq:trial} follows.
+\end{proof}
+

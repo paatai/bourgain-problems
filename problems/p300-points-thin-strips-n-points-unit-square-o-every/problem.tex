@@ -68,9 +68,9 @@ If not, what is its asymptotic growth as $N\to\infty$?" They also write: "This c
 \paragraph{Short form recorded in the catalog index.} Points in thin strips: n points in the unit square, O(1) of them in every 1/n-strip (tube occupancy).
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
-Pointer in the status table: Demeter--Zhang, arXiv:2403.10678 (2024).
+{\sloppy Pointer in the status table: Demeter--Zhang, arXiv:2403.10678 (2024); Bhowmick--Gottwald, arXiv:2612.09811 (2026).\par}
 
 \paragraph{Catalog}
 oral problem, reported by P. Varj{\'{u}}, Notices AMS 68 (2021), p. 957 (secondary; symbols lost in extraction): "Is it possible to find [n] points in the unit square such that the 1/[n]-neighborhood of any line contains no more than [C] of them for some absolute constant [C]?" Formal version: C. Demeter, R. Zhang, arXiv:2403.10678, Question 1.2.
@@ -80,9 +80,13 @@ oral problem, reported by P. Varj{\'{u}}, Notices AMS 68 (2021), p. 957 (seconda
 \item Demeter--Zhang (2024) show that AD-regular sets must put $\gtrsim{}$ log N points in some tube.
 \item Spherical analogue: X. Han, arXiv:2209.03403.
 \item Semantic Scholar lists 4 citing works of Demeter--Zhang (2209.03403, 2411.08146, 2502.06137, 2506.05624). None addresses Question 1.2 directly; 2506.05624 concerns random weights for Mizohata--Takeuchi estimates.
+\item Relation to the Motzkin--Schmidt strip problem. Let \(B(n)\) be the least number such that some \(n\) points of the unit square have at most \(B(n)\) points in every strip of width \(1/n\). Let \(\Phi_k(n)\) be the least number such that every set of \(n\) points of the unit square has \(k\) points in some strip of width \(\Phi_k(n)\). Bourgain asks whether \(B(n)\) is bounded. K. Bhowmick, K. K. Gottwald, "On the Motzkin--Schmidt strip problem", arXiv:2612.09811v1 (6 December 2026, unrefereed, written with AI help), Section 6.2, show: \(B(n)\to\infty\) if and only if \(\Phi_k(n)=o(1/n)\) for every fixed \(k\ge3\). By their Theorem 1.2, \(\Phi_3(n)\le(3/4+o(1))/n\) and \(\Phi_4(n)\le(5/3+o(1))/n\); so \(B(n)\ge3\) for large \(n\).
+\item The first case \(\Phi_3(n)=o(1/n)\) (conjecture of Motzkin and Schmidt) is claimed by R. Speciel, "A solution to the Motzkin--Schmidt strip problem", hexagon:2612.01543v1 (13 December 2026, unrefereed, primarily AI-generated; the proof was not checked by us), Theorem 1. It does not decide Bourgain's question.
 \end{itemize}
+\paragraph{What remains}
+the question itself. Only the smallest constants are excluded.
 \paragraph{Most recent source confirming openness}
-Demeter--Zhang, arXiv:2403.10678v2 (2024): [abs] "We explore variants of the following open question: Split $[0,1]^2$ into $N^2$ squares with side length $1/N$. Is there a way to select $N$ such squares such that each line intersects only $O(1)$ of them?"
+E. Ercan, "The Motzkin--Schmidt strip problem: sharp inequalities, extremal geometry and higher occupancy", hexagon:2612.02202v1 (15 December 2026, unrefereed, partly AI-generated), Section 10, "Bourgain's strip-occupancy question": "Does every sequence of \(n\)-point sets in the unit square have maximum occupancy in strips of width \(1/n\) tending to infinity? Equivalently, is \(\Phi_m(n)=o(1/n)\) for every fixed \(m\ge4\)?" Before that: Demeter--Zhang, arXiv:2403.10678v2 (2024): [abs] "We explore variants of the following open question: Split $[0,1]^2$ into $N^2$ squares with side length $1/N$. Is there a way to select $N$ such squares such that each line intersects only $O(1)$ of them?"
 
 \section{Our progress}
 No progress yet.

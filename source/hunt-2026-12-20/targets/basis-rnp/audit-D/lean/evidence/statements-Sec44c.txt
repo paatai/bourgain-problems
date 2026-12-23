@@ -1,0 +1,55 @@
+def P003.HasL1nC.{u_2} (X : Type u_2) :
+  forall [inst._@.Sec44c.2689737594._hygCtx._hyg.13 : NormedAddCommGroup X]
+    [inst._@.Sec44c.2689737594._hygCtx._hyg.16 : NormedSpace Complex X],
+  Prop :=
+  fun [inst._@.Sec44c.2689737594._hygCtx._hyg.13 : NormedAddCommGroup X]
+    [inst._@.Sec44c.2689737594._hygCtx._hyg.16 : NormedSpace Complex X] =>
+  forall (n : Nat),
+  Exists
+    (fun (e : Nat → X) =>
+    And (forall (k : Nat), LE.le (Norm.norm (e k)) (OfNat.ofNat 1))
+      (forall (θ : Nat → Real),
+      (forall (k : Nat), Or (Eq (θ k) (OfNat.ofNat 1)) (Eq (θ k) (Neg.neg (OfNat.ofNat 1)))) → LE.le
+        (HSub.hSub (Nat.cast n) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 200)))
+        (Norm.norm (Finset.sum (Finset.range n) (fun (k : Nat) => HSMul.hSMul (Complex.ofReal (θ k)) (e k))))))
+
+theorem P003.complex_half.{u_1} :
+  forall {X : Type u_1} [inst._@.Sec44c.2092181228._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Sec44c.2092181228._hygCtx._hyg.6 : NormedSpace Complex X] {n : Nat} {e : Nat → X},
+  (forall (k : Nat), LE.le (Norm.norm (e k)) (OfNat.ofNat 1)) → (forall (θ : Nat → Real),
+    (forall (k : Nat), Or (Eq (θ k) (OfNat.ofNat 1)) (Eq (θ k) (Neg.neg (OfNat.ofNat 1)))) → LE.le
+      (HSub.hSub (Nat.cast n) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 200)))
+      (Norm.norm (Finset.sum (Finset.range n) (fun (k : Nat) => HSMul.hSMul (Complex.ofReal (θ k)) (e k))))) →
+  (forall (a : Nat → Complex),
+  LE.le
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+      (Finset.sum (Finset.range n) (fun (k : Nat) => Norm.norm (a k))))
+    (Norm.norm (Finset.sum (Finset.range n) (fun (k : Nat) => HSMul.hSMul (a k) (e k))))) :=
+  _
+
+theorem P003.lemma6_complex.{u_1} :
+  forall {X : Type u_1} [inst._@.Sec44c.1154862793._hygCtx._hyg.3 : NormedAddCommGroup X]
+    [inst._@.Sec44c.1154862793._hygCtx._hyg.6 : NormedSpace Complex X],
+  P003.HasL1nC X → (forall {Γ : Set (ContinuousLinearMap (RingHom.id Complex) X Complex)},
+  Set.Finite Γ → (forall (N : Nat),
+  Exists
+    (fun (ζ : Nat → X) =>
+    And
+      (forall (j : Nat) (a._@._internal._hyg.0 : LT.lt j N) (g : ContinuousLinearMap (RingHom.id Complex) X Complex),
+      Membership.mem Γ g → Eq (DFunLike.coe g (ζ j)) (OfNat.ofNat 0))
+      (forall (a : Nat → Complex),
+      And
+        (LE.le
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+            (Finset.sum (Finset.range N) (fun (k : Nat) => Norm.norm (a k))))
+          (Norm.norm (Finset.sum (Finset.range N) (fun (i : Nat) => HSMul.hSMul (a i) (ζ i)))))
+        (LE.le (Norm.norm (Finset.sum (Finset.range N) (fun (i : Nat) => HSMul.hSMul (a i) (ζ i))))
+          (Finset.sum (Finset.range N) (fun (k : Nat) => Norm.norm (a k)))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

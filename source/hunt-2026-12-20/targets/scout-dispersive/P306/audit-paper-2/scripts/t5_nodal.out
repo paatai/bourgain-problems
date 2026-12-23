@@ -1,0 +1,8 @@
+control: zonal, l=40: 41 (exact 41)
+l=100 N=30 grid 1200x2400: 529 nodal domains, /l^2 = 0.0529, mean of psi^2 1.043; min area*lambda^2 = 18.173; share of domains with area*lambda^2>1000: 0.0208, largest area/(4 pi) 0.335
+l=150 N=40 grid 1800x3600: 1299 nodal domains, /l^2 = 0.0577, mean of psi^2 0.968; min area*lambda^2 = 18.174; share of domains with area*lambda^2>1000: 0.0131, largest area/(4 pi) 0.389
+l=200 N=60 grid 2200x4400: 2297 nodal domains, /l^2 = 0.0574, mean of psi^2 0.980; min area*lambda^2 = 18.038; share of domains with area*lambda^2>1000: 0.0161, largest area/(4 pi) 0.268
+
+real	0m17.108s
+user	0m15.355s
+sys	0m1.557s

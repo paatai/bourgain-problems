@@ -1,0 +1,25 @@
+(1) formula (7.2), 6000 points: largest relative error 2.2e-14
+(2),(3)   s' range | cases | (a) min |f_1| on the line [needed .6] | (b) min |f_1| [needed .5] | (b) min of (1/2)log(..)-|D|/2+(5/4)e^{-|D|} [needed >= 0] | (b) min of m - (2/pi)B + tau + .50125/B [needed >= 0] | largest m - ((2/pi)B - tau)
+  [  33,  34] | 1200 | 0.8573 | 0.9226 | +0.0000 | +0.0435 | +0.0360   (no tau: 0)
+  [  34,  40] | 1200 | 0.8743 | 0.8996 | -0.0000 | +0.0370 | +0.0355   (no tau: 0)
+  [  40,  60] | 1200 | 0.9108 | 0.9501 | -0.0000 | +0.0303 | +0.0318   (no tau: 0)
+  [  60, 120] | 1200 | 0.9814 | 1.0459 | -0.0000 | +0.0215 | +0.0271   (no tau: 0)
+  [ 120, 400] | 1200 | 1.0439 | 1.1445 | -0.0000 | +0.0116 | +0.0175   (no tau: 0)
+  [ 400,3000] |  300 | 1.0947 | 1.2878 | -0.0000 | +0.0042 | +0.0086   (no tau: 0)
+(4) products of 400 matrices T_K at the height of Lemma 3'(b): (1/N) log|product| against (1/N) sum(2log|a| + log|f_1(z_K)| + log|p_K|), and the mean formula 2log|a| + m(tau) + 2tau - iota, and the upper bound (7.6)
+   s=  5.0 tau=1.023: per cell, minus s^2/4: product +4.974980   sum +4.973337   difference +1.6e-03  | mean formula +4.9542 | lower bound (2/pi)B + tau - .50125/B: +4.7964 | upper bound (7.6): +6.1453
+   s=  5.0 tau=0.702: per cell, minus s^2/4: product +3.215833   sum +3.214188   difference +1.6e-03  | mean formula +3.1909 | lower bound (2/pi)B + tau - .50125/B: +2.9926 | upper bound (7.6): +4.2655
+   s=  5.0 tau=1.023: per cell, minus s^2/4: product +4.986841   sum +4.984973   difference +1.9e-03  | mean formula +4.9733 | lower bound (2/pi)B + tau - .50125/B: +4.7964 | upper bound (7.6): +6.1453
+   s=  8.0 tau=0.840: per cell, minus s^2/4: product +5.604349   sum +5.604349   difference +1.0e-07  | mean formula +5.6833 | lower bound (2/pi)B + tau - .50125/B: +5.5763 | upper bound (7.6): +6.8247
+   s=  8.0 tau=0.588: per cell, minus s^2/4: product +3.718188   sum +3.718188   difference +1.0e-07  | mean formula +3.8309 | lower bound (2/pi)B + tau - .50125/B: +3.6597 | upper bound (7.6): +4.8861
+   s=  8.0 tau=0.840: per cell, minus s^2/4: product +5.680127   sum +5.680127   difference +1.1e-07  | mean formula +5.7008 | lower bound (2/pi)B + tau - .50125/B: +5.5763 | upper bound (7.6): +6.8247
+   s= 12.0 tau=0.588: per cell, minus s^2/4: product +5.337858   sum +5.337858   difference +0.0e+00  | mean formula +5.3806 | lower bound (2/pi)B + tau - .50125/B: +5.2793 | upper bound (7.6): +6.4721
+   s= 12.0 tau=0.588: per cell, minus s^2/4: product +5.407308   sum +5.407308   difference -4.7e-15  | mean formula +5.3940 | lower bound (2/pi)B + tau - .50125/B: +5.2793 | upper bound (7.6): +6.4721
+   s= 12.0 tau=0.588: per cell, minus s^2/4: product +5.218237   sum +5.218237   difference -9.3e-15  | mean formula +5.3828 | lower bound (2/pi)B + tau - .50125/B: +5.2793 | upper bound (7.6): +6.4721
+   s= 35.0 tau=0.253: per cell, minus s^2/4: product +5.974019   sum +5.974019   difference -3.7e-14  | mean formula +5.9707 | lower bound (2/pi)B + tau - .50125/B: +5.9005 | upper bound (7.6): +7.1529
+   s= 35.0 tau=0.390: per cell, minus s^2/4: product +9.452655   sum +9.452655   difference -7.5e-14  | mean formula +9.3218 | lower bound (2/pi)B + tau - .50125/B: +9.2722 | upper bound (7.6): +10.4526
+   s= 35.0 tau=0.253: per cell, minus s^2/4: product +5.921460   sum +5.921460   difference +0.0e+00  | mean formula +5.9805 | lower bound (2/pi)B + tau - .50125/B: +5.9005 | upper bound (7.6): +7.1529
+   s= 36.5 tau=0.387: per cell, minus s^2/4: product +9.541434   sum +9.541434   difference +0.0e+00  | mean formula +9.6284 | lower bound (2/pi)B + tau - .50125/B: +9.5753 | upper bound (7.6): +10.7554
+   s= 36.5 tau=0.387: per cell, minus s^2/4: product +9.444332   sum +9.444332   difference +0.0e+00  | mean formula +9.6279 | lower bound (2/pi)B + tau - .50125/B: +9.5753 | upper bound (7.6): +10.7554
+   s= 36.5 tau=0.256: per cell, minus s^2/4: product +6.367429   sum +6.367429   difference +0.0e+00  | mean formula +6.2782 | lower bound (2/pi)B + tau - .50125/B: +6.2074 | upper bound (7.6): +7.4559
+time 8 s

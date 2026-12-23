@@ -1,0 +1,141 @@
+Part A: reduction by averaging (all D)
+  q=2 N=3: 15 sets D, max |full LP - reduced exact LP| = 0.00e+00
+  q=2 N=4: 31 sets D, max |full LP - reduced exact LP| = 0.00e+00
+  q=2 N=5: 63 sets D, max |full LP - reduced exact LP| = 2.22e-15
+  q=2 N=6: 127 sets D, max |full LP - reduced exact LP| = 9.64e-14
+  q=3 N=2: 7 sets D, max |full LP - reduced exact LP| = 4.44e-16
+  q=3 N=3: 15 sets D, max |full LP - reduced exact LP| = 4.00e-15
+  q=4 N=2: 7 sets D, max |full LP - reduced exact LP| = 0.00e+00
+  q=4 N=3: 15 sets D, max |full LP - reduced exact LP| = 2.71e-14
+  q=5 N=2: 7 sets D, max |full LP - reduced exact LP| = 1.78e-15
+Part B: exact values, q=2, all D
+  N=2: value 1 exactly for the cosets D=[(0,), (1,), (2,), (0, 2), (0, 1, 2)]
+        smallest value > 1: 3/2 = 1.5000 at D=[(0, 1), (1, 2)]; largest: 1.5000 at D=[(0, 1), (1, 2)]
+  N=3: value 1 exactly for the cosets D=[(0,), (3,), (0, 2), (0, 3), (1, 3), (0, 1, 2, 3)]
+        smallest value > 1: 3/2 = 1.5000 at D=[(1,), (2,), (0, 1)]; largest: 1.7500 at D=[(0, 1, 2), (0, 1, 3)]
+  N=4: value 1 exactly for the cosets D=[(0,), (4,), (0, 4), (1, 3), (0, 2, 4), (0, 1, 2, 3, 4)]
+        smallest value > 1: 3/2 = 1.5000 at D=[(1,), (2,), (3,)]; largest: 2.5000 at D=[(1, 2), (2, 3)]
+  N=5: value 1 exactly for the cosets D=[(0,), (5,), (0, 5), (0, 2, 4), (1, 3, 5), (0, 1, 2, 3, 4, 5)]
+        smallest value > 1: 15/8 = 1.8750 at D=[(1,), (4,), (0, 1)]; largest: 2.8750 at D=[(0, 2, 3), (2, 3, 5)]
+  N=6: value 1 exactly for the cosets D=[(0,), (6,), (0, 6), (1, 3, 5), (0, 2, 4, 6), (0, 1, 2, 3, 4, 5, 6)]
+        smallest value > 1: 15/8 = 1.8750 at D=[(1,), (5,), (2, 4)]; largest: 4.5000 at D=[(0, 3, 4), (2, 3, 6)]
+  N=7: value 1 exactly for the cosets D=[(0,), (7,), (0, 7), (0, 2, 4, 6), (1, 3, 5, 7), (0, 1, 2, 3, 4, 5, 6, 7)]
+        smallest value > 1: 15/8 = 1.8750 at D=[(0, 6), (1, 7), (0, 1, 6, 7)]; largest: 5.2500 at D=[(0, 1, 3, 4), (1, 2, 3, 6)]
+  N=8: value 1 exactly for the cosets D=[(0,), (8,), (0, 8), (1, 3, 5, 7), (0, 2, 4, 6, 8), (0, 1, 2, 3, 4, 5, 6, 7, 8)]
+        smallest value > 1: 15/8 = 1.8750 at D=[(1, 7)]; largest: 8.5000 at D=[(0, 1, 4, 5, 8), (0, 3, 4, 7, 8)]
+Part C: growth in N
+  q=2, predicted NOT quasi-Cohen (must grow); exact lower bounds at N=[6, 12, 24, 48] (floating LP value at the last N)
+    3N0                           2.500        14.375       480.379    547058.525   (547058.527)
+    4N0                           2.500        16.469      1024.500   4194304.498   (4194304.500)
+    powers2                       2.625        18.562       507.144    681891.643   (681891.644)
+    co-powers2(m>=1)              1.938        17.566       312.679      4827.756   (4827.756)
+    blocks[4^m,2*4^m]             3.344        11.021       162.105      8841.684   (8841.684)
+    squares                       3.438        16.969       729.473   2297817.945   (2297817.972)
+    co-squares>=4                 3.344        11.714        68.890       959.979   (959.979)
+    even+{1}                      2.688         3.701         4.868         6.499   (6.499)
+    {1}                           1.875         2.707         3.868         5.499   (5.499)
+    {0,1,2}                       3.000         5.352        10.480        20.706   (20.706)
+    random1                       1.000        13.588       788.090   1213450.976   (1213450.977)
+    random2                       2.625        10.930       203.948    559297.748   (559297.748)
+    random3                       4.000        12.567      1145.900    887065.636   (887065.639)
+  q=2, predicted quasi-Cohen (must stay bounded); exact lower bounds at N=[6, 12, 24, 48] (floating LP value at the last N)
+    N0-{1}                        2.500         3.105         3.552         3.763   (3.763)
+    N0-{2}                        3.344         5.336         6.936         7.881   (7.881)
+    N0-{1,2,3}                    3.250         7.167        10.892        13.097   (13.097)
+    even                          1.000         1.000         1.000         1.000   (1.000)
+    odd                           1.000         1.000         1.000         1.000   (1.000)
+    even-{0}                      1.938         1.999         2.000    --     (LP failed)
+    even-{2}                      2.875         5.336         6.936         7.881   (7.881)
+    even-{4}                      2.875        11.312        21.180        28.427   (28.427)
+    odd-{1}                       2.500         3.105         3.552         3.763   (3.763)
+    odd-{3}                       2.250         7.875        13.472        16.862   (16.862)
+  q=3, predicted NOT quasi-Cohen (must grow); exact lower bounds at N=[6, 12, 24, 48] (floating LP value at the last N)
+    3N0                          12.062       244.000    177148.000  1748927660.797   (34763806094580.746)
+    powers2                      10.222       244.992    128328.720  224465415.620   (374923602604700.812)
+    co-powers2(m>=1)              9.630       154.305      2761.782     40851.112   (40851.677)
+    squares                      12.753       226.549    117197.351  1112590811.135   (291559305983133.625)
+    co-squares>=4                10.185       168.708      4032.794    539083.060   (539085.610)
+    even                         11.217       230.197    105521.767  4828560344.662   (1250386035718.713)
+    odd                          11.215       230.197    105521.767  4533282146.075   (1790983580074.561)
+    even+{1}                     11.447       230.268    105521.767  4828560344.660   (1250386035717.248)
+    {1}                           2.634         3.815         5.461         7.014   (7.157)
+    {0,1,2}                       4.975        10.133        20.705        36.009   (36.962)
+    random1                       5.619       276.840    157282.348  1488846152.862   (190640416793.697)
+  q=3, predicted quasi-Cohen (must stay bounded); exact lower bounds at N=[6, 12, 24, 48] (floating LP value at the last N)
+    N0-{1}                        3.286         3.619         3.811         3.906   (3.906)
+    N0-{2}                        5.444         7.553         8.712         9.317   (9.317)
+    N0-{1,2,3}                    7.222        14.807        19.799        22.409   (22.409)
+    N0-{0}                        1.997         2.000         2.000         2.000   (2.000)
+  q=4, predicted NOT quasi-Cohen (must grow); exact lower bounds at N=[6, 12, 24, 48] (floating LP value at the last N)
+    3N0                          22.190      1352.230   4335127.379    --     (LP failed)
+    powers2                      25.418      1244.580   3125390.969    --     (LP failed)
+    co-powers2(m>=1)             24.438       426.366      5224.569     79007.213   (79007.213)
+    squares                      24.379      1289.207   3175138.880    --     (LP failed)
+    co-squares>=4                20.500       283.055      7178.231   1109724.805   (1109834.066)
+    even                         32.500      2048.500   8361685.689    --     (LP failed)
+    odd                          32.484      2048.500   8361685.687    --     (LP failed)
+    even+{1}                     31.375      2047.753   8361680.359    --     (LP failed)
+    {1}                           3.560         4.646         6.668         8.485   (8.605)
+    {0,1,2}                       7.000        14.130        30.939        49.819   (51.760)
+    random1                      11.391      1121.850   4739552.550  3399938962.211   (1806430352310494.500)
+  q=4, predicted quasi-Cohen (must stay bounded); exact lower bounds at N=[6, 12, 24, 48] (floating LP value at the last N)
+    N0-{1}                        3.637         3.895         4.035         4.117   (4.117)
+    N0-{2}                        9.438        11.312        12.859        13.668   (13.668)
+    N0-{1,2,3}                   11.406        21.341        27.565        30.855   (30.855)
+    N0-{0}                        2.000         2.000         2.000         2.000   (2.000)
+  q=5, predicted NOT quasi-Cohen (must grow); exact lower bounds at N=[6, 12, 24, 48] (floating LP value at the last N)
+    3N0                          30.726      3166.963  21560032.395    --     (LP failed)
+    powers2                      40.090      3273.638  26826750.750    --     (LP failed)
+    co-powers2(m>=1)             39.451       613.810      7377.526    107743.028   (107751.147)
+    squares                      36.965      3382.576  27357679.473    --     (LP failed)
+    co-squares>=4                25.600       385.600      9727.828   1614436.884   (1614784.278)
+    even                         57.190      6428.001  80735154.367    --     (LP failed)
+    odd                          57.143      6427.999  80745717.031    --     (LP failed)
+    even+{1}                     51.342      6397.538  81152526.620    --     (LP failed)
+    {1}                           3.932         5.669         7.795         9.719   (9.830)
+    {0,1,2}                       9.847        20.587        40.479        19.289   (67.638)
+    random1                      16.777      2866.015  30392578.748  8654946286.211   (15277297383405984.000)
+  q=5, predicted quasi-Cohen (must stay bounded); exact lower bounds at N=[6, 12, 24, 48] (floating LP value at the last N)
+    N0-{1}                        4.213         4.414         4.536         4.598   (4.598)
+    N0-{2}                       12.520        15.080        17.192        18.296   (18.296)
+    N0-{1,2,3}                   14.747        26.343        32.922        36.592   (36.592)
+    N0-{0}                        2.000         2.000         2.000         2.000   (2.000)
+Part C2: explicit rational measures nu proving qc(Lambda_D) <= ||nu|| for the infinite sets predicted quasi-Cohen
+  q=2 D=N0-{1}       ||nu|| = 4.0000
+  q=2 D=N0-{2}       ||nu|| = 9.1270
+  q=2 D=N0-{1,2,3}   ||nu|| = 17.0759
+  q=2 D=even         ||nu|| = 1.0100
+  q=2 D=odd          ||nu|| = 1.0100
+  q=2 D=even-{0}     ||nu|| = 2.0200
+  q=2 D=even-{2}     ||nu|| = 9.1270
+  q=2 D=even-{4}     ||nu|| = 38.5502
+  q=2 D=odd-{1}      ||nu|| = 4.0000
+  q=2 D=odd-{3}      ||nu|| = 22.3333
+  q=3 D=N0-{1}       ||nu|| = 4.0000
+  q=3 D=N0-{2}       ||nu|| = 10.0667
+  q=3 D=N0-{1,2,3}   ||nu|| = 25.8000
+  q=3 D=N0-{0}       ||nu|| = 2.0200
+  q=4 D=N0-{1}       ||nu|| = 4.6667
+  q=4 D=N0-{2}       ||nu|| = 20.2000
+  q=4 D=N0-{0}       ||nu|| = 2.0200
+  q=5 D=N0-{1}       ||nu|| = 4.6667
+  q=5 D=N0-{2}       ||nu|| = 20.2000
+  q=5 D=N0-{0}       ||nu|| = 2.0200
+Part D: the c_0 hypothesis of Lemma 3.4 for quasi-Cohen non-Cohen D
+  q=2, D'=[2], d'=2: nu with 1 atoms (pairs), ||nu|| = 1
+  q=2, D'=[1], d'=1: nu with 1 atoms (pairs), ||nu|| = 1
+  q=2, D'=[2, 4], d'=2: nu with 2 atoms (pairs), ||nu|| = 17/3
+  q=2, D'=[2, 4], d'=4: nu with 2 atoms (pairs), ||nu|| = 20/3
+  q=2, D'=[1, 3, 5], d'=1: nu with 3 atoms (pairs), ||nu|| = 33/4
+  q=2, D'=[1, 3, 5], d'=3: nu with 3 atoms (pairs), ||nu|| = 209/4
+  q=2, D'=[1, 3, 5], d'=5: nu with 3 atoms (pairs), ||nu|| = 45
+  q=2, D'=[2, 3], d'=2: nu with 1 atoms (pairs), ||nu|| = 1
+  q=2, D'=[2, 3], d'=3: nu with 1 atoms (pairs), ||nu|| = 1
+  q=3, D'=[1], d'=1: nu with 1 atoms (pairs), ||nu|| = 1
+  q=3, D'=[2], d'=2: nu with 1 atoms (pairs), ||nu|| = 1
+  q=3, D'=[1, 2, 3], d'=1: nu with 3 atoms (pairs), ||nu|| = 22
+  q=3, D'=[1, 2, 3], d'=2: nu with 3 atoms (pairs), ||nu|| = 75
+  q=3, D'=[1, 2, 3], d'=3: nu with 3 atoms (pairs), ||nu|| = 54
+  q=5, D'=[2, 4], d'=2: nu with 2 atoms (pairs), ||nu|| = 17/3
+  q=5, D'=[2, 4], d'=4: nu with 2 atoms (pairs), ||nu|| = 20/3
+DONE

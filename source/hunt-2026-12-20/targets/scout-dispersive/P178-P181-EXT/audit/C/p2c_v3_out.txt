@@ -1,0 +1,37 @@
+(1) u=(1-eps^2 M^2)^(1/2) e^{iMx_1}, M^2=k=log(1/eps); L=int_{B_3/4}|grad u|^p,
+    R=eps^(2-p) int_{B_4/5} V + E(u;B_1); L/R must grow like k^(p/2-1)
+   N=2 p=2.2: L/R = 1.783e+00 2.245e+00 2.826e+00 3.558e+00   exponent 0.1000 (p/2-1=0.1000)
+   N=2 p=3.0: L/R = 1.125e+01 3.558e+01 1.125e+02 3.558e+02   exponent 0.5000 (p/2-1=0.5000)
+   N=2 p=3.8: L/R = 7.098e+01 5.638e+02 4.479e+03 3.558e+04   exponent 0.9000 (p/2-1=0.9000)
+   N=3 p=2.2: L/R = 1.337e+00 1.684e+00 2.119e+00 2.668e+00   exponent 0.1000 (p/2-1=0.1000)
+   N=3 p=3.0: L/R = 8.438e+00 2.668e+01 8.438e+01 2.668e+02   exponent 0.5000 (p/2-1=0.5000)
+   N=3 p=3.8: L/R = 5.324e+01 4.229e+02 3.359e+03 2.668e+04   exponent 0.9000 (p/2-1=0.9000)
+   N=4 p=2.2: L/R = 1.003e+00 1.263e+00 1.590e+00 2.001e+00   exponent 0.1000 (p/2-1=0.1000)
+   N=4 p=3.0: L/R = 6.328e+00 2.001e+01 6.328e+01 2.001e+02   exponent 0.5000 (p/2-1=0.5000)
+   N=4 p=3.8: L/R = 3.993e+01 3.172e+02 2.519e+03 2.001e+04   exponent 0.9000 (p/2-1=0.9000)
+   p=4.0: sup over k in [1,60] of L/(pot+E) = 3.094 (bounded)
+   p=5.0: sup over k in [1,60] of L/(pot+E) = 0.481 (bounded)
+(2) e(lam*eps)-e(eps) against pi*log(1/lam), and the bounds for v(eps); Lambda=pi, pi/2=1.570796
+   eps=0.100 lam=0.50: diff= 2.170473  pi*log(1/lam)= 2.177586  lower bound 0.72349 -> 0.72586   v=1.56069
+   eps=0.100 lam=0.95: diff= 0.160165  pi*log(1/lam)= 0.161143  lower bound 1.48255 -> 1.49160   v=1.56069
+   eps=0.100 lam=1.05: diff=-0.152235  pi*log(1/lam)=-0.153279  upper bound 1.63745 -> 1.64868   v=1.56069
+   eps=0.100 lam=2.00: diff=-2.138330  pi*log(1/lam)=-2.177586  upper bound 2.85111 -> 2.90345   v=1.56069
+   eps=0.020 lam=0.50: diff= 2.177342  pi*log(1/lam)= 2.177586  lower bound 0.72578 -> 0.72586   v=1.57047
+   eps=0.020 lam=0.95: diff= 0.161111  pi*log(1/lam)= 0.161143  lower bound 1.49131 -> 1.49160   v=1.57047
+   eps=0.020 lam=1.05: diff=-0.153245  pi*log(1/lam)=-0.153279  upper bound 1.64832 -> 1.64868   v=1.57047
+   eps=0.020 lam=2.00: diff=-2.176576  pi*log(1/lam)=-2.177586  upper bound 2.90210 -> 2.90345   v=1.57047
+   eps=0.005 lam=0.50: diff= 2.177571  pi*log(1/lam)= 2.177586  lower bound 0.72586 -> 0.72586   v=1.57078
+   eps=0.005 lam=0.95: diff= 0.161141  pi*log(1/lam)= 0.161143  lower bound 1.49158 -> 1.49160   v=1.57078
+   eps=0.005 lam=1.05: diff=-0.153277  pi*log(1/lam)=-0.153279  upper bound 1.64866 -> 1.64868   v=1.57078
+   eps=0.005 lam=2.00: diff=-2.177526  pi*log(1/lam)=-2.177586  upper bound 2.90337 -> 2.90345   v=1.57078
+(3) v(sigma)=1/2+sin(sigma)/4, sigma=log(tau)=2log(1/eps): e(tau)=int v dsigma is increasing and concave in tau,
+    max(v'-v)=-0.1464<0, mean of v over (0,400)=0.5010, but v oscillates between 0.25 and 0.75: the question for N>=3 is not decided by (9.1), (9.2) and concavity
+(4) (8.3) for solutions with |u|=1 on the boundary that are not minimizers
+   f(r)e^(2i theta), eps=0.1: int|grad|u||^2=2.6356 <= 14.1759;  int|Ju|=6.2832 <= 15.5144
+   f(r)e^(2i theta), eps=0.03: int|grad|u||^2=2.6077 <= 14.9663;  int|Ju|=6.2832 <= 19.1642
+   f(r)e^(3i theta), eps=0.1: int|grad|u||^2=3.3375 <= 24.3110;  int|Ju|=9.4248 <= 25.5570
+   f(r)e^(3i theta), eps=0.03: int|grad|u||^2=3.1902 <= 28.1545;  int|Ju|=9.4248 <= 37.4808
+   real solution in an annulus, -1 inside, +1 outside, eps=0.3:  (np.float64(39.586928582760684), np.float64(43.20354691892844))
+   real solution in an annulus, -1 inside, +1 outside, eps=0.1:  (np.float64(81.58803481653415), np.float64(93.13306295063181))
+(5) |1+log d|^{-1} >= (1+|log d|)^{-1} for all d: True
+all assertions passed

@@ -59,14 +59,20 @@ The quotation is the statement as recorded. Cross-references inside the quotatio
 \paragraph{Short form recorded in the catalog index.} Mixing time of random walks on large compact groups ("continuous Babai--Seress").
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}.
+Literature verdict recorded on 5~December 2026: \textbf{UNCLEAR}; evidence updated on 22~December 2026.
 
-Pointer in the status table: vague (Bourgain arXiv:1501.01597).
+Pointer in the status table: vague (Bourgain arXiv:1501.01597); related: Ellis-Kindler-Lifshitz-Minzer arXiv:2401.15456.
 
 \paragraph{Catalog}
 J. Bourgain, arXiv:1501.01597 (2015), \S{}1: "Basically, one could expect a more general phenomenon (though some additional assumptions are clearly needed). In some sense, it would give a continuous version of the conjecture of Babai and Seress [\texttt{B-S}] predicting poly-logarithmic diameter for the family of non-Abelian finite simple groups (independently of the choice of generators)."
 \paragraph{Evidence}
 the statement is not precise; the author says "additional assumptions are clearly needed". The paper itself treats the specific walk (1.3). The finite-group Babai conjecture remains open; the best general bounds are due to Helfgott--Seress for symmetric groups.
+
+Added on 22~December 2026: two results in this direction. Neither of them treats an arbitrary finite set of generators.
+\begin{itemize}
+\item\sloppy Generating sets of positive measure: D.~Ellis, G.~Kindler, N.~Lifshitz, D.~Minzer, "Product Mixing in Compact Lie Groups", STOC 2024, 1415--1422; full version arXiv:2401.15456v7 (theorem numbers from there). Let \(G\) be a compact connected Lie group and \(n=n(G)\) the minimal dimension of a non-trivial representation of its universal cover (\(n=d\) for \(\mathrm{SU}(d)\), \(d\) large). Theorem 2.2: if \(\mu(A)\ge e^{-cn^{1/2}}\), \(n>n_0\), then the random walk with steps uniform in \(A\) has mixing time at most \(2\) (in total variation). Theorem 2.6: if \(\mu(A)=e^{-\gamma n}\), \(\gamma\le\gamma_0\), then \(A^M=G\) for \(M=\max\{2,\lceil C\log n/\log(1/\gamma)\rceil\}\). The constants do not depend on \(G\) or \(A\).
+\item\sloppy Random generators: M.~Magee, M.~de la Salle, "Strong asymptotic freeness of Haar unitaries in quasi-exponential dimensional representations", Geom. Funct. Anal. 36 (2026), 152--200, arXiv:2409.03626, Corollary 1.2: for independent Haar-distributed generators of \(\mathrm{SU}(n)\) the spectral gap is almost surely bounded below independently of \(n\) on all non-trivial irreducible representations of dimension at most \(\exp(n^A)\), \(A<1/42\).
+\end{itemize}
 \paragraph{Why UNCLEAR}
 there is no precise conjecture to verify.
 

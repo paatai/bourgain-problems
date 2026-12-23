@@ -1,0 +1,63 @@
+# output of a8_repelling.py (AI-generated referee code), parts 1-5, one core, 22 December 2026
+Part 1. (5.5): smallest right/left and smallest right-left; (5.6): smallest right/left; random u of several types
+  m=    2: (5.5) min right/left = 1.000000000, min right-left = -1.28e-15 (1200 vectors; worst type 3, max u 0.986, min u 0.986);  (5.6) min right/left = 1.000000000000
+  m=    3: (5.5) min right/left = 1.000000158, min right-left = +2.62e-17 (1200 vectors; worst type 2, max u 1.74e-07, min u 7.66e-09);  (5.6) min right/left = 1.000000000000
+  m=    4: (5.5) min right/left = 1.000000831, min right-left = +8.77e-21 (1200 vectors; worst type 1, max u 1.92e-06, min u 1.92e-06);  (5.6) min right/left = 1.000000000000
+  m=    5: (5.5) min right/left = 1.000066181, min right-left = +1.14e-24 (1200 vectors; worst type 3, max u 3.99e-05, min u 0);  (5.6) min right/left = 1.000000000227
+  m=    6: (5.5) min right/left = 1.000008560, min right-left = +2.88e-32 (1200 vectors; worst type 1, max u 9.28e-06, min u 9.28e-06);  (5.6) min right/left = 1.000000000000
+  m=    8: (5.5) min right/left = 1.000000854, min right-left = +2.92e-38 (1200 vectors; worst type 1, max u 6.01e-07, min u 6.01e-07);  (5.6) min right/left = 1.000000000000
+  m=   11: (5.5) min right/left = 1.000135978, min right-left = +4.85e-48 (1200 vectors; worst type 1, max u 6.25e-05, min u 6.25e-05);  (5.6) min right/left = 1.000000000080
+  m=   16: (5.5) min right/left = 1.000108605, min right-left = +1.82e-37 (1056 vectors; worst type 1, max u 3.16e-05, min u 3.16e-05);  (5.6) min right/left = 1.000000000035
+  m=   25: (5.5) min right/left = 1.000000003, min right-left = +8.03e-28 (1039 vectors; worst type 1, max u 5.84e-10, min u 5.84e-10);  (5.6) min right/left = 1.000000000000
+  m=   50: (5.5) min right/left = 1.000009760, min right-left = +6.65e-21 (285 vectors; worst type 1, max u 8.1e-07, min u 8.1e-07);  (5.6) min right/left = 1.000000000000
+  m=  100: (5.5) min right/left = 1.329048355, min right-left = +2.67e-17 (227 vectors; worst type 5, max u 0.0234, min u 1.09e-05);  (5.6) min right/left = 1.027562663786
+  m=  300: (5.5) min right/left = 1.130361753, min right-left = +3.72e-16 (120 vectors; worst type 1, max u 0.00116, min u 0.00116);  (5.6) min right/left = 1.011063430365
+  m= 1000: (5.5) min right/left = 1.001187466, min right-left = +1.64e-10 (96 vectors; worst type 1, max u 4.67e-06, min u 4.67e-06);  (5.6) min right/left = 1.000000033772
+
+Part 2. E|1+x<omega,e>|: Beta law against direct quadrature: 2.5962565430859286e-11
+  smallest q(Pi K)/psi(q(K)) over random polygons; delta, m delta; largest q seen (I expect q <= delta)
+  n=    3: min ratio = 1.0000000  (type 4, q(K)=0.001117, q(PiK)=0.00126);  delta=0.56419, m*delta=1.12838, max q=0.56419   [1s]
+  n=    4: min ratio = 1.0000000  (type 6, q(K)=0.001254, q(PiK)=0.001533);  delta=0.40825, m*delta=1.22474, max q=0.40825   [2s]
+  n=    5: min ratio = 1.0000000  (type 5, q(K)=0.001126, q(PiK)=0.001464);  delta=0.32574, m*delta=1.30294, max q=0.32574   [4s]
+  n=    6: min ratio = 1.0000000  (type 6, q(K)=0.001002, q(PiK)=0.001369);  delta=0.27386, m*delta=1.36931, max q=0.27386   [5s]
+  n=    8: min ratio = 1.0000000  (type 2, q(K)=0.002138, q(PiK)=0.003143);  delta=0.21129, m*delta=1.47902, max q=0.21129   [6s]
+  n=   10: min ratio = 1.0000000  (type 3, q(K)=0.001385, q(PiK)=0.00216);  delta=0.17430, m*delta=1.56874, max q=0.17430   [8s]
+  n=   15: min ratio = 1.0000000  (type 4, q(K)=0.001014, q(PiK)=0.001755);  delta=0.12452, m*delta=1.74332, max q=0.12452   [8s]
+  n=   20: min ratio = 1.0000000  (type 5, q(K)=0.00112, q(PiK)=0.002082);  delta=0.09880, m*delta=1.87722, max q=0.09880   [9s]
+  n=   30: min ratio = 1.0000000  (type 5, q(K)=0.002058, q(PiK)=0.004163);  delta=0.07179, m*delta=2.08181, max q=0.07179   [10s]
+  n=   50: min ratio = 1.0000000  (type 2, q(K)=0.001517, q(PiK)=0.003468);  delta=0.04835, m*delta=2.36934, max q=0.04835   [11s]
+  n=  100: min ratio = 1.0000000  (type 5, q(K)=0.001232, q(PiK)=0.003273);  delta=0.02850, m*delta=2.82116, max q=0.02850   [11s]
+  n=  300: min ratio = 1.0000000  (type 2, q(K)=0.001413, q(PiK)=0.004284);  delta=0.01243, m*delta=3.71595, max q=0.01243   [11s]
+  n= 1000: min ratio = 1.0000000  (type 3, q(K)=0.001201, q(PiK)=0.003514);  delta=0.00503, m*delta=5.02245, max q=0.00503   [12s]
+
+Part 3. Direct geometry (revbody.py), n = 3, 4: q(Pi K)/psi(q(K)), and difference to Part 2 for the same body
+  n=3, 4000 normals, 200 bodies: min ratio 0.999995; largest difference of q to Part 2: 3.4e-03; q(Delta K)-q(K) at most 2.6e-15; q(ball)=0.46165, psi(q(ball))=0.40067, q(cylinder)=6.9e-17, q(double cone)=0.56419, delta=0.56419
+  n=3, 32000 normals, 60 bodies: min ratio 0.999995; largest difference of q to Part 2: 4.0e-04; q(Delta K)-q(K) at most 1.2e-15; q(ball)=0.46165, psi(q(ball))=0.40067, q(cylinder)=6.9e-17, q(double cone)=0.56419, delta=0.56419
+  n=4, 4000 normals, 200 bodies: min ratio 0.999997; largest difference of q to Part 2: 2.2e-03; q(Delta K)-q(K) at most 2.8e-15; q(ball)=0.37545, psi(q(ball))=0.30879, q(cylinder)=7.5e-17, q(double cone)=0.40825, delta=0.40825
+  n=4, 32000 normals, 60 bodies: min ratio 0.999997; largest difference of q to Part 2: 3.0e-04; q(Delta K)-q(K) at most 1.2e-15; q(ball)=0.37545, psi(q(ball))=0.30879, q(cylinder)=7.5e-17, q(double cone)=0.40825, delta=0.40825
+
+Part 4. Flat cones on a cylinder: slope p on the whole base, belt b. For p/w <= m delta I expect q(Pi K) = psi(q(K)).
+  n=   3: ratio - 1 for p/w = (.001,.1,.5,.99,1,1.05,1.5)*m*delta:  -3.5e-14 +0.0e+00 +2.2e-16 +2.2e-16 -1.1e-16 +2.9e-02 +2.0e-01
+  n=   4: ratio - 1 for p/w = (.001,.1,.5,.99,1,1.05,1.5)*m*delta:  -9.8e-14 -3.3e-16 +2.2e-16 +0.0e+00 +0.0e+00 +2.6e-02 +1.9e-01
+  n=   5: ratio - 1 for p/w = (.001,.1,.5,.99,1,1.05,1.5)*m*delta:  +1.2e-13 -1.2e-15 -2.2e-16 +0.0e+00 -2.2e-16 +2.4e-02 +1.7e-01
+  n=  10: ratio - 1 for p/w = (.001,.1,.5,.99,1,1.05,1.5)*m*delta:  -2.9e-13 -4.7e-15 +2.2e-16 -4.4e-16 -2.2e-16 +2.0e-02 +1.4e-01
+  n=  30: ratio - 1 for p/w = (.001,.1,.5,.99,1,1.05,1.5)*m*delta:  -7.2e-13 +1.4e-14 +2.2e-16 +4.4e-16 +6.7e-16 +1.4e-02 +8.9e-02
+  n= 100: ratio - 1 for p/w = (.001,.1,.5,.99,1,1.05,1.5)*m*delta:  -1.7e-12 +1.6e-15 -2.6e-15 +2.2e-16 +4.4e-16 +8.2e-03 +4.7e-02
+  n=1000: ratio - 1 for p/w = (.001,.1,.5,.99,1,1.05,1.5)*m*delta:  -1.1e-11 +5.0e-14 +4.2e-15 +8.9e-16 -6.7e-16 +1.5e-03 +6.0e-03
+
+Part 5. Orbits K_{j+1} = Pi K_j that start near the cylinder (q_0 about 1e-4), no merging of rings, slopes on a fixed log grid 1e-6..1e6 (units w = 1).
+  start A = flat cones on the cylinder, start B = small chamfer at the edge; smallest q_{j+1}/psi(q_j); smallest growth factor q_{j+1}/q_j while q_{j+1} < 0.05 delta; q at the end
+  n=  3 A: min q_(j+1)/psi(q_j) = 0.999885 (step 0); min growth = 1.12819, max 1.53115 (m*delta = 1.12838, 22 steps); q after 45 steps = 0.44575, q(ball) = 0.46165   [3s]
+  n=  3 B: min q_(j+1)/psi(q_j) = 1.050021 (step 1); min growth = 1.18472, max 1.44454 (m*delta = 1.12838, 20 steps); q after 45 steps = 0.45517, q(ball) = 0.46165   [7s]
+  n=  4 A: min q_(j+1)/psi(q_j) = 0.999885 (step 0); min growth = 1.22448, max 1.89885 (m*delta = 1.22474, 13 steps); q after 32 steps = 0.37424, q(ball) = 0.37545   [9s]
+  n=  4 B: min q_(j+1)/psi(q_j) = 1.085489 (step 1); min growth = 1.32924, max 1.94907 (m*delta = 1.22474, 11 steps); q after 32 steps = 0.37511, q(ball) = 0.37545   [11s]
+  n=  5 A: min q_(j+1)/psi(q_j) = 0.999885 (step 0); min growth = 1.30260, max 2.17797 (m*delta = 1.30294, 10 steps); q after 26 steps = 0.31390, q(ball) = 0.31424   [15s]
+  n=  5 B: min q_(j+1)/psi(q_j) = 1.105608 (step 1); min growth = 1.44020, max 2.43837 (m*delta = 1.30294, 9 steps); q after 26 steps = 0.31417, q(ball) = 0.31424   [20s]
+  n=  6 A: min q_(j+1)/psi(q_j) = 0.999885 (step 0); min growth = 1.36881, max 2.39637 (m*delta = 1.36931, 9 steps); q after 22 steps = 0.26946, q(ball) = 0.26966   [24s]
+  n=  6 B: min q_(j+1)/psi(q_j) = 1.117749 (step 1); min growth = 1.53005, max 2.90983 (m*delta = 1.36931, 7 steps); q after 22 steps = 0.26963, q(ball) = 0.26966   [28s]
+  n= 10 A: min q_(j+1)/psi(q_j) = 0.999885 (step 0); min growth = 1.56700, max 3.01854 (m*delta = 1.56874, 6 steps); q after 18 steps = 0.17422, q(ball) = 0.17422   [30s]
+  n= 10 B: min q_(j+1)/psi(q_j) = 1.136195 (step 1); min growth = 1.78123, max 4.65684 (m*delta = 1.56874, 5 steps); q after 18 steps = 0.17422, q(ball) = 0.17422   [33s]
+  n= 20 A: min q_(j+1)/psi(q_j) = 0.999886 (step 0); min growth = 1.87067, max 3.73877 (m*delta = 1.87722, 4 steps); q after 16 steps = 0.09880, q(ball) = 0.09880   [36s]
+  n= 20 B: min q_(j+1)/psi(q_j) = 1.138595 (step 1); min growth = 2.13418, max 8.46266 (m*delta = 1.87722, 3 steps); q after 16 steps = 0.09880, q(ball) = 0.09880   [38s]
+  n= 50 A: min q_(j+1)/psi(q_j) = 0.999886 (step 0); min growth = 2.33187, max 3.64237 (m*delta = 2.36934, 3 steps); q after 14 steps = 0.04835, q(ball) = 0.04835   [40s]
+  n= 50 B: min q_(j+1)/psi(q_j) = 1.096691 (step 7); min growth = 2.65288, max 17.89716 (m*delta = 2.36934, 2 steps); q after 14 steps = 0.04835, q(ball) = 0.04835   [42s]

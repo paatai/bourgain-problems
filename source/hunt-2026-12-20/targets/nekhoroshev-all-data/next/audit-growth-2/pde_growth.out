@@ -1,0 +1,8 @@
+modes [-17, -5, 16, 23, 32] : closed under all six-wave resonances; 581 resonant terms
+resonant system: growth factor of the homogeneous norm, sigma = 4, 6, 8, 10: tau=0.125: [ 1.179  2.421  6.68  16.244], tau=0.25: [ 1.354  3.374  9.707 23.722]
+PDE sign +1 rho=0.14 dt=3.0e-04: |u_23|^2, |u_32|^2 over (rho eta)^2 at tau=0.25: 0.0046 0.9954; growth factors tau=0.125: [ 1.179  2.421  6.68  16.261], tau=0.25: [ 1.354  3.374  9.707 23.734]; share of all other modes in the norm [0.0003 0.0012 0.0055 0.0324]; sup|u| <= 0.43; T=651; 3 s
+PDE sign +1 rho=0.12 dt=3.0e-04: |u_23|^2, |u_32|^2 over (rho eta)^2 at tau=0.25: 0.0045 0.9955; growth factors tau=0.125: [ 1.179  2.421  6.68  16.247], tau=0.25: [ 1.354  3.374  9.707 23.725]; share of all other modes in the norm [0.0002 0.0007 0.0029 0.0171]; sup|u| <= 0.37; T=1206; 5 s
+PDE sign +1 rho=0.12 dt=1.5e-04: |u_23|^2, |u_32|^2 over (rho eta)^2 at tau=0.25: 0.0045 0.9955; growth factors tau=0.125: [ 1.179  2.421  6.68  16.246], tau=0.25: [ 1.354  3.374  9.707 23.724]; share of all other modes in the norm [0.0002 0.0006 0.0027 0.0149]; sup|u| <= 0.37; T=1206; 11 s
+PDE sign +1 rho=0.10 dt=3.0e-04: |u_23|^2, |u_32|^2 over (rho eta)^2 at tau=0.25: 0.0045 0.9955; growth factors tau=0.125: [ 1.179  2.421  6.68  16.245], tau=0.25: [ 1.354  3.374  9.707 23.722]; share of all other modes in the norm [0.0001 0.0003 0.0014 0.009 ]; sup|u| <= 0.31; T=2500; 11 s
+PDE sign -1 rho=0.10 dt=3.0e-04: |u_23|^2, |u_32|^2 over (rho eta)^2 at tau=0.25: 0.0045 0.9955; growth factors tau=0.125: [ 1.179  2.421  6.68  16.245], tau=0.25: [ 1.354  3.374  9.707 23.723]; share of all other modes in the norm [0.0001 0.0003 0.0014 0.0092]; sup|u| <= 0.31; T=2500; 11 s
+exit 0

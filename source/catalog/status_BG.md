@@ -31,7 +31,7 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 | P013 | DPP of C(K,X), L¹(X) for X with DPP | SOLVED (negative) | Talagrand, Israel J. Math. 44 (1983) | – |
 | P014 | ℓ∞(X_n) with DPP ⇒ ℓ∞(X_n*) with DPP? | STILL OPEN | Castillo–González, Acta Univ. Carolin. 35 (1994), Question 1(a) | 2 |
 | P015 | uniqueness of unconditional structure in classes 𝔛_n | SOLVED (negative) | BCLT, Mem. AMS 322 (1985) | – |
-| P018 | finite-dim P_λ spaces uniformly close to ℓ∞^d? | STILL OPEN (famous) | Zippin (small λ); arXiv:2611.19902 (2026) | 1 |
+| P018 | finite-dim P_λ spaces uniformly close to ℓ∞^d? | STILL OPEN (famous) | Zippin (small λ); Tomczak-Jaegermann 1989, Section 33 (unconditional bases); arXiv:2611.19902 (2026) | 1 |
 | P021 | complemented subspaces of H∞: ℓ∞ or H∞? | STILL OPEN | Bourgain, Israel J. Math. 45 (1983) (primarity); arXiv:2605.21711 (2026) | 1 |
 | P022 | α(n) → constant in "H∞ is a Grothendieck space", Thm 3 | UNCLEAR | Bourgain, Studia Math. 75 (1983), Zbl 0533.46035 | 2 |
 | P026 | does min-norm lifting from L¹/H¹₀ preserve Rademacher means? | UNCLEAR | Bourgain, Acta Math. 152 (1984) | 2 |
@@ -45,7 +45,7 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 | P038 | BCLT: unique unconditional basis passes from X to c0(X) | SOLVED (negative) | Casazza–Kalton, arXiv:math/9811145 | – |
 | P039 | BCLT spreading-model problem (Memoir Problem 11.6) | SOLVED (negative; unrefereed) | Albiac–Ansorena, arXiv:2603.07324 (2026) | – |
 | P040 | BCLT Memoir §11 open problems | PARTIALLY SOLVED | Casazza–Kalton 1998; Albiac–Ansorena arXiv:2603.07324 | 2 |
-| P041 | is K(E) needed in log N ≥ βK^{-q}n? | STILL OPEN | Bourgain–Milman, CRAS 300 (1985); Schechtman–Tomczak-Jaegermann 2020 | 2 |
+| P041 | is K(E) needed in log N ≥ βK^{-q}n? | STILL OPEN | Pisier 1981 (Conjecture 5; the case q = 2); Bourgain–Milman, CRAS 300 (1985); Pisier 2014 | 2 |
 | P043 | embeddings into low-dimensional normed spaces | SOLVED | Matoušek, Israel J. Math. 93 (1996); Naor, arXiv:1905.01280 | – |
 | P044 | Euclidean distortion: log n vs log n/log log n | SOLVED | Linial–London–Rabinovich, Combinatorica 15 (1995) | – |
 | P047 | cotype / finite cotype of A(D²)* | STILL OPEN | Bourgain, Israel J. Math. 48 (1984) | 1 |
@@ -94,11 +94,24 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: cataloger sources only (classical, settled).
 
 ### P003 RNP determined by subspaces with a Schauder basis? (ZA-002) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Work of this project, 22 December 2026 (AI-generated proof; two hostile audits by AI;
+  for real scalars also reconstructed independently by other AI agents, for spaces that fail the CPCP with a one-line
+  hint; not refereed, not checked by a human): every real or complex Banach space that fails the RNP has a closed
+  subspace with a Schauder basis that fails the RNP, so the answer to the question of Diestel and Uhl (1976), repeated
+  by Bourgain as Problem 1 (1980), is yes for the RNP. The question for the PCP stays open. See the sheet and
+  papers/p003-schauder-bases-radon-nikodym-property.pdf. The literature verdict of this entry is not changed.
+- Update of 22 December 2026: partial progress of this project, verified (passed hostile audit and blind
+  reconstruction, not checked by a human): the answer to Problem 1 is yes for real Banach spaces without finite
+  cotype, that is, a counterexample must have finite cotype. For spaces of finite cotype the question stays open.
+- Update of 22 December 2026: the sentence on the 1997 paper of López and Mena and the credit for the FDD version were
+  wrong on the sheet and are corrected; Girardi–Johnson (1995) with the theorem of Wessel is added. The question stays
+  open.
 - Evidence:
   - G. López Pérez, J. A. Soler Arias, "Weak-star point of continuity property and Schauder bases", Studia Math. 219 (2013) 225–236, arXiv:1309.3862: "It is a well known open problem [1] if PCP (resp. RNP) is determined by subspaces with a Schauder basis."
   - Partial results there: Cor. 2.10 shows w*-PCP is determined by subspaces with a basis inside duals of separable spaces. Cor. 2.11: "Let X be a separable Banach space. Then X* has RNP if, and only if, every subspace of X* with a Schauder basis has w*-PCP."
-  - López-Pérez–Mena-Jurado, Rocky Mountain J. Math. 27 (1997) 1177–1185 (DOI 10.1216/rmjm/1181071867): PCP is determined by subspaces with a shrinking FDD. The abstract says "it is unknown if RNP (PCP) is determined by subspaces with a Schauder basis".
-- What remains: the general question, i.e. whether a space failing RNP contains a subspace with a basis failing RNP. It is open even for PCP. It is known for FDDs (Bourgain–Rosenthal) and in separable dual settings (above).
+  - G. López, J. F. Mena, Rocky Mountain J. Math. 27 (1997) 1177–1185 (DOI 10.1216/rmjm/1181071867), Corollary 5: if X has a shrinking FDD and every subspace of X with a shrinking Schauder basis has the PCP, then X has the PCP. For spaces not containing ℓ¹ the PCP is determined by subspaces with a basis (Ghoussoub–Maurey, J. Funct. Anal. 78 (1988), Theorem IV.6, as quoted there). P. 1178: "it is unknown if RNP (PCP) is determined by subspaces with a Schauder basis".
+  - M. Girardi, W. B. Johnson, Canad. Math. Bull. 38 (1995) 207–214 (arXiv:math/9302204 is a shorter version): a space that fails the complete continuity property (CCP) has a subspace with a basis that fails the RNP (Wessel, as quoted there). Proposition 5: a Banach lattice, or a space containing the ℓ_∞^n uniformly, that fails the PCP has a subspace with a basis that fails the PCP. The general question is called open there (p. 207).
+- What remains: the general question, i.e. whether a space failing RNP contains a subspace with a basis failing RNP. It is open even for PCP. It is known with FDDs in place of bases (RNP: Theorem 2 of the paper of the question; PCP: Bourgain 1979, as quoted by Girardi–Johnson) and in the dual settings above. A counterexample must have the CCP.
 - Searches done:
   - zbMATH: `ab:"Radon-Nikodym" & ab:basis & ab:subspace` (15 hits).
   - arXiv: RNP + (Schauder basis | basic sequence | FDD) (1 relevant hit).
@@ -143,6 +156,10 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: zbMATH and web search for Talagrand's DPP counterexample; Gierz's text.
 
 ### P014 ℓ∞-sums of finite-dimensional spaces: does DPP pass to the duals of the summands? (ZA-010) -- STATUS: STILL OPEN
+- Update of 22 December 2026: answered in the negative by the project (AI-generated proof, hostile audit and blind
+  reconstruction both passed; see the problem sheet). A search in zbMATH, OpenAlex and arXiv on the same day found no
+  answer in the literature. Talagrand, Israel J. Math. 44 (1983) 317-321, does not answer it. The quotation was
+  corrected against the page image: (X_n), not (X_j).
 - Evidence:
   - J. M. F. Castillo, M. González, Acta Univ. Carolin. Math. Phys. 35 (1994) 5–12, Question 1(a): "Let {Xn} be a sequence of finite dimensional spaces. Is it possible to obtain conditions implying that ℓ∞(Xn) has the DPP? This is a difficult question. Bourgain [B1] proved that ℓ∞(ℓ1^n) has the DPP, and asked if ℓ∞(Xn*) has the DPP when ℓ∞(Xn) has it."
   - Their Question 1(b) was answered by González–Gutiérrez (2001, DOI 10.1017/s0305004101005175). Related: Cabello–Pérez-García–Villanueva, J. London Math. Soc. 74 (2006).
@@ -164,10 +181,11 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 ### P018 Finite-dimensional P_λ spaces uniformly close to ℓ∞^d? (ZA-014) -- STATUS: STILL OPEN
 - Evidence:
   - Famous (the "P_λ problem"). Bourgain (Israel J. Math. 68 (1989), see P076) restates it as open.
-  - Known only for small λ: Zippin, Israel J. Math. 39 (1981), with the correction in Israel J. Math. 48 (1984).
+  - For all spaces the answer is known only when λ is close to 1: Zippin, Israel J. Math. 39 (1981), with the correction in Israel J. Math. 48 (1984).
+  - For every λ it is positive for spaces with a good unconditional basis: d(E, ℓ∞^{dim E}) ≤ K_G² unc{e_i}³ λ(E)² (Lindenstrauss–Pełczyński 1968), and d(E, ℓ∞^{dim E}) ≤ c(1 + log λ(E))^{7/2} λ(E) for real symmetric spaces (Schütt 1982). See N. Tomczak-Jaegermann, Banach–Mazur Distances and Finite-Dimensional Operator Ideals, Longman 1989, Theorems 33.5 and 33.7; the general question is Problem 33.1 there, "still open". (Corrected 22 December 2026.)
   - arXiv:2611.19902 (Nov 2026) proves "a quantitative stability estimate of order ε^{1/3} when the absolute projection constant is at most 1+ε. This improves Zippin's estimate of order ε^{1/8} in each fixed dimension".
   - Infinite-dimensional relative: Avilés et al. (Adv. Math., separably injective spaces): "it is not known if all injective spaces are isomorphic to 1-injective spaces".
-- What remains: the whole question for λ bounded away from 1.
+- What remains: spaces without a good unconditional basis, for λ bounded away from 1.
 - Searches done:
   - arXiv: P_λ / projection constant / injective finite-dimensional (2 irrelevant hits).
   - zbMATH (23 hits, none relevant).
@@ -188,23 +206,39 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 1.
 
 ### P022 Can α(n) be replaced by a constant in Theorem 3 of "H∞ is a Grothendieck space"? (ZA-020) -- STATUS: UNCLEAR
+- Update of 22 December 2026: answered in the negative by this project (verified: passed hostile audit and blind
+  reconstruction; no human referee). α(n) ≥ c δ₁ log n for all large n, with an absolute constant c > 0; the examples
+  are the normalized indicator functions of n equal arcs. The argument is short and uses a localized form of the
+  classical L log L theorem of M. Riesz and Zygmund. The order of growth of the best α(n) stays open. See the sheet
+  and papers/p022-h-infinity-grothendieck-alpha.pdf.
 - Evidence:
   - Source: J. Bourgain, "H∞ is a Grothendieck space", Studia Math. 75 (1983), Zbl 0533.46035.
   - Acta Math. 152 (1984), Thm 4.1, gives a related selection theorem of a different shape. It assumes ‖q(f_m)‖ > (1−δ²)‖f_m‖ plus a disjoint-mass condition and produces g_m with Σ|g_m| ≤ 1, ⟨f_m, g_m⟩ = δ₁‖f_m‖. That does not settle whether α(n) can be a constant.
-- What remains: the question as asked. No source addresses it.
+  - No answer was found in print. P. Wojtaszczyk, "Banach Spaces for Analysts" (Cambridge Univ. Press, 1991), could not be checked.
+- What remains: in the literature, the question as asked; no source that addresses it was found. After the result of this project (see the note above): the order of growth of the best α(n).
 - Searches done: OpenAlex citers of the Studia 75 paper (58 works, titles screened, none relevant); zbMATH review; Acta 152 full text.
 - Attackability: 2. Precise, but it needs the original Theorem 3 context.
 
 ### P026 Does the minimum-norm lifting from L¹/H¹₀ preserve Rademacher means? (ZA-028) -- STATUS: UNCLEAR
+- Update of 22 December 2026: answered by this project: yes, up to an absolute constant (verified: passed hostile
+  audit and blind reconstruction; no human referee). More precisely, up to a constant the minimal lifts have the
+  smallest square function among all lifts. The question stands in Remark (2) after Corollary 4.4, at the end of §4
+  (p. 40), not at the end of §3. The analogue with the maximum over signs stays open. See the sheet
+  and papers/p026-minimum-norm-lifting-rademacher.pdf.
 - Evidence:
   - Acta Math. 152 (1984): "Unfortunately this procedure does not provide a pointwise lifting, which we need to prove certain results. We don't know if minimum-norm lifting preserves the Rademacher means."
-  - The goal behind the question (cotype 2 of L¹/H¹₀, liftings with Rademacher control) was reached by other routes: Acta 152, and Pisier, Michigan Math. J. 39 (1992) 475–484 (math/9201228, Zbl 0787.47021).
-  - The minimum-norm question itself was never revisited.
-- What remains: the literal question about the (nonlinear) minimum-norm lifting.
+  - The goal behind the question (cotype 2 of L¹/H¹₀, liftings with Rademacher control) was reached by other routes: Acta 152, and Bourgain–Davis, Trans. Amer. Math. Soc. 294 (1986) 501–515 (shorter proof). Pisier, Michigan Math. J. 39 (1992) 475–484 (math/9201228, Zbl 0787.47021), gives a simple proof of Bourgain's theorem on operators on the disc algebra, which implies cotype 2; the theorem on liftings is not stated there, but it can also be derived from the interpolation inequality (4) of that paper.
+  - No later work on the minimum-norm question itself was found.
+- What remains: in the literature, the literal question about the (nonlinear) minimum-norm lifting; answered by this project, see the note above.
 - Searches done: Acta 152 full text; Pisier math/9201228 full text; zbMATH/OpenAlex search for "minimum norm lifting" (nothing).
 - Attackability: 2. Precise, but possibly "no" by an explicit example in L¹/H¹₀. Low motivation since the goal is reached otherwise.
 
 ### P027 Do operators from the disc algebra into B(ℓ²) extend to C(𝕋)? (ZA-029) -- STATUS: UNCLEAR
+- Update of 22 December 2026: answered in the negative by this project (AI-generated proof; two hostile audits and a
+  blind reconstruction by AI, not checked by a human): there is a bounded operator from the disc algebra into B(l^2)
+  without a bounded extension to C(T), with a bound of order (log d)^(1/2) (log log d)^(-3/2) for the d x d matrices.
+  To describe all target spaces for which every operator extends stays open. See the sheet and
+  papers/p027-disc-algebra-operators-into-b-l2.pdf.
 - Evidence:
   - Question verified in Acta Math. 152 (1984), §2, Remarks (4). No later paper answers it.
   - Known: every rank-n operator on A extends with norm C log n. Pisier, Michigan Math. J. 39 (1992): "every rank n operator on A extends to the whole of C(T) with norm at most C Log n".
@@ -249,11 +283,15 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: cataloger sources.
 
 ### P035 DPP of biduals / weak completeness of duals of ball/polydisc algebras and smooth-function spaces (ZA-030) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: Problem 18 of González and Kania is about the bidual E_n^{**} (the stars were lost on
+  the sheet) and about the Grothendieck property, which is independent of the Dunford–Pettis property. Its negative
+  answer (15 to 21 December 2026, unrefereed) is added. The Dunford–Pettis property of the biduals stays open.
 - Evidence:
   - Weak completeness of duals is settled. González–Kania, arXiv:2102.03838 (Japan. J. Math. 2021): "In [18], Bourgain proved that for every n ∈ N the dual space of E_n is weakly sequentially complete." Here E_n = C¹([0,1]^n). Saccone (Studia Math. 114 (1995)) treats the ball/polydisc algebras.
-  - DPP of the biduals is not settled. González–Kania pose "Problem 18. Let n ⩾ 2. Is E_n^{**} a Grothendieck space?"
+  - DPP of the biduals: no proof and no counterexample was found. S. F. Saccone, MSRI Publ. 33 (1998), p. 146: "It is not currently known whether H^∞(B_n) has the Dunford–Pettis property or the Pełczyński property when n > 1."
+  - The Grothendieck property is another question, independent of the DPP. González–Kania pose "Problem 18. Let n ⩾ 2. Is E_n^{**} a Grothendieck space?" The answer is no, in unrefereed sources: E_n^{**} is mapped onto W^{1,∞}([0,1]^n), and Lipschitz spaces over sets that contain a square are mapped onto c_0 (S. Hamad, hexagon:2612.02454, 15 December 2026, AI-generated); a refutation for n = 2 checked by Lean is recorded at https://lefttosolve.com/p/mo-319944 (21 December 2026, review by people pending).
   - Kazaniecki–Tselishchev–Wojciechowski, "Schur property for jump parts of gradient measures", arXiv:2307.08396v2 (2024), work on DPP of W^{1,1}: DPP of SBV ⇔ DPP of W^{1,1}, "establishing Dunford–Pettis property (or its absence), which is our ultimate goal".
-- What remains: DPP of the biduals; DPP of W^{1,1}(ℝ^n), n ≥ 2; the Grothendieck property of E_n**.
+- What remains: DPP of the biduals; DPP of W^{1,1}(ℝ^n), n ≥ 2.
 - Searches done: arXiv `Dunford-Pettis AND (Sobolev OR C^1 OR ball algebra)`; OpenAlex citers of Bourgain's Studia 77 paper; zbMATH.
 - Most recent source confirming openness: KTW arXiv:2307.08396v2 (2024), quote above.
 - Attackability: 2.
@@ -293,11 +331,11 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 ### P041 Is the K-convexity constant needed in log N ≥ βK^{-q}n? (ZA-035) -- STATUS: STILL OPEN
 - Evidence:
   - Source: Bourgain–Milman, CRAS 300 (1985), Remarque 2.
-  - WORKER REMARK: dropping K(E) is the exponential-lower-bound form of Pisier's dichotomy problem for finite-cotype spaces. Maurey's argument gives it under K-convexity.
-  - No paper removes K(E). Schechtman–Tomczak-Jaegermann (2020, see P037) treat the general dichotomy as open.
-- What remains: whether log N ≥ β(C, q, C_q(E)) n holds without K(E). Since K(E) ≲ log n, the possible loss is (log n)^q.
+  - The bound without K(E) is Conjecture 5 of G. Pisier, "Remarques sur un résultat non publié de B. Maurey", Séminaire d'analyse fonctionnelle (École Polytechnique) 1980–81, exposé V, p. V.5. For q = 2 it is true (same page), so K(E) is not needed there; this was known before the question was asked. Maurey's argument gives it under K-convexity. (Added 22 December 2026.)
+  - No paper removes K(E) for q > 2. Schechtman–Tomczak-Jaegermann (2020, see P037) treat the general dichotomy as open.
+- What remains: whether log N ≥ β(C, q, C_q(E)) n holds without K(E) when q > 2. Since K(E) ≲ log n, the possible loss is (log n)^q.
 - Searches done: same as P037; zbMATH `ab:cotype & ab:"\ell_\infty^N"`.
-- Most recent source confirming openness: Schechtman–Tomczak-Jaegermann (2020), for the dichotomy framework.
+- Most recent source confirming openness: G. Pisier, Israel J. Math. 203 (2014) 223–273, arXiv:1212.2053, Section 6; for the dichotomy framework also Schechtman–Tomczak-Jaegermann (2020).
 - Attackability: 2.
 
 ### P043 Bourgain's 1985 question on embeddings into low-dimensional normed spaces (LD-028) -- STATUS: SOLVED
@@ -311,8 +349,19 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: cataloger source.
 
 ### P047 Cotype, or even finite cotype, of A(D²)* (ZA-039) -- STATUS: STILL OPEN
+- Update of 22 December 2026: Partial progress of this project (AI-generated proof, audited by AI, not independently
+  reconstructed, not refereed, not checked by a human), 22 December 2026: the cotype 2 inequality in A(D²)* holds with
+  an absolute constant for elementary tensors a_j⊗b_j, and with the constant C(1+log k) for functionals of tensor rank
+  at most k; cotype 2 and finite cotype stay open (see the sheet and papers/p047-cotype-dual-bidisc-algebra.pdf). A
+  later source for the question: Pisier, Adv. Math. 93 (1992), Problem 8.5 (which Banach spaces X make A(X)* a space
+  of cotype 2; X = A(D) is the bidisc algebra), so the statement that no later paper addresses the question was not
+  correct. Known special cases: Kislyakov, Trudy Mat. Inst. Steklov. 155 (1981), Theorem 4; Bourgain, Trans. AMS 286
+  (1984), Corollaries 5.2 and 6.2.
+- Update of 22 December 2026: Bourgain asked the same two questions in Trans. Amer. Math. Soc. 286 (1984), Section 6,
+  Problem 1; the partial result given there is added. The question stays open.
 - Evidence:
   - J. Bourgain, Israel J. Math. 48 (1984) shows A(D²)* is not finitely representable in A(D)*. The cotype question is left open.
+  - J. Bourgain, Trans. Amer. Math. Soc. 286 (1984) 313–337, Section 6, Problem 1 (p. 333), asks the same two questions. Partial result there (Corollary 5.2, p. 330, and the text after Problem 1): the cotype 2 inequality holds for the elements Σ x_α ⊗ y_α with x_α in A(D)* and y_α in a fixed reflexive subspace of A(D)*, with a constant that depends on this subspace.
   - No later paper addresses the cotype of duals of polydisc algebras.
 - What remains: the question.
 - Searches done: zbMATH `bidisc|polydisc & cotype` (84 hits screened, nothing relevant); arXiv polydisc algebra dual cotype (27 irrelevant hits).
@@ -352,6 +401,14 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 3. The random-tree / Kolountzakis-type methods are fresh, and a new special case (e.g. a two-fold super-lacunary sum) is plausible. The field is moving very fast, though.
 
 ### P060 Bourgain–Tzafriri question: infinite-dimensional restricted invertibility (LD-027) -- STATUS: UNCLEAR
+- Update of 22 December 2026: now listed as SOLVED (Casazza–Pfander formulation) (see the Solution column of
+  README.md). positive answer to Problem 10.3 of P. G. Casazza and G. E. Pfander, 'Infinite dimensional restricted
+  invertibility', arXiv:0905.0656, by a short deduction of ours from refereed theorems (our check): taking one index
+  from each block of about C‖L‖² consecutive integers gives, for every bounded L on ℓ₂ with ‖Le_i‖ = 1 for all i, a
+  set J of uniform density at least A/‖L‖² with ‖Lx‖² ≥ B‖x‖² for all x supported on J, where A, B > 0 are universal
+  (M. Bownik and I. Londner, Israel J. Math. 233 (2019), 113–131, Theorem 3.6 and Lemma 3.7); one can take A = cε² and
+  B = 1 − ε for every 0 < ε < 1 (M. Bownik, Proc. London Math. Soc. 133 (2026), e70235, Corollary 4.8). The wording of
+  the question in the 1987 paper was not accessible; the match is with Problem 10.3.
 - Evidence:
   - P. G. Casazza, G. E. Pfander, arXiv:0905.0656 (J. Funct. Anal. 2012). Abstract: "At the time of their work, the authors raised the question of a possible infinite dimensional version of the theorem." They give a density-based definition and "prove the strongest possible form of the infinite dimensional restricted invertibility theorem for $\ell_1$-localized operators and for Gabor frames with generating function in the Feichtinger Algebra."
   - The Kadison–Singer solution (MSS 2015) gives the Feichtinger conjecture: every bounded frame is a finite union of Riesz sequences.
@@ -387,6 +444,10 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 3. Precise and checkable, especially n = 3 via spherical harmonics. Improving 1/6 in ℝ³ in 30 h is plausible but not easy.
 
 ### P069 Isometric characterization of the zonotope/projection map (ZB-002) -- STATUS: STILL OPEN
+- Update of 22 December 2026: partial progress of this project (both gates passed, not checked by a human): the two
+  questions have different answers in every dimension n >= 3, so Weil's equivalence for polytopes does not extend to
+  general convex bodies; for bodies of revolution the first question is answered (only the ellipsoid and the
+  cylinder). The general classification stays open. See the problem sheet.
 - Evidence:
   - The question asks for which X the space with ball Z(B_X) is isometric to X, i.e. fixed points of the projection-body map modulo GL(n).
   - Polytopes: Weil (1971). Local uniqueness near the ball for Π²K = cK: Ivaki, Mathematika 64 (2018). Related: Ortega-Moreno–Schuster, arXiv:2104.11552; arXiv:2605.25666 (2026, L_p versions).
@@ -426,7 +487,7 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 
 ### P076 Finite-dimensional P_λ problem (ZB-017) -- STATUS: STILL OPEN
 - Evidence: the same problem as P018. Restated by Bourgain, Israel J. Math. 68 (1989). Most recent partial result: arXiv:2611.19902 (2026), near-1 regime only.
-- What remains: everything beyond λ near 1.
+- What remains: spaces without a good unconditional basis, for λ bounded away from 1 (see P018).
 - Searches done: as P018.
 - Most recent source confirming openness: arXiv:2611.19902 (2026).
 - Attackability: 1.
@@ -520,6 +581,13 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: zbMATH `au:Papadimitrakis & ti:Busemann`; arXiv `Busemann-Petty AND (local OR perturbation)` (0 hits).
 
 ### P110 Equal-length segments: the logarithmic factor (ZB-013) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed):
+  for every n ≥ 3 the ball in R^n is within Hausdorff distance ε of a sum of at most c(n)ε^{−2(n−1)/(n+2)} segments of
+  equal length, so the logarithm is not needed. For n ≥ 5: J. Matoušek, Acta Math. 177 (1996), 55–73. For n = 3 and 4:
+  L. Eriksson, AIRR working paper ARR-2026-6KNZRVKT3Z8TM96W, version 1, 17 December 2026 (unrefereed, not evaluated by
+  this project), and, independently, a proof found by this project on 22 December 2026 without knowledge of that
+  paper, which passed our audit and blind reconstruction (paper). For general zonoids in R^3 equal lengths cannot give
+  Siegel's rate N^{−5/4} (same paper, our check).
 - Evidence:
   - Bourgain–Lindenstrauss (DCG 9 (1993)) have equal-length summands for the ball, with log factors.
   - Matoušek removed the log with equal lengths in ambient dimension ≥ 5 (d ≥ 4). Siegel, arXiv:2307.15285: "Moreover, it was shown that the upper bound when d ≥ 4 can be achieved using summands of equal length for all zonoids Z."
@@ -564,6 +632,12 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Searches done: arXiv API check.
 
 ### P217 Long–Lubotzky–Reid conjecture via moduli p^n (ZD-003) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (AI-generated proof; hostile audits by AI, the blind
+  reconstruction is complete for subgroups of SL(2,C) and conditional in general, not checked by a human): every
+  finitely generated subgroup of GL(n,C) with semisimple Zariski closure has property tau with respect to a nested
+  family of normal subgroups of finite index with trivial intersection. For connected and simply connected closures
+  the main step is due to Avni and Gelander (arXiv:2510.03492). The moduli p^n suggested by Bourgain and Gamburd are
+  not used, and that route stays open. See the sheet.
 - Evidence:
   - The conjecture: Long–Lubotzky–Reid, J. Topol. 1 (2008), §4. They proved a cofinal (not nested) τ-family for Kleinian groups: "Although Theorem 1.2 provides a co-final family, it does not provide a family which is co-final and nested."
   - Bourgain–Gamburd (CRAS 2008; JEMS 11 (2009)) suggested the p^n route.
@@ -615,11 +689,17 @@ Counts: SOLVED 29 · PARTIALLY SOLVED 6 · STILL OPEN 21 · UNCLEAR 7 · EXCLUDE
 - Attackability: 4. A negative answer is claimed and needs auditing; the variant is precise.
 
 ### P371 "Strong Elton" partition problem (AX3-009, E2-StrongElton) -- STATUS: STILL OPEN
+- Update of 22 December 2026: answered in the negative by this project for every γ < 1, for real and for complex
+  scalars (verified: passed hostile audit and blind reconstruction; the statement is also checked in Lean 4; no human
+  referee). The construction is due to L. Eriksson, who introduced it for Problem 10.4. For real scalars his published
+  systems already give the negative answer by a short argument, so this answer should be credited to him. For γ = 1
+  the answer is trivially yes. See the sheet and papers/p371-bourgain-lewko-unit-vectors-partition.pdf.
 - Copied from the deep status `targets/sidon-union/STATUS.md` (row E2-StrongElton and §3).
 - Evidence:
   - Bourgain–Lewko (2017), Problem 10.5. No literature beyond BL.
   - [WORKER-CLAIM, elementary] A positive answer to 10.5 implies a positive answer to 10.4, so any counterexample to 10.4 refutes 10.5. The deep status calls 10.5 "the 'easier to refute' of the two".
-- What remains: the problem.
+  - G. Pisier, J. Fourier Anal. Appl. 25 (2019) 995–1007 (arXiv:1704.02969), problem after Remark 6, proposes a type of construction against 10.4. L. Eriksson, AIRR working paper ARR-2026-2BW50K12FP9PRBJT (15 December 2026, AI-assisted, unrefereed), gives such a construction and mentions a manuscript on 10.5; no public version of that manuscript was found.
+- What remains: in the literature, a public proof of the answer; see the note above for the result of this project. Open: constants that depend on the space, for general spaces of finite cotype.
 - Searches done: see the deep status.
 - Most recent source confirming openness: Bourgain–Lewko (2017). No later mention found (deep status).
 - Attackability: 3. The deep status estimates a counterexample via Pisier's route at ≤ 10% within 40 h (for 10.4).

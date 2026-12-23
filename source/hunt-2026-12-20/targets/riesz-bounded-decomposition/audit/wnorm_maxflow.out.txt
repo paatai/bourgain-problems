@@ -1,0 +1,19 @@
+half  N=   64 norm=1.58446 increment= Per1(A)*h=2.000 |A|=0.5000 time=0.0s
+half  N=  128 norm=1.80508 increment=0.22062 Per1(A)*h=2.000 |A|=0.5000 time=0.0s
+half  N=  256 norm=2.02570 increment=0.22062 Per1(A)*h=2.000 |A|=0.5000 time=0.3s
+half  N=  512 norm=2.24636 increment=0.22065 Per1(A)*h=2.000 |A|=0.5000 time=3.0s
+half  N= 1024 norm=2.46698 increment=0.22062 Per1(A)*h=2.000 |A|=0.5000 time=29.4s
+disc  N=   64 norm=1.27056 increment= Per1(A)*h=2.375 |A|=0.2832 time=0.0s
+disc  N=  128 norm=1.44381 increment=0.17325 Per1(A)*h=2.375 |A|=0.2825 time=0.1s
+disc  N=  256 norm=1.60309 increment=0.15928 Per1(A)*h=2.406 |A|=0.2830 time=2.4s
+disc  N=  512 norm=1.77556 increment=0.17247 Per1(A)*h=2.406 |A|=0.2827 time=18.4s
+disc  N= 1024 norm=1.95362 increment=0.17805 Per1(A)*h=2.398 |A|=0.2828 time=190.0s
+koch  N=   64 norm=0.96798 increment= Per1(A)*h=3.812 |A|=0.3652 time=0.2s
+koch  N=  128 norm=1.03693 increment=0.06895 Per1(A)*h=4.500 |A|=0.3622 time=1.1s
+koch  N=  256 norm=1.10572 increment=0.06879 Per1(A)*h=5.109 |A|=0.3661 time=12.5s
+koch  N=  512 norm=1.15670 increment=0.05098 Per1(A)*h=5.609 |A|=0.3682 time=75.3s
+koch  N= 1024 norm=1.21419 increment=0.05748 Per1(A)*h=6.480 |A|=0.3666 time=405.9s
+whitney all     N=512 J=1 norm=0.84617 Per1(A)*h=0.094 time=10.7s
+whitney all     N=512 J=2 norm=0.84573 Per1(A)*h=0.094 time=13.7s
+whitney all     N=512 J=3 norm=0.84562 Per1(A)*h=0.094 time=13.5s
+whitney all     N=512 J=4 norm=0.84558 Per1(A)*h=0.094 time=16.4s

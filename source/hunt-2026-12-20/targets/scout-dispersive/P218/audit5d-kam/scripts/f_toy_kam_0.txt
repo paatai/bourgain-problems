@@ -1,0 +1,30 @@
+case 0: V=[ 0.9  -0.35  0.21  0.23 -0.95  0.52], eps=0.05, S=[0, 1, 4, 5], xi-V=[ 0.00200261 -0.00643654 -0.00381196  0.00170894], H_X+M=
+[[0.21443393 0.04976493]
+ [0.04976493 0.23210301]]
+rho=[0.00044109 0.00061074 0.0003393  0.00054288]
+b=4 nn=2 N=6, terms 2462, r=0.0025, |P_1| = 3.0322e-03 = r^0.968
+step 0: e=|P|=3.032e-03, |F|=3.589e-03=e^0.97, k-range |k|<=4 (130 vectors k), min divisors: k.om 0.217, vec 0.0451, zz 0.0737, zbz 0.375; residual of {N,F}+R-[R]: 0.0e+00; k=0 terms not of normal form: 0.0e+00, Im 0.0e+00; |om^| 6.02e-04;
+        |P_+|_(eta r) = 2.116e-05 = e^1.856 (needed: e^1.25), its part of degree <= 2: 1.544e-05; terms 22521
+step 1: e=|P|=2.116e-05, |F|=2.217e-05=e^1.00, k-range |k|<=12 (1016 vectors k), min divisors: k.om 0.063, vec 0.0325, zz 0.00107, zbz 0.0814; residual of {N,F}+R-[R]: 1.2e-25; k=0 terms not of normal form: 0.0e+00, Im 0.0e+00; |om^| 1.36e-08;
+        |P_+|_(eta r) = 2.278e-07 = e^1.421 (needed: e^1.25), its part of degree <= 2: 2.367e-09; terms 11652
+step 2: e=|P|=2.278e-07, |F|=4.598e-09=e^1.26, k-range |k|<=10 (784 vectors k), min divisors: k.om 0.063, vec 0.0465, zz 0.00058, zbz 0.051; residual of {N,F}+R-[R]: 1.7e-28; k=0 terms not of normal form: 0.0e+00, Im 0.0e+00; |om^| 1.58e-11;
+        |P_+|_(eta r) = 2.292e-09 = e^1.301 (needed: e^1.25), its part of degree <= 2: 2.775e-14; terms 3668
+step 3: e=|P|=2.292e-09, |F|=1.739e-13=e^1.48, k-range |k|<=6 (130 vectors k), min divisors: k.om 0.217, vec 0.046, zz 0.00249, zbz 0.252; residual of {N,F}+R-[R]: 8.6e-33; k=0 terms not of normal form: 0.0e+00, Im 0.0e+00; |om^| 1.84e-18;
+        |P_+|_(eta r) = 1.296e-09 = e^1.029 (needed: e^1.25), its part of degree <= 2: 0.000e+00; terms 1253
+step 4: e=|P|=1.296e-09, |F|=0.000e+00=e^inf, k-range |k|<=0 (0 vectors k), min divisors: k.om 9, vec 9, zz 9, zbz 9; residual of {N,F}+R-[R]: 0.0e+00; k=0 terms not of normal form: 0.0e+00, Im 0.0e+00; |om^| 0.00e+00;
+        |P_+|_(eta r) = 1.296e-09 = e^1.000 (needed: e^1.25), its part of degree <= 2: 0.000e+00; terms 1114
+step 5: e=|P|=1.296e-09, |F|=0.000e+00=e^inf, k-range |k|<=0 (0 vectors k), min divisors: k.om 9, vec 9, zz 9, zbz 9; residual of {N,F}+R-[R]: 0.0e+00; k=0 terms not of normal form: 0.0e+00, Im 0.0e+00; |om^| 0.00e+00;
+        |P_+|_(eta r) = 1.296e-09 = e^1.000 (needed: e^1.25), its part of degree <= 2: 0.000e+00; terms 1114
+step 6: e=|P|=1.296e-09, |F|=0.000e+00=e^inf, k-range |k|<=0 (0 vectors k), min divisors: k.om 9, vec 9, zz 9, zbz 9; residual of {N,F}+R-[R]: 0.0e+00; k=0 terms not of normal form: 0.0e+00, Im 0.0e+00; |om^| 0.00e+00;
+        |P_+|_(eta r) = 1.296e-09 = e^1.000 (needed: e^1.25), its part of degree <= 2: 0.000e+00; terms 1114
+step 7: e=|P|=1.296e-09, |F|=0.000e+00=e^inf, k-range |k|<=0 (0 vectors k), min divisors: k.om 9, vec 9, zz 9, zbz 9; residual of {N,F}+R-[R]: 0.0e+00; k=0 terms not of normal form: 0.0e+00, Im 0.0e+00; |om^| 0.00e+00;
+        |P_+|_(eta r) = 1.296e-09 = e^1.000 (needed: e^1.25), its part of degree <= 2: 0.000e+00; terms 1114
+OMEGA 0.90244613570232191 -0.35583449023319175 -0.95347213404360076 0.52225208567447268
+ 
+reality defect: 1.6948928732713094e-21  |u_j|/rho_j^(1/2) on S: [0.99233476 1.00150904 1.00278046 0.99789515]  |u_x| on X: [0.00218779 0.00070615]
+om - xi = [0.00044352 0.00060205 0.00033982 0.00054314]
+t=    1.0: |U(th+t om)-u(t)| = 1.48e-16  relative to rho^(1/2): 6.00e-15   (linear flow only: 1.51e-05)
+t=   30.0: |U(th+t om)-u(t)| = 5.69e-15  relative to rho^(1/2): 2.30e-13   (linear flow only: 4.46e-04)
+t=  400.0: |U(th+t om)-u(t)| = 7.68e-14  relative to rho^(1/2): 3.11e-12   (linear flow only: 6.02e-03)
+t= 3000.0: |U(th+t om)-u(t)| = 5.58e-13  relative to rho^(1/2): 2.26e-11   (linear flow only: 3.78e-02)
+ALL OK

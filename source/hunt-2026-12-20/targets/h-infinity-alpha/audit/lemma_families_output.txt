@@ -1,0 +1,115 @@
+check of arc_G (expect 1 1 0 0 0 0): [1. 1. 0. 0. 0. 0.]
+check of quadrature, relative error: 2.220446049250313e-16
+check of quadrature, relative error: 6.392220086581801e-12
+      n family                 trials    max R     min Q bound on Q  worst example
+      2 fam_cauchy                450  -0.1928    1.6681    -0.3215  1/(1-rho z), 1-rho=4.26e-01
+      2 fam_herglotz              450  -0.2020    1.5919    -0.3215  Poisson kernel + i*0, 1-rho=6.80e-01
+      2 fam_sector                450  -0.2016    1.5946    -0.3215  sector beta=0.745 gamma=0.043 1-rho=3.99e-01
+      2 fam_strip                 450  -0.2176    1.4773    -0.3215  strip s=1 1-rho=1.95e-03
+      2 fam_outer_step            450  -0.2065    1.5572    -0.3215  1-outer(step) eps=9.36e-01 half*n/pi=0.95
+      2 fam_blaschke              450  -0.2042    1.5743    -0.3215  1-Blaschke deg 1
+      2 fam_singular_inner        450  -0.1952    1.6469    -0.3215  1-singular inner s=1.06e+00
+      2 fam_exp_poly              450  -0.2119    1.5177    -0.3215  exp(random poly deg 3), |Im|<=pi/2
+      2 fam_riesz                 450  -0.2080    1.5456    -0.3215  Re h=|random poly deg 2|^2
+      2 fam_mix                   450  -0.1957    1.6429    -0.3215  mixture of 8 Cauchy kernels
+      2 fam_lemma_extremal        450  -0.1934    1.6623    -0.3215  (1-rz)^(-0.97), n(1-r)=0.76
+      3 fam_cauchy                450  -0.0692    2.0593    -0.1424  1/(1-rho z), 1-rho=3.48e-01
+      3 fam_herglotz              450  -0.0746    1.9092    -0.1424  Poisson kernel + i*0.052, 1-rho=4.44e-01
+      3 fam_sector                450  -0.0741    1.9223    -0.1424  sector beta=0.955 gamma=-0.030 1-rho=5.08e-01
+      3 fam_strip                 450  -0.0678    2.1005    -0.1424  strip s=-1 1-rho=2.84e-01
+      3 fam_outer_step            450  -0.0787    1.8089    -0.1424  1-outer(step) eps=8.36e-01 half*n/pi=0.89
+      3 fam_blaschke              450  -0.0709    2.0093    -0.1424  1-Blaschke deg 4
+      3 fam_singular_inner        450  -0.0719    1.9818    -0.1424  1-singular inner s=5.31e-01
+      3 fam_exp_poly              450  -0.0773    1.8417    -0.1424  exp(random poly deg 1), |Im|<=pi/2
+      3 fam_riesz                 450  -0.0780    1.8254    -0.1424  Re h=|random poly deg 4|^2
+      3 fam_mix                   450  -0.0703    2.0250    -0.1424  mixture of 6 Cauchy kernels
+      3 fam_lemma_extremal        450  -0.0689    2.0688    -0.1424  (1-rz)^(-0.93), n(1-r)=0.88
+      5 fam_cauchy                450   0.0323    2.5793     0.0832  1/(1-rho z), 1-rho=1.62e-01
+      5 fam_herglotz              450   0.0355    2.3413     0.0832  Poisson kernel + i*-0, 1-rho=2.41e-01
+      5 fam_sector                450   0.0339    2.4557     0.0832  sector beta=0.828 gamma=-0.071 1-rho=1.12e-01
+      5 fam_strip                 450   0.0241    3.4498     0.0832  strip s=1 1-rho=2.27e-01
+      5 fam_outer_step            450   0.0360    2.3114     0.0832  1-outer(step) eps=9.43e-01 half*n/pi=0.77
+      5 fam_blaschke              450   0.0263    3.1650     0.0832  1-Blaschke deg 1
+      5 fam_singular_inner        450   0.0348    2.3929     0.0832  1-singular inner s=3.32e-01
+      5 fam_exp_poly              450   0.0350    2.3747     0.0832  exp(random poly deg 6), |Im|<=pi/2
+      5 fam_riesz                 450   0.0372    2.2353     0.0832  Re h=|random poly deg 10|^2
+      5 fam_mix                   450   0.0322    2.5819     0.0832  mixture of 2 Cauchy kernels
+      5 fam_lemma_extremal        450   0.0324    2.5693     0.0832  (1-rz)^(-0.99), n(1-r)=0.87
+      8 fam_cauchy                450   0.0961    3.0255     0.2908  1/(1-rho z), 1-rho=1.11e-01
+      8 fam_herglotz              450   0.1050    2.7707     0.2908  Poisson kernel + i*-0.32, 1-rho=1.53e-01
+      8 fam_sector                450   0.1010    2.8803     0.2908  sector beta=0.971 gamma=0.003 1-rho=7.02e-02
+      8 fam_strip                 450   0.0533    5.4609     0.2908  strip s=-1 1-rho=3.01e-01
+      8 fam_outer_step            450   0.1103    2.6355     0.2908  1-outer(step) eps=9.11e-01 half*n/pi=0.87
+      8 fam_blaschke              450   0.0897    3.2406     0.2908  1-Blaschke deg 2
+      8 fam_singular_inner        450   0.1037    2.8042     0.2908  1-singular inner s=1.24e-01
+      8 fam_exp_poly              450   0.0944    3.0789     0.2908  exp(random poly deg 8), |Im|<=pi/2
+      8 fam_riesz                 450   0.1069    2.7206     0.2908  Re h=|random poly deg 12|^2
+      8 fam_mix                   450   0.0928    3.1340     0.2908  mixture of 4 Cauchy kernels
+      8 fam_lemma_extremal        450   0.0957    3.0373     0.2908  (1-rz)^(-0.99), n(1-r)=0.80
+     16 fam_cauchy                450   0.1624    3.6762     0.5970  1/(1-rho z), 1-rho=4.17e-02
+     16 fam_herglotz              450   0.1758    3.3955     0.5970  Poisson kernel + i*0.05, 1-rho=3.50e-02
+     16 fam_sector                450   0.1700    3.5117     0.5970  sector beta=0.975 gamma=0.009 1-rho=2.53e-02
+     16 fam_strip                 450   0.0546   10.9407     0.5970  strip s=1 1-rho=3.15e-01
+     16 fam_outer_step            450   0.1952    3.0577     0.5970  1-outer(step) eps=9.25e-01 half*n/pi=0.81
+     16 fam_blaschke              450   0.1776    3.3621     0.5970  1-Blaschke deg 1
+     16 fam_singular_inner        450   0.1751    3.4099     0.5970  1-singular inner s=3.42e-02
+     16 fam_exp_poly              450   0.0865    6.9004     0.5970  exp(random poly deg 68), |Im|<=pi/2
+     16 fam_riesz                 450   0.1876    3.1824     0.5970  Re h=|random poly deg 25|^2
+     16 fam_mix                   450   0.1582    3.7730     0.5970  mixture of 7 Cauchy kernels
+     16 fam_lemma_extremal        450   0.1536    3.8869     0.5970  (1-rz)^(-0.99), n(1-r)=1.56
+     64 fam_cauchy                450   0.2507    4.8237     1.2093  1/(1-rho z), 1-rho=9.11e-03
+     64 fam_herglotz              450   0.2764    4.3748     1.2093  Poisson kernel + i*-0.063, 1-rho=1.03e-02
+     64 fam_sector                450   0.2153    5.6175     1.2093  sector beta=0.791 gamma=-0.313 1-rho=3.13e-03
+     64 fam_strip                 450   0.0277   43.7049     1.2093  strip s=1 1-rho=2.55e-01
+     64 fam_outer_step            450   0.3147    3.8430     1.2093  1-outer(step) eps=8.77e-01 half*n/pi=0.84
+     64 fam_blaschke              450   0.2621    4.6146     1.2093  1-Blaschke deg 1
+     64 fam_singular_inner        450   0.2756    4.3873     1.2093  1-singular inner s=1.16e-02
+     64 fam_exp_poly              450   0.0475   25.4749     1.2093  exp(random poly deg 97), |Im|<=pi/2
+     64 fam_riesz                 450   0.2802    4.3165     1.2093  Re h=|random poly deg 99|^2
+     64 fam_mix                   450   0.2481    4.8748     1.2093  mixture of 2 Cauchy kernels
+     64 fam_lemma_extremal        450   0.2404    5.0302     1.2093  (1-rz)^(-0.99), n(1-r)=1.17
+    256 fam_cauchy                450   0.3098    5.8806     1.8216  1/(1-rho z), 1-rho=1.92e-03
+    256 fam_herglotz              450   0.3349    5.4397     1.8216  Poisson kernel + i*-0.019, 1-rho=1.56e-03
+    256 fam_sector                450   0.2899    6.2842     1.8216  sector beta=0.970 gamma=0.047 1-rho=2.96e-04
+    256 fam_strip                 450   0.0104  175.1854     1.8216  strip s=1 1-rho=3.33e-01
+    256 fam_outer_step            450   0.3790    4.8062     1.8216  1-outer(step) eps=8.91e-01 half*n/pi=0.73
+    256 fam_blaschke              450   0.2054    8.8678     1.8216  1-Blaschke deg 2
+    256 fam_singular_inner        450   0.3371    5.4041     1.8216  1-singular inner s=2.03e-03
+    256 fam_exp_poly              450   0.0203   89.7038     1.8216  exp(random poly deg 220), |Im|<=pi/2
+    256 fam_riesz                 450   0.3212    5.6720     1.8216  Re h=|random poly deg 294|^2
+    256 fam_mix                   450   0.3050    5.9720     1.8216  mixture of 2 Cauchy kernels
+    256 fam_lemma_extremal        450   0.2959    6.1555     1.8216  (1-rz)^(-0.99), n(1-r)=1.06
+   1024 fam_cauchy                450   0.3468    7.0180     2.4340  1/(1-rho z), 1-rho=7.29e-04
+   1024 fam_herglotz              450   0.3716    6.5497     2.4340  Poisson kernel + i*-0, 1-rho=2.20e-04
+   1024 fam_sector                450   0.3626    6.7132     2.4340  sector beta=0.982 gamma=-0.016 1-rho=3.14e-04
+   1024 fam_strip                 450   0.0035  696.9539     2.4340  strip s=1 1-rho=2.95e-01
+   1024 fam_outer_step            450   0.4212    5.7791     2.4340  1-outer(step) eps=9.10e-01 half*n/pi=0.63
+   1024 fam_blaschke              450   0.2596    9.3763     2.4340  1-Blaschke deg 2
+   1024 fam_singular_inner        450   0.3816    6.3789     2.4340  1-singular inner s=5.09e-04
+   1024 fam_exp_poly              450   0.0058  417.4960     2.4340  exp(random poly deg 328), |Im|<=pi/2
+   1024 fam_riesz                 450   0.1488   16.3584     2.4340  Re h=|random poly deg 289|^2
+   1024 fam_mix                   450   0.3308    7.3589     2.4340  mixture of 3 Cauchy kernels
+   1024 fam_lemma_extremal        450   0.3270    7.4428     2.4340  (1-rz)^(-0.99), n(1-r)=1.10
+  16384 fam_cauchy                180   0.4105    8.9120     3.6587  1/(1-rho z), 1-rho=1.19e-05
+  16384 fam_herglotz              180   0.4364    8.3842     3.6587  Poisson kernel + i*-0, 1-rho=1.58e-05
+  16384 fam_sector                180   0.0599   61.1107     3.6587  sector beta=0.650 gamma=0.047 1-rho=2.11e-07
+  16384 fam_strip                 180   0.0003 11182.6298     3.6587  strip s=-1 1-rho=3.78e-01
+  16384 fam_outer_step            180   0.4841    7.5583     3.6587  1-outer(step) eps=9.37e-01 half*n/pi=0.63
+  16384 fam_blaschke              180   0.3178   11.5124     3.6587  1-Blaschke deg 2
+  16384 fam_singular_inner        180   0.4379    8.3550     3.6587  1-singular inner s=1.83e-05
+  16384 fam_exp_poly              180   0.0005 7870.6815     3.6587  exp(random poly deg 179), |Im|<=pi/2
+  16384 fam_riesz                 180   0.0143  255.4981     3.6587  Re h=|random poly deg 293|^2
+  16384 fam_mix                   180   0.4063    9.0050     3.6587  mixture of 3 Cauchy kernels
+  16384 fam_lemma_extremal        180   0.2592   14.1134     3.6587  (1-rz)^(-0.89), n(1-r)=0.44
+1048576 fam_cauchy                180   0.4690   11.7189     5.4957  1/(1-rho z), 1-rho=2.93e-07
+1048576 fam_herglotz              180   0.4791   11.4699     5.4957  Poisson kernel + i*-0.13, 1-rho=8.45e-08
+1048576 fam_sector                180   0.2680   20.5078     5.4957  sector beta=0.916 gamma=0.021 1-rho=1.33e-07
+1048576 fam_strip                 180   0.0000 746678.2242     5.4957  strip s=1 1-rho=1.01e-01
+1048576 fam_outer_step            180   0.5178   10.6141     5.4957  1-outer(step) eps=7.31e-01 half*n/pi=0.60
+1048576 fam_blaschke              180   0.1567   35.0759     5.4957  1-Blaschke deg 1
+1048576 fam_singular_inner        180   0.4899   11.2170     5.4957  1-singular inner s=2.08e-07
+1048576 fam_exp_poly              180   0.0000 415434.2922     5.4957  exp(random poly deg 218), |Im|<=pi/2
+1048576 fam_riesz                 180   0.0003 16007.6659     5.4957  Re h=|random poly deg 297|^2
+1048576 fam_mix                   180   0.4220   13.0240     5.4957  mixture of 8 Cauchy kernels
+1048576 fam_lemma_extremal        180   0.4474   12.2830     5.4957  (1-rz)^(-0.99), n(1-r)=0.26
+largest R over all tests: 0.5177708640924487 (a counterexample needs R > 1)

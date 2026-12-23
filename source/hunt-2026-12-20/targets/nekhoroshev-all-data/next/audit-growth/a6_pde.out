@@ -1,0 +1,65 @@
+J1 rho=0.300 scheme=2 N=64 h=1.0e-03 T=37 (0s) sign=+1 relations=581: max_t,n | |u_n|/rho-|a_n| | = 0.0259 (high modes: 0.0259)
+   max over t of l1 norm of the other modes / rho = 1.47e-01 ; mass drift 3.6e-12
+   final |z_j| PDE  : [0.11   0.2816]
+   final |z_j| pred.: [0.1295 0.2706]
+   ||u(T)||/||u(0)||: H^2: 1.118 (pred 1.106; max over t 1.131); H^4: 1.794 (pred 1.729; max over t 1.856); H^6: 2.812 (pred 2.595; max over t 2.905); H^8: 6.251 (pred 3.715; max over t 6.590); H^10: 43.017 (pred 5.280; max over t 47.099)
+J1 rho=0.200 scheme=2 N=64 h=1.0e-03 T=187 (0s) sign=+1 relations=581: max_t,n | |u_n|/rho-|a_n| | = 0.0054 (high modes: 0.0054)
+   max over t of l1 norm of the other modes / rho = 3.00e-02 ; mass drift 2.5e-13
+   final |z_j| PDE  : [0.1254 0.2732]
+   final |z_j| pred.: [0.1295 0.2706]
+   ||u(T)||/||u(0)||: H^2: 1.108 (pred 1.106; max over t 1.125); H^4: 1.741 (pred 1.729; max over t 1.834); H^6: 2.620 (pred 2.595; max over t 2.796); H^8: 3.841 (pred 3.715; max over t 4.140); H^10: 8.952 (pred 5.280; max over t 11.372)
+J1 rho=0.150 scheme=2 N=64 h=1.0e-03 T=593 (1s) sign=+1 relations=581: max_t,n | |u_n|/rho-|a_n| | = 0.0017 (high modes: 0.0017)
+   max over t of l1 norm of the other modes / rho = 9.19e-03 ; mass drift 7.4e-11
+   final |z_j| PDE  : [0.1288 0.2714]
+   final |z_j| pred.: [0.1295 0.2706]
+   ||u(T)||/||u(0)||: H^2: 1.106 (pred 1.106; max over t 1.124); H^4: 1.733 (pred 1.729; max over t 1.831); H^6: 2.602 (pred 2.595; max over t 2.789); H^8: 3.736 (pred 3.715; max over t 4.026); H^10: 5.926 (pred 5.280; max over t 6.400)
+J1 rho=0.100 scheme=2 N=64 h=1.0e-03 T=3000 (3s) sign=+1 relations=581: max_t,n | |u_n|/rho-|a_n| | = 0.0003 (high modes: 0.0003)
+   max over t of l1 norm of the other modes / rho = 1.89e-03 ; mass drift 4.1e-12
+   final |z_j| PDE  : [0.1293 0.2708]
+   final |z_j| pred.: [0.1295 0.2706]
+   ||u(T)||/||u(0)||: H^2: 1.106 (pred 1.106; max over t 1.124); H^4: 1.730 (pred 1.729; max over t 1.830); H^6: 2.596 (pred 2.595; max over t 2.787); H^8: 3.718 (pred 3.715; max over t 4.015); H^10: 5.309 (pred 5.280; max over t 5.747)
+J1 rho=0.200 scheme=9 N=64 h=1.0e-03 T=187 (1s) sign=+1 relations=581: max_t,n | |u_n|/rho-|a_n| | = 0.0054 (high modes: 0.0054)
+   max over t of l1 norm of the other modes / rho = 3.00e-02 ; mass drift 1.4e-11
+   final |z_j| PDE  : [0.1254 0.2732]
+   final |z_j| pred.: [0.1295 0.2706]
+   ||u(T)||/||u(0)||: H^2: 1.108 (pred 1.106; max over t 1.125); H^4: 1.741 (pred 1.729; max over t 1.834); H^6: 2.620 (pred 2.595; max over t 2.796); H^8: 3.841 (pred 3.715; max over t 4.139); H^10: 8.934 (pred 5.280; max over t 11.347)
+J1 rho=0.200 scheme=4 N=128 h=1.0e-03 T=187 (1s) sign=+1 relations=581: max_t,n | |u_n|/rho-|a_n| | = 0.0054 (high modes: 0.0054)
+   max over t of l1 norm of the other modes / rho = 3.00e-02 ; mass drift 6.6e-12
+   final |z_j| PDE  : [0.1254 0.2732]
+   final |z_j| pred.: [0.1295 0.2706]
+   ||u(T)||/||u(0)||: H^2: 1.108 (pred 1.106; max over t 1.125); H^4: 1.741 (pred 1.729; max over t 1.834); H^6: 2.620 (pred 2.595; max over t 2.796); H^8: 3.841 (pred 3.715; max over t 4.139); H^10: 8.935 (pred 5.280; max over t 11.347)
+J1m rho=0.150 scheme=2 N=64 h=1.0e-03 T=593 (1s) sign=-1 relations=581: max_t,n | |u_n|/rho-|a_n| | = 0.0016 (high modes: 0.0016)
+   max over t of l1 norm of the other modes / rho = 9.10e-03 ; mass drift 7.4e-11
+   final |z_j| PDE  : [0.1305 0.2698]
+   final |z_j| pred.: [0.1295 0.2706]
+   ||u(T)||/||u(0)||: H^2: 1.105 (pred 1.106; max over t 1.123); H^4: 1.725 (pred 1.729; max over t 1.829); H^6: 2.588 (pred 2.595; max over t 2.785); H^8: 3.717 (pred 3.715; max over t 4.021); H^10: 5.965 (pred 5.280; max over t 6.537)
+J2 rho=0.200 scheme=2 N=128 h=5.0e-04 T=250 (1s) sign=+1 relations=3753: max_t,n | |u_n|/rho-|a_n| | = 0.0115 (high modes: 0.0115)
+   max over t of l1 norm of the other modes / rho = 8.48e-02 ; mass drift 2.7e-12
+   final |z_j| PDE  : [0.0042 0.0338 0.0941]
+   final |z_j| pred.: [0.0003 0.0258 0.0966]
+   ||u(T)||/||u(0)||: H^2: 1.010 (pred 1.010; max over t 1.011); H^4: 1.142 (pred 1.148; max over t 1.149); H^6: 1.795 (pred 1.823; max over t 1.828); H^8: 3.684 (pred 3.734; max over t 3.782); H^10: 7.944 (pred 7.532; max over t 8.241)
+J2 rho=0.150 scheme=2 N=128 h=5.0e-04 T=790 (4s) sign=+1 relations=3753: max_t,n | |u_n|/rho-|a_n| | = 0.0038 (high modes: 0.0038)
+   max over t of l1 norm of the other modes / rho = 2.74e-02 ; mass drift 1.5e-10
+   final |z_j| PDE  : [0.0015 0.028  0.096 ]
+   final |z_j| pred.: [0.0003 0.0258 0.0966]
+   ||u(T)||/||u(0)||: H^2: 1.010 (pred 1.010; max over t 1.011); H^4: 1.147 (pred 1.148; max over t 1.153); H^6: 1.816 (pred 1.823; max over t 1.845); H^8: 3.717 (pred 3.734; max over t 3.800); H^10: 7.548 (pred 7.532; max over t 7.742)
+J2 rho=0.100 scheme=2 N=128 h=5.0e-04 T=4000 (18s) sign=+1 relations=3753: max_t,n | |u_n|/rho-|a_n| | = 0.0007 (high modes: 0.0007)
+   max over t of l1 norm of the other modes / rho = 5.65e-03 ; mass drift 7.4e-10
+   final |z_j| PDE  : [0.0005 0.0262 0.0965]
+   final |z_j| pred.: [0.0003 0.0258 0.0966]
+   ||u(T)||/||u(0)||: H^2: 1.010 (pred 1.010; max over t 1.011); H^4: 1.148 (pred 1.148; max over t 1.154); H^6: 1.822 (pred 1.823; max over t 1.851); H^8: 3.730 (pred 3.734; max over t 3.812); H^10: 7.527 (pred 7.532; max over t 7.705)
+J2b rho=0.150 scheme=2 N=256 h=2.0e-04 T=790 (18s) sign=+1 relations=3753: max_t,n | |u_n|/rho-|a_n| | = 0.0004 (high modes: 0.0004)
+   max over t of l1 norm of the other modes / rho = 7.80e-03 ; mass drift 7.5e-11
+   final |z_j| PDE  : [0.0005 0.0259 0.0966]
+   final |z_j| pred.: [0.0003 0.0258 0.0966]
+   ||u(T)||/||u(0)||: H^2: 1.026 (pred 1.026; max over t 1.027); H^4: 1.634 (pred 1.634; max over t 1.653); H^6: 5.992 (pred 5.994; max over t 6.118); H^8: 25.337 (pred 25.347; max over t 25.925); H^10: 100.672 (pred 100.637; max over t 103.092)
+J3 rho=0.200 scheme=2 N=256 h=2.0e-04 T=281 (6s) sign=+1 relations=11821: max_t,n | |u_n|/rho-|a_n| | = 0.0389 (high modes: 0.0389)
+   max over t of l1 norm of the other modes / rho = 5.27e-01 ; mass drift 6.9e-11
+   final |z_j| PDE  : [0.0401 0.0295 0.0654 0.0572]
+   final |z_j| pred.: [0.0197 0.0102 0.0265 0.0938]
+   ||u(T)||/||u(0)||: H^2: 1.024 (pred 1.040; max over t 1.025); H^4: 1.808 (pred 2.355; max over t 1.867); H^6: 7.940 (pred 11.738; max over t 8.415); H^8: 31.390 (pred 46.697; max over t 34.186); H^10: 105.283 (pred 144.772; max over t 123.518)
+J3 rho=0.150 scheme=2 N=256 h=2.0e-04 T=889 (20s) sign=+1 relations=11821: max_t,n | |u_n|/rho-|a_n| | = 0.0187 (high modes: 0.0187)
+   max over t of l1 norm of the other modes / rho = 1.71e-01 ; mass drift 2.8e-10
+   final |z_j| PDE  : [0.0236 0.0134 0.0452 0.085 ]
+   final |z_j| pred.: [0.0197 0.0102 0.0265 0.0938]
+   ||u(T)||/||u(0)||: H^2: 1.036 (pred 1.040; max over t 1.036); H^4: 2.220 (pred 2.355; max over t 2.225); H^6: 10.803 (pred 11.738; max over t 10.837); H^8: 42.730 (pred 46.697; max over t 42.941); H^10: 132.787 (pred 144.772; max over t 134.285)

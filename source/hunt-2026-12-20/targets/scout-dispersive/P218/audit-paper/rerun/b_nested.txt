@@ -1,0 +1,52 @@
+(a) Monte Carlo of (3.3); rho = 1/2, V uniform on [-1,1]
+  (14,)    eps=1.0   r=2 nested, small first  E =   0.01715 +- 0.00053   bound   1.96000   ok
+  (14,)    eps=1.0   r=3 nested, small first  E =   0.00635 +- 0.00033   bound  13.72000   ok
+  (14,)    eps=1.0   r=2 nested, LARGE first  E =   0.23702 +- 0.00296   bound  19.60000   ok
+  (14,)    eps=1.0   r=3 nested, LARGE first  E =   0.00000 +- 0.00000   bound  13.72000   ok
+  (14,)    eps=1.0   r=2 disjoint             E =   0.00122 +- 0.00014   bound   1.96000   ok
+  (14,)    eps=1.0   r=3 disjoint             E =   0.00000 +- 0.00000   bound   2.74400   ok
+  (14,)    eps=1.0   r=2 overlapping          E =   0.02195 +- 0.00060   bound   4.41000   ok
+  (14,)    eps=1.0   r=3 overlapping          E =   0.00192 +- 0.00018   bound  20.06550   ok
+  (14,)    eps=1.0   r=2 equal                E =   0.00510 +- 0.00041   bound   1.96000   ok
+  (14,)    eps=1.0   r=3 equal                E =   0.00000 +- 0.00000   bound   2.74400   ok
+  (14,)    eps=1.0   r=2 wide                 E =   0.02803 +- 0.00227   bound  39.20000   ok
+  (14,)    eps=1.0   r=3 wide                 E =   0.00017 +- 0.00017   bound 164.64000   ok
+  (8,)     eps=0.3   r=2 nested, small first  E =   0.24465 +- 0.00220   bound   0.64000   ok
+  (8,)     eps=0.3   r=3 nested, small first  E =   0.39787 +- 0.00403   bound   2.56000   ok
+  (8,)     eps=0.3   r=2 nested, LARGE first  E =   1.73145 +- 0.00927   bound   6.40000   ok
+  (8,)     eps=0.3   r=3 nested, LARGE first  E =   0.00000 +- 0.00000   bound   2.56000   ok
+  (8,)     eps=0.3   r=2 disjoint             E =   0.05957 +- 0.00111   bound   0.64000   ok
+  (8,)     eps=0.3   r=3 disjoint             E =   0.00005 +- 0.00004   bound   0.51200   ok
+  (8,)     eps=0.3   r=2 overlapping          E =   0.27093 +- 0.00252   bound   1.44000   ok
+  (8,)     eps=0.3   r=3 overlapping          E =   0.21092 +- 0.00270   bound   3.74400   ok
+  (8,)     eps=0.3   r=2 equal                E =   0.18307 +- 0.00243   bound   0.64000   ok
+  (8,)     eps=0.3   r=3 equal                E =   0.00520 +- 0.00072   bound   0.51200   ok
+  (8,)     eps=0.3   r=2 wide                 E =   0.72533 +- 0.00948   bound  12.80000   ok
+  (8,)     eps=0.3   r=3 wide                 E =   0.40827 +- 0.00788   bound  30.72000   ok
+  (3, 3)   eps=0.5   r=2 nested, small first  E =   0.18023 +- 0.00183   bound   0.81000   ok
+  (3, 3)   eps=0.5   r=3 nested, small first  E =   0.18418 +- 0.00210   bound   3.64500   ok
+  (3, 3)   eps=0.5   r=2 nested, LARGE first  E =   1.16435 +- 0.00669   bound   8.10000   ok
+  (3, 3)   eps=0.5   r=3 nested, LARGE first  E =   0.00013 +- 0.00013   bound   3.64500   ok
+  (3, 3)   eps=0.5   r=2 disjoint             E =   0.03020 +- 0.00075   bound   0.81000   ok
+  (3, 3)   eps=0.5   r=3 disjoint             E =   0.00000 +- 0.00000   bound   0.72900   ok
+  (3, 3)   eps=0.5   r=2 overlapping          E =   0.17383 +- 0.00195   bound   1.82250   ok
+  (3, 3)   eps=0.5   r=3 overlapping          E =   0.06997 +- 0.00131   bound   5.33081   ok
+  (3, 3)   eps=0.5   r=2 equal                E =   0.12757 +- 0.00206   bound   0.81000   ok
+  (3, 3)   eps=0.5   r=3 equal                E =   0.00400 +- 0.00063   bound   0.72900   ok
+  (3, 3)   eps=0.5   r=2 wide                 E =   0.56730 +- 0.00902   bound  16.20000   ok
+  (3, 3)   eps=0.5   r=3 wide                 E =   0.20082 +- 0.00559   bound  43.74000   ok
+  (5,)     eps=0.05  r=2 nested, small first  E =   0.18823 +- 0.00234   bound   0.25000   ok
+  (5,)     eps=0.05  r=3 nested, small first  E =   0.27577 +- 0.00446   bound   0.62500   ok
+  (5,)     eps=0.05  r=2 nested, LARGE first  E =   1.05457 +- 0.00866   bound   2.50000   ok
+  (5,)     eps=0.05  r=3 nested, LARGE first  E =   0.00020 +- 0.00020   bound   0.62500   ok
+  (5,)     eps=0.05  r=2 disjoint             E =   0.02410 +- 0.00071   bound   0.25000   ok
+  (5,)     eps=0.05  r=3 disjoint             E =   0.00000 +- 0.00000   bound   0.12500   ok
+  (5,)     eps=0.05  r=2 overlapping          E =   0.19022 +- 0.00256   bound   0.56250   ok
+  (5,)     eps=0.05  r=3 overlapping          E =   0.16587 +- 0.00351   bound   0.91406   ok
+  (5,)     eps=0.05  r=2 equal                E =   0.16553 +- 0.00272   bound   0.25000   ok
+  (5,)     eps=0.05  r=3 equal                E =   0.03360 +- 0.00221   bound   0.12500   ok
+  (5,)     eps=0.05  r=2 wide                 E =   0.38692 +- 0.00585   bound   5.00000   ok
+  (5,)     eps=0.05  r=3 wide                 E =   0.31458 +- 0.00717   bound   7.50000   ok
+  violations: 0
+(b) pointwise inequality of the proof, random operators and random intervals
+  tests 4000, failures 0, cases with equality up to 5 percent 15

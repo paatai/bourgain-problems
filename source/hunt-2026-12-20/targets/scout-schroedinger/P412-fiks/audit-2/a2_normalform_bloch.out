@@ -1,0 +1,21 @@
+p_0=5.331418
+--- (i) normal form; errors on Im th in {0,+-0.03}
+z1=0.04 m=5 |w|~9.5e-03
+    zeta=0.010000: |A^-R|/z1=1.436 |A^(m)-R|/sqrt(z1)=0.681 det-1 1e-15, varrho=-0.036851 (-vartheta=-0.036749), m*varrho=-0.1843
+    zeta=0.040000: |A^-R|/z1=4.032 |A^(m)-R|/sqrt(z1)=1.214 det-1 2e-15, varrho=-0.074316 (-vartheta=-0.073497), m*varrho=-0.3716
+z1=0.01 m=10 |w|~5.9e-04
+    zeta=0.002500: |A^-R|/z1=1.058 |A^(m)-R|/sqrt(z1)=0.570 det-1 2e-15, varrho=-0.018386 (-vartheta=-0.018374), m*varrho=-0.1839
+    zeta=0.010000: |A^-R|/z1=3.592 |A^(m)-R|/sqrt(z1)=0.973 det-1 1e-15, varrho=-0.036847 (-vartheta=-0.036749), m*varrho=-0.3685
+z1=0.0025 m=20 |w|~3.7e-05
+    zeta=0.000625: |A^-R|/z1=0.911 |A^(m)-R|/sqrt(z1)=0.544 det-1 1e-15, varrho=-0.009188 (-vartheta=-0.009187), m*varrho=-0.1838
+    zeta=0.002500: |A^-R|/z1=3.393 |A^(m)-R|/sqrt(z1)=0.899 det-1 1e-15, varrho=-0.018386 (-vartheta=-0.018374), m*varrho=-0.3677
+z1=0.000625 m=40 |w|~2.3e-06
+    zeta=0.000156: |A^-R|/z1=0.854 |A^(m)-R|/sqrt(z1)=0.535 det-1 2e-15, varrho=-0.004594 (-vartheta=-0.004594), m*varrho=-0.1837
+    zeta=0.000625: |A^-R|/z1=3.299 |A^(m)-R|/sqrt(z1)=0.880 det-1 1e-15, varrho=-0.009188 (-vartheta=-0.009187), m*varrho=-0.3675
+--- (ii),(iii) Bloch waves and the two-particle generalized eigenfunction
+s=0 zeta=0.01: |ev|-1=3e-15 phi=0.036847, -varrho=0.036847 | |y^(k)|, |k|=0,2,..,12: 1e+00 1e-02 3e-05 2e-07 2e-08 8e-10 1e-11 | |HA-EA|=3.0e-15 | max_n|A_{n,n+l}|, l=0..7: 1e+00 3e-02 2e-03 3e-04 5e-05 1e-05 1e-06 4e-07
+s=0.001 zeta=0.01: |ev|-1=-1e-15 phi=0.037384, -varrho=0.037383 | |y^(k)|, |k|=0,2,..,12: 1e+00 1e-02 9e-05 5e-06 1e-06 2e-08 2e-11 | |HA-EA|=1.1e-14 | max_n|A_{n,n+l}|, l=0..7: 1e+00 3e-02 2e-03 3e-04 7e-05 1e-05 2e-06 4e-07
+s=0.001 zeta=0.0103: |ev|-1=2e-16 phi=0.037928, -varrho=0.037928 | |y^(k)|, |k|=0,2,..,12: 1e+00 1e-02 1e-04 5e-06 1e-06 2e-08 3e-11 | |HA-EA|=1.0e-14 | max_n|A_{n,n+l}|, l=0..7: 1e+00 3e-02 2e-03 3e-04 7e-05 1e-05 2e-06 4e-07
+s=0.002 zeta=0.03: |ev|-1=4e-15 phi=0.065559, -varrho=0.065558 | |y^(k)|, |k|=0,2,..,12: 1e+00 3e-02 1e-03 4e-05 3e-06 3e-07 3e-09 | |HA-EA|=1.2e-14 | max_n|A_{n,n+l}|, l=0..7: 1e+00 6e-02 6e-03 5e-04 1e-04 2e-05 4e-06 8e-07
+--- (iv) J_n for two energies (s=0.001, zeta=0.01 and 0.0103)
+residual of (16): 2.5e-15, |J_n| in [0.0876,0.0876], |zeta-zeta'|/|phi-phi'|=0.5509, (d vartheta/d zeta)^{-1}=0.5442

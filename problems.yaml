@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only) and P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only), P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316, P061, P277, P281, P092 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column) and P045, P060, P067, P110, P161, P162, P368, P370, P372, P423 (22 December, see the Solution column). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -42,10 +42,23 @@ problems:
   title: RNP/PCP determined by subspaces with a Schauder basis?
   area: Banach spaces and functional analysis
   year: 1980
-  paper: Bourgain, Stud. Math. 67 (1980)
+  paper: Bourgain, Stud. Math. 67 (1980); question of Diestel and Uhl (1976)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'answered positively for the RNP (AI-generated proof, audited by AI, not refereed,
+    not checked by a human), the question for the PCP stays open: every real or complex Banach space
+    that fails the Radon-Nikodym property (RNP) has a closed subspace with a Schauder basis (constant
+    at most 58) that fails the RNP. This answers Problem 2 of Diestel and Uhl (1976), which Bourgain
+    repeated as Problem 1 (1980). The same question for the point of continuity property (PCP) is not
+    answered. Addition: if the space is real and fails the convex point of continuity property (CPCP),
+    the subspace can be chosen without the PCP (for real spaces there are formal proofs of the theorem
+    on the RNP and of this addition in Lean 4). Verified for real scalars (passed hostile audit and
+    blind reconstruction); for complex scalars the proof only passed the audits. Known before: the
+    theorem with finite-dimensional decompositions in place of bases (Bourgain 1980), and bases for
+    dual spaces (Bourgain, as reported by Diestel in 1978), for spaces that fail the complete
+    continuity property (Wessel; Ghoussoub, Godefroy and Maurey), for spaces without the PCP that do
+    not contain l^1 (Ghoussoub and Maurey) or satisfy a local condition (Girardi and Johnson), and for
+    Banach lattices. We found no earlier proof of the general case'
   slug: rnp-pcp-determined-subspaces-schauder-basis
   pdf: problems/p003-rnp-pcp-determined-subspaces-schauder-basis/problem.pdf
   solution: ''
@@ -132,7 +145,12 @@ problems:
   paper: Bourgain, Compos. Math. 43 (1981)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'answered positively (AI-generated proof, audited by AI, not refereed, not checked
+    by a human): the answer is yes; for every compact abelian group G each translation invariant
+    subspace of L^1(G) that is isomorphic to L^1(G) is complemented. More generally, for a quasi-Cohen
+    set Lambda either L^1_Lambda is complemented in L^1(G) or the quotient L^1(G)/L^1_Lambda contains
+    a copy of c_0. A main step is close to a criterion of Host and Parreau (1978, 1986). No earlier
+    answer found, but the literature check is incomplete (no access to MathSciNet)'
   slug: translation-invariant-l1-isomorphs-complemented
   pdf: problems/p010-translation-invariant-l1-isomorphs-complemented/problem.pdf
   solution: ''
@@ -176,7 +194,10 @@ problems:
   paper: Bourgain, Proc. Am. Math. Soc. 81 (1981)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is no; for an
+    explicit sequence of spaces X_L of dimension 2^L (a slightly distorted L^1 norm on the leaves of a
+    dyadic tree) the l^infinity-sum of the X_L has the Dunford-Pettis property and the l^infinity-sum
+    of the duals does not'
   slug: l-x-n-dpp-l-x-n-dpp
   pdf: problems/p014-l-x-n-dpp-l-x-n-dpp/problem.pdf
   solution: ''
@@ -269,7 +290,9 @@ problems:
   paper: Bourgain, Stud. Math. 75 (1983)
   status: UNCLEAR
   status_label: UNCLEAR
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is no, since
+    alpha(n) >= c delta_1 log n for all large n (short argument); the exact order of growth of alpha(n)
+    is open'
   slug: n-constant-h-grothendieck-space-thm
   pdf: problems/p022-n-constant-h-grothendieck-space-thm/problem.pdf
   solution: ''
@@ -291,8 +314,11 @@ problems:
   paper: Bourgain, Ark. Mat. 21 (1983)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): c d^{1/3} <= S(d) <= C sqrt(d);
-    exact exponent open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): d^{1/3}/10 <= S(d) <= pi
+    sqrt(d) + 5 for S(d), the largest value of delta log N_delta(X) over the d-dimensional real normed
+    spaces X, and an equivalent form with the approximate rank of triangular matrices; the lower bound
+    c d^{1/3} for the Hilbert transform constant itself is Bourgain''s (1983), and his construction
+    also gives the exponent 1/3 for S(d); the exact exponent, between 1/3 and 1/2, stays open'
   slug: worst-hilbert-transform-bound-dimension-d
   pdf: problems/p024-worst-hilbert-transform-bound-dimension-d/problem.pdf
   solution: ''
@@ -319,7 +345,8 @@ problems:
   paper: Bourgain, Acta Math. 152 (1984)
   status: UNCLEAR
   status_label: UNCLEAR
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is yes, up to an
+    absolute constant; the analogue with the maximum over signs in place of the average is open'
   slug: min-norm-lifting-l1-h10-preserve-rademacher-mean
   pdf: problems/p026-min-norm-lifting-l1-h10-preserve-rademacher-mean/problem.pdf
   solution: ''
@@ -330,7 +357,14 @@ problems:
   paper: Bourgain, Acta Math. 152 (1984)
   status: UNCLEAR
   status_label: UNCLEAR
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is no; there
+    is a bounded operator from the disc algebra into B(l^2) that has no bounded extension to C(T), and
+    for every d >= 3 there is an operator of norm at most 1 into the d x d matrices all of whose
+    extensions have norm at least c (log d)^(1/2) (log log d)^(-3/2) (not optimised; the known upper
+    bound is C log d). This is different from Pisier''s theorem of 1997, whose homomorphism is not
+    completely bounded but has a bounded extension to C(T). No earlier answer found, but the
+    literature check is incomplete. Open: to describe all spaces X for which every operator from the
+    disc algebra into X extends to C(T)'
   slug: operators-b-l2-extend-c-t
   pdf: problems/p027-operators-b-l2-extend-c-t/problem.pdf
   solution: ''
@@ -385,7 +419,15 @@ problems:
   paper: Bourgain, Proc. Int. Congr. Math., Warszawa (1984)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'Answered negatively (AI-generated proof, audited by AI, not checked by a human;
+    passed two hostile audits and two blind reconstructions, one of them without a hint): the dual of
+    U does not have the Grothendieck property. There is an absolute constant C such that for every n
+    the identity of l^1_n factors through U with norms at most C; so U* contains the spaces
+    l^infinity_n uniformly and has no finite cotype (which answers a further question of Bourgain),
+    some bounded operator from U* to l^2 is not absolutely summing, and some bounded operator from U
+    to L^1 is not 2-summing. The same holds for the space of uniformly convergent Fourier series. The
+    dual of the disc algebra is different: it has the Grothendieck property and cotype 2 (Bourgain).
+    No earlier answer found, but the literature check is incomplete'
   slug: grothendieck-property-u
   pdf: problems/p032-grothendieck-property-u/problem.pdf
   solution: ''
@@ -418,7 +460,13 @@ problems:
   paper: Bourgain, Stud. Math. 77 (1984)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'remark only, no case of the question decided: a betting argument for martingales
+    gives the Dunford-Pettis property for some related spaces and all their duals (the Lipschitz-free
+    spaces of the infinite diamond graph and of the infinite Laakso graph, the quotients of L_1[0,1]
+    by the closed span of any set of Haar functions), and another proof of the theorem of Bourgain for
+    the disc (d = 1); nothing for d >= 2; AI-generated, audited; the theorems on the two families of
+    examples were proved again by another AI agent that was given the statements and the main ideas,
+    not refereed'
   slug: dpp-biduals-weak-completeness-duals-ball-polydis
   pdf: problems/p035-dpp-biduals-weak-completeness-duals-ball-polydis/problem.pdf
   solution: ''
@@ -531,12 +579,12 @@ problems:
   area: Harmonic analysis
   year: 1985
   paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
-  status: UNCLEAR
-  status_label: UNCLEAR
-  our_progress: No progress yet.
-  slug: weights-admitting-bidisc-projection
-  pdf: problems/p045-weights-admitting-bidisc-projection/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'for log Δ₁ in L¹ such a projection exists if and only if log Δ₁ is in BMO: S. V. Kislyakov, ''Bourgain''s analytic projection revisited'', Proc. Amer. Math. Soc. 126 (1998), 3307–3314, Theorem 2; the necessity is Corollary 2.2 of S. V. Kisliakov and Q. Xu, Trans. Amer. Math. Soc. 343 (1994), 1–34. If the integral of log Δ₁ is −∞, then H^p(Δ₁) = L^p(Δ₁) and the identity works'
 - id: P046
   title: ℓ¹-multipliers of A(D³) and the 3-fold Riesz projection
   area: Harmonic analysis
@@ -544,7 +592,11 @@ problems:
   paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): a remark, a short
+    corollary of a published inequality of Bourgain, which does not answer (a) or (b): every
+    l^1-multiplier of A(D^3) is square summable over the set of all n in which two of the three
+    frequencies are positive and comparable, and the inequality for the threefold Riesz projection
+    holds for functions with spectrum in this set; both questions stay open'
   slug: l1-multipliers-d3-fold-riesz-projection
   pdf: problems/p046-l1-multipliers-d3-fold-riesz-projection/problem.pdf
   solution: ''
@@ -555,7 +607,17 @@ problems:
   paper: Bourgain, Colloq. Honneur L. Schwartz, Éc. Polytech. (1985)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'partial progress (audited, not independently reconstructed; AI-generated proof, not
+    checked by a human). For all finite sequences a_j, b_j in A(D)∗, (Σ‖a_j‖²‖b_j‖²)^{1/2} ≤ C E‖Σ ε_j
+    a_j⊗b_j‖ in A(D²)∗, where E is the mean over all signs ε_j = ±1 and C is an absolute constant; for
+    functionals of tensor rank at most k the cotype 2 inequality holds with the constant C(1+log k).
+    This is partial progress only: the same inequality with a constant that does not depend on k is
+    equivalent to cotype 2 of A(D²)∗, and both questions (cotype 2 and finite cotype) stay open. With
+    the maximum over the signs the first inequality was known for multiples of characters (Kislyakov,
+    1981) and for the tensors e^{-imx}⊗b_m (Bourgain, 1984 and 1985). With an additional factor C_κ n^κ
+    for n tensors, κ > 0, it follows from an inequality of Bourgain (1984). For the special class of functionals
+    given by functions F_j that all vanish outside the strip abs(x-y) < δ and satisfy abs(F_j) ≤ K‖f_j‖/δ the cotype 2
+    inequality holds with the constant C(1+log K), which does not depend on δ (added later, audited separately)'
   slug: cotype-finite-cotype-d2
   pdf: problems/p047-cotype-finite-cotype-d2/problem.pdf
   solution: ''
@@ -577,7 +639,7 @@ problems:
   paper: Bourgain, preprint IHES/M/86/17 (1986)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'partial progress, verified (passed hostile audit and blind reconstruction): the covering estimate holds with the weak type (1,1) constant of the body in place of n log n, hence with n for Euclidean balls; for general convex bodies an improvement is equivalent to an improvement of that constant and stays open'
   slug: improving-n-log-n-covering-estimate-weak-convex
   pdf: problems/p049-improving-n-log-n-covering-estimate-weak-convex/problem.pdf
   solution: ''
@@ -698,12 +760,12 @@ problems:
   area: Operator theory
   year: 1987
   paper: Bourgain–Tzafriri, Israel J. Math. 57 (1987)
-  status: UNCLEAR
-  status_label: UNCLEAR (formulation-dependent)
-  our_progress: No progress yet.
-  slug: infinite-dimensional-restricted-invertibility
-  pdf: problems/p060-infinite-dimensional-restricted-invertibility/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (Casazza–Pfander formulation)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'positive answer to Problem 10.3 of P. G. Casazza and G. E. Pfander, ''Infinite dimensional restricted invertibility'', arXiv:0905.0656, by a short deduction of ours from refereed theorems (our check): taking one index from each block of about C‖L‖² consecutive integers gives, for every bounded L on ℓ₂ with ‖Le_i‖ = 1 for all i, a set J of uniform density at least A/‖L‖² with ‖Lx‖² ≥ B‖x‖² for all x supported on J, where A, B > 0 are universal (M. Bownik and I. Londner, Israel J. Math. 233 (2019), 113–131, Theorem 3.6 and Lemma 3.7); one can take A = cε² and B = 1 − ε for every 0 < ε < 1 (M. Bownik, Proc. London Math. Soc. 133 (2026), e70235, Corollary 4.8). The wording of the question in the 1987 paper was not accessible; the match is with Problem 10.3'
 - id: P061
   title: Mahler conjecture / reverse Santaló constant
   area: Convex and metric geometry
@@ -777,12 +839,12 @@ problems:
   area: Convex and metric geometry
   year: 1988
   paper: Bourgain et al., LNM 1317 (1988)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
-  slug: milman-s-averaged-norm-euclidean-up-log-n
-  pdf: problems/p067-milman-s-averaged-norm-euclidean-up-log-n/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (part claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'positive answer: for every symmetric convex body K in R^n, every number of vectors and every t, Milman''s averaged norm of t lies between c and C(log n)² times the Euclidean norm of t, by A. Giannopoulos, M. Pafis and N. Tziotziou, Bull. Hellenic Math. Soc. 69 (2025), 89–188, Theorem 10.15. Its bound for M(K) is from the unrefereed preprint P. Bizeul, B. Klartag, arXiv:2510.20511; the lower bound is due to E. Gluskin and V. Milman (2004). The single factor log n of Milman''s wording follows by applying Theorem 1.2 of P. Bizeul, Adv. Math. 507 (2026), 111388, twice (short deduction of ours, see our check)'
 - id: P068
   title: stability exponent for projection bodies / zonoids
   area: Convex and metric geometry
@@ -803,7 +865,14 @@ problems:
   paper: Bourgain–Lindenstrauss, LNM 1317 (1988)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction), partial: (1) the two
+    questions have different answers: for every n >= 3 there is a space X whose ball is a k-fold
+    projection body for every k although no iterate Z^i(B_X) is a linear image of B_X, so Weil''s
+    equivalence for polytopes fails for general convex bodies; (2) for unit balls that are linear
+    images of bodies of revolution, n >= 3: X is isometric to the space with ball Z(B_X) if and only
+    if X = l_2^n or X = l_2^(n-1) + R (l_infinity-sum), the iterates of the projection body operator
+    converge to the ball except for cylinders, and the second class is described through the
+    iteration. The general classification stays open'
   slug: isometric-fixed-points-projection-body-map
   pdf: problems/p069-isometric-fixed-points-projection-body-map/problem.pdf
   solution: ''
@@ -812,8 +881,8 @@ problems:
   area: Convex and metric geometry
   year: 1988
   paper: Bourgain–Szarek, Israel J. Math. 62 (1988)
-  status: OPEN
-  status_label: OPEN (n^{5/8} vs n^{2/3})
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
   our_progress: No progress yet.
   slug: max-banach-mazur-distance-cube
   pdf: problems/p070-max-banach-mazur-distance-cube/problem.pdf
@@ -1037,7 +1106,12 @@ problems:
   paper: Bourgain, Israel J. Math. 71 (1990)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'partial progress, passed one hostile audit (no complete independent
+    reconstruction): for every real theta > 1, algebraic or not, the averages converge almost
+    everywhere for all f in L^2 with a very weak condition on the Fourier coefficients (a triple
+    logarithm), and for every f in L^2 they are o(log log N) almost everywhere; earlier conditions for
+    real theta had a power of log n (1948) or of log log n (1949, 1951); the question for all f in L^2
+    and transcendental theta stays open'
   slug: riesz-raikov-e-theorem-non-algebraic-theta
   pdf: problems/p089-riesz-raikov-e-theorem-non-algebraic-theta/problem.pdf
   solution: ''
@@ -1274,12 +1348,12 @@ problems:
   area: Convex and metric geometry
   year: 1993
   paper: Bourgain–Lindenstrauss, Discrete Comput. Geom. 9 (1993)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (dims 3, 4 open)
-  our_progress: No progress yet.
-  slug: equal-length-segments-log-factor
-  pdf: problems/p110-equal-length-segments-log-factor/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): for every n ≥ 3 the ball in R^n is within Hausdorff distance ε of a sum of at most c(n)ε^{−2(n−1)/(n+2)} segments of equal length, so the logarithm is not needed. For n ≥ 5: J. Matoušek, Acta Math. 177 (1996), 55–73. For n = 3 and 4: L. Eriksson, AIRR working paper ARR-2026-6KNZRVKT3Z8TM96W, version 1, 17 December 2026 (unrefereed, not evaluated by this project), and, independently, a proof found by this project on 22 December 2026 without knowledge of that paper, which passed our audit and blind reconstruction (paper). For general zonoids in R^3 equal lengths cannot give Siegel''s rate N^{−5/4} (same paper, our check)'
 - id: P111
   title: Large eigenfunctions generic under integrable perturbations of flat T^2
   area: Partial differential equations and mathematical physics
@@ -1478,7 +1552,35 @@ problems:
   paper: Aleksandrov et al., GAFA 5 (1995)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'the class S_3 is characterized, the class U is open (AI-generated, passed hostile
+    audit; the result for Cantor sets with eps_j = b/(j+1), b < 1, was reconstructed by an AI agent
+    that saw only the statement, three earlier facts and one sentence of hint that names the main
+    ideas; the result for Cantor sets with sparse large ratios was proved again, in its main case, by
+    four AI agents, two for each direction, that saw only the statements and some earlier facts and in
+    part a hint that names the main ideas; the characterization was audited, but not independently
+    reconstructed; not checked by a human). Let E be a closed set on the circle and, for x in E, let
+    f_x(t) = dist(t,E) / sin^2((x-t)/2). (1) E is in S_3 if and only if it has length zero and the
+    integrals of abs(f_x - f_y) over the circle, x and y different points of E, are bounded below by a
+    positive constant (they may be infinite). Equivalently, E has length zero and of any two points of
+    E at least one sees a fixed amount of gaps of E within a distance comparable to the distance
+    between the two points. So S_3 is invariant under bi-Lipschitz homeomorphisms. The necessity in
+    (1) is a special case of a known criterion. (2) Let E have length zero. If f_x is integrable for
+    only finitely many x in E, then E is in S_3, hence not in U; if it is integrable for uncountably
+    many x, then E is not in S_3. (3) Let the second derived set of E be one point a that E approaches
+    from one side only, and let b_1, b_2, ... be the points x of E with integrable f_x. If the sum of
+    dist(b_k,a)^(1/2) converges, then E is not in U; if b_k tends to a geometrically, then E is in
+    S_3. Both conditions are best possible for the family of all sets with given limit points, but
+    they do not decide each individual set. (4) E has only finitely many two-sided limit points if and
+    only if every image of E under a homeomorphism of the circle is in S_3, and if and only if no such
+    image is in U. (5) A symmetric Cantor set of length zero with ratios eps_j is in S_3 if and only
+    if the sum of eps_j^2 is infinite. There are conditions for such a set to be in U. If eps_j =
+    b/(j+1) for all large j, then it is in U for b < 1; for b > 1 it is not in U by a theorem of
+    Carleson; the case b = 1 is not decided. If the ratios are very small except for d_1, d_2, ... (at
+    most 1/2) in a sparse enough sequence of steps, then a recursion decides whether the set is in U;
+    for d_i = O(1/i) it is in U if and only if the sum over i of (1 - d_1)(1 - d_2)...(1 - d_i) is
+    infinite. No characterization of U is known; the gap that is named in the quotation concerns U and
+    stays open. Also a correction to a proposition and two examples in a paper of Vymenets (1995); the
+    existence theorems of that paper and the theorem of Bourgain remain true'
   slug: structure-uniqueness-classes-u-s
   pdf: problems/p128-structure-uniqueness-classes-u-s/problem.pdf
   solution: ''
@@ -1622,7 +1724,18 @@ problems:
   paper: Bourgain, The relations between mathematics and theoretical physics (1998)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): this realizes a
+    suggestion of Bourgain (1998, p. 20). For his equation iu_t + Au + V*[(dH/d ubar)(u*V)] = 0 on
+    T^d, every d >= 1, with a random Fourier multiplier A_n = a_n + w_n xi_n of the size of n^2, real
+    V^(n) bounded by C exp(-c (log(2+abs(n)))^gamma) for some gamma > 2, and a real polynomial H that
+    is bounded from below and has no terms of degree < 3, for almost every multiplier a compact set of
+    positive Gibbs measure is a disjoint union of infinite-dimensional invariant tori. Its measure is
+    close to 1 for weak coupling or low temperature (low temperature: for H >= 0); without smallness
+    it is positive but extremely small. For d = 1 and H = Q(abs(u)^2) ergodicity fails also on level
+    sets of mass and momentum (without conditioning this is trivial for d = 1, because the momentum is
+    conserved). Nothing is claimed for A = -Laplacian or for the local nonlinearity; slower decay of
+    V^ and full measure stay open; for related lattice systems see Vittot and Bellissard (preprint,
+    1985)'
   slug: invariant-tori-filling-set-positive-gibbs-measur
   pdf: problems/p141-invariant-tori-filling-set-positive-gibbs-measur/problem.pdf
   solution: ''
@@ -1733,7 +1846,20 @@ problems:
   paper: Bourgain, GAFA 2000 Visions in Math., Part I (2000)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED (part claimed)
-  our_progress: No progress yet.
+  our_progress: 'No progress on T^2, on unbounded orbits or on rates. A partial result for the
+    one-dimensional case of the PNAS problem, for every power abs(u)^(2q) u with an integer q >= 2:
+    finite growth from small data, sigma > 3; verified (passed hostile audit and blind
+    reconstruction). For i u_t + u_xx = +- abs(u)^(2q) u on the circle and every sigma > 3: for all 0
+    < delta <= 1 <= K there are a trigonometric polynomial u_0 with H^sigma norm at most delta and a
+    time T such that the solution has H^sigma norm at least K at time T. For data of size eps growth
+    by a fixed factor A needs a time of order eps^(-2q) at least, and C eps^(-2q) is enough for
+    suitable data, with C depending on A. For q = 2 there is also a bound for the time that is
+    polynomial in A and 1/delta. The same holds for odd and for even data, and for phi(abs(u)^2) u
+    with phi real analytic near 0, not constant and with first derivative zero at 0 (then q is the
+    order of the first non-zero derivative). Growth on the circle was known for large data (Kuksin
+    1997), for other equations, and for the defocusing powers with q >= 3 in norms of small positive
+    order (Carles and Gassot 2025). Not proved: the range 1 < sigma <= 3, equations with a cubic term,
+    typical data. AI-generated, unrefereed, not checked by a human'
   slug: unbounded-h-s-orbits-true-growth-cubic-nls-t
   pdf: problems/p151-unbounded-h-s-orbits-true-growth-cubic-nls-t/problem.pdf
   solution: ''
@@ -1847,28 +1973,23 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2002
   paper: Bourgain–Brezis, C. R. Math. Acad. Sci. Paris 334 (2002)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: direct-proof-dual-div-estimate-d
-  pdf: problems/p161-direct-proof-dual-div-estimate-d/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang, arXiv:2608.07845v1 (2026, unrefereed, AI-assisted), prove (8) on R^d for every d ≥ 2 directly, without solving div u = f: display (7.4) with p = n = d and ℓ = d−1, from the graph estimate (1.4) and Theorem 4.1. This project audited the proof and wrote out the passage to the torus (our check)'
 - id: P162
-  title: Log growth for smooth potentials random in time
+  title: Subpower growth for smooth potentials random in time
   area: Partial differential equations and mathematical physics
   year: 2002
   paper: Bourgain, PNAS 99 (2002)
-  status: OPEN
-  status_label: OPEN
-  our_progress: 'claimed by Lluis Eriksson (2026), checked against this sheet, no fatal gap found; partial progress: a stationary random potential with finite range of dependence, two spatial modes and uniform bounds on every derivative (time derivatives of order q up to exp(C q^p), outside every Gevrey class) has, almost surely, log_2 of the H^s norm at time 2^k equal to (s+o(1))(k/2)^(1/sigma), for any chosen sigma > 1, so no polylogarithmic bound holds for the whole C^infinity random class, while the t^eps bound is kept; log growth for analytic or Gevrey potentials random in time, or for a natural random law, remains open'
-  slug: log-growth-smooth-potentials-random-time
-  pdf: problems/p162-log-growth-smooth-potentials-random-time/problem.pdf
-  solution: ''
-  links:
-  - - Eriksson's paper (AIRR)
-    - https://airr.science/papers/ARR-2026-6MZSAQCGGX813TVM/
-  - - Lean files and proof (GitHub)
-    - https://github.com/lluiseriksson/bourgain-problems-lean/tree/main/P162
+  status: SOLVED
+  status_label: SOLVED
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'yes, by the theorem to which the remark is attached: J. Bourgain, J. Anal. Math. 77 (1999), 315–348, Proposition 1; a complete proof in every dimension is J.-M. Delort, IMRN 2010, 2305–2328, Theorem 1.1. For every smooth real potential on the torus with all derivatives bounded in space and time, the H^s norm of the solution grows at most like t^ε, for every s and every ε > 0. Nothing else is assumed about the time dependence, so the bound holds for almost every realization of a random potential of this kind. Logarithmic growth, which the remark does not mention, holds for analytic potentials in dimension 1 (W.-M. Wang, Comm. PDE 33 (2008)) and for Gevrey potentials, analytic ones included, in every dimension (D. Fang and Q. Zhang, J. Dynam. Differential Equations 24 (2012), Theorem 1), and fails for some smooth stationary random potentials outside every Gevrey class (L. Eriksson, AIRR 2026, claimed, unrefereed). Details: our check'
 - id: P163
   title: '"Nonlinear analogues?"'
   area: Partial differential equations and mathematical physics
@@ -1931,7 +2052,18 @@ problems:
   paper: Bourgain–Brezis, J. Am. Math. Soc. 16 (2003)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction), partial: not a
+    characterization of all X. For the critical Besov and Triebel-Lizorkin spaces with Morrey norms
+    B^s_{p,q}, F^s_{p,q} (1 <= p < infinity, 1 <= q <= infinity) that contain W^{1,d} the question is
+    decided: every F in X is a sum of R_j Y_j with Y_j in L^infinity and in X if and only if s > 1/p;
+    with Y_j in L^infinity only, if and only if s > 1/p, or X = B^{1/p}_{p,1}, or X = F^1_{1,q}. So
+    Q_alpha(R^d) has both properties if and only if alpha > 1/2, and B^{1/p}_{p,1} (1 < p < infinity)
+    is a Riesz-invariant space with the weak property and without the strong one. The strong property
+    also holds for Sobolev spaces over rearrangement-invariant spaces E inside L^{d,infinity} with
+    Boyd indices strictly between 0 and 1. For the classical critical spaces (s = d/p) most of this
+    was known. The F scale, the rearrangement-invariant spaces, the torus, and the missing strong
+    property of B^{1/p}_{p,1} for p > d and for p = 1 passed the audit only. AI-generated, unrefereed,
+    not checked by a human. Open: a condition on a general X, for both properties'
   slug: which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x
   pdf: problems/p168-which-spaces-x-w-d-x-bmo-admit-f-r-j-y-j-y-j-l-x/problem.pdf
   solution: ''
@@ -2041,10 +2173,20 @@ problems:
   paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): the Jacobians of the Ginzburg-Landau minimizers are bounded in L^1(G), globally up to the boundary, for phase perturbations of the axial vortex data on a class of solids of revolution (limsup < 214 for the unit-ball example of Bourgain, Brezis and Mironescu), for data with two singular points of degree +-1 on strictly convex domains, for several parallel vortex lines in axial domains, and for these data multiplied by e^(i phi) with phi in H^(1/2), for every solution with energy e_eps + O(1); for general data, interior bounds follow from sup_eps eps int_K |grad u_eps|^3 < infinity; the general problem remains open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): positive answer for all
+    boundary data: for every bounded domain G in R^3 with smooth boundary, all g in H^{1/2}(dG;S^1),
+    all 0 < eps < 1 and all minimizers, the L^1 norm of the Jacobian of u_eps is at most C_G (1 +
+    abs(g)^2_{H^{1/2}}), up to the boundary; AI-generated proof, not refereed; second paper (audited
+    by AI, not refereed): the bound for minimizers in every dimension N >= 2 (for N = 2 and smooth g
+    due to Comte and Mironescu)'
   slug: bbm-ihes-open-problem-l-bound-jacobians
   pdf: problems/p178-bbm-ihes-open-problem-l-bound-jacobians/problem.pdf
   solution: ''
+  links:
+  - - paper (PDF)
+    - papers/p181-ginzburg-landau-minimizers-modulus-jacobian.pdf
+  - - second paper (PDF)
+    - papers/p181-ginzburg-landau-minimizers-all-dimensions.pdf
 - id: P179
   title: 'BBM IHES Open Problem 2: W^{1,3/2} bound and compactness'
   area: Partial differential equations and mathematical physics
@@ -2075,13 +2217,19 @@ problems:
   paper: Bourgain–Brezis–Mironescu, Publ. Math. IHES 99 (2004)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): OP 4 reduces to the potential
-    term, and the modulus is bounded in H^1 up to the boundary for two classes of data (axially symmetric
-    phase perturbations on solids of revolution; every datum with two singular points in the class R_0
-    on strictly convex smooth domains); general data open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): positive answer for all
+    boundary data: for every bounded domain G in R^3 with smooth boundary, all g in H^{1/2}(dG;S^1),
+    all 0 < eps < 1 and all minimizers, the Dirichlet integral of abs(u_eps) and the potential energy
+    are at most C_G (1 + abs(g)^2_{H^{1/2}}), up to the boundary; the interior bound was known
+    (Bethuel, Orlandi and Smets 2005); AI-generated proof, not refereed; second paper (audited by AI,
+    not refereed): the same bounds for minimizers in every dimension N >= 2, also for the integrals of
+    (1-abs(u_eps)^2)^alpha abs(grad u_eps)^2, alpha > 0 (for N = 2 and fixed g mostly known)'
   slug: h-bound-abs-u-eps-up-boundary-ihes-op
   pdf: problems/p181-h-bound-abs-u-eps-up-boundary-ihes-op/problem.pdf
   solution: ''
+  papers:
+  - papers/p181-ginzburg-landau-minimizers-modulus-jacobian.pdf
+  - papers/p181-ginzburg-landau-minimizers-all-dimensions.pdf
 - id: P182
   title: 'BBM IHES Section 9 conjecture: Proposition 1 for q = 3'
   area: Partial differential equations and mathematical physics
@@ -2122,10 +2270,27 @@ problems:
   paper: Bourgain, Discrete Contin. Dyn. Syst. 10 (2004)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'partial progress (passed hostile audits, not reconstructed independently), only for
+    special couplings: (1) for frequencies alpha near a fraction p/q (depending on q) and couplings
+    lambda = A sqrt(q abs(alpha-p/q)), 30 <= A <= A_1, the Lyapunov exponent is positive and close to
+    lambda^2/(4(4-E^2)) at every energy in [-2,2] outside of small explicit intervals around the
+    points 2cos(pi m/2q); (2) for almost every frequency there are arbitrarily small couplings for
+    which it is positive at all energies abs(E) >= 2 + omega, where a small non-empty part of the
+    spectrum lies; (3) for almost every frequency there are special intervals of couplings that tend
+    to 0 for which the exponent is positive and close to lambda^2/(4(4-E^2)) at all energies in [-2,2]
+    outside of a finite union of intervals of small total length, and the energies outside of this
+    union carry most of the density of states. No lower bound for the exponent at single energies
+    inside (-2,2) for all small couplings with a fixed frequency, none at small couplings for
+    frequencies all of whose partial quotients are small (such as the golden mean), none at E = 0, no
+    result on localization. Also (verified earlier): at E = 0 no positive lower bound can depend on
+    lambda alone. The question stays open.'
   slug: skew-shift-positive-lyapunov-exponent-localizati
   pdf: problems/p185-skew-shift-positive-lyapunov-exponent-localizati/problem.pdf
   solution: ''
+  papers:
+  - papers/p185-lyapunov-exponent-skew-shift-bulk.pdf
+  - papers/p185-lyapunov-exponent-skew-shift-almost-every-frequency.pdf
+  - papers/p185-lyapunov-exponent-skew-shift-edges.pdf
 - id: P186
   title: Localization under Gevrey regularity
   area: Partial differential equations and mathematical physics
@@ -2188,7 +2353,28 @@ problems:
   paper: Bourgain, Ergodic Theory Dyn. Syst. 24 (2004)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction; the stronger form below
+    was only audited; its exponent was proposed by the auditor and checked by two other agents),
+    partial: a negative answer to the item "all (not most) data for equations without parameters" for
+    the equation i u_t + u_xx = phi(abs(u)^2) u on the circle, phi real analytic with nonzero second
+    derivative at 0, for example the cubic-quintic equation. For every Gevrey or analytic norm, all A
+    > 1, delta > 0 and all small eps there is a trigonometric polynomial of norm at most eps whose
+    solution has norm at least A eps at some time t <= eps^(-4-delta); so the long stability times
+    that Liu and Xiang (2024) proved for most small Gevrey data do not hold for all small data. For
+    the l^1 norms the exponent 4 is optimal. The same holds for Dirichlet and for Neumann conditions.
+    Stronger form: for every given power of 1/eps and every delta > 0 there are, for all small eps,
+    data of norm at most eps such that the norm of the solution exceeds this power at some time t <=
+    eps^(-4-delta), even if the solution is measured in a narrower strip, however narrow. For periodic
+    data the condition on the second derivative can be removed (second note, passed hostile audit and
+    blind reconstruction): if phi is real analytic near 0 and not affine, and q is the least j >= 2
+    with nonzero j-th derivative at 0, then the stronger form holds with eps^(-2q-delta) in place of
+    eps^(-4-delta), and for the l^1 norms all small data are stable up to the time c eps^(-2q). So for
+    the l^1 norms all small data are stable for longer than every power of 1/eps if and only if phi is
+    affine near 0. Such a failure was expected (Bernier and Camps 2025); for the quintic equation it
+    was known in Sobolev norms (Grebert and Thomann 2012). Not touched: the stability time conjectured
+    by Bourgain, nonlocal equations such as Schrodinger-Poisson, Sobolev norms when the first
+    derivative of phi at 0 is not zero, and much weaker norms, where Bambusi (1999) has a positive
+    result for certain entire data'
   slug: bourgain-s-optimal-nekhoroshev-type-stability-ti
   pdf: problems/p191-bourgain-s-optimal-nekhoroshev-type-stability-ti/problem.pdf
   solution: ''
@@ -2199,7 +2385,12 @@ problems:
   paper: Bourgain, Ann. of Math. Studies 158 (2005)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'passed one hostile audit with independent computations, not reconstructed
+    independently: the expectation that there are no gaps for every lambda different from 0 is false
+    as stated; for almost every frequency there are arbitrarily small couplings with a gap, and for
+    every fixed small coupling a set of frequencies of measure at least c_0 > 0; large coupling, the
+    golden mean and most couplings stay open; addition (audit only): for almost every frequency and
+    every N there are arbitrarily small couplings for which the spectrum has at least N gaps'
   slug: spectrum-chapter-skew-shift-model-interval
   pdf: problems/p192-spectrum-chapter-skew-shift-model-interval/problem.pdf
   solution: ''
@@ -2404,7 +2595,9 @@ problems:
   paper: Bourgain–Brezis, JEMS 9 (2007)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED (part claimed)
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is yes for all
+    0 < s < n; our part is the case of non-integer s with 2 < p <= n - l, the other cases were known,
+    in part only from unrefereed preprints of 2026'
   slug: bb-jems-open-problem-bounded-primitives-critical
   pdf: problems/p210-bb-jems-open-problem-bounded-primitives-critical/problem.pdf
   solution: ''
@@ -2482,12 +2675,23 @@ problems:
   solution: ''
 - id: P217
   title: Long–Lubotzky–Reid conjecture
-  area: Banach spaces and functional analysis
+  area: Combinatorics, Boolean analysis, and theoretical computer science
   year: 2008
   paper: Bourgain–Gamburd, C. R. Math. Acad. Sci. Paris 346 (2008)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'full proof, passed hostile audits; the blind reconstruction is complete for
+    subgroups of SL(2,C) and conditional for the general case: a proof of the conjecture of Long,
+    Lubotzky and Reid, in the stronger form with a nested family. Every finitely generated subgroup
+    Gamma of GL(n,C) with semisimple Zariski closure, connected or not, has a decreasing sequence of
+    normal subgroups N_j of finite index with trivial intersection such that the Cayley graphs of the
+    quotients Gamma/N_j are a family of expanders (property tau). The N_j are the common kernels of
+    reductions modulo different primes p_1, ..., p_j from a very sparse sequence. The approach of
+    Bourgain and Gamburd through the moduli p^n is not used, and for transcendental entries nothing is
+    proved about it. Known before: entries in a number field (Bourgain-Gamburd, Salehi
+    Golsefidy-Varju, Salehi Golsefidy) and some other classes; for connected and simply connected
+    closures the main step of the general case is due to Avni and Gelander (preprint,
+    arXiv:2510.03492). Property tau for all congruence subgroups stays open'
   slug: long-lubotzky-reid-conjecture
   pdf: problems/p217-long-lubotzky-reid-conjecture/problem.pdf
   solution: ''
@@ -2498,10 +2702,27 @@ problems:
   paper: Bourgain–Wang, JEMS 10 (2008)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is yes. For
+    independent V_x with bounded densities and supports, for small abs(eps) and, if d = 1, for every
+    eps != 0, for every nonconstant real analytic f (in particular lambda abs(u)^(2p) u, p >= 1) and
+    almost every V there are arbitrarily small solutions that are almost periodic in time on a full
+    set of frequencies: every eigenfunction of eps Delta + V has a positive action and its own
+    frequency (invariant tori of full dimension, the last item of problem (b) of Bourgain, 2006, for
+    his equation (1.1)). This proof uses a bound for linear combinations of eigenvalues from the same
+    project that was audited twice, but not reconstructed; for small abs(eps) and infinitely many, but
+    not all frequencies there is a second proof without this bound. Also a Diophantine bound for all
+    finite sets of eigenvalues in the localized regime (audited, not reconstructed), and
+    almost-periodic solutions for fixed V with the amplitudes as parameters. Not answered: more
+    general interactions, discrete laws, larger hopping for d >= 2, typical data'
   slug: almost-periodic-solutions-nonlinear-random-schro
   pdf: problems/p218-almost-periodic-solutions-nonlinear-random-schro/problem.pdf
   solution: ''
+  papers:
+  - papers/p218-full-dimensional-tori-random-nls.pdf
+  - papers/p218-eigenvalues-anderson-model-nonresonance.pdf
+  - papers/p218-almost-periodic-solutions-small-hopping.pdf
+  - papers/p218-almost-periodic-solutions-positive-density.pdf
+  - papers/p218-almost-periodic-solutions-random-nls.pdf
 - id: P219
   title: Bourgain-Clozel-Kahane sign uncertainty constant
   area: Harmonic analysis
@@ -2563,8 +2784,8 @@ problems:
   area: Number theory
   year: 2009
   paper: Bombieri–Bourgain, JEMS 11 (2009)
-  status: OPEN
-  status_label: OPEN
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
   our_progress: No progress yet.
   slug: primes-squarefrees-t-t-n-eps
   pdf: problems/p224-primes-squarefrees-t-t-n-eps/problem.pdf
@@ -2574,8 +2795,8 @@ problems:
   area: Number theory
   year: 2009
   paper: Bourgain et al., Acta Arith. 140 (2009)
-  status: OPEN
-  status_label: OPEN
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
   our_progress: No progress yet.
   slug: uniform-distribution-x-pseudopowers
   pdf: problems/p225-uniform-distribution-x-pseudopowers/problem.pdf
@@ -2934,7 +3155,18 @@ problems:
   paper: Bourgain–Rudnick, Ann. Henri Poincare 12 (2011)
   status: OPEN
   status_label: OPEN
-  our_progress: 'verified (passed hostile audit and blind reconstruction): on every compact real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature K_phi <= exp(C_M sqrt(E)), with C_M depending on the surface only through the Donnelly-Fefferman constants (effective, not computed), which answers the weaker question of Bourgain and Rudnick (any explicit bound); also K_phi <= 2 pi l(l-1) on the round sphere, explicit bounds on flat tori of any lattice and flat Klein bottles, and bounds of order sqrt(E) for separable eigenfunctions; the reduction on tori of revolution passed a hostile audit but was not reconstructed blind; the bound K_phi << E and any polynomial bound remain open'
+  our_progress: 'verified (passed two hostile audits and a blind reconstruction): on every compact
+    real-analytic surface every real eigenfunction with eigenvalue E >= 1 has total nodal curvature
+    K_phi <= C_M E, for all three definitions of total curvature in the source; this is the stronger
+    form of the question, the order E is attained on the flat torus, and C_M depends only on the
+    surface and is not computed. For smooth metrics K_phi <= C_M (E + sqrt(E) L) with L the length of
+    the nodal set. In one disc of radius about E^(-1/2) with doubling exponent N the bound is C (1+N)
+    log(2+N); in this local bound the logarithm is necessary, already for harmonic functions. The two
+    definitions with polygons, the local bound for equations with a potential, the necessity of the
+    logarithm and the example on the torus passed the two audits only. No human expert has checked the
+    proof. Earlier: explicit bounds on the round sphere (2 pi l(l-1)), flat tori and flat Klein
+    bottles, and order sqrt(E) for separable eigenfunctions. Open: C_M E for all smooth metrics,
+    explicit constants, lower bounds'
   slug: total-curvature-nodal-sets-real-analytic-surface
   pdf: problems/p257-total-curvature-nodal-sets-real-analytic-surface/problem.pdf
   solution: ''
@@ -3001,10 +3233,21 @@ problems:
   paper: Bourgain, J. Anal. Math. 117 (2012)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'partial (AI-generated, not refereed, not checked by a human; passed one hostile
+    audit; the statement on the density of states also reconstructed independently, with the gap as a
+    hypothesis; the others audit only): for every small lambda and abs(E) <= 2 - delta the averages
+    P_l with l = lambda^(-tau) contract functions with frequencies between lambda^(-m) and
+    exp(lambda^(-tau/12)) by the factor lambda^k; for a fixed lambda these are finitely many
+    frequencies, so the question stays open; with l independent of lambda the cut-off K(lambda) would
+    have to grow faster than every power of 1/lambda; the integrated density of states and the
+    Lyapunov exponent are, up to exp(-lambda^(-1/12)), functions with C^k norm at most lambda^(-C).
+    Smaller scales (even a Lipschitz bound) and higher frequencies stay open'
   slug: uniform-high-frequency-contraction-b-cocycle-mea
   pdf: problems/p263-uniform-high-frequency-contraction-b-cocycle-mea/problem.pdf
   solution: ''
+  links:
+  - - paper (PDF)
+    - papers/p311-gap-window-anderson-bernoulli.pdf
 - id: P264
   title: Zaremba's conjecture with A = 5
   area: Number theory
@@ -3233,7 +3476,13 @@ problems:
   paper: Bourgain–Klein, Invent. Math. 194 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction), partial: (1) in every
+    dimension d >= 2 the integrated density of states is continuous at every energy, with a modulus of
+    log type, for alloy-type potentials with any non-degenerate single-site law of bounded support
+    (atoms and Bernoulli allowed) and for repulsive Poisson potentials; for d >= 4 this settles a
+    point named as unknown by Germinet and Klein; (2) for every ergodic action of R^d it is continuous
+    for all sampling functions f in C(Omega) outside a meagre and Haar null set. General ergodic
+    potentials stay open for d >= 4'
   slug: continuity-ids-continuum-ergodic-operators-d
   pdf: problems/p284-continuity-ids-continuum-ergodic-operators-d/problem.pdf
   solution: ''
@@ -3311,7 +3560,12 @@ problems:
   paper: Bourgain et al., Comm. Math. Phys. 333 (2015)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'passed hostile audit (no blind reconstruction), partial: on the flat torus T^n with
+    n = 3 or n >= 4 even, and on every rational flat torus of these dimensions, the uniform resolvent
+    estimate fails on the region abs(Im zeta) >= delta for every delta > 0, because the L^2 ->
+    L^(2n/(n-2)) norms of the projections onto single eigenspaces are unbounded (n = 3, 4 follow from
+    published results; for even n >= 6 we found no earlier proof). Odd n >= 5 and almost every
+    irrational torus stay open'
   slug: dks-uniform-resolvent-bounds-abs-im-zeta-delta
   pdf: problems/p291-dks-uniform-resolvent-bounds-abs-im-zeta-delta/problem.pdf
   solution: ''
@@ -3421,9 +3675,13 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2013
   paper: Bourgain–Burq–Zworski, JEMS 15 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: 'verified (passed hostile audit and blind reconstruction), partial: on the standard
+    torus of every dimension d the observability inequality from every non-empty open set and in every
+    time T > 0 holds for real bounded time-independent potentials in W^{s,1}(T^d) with some s > 0 (for
+    example bounded functions of bounded variation); as far as we know new for d >= 4. General V in
+    L^infty(T^n), n >= 4, stays open'
   slug: schroedinger-observability-t-n-l-infty-potential
   pdf: problems/p301-schroedinger-observability-t-n-l-infty-potential/problem.pdf
   solution: ''
@@ -3434,8 +3692,10 @@ problems:
   paper: Bourgain–Burq–Zworski, JEMS 15 (2013)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): sharp constant and surfaces
-    of revolution (the sphere case is Kerdelhue 2013); tori T^d, d >= 3, open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): on the standard torus T^d
+    the map is Lipschitz on bounded subsets of L^p for all p > d/2 if and only if Bourgain''s conjecture
+    on eigenfunctions (P112) holds, and at p = d/2 it is discontinuous for d = 3 and all even d; before:
+    sharp constant on spheres and surfaces of revolution (the sphere case is Kerdelhue 2013)'
   slug: lipschitz-dependence-propagator-rough-potentials
   pdf: problems/p302-lipschitz-dependence-propagator-rough-potentials/problem.pdf
   solution: ''
@@ -3484,7 +3744,16 @@ problems:
   paper: Bourgain, arXiv:1303.2881 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the random wave model can
+    be implemented deterministically on every round sphere S^d, d >= 2 (the literal reading of the
+    question): sums of N zonal harmonics of degree l with separated poles, log N = o(log l), have the
+    Gaussian local limit at a random point if and only if the pairs of poles, weighted by the squared
+    coefficients, become equidistributed; on every closed manifold M a sequence of eigenfunctions with
+    this Gaussian local limit has (vol(M) nu_d + o(1)) lambda^d nodal domains, lambda^2 the eigenvalue
+    (nu_d the Nazarov-Sodin constant; the lower bound for flat tori and domains is due to Ingremeau
+    2021); an explicit example on S^2. Gaussian at typical points only (high moments diverge). Open:
+    the arithmetic hyperbolic case that Bourgain mentions, Hecke eigenfunctions and other natural
+    bases, manifolds without large multiplicities'
   slug: deterministic-random-wave-model-beyond-tori
   pdf: problems/p306-deterministic-random-wave-model-beyond-tori/problem.pdf
   solution: ''
@@ -3539,7 +3808,12 @@ problems:
   paper: Bourgain, arXiv:1307.6867 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'partial (AI-generated, not refereed, not checked by a human; passed one hostile
+    audit; audit only, not reconstructed independently): for every small lambda, without arithmetic
+    conditions, the gap inequality (0.12) holds for functions with frequencies between lambda^(-m), m
+    = 16/tau + O(1), and exp(lambda^(-tau/10)); at E = 0 the cut-off must be at least lambda^(2 -
+    1/(100 tau)). For a fixed lambda the window has finitely many frequencies; the inequality for all
+    high frequencies stays open'
   slug: restricted-spectral-gap-b-transfer-matrices-with
   pdf: problems/p311-restricted-spectral-gap-b-transfer-matrices-with/problem.pdf
   solution: ''
@@ -3616,7 +3890,12 @@ problems:
   paper: Bourgain, arXiv:1308.4422 (2013)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'a remark, not an answer and not an improvement of Faber-Krahn type: for stationary
+    Gaussian fields in the plane the mean number of closed level lines is given exactly by the mean
+    turning of the level lines over long arcs, the classical bound by the total curvature (Swerling
+    1962; 0.2251 for random plane waves) is never sharp, and for random plane waves a
+    computer-assisted estimate gives lim N/n < 0.1738, with the device by which L. Eriksson had
+    obtained 0.18856 (working paper, 15 December 2026); the question stays open'
   slug: faber-krahn-type-improvements-nodal-counts-rando
   pdf: problems/p318-faber-krahn-type-improvements-nodal-counts-rando/problem.pdf
   solution: ''
@@ -3625,8 +3904,8 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2013
   paper: Bourgain, arXiv:1308.4562 (2013)
-  status: OPEN
-  status_label: OPEN
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
   our_progress: No progress yet.
   slug: poisson-eigenvalue-statistics-b-all-small-coupli
   pdf: problems/p319-poisson-eigenvalue-statistics-b-all-small-coupli/problem.pdf
@@ -3795,7 +4074,19 @@ problems:
   paper: Bourgain–Bourgain-Chang, arXiv:1312.6164 (2013)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): for the cosine potential lambda cos(2 pi x) over the doubling map the Lyapunov exponent is uniformly positive, at every real energy, for every abs(lambda) >= 0.1125, with explicit constants: inf_E L >= 0.02066 for abs(lambda) >= 1, >= 0.00199 for 0.4 <= abs(lambda) <= 1, and positive constants on strips of 0.1125 <= abs(lambda) <= 0.4 (0.0015 at 0.35, 0.0002 at 0.20, 0.000005 near 0.1125); a computer-assisted proof of the finite-scale scheme of Bourgain and Bourgain-Chang (scale-N criteria with a bounded weight or a frame, certified dynamic programmes and interval arithmetic, exact coverage verifiers), each range also certified by an independent implementation with its own criterion; so, for this potential, positivity holds at every energy throughout the range abs(lambda) >= 2/5 in which the source observed positivity numerically on abs(E) <= sqrt 2 (for a sampling function not specified there), and the exceptional energies of Avila-Damanik-Zhang do not occur for abs(lambda) >= 0.1125; uniform positivity for 0 < abs(lambda) < 0.1125, and for other sampling functions, remains open'
+  our_progress: 'verified (passed hostile audit and blind reconstruction; AI-generated proof, not
+    checked by a human): positivity of the Lyapunov exponent at every real energy for non-constant
+    real trigonometric polynomials f, in both models of the source. For V(j) = lambda f(K^j x) with
+    any integer K >= 2 it holds for every lambda != 0, uniformly in E and in abs(lambda) >= lambda_1 >
+    0 (no explicit constant); this covers the cosine over the doubling map at every coupling. For V(j)
+    = lambda f(A^j x) with A in SL_2(Z) hyperbolic it holds for every lambda != 0 except possibly
+    lambda = +-1/abs(c), where c is the coefficient of f at the extreme frequency in the expanding
+    direction, uniformly on closed sets of couplings without 0 and these two values. At these two
+    values a zero occurs for some f over every such A; for given f this can be decided by linear
+    algebra, and for generic coefficients there is none (the last two statements passed the audit
+    only). For general real-analytic f positivity at every energy can fail in both models (Bjerklov).
+    Earlier: explicit constants for the cosine for abs(lambda) >= 0.1125 (computer-assisted), inf_E L
+    >= 0.02066 for abs(lambda) >= 1 and >= 0.00199 for 0.4 <= abs(lambda) <= 1'
   slug: positive-lyapunov-exponents-intermediate-couplin
   pdf: problems/p334-positive-lyapunov-exponents-intermediate-couplin/problem.pdf
   solution: ''
@@ -3828,7 +4119,7 @@ problems:
   paper: Alon–Bourgain, GAFA 24 (2014)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'observation, AI-produced, checked by a second reader, not audited: the graph on A in which x and y are joined when x != y and x + y is in A is the Cayley graph of the cyclic group A with connection set S_A = {s in A, s != 1, 1 + s in A}; so for abs(A) >= 3 a Hamilton cycle exists if and only if S_A generates A (by the theorem of Chen and Quimpo), and Jacobi sums give this for abs(A) >= 2 q^(3/4); for the squares, the case in which S_A contains a generator of A is in Sun (2019), Theorem 1.5(ii); the true thresholds remain open'
   slug: hamilton-cycles-subgroups-x-y
   pdf: problems/p337-hamilton-cycles-subgroups-x-y/problem.pdf
   solution: ''
@@ -4182,12 +4473,12 @@ problems:
   area: Harmonic analysis
   year: 2015
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
-  slug: tensor-powers-rademacher-sidon-systems
-  pdf: problems/p368-tensor-powers-rademacher-sidon-systems/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (part claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'the two-fold tensor of a uniformly bounded ψ₂ orthonormal system is Sidon: G. Pisier, Math. Res. Lett. 24 (2017), 893–932, Theorem 1.1. For Rademacher–Sidon systems (the note added in the source) the four-fold tensor is Sidon by the same paper; the three-fold tensor is Sidon and the two-fold tensor need not be, by L. Eriksson, AIRR working paper ARR-2026-7PS6KN0T34826TC6, 15 December 2026 (claimed, unrefereed), with a second proof by this project (see P372)'
 - id: P369
   title: 'E2-Ave: reverse of (radMaj) (BL Problem 10.3)'
   area: Harmonic analysis
@@ -4205,12 +4496,12 @@ problems:
   area: Harmonic analysis
   year: 2015
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: uniformly-bounded-orthonormal-system-finite-unio
-  pdf: problems/p370-uniformly-bounded-orthonormal-system-finite-unio/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed), negative answer: L. Eriksson, AIRR working paper ARR-2026-2BW50K12FP9PRBJT, version 1, 15 December 2026 (unrefereed, AI-developed), Theorem 1, constructs a real orthonormal system bounded by √2 and ψ₂ with constant at most 4/√3 that is not a finite union of Sidon systems. This project audited the proof (our audit) and proved the statement a second time from the statement alone (blind reconstruction). The Lean files of the author cover only a finite combinatorial core, not the theorem'
 - id: P371
   title: E2-StrongElton partition problem (BL Problem 10.5)
   area: Combinatorics, Boolean analysis, and theoretical computer science
@@ -4218,7 +4509,9 @@ problems:
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): the answer is no for every
+    gamma < 1, for real and for complex scalars, by a construction of L. Eriksson; the variant with
+    constants that depend on the space is open for general spaces of finite cotype'
   slug: e2-strongelton-partition-problem-bl-problem
   pdf: problems/p371-e2-strongelton-partition-problem-bl-problem/problem.pdf
   solution: ''
@@ -4227,12 +4520,12 @@ problems:
   area: Harmonic analysis
   year: 2015
   paper: Bourgain–Lewko, Ann. Inst. Fourier 67 (2017)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: rademacher-sidon-implies-fold-tensor-sidon
-  pdf: problems/p372-rademacher-sidon-implies-fold-tensor-sidon/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'Solved (claimed): the three-fold tensor of a Rademacher–Sidon system is Sidon, the two-fold tensor need not be. L. Eriksson, AIRR working paper ARR-2026-7PS6KN0T34826TC6, version 1, 15 December 2026 (unrefereed). This project found a second proof independently on 21 December 2026, with weaker constants; it passed our audit and blind reconstruction (paper)'
 - id: P373
   title: First-spacing estimate for the unperturbed cone
   area: Number theory
@@ -4320,7 +4613,7 @@ problems:
   our_progress: ''
   slug: ''
   pdf: ''
-  solution: status_early.md (arXiv:2610.14160; arXiv:2610.29946)
+  solution: 'arXiv:2610.14160 and arXiv:2610.29946 (two independent unrefereed preprints); also M. Lewko, ''Explicit uniformly bounded bases of homogeneous holomorphic polynomials in every dimension'', Palomar PALOMAR-2026-10-09-000004 (v2, 11 October 2026, unrefereed): an explicit orthonormal basis in every degree N and every dimension d >= 2, bounded on the closed unit ball by a constant depending only on d; the construction and its proof are formalized in Lean (theorem BourgainStatement.manuscript_main)'
 - id: P381
   title: bounded ONB of holomorphic polynomials on S_d
   area: Other
@@ -4660,7 +4953,10 @@ problems:
   paper: Bourgain–Kachkovskiy, GAFA 29 (2019)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): a negative partial result
+    for special phases of measure zero only (with v = cos and theta_2 = theta_1 + 1/2 arbitrarily
+    small contact interactions destroy dynamical localization); the question for almost every pair of
+    phases, for equal phases and for localization in the spectral sense stays open'
   slug: qp-analogue-multi-particle-decoupling-localizati
   pdf: problems/p411-qp-analogue-multi-particle-decoupling-localizati/problem.pdf
   solution: ''
@@ -4671,7 +4967,13 @@ problems:
   paper: Bourgain–Kachkovskiy, GAFA 29 (2019)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): for two particles in
+    almost opposite potentials (theta_2 close to theta_1 + 1/2) a strong contact interaction (|u| > 4
+    + 2 lambda for v = cos) creates absolutely continuous spectrum and ballistic pairs (announced in
+    2018-2019 by Bourgain, Jitomirskaya and Kachkovskiy; no published proof is known to us); for
+    exactly opposite potentials dynamical localization is destroyed for every coupling u outside a
+    countable set, so for arbitrarily small u; two particles in the same potential (theta_1 = theta_2)
+    remain open'
   slug: fiks-conjecture-interaction-induced-delocalizati
   pdf: problems/p412-fiks-conjecture-interaction-induced-delocalizati/problem.pdf
   solution: ''
@@ -4682,7 +4984,11 @@ problems:
   paper: Bourgain–Kachkovskiy, GAFA 29 (2019)
   status: OPEN
   status_label: OPEN
-  our_progress: No progress yet.
+  our_progress: 'verified (passed hostile audit and blind reconstruction): for the special phases
+    theta_2 = theta_1 + 1/2 and potentials with v(theta + 1/2) = -v(theta), dynamical localization
+    fails at the excluded energy f(0), also inside the non-interacting spectrum, for all values f(0)
+    outside a countable set; the type of the spectrum there and almost every pair of phases remain
+    open'
   slug: localization-excluded-energies-inside-non-intera
   pdf: problems/p413-localization-excluded-energies-inside-non-intera/problem.pdf
   solution: ''
@@ -4702,8 +5008,8 @@ problems:
   area: Number theory
   year: 2018
   paper: Bourgain–Demeter, arXiv:1811.11919 (2018)
-  status: OPEN
-  status_label: OPEN
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (claimed)
   our_progress: No progress yet.
   slug: refined-rudin-24n-maximizes-squares
   pdf: problems/p415-refined-rudin-24n-maximizes-squares/problem.pdf
@@ -4795,12 +5101,12 @@ problems:
   area: Partial differential equations and mathematical physics
   year: 2019
   paper: Bourgain–Li, Commun. Math. Phys. 372 (2019)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (part claimed)
-  our_progress: No progress yet.
-  slug: euler-l-non-continuity-l-p-vorticity-well-posedn
-  pdf: problems/p423-euler-l-non-continuity-l-p-vorticity-well-posedn/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: SOLVED (claimed; negative, dimension 2)
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'negative in dimension 2 (claimed): H. Choi, arXiv:2610.37653v1, Theorem 1.1 (with a proof in Lean, which this project compiled and checked), and independently T. Y. Hou, X. Qin, P. Song and W. Zhang, arXiv:2610.40553v1, Theorem 1.2, construct two different unforced Euler flows on R² with the same compactly supported initial vorticity in L^p, for every finite p. By short deductions of ours (our check; AI-generated, not checked by a human), the solution operator on smooth finite-energy data has no continuous extension to L²(R²) (from the same papers; also proved in Lean) or to L²(T^d), d ≥ 2 (from a manuscript of Tao Tao and Haiqi Zhang). All these sources are unrefereed. For finite-energy flows on R^d, d ≥ 3, the L² question is still open'
 - id: P424
   title: 'Bourgain–Demeter–Kemp Conjecture 9: ℓ⁴ decoupling for arbitrary real-analytic surfaces in R³'
   area: Harmonic analysis
@@ -4829,8 +5135,8 @@ problems:
   area: Ergodic theory
   year: 2022
   paper: Bourgain et al., Forum Math. Pi 11 (2023)
-  status: OPEN
-  status_label: OPEN (partial progress)
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED (part claimed)
   our_progress: No progress yet.
   slug: furstenberg-bergelson-leibman-conjecture-pointwi
   pdf: problems/p426-furstenberg-bergelson-leibman-conjecture-pointwi/problem.pdf

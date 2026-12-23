@@ -1,0 +1,5 @@
+A. exact, 700 random trees (L <= 7): all inequalities hold; largest used fraction of each bound:
+    {'lem5': 0.214, 'small': 0.001, 'nsmall': 1, 'nbig': 13022, 'K': 1.117, 'Gam': 0.613, 'b': 0.104, 'c': 0.381}
+B. L=12, thin sets: 13 small and 1055 big members; V(theta 1_I)/(2 beta V(theta)) <= 0.003; ||K|| seen 1.018 (<= 2); step (b), worst gain/bound 0.013
+C. Lemma 6, combination of h^{k_1},...,h^{k_r}: smallest (value / bound c_1) = 1.571 (must be >= 1), exact evaluation
+D. Riesz products on one tree, L=12, levels m = [1, 4, 8]: ||theta|| = 2.7305, max ||R|| = 2.8022, E[e_j R] = f^j theta ok (allowed bound 195.2)

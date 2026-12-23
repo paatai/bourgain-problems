@@ -1,0 +1,26 @@
+n=3, K = ellipsoid 1:1   : min over 250 random M of lhs/rhs of (3.1) = 1.000125   (theory: >= 1 if |F| = 0)
+n=3, K = ellipsoid 1:5   : min over 250 random M of lhs/rhs of (3.1) = 1.000132   (theory: >= 1 if |F| = 0)
+n=3, K = ellipsoid 1:0.2 : min over 250 random M of lhs/rhs of (3.1) = 1.000029   (theory: >= 1 if |F| = 0)
+n=3, K = cylinder        : min over 250 random M of lhs/rhs of (3.1) = 0.904420   (theory: >= 1 if |F| = 0)
+n=3: quasi-convexity of P in the data (p,b): violations 0 of 200, worst relative gap 0.0e+00
+n=3: (4.3): min of Delta(s) / [m k_m R(t(s))^(m-1) (1/2)E max(U,U') N(s)] over random bodies with flat top = 2.0082 (theory >= 1)
+n=4, K = ellipsoid 1:1   : min over 250 random M of lhs/rhs of (3.1) = 1.000101   (theory: >= 1 if |F| = 0)
+n=4, K = ellipsoid 1:5   : min over 250 random M of lhs/rhs of (3.1) = 1.000050   (theory: >= 1 if |F| = 0)
+n=4, K = ellipsoid 1:0.2 : min over 250 random M of lhs/rhs of (3.1) = 1.000023   (theory: >= 1 if |F| = 0)
+n=4, K = cylinder        : min over 250 random M of lhs/rhs of (3.1) = 0.855517   (theory: >= 1 if |F| = 0)
+n=4: quasi-convexity of P in the data (p,b): violations 0 of 200, worst relative gap 0.0e+00
+n=4: (4.3): min of Delta(s) / [m k_m R(t(s))^(m-1) (1/2)E max(U,U') N(s)] over random bodies with flat top = 2.9696 (theory >= 1)
+(D)  m : m E max/(2 E U)   Lambda_0 = m (E sqrt U)^2/E U    m*E U
+      2 : 1.27324          1.82779                  1.27324
+      3 : 2.00000          2.66667                  1.50000
+      4 : 2.71624          3.50935                  1.69765
+      5 : 3.42857          4.35374                  1.87500
+      6 : 4.13904          5.19904                  2.03718
+      7 : 4.84848          6.04486                  2.18750
+      8 : 5.55731          6.89103                  2.32821
+      9 : 6.26573          7.73743                  2.46094
+     10 : 6.97388          8.58398                  2.58690
+     11 : 7.68183          9.43066                  2.70703
+     12 : 8.38963          10.27742                  2.82207
+(E) m=2: Lambda_0=1.8278, delta=0.1260, v=0.672, q_0=0.0142, eta=0.00022, M=1278.7: min_x [E_Q chi(x+h+xi) - (1-delta)chi(x)] = 9.000 (theory >= 0)
+(E) m=3: Lambda_0=2.6667, delta=0.1957, v=0.889, q_0=0.0193, eta=0.00047, M=678.1: min_x [E_Q chi(x+h+xi) - (1-delta)chi(x)] = 9.000 (theory >= 0)

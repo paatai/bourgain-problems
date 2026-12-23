@@ -1,0 +1,30 @@
+% AI-generated (second audit of P027, 22 December 2026). Two texts for the credit of the test function in Remark 7(3), for the version
+% paper sha256 32c04fff... Both were compiled in a scratch copy (12 pages, no warning). The numbering of the paper does not change.
+%
+% Reference for both:
+
+\bibitem[Fo79]{Fo79} J.~J.~F.~Fournier, \emph{On a theorem of Paley and the Littlewood conjecture}, Ark. Mat. \textbf{17} (1979), no.~1--2, 199--216.
+
+% ---------------------------------------------------------------------------------------------------------------------------------
+% VERSION A (smallest change). Replace the last sentence of Remark 7(3), "We did not check whether this construction of $F$ is known.", by:
+
+Explicit functions of this kind are known. With Schur's algorithm Fournier \cite[Theorem~3]{Fo79} constructs a trigonometric polynomial $P$ such that $\norm P_\infty\le8^{1/2}$, $\hat P(-4^j)=n^{-1/2}$ for $1\le j\le n$, and $\hat P(k)=0$ for all other $k\le0$; for an earlier procedure he refers to Nehari \cite[p.~200]{Fo79}. If we take $P$ in place of $P_n$, $q_j=4^j$, $N=4^{n+1}$ and the function $\rho$ of Lemma~\ref{lem:kernel}, then the same argument gives \eqref{eq:wn} with other constants, and so it also gives (ii).
+
+% ---------------------------------------------------------------------------------------------------------------------------------
+% VERSION B (shorter and stronger; replaces the whole item (3)). It gives the lower bound of Proposition 5, and so all of Theorem 1.
+% If it is used: in "The idea" write "(In Remark~\ref{rem:exponent}(3) this step is replaced by an explicit test function.)", and the
+% Provenance has to be changed too (see AUDIT-SECOND.md, Section 11).
+
+(3) In the proof of Proposition~\ref{prop:lower} an explicit test function can replace the theorem of F.\ and M.~Riesz and Paley's inequality. The function comes from Schur's algorithm, which Nehari and Fournier used for such purposes \cite[p.~200 and Section~3]{Fo79}. Let $c=(2n)^{-1/2}$ and $t_n=1$, and for $j=n,n-1,\dots,1$ let $b_j=c/t_j$ and $t_{j-1}=t_j(1-b_j^2)$. Since $t_{j-1}^2\ge t_j^2-2c^2$, we have $t_j^2\ge j/n$ and $b_j\le(2j)^{-1/2}<1$ for $1\le j\le n$. Let $P_0=0$ and
+\[
+P_j=\frac{P_{j-1}+b_jz^{-4^j}}{1+b_jz^{4^j}P_{j-1}}\qquad(1\le j\le n).
+\]
+If $\abs v=1$ and $0\le b<1$, then $p\mapsto(p+b\bar v)/(1+bvp)$ maps the closed unit disc into itself. So $\abs{P_j}\le1$ on $\T$. With $P=P_{j-1}$, $b=b_j$ and $v=z^{4^j}$ we have
+\[
+P_j=b\bar v+(1-b^2)P+(1-b^2)\sum_{m\ge1}(-b)^mv^mP^{m+1},
+\]
+and the series converges uniformly. If $\hat P(k)=0$ for $k<-4^{j-1}$, then $v^mP^{m+1}$ has only coefficients at $k\ge m4^j-(m+1)4^{j-1}>0$. So by induction $\hat P_n(-4^j)=b_jt_j=c$ for $1\le j\le n$, and $\hat P_n(k)=0$ for all other $k\le0$. Hence $F=2^{1/2}P_n-n^{-1/2}\sum_{j=1}^nz^{-4^j}$ is in $A$. Let $K$ and $\Phi$ be as in the proof of Proposition~\ref{prop:lower}. By \eqref{eq:small}
+\[
+\abs{\Phi(F)}\le2^{1/2}K+n^{-1/2}\sum_{j=1}^n\abs{\Phi(z^{-4^j})}\le(2^{1/2}+1)K .
+\]
+On the other hand $\Phi(F)=(\rho*F)(1)$. If $\hat\rho(-4^j)=\kappa$ for $1\le j\le n$, as for all functions $\rho$ in this paper, then $\abs{\Phi(F)}\ge n^{1/2}\kappa-2^{1/2}M$. So $(2^{1/2}+1)\norm V\ge n^{1/2}\kappa-2^{1/2}M$, which is slightly more than Proposition~\ref{prop:lower} says.

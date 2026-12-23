@@ -1,0 +1,915 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Sums of Riesz transforms of bounded functions: a question of Bourgain and Brezis for critical Besov and Triebel-Lizorkin spaces},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\mathrm{i}}
+\newcommand{\vphi}{\varphi}
+\newcommand{\BMO}{\mathrm{BMO}}
+\newcommand{\lb}{\langle}
+\newcommand{\rb}{\rangle}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Per}{Per}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[Sums of Riesz transforms of bounded functions]{Sums of Riesz transforms of bounded functions:\\ a question of Bourgain and Brezis\\ for critical Besov and Triebel--Lizorkin spaces}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46E35, 42B35; Secondary 42B20, 35F05}
+\keywords{Riesz transforms, bounded mean oscillation, divergence equation, Bourgain--Brezis estimates, Besov-type spaces, Triebel--Lizorkin-type spaces, $Q$ spaces, rearrangement-invariant spaces}
+
+\begin{abstract}
+Bourgain and Brezis (2003) asked for which function spaces $X$ with $W^{1,d}\subset X\subset\BMO$ every $F\in X$ is a sum $\sum_{j=1}^dR_jY_j$ of Riesz transforms of bounded functions $Y_j$ (weak form), or even of functions $Y_j\in L^\infty\cap X$ if the Riesz transforms are bounded on $X$ (strong form). We do not characterize these spaces in general. We decide the question for two scales of critical spaces on $\R^d$, $d\ge2$: the Besov and Triebel--Lizorkin spaces $B^s_{p,q}$ and $F^s_{p,q}$ with Morrey-type norms, where $1\le p<\infty$, $1\le q\le\infty$ and $0\le s\le d/p$. The weak form holds if and only if $s>1/p$, or the space is $B^{1/p}_{p,1}$, or it is $F^1_{1,q}$. For those spaces of the two scales that contain $\dot W^{1,d}$, the strong form holds if and only if $s>1/p$. So the space $Q_\alpha(\R^d)$, $0<\alpha<1$, has both properties if and only if $\alpha>1/2$. The space $B^{1/p}_{p,1}$, $1<p<\infty$, is invariant under the Riesz transforms and has the weak but not the strong property. We also prove the strong form for all Sobolev spaces $\dot W^1E\subset\BMO$ over rearrangement-invariant spaces $E$ with Boyd indices strictly between $0$ and $1$, for example for $\dot W^1L^{d,\infty}$. For the classical critical spaces, that is for $s=d/p$, most of these results were known. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $d\ge2$ and let $R_j=\partial_j(-\Delta)^{-1/2}$, $1\le j\le d$, be the Riesz transforms. By a theorem of Fefferman and Stein \cite{FS72} every $F\in\BMO$ can be written as $F=Y_0+\sum_{j=1}^dR_jY_j$ with bounded functions $Y_0,\dots,Y_d$. Bourgain and Brezis \cite[Theorem~1]{BB03} proved that the function $Y_0$ is not needed if $F\in W^{1,d}$, and that in this case $Y_1,\dots,Y_d$ can be taken in $L^\infty\cap W^{1,d}$. Then they write (pp.~395--396):
+
+\begin{quote}\small
+This raises the question what are the function spaces $X$, $W^{1,d}\subset X\subset\BMO$, such that every $F\in X$ has a decomposition
+\[
+(1.10)\qquad F=\sum_{j=1}^dR_jY_j
+\]
+where $Y_j\in L^\infty$ or (assuming the Riesz transforms bounded on $X$) the stronger property $Y_j\in L^\infty\cap X$.
+\end{quote}
+
+\noindent We say that a space $X\subset\BMO$ has \emph{property} (W) if every $F\in X$ is of the form
+\begin{equation}\label{eq:dec}
+F=\sum_{j=1}^dR_jY_j
+\end{equation}
+with $Y_1,\dots,Y_d\in L^\infty$, and that $X$ has \emph{property} (S) if every $F\in X$ is of this form with $Y_1,\dots,Y_d\in L^\infty\cap X$. On $\R^d$ the elements of $\BMO$ are functions modulo constants, and \eqref{eq:dec} is an identity modulo constants. There $Y_j\in L^\infty\cap X$ means that $Y_j$ is a bounded function and that its class modulo constants belongs to $X$. On the torus the right side of \eqref{eq:dec} has mean value zero, and \eqref{eq:dec} is an identity for $F$ minus its mean value. Bourgain and Brezis work on the torus $\T^d$. We work on $\R^d$, and we treat the torus in Section~\ref{sec:torus}, with the same results for the two scales.
+
+Let $\cW$ be the set of all $F\in\BMO/\R$ of the form \eqref{eq:dec} with bounded $Y_j$. Then (W) means that $X\subset\cW$. By duality $\cW$ is the dual space of $\dot W^{1,1}$ (see Lemma~\ref{lem:dual}). This is a reformulation and not an answer to the question, because it does not tell for a given space $X$ whether $X\subset\cW$. In this paper we decide (W) and (S) for some families of spaces. A characterization of all spaces with (W) or with (S) is not given here, and as far as we know it stays open.
+
+\subsection{The spaces}\label{subsec:spaces}
+Let $\Delta_j$, $j\in\Z$, be the Littlewood--Paley operators on $\R^d$; the symbol of $\Delta_j$ is supported in $\{2^{j-1}<|\xi|<2^{j+1}\}$, see Section~\ref{subsec:notation}. For $1\le p<\infty$, $1\le q\le\infty$ and $0\le s\le d/p$ let $B^s_{p,q}$ and $F^s_{p,q}$ be the spaces of all $F\in\BMO(\R^d)/\R$ for which the norm
+\begin{equation}\label{eq:Bnorm}
+\|F\|_{B^s_{p,q}}=\sup_{B}\,r^{s-\frac dp}\Bigl(\sum_{2^{-j}\le r}\bigl(2^{js}\|\Delta_jF\|_{L^p(B)}\bigr)^q\Bigr)^{1/q}
+\end{equation}
+or
+\begin{equation}\label{eq:Fnorm}
+\|F\|_{F^s_{p,q}}=\sup_{B}\,r^{s-\frac dp}\Bigl\|\Bigl(\sum_{2^{-j}\le r}\bigl(2^{js}|\Delta_jF|\bigr)^q\Bigr)^{1/q}\Bigr\|_{L^p(B)}
+\end{equation}
+is finite. The supremum is over all balls $B$ of $\R^d$, and $r$ is the radius of $B$. If $q=\infty$, the sums are replaced by suprema. These spaces are \emph{critical}: up to equivalence the norms are invariant under all dilations $F\mapsto F(t\,\cdot)$, $t>0$. For $s=d/p$ the spaces are the classical homogeneous spaces $\dot B^{d/p}_{p,q}$ and $\dot F^{d/p}_{p,q}$. For $s<d/p$ they are the Besov-type and Triebel--Lizorkin-type spaces $\dot B^{s,\tau}_{p,q}$ and $\dot F^{s,\tau}_{p,q}$, $\tau=\frac1p-\frac sd$, in the notation of \cite{YY13}. Some examples are
+\begin{itemize}
+\item $F^0_{2,2}=\BMO$ and $F^1_{d,2}=\dot W^{1,d}$;
+\item $B^\alpha_{2,2}=F^\alpha_{2,2}=Q_\alpha(\R^d)$ for $0<\alpha<1$, see \cite[Proposition~1(v)]{YY13};
+\item for $1<p\le d$ the Morrey--Sobolev space of all $F$ with $\sup_Br^{p-d}\int_B|\nabla F|^p<\infty$, which is $F^1_{p,2}$ (Lemma~\ref{lem:morrey}).
+\end{itemize}
+The question was asked for spaces that contain $\dot W^{1,d}$. All spaces $B^s_{p,q}$ and $F^s_{p,q}$ with $s<\min(1,\frac dp)$ have this property, and also some of the spaces with $s=\min(1,\frac dp)$, for example all with $q\ge d$ (Lemma~\ref{lem:basic}(d)). Our results do not need this condition.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, $1\le p<\infty$, $1\le q\le\infty$ and $0\le s\le d/p$.
+
+\textup{(a)} The space $B^s_{p,q}$ has property \textup{(W)} if and only if $s>\frac1p$ or $(s,q)=(\frac1p,1)$. The space $F^s_{p,q}$ has property \textup{(W)} if and only if $s>\frac1p$ or $s=p=1$.
+
+\textup{(b)} Let $p>1$, or let $p=1$ and $s\le1$. Then $B^s_{p,q}$ has property \textup{(S)} if and only if $s>\frac1p$. The same is true for $F^s_{p,q}$.
+\end{theorem}
+
+Only the case $p=1$, $s>1$ is not covered by (b). By (a) these spaces have property (W). We do not know whether they have property (S), except for $F^d_{1,q}$ and $B^d_{1,1}$, which are contained in $L^\infty$, so that one can take $Y_j=-R_jF$. No space with $p=1$, $s>1$ contains $\dot W^{1,d}$ (Lemma~\ref{lem:basic}(d)), so these spaces are outside the range of the question. Hence, for the spaces of the two scales with $\dot W^{1,d}\subset X\subset\BMO$, Theorem~\ref{thm:main} decides both parts of the question.
+
+\begin{corollary}\label{cor:examples}
+\textup{(i)} For $0<\alpha<1$ the space $Q_\alpha(\R^d)$ has property \textup{(W)} if and only if $\alpha>\frac12$, and it has property \textup{(S)} if and only if $\alpha>\frac12$.
+
+\textup{(ii)} For $1<p\le d$ the Morrey--Sobolev space of all $F$ with $\sup_Br^{p-d}\int_B|\nabla F|^p<\infty$ has property \textup{(S)}.
+
+\textup{(iii)} The classical spaces $\dot B^{d/p}_{p,q}(\R^d)$ and $\dot F^{d/p}_{p,q}(\R^d)$ have property \textup{(S)} for $1<p<\infty$ and $1\le q\le\infty$.
+\end{corollary}
+
+At the endpoint $s=1/p$ the two properties are different, also for spaces that satisfy all the assumptions of Bourgain and Brezis:
+
+\begin{theorem}\label{thm:differ}
+Let $X=B^{1/p}_{p,1}$ with $1<p<\infty$, or $X=F^1_{1,q}$ with $2\le q\le\infty$. Then $\dot W^{1,d}\subset X\subset\BMO$, the space $X$ is invariant under translations, dilations and Riesz transforms, and $X$ has property \textup{(W)} but not property \textup{(S)}.
+\end{theorem}
+
+Let $E$ be a rearrangement-invariant Banach function space on $\R^d$ in the sense of \cite{BS88}, and let $\dot W^1E$ be the space of all locally integrable $F$ with $\nabla F\in E$, modulo constants, with the norm $\|\nabla F\|_E$.
+
+\begin{theorem}\label{thm:ri}
+The following statements are equivalent: \textup{(i)} $\dot W^1E$ has property \textup{(W)}; \textup{(ii)} $\dot W^1E\subset\BMO$; \textup{(iii)} $E\subset L^{d,\infty}$. If the Boyd indices of $E$ lie strictly between $0$ and $1$, then these statements are also equivalent to \textup{(iv)} $\dot W^1E$ has property \textup{(S)}.
+\end{theorem}
+
+For example, $\dot W^1L^{d,q}$ has property (S) for all $1\le q\le\infty$. Finally, Theorems~\ref{thm:main} and~\ref{thm:differ} and Corollary~\ref{cor:examples} also hold on the torus. The definitions and the changes in the proofs are in Section~\ref{sec:torus}.
+
+\subsection{What was known}\label{subsec:known}
+\emph{Property} (S). This property was known for the classical critical spaces, that is for $s=d/p$: for $W^{1,d}$ by Bourgain and Brezis \cite{BB03}; for $\dot F^{d/p}_{p,q}$ by Bousquet, Mironescu and Russ \cite[Theorem~1.1]{BMR13} (on $\T^d$, for $2\le q\le p$ and $d/p>1/2$) and by Bousquet, Russ, Wang and Yung \cite[Theorems~1.1 and~1.2]{BRWY19} (for $1<p,q<\infty$); for $\dot B^{d/p}_{p,q}$ with $1<p,q<\infty$ by Curc\u{a} \cite[Theorem~3]{Cu25}, who remarks that the proof is technically the same as in \cite{BRWY19}. His thesis states the case $q=\infty$ too, without a written proof \cite[Theorem~5.42]{Cu20}. For $q=1$ the case of $\dot B^{d/p}_{p,1}$ is trivial, because this space is contained in $L^\infty$ and one can take $Y_j=-R_jF$. For the special case $\dot H^{d/2}$ see also Maz'ya \cite{Ma10} and Mironescu \cite{Mi10}. For Lorentz--Sobolev spaces Curc\u{a} \cite[Theorem~11]{Cu25} has a result with a loss: for $1<q<2\le p<\infty$ and $F$ in the space $\dot H^{d/p}L^{p,q}$ the functions $Y_j$ can be taken in $L^\infty\cap\dot H^{d/p}L^{p,2}$. Several preprints of 2026 contain further results for classical critical spaces and for differential forms, see for example \cite{Ar26,DDSWY26}. Curc\u{a} \cite[Theorem~2]{Cu26} considers the property $\operatorname{div}(L^\infty\cap X)=\operatorname{div}X$ for spaces $X$ on $\T^d$; for spaces on which the Riesz transforms are bounded it is the same as (S). Under mild assumptions on $X$ he shows that it passes from $X$ to the real interpolation spaces $(L^\infty,X)_{\theta,q}$, $0<\theta<1$, $1\le q<\infty$.
+
+\emph{Property} (W). For the classical critical spaces and for $\dot W^1L^{d,q}$ this property was known in a dual form from the work of Van Schaftingen, see \cite{VS06,VS10} and the survey \cite[Theorem~12 and the text after Open Problem~3.2]{VS14}. Cohen, DeVore and Tadmor proved it for $\dot W^1L^{d,\infty}$ \cite[Theorem~2.2]{CDT24}, and for all $F$ for which $f=(-\Delta)^{1/2}F$ satisfies the Morrey condition $\sup_Br^{1-d}\int_B|f|<\infty$ \cite[Theorem~2.5]{CDT24}. The last result contains Theorem~\ref{thm:main}(a) for $s>1$, for $B^1_{1,1}$, for $F^1_{1,q}$ with $q\le2$ (by the duality of tent spaces), and for some spaces with $s=1<p$, among them the Morrey--Sobolev spaces of Corollary~\ref{cor:examples}(ii). That $\cW\ne\BMO$ is also known: a bounded function of one variable has in general an unbounded Hilbert transform, and one can average in the other variables. We learned this argument from Janson \cite[proof of Theorem~5]{Ja77}. For families of smooth multipliers of degree $0$ Uchiyama \cite[Theorem~1 and Remark~1.2]{Uc82} has a rank condition on the symbols that is necessary and sufficient for such a decomposition of the functions in $\BMO$ with compact support. The symbols of $R_1,\dots,R_d$ are odd, so without the identity they do not satisfy it. For $Q_\alpha$ and all $0<\alpha<1$, Yang, Qian and Li \cite[Theorem~5.10]{YQL16} have a decomposition with an additional term $Y_0\in L^\infty\cap Q_\alpha$, as in the theorem of Fefferman and Stein. By Corollary~\ref{cor:examples}(i) this term can be omitted if and only if $\alpha>\frac12$.
+
+\emph{The question of Bourgain and Brezis.} Liu and Xiao \cite[Theorem~4.4]{LX21} describe the space $\cW$ by duality and consider this as a solution of the question. As we said above, we see it as a reformulation.
+
+\emph{Rearrangement-invariant spaces.} In Theorem~\ref{thm:ri} the equivalence of (ii) and (iii) is, for functions on a cube, a theorem of Cianchi and Pick \cite[Theorem~3.1(ii)]{CP98}, and the step from (iii) to (i) is \cite[Theorem~2.2]{CDT24}. As far as we know, only the statement on property (S) is new, and only for $E\ne L^d$.
+
+\emph{The difference between the two properties.} Zhang \cite[Theorem~1.1]{Zh26} answered another question of Bourgain and Brezis in the negative. By duality his theorem implies that the space $H^{1/2}(\T^d)\cap\cW$ has property (W) and does not have property (S). This space contains $W^{1,d}$, but it is not invariant under the Riesz transforms. So the question on property (S), as it was asked, does not apply to it. The spaces in Theorem~\ref{thm:differ} are invariant.
+
+As far as we know, the following parts of our results are new: that property (W) fails below and at the exponent $s=1/p$ (for $\BMO=F^0_{2,2}$ this was known, see above); property (W) for $1/p<s<1$ with $s<d/p$, for $B^{1/p}_{p,1}$ with $p>1$, for $F^1_{1,q}$ with $q>2$, and for some of the spaces with $s=1<p$; property (S) for $1/p<s<d/p$ (and for $\dot F^{d/p}_{p,q}$ with $q\in\{1,\infty\}$, which is a routine extension of \cite{BRWY19}); that property (S) fails at $s=1/p$; and property (S) for $\dot W^1E$, $E\ne L^d$.
+
+\subsection{About the proofs}\label{subsec:ideas}
+\emph{Property} (W). By duality $F\in\cW$ means that $|\int F\,(-\Delta)^{1/2}u|\le C\int|\nabla u|$ for all test functions $u$. By the coarea formula it is enough to estimate the pairing with characteristic functions of sets $E$ of finite perimeter, scale by scale. We sort the dyadic cubes by the density of $\partial E$ in them. For each density there is a packing estimate, which is the only geometric input (Section~\ref{sec:weakpos}). Disjoint dyadic cubes in which $\partial E$ has a large density also occur in the dyadic boxing inequality of Spector, Stockdale and Stolyarov \cite[Lemma~1.14]{SSS25}; there they are selected by the density of $E$ and not of $\partial E$. If $F$ depends only on one variable, then $F\in\cW$ if and only if the Hilbert transform of $F$ is bounded. This gives the negative results (Section~\ref{sec:weakneg}).
+
+\emph{Property} (S) \emph{for} $s>1/p$. The proof in Section~\ref{sec:strong} is a version of the construction of Bourgain and Brezis, in the form that it has in \cite{BRWY19}. From there we take the majorants that vary slowly in one direction and the idea to cut off the scales at which the function is small compared with the previous scales. In \cite{BRWY19} the function is split into two parts, and a second product is needed. Here one product is enough, and the argument gives the full range $s>1/p$ for Morrey-type norms.
+
+\emph{The endpoint.} Let $X=B^{1/p}_{p,1}$ and suppose that $X$ has property (S). We apply (S) to $R_1F$, where $F\in X$ depends only on $x_1$ and $x_2$. This gives $F=Y+R_2Z$ with $Y\in L^\infty$, $Z\in X$ and norms at most $C\|F\|_X$. We test this identity on the hyperplane $x_1=0$ against a positive $1$-periodic density $w(x_2)$ with mean value $1$, namely a Riesz product with $n$ factors $1+\delta\cos(2\pi8^lx_2)$. The density varies slowly at every scale. Since $R_2Z$ contains a derivative in the direction $x_2$, its contribution is at most $C\delta\int_0^1w^*$, where $w^*$ is the maximal function of the partial products, and $\int_0^1w^*\le C(1+\delta^2n)$. On the other side the size of $\int_0^1w\log w$ is $\delta^2n$, and we can construct $F$ with $\|F\|_X\le C$ for which the test gives $c\,\delta^2n$. For small $\delta$ and large $n$ this is a contradiction (Section~\ref{sec:endpoint}). Zhang \cite[Section~2]{Zh26} also tests with a density on a hyperplane that has many scales; he uses a lacunary sum.
+
+\subsection{What stays open}\label{subsec:open}
+The question of Bourgain and Brezis for a general space $X$ stays open, for both properties. We do not know a condition on a general $X$, even a conjectural one, that decides property (S). In our two scales we do not know whether the spaces with $p=1$, $s>1$ have property (S), except for $F^d_{1,q}$ and $B^d_{1,1}$ (see the text after Theorem~\ref{thm:main}). Theorem~\ref{thm:ri} says nothing about property (S) if a Boyd index of $E$ is $0$ or $1$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}\label{subsec:notation}
+Throughout, $d\ge2$. All functions are real-valued, except Fourier transforms $\hat h(\xi)=\int h(x)e^{-\im x\cdot\xi}\,dx$. We write $B(x,r)$ for the open ball with centre $x$ and radius $r$, and $|A|$ for the Lebesgue measure of a set $A$. The operators $|D|=(-\Delta)^{1/2}$ and $R_i$ have the symbols $|\xi|$ and $\im\xi_i/|\xi|$, where $\im=\sqrt{-1}$. So
+\[
+R_i|D|=\partial_i,\qquad |D|=-\sum_{i=1}^dR_i\partial_i,\qquad\sum_{i=1}^dR_i^2=-1 .
+\]
+The letters $C$ and $c$ denote positive constants that depend only on $d$, on the parameters $p,q,s$ (or on the space $E$) and on fixed auxiliary functions. They may change from line to line.
+
+For a function $h$ on $\R^d$ and $j\in\Z$ let $h_{(j)}(x)=2^{jd}h(2^jx)$. The Fourier transform of $h_{(j)}$ is $\hat h(2^{-j}\xi)$. Let $N(x)=(1+|x|)^{-4d-4}$. If $h$ is a Schwartz function, then $|h_{(j)}|\le C_hN_{(j)}$ for all $j$.
+
+We fix a radial function $\vphi\ge0$ in $C_c^\infty(\{\frac12<|\xi|<2\})$ with $\sum_{j\in\Z}\vphi(2^{-j}\xi)=1$ for $\xi\ne0$. Let $\kappa$ be the function with $\hat\kappa=\vphi$ and let $\Delta_jF=\kappa_{(j)}*F$. If $|j-l|\ge2$, then $\vphi(2^{-j}\cdot)$ and $\vphi(2^{-l}\cdot)$ have disjoint supports. Hence
+\begin{equation}\label{eq:repr}
+\Delta_jF=\tilde\kappa_{(j)}*\Delta_jF,\qquad\text{where }\ \hat{\tilde\kappa}(\xi)=\vphi(\xi/2)+\vphi(\xi)+\vphi(2\xi).
+\end{equation}
+
+Let $\cS_0$ be the space of all real Schwartz functions $h$ for which $\hat h$ has compact support in $\R^d\setminus\{0\}$. The operators $|D|$ and $R_i$ map $\cS_0$ into itself, and $|D|$ is a bijection of $\cS_0$. Every $h\in\cS_0$ is a finite sum of functions $\Delta_jh$. The space $\cS_0$ is dense in the Hardy space $H^1$, and $\BMO/\R$ is the dual space of $H^1$. So an element $F$ of $\BMO/\R$ is determined by the numbers $\lb F,h\rb=\int Fh\,dx$, $h\in\cS_0$. The Riesz transforms are bounded on $\BMO/\R$ and from $L^\infty$ to $\BMO/\R$; they are given by $\lb R_iF,h\rb=-\lb F,R_ih\rb$. For these facts see \cite[Chapters~III and~IV]{St93}. If $L\in\cS_0$, then $L_{(j)}*F$ is defined for $F\in\BMO/\R$, and
+\begin{equation}\label{eq:LBMO}
+\|L_{(j)}*F\|_\infty\le C_L\|F\|_{\BMO},\qquad L_{(j)}*R_iF=(R_iL)_{(j)}*F .
+\end{equation}
+
+\subsection{Duality}\label{subsec:dual}
+
+\begin{lemma}\label{lem:dual}
+Let $F\in\BMO(\R^d)$ and $A\ge0$. There are $Y_1,\dots,Y_d\in L^\infty(\R^d)$ with $\sum_iY_i^2\le A^2$ almost everywhere and $F=\sum_iR_iY_i$ if and only if
+\begin{equation}\label{eq:dual}
+|\lb F,|D|u\rb|\le A\int|\nabla u|\,dx\qquad\text{for all }u\in\cS_0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $F=\sum_iR_iY_i$ and $u\in\cS_0$, then $\lb F,|D|u\rb=-\sum_i\int Y_i\,R_i|D|u\,dx=-\int Y\cdot\nabla u\,dx$, and \eqref{eq:dual} follows. Now let \eqref{eq:dual} hold. Then $\nabla u\mapsto-\lb F,|D|u\rb$ is a well-defined linear functional on the subspace $\{\nabla u:u\in\cS_0\}$ of $L^1(\R^d;\R^d)$, and its norm is at most $A$. By the Hahn--Banach theorem there is $Y\in L^\infty(\R^d;\R^d)$ with $|Y|\le A$ almost everywhere and $-\lb F,|D|u\rb=\int Y\cdot\nabla u\,dx=-\lb\sum_iR_iY_i,|D|u\rb$ for all $u\in\cS_0$. Since $|D|\cS_0=\cS_0$, we get $F=\sum_iR_iY_i$ in $\BMO/\R$.
+\end{proof}
+
+\subsection{Basic properties of the spaces}\label{subsec:basic}
+Let $X$ be one of the spaces $B^s_{p,q}$, $F^s_{p,q}$ with $1\le p<\infty$, $1\le q\le\infty$, $0\le s\le d/p$. For a sequence $g=(g_j)_{j\in\Z}$ of measurable functions on $\R^d$ we write $\|g\|_X$ for the right side of \eqref{eq:Bnorm} or \eqref{eq:Fnorm} with $g_j$ in place of $\Delta_jF$. So $\|F\|_X=\|(\Delta_jF)_j\|_X$. The following facts are clear. If $|g_j|\le|h_j|$ for all $j$, then $\|g\|_X\le\|h\|_X$. The triangle inequality holds. If $g^{(n)}_j\to g_j$ almost everywhere for each $j$, then $\|g\|_X\le\liminf_n\|g^{(n)}\|_X$ by Fatou's lemma. Finally
+\begin{equation}\label{eq:incl}
+B^s_{p,1}\subset B^s_{p,q}\subset B^s_{p,\infty},\qquad B^s_{p,1}\subset F^s_{p,q}\subset B^s_{p,\infty},
+\end{equation}
+and these inclusions have norm at most $1$.
+
+We also need the following estimate. If $2^{-j}\le r$, then for all $x_0\in\R^d$ and all $g$
+\begin{equation}\label{eq:mink}
+\bigl\|N_{(j)}*|g|\bigr\|_{L^p(B(x_0,r))}\le C\sum_{m\in\Z^d}(1+|m|)^{-4d-4}\,\|g\|_{L^p(B(x_0-rm,\,(1+\sqrt d)r))} .
+\end{equation}
+Indeed, the integral of $N_{(j)}$ over the cube $r(m+[0,1)^d)$ is at most $C(1+|m|)^{-4d-4}$, because $2^jr\ge1$; and if $x\in B(x_0,r)$ and $y$ is in this cube, then $x-y\in B(x_0-rm,(1+\sqrt d)r)$. So \eqref{eq:mink} follows from Minkowski's inequality.
+
+\begin{lemma}\label{lem:basic}
+Let $X$ be as above and let $F\in X$.
+
+\textup{(a)} $\|\Delta_jF\|_\infty\le C\|F\|_X$ for all $j\in\Z$.
+
+\textup{(b)} If $s>0$, then $\|F\|_{\BMO}\le C\|F\|_X$, and $X$ is complete.
+
+\textup{(c)} If $0\le s'<s$, then $B^s_{p,\infty}\subset B^{s'}_{p,1}$ with a continuous inclusion.
+
+\textup{(d)} If $s<\min(1,\frac dp)$, or if $s=\min(1,\frac dp)$ and $q\ge d$, then $\dot W^{1,d}\subset X$. If $p=1$ and $s>1$, then $\dot W^{1,d}\not\subset X$.
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:repr} we have $|\Delta_jF(x)|\le C\int N_{(j)}(x-y)|\Delta_jF(y)|\,dy$. We cover $\R^d$ by the balls $B_m=B(x+2^{-j}m,\sqrt d\,2^{-j})$, $m\in\Z^d$. By H\"older's inequality the integral over $B_m$ is at most $C(1+|m|)^{-4d-4}2^{jd/p}\|\Delta_jF\|_{L^p(B_m)}$, and $\|\Delta_jF\|_{L^p(B_m)}\le C2^{-js}2^{-j(d/p-s)}\|F\|_X$ by \eqref{eq:incl}. We sum over $m$.
+
+(b) Let $B=B(x_0,r)$ and let $h$ be a function with support in $B$, $|h|\le|B|^{-1}$ and $\int h=0$. Then $\sum_{|j|\le n}\Delta_jh\to h$ in $H^1$, so $\lb F,h\rb=\sum_j\lb\Delta_jF,h\rb$. If $2^{-j}>r$, then $|\lb\Delta_jF,h\rb|\le r\|\nabla\Delta_jF\|_\infty\le C2^jr\|F\|_X$, by (a) and \eqref{eq:repr}. If $2^{-j}\le r$, then by H\"older's inequality and \eqref{eq:incl}
+\[
+|\lb\Delta_jF,h\rb|\le|B|^{-1/p}\|\Delta_jF\|_{L^p(B)}\le C(2^jr)^{-s}\|F\|_X .
+\]
+The sum over $j$ is at most $C\|F\|_X$. The supremum over $h$ of $|\lb F,h\rb|$ is at least half of the mean of $|F-F_B|$ over $B$, where $F_B$ is the mean of $F$. So $\|F\|_{\BMO}\le C\|F\|_X$. If $(F_n)$ is a Cauchy sequence in $X$, then $F_n\to F$ in $\BMO/\R$ for some $F$, hence $\Delta_jF_n\to\Delta_jF$ uniformly for each $j$ by \eqref{eq:LBMO}, and $\|F_n-F\|_X\le\liminf_m\|F_n-F_m\|_X\to0$.
+
+(c) For a ball $B$ with radius $r$ we have
+\[
+r^{s'-\frac dp}\sum_{2^{-j}\le r}2^{js'}\|\Delta_jF\|_{L^p(B)}\le\sum_{2^{-j}\le r}(2^jr)^{s'-s}\|F\|_{B^s_{p,\infty}}\le C\|F\|_{B^s_{p,\infty}} .
+\]
+
+(d) Let $\nabla F\in L^d$. Then $F\in\BMO$, and by the Littlewood--Paley inequality and since $d\ge2$
+\begin{equation}\label{eq:LPd}
+\Bigl(\sum_j\bigl(2^j\|\Delta_jF\|_d\bigr)^d\Bigr)^{1/d}\le\Bigl\|\Bigl(\sum_j\bigl(2^j|\Delta_jF|\bigr)^2\Bigr)^{1/2}\Bigr\|_d\le C\|\nabla F\|_d .
+\end{equation}
+Let $B$ be a ball with radius $r$, and $2^{-j}\le r$. Then
+\[
+r^{s-\frac dp}2^{js}\|\Delta_jF\|_{L^p(B)}\le C(2^jr)^{s-\min(1,\frac dp)}\,2^j\|\Delta_jF\|_d .
+\]
+For $p\le d$ this follows from H\"older's inequality, and for $p>d$ from Bernstein's inequality $\|\Delta_jF\|_p\le C2^{j(1-\frac dp)}\|\Delta_jF\|_d$. If $s<\min(1,\frac dp)$, we sum over $j$ and get $F\in B^s_{p,1}\subset X$. If $s=\min(1,\frac dp)$ and $q\ge d$, then \eqref{eq:LPd} gives $F\in B^s_{p,q}$. For $X=F^s_{p,q}$ with $s=\frac dp<1$ we use that $B^s_{p,\min(p,q)}\subset F^s_{p,q}$ (Minkowski's inequality) and $\min(p,q)\ge d$. For $X=F^1_{p,q}$ with $p\le d$, $q\ge d$, H\"older's inequality on $B$ and \eqref{eq:LPd} give
+\begin{equation}\label{eq:hoelderF}
+r^{1-\frac dp}\Bigl\|\Bigl(\sum_{2^{-j}\le r}(2^j|\Delta_jF|)^q\Bigr)^{1/q}\Bigr\|_{L^p(B)}\le C\Bigl\|\Bigl(\sum_{j}(2^j|\Delta_jF|)^2\Bigr)^{1/2}\Bigr\|_{L^d}\le C\|\nabla F\|_d .
+\end{equation}
+
+Now let $p=1<s$ and suppose that $\dot W^{1,d}\subset X$. By the closed graph theorem $\|F\|_X\le C\|\nabla F\|_d$. Let $\chi\in C_c^\infty(B(0,1))$, $\chi\ne0$, and $F_n(x)=2^{-n}\cos(2^nx_1)\chi(x)$. Then $\|\nabla F_n\|_d\le C$. Since $\vphi=1$ on the unit sphere, $\|\Delta_nF_n-F_n\|_{L^1}\le C2^{-2n}$. So $\|F_n\|_X\ge2^{ns}\|\Delta_nF_n\|_{L^1(B(0,1))}\ge c2^{n(s-1)}$ for large $n$. This is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:peetre}
+Let $X$ be as above and $F\in X$. Let $f_j=\Delta_jF$ and
+\[
+f_j^*(x)=\sup_{z\in\R^d}|f_j(z)|\,(1+2^j|x-z|)^{-4d-2} .
+\]
+
+\textup{(a)} $\|(f_j^*)_j\|_X\le C\|F\|_X$.
+
+\textup{(b)} Let $L\in\cS_0$. There are an integer $a$ and a constant $C_L$ such that for all $j\in\Z$ and all $x,z$ with $|x-z|\le2^{3-j}\sqrt d$ we have $|L_{(j)}*F(z)|\le C_L\sum_{|l-j|\le a}f_l^*(x)$. Moreover $\|(L_{(j)}*F)_j\|_X\le C_L\|F\|_X$.
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:basic}(a), $f_j$ is bounded. By \eqref{eq:repr}, $|f_j(z)|\le C\int2^{jd}(1+2^j|z-y|)^{-4d-2}|f_j(y)|\,dy$. We multiply by $(1+2^j|x-z|)^{-4d-2}$, use $1+2^j|x-y|\le(1+2^j|x-z|)(1+2^j|z-y|)$, and take the supremum over $z$:
+\[
+f_j^*(x)\le C\int2^{jd}(1+2^j|x-y|)^{-4d-2}|f_j(y)|\,dy\le Cf_j^*(x)^{1/2}\int2^{jd}(1+2^j|x-y|)^{-2d-1}|f_j(y)|^{1/2}\,dy .
+\]
+Hence
+\begin{equation}\label{eq:peetre}
+f_j^*(x)^{1/2}\le C\int2^{jd}(1+2^j|x-y|)^{-2d-1}|f_j(y)|^{1/2}\,dy .
+\end{equation}
+Let $B=B(x_0,r)$, $2B=B(x_0,2r)$, $2^{-j}\le r$ and $x\in B$. The part of the integral over $2B$ is at most $C\cM(\one_{2B}|f_j|^{1/2})(x)$, where $\cM$ is the Hardy--Littlewood maximal operator. For $y\notin2B$ we have $|x-y|\ge r$, and $|f_j(y)|\le C\|F\|_X$. So on $B$
+\[
+f_j^*\le C\bigl(\cM(\one_{2B}|f_j|^{1/2})\bigr)^2+C(2^jr)^{-2d-2}\|F\|_X .
+\]
+The contribution of the last term to the norm is at most $C\|F\|_X$, because $\sum_{2^{-j}\le r}2^{js}(2^jr)^{-2d-2}\le Cr^{-s}$. For the first term and $X=B^s_{p,q}$ we use that $\cM$ is bounded on $L^{2p}$; so $\|(\cM(\one_{2B}|f_j|^{1/2}))^2\|_p\le C\|f_j\|_{L^p(2B)}$. For $X=F^s_{p,q}$ we use the vector-valued maximal inequality of Fefferman and Stein \cite[Section~II.1]{St93} in $L^{2p}(\ell^{2q})$ for the functions $\one_{2B}(2^{js}|f_j|)^{1/2}$, $2^{-j}\le r$; note that $1<2p<\infty$ and $1<2q\le\infty$. In both cases we get the bound $C\|F\|_X$.
+
+(b) Let the support of $\hat L$ be contained in $\{2^{-a}<|\xi|<2^a\}$. Then $L_{(j)}*F=\sum_{|l-j|\le a}L_{(j)}*f_l$, and
+\[
+|L_{(j)}*f_l(z)|\le f_l^*(x)\int|L_{(j)}(y)|\,(1+2^l|x-z+y|)^{4d+2}\,dy\le C_Lf_l^*(x)\qquad(|l-j|\le a).
+\]
+For the second statement we take $z=x$. If $2^{-j}\le r$ and $|l-j|\le a$, then $2^{-l}\le2^ar$. So we can replace each ball $B(x_0,r)$ by $B(x_0,2^ar)$ and use (a).
+\end{proof}
+
+By \eqref{eq:LBMO}, $\Delta_jR_iF=(R_i\kappa)_{(j)}*F$, and $R_i\kappa\in\cS_0$. So Lemma~\ref{lem:peetre}(b) shows that \emph{the Riesz transforms are bounded on $X$}. It also shows that another choice of $\vphi$ gives an equivalent norm. The norm is invariant under translations and under the dilations $F\mapsto F(2^m\,\cdot)$, $m\in\Z$, and $\sup_{t>0}\|F(t\,\cdot)\|_X$ is an equivalent norm that is invariant under all dilations.
+
+\section{Property (W): positive results}\label{sec:weakpos}
+
+\begin{proposition}\label{prop:weakpos}
+Let $X=B^{1/p}_{p,1}$ with $1\le p<\infty$, or let $X=F^1_{1,\infty}$. Then
+\[
+|\lb F,|D|u\rb|\le C\|F\|_X\int|\nabla u|\,dx\qquad\text{for all }F\in X,\ u\in\cS_0 .
+\]
+So $X$ has property \textup{(W)}.
+\end{proposition}
+
+\begin{proof}
+The last statement follows from Lemma~\ref{lem:dual}.
+
+\emph{Step 1. Reduction to sets.} Let $\vartheta\ge0$ be a radial function in $C_c^\infty(B(0,\frac14))$ with $\int\vartheta=1$, and let $\Phi=\Delta\vartheta$ be its Laplacian. Then $\hat\Phi(\xi)=-|\xi|^2\hat\vartheta(\xi)$. For $0<|\xi|\le2$ we have $\hat\vartheta(\xi)=\int\vartheta(x)\cos(x\cdot\xi)\,dx\ge\cos\frac12>0$, so $\hat\Phi(\xi)\ne0$. Let $\Psi\in\cS_0$ be the radial function with $\hat\Psi(\xi)=|\xi|\vphi(\xi)/\hat\Phi(\xi)$. Then $\vphi(2^{-j}\xi)|\xi|=2^j\hat\Psi(2^{-j}\xi)\hat\Phi(2^{-j}\xi)$. For $u\in\cS_0$ the sum $|D|u=\sum_j\Delta_j|D|u$ is finite, and hence
+\begin{equation}\label{eq:pairing}
+\lb F,|D|u\rb=\sum_j2^j\int G_j\,(\Phi_{(j)}*u)\,dx,\qquad G_j=\Psi_{(j)}*F .
+\end{equation}
+Since $\int\Phi=0$, we have $\Phi_{(j)}*u=\int_{-\infty}^\infty\Phi_{(j)}*\one_{\{u>t\}}\,dt$. By the coarea formula almost all sets $\{u>t\}$ have finite perimeter, and $\int_{-\infty}^\infty\Per(\{u>t\})\,dt=\int|\nabla u|\,dx$; see \cite[Chapter~5]{EG92}. So it is enough to prove that
+\begin{equation}\label{eq:sets}
+\sum_{j\in\Z}2^j\int|G_j|\,|\Phi_{(j)}*\one_E|\,dx\le C\|F\|_X\Per(E)
+\end{equation}
+for all measurable sets $E$ of finite perimeter. We fix $E$ and write $\mu=|D\one_E|$ for the perimeter measure. By Lemma~\ref{lem:peetre}(b) we have $\|(G_j)_j\|_X\le C\|F\|_X$.
+
+\emph{Step 2. Dyadic cubes.} For $\tau\in\{0,\frac13\}^d$ and $i\in\Z$ let
+\[
+\cD^\tau_i=\bigl\{2^{-i}\bigl(m+(-1)^i\tau+[0,1)^d\bigr):m\in\Z^d\bigr\},\qquad\cD^\tau=\bigcup_{i\in\Z}\cD_i^\tau .
+\]
+We write $\ell(Q)$ for the side length of a cube $Q$. For each $\tau$ the partition $\cD^\tau_{i+1}$ refines $\cD^\tau_i$, because $3\tau\in\Z^d$. In dimension one, a point of $2^{-i}\Z$ and a point of $2^{-i}(\Z\pm\frac13)$ have distance at least $2^{-i}/3$. Hence an interval of length at most $2^{-i}/3$ is contained in an interval of one of the two families. We use this in each coordinate for $i=j-3$. It follows that each ball $B(x,2^{-j})$ is contained in a cube $Q\in\bigcup_\tau\cD_{j-3}^\tau$, which has side length $\ell(Q)=2^{3-j}$.
+
+For a cube $Q$ let $\theta(Q)=\mu(Q)\ell(Q)^{1-d}$. Let $B(x,2^{-j})\subset Q$ and $\ell(Q)=2^{3-j}$. By the isoperimetric inequality in $Q$ we have $\min(|Q\cap E|,|Q\setminus E|)\le C\mu(Q)^{d/(d-1)}$. The support of $\Phi_{(j)}$ is in $B(0,2^{-j})$, and $\int\Phi=0$. Therefore
+\begin{equation}\label{eq:phi}
+|\Phi_{(j)}*\one_E(x)|\le C\min\bigl(1,\theta(Q)^{d/(d-1)}\bigr).
+\end{equation}
+For $Q\in\cD^\tau_{j-3}$ let $\alpha_Q=2^j\int_Q|G_j|\,dx$. By \eqref{eq:phi} the left side of \eqref{eq:sets} is at most
+\[
+C\sum_\tau\sum_{Q\in\cD^\tau}\alpha_Q\min\bigl(1,\theta(Q)^{d/(d-1)}\bigr).
+\]
+
+\emph{Step 3. Packing.} We fix $\tau$. For $k\in\Z$ let $\cL_k=\{Q\in\cD^\tau:2^k\le\theta(Q)<2^{k+1}\}$. We have $\theta(Q)\le\Per(E)\ell(Q)^{1-d}$, so the side lengths of the cubes in $\cL_k$ are bounded, and each cube of $\cL_k$ is contained in a maximal cube of $\cL_k$. The maximal cubes $P$ of $\cL_k$ are disjoint, and
+\begin{equation}\label{eq:maximal}
+\sum_P\ell(P)^{d-1}\le2^{-k}\sum_P\mu(P)\le2^{-k}\Per(E).
+\end{equation}
+We claim that for all $k$ and all $P\in\cL_k$
+\begin{equation}\label{eq:claim}
+\sum_{Q\in\cL_k,\,Q\subset P}\alpha_Q\le C\|F\|_X\,\ell(P)^{d-1} .
+\end{equation}
+Then \eqref{eq:sets} follows: by \eqref{eq:maximal} and \eqref{eq:claim} the sum over $\cD^\tau$ is at most
+\[
+C\|F\|_X\Per(E)\sum_{k\in\Z}2^{-k}\min\bigl(1,2^{(k+1)d/(d-1)}\bigr)=C'\|F\|_X\Per(E).
+\]
+To prove \eqref{eq:claim} we use the following packing estimate. Let $K\in\cL_k$ and $i\ge0$. The cubes $Q\in\cL_k$ with $Q\subset K$ and $\ell(Q)=2^{-i}\ell(K)$ are disjoint, so $2^k\sum_Q\ell(Q)^{d-1}\le\mu(K)\le2^{k+1}\ell(K)^{d-1}$. Hence
+\begin{equation}\label{eq:packing}
+\sum_{Q\in\cL_k,\,Q\subset K,\,\ell(Q)=2^{-i}\ell(K)}|Q|\le2\cdot2^{-i}|K| .
+\end{equation}
+
+\emph{Step 4. The claim for $X=B^{1/p}_{p,1}$.} Let $U_j$ be the union of all cubes $Q\in\cL_k$ with $Q\subset P$ and $\ell(Q)=2^{3-j}$. We have $|U_j|\le C2^{-j}\ell(P)^{d-1}$ by \eqref{eq:packing}. So by H\"older's inequality the left side of \eqref{eq:claim} is at most
+\[
+\sum_{2^{3-j}\le\ell(P)}2^j|U_j|^{1-\frac1p}\|G_j\|_{L^p(P)}\le C\ell(P)^{(d-1)(1-\frac1p)}\sum_{2^{3-j}\le\ell(P)}2^{j/p}\|G_j\|_{L^p(P)} .
+\]
+The cube $P$ is contained in a ball with radius $\sqrt d\,\ell(P)$. Hence the last expression is at most $C\ell(P)^{d-1}\|(G_j)_j\|_X$. Since $\|(G_j)_j\|_X\le C\|F\|_X$, this proves \eqref{eq:claim}.
+
+\emph{Step 5. The claim for $X=F^1_{1,\infty}$.} For $Q\in\cL_k$ with $Q\subset P$ let $\beta_Q=\alpha_Q/|Q|$. For $n\in\Z$ let $\cC_n$ be the set of all these cubes $Q$ with $2^n\le\beta_Q<2^{n+1}$. Each cube of $\cC_n$ is contained in a maximal cube of $\cC_n$. The maximal cubes $K$ of $\cC_n$ are disjoint, and by \eqref{eq:packing} the sum of $|Q|$ over all $Q\in\cC_n$ with $Q\subset K$ is at most $\sum_{i\ge0}2\cdot2^{-i}|K|=4|K|$. Let $V(x)=\sup\{\beta_Q:x\in Q\in\cL_k,\ Q\subset P\}$ for $x\in P$. Then $V\ge2^n$ on each maximal cube of $\cC_n$, and hence
+\[
+\sum_{Q\in\cL_k,\,Q\subset P}\alpha_Q\le\sum_n2^{n+1}\sum_{Q\in\cC_n}|Q|\le8\sum_n2^n\bigl|\{x\in P:V(x)\ge2^n\}\bigr|\le16\int_PV\,dx .
+\]
+If $x\in Q$ and $\ell(Q)=2^{3-j}$, then $\beta_Q\le2^j\sup_Q|G_j|\le C2^j\sum_{|l-j|\le a}f_l^*(x)$ by Lemma~\ref{lem:peetre}(b), with $f_l^*$ and $a$ as in that lemma. Therefore $V\le C\sup_l2^lf_l^*$ on $P$, where the supremum is over all $l$ with $2^{-l}\le2^a\ell(P)$. By Lemma~\ref{lem:peetre}(a), for a ball that contains $P$ and has radius $C\ell(P)$, we get $\int_PV\,dx\le C\ell(P)^{d-1}\|F\|_X$. This is \eqref{eq:claim}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(a)}, positive part]
+If $s>\frac1p$, then $B^s_{p,q}$ and $F^s_{p,q}$ are contained in $B^{1/p}_{p,1}$ by \eqref{eq:incl} and Lemma~\ref{lem:basic}(c). Moreover $F^1_{1,q}\subset F^1_{1,\infty}$. So the positive statements follow from Proposition~\ref{prop:weakpos}.
+\end{proof}
+
+\section{Property (W): negative results}\label{sec:weakneg}
+
+In this section $\cS_0(\R)$ is the space of all real Schwartz functions $v$ on $\R$ for which $\hat v$ has compact support in $\R\setminus\{0\}$, and $H$ is the Hilbert transform with symbol $\im\sgn\xi$. If a function depends only on $x_d$, then $R_d$ acts on it as $H$, and $R_i$ gives $0$ for $i<d$.
+
+\begin{proposition}\label{prop:weakneg}
+The space $B^s_{p,q}$ does not have property \textup{(W)} if $s<\frac1p$, or if $s=\frac1p$ and $q>1$. The space $F^s_{p,q}$ does not have property \textup{(W)} if $s<\frac1p$, or if $s=\frac1p$ and $p>1$.
+\end{proposition}
+
+\begin{proof}
+Let $b$ be an even function in $\cS_0(\R)$ with $\supp\hat b\subset\{1\le|\xi|\le2\}$ and $b(0)=1$. Let $h=Hb$ and
+\[
+f(t)=\sum_{j\ge1}\frac1j\,h(2^jt),\qquad g(t)=\sum_{j\ge1}\frac1j\,b(2^jt),\qquad F(x)=f(x_d).
+\]
+Both series converge in $L^1_{\mathrm{loc}}(\R)$ and pointwise for $t\ne0$.
+
+\emph{Step 1. $F$ belongs to the spaces.} Let $a_j=1/j$ for $j\ge1$ and $a_j=0$ for $j\le0$, and let $A_k=a_{k-1}+a_k$. The Fourier transform of $h(2^jx_d)$ is supported on the $\xi_d$-axis in $2^j\le|\xi_d|\le2^{j+1}$, so $\Delta_k$ gives $0$ unless $j\in\{k-1,k\}$. Hence
+\begin{equation}\label{eq:DkF}
+|\Delta_kF(x)|\le CA_k(1+2^k|x_d|)^{-2} .
+\end{equation}
+Let $B$ be a ball with radius $r\ge2^{-k}$. Then $\int_B(1+2^k|x_d|)^{-2p}dx\le Cr^{d-1}2^{-k}$, and
+\begin{equation}\label{eq:normF}
+r^{s-\frac dp}2^{ks}\|\Delta_kF\|_{L^p(B)}\le CA_k(2^kr)^{s-\frac1p} .
+\end{equation}
+The same estimates hold for the partial sums of the series, and for the differences of partial sums with the corresponding coefficients. If $0<s<\frac1p$, then \eqref{eq:normF} shows that the partial sums form a Cauchy sequence in $B^s_{p,1}$. This space is complete and contained in $\BMO/\R$ (Lemma~\ref{lem:basic}(b)). So $F\in B^s_{p,1}$, in particular $F\in\BMO$. By \eqref{eq:incl} and Lemma~\ref{lem:basic}(c), $F$ is in $B^s_{p,q}$ and in $F^s_{p,q}$ for all $0\le s<\frac1p$ and all $q$. If $s=\frac1p$ and $q>1$, then $F\in B^{1/p}_{p,q}$ by \eqref{eq:normF}, because $(A_k)\in\ell^q$. Finally let $s=\frac1p$ and $p>1$. If $2^{-n-1}<|x_d|\le2^{-n}$, then \eqref{eq:DkF} gives
+\[
+\sum_k2^{k/p}|\Delta_kF(x)|\le C2^{n/p}\sum_kA_k2^{-|k-n|/p} .
+\]
+Hence for every ball $B$ with radius $r$
+\[
+\int_B\Bigl(\sum_k2^{k/p}|\Delta_kF|\Bigr)^pdx\le Cr^{d-1}\sum_{n\in\Z}2^{-n}2^n\Bigl(\sum_kA_k2^{-|k-n|/p}\Bigr)^p\le Cr^{d-1}\|(A_k)\|_{\ell^p}^p<\infty .
+\]
+So $F\in F^{1/p}_{p,1}\subset F^{1/p}_{p,q}$ for all $q$.
+
+\emph{Step 2. $F$ is not in $\cW$.} Suppose that $F\in\cW$. Let $A$ be the constant in \eqref{eq:dual}. Let $v\in\cS_0(\R)$, let $\psi$ be a real Schwartz function on $\R^{d-1}$ with $\int\psi=1$ whose Fourier transform has compact support, and for $M\ge1$ let $u(x)=v(x_d)M^{1-d}\psi(x'/M)$, $x'=(x_1,\dots,x_{d-1})$. Then $u\in\cS_0$. The integral of $|D|u$ over $x'\in\R^{d-1}$ is the function of $x_d$ with Fourier transform $|\xi_d|\hat v(\xi_d)$, that is, $-Hv'$. So
+\[
+\lb F,|D|u\rb=-\int fHv'\,dt=\int(Hf)v'\,dt=-\int gv'\,dt ,
+\]
+because $Hf=H^2g=-g$. On the other side $\int|\nabla u|\,dx\to\|\psi\|_1\|v'\|_1$ as $M\to\infty$. Hence $|\int gv'\,dt|\le A\|\psi\|_1\|v'\|_1$ for all $v\in\cS_0(\R)$. The functions $v'$, $v\in\cS_0(\R)$, are all the elements of $\cS_0(\R)$. By the Hahn--Banach theorem there is $g_1\in L^\infty(\R)$ with $\int gv\,dt=\int g_1v\,dt$ for all $v\in\cS_0(\R)$. So $g-g_1$ is a polynomial. The function $g$ is bounded on $\{|t|\ge1\}$, hence the polynomial is constant, and $g$ is bounded. But $|b(t)-1|\le C|t|$ and $|b(t)|\le C|t|^{-1}$, and for $2^{-n-1}\le t\le2^{-n}$ this gives
+\[
+g(t)\ge\sum_{j=1}^n\frac1j-C\sum_{j=1}^n2^{j-n}-C\sum_{j>n}2^{n-j}\ge\log n-C .
+\]
+This is a contradiction.
+\end{proof}
+
+Propositions~\ref{prop:weakpos} and~\ref{prop:weakneg} prove Theorem~\ref{thm:main}(a).
+
+\section{Property (S) for \texorpdfstring{$s>1/p$}{s>1/p}}\label{sec:strong}
+
+\subsection{The statement}\label{subsec:strongstatement}
+In this section $X$ is one of the following spaces.
+\begin{itemize}
+\item[(B)] $X=B^s_{p,q}$ with $1<p<\infty$, $1\le q\le\infty$ and $\frac1p<s\le\frac dp$.
+\item[(F)] $X=F^s_{p,q}$ with the same parameters.
+\item[(E)] $X=\dot W^1E$, where $E\subset L^{d,\infty}$ is a rearrangement-invariant Banach function space on $\R^d$ whose lower and upper Boyd indices satisfy $0<\underline\alpha_E\le\overline\alpha_E<1$. In this case we put $s=1$.
+\end{itemize}
+
+\begin{proposition}\label{prop:strong}
+In each of these cases every $F\in X$ is of the form $F=\sum_iR_iY_i$ with
+\[
+\sum_{i=1}^d\bigl(\|Y_i\|_\infty+\|Y_i\|_X\bigr)\le C\|F\|_X .
+\]
+\end{proposition}
+
+The proof is a version of the constructions in \cite{BB03,BRWY19}. In the cases (B) and (F) the norm $\|g\|_X$ of a sequence $g=(g_j)_{j\in\Z}$ was defined in Section~\ref{subsec:basic}. In case (E) we put $\|g\|_X=\|(\sum_j(2^j|g_j|)^2)^{1/2}\|_E$. This norm is monotone, and it satisfies the triangle inequality and Fatou's lemma, as before.
+
+In case (E) we use Boyd's interpolation theorem \cite[Section~III.5]{BS88}: if a sublinear operator is bounded on $L^P$ for all $P$ with $P_0<P<\infty$, and if $0<\underline\alpha_E\le\overline\alpha_E<1/P_0$, then it is bounded on $E$. The bound on $E$ depends only on $E$ and on the bounds on the spaces $L^P$.
+
+\begin{lemma}\label{lem:Enorm}
+Let $X$ be as in \textup{(E)}. Then $X\subset\BMO/\R$, $\|F\|_{\BMO}+\sup_j\|\Delta_jF\|_\infty\le C\|\nabla F\|_E$ for $F\in X$, and $X$ is complete. If $F\in\BMO$, then $\nabla F\in E$ if and only if $\|(\Delta_jF)_j\|_X<\infty$, and the norms $\|\nabla F\|_E$ and $\|(\Delta_jF)_j\|_X$ are equivalent.
+\end{lemma}
+
+\begin{proof}
+The inclusion $E\subset L^{d,\infty}$ is continuous. So $\int_B|\nabla F|\,dx\le Cr^{d-1}\|\nabla F\|_{L^{d,\infty}}\le Cr^{d-1}\|\nabla F\|_E$ for each ball $B$ of radius $r$, and the first estimate follows from Poincar\'e's inequality and \eqref{eq:LBMO}. If $(F_n)$ is a Cauchy sequence in $X$, then $\nabla F_n\to v$ in $E$ and $F_n\to F$ in $\BMO/\R$, hence $\nabla F=v$ and $F_n\to F$ in $X$.
+
+Let $\nabla F\in E$. Let $L^i\in\cS_0$ be the function with Fourier transform $-\im\xi_i|\xi|^{-2}\vphi(\xi)$. Then $2^j\Delta_jF=\sum_iL^i_{(j)}*\partial_iF$. The sublinear operators $v\mapsto(\sum_j|L^i_{(j)}*v|^2)^{1/2}$ are bounded on $L^P$ for $1<P<\infty$ by the Littlewood--Paley inequality, and so they are bounded on $E$. This gives $\|(\Delta_jF)_j\|_X\le C\|\nabla F\|_E$.
+
+Now let $F\in\BMO$ and let $g_j=2^j\Delta_jF$ satisfy $|g|:=(\sum_jg_j^2)^{1/2}\in E$. By \eqref{eq:repr}, $\partial_i\Delta_jF=(\partial_i\tilde\kappa)_{(j)}*g_j$. Let $e_j=g_j/|g|$, and $e_j=0$ where $|g|\in\{0,\infty\}$. The operator $h\mapsto\sum_j(\partial_i\tilde\kappa)_{(j)}*(he_j)$ is linear and bounded on $L^P$ for $1<P<\infty$ by the dual form of the Littlewood--Paley inequality, and so it is bounded on $E$. With $h=|g|$ we see that $v_i:=\sum_j\partial_i\Delta_jF$ converges in the sense of distributions to a function in $E$ with $\|v_i\|_E\le C\|(\Delta_jF)_j\|_X$. For $h\in\cS_0$ we have $\lb\partial_iF-v_i,h\rb=0$. So $\partial_iF-v_i$ is a polynomial $P_i$. Let $\chi\in C_c^\infty(\R^d)$ and $\chi_R(x)=R^{-d}\chi(x/R)$. Then $|\lb\partial_iF,\chi_R\rb|=|\lb F,\partial_i\chi_R\rb|\le CR^{-1}\|F\|_{\BMO}$, and $|\lb v_i,\chi_R\rb|\le CR^{-1}\|v_i\|_{L^{d,\infty}}$. So $\int P_i(Rx)\chi(x)\,dx\to0$ as $R\to\infty$, for all $\chi$. This is only possible if $P_i=0$. Hence $\nabla F=v\in E$.
+\end{proof}
+
+By this lemma we can use $\|(\Delta_jF)_j\|_X$ as the norm of $X$ in case (E), too. In all three cases
+\begin{equation}\label{eq:sup}
+\|\Delta_jF\|_\infty\le C\|F\|_X\qquad(j\in\Z).
+\end{equation}
+
+\subsection{Two estimates for sequences}\label{subsec:sequences}
+In the cases (B) and (F) we fix a number $\rho$ with $1<\rho<p$ and $\frac1\rho<\min(1,s)$. This is possible because $\frac1p<\min(1,s)$. In case (E) we fix $\rho$ with $1<\rho<1/\overline\alpha_E$. Let
+\[
+\theta=\min(1,s)-\tfrac1\rho>0 .
+\]
+Let $K(x)=(1+|x|^2)^{-M/2}$ with $M=2d\rho$. For $\sigma\in\{1,2,\dots\}$ and $k\in\Z$ let
+\[
+K_k(x)=2^{kd}K(2^{k-\sigma}x_1,2^kx_2,\dots,2^kx_d) .
+\]
+So $K_k$ lives at the scale $2^{-k}$ in the directions $x_2,\dots,x_d$ and at the larger scale $2^{\sigma-k}$ in the direction $x_1$, and $\int K_k=C2^\sigma$.
+
+\begin{lemma}\label{lem:seq}
+Let $g=(g_k)_{k\in\Z}$ be a sequence of measurable functions. The constants $C$ do not depend on $g$, $n$ and $\sigma$.
+
+\textup{(a)} For all $n\in\Z$ we have $\bigl\|(N_{(j)}*|g_{j+n}|)_j\bigr\|_X\le C2^{-ns}\bigl(\|g\|_X+\sup_k\|g_k\|_\infty\bigr)$.
+
+\textup{(b)} Let $g_k^\sigma=(K_k*|g_k|^\rho)^{1/\rho}$. Then
+\begin{align*}
+\|(g_k^\sigma)_k\|_X&\le C(1+\sigma)2^{\sigma/\rho}\|g\|_X&&\text{in case \textup{(B)}},\\
+\sup_Br^{s-\frac dp}\Bigl\|\sup_{2^{-k}\le r}2^{ks}g_k^\sigma\Bigr\|_{L^p(B)}&\le C(1+\sigma)2^{\sigma/\rho}\|g\|_X&&\text{in case \textup{(F)}},\\
+\Bigl\|\sup_k2^kg_k^\sigma\Bigr\|_E&\le C2^{\sigma/\rho}\|g\|_X&&\text{in case \textup{(E)}}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Cases} (B) \emph{and} (F). Let $B=B(x_0,r)$, $2^{-j}\le r$ and $l=j+n$. If $2^{-l}>r$, then $n<0$ and $1\le2^jr<2^{-n}$. For these $j$ we use $N_{(j)}*|g_l|\le C\sup_k\|g_k\|_\infty$. Since $s>0$, their contribution to the norm is at most
+\[
+Cr^s\sum_{1\le2^jr<2^{-n}}2^{js}\,\sup_k\|g_k\|_\infty\le C2^{-ns}\sup_k\|g_k\|_\infty .
+\]
+Now we consider the $j$ with $2^{-l}\le r$. We have $2^{js}=2^{-ns}2^{ls}$. In case (B) the estimate follows from \eqref{eq:mink} and the triangle inequality in $\ell^q$. In case (F) we write $g_l=g_l\one_{2B}+g_l\one_{(2B)^c}$. For the first part we have $N_{(j)}*(\one_{2B}|g_l|)\le C\cM(\one_{2B}|g_l|)$, and for $1<q\le\infty$ the vector-valued maximal inequality in $L^p(\ell^q)$ gives the bound. For $q=1$ we use duality: if $h_l\ge0$ and $0\le\psi\in L^{p'}$, then $\int\sum_l(N_{(l-n)}*h_l)\psi=\int\sum_lh_l\,(N_{(l-n)}*\psi)\le C\int(\sum_lh_l)\,\cM\psi$. For the second part let $x\in B$. If $y\notin2B$, then $|x-y|\ge\frac12|x_0-y|$. By \eqref{eq:incl} and H\"older's inequality $\int_{B(x_0,R)}|g_l|\le CR^{d-s}2^{-ls}\|g\|_X$ for $R\ge r$, and so
+\begin{equation}\label{eq:far}
+N_{(j)}*(\one_{(2B)^c}|g_l|)(x)\le C\sum_{i\ge1}2^{jd}(2^j2^ir)^{-4d-4}\int_{B(x_0,2^{i+1}r)}|g_l|\le C(2^jr)^{-3d-4}r^{-s}2^{-ls}\|g\|_X .
+\end{equation}
+We multiply by $2^{js}=2^{-ns}2^{ls}$ and sum over $2^jr\ge1$. The result is at most $C2^{-ns}r^{-s}\|g\|_X$ on $B$, and this is the desired bound.
+
+\emph{Case} (E). Let $|G|=(\sum_l(2^lg_l)^2)^{1/2}\in E$ and $e_l=2^l|g_l|/|G|$, with $e_l=0$ where $|G|\in\{0,\infty\}$. The operator $h\mapsto(\sum_j(N_{(j)}*(|h|e_{j+n}))^2)^{1/2}$ is sublinear. By the vector-valued maximal inequality it is bounded on $L^P$, $1<P<\infty$, uniformly in $n$. So it is bounded on $E$. For $h=|G|$ we get the function $2^n(\sum_j(2^jN_{(j)}*|g_{j+n}|)^2)^{1/2}$.
+
+(b) \emph{Cases} (B) \emph{and} (F). Let $B=B(x_0,r)$ and $2^{-k}\le r$. First let $2^kr\le2^{2\sigma}$. These are at most $2\sigma+1$ values of $k$. For each of them Minkowski's inequality in $L^{p/\rho}$ and $\int K_k=C2^\sigma$ give
+\[
+2^{ks}\|g_k^\sigma\|_{L^p(B)}\le C2^{\sigma/\rho}\,2^{ks}\sup_{B'}\|g_k\|_{L^p(B')}\le C2^{\sigma/\rho}r^{\frac dp-s}\|g\|_X ,
+\]
+where $B'$ runs over all balls of radius $r$. The sum over these $k$ is allowed, because we have the factor $1+\sigma$ in the claim.
+
+Now let $2^kr>2^{2\sigma}$. Then $2^{k-\sigma}r\ge(2^kr)^{1/2}$. If $|y|\ge\lambda r$ and $\lambda>0$, then
+\begin{equation}\label{eq:Kdecay}
+r^dK_k(y)\le(2^kr)^d(2^{k-\sigma}\lambda r)^{-M}\le\lambda^{-M}(2^kr)^{d-\frac M2}\le\lambda^{-M} .
+\end{equation}
+In case (B) it follows that the integral of $K_k$ over the cube $r(m+[0,1)^d)$, $m\in\Z^d$, is at most $C2^\sigma(1+|m|)^{-M}$. As in \eqref{eq:mink}, Minkowski's inequality in $L^{p/\rho}$ gives
+\[
+\|g_k^\sigma\|_{L^p(B)}\le C2^{\sigma/\rho}\sum_{m\in\Z^d}(1+|m|)^{-M/\rho}\|g_k\|_{L^p(B(x_0-rm,(1+\sqrt d)r))} .
+\]
+Since $M/\rho=2d$, the triangle inequality in $\ell^q$ gives the claim. In case (F) we write $|g_k|^\rho=\one_{2B}|g_k|^\rho+\one_{(2B)^c}|g_k|^\rho$. Let $\cM_i$ be the one-dimensional maximal operator in the variable $x_i$. Since $(1+|x|^2)^{-M/2}\le\prod_i(1+x_i^2)^{-M/(2d)}$ and $M\ge2d$, we have $K_k*h\le C2^\sigma\cM_1\cdots\cM_dh$ for $h\ge0$. Hence
+\[
+\sup_{2^{-k}\le r}2^{ks\rho}K_k*(\one_{2B}|g_k|^\rho)\le C2^\sigma\cM_1\cdots\cM_d\Bigl(\one_{2B}\sup_{2^{-k}\le r}(2^{ks}|g_k|)^\rho\Bigr),
+\]
+and the $L^{p/\rho}$ norm of the right side is at most $C2^\sigma(r^{\frac dp-s}\|g\|_X)^\rho$. For the second part we use \eqref{eq:Kdecay} and $\int_{B(x_0,R)}|g_k|^\rho\le CR^{d-s\rho}2^{-ks\rho}\|g\|_X^\rho$ for $R\ge r$. For $x\in B$ we get
+\[
+K_k*(\one_{(2B)^c}|g_k|^\rho)(x)\le C\sum_{i\ge1}r^{-d}2^{-iM}(2^ir)^{d-s\rho}2^{-ks\rho}\|g\|_X^\rho\le Cr^{-s\rho}2^{-ks\rho}\|g\|_X^\rho .
+\]
+So this part contributes at most $Cr^{-s}\|g\|_X$ to $\sup_k2^{ks}g_k^\sigma$ on $B$. This proves the claim in case (F).
+
+\emph{Case} (E). With $h=\sup_k2^k|g_k|\le(\sum_k(2^kg_k)^2)^{1/2}$ we have $\sup_k2^kg_k^\sigma\le C2^{\sigma/\rho}(\cM_1\cdots\cM_dh^\rho)^{1/\rho}$. The operator $h\mapsto(\cM_1\cdots\cM_d|h|^\rho)^{1/\rho}$ is sublinear and bounded on $L^P$ for $\rho<P<\infty$. Since $\overline\alpha_E<1/\rho$, it is bounded on $E$.
+\end{proof}
+
+\subsection{The approximation lemma}\label{subsec:approx}
+
+\begin{lemma}\label{lem:approx}
+There is a constant $C_*$, and for each $\sigma\in\{1,2,\dots\}$ there are positive constants $c_\sigma,C_\sigma$, with the following property. Let $f\in X$ with $\|f\|_X\le c_\sigma$ and let $i\in\{1,\dots,d\}$. Then there is a function $\tilde f\in L^\infty\cap X$ with
+\[
+\|\tilde f\|_\infty\le1,\qquad\|\tilde f\|_X\le C_\sigma\|f\|_X,\qquad\|R_i(f-\tilde f)\|_X\le C_*(1+\sigma)^2\,2^{-\sigma\theta}\|f\|_X .
+\]
+\end{lemma}
+
+\begin{proof}
+By symmetry let $i=1$. In this proof $C$ and $c$ do not depend on $\sigma$ and on the integer $J\ge1$. Let $f_k=\Delta_kf$ for $|k|\le J$ and $f_k=0$ for $|k|>J$.
+
+\emph{Step 1. Majorants.} Let $\omega_k=A_0(K_k*|f_k|^\rho)^{1/\rho}$. By \eqref{eq:repr} and H\"older's inequality
+\[
+|\partial^\alpha f_k(x)|\le C_\alpha2^{k|\alpha|}\Bigl(\int2^{kd}(1+2^k|x-y|)^{-M}|f_k(y)|^\rho\,dy\Bigr)^{1/\rho}\le C_\alpha2^{k|\alpha|}(K_k*|f_k|^\rho)^{1/\rho}(x)
+\]
+for all multi-indices $\alpha$. We choose the constant $A_0$ such that $|f_k|\le\omega_k$. Since $|\partial^\alpha K|\le C_\alpha K$, we have $|\partial^\alpha K_k|\le C_\alpha2^{k|\alpha|-\sigma\alpha_1}K_k$, and the chain rule gives
+\begin{equation}\label{eq:omega}
+|\partial^\alpha f_k|\le C_\alpha2^{k|\alpha|}\omega_k,\qquad|\partial^\alpha\omega_k|\le C_\alpha2^{k|\alpha|-\sigma\alpha_1}\omega_k .
+\end{equation}
+Either $\omega_k$ is positive everywhere or $\omega_k\equiv0$. By \eqref{eq:sup},
+\begin{equation}\label{eq:eta}
+\eta:=\sup_k\|\omega_k\|_\infty\le C2^{\sigma/\rho}\|f\|_X .
+\end{equation}
+We choose $c_\sigma$ so small that $\eta\le c_02^{-\sigma}$, where $c_0\in(0,\frac12]$ is a small constant that depends only on $s$.
+
+\emph{Step 2. Cut-offs.} Let $\eps=\frac15(1-2^{-s/2})$ and
+\[
+P_k=\sum_{l<k}2^{-(k-l)s/2}\omega_l,\qquad\text{so that}\quad P_{k+1}=2^{-s/2}(P_k+\omega_k).
+\]
+Let $\zeta\in C^\infty(\R)$ be non-decreasing with $\zeta=0$ on $(-\infty,\frac12]$ and $\zeta=1$ on $[1,\infty)$. If $P_k\not\equiv0$, then $P_k>0$ everywhere, and we put $\bar\omega_k=2\zeta\bigl(\omega_k/(\eps P_k)\bigr)\omega_k$. If $P_k\equiv0$, we put $\bar\omega_k=2\omega_k$. Let
+\[
+A_k=\{x:\omega_k(x)\ge\tfrac12\eps P_k(x)\},\qquad u_k=\omega_k\one_{A_k} .
+\]
+We say that the scale $k$ is active at $x$ if $x\in A_k$. We have $0\le\bar\omega_k\le2u_k$. By \eqref{eq:omega}, $|\partial^\alpha P_k|\le C_\alpha2^{k|\alpha|-\sigma\alpha_1}P_k$. So the quotient $\omega_k/P_k$ satisfies an estimate of the same form. The derivatives of $\zeta$ are supported in $[\frac12,1]$, and $\bar\omega_k=0$ in the open set $\R^d\setminus A_k$. Hence
+\begin{equation}\label{eq:baromega}
+|\partial^\alpha\bar\omega_k|\le C_\alpha2^{k|\alpha|-\sigma\alpha_1}u_k .
+\end{equation}
+
+\emph{Step 3. The recursion.} Let $G_{-J}=0$ and
+\[
+G_{k+1}=f_k+(1-\bar\omega_k)G_k\quad(-J\le k\le J),\qquad\tilde f^{(J)}=G_{J+1} .
+\]
+We claim that
+\begin{equation}\label{eq:Gbound}
+|G_k|+\tfrac14P_k\le1\qquad(-J\le k\le J+1).
+\end{equation}
+If $c_0$ is small, then $P_k\le\eta/(2^{s/2}-1)\le1$ and $0\le\bar\omega_k\le2\eta\le1$. For $k=-J$ the claim is true. Suppose that it is true for $k$, and consider a point $x$. If $\omega_k\ge\eps P_k$ at $x$, then $\bar\omega_k=2\omega_k$ and
+\[
+|G_{k+1}|+\tfrac14P_{k+1}\le\omega_k+(1-2\omega_k)(1-\tfrac14P_k)+\tfrac14(P_k+\omega_k)=1-\omega_k\bigl(\tfrac34-\tfrac12P_k\bigr)\le1 .
+\]
+If $\omega_k<\eps P_k$ at $x$, then
+\[
+|G_{k+1}|+\tfrac14P_{k+1}\le\omega_k+1-\tfrac14P_k+\tfrac142^{-s/2}(P_k+\omega_k)\le1+\bigl(\tfrac54\eps-\tfrac14(1-2^{-s/2})\bigr)P_k=1 .
+\]
+This proves \eqref{eq:Gbound}. In particular $\|\tilde f^{(J)}\|_\infty\le1$. Next we show that
+\begin{equation}\label{eq:Gder}
+|\partial^\alpha G_k|\le C2^{k|\alpha|}\eta\qquad(1\le|\alpha|\le2d+1).
+\end{equation}
+Let $D_m(k)=\max_{|\alpha|=m}\|\partial^\alpha G_k\|_\infty$. By the recursion, \eqref{eq:omega} and \eqref{eq:baromega}
+\[
+D_m(k+1)\le D_m(k)+C2^{km}\eta+C\sum_{i=1}^m2^{ki}\eta\,D_{m-i}(k),\qquad D_m(-J)=0,\qquad D_0(k)\le1 .
+\]
+Induction on $m\ge1$ gives $D_m(k+1)\le D_m(k)+C2^{km}\eta$, and summation over $k$ gives \eqref{eq:Gder}.
+
+Let $f^{(J)}=\sum_{|k|\le J}f_k$. By the recursion $G_{k+1}-G_k=f_k-\bar\omega_kG_k$, and so
+\begin{equation}\label{eq:error}
+e:=f^{(J)}-\tilde f^{(J)}=\sum_{|k|\le J}h_k,\qquad h_k=\bar\omega_kG_k .
+\end{equation}
+By \eqref{eq:baromega}, \eqref{eq:Gbound}, \eqref{eq:Gder} and $\eta\le2^{-\sigma}$ we have for $|\alpha|\le2d$
+\begin{equation}\label{eq:hk}
+|\partial^\alpha h_k|\le C2^{k|\alpha|}u_k,\qquad|\partial^\alpha\partial_1h_k|\le C2^{-\sigma}2^{k(|\alpha|+1)}u_k .
+\end{equation}
+
+\emph{Step 4. Frequency localization.} We show that
+\begin{equation}\label{eq:gamma}
+|\Delta_jR_1e|\le C\sum_{n\in\Z}\gamma_n\,N_{(j)}*u_{j+n},\qquad\gamma_n=\begin{cases}2^{-\sigma}2^{(2d+1)n}&(n\le0),\\\min(1,2^{n-\sigma})&(n\ge1).\end{cases}
+\end{equation}
+Let $T\in\cS_0$ be the function with $\hat T(\xi)=\vphi(\xi)/|\xi|$. Then $\Delta_jR_1e=2^{-j}T_{(j)}*\partial_1e=\sum_k2^{-j}T_{(j)}*\partial_1h_k$. If $k\le j$, we write $\hat T(\xi)=|\xi|^{2d}\hat T_1(\xi)$ with $T_1\in\cS_0$. Then $T_{(j)}=2^{-2dj}(-\Delta)^d(T_1)_{(j)}$, and \eqref{eq:hk} gives
+\[
+|2^{-j}T_{(j)}*\partial_1h_k|=2^{-j-2dj}\bigl|(T_1)_{(j)}*(-\Delta)^d\partial_1h_k\bigr|\le C2^{-\sigma}2^{(2d+1)(k-j)}N_{(j)}*u_k .
+\]
+If $k>j$, then \eqref{eq:hk} with $\alpha=0$ gives the bound $C2^{-\sigma}2^{k-j}N_{(j)}*u_k$. We can also move the derivative to $T_{(j)}$. This gives $|(\partial_1T)_{(j)}*h_k|\le CN_{(j)}*u_k$. So \eqref{eq:gamma} is proved. In the same way
+\begin{equation}\label{eq:gammaprime}
+|\Delta_je|\le C\sum_{n\in\Z}\gamma_n'\,N_{(j)}*u_{j+n},\qquad\gamma_n'=2^{2dn}\ (n\le0),\qquad\gamma_n'=1\ (n\ge1).
+\end{equation}
+Since $0<s\le d$, we have
+\begin{equation}\label{eq:gammasum}
+\sum_{n\in\Z}\gamma_n2^{-ns}\le C(1+\sigma)2^{-\sigma\min(1,s)},\qquad\sum_{n\in\Z}\gamma'_n2^{-ns}\le C .
+\end{equation}
+
+\emph{Step 5. Few scales are active.} For $0<r\le\infty$ we have at every point
+\begin{equation}\label{eq:active}
+\sum_{2^{-k}\le r}2^{ks}u_k\le C\sup_{2^{-k}\le r}2^{ks}\omega_k .
+\end{equation}
+Indeed, fix $x$. There are only finitely many $k$ with $2^{-k}\le r$ and $u_k(x)>0$. If there are any, let $k_*$ be the largest one. Let $l<k_*$ be another one. Since $k_*$ is active at $x$, we have $\omega_{k_*}(x)\ge\frac12\eps P_{k_*}(x)\ge\frac12\eps2^{-(k_*-l)s/2}\omega_l(x)$. Therefore
+\[
+2^{ls}u_l(x)\le\tfrac2\eps\,2^{-(k_*-l)s/2}\,2^{k_*s}\omega_{k_*}(x),
+\]
+and \eqref{eq:active} follows by summation over $l$. Now we show that
+\begin{equation}\label{eq:unorm}
+\|(u_k)_k\|_X\le C(1+\sigma)2^{\sigma/\rho}\|f\|_X .
+\end{equation}
+In case (B) this follows from $u_k\le\omega_k$ and Lemma~\ref{lem:seq}(b). In case (F) we estimate the $\ell^q$ norm by the $\ell^1$ norm and use \eqref{eq:active} and Lemma~\ref{lem:seq}(b). In case (E) we do the same with $r=\infty$.
+
+\emph{Step 6. Conclusion.} Note that $\sup_k\|u_k\|_\infty\le\eta\le C2^{\sigma/\rho}\|f\|_X$. By \eqref{eq:gamma}, \eqref{eq:gammasum}, \eqref{eq:unorm} and Lemma~\ref{lem:seq}(a)
+\[
+\|(\Delta_jR_1e)_j\|_X\le C\sum_n\gamma_n2^{-ns}\,(1+\sigma)2^{\sigma/\rho}\|f\|_X\le C(1+\sigma)^2\,2^{-\sigma\theta}\|f\|_X ,
+\]
+and in the same way $\|(\Delta_je)_j\|_X\le C(1+\sigma)2^{\sigma/\rho}\|f\|_X$. Moreover $\Delta_jf^{(J)}=\sum\kappa_{(k)}*\Delta_jf$, where the sum is over all $k$ with $|k|\le J$ and $|k-j|\le1$. So $|\Delta_jf^{(J)}|\le CN_{(j)}*|\Delta_jf|$, and Lemma~\ref{lem:seq}(a) with $n=0$ and \eqref{eq:sup} give $\|(\Delta_jf^{(J)})_j\|_X\le C\|f\|_X$. Hence $\|(\Delta_j\tilde f^{(J)})_j\|_X\le C_\sigma\|f\|_X$.
+
+Now let $J\to\infty$. Since $\|\tilde f^{(J)}\|_\infty\le1$, a subsequence converges to a function $\tilde f$ in the weak-$*$ topology of $L^\infty$, and $\|\tilde f\|_\infty\le1$. For each $j$ the functions $\Delta_j\tilde f^{(J)}$ and $\Delta_jR_1\tilde f^{(J)}=(R_1\kappa)_{(j)}*\tilde f^{(J)}$ converge pointwise along this subsequence to $\Delta_j\tilde f$ and $\Delta_jR_1\tilde f$. For $J>|j|$ we have $\Delta_jR_1f^{(J)}=\Delta_jR_1f$. So by Fatou's lemma $\|(\Delta_j\tilde f)_j\|_X\le C_\sigma\|f\|_X$ and $\|(\Delta_jR_1(f-\tilde f))_j\|_X\le C(1+\sigma)^22^{-\sigma\theta}\|f\|_X$. The functions $\tilde f$ and $R_1(f-\tilde f)$ belong to $\BMO$. So $\tilde f$ has all the properties that we claimed.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:strong}]
+The Riesz transforms are bounded on $X$: we have $\Delta_jR_iF=(R_i\tilde\kappa)_{(j)}*\Delta_jF$, and hence $|\Delta_jR_iF|\le CN_{(j)}*|\Delta_jF|$, and we use Lemma~\ref{lem:seq}(a) with $n=0$ and \eqref{eq:sup}. Let $C_1\ge1$ be a bound for their norms on $X$. We fix $\sigma$ with $d\,C_1C_*(1+\sigma)^22^{-\sigma\theta}\le\frac12$. Let $0\ne F\in X$. We first show that there are $Y_1,\dots,Y_d\in L^\infty\cap X$ with
+\begin{equation}\label{eq:onestep}
+\|Y_i\|_\infty+\|Y_i\|_X\le C'\|F\|_X,\qquad\Bigl\|F-\sum_iR_iY_i\Bigr\|_X\le\tfrac12\|F\|_X ,
+\end{equation}
+where $C'$ does not depend on $F$. By homogeneity we can assume that $\|F\|_X=c_\sigma/C_1$. Let $f^i=-R_iF$. Then $\|f^i\|_X\le c_\sigma$ and $F=\sum_iR_if^i$. We apply Lemma~\ref{lem:approx} to $f^i$ and the index $i$, and let $Y_i=\tilde f^i$. Then $F-\sum_iR_iY_i=\sum_iR_i(f^i-\tilde f^i)$ has norm at most $d\,C_*(1+\sigma)^22^{-\sigma\theta}C_1\|F\|_X\le\frac12\|F\|_X$, and $\|Y_i\|_\infty\le1=(C_1/c_\sigma)\|F\|_X$. This proves \eqref{eq:onestep}.
+
+We iterate \eqref{eq:onestep}. Let $F^0=F$, let $Y_i^n$ be the functions in \eqref{eq:onestep} for $F^n$, and let $F^{n+1}=F^n-\sum_iR_iY_i^n$. Then $\|F^n\|_X\le2^{-n}\|F\|_X$. The series $Y_i=\sum_nY_i^n$ converges in $L^\infty$ and in $X$, because $X$ is complete and contained in $\BMO/\R$ (Lemmas~\ref{lem:basic}(b) and~\ref{lem:Enorm}). Since $F-\sum_iR_i\sum_{m<n}Y_i^m=F^n\to0$ in $\BMO/\R$, we have $F=\sum_iR_iY_i$.
+\end{proof}
+
+\section{Property (S) fails at the endpoint \texorpdfstring{$s=1/p$}{s=1/p}}\label{sec:endpoint}
+
+\begin{proposition}\label{prop:endpoint}
+Let $X=B^{1/p}_{p,1}$ with $1\le p<\infty$, or $X=F^1_{1,q}$ with $1\le q\le\infty$. Then $X$ does not have property \textup{(S)}.
+\end{proposition}
+
+In this section $X$ is one of these spaces. We suppose that $X$ has property (S), and we derive a contradiction. The letters $C,C_1,C_2,\dots$ denote constants that depend only on $d$, on $X$ and on the constant $C_0$ in Section~\ref{subsec:periodic}. They do not depend on the numbers $\delta$, $J$, $n$ and $\nu$ below. Let $e_1,\dots,e_d$ be the unit vectors of $\R^d$.
+
+\subsection{Functions of two variables}\label{subsec:periodic}
+The space of all $(Y_1,\dots,Y_d)$ with $Y_i\in L^\infty\cap X$ is a Banach space with the norm $\sum_i(\|Y_i\|_\infty+\|Y_i\|_X)$. The map $(Y_i)\mapsto\sum_iR_iY_i$ from this space to $X$ is continuous, and by (S) it is onto. By the open mapping theorem there is $C_0$ such that every $F\in X$ is of the form $\sum_iR_iY_i$ with $\sum_i(\|Y_i\|_\infty+\|Y_i\|_X)\le C_0\|F\|_X$.
+
+Let $\Gamma=\Z e_2+\R e_3+\dots+\R e_d$. We say that a function, or an element of $\BMO/\R$, is $\Gamma$-periodic if it is invariant under all translations by elements of $\Gamma$. Then it is a function of $x_1$ and $x_2$ with period $1$ in $x_2$. (If $F\in\BMO$ and $F(x+a)=F(x)+c$ with a constant $c$, then $c=0$, because otherwise the means of $F$ over the balls $B(ma,1)$ would grow linearly in $m$.) If $F\in X$ is $\Gamma$-periodic, then we can take $\Gamma$-periodic functions $Y_i$, with the same bound. Indeed, we replace $Y_i$ by its averages over the translations by $me_2+t$, where $m\in\Z$, $|m|\le R$, $t\in[-R,R]^{d-2}$. The averages have norms at most $\|Y_i\|_\infty$ and $\|Y_i\|_X$, and we take a weak-$*$ limit for a sequence $R\to\infty$ (compare Step~6 in the proof of Lemma~\ref{lem:approx}). If $G$ is $\Gamma$-periodic and $h\in\cS_0$, then $\lb R_iG,h\rb=-\lb G,R_ih\rb=0$ for $i\ge3$, because $\int R_ih\,dx_i=0$. So on $\Gamma$-periodic functions $R_i=0$ for $i\ge3$, and $R_1^2+R_2^2=-1$.
+
+\begin{lemma}\label{lem:YZ}
+For each $\Gamma$-periodic $F\in X$ there are $\Gamma$-periodic $Y\in L^\infty$ and $Z\in X$ with
+\begin{equation}\label{eq:YZ}
+F=Y+R_2Z,\qquad\|Y\|_\infty+\|Z\|_X\le C_1\|F\|_X .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $R_1F$ is $\Gamma$-periodic and $\|R_1F\|_X\le C\|F\|_X$. So $R_1F=R_1Y_1+R_2Y_2$ with $\Gamma$-periodic $Y_1,Y_2$ and $\|Y_i\|_\infty+\|Y_i\|_X\le C\|F\|_X$. We apply $-R_1$ to this identity and use $-R_1^2=1+R_2^2$. This gives $F+R_2^2F=Y_1+R_2^2Y_1-R_1R_2Y_2$, which is \eqref{eq:YZ} with $Y=Y_1$ and $Z=R_2Y_1-R_1Y_2-R_2F$.
+\end{proof}
+
+\subsection{Riesz products}\label{subsec:riesz}
+Let $0<\delta\le\frac1{12}$, $w_0=1$ and
+\[
+w_m(t)=\prod_{l=1}^m\bigl(1+\delta\cos(2\pi8^lt)\bigr)\qquad(t\in\R,\ m\ge1).
+\]
+
+\begin{lemma}\label{lem:riesz}
+\textup{(a)} $|w_m'|\le8\delta\,8^mw_m$, and $w_m(t')\le3(1+8^m|t-t'|)\,w_m(t)$ for all $t,t'\in\R$.
+
+\textup{(b)} If $T_1,\dots,T_n$ are trigonometric polynomials of degree at most $3$ with period $2\pi$ and mean values $c_1,\dots,c_n$, then $\int_0^1\prod_{l=1}^nT_l(2\pi8^lt)\,dt=c_1c_2\cdots c_n$.
+
+\textup{(c)} Let $m'\le m$. The function $w_m/w_{m'}$ has the period $8^{-m'-1}$ and the mean value $1$. So $\int_Iw_m/w_{m'}\,dt\le2|I|$ for each interval $I$ with $|I|\ge8^{-m'-1}$.
+
+\textup{(d)} Let $w^*=\max_{0\le m\le n}w_m$. Then $\int_0^1w^*\,dt\le C(1+\delta^2n)$.
+\end{lemma}
+
+\begin{proof}
+(a) We have $|w_m'/w_m|\le\sum_{l=1}^m2\pi8^l\frac{\delta}{1-\delta}\le2\pi\cdot\frac{12}{11}\cdot\frac87\,\delta\,8^m\le8\delta\,8^m\le\frac23\,8^m$. If $|t-t'|\le8^{-m}$, then $w_m(t')\le e^{2/3}w_m(t)\le2w_m(t)$. Now let $|t-t'|>8^{-m}$. Since $w_m$ has period $1$, we can assume that $|t-t'|\le\frac12$. Let $1\le i\le m$ with $8^{-i}<|t-t'|\le8^{1-i}$. Then $w_{i-1}(t')\le2w_{i-1}(t)$. The other $m-i+1$ factors change at most by the factor $(\frac{1+\delta}{1-\delta})^{m-i+1}\le(\frac{13}{11})^{m-i+1}\le\frac32\cdot8^{m-i}\le\frac32\,8^m|t-t'|$.
+
+(b) A frequency of the product is $2\pi\sum_ln_l8^l$ with $|n_l|\le3$. This is $0$ only if all $n_l$ are $0$, because $\sum_{l<L}3\cdot8^l<8^L$.
+
+(c) The first statement is clear, and the mean value is $1$ by (b). The interval $I$ is covered by at most $1+8^{m'+1}|I|\le2\cdot8^{m'+1}|I|$ intervals of length $8^{-m'-1}$, and the integral over each of them is $8^{-m'-1}$.
+
+(d) Let $0\le m\le n$ and $t\in[0,1)$, and let $I$ be the interval of the form $[a8^{-m},(a+1)8^{-m})$, $a\in\Z$, that contains $t$. By (a) and (c), $\int_Iw_n=\int_Iw_m\,(w_n/w_m)\ge\frac16w_m(t)|I|$. So $w^*\le6w^\sharp$, where $w^\sharp$ is the maximal function of $w_n$ with respect to these intervals. By Doob's inequality $\int_0^1w^\sharp\le2(1+\int_0^1w_n\log^+w_n)$. Since $x\log x\ge-1$ for $x>0$ and $\log(1+x)\le x$, we get from (b)
+\[
+\int_0^1w_n\log^+w_n\le1+\int_0^1w_n\log w_n\le1+\sum_{l=1}^n\int_0^1w_n(t)\,\delta\cos(2\pi8^lt)\,dt=1+\tfrac12\delta^2n .\qedhere
+\]
+\end{proof}
+
+\subsection{The test functional}\label{subsec:functional}
+Let $n,\nu\ge1$. For a $\Gamma$-periodic function $G$, bounded or in $\BMO$, let
+\[
+\Lambda_\nu(G)=\sum_{|j|\le\nu}\int_0^1(\Delta_jG)(te_2)\,w_n(t)\,dt .
+\]
+
+\begin{lemma}\label{lem:test}
+\textup{(a)} $|\Lambda_\nu(Y)|\le C\|Y\|_\infty$ for all $\Gamma$-periodic $Y\in L^\infty$.
+
+\textup{(b)} $|\Lambda_\nu(R_2Z)|\le C\delta(1+\delta^2n)\|Z\|_X$ for all $\Gamma$-periodic $Z\in X$.
+\end{lemma}
+
+\begin{proof}
+(a) The kernels of the operators $\sum_{|j|\le\nu}\Delta_j$ are bounded in $L^1(\R^d)$, uniformly in $\nu$. Moreover $w_n\ge0$ and $\int_0^1w_n=1$.
+
+(b) Let $Z_j=\Delta_jZ$, and for $j\ge3$ let $m(j)$ be the largest integer $l\le n$ with $8^l\le2^j$.
+
+\emph{Step 1.} We show that the $j$-th term of $\Lambda_\nu(R_2Z)$ is $0$ for $j\le2$, and that for $j\ge3$ its absolute value is at most
+\begin{equation}\label{eq:aj}
+C\delta\int_0^1a_j(t)\,w_{m(j)}(t)\,dt,\qquad a_j(t)=2^j\int_{\R}|Z_j(y_1,t)|\,(1+2^j|y_1|)^{-4d-4}\,dy_1 .
+\end{equation}
+Here we write $Z_j(y_1,t)$ for the value of $Z_j$ at the points with $x_1=y_1$, $x_2=t$. Let $T\in\cS_0$ be the function with $\hat T(\xi)=\hat{\tilde\kappa}(\xi)/|\xi|$. Then $\Delta_jR_2Z=2^{-j}\partial_2(T_{(j)}*Z_j)$. Let $v_j(t)=(T_{(j)}*Z_j)(te_2)$. This function has period $1$, and we integrate by parts. So the $j$-th term is $-2^{-j}\int_0^1v_jw_n'\,dt$. The frequencies of $v_j$ are at most $2^{j+1}$ in absolute value. We have $w_n=1+\sum_{l=1}^n(w_l-w_{l-1})$, and the frequencies of $w_l-w_{l-1}=\delta\cos(2\pi8^lt)w_{l-1}(t)$ are at least $2\pi(8^l-\sum_{i<l}8^i)\ge5\cdot8^l$ in absolute value. If $8^l>2^j$, then this is larger than $2^{j+1}$, and the product of $v_j$ with $(w_l-w_{l-1})'$ has integral $0$. So the $j$-th term is $0$ for $j\le2$, and for $j\ge3$ it is $-2^{-j}\int_0^1v_jw_{m(j)}'\,dt$. By Lemma~\ref{lem:riesz}(a), $2^{-j}|w'_{m(j)}|\le8\delta w_{m(j)}$. Since $T$ is a Schwartz function and $Z_j$ depends only on $x_1$ and $x_2$,
+\[
+|v_j(t)|\le C\int_\R\int_\R2^{2j}(1+2^j|y_1|)^{-4d-4}(1+2^j|y_2|)^{-3}\,|Z_j(-y_1,t-y_2)|\,dy_1\,dy_2 .
+\]
+We multiply by $w_{m(j)}(t)$, integrate over a period, and replace $t$ by $t+y_2$. By Lemma~\ref{lem:riesz}(a), $w_{m(j)}(t+y_2)\le3(1+2^j|y_2|)w_{m(j)}(t)$. We integrate over $y_2$ and get \eqref{eq:aj}.
+
+\emph{Step 2.} We show that for each interval $I$ with $|I|\le1$
+\begin{equation}\label{eq:carleson}
+\sum_{2^{-j}\le|I|}\int_Ia_j(t)\,dt\le C|I|\,\|Z\|_X .
+\end{equation}
+Let $r=|I|$. \emph{The case $X=B^{1/p}_{p,1}$.} For $m\in\Z$ let $Q_m=[mr,(m+1)r]\times I\times[0,r]^{d-2}$. If $2^jr\ge1$, then $(1+2^j|x_1|)^{-2}\le4(1+|m|)^{-2}$ on $Q_m$. So by H\"older's inequality the part of $\int_Ia_j$ with $y_1\in[mr,(m+1)r]$ is at most
+\[
+\frac{Cr^{2-d}2^j}{(1+|m|)^2}\int_{Q_m}\frac{|Z_j|}{(1+2^j|x_1|)^{4d+2}}\,dx\le\frac{Cr^{2-d}2^j}{(1+|m|)^2}\,\|Z_j\|_{L^p(Q_m)}\bigl(2^{-j}r^{d-1}\bigr)^{1-\frac1p} .
+\]
+Since $\sum_{2^{-j}\le r}2^{j/p}\|Z_j\|_{L^p(Q_m)}\le Cr^{(d-1)/p}\|Z\|_X$, the sum over $j$ is at most $C(1+|m|)^{-2}r\|Z\|_X$. We sum over $m$.
+
+\emph{The case $X=F^1_{1,q}$.} Let $f_j=Z_j$, and let $f_j^*$ be as in Lemma~\ref{lem:peetre}. For $2^{-j-1}\le y\le2^{-j}$ we have $|Z_j(y_1,t)|\le f_j^*(y,t)(1+2^j|y_1-y|)^{4d+2}\le Cf_j^*(y,t)(1+2^j|y_1|)^{4d+2}$. Hence $a_j(t)\le Cf_j^*(y,t)$, and the mean value over $y$ gives $a_j(t)\le C2^j\int_{2^{-j-1}}^{2^{-j}}f_j^*(y,t)\,dy$. The intervals $[2^{-j-1},2^{-j}]$ do not overlap. Therefore the left side of \eqref{eq:carleson} is at most
+\[
+C\int_I\int_0^r\sup_{2^{-j}\le r}2^jf_j^*(y,t)\,dy\,dt=Cr^{2-d}\int_{[0,r]\times I\times[0,r]^{d-2}}\ \sup_{2^{-j}\le r}2^jf_j^*\,dx\le Cr\|Z\|_X
+\]
+by Lemma~\ref{lem:peetre}(a), because $F^1_{1,q}\subset F^1_{1,\infty}$.
+
+\emph{Step 3.} For $j\ge3$ let $\mathcal I_j$ be the set of all intervals $I=[a8^{-m},(a+1)8^{-m})\subset[0,1)$, $a\in\Z$, with $m=\lfloor j/3\rfloor$. Then $m\ge m(j)$ and $2^{-j}\le|I|$, and by Lemma~\ref{lem:riesz}(a) we have $w_{m(j)}\le6\inf_Iw^*$ on $I$. Let $c_I=\sum_{j:I\in\mathcal I_j}\int_Ia_j\,dt$. By Step~1
+\[
+|\Lambda_\nu(R_2Z)|\le C\delta\sum_Ic_I\,\inf_Iw^*=C\delta\int_0^\infty\ \sum_{I:\,\inf_Iw^*>\lambda}c_I\ d\lambda .
+\]
+The maximal intervals $I$ with $\inf_Iw^*>\lambda$ are disjoint and contained in $\{w^*>\lambda\}$. By \eqref{eq:carleson} the sum of the numbers $c_{I'}$ over all $I'\subset I$ is at most $C|I|\|Z\|_X$. So $|\Lambda_\nu(R_2Z)|\le C\delta\|Z\|_X\int_0^\infty|\{t\in[0,1):w^*(t)>\lambda\}|\,d\lambda=C\delta\|Z\|_X\int_0^1w^*\,dt$, and Lemma~\ref{lem:riesz}(d) proves (b).
+\end{proof}
+
+\subsection{The function \texorpdfstring{$F$}{F}}\label{subsec:F}
+Let $J\ge1$ be an integer, and let
+\[
+L=\lceil32\delta^{-2}\rceil,\qquad n=LJ,\qquad W_i=w_{Li},\qquad r_i=8^{-Li}\qquad(1\le i\le J).
+\]
+Let
+\[
+E_i=\bigl\{t\in\R:W_i(t)\ge2^{i-i'}W_{i'}(t)\text{ for all }1\le i'<i\bigr\},\qquad E_i^*=\{t\in\R:\dist(t,E_i)\le r_i\} .
+\]
+We take $1$-periodic functions $\beta_i\in C^\infty(\R)$ with $\one_{E_i}\le\beta_i\le\one_{E_i^*}$ and $|\beta_i'|\le Cr_i^{-1}$, $|\beta_i''|\le Cr_i^{-2}$. Let $b\in\cS_0(\R)$ be even with $\supp\hat b\subset\{1\le|\xi|\le2\}$ and $b(0)=1$, and let
+\[
+F(x)=\sum_{i=1}^Jb(x_1/r_i)\,\beta_i(x_2) .
+\]
+This function is smooth, bounded and $\Gamma$-periodic.
+
+\begin{lemma}\label{lem:F}
+\textup{(a)} $\|F\|_X\le C_2$, where $C_2$ does not depend on $\delta$ and $J$.
+
+\textup{(b)} $\lim_{\nu\to\infty}\Lambda_\nu(F)\ge\frac34J$.
+\end{lemma}
+
+\begin{proof}
+(a) Since $B^1_{1,1}\subset F^1_{1,q}$, it is enough to consider $X=B^{1/p}_{p,1}$, $1\le p<\infty$. Let $h_i(x)=b(x_1/r_i)\beta_i(x_2)$ and $H_i(x)=(1+|x_1|/r_i)^{-2}\one_{E_i^*}(x_2)$. First we show that
+\begin{equation}\label{eq:hi}
+|\Delta_kh_i|\le C\min\bigl(2^kr_i,(2^kr_i)^{-1}\bigr)^2\,N_{(k)}*H_i .
+\end{equation}
+If $2^kr_i\ge1$, we write $\Delta_kh_i=2^{-2k}(\kappa_1)_{(k)}*(-\Delta h_i)$ with $\hat\kappa_1(\xi)=\vphi(\xi)|\xi|^{-2}$, and use $|\Delta h_i|\le Cr_i^{-2}H_i$. If $2^kr_i<1$, we write $b=b_1''$ with $b_1\in\cS_0(\R)$. Then $h_i(x)=r_i^2\,\partial_1^2\bigl(b_1(x_1/r_i)\beta_i(x_2)\bigr)$, and we move the two derivatives to $\kappa_{(k)}$. This proves \eqref{eq:hi}.
+
+Next we need the size of $E_i^*$. Let $t\in E_i^*$, $t_0\in E_i$ with $|t-t_0|\le r_i$, and $i'<i$. By Lemma~\ref{lem:riesz}(a), $W_i(t)\ge\frac16W_i(t_0)\ge\frac162^{i-i'}W_{i'}(t_0)\ge\frac1{36}2^{i-i'}W_{i'}(t)$. So if $I$ is an interval with $|I|\ge r_{i'}$, then Lemma~\ref{lem:riesz}(c) and Chebyshev's inequality give
+\begin{equation}\label{eq:Eistar}
+|E_i^*\cap I|\le72\cdot2^{-(i-i')}|I|\qquad(1\le i'<i\le J).
+\end{equation}
+
+Let $B$ be a ball with radius $r$. We estimate $r^{(1-d)/p}\sum_{2^{-k}\le r}2^{k/p}\|\Delta_kh_i\|_{L^p(B)}$ for each $i$. By \eqref{eq:mink}, $\|N_{(k)}*H_i\|_{L^p(B)}$ is at most $C$ times the supremum of $\|H_i\|_{L^p(B')}$ over all balls $B'$ with radius $(1+\sqrt d)r$. First let $r_i\le r$, and let $i_0$ be the smallest index with $r_{i_0}\le r$. By \eqref{eq:Eistar} with $i'=i_0$
+\[
+\|H_i\|_{L^p(B')}^p\le Cr^{d-2}\,r_i\sup_{|I|=2(1+\sqrt d)r}|E_i^*\cap I|\le Cr_i\,r^{d-1}2^{-(i-i_0)} .
+\]
+Moreover $\sum_k2^{k/p}\min(2^kr_i,(2^kr_i)^{-1})^2\le Cr_i^{-1/p}$. So for these $i$ we get the bound $C2^{-(i-i_0)/p}$. Now let $r_i>r$. Then we use $\|N_{(k)}*H_i\|_{L^p(B)}\le Cr^{d/p}$. For $2^{-k}\le r$ we have $2^kr_i\ge1$, and $\sum_{2^{-k}\le r}2^{k/p}(2^kr_i)^{-2}\le Cr^{-1/p}(r/r_i)^2$. So we get the bound $C(r/r_i)^2$. The sum of all these bounds over $i$ is at most a constant that depends only on $d$ and $p$. This proves (a).
+
+(b) The function $F$ and its first derivatives are bounded, and $F$ tends to $0$ uniformly for $|x_1|\to\infty$. Hence $\sum_{|j|\le\nu}\Delta_jF\to F$ uniformly as $\nu\to\infty$. Since $b(0)=1$ and $w_n\ge0$, it follows that
+\[
+\lim_{\nu\to\infty}\Lambda_\nu(F)=\int_0^1F(te_2)\,w_n(t)\,dt=\sum_{i=1}^J\int_0^1\beta_iw_n\,dt\ge\sum_{i=1}^J\int_{E_i\cap[0,1]}w_n\,dt .
+\]
+We show that each of the last integrals is at least $\frac34$. Let $i'<i$. On the set where $W_i<2^{i-i'}W_{i'}$ we have $1\le2^{(i-i')/2}(W_{i'}/W_i)^{1/2}$. So by Chebyshev's inequality
+\[
+\int_{[0,1]\setminus E_i}w_n\,dt\le\sum_{i'<i}2^{(i-i')/2}\int_0^1(W_{i'}/W_i)^{1/2}w_n\,dt .
+\]
+In the last integral the factor with index $l$ is $1+\delta\cos(2\pi8^lt)$ if $l\le Li'$ or $l>Li$, and it is $(1+\delta\cos(2\pi8^lt))^{1/2}$ if $Li'<l\le Li$. We have $(1+x)^{1/2}\le1+\frac x2-\frac{x^2}8+\frac{x^3}{16}$ for $|x|<1$, and the mean value of $1+\frac x2-\frac{x^2}8+\frac{x^3}{16}$ with $x=\delta\cos u$, $0\le u\le2\pi$, is $1-\frac{\delta^2}{16}$. By Lemma~\ref{lem:riesz}(b) the integral is at most $(1-\frac{\delta^2}{16})^{L(i-i')}\le e^{-2(i-i')}$. Hence
+\[
+\int_{[0,1]\setminus E_i}w_n\,dt\le\sum_{m\ge1}\bigl(\sqrt2\,e^{-2}\bigr)^m<\tfrac14 .
+\]
+This proves (b), because $\int_0^1w_n=1$.
+\end{proof}
+
+\subsection{Conclusion}\label{subsec:conclusion}
+We apply Lemma~\ref{lem:YZ} to the function $F$ of Section~\ref{subsec:F}. The functional $\Lambda_\nu$ vanishes on constants. By Lemmas~\ref{lem:test} and~\ref{lem:F}
+\[
+\tfrac34J\le\lim_{\nu\to\infty}\Lambda_\nu(F)\le C\|Y\|_\infty+C\delta(1+\delta^2n)\|Z\|_X\le C_3(1+\delta^3n) .
+\]
+Since $L\le33\delta^{-2}$, we have $\delta^3n\le33\,\delta J$. So $\frac34J\le C_3(1+33\,\delta J)$ for all $\delta\in(0,\frac1{12}]$ and all $J\ge1$. We fix $\delta$ with $33\,C_3\delta\le\frac14$. Then $\frac12J\le C_3$ for all $J$. This is a contradiction, and Proposition~\ref{prop:endpoint} is proved.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(b)}]
+If $s>\frac1p$ and $p>1$, then $B^s_{p,q}$ and $F^s_{p,q}$ have property (S) by Proposition~\ref{prop:strong}. Let $s\le\frac1p$. This includes the case $p=1$, $s\le1$. Property (S) implies property (W). So by Theorem~\ref{thm:main}(a) only the spaces $B^{1/p}_{p,1}$ and $F^1_{1,q}$ remain, and they do not have property (S) by Proposition~\ref{prop:endpoint}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:differ}]
+For $1<p<\infty$ we have $\frac1p<\min(1,\frac dp)$, so $\dot W^{1,d}\subset B^{1/p}_{p,1}$ by Lemma~\ref{lem:basic}(d). For $q\ge2$ we have $\dot W^{1,d}\subset F^1_{1,q}$ by \eqref{eq:hoelderF}, which holds for all $q\ge2$. The invariance was shown at the end of Section~\ref{subsec:basic}. The other statements are contained in Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Rearrangement-invariant spaces and the examples}\label{sec:ri}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ri}]
+(i)$\Rightarrow$(ii) is clear, because $\cW\subset\BMO/\R$.
+
+(ii)$\Rightarrow$(iii). (For functions on a cube this is contained in \cite[Theorem~3.1]{CP98}.) The space $\dot W^1E$ is complete, because $E\subset L^1_{\mathrm{loc}}$ and $E$ is complete. So by the closed graph theorem $\|F\|_{\BMO}\le C\|\nabla F\|_E$ for all $F\in\dot W^1E$. Let $0\le f\in E$, let $f^*$ be the non-increasing rearrangement of $f$ on $(0,\infty)$, let $\omega_d=|B(0,1)|$, and let $F(x)=-\int_1^{|x|}f^*(\omega_dt^d)\,dt$ for $x\ne0$. Then $F$ and $|\nabla F(x)|=f^*(\omega_d|x|^d)$ are locally integrable, and $|\nabla F|$ has the same distribution as $f$. So $F\in\dot W^1E$ and $\|\nabla F\|_E=\|f\|_E$. Let $r>0$ and let $a$ be the value of $F$ for $|x|=\frac r2$. Then $F\ge a$ on $B(0,\frac r2)$ and $F\le a-\frac r4f^*(\omega_dr^d)$ for $\frac{3r}4\le|x|\le r$. So the mean oscillation of $F$ over $B(0,r)$ is at least $c\,rf^*(\omega_dr^d)$. Hence $\sup_{t>0}t^{1/d}f^*(t)\le C\|f\|_E$, and this is (iii).
+
+(iii)$\Rightarrow$(i). (This is \cite[Theorem~2.2]{CDT24}.) By Poincar\'e's inequality $\dot W^1E\subset\dot W^1L^{d,\infty}\subset\BMO/\R$. Let $\nabla F\in L^{d,\infty}$, $u\in\cS_0$ and $d'=\frac d{d-1}$. Since $|D|u=-\sum_i\partial_iR_iu$, we have
+\[
+|\lb F,|D|u\rb|=\Bigl|\sum_i\int\partial_iF\,R_iu\,dx\Bigr|\le C\|\nabla F\|_{L^{d,\infty}}\sum_i\|R_iu\|_{L^{d',1}}\le C\|\nabla F\|_{L^{d,\infty}}\|u\|_{L^{d',1}} .
+\]
+By the isoperimetric inequality and the coarea formula
+\[
+\|u\|_{L^{d',1}}=C\int_0^\infty|\{|u|>t\}|^{\frac{d-1}d}\,dt\le C\int_0^\infty\Per(\{|u|>t\})\,dt\le C\int|\nabla u|\,dx .
+\]
+Now (i) follows from Lemma~\ref{lem:dual}.
+
+(iv)$\Rightarrow$(i) is clear. If the Boyd indices of $E$ lie strictly between $0$ and $1$, then (iii)$\Rightarrow$(iv) is Proposition~\ref{prop:strong} in case (E).
+\end{proof}
+
+\begin{lemma}\label{lem:morrey}
+Let $1<p\le d$ and $F\in\BMO(\R^d)$. Then $F\in F^1_{p,2}$ if and only if $\sup_Br^{p-d}\int_B|\nabla F|^p\,dx$ is finite. Moreover $\|F\|_{F^1_{p,2}}$ is equivalent to $\sup_Br^{1-\frac dp}\|\nabla F\|_{L^p(B)}$.
+\end{lemma}
+
+\begin{proof}
+Let $B=B(x_0,r)$. First let $A:=\sup_Br^{1-\frac dp}\|\nabla F\|_{L^p(B)}<\infty$. As in the proof of Lemma~\ref{lem:Enorm}, $2^j\Delta_jF=\sum_iL^i_{(j)}*\partial_iF$ with $L^i\in\cS_0$. The Littlewood--Paley inequality for $\one_{2B}\partial_iF$ gives a contribution of at most $C\|\nabla F\|_{L^p(2B)}\le Cr^{\frac dp-1}A$. For $x\in B$ and $2^{-j}\le r$ we have, as in \eqref{eq:far} with $s=1$,
+\[
+\bigl|L^i_{(j)}*(\one_{(2B)^c}\partial_iF)(x)\bigr|\le C\sum_{m\ge1}2^{jd}(2^j2^mr)^{-4d-4}(2^mr)^{d-1}A\le C(2^jr)^{-3d-4}r^{-1}A .
+\]
+We sum over $j$ and get $\|F\|_{F^1_{p,2}}\le CA$.
+
+Now let $F\in F^1_{p,2}$ and $\|F\|=\|F\|_{F^1_{p,2}}$. Let $h\in C_c^\infty(B)$ with $\|h\|_{p'}\le1$. It is enough to show that $|\lb F,\partial_ih\rb|\le Cr^{\frac dp-1}\|F\|$. We have $\lb F,\partial_ih\rb=\sum_j\lb\Delta_jF,\partial_ih\rb$. If $2^{-j}>r$, then $|\lb\Delta_jF,\partial_ih\rb|\le\|\partial_i\Delta_jF\|_\infty\|h\|_1\le C2^j\|F\|r^{d/p}$, and the sum over these $j$ is at most $Cr^{\frac dp-1}\|F\|$. Let $2^{-j}\le r$ and $L=\partial_i\tilde\kappa\in\cS_0$. By \eqref{eq:repr}, $\lb\Delta_jF,\partial_ih\rb=\int2^j\Delta_jF\,(L_{(j)}*h)\,dx$. The sum over $j$ of the integrals over $2B$ is at most
+\[
+\Bigl\|\Bigl(\sum_{2^{-j}\le r}(2^j|\Delta_jF|)^2\Bigr)^{1/2}\Bigr\|_{L^p(2B)}\Bigl\|\Bigl(\sum_j|L_{(j)}*h|^2\Bigr)^{1/2}\Bigr\|_{p'}\le Cr^{\frac dp-1}\|F\| .
+\]
+For $y\notin2B$ we have $|L_{(j)}*h(y)|\le C2^{jd}(2^j|y-x_0|)^{-4d-4}r^{d/p}$, and $\|\Delta_jF\|_\infty\le C\|F\|$. So the integral over $(2B)^c$ is at most $C2^j\|F\|r^{d/p}(2^jr)^{-3d-4}$, and the sum over $2^jr\ge1$ is at most $Cr^{\frac dp-1}\|F\|$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:examples}]
+(i) We have $Q_\alpha=B^\alpha_{2,2}$, and $\alpha<1\le\frac d2$. By Theorem~\ref{thm:main} with $p=q=2$ and $s=\alpha$, both properties hold for $\alpha>\frac12$, and both fail for $\alpha\le\frac12$. (ii) This is Theorem~\ref{thm:main}(b) for $F^1_{p,2}$, because $1>\frac1p$. (iii) This is Theorem~\ref{thm:main}(b) for $s=\frac dp$, because $\frac dp>\frac1p$.
+\end{proof}
+
+\section{The torus}\label{sec:torus}
+
+Let $\T^d=\R^d/\Z^d$. Another side length gives the same results, by dilation. We regard functions on $\T^d$ as $\Z^d$-periodic functions on $\R^d$, and we define $\Delta_jF=\kappa_{(j)}*F$ by convolution on $\R^d$. The non-zero frequencies of such functions satisfy $|\xi|\ge2\pi$, so $\Delta_jF=0$ for $j\le1$. The operator $R_i$ multiplies the Fourier coefficient with frequency $\xi$ by $\im\xi_i/|\xi|$ if $\xi\ne0$ and by $0$ if $\xi=0$. For $1\le p<\infty$, $1\le q\le\infty$ and $0\le s\le d/p$ let $B^s_{p,q}(\T^d)$ and $F^s_{p,q}(\T^d)$ be the spaces of all $F\in\BMO(\T^d)/\R$ for which \eqref{eq:Bnorm} or \eqref{eq:Fnorm} is finite, where now the supremum is only over the balls with radius $r\le1$. For $s=d/p$ they are the classical spaces on $\T^d$ modulo constants. Let $Q_\alpha(\T^d)=B^\alpha_{2,2}(\T^d)$.
+
+\begin{theorem}\label{thm:torus}
+Theorem~\ref{thm:main}, Corollary~\ref{cor:examples} and Theorem~\ref{thm:differ} also hold for the corresponding spaces on $\T^d$, where in Theorem~\ref{thm:differ} the invariance under dilations is omitted.
+\end{theorem}
+
+\begin{proof}
+The proofs are the same as on $\R^d$, with the following changes.
+
+\emph{Balls.} All sequences $(g_j)$ consist of periodic functions, and $g_j=0$ for $j<0$. Let $r\le1$ and $i\ge0$. For balls of radius $R=2^ir$ the expressions under the supremum in \eqref{eq:Bnorm} and \eqref{eq:Fnorm} are at most $C2^{is}\|g\|_X$. For $R\le1$ this is the definition. For $R>1$ it follows from $\|h\|_{L^p(B(x,R))}\le CR^{d/p}\|h\|_{L^p(\T^d)}$ for periodic $h$, because $\T^d$ is covered by $C$ balls of radius $1$. In the proofs above, balls with radius larger than $Cr$ occur only in \eqref{eq:far}, in the corresponding step of the proof of Lemma~\ref{lem:seq}(b), and in the proof of Lemma~\ref{lem:morrey}. There the additional factor $2^{is}$ (in Lemma~\ref{lem:seq}(b) its power with exponent $\rho$) is absorbed by the factors $2^{-i(4d+4)}$ and $2^{-iM}$.
+
+\emph{Duality.} In Lemma~\ref{lem:dual} the space $\cS_0$ is replaced by the space of all real trigonometric polynomials with mean value zero.
+
+\emph{Section~\ref{sec:weakpos}.} We consider sets $E\subset\T^d$ and only the families $\cD_i^\tau$ with $i\ge0$, which are partitions of $\T^d$. For $i=0$ the only cube is $\T^d$. For $j\ge2$ we use the cubes with side length $\min(1,2^{3-j})$. For $Q=\T^d$ the estimate \eqref{eq:phi} follows from the isoperimetric inequality on $\T^d$. The two values $j=2$ and $j=3$ belong to the same cube, which only changes the constants.
+
+\emph{Section~\ref{sec:weakneg}.} The functions $f$ and $g$ are replaced by $\sum_{m\in\Z}f(t+m)$ and $\sum_{m\in\Z}g(t+m)$. The sums converge for $t\notin\Z$, because $|h(2^jt)|+|b(2^jt)|\le C(2^j|t|)^{-2}$. The estimates in Step~1 are the same for $r\le1$. In Step~2 we take $u(x)=v(x_d)$ with a trigonometric polynomial $v$. The new function $g$ is again unbounded near $0$, because the terms with $m\ne0$ are bounded there.
+
+\emph{Section~\ref{sec:strong}.} We need only the cases (B) and (F). The convolutions with $N_{(j)}$ and $K_k$ are convolutions on $\R^d$, and they map periodic functions to periodic functions. So the functions $\omega_k$, $\bar\omega_k$, $G_k$ and $\tilde f$ are periodic. The identity $\sum_iR_i^2=-1$ holds for functions with mean value zero.
+
+\emph{Section~\ref{sec:endpoint}.} It is enough to average over the variables $x_3,\dots,x_d$, and all functions of $x_1$ and $x_2$ have period $1$ in both variables. We replace $F$ by $\sum_{m\in\Z}F(x+me_1)$ and $H_i$ by $\sum_{m\in\Z}H_i(x+me_1)$. For balls with radius $r\le1$ the estimates in the proof of Lemma~\ref{lem:F}(a) do not change. The new function $F$ has mean value zero, because $\int b=0$. In Lemma~\ref{lem:F}(b) the terms with $m\ne0$ change the integral at most by $\sum_i\sum_{m\ne0}|b(m/r_i)|\le C\sum_ir_i^2\le C$. So $\lim_\nu\Lambda_\nu(F)\ge\frac34J-C$, and this leads to the same contradiction.
+
+\emph{Section~\ref{sec:ri}.} In Lemma~\ref{lem:morrey} the suprema are over balls with radius $r\le1$, and the terms with $2^{-j}>r$ are treated as before.
+\end{proof}
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build. A first version of the results and of their proofs was checked by an AI agent whose task was to find errors. It found no error that changes a result. It asked for corrections of the statements about novelty and credit and for some more details, and these are included here. A second AI agent had seen only the statement of the results for the spaces $B^s_{p,q}$, together with the statement that there is an invariant space with property (W) and without property (S), but without an example. It found complete proofs of its own. The proofs for the spaces $B^s_{p,q}$ in Sections~\ref{sec:weakpos}, \ref{sec:weakneg} and~\ref{sec:endpoint} are the proofs of this second agent with small changes, because they are shorter than the first ones. Step~4 in the proof of Lemma~\ref{lem:approx} also follows its text. The other parts come from the first version. For this paper all proofs were written again. The following arguments are new in this text: the treatment of $F^1_{1,q}$ in Sections~\ref{sec:weakpos} and~\ref{sec:endpoint}, the extension of Section~\ref{sec:endpoint} to all $p$, and in Section~\ref{sec:strong} the exponent $\rho<p$ and the common proof for all cases. The first of the two agents then read the complete text of this paper, with these new arguments, and found no mathematical error. The statements on the spaces $F^s_{p,q}$ and $\dot W^1E$, the statements on the torus, and the failure of property (S) for $B^{1/p}_{p,1}$ with $p=1$ or $p>d$ were checked only by the first agent. The paper is unrefereed, and no human has checked the proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem[Ar26]{Ar26} D.~Ars\'enio, \emph{Bourgain--Brezis selection maps for Hodge systems in Besov and Triebel--Lizorkin spaces}, arXiv:2609.33876v2, 27 November 2026. Preprint, not refereed.
+
+\bibitem[BB03]{BB03} J.~Bourgain and H.~Brezis, \emph{On the equation $\operatorname{div}Y=f$ and application to control of phases}, J. Amer. Math. Soc. \textbf{16} (2003), no.~2, 393--426.
+
+\bibitem[BMR13]{BMR13} P.~Bousquet, P.~Mironescu and E.~Russ, \emph{A limiting case for the divergence equation}, Math. Z. \textbf{274} (2013), no.~1--2, 427--460.
+
+\bibitem[BRWY19]{BRWY19} P.~Bousquet, E.~Russ, Y.~Wang and P.-L.~Yung, \emph{Approximation in higher-order Sobolev spaces and Hodge systems}, J. Funct. Anal. \textbf{276} (2019), no.~5, 1430--1478; arXiv:1709.01762v3. We use the numbering of the arXiv version.
+
+\bibitem[BS88]{BS88} C.~Bennett and R.~Sharpley, \emph{Interpolation of operators}, Pure and Applied Mathematics \textbf{129}, Academic Press, Boston, 1988.
+
+\bibitem[CDT24]{CDT24} A.~Cohen, R.~DeVore and E.~Tadmor, \emph{Constructions of bounded solutions of $\operatorname{div}\mathbf u=f$ in critical spaces}, in: Multiscale, Nonlinear and Adaptive Approximation~II, Springer, Cham, 2024, 177--200; arXiv:2405.12703v1. We use the numbering of the arXiv version.
+
+\bibitem[CP98]{CP98} A.~Cianchi and L.~Pick, \emph{Sobolev embeddings into BMO, VMO, and $L_\infty$}, Ark. Mat. \textbf{36} (1998), no.~2, 317--340.
+
+\bibitem[Cu20]{Cu20} E.~Curc\u{a}, \emph{Inversion of the divergence and Hodge systems}, PhD thesis, Universit\'e Claude Bernard Lyon~1, 2020; HAL tel-04798064.
+
+\bibitem[Cu25]{Cu25} E.~Curc\u{a}, \emph{Some Bourgain--Brezis type solutions via complex interpolation}, Ann. Sc. Norm. Super. Pisa Cl. Sci., published online 7 March 2025, doi:10.2422/2036-2145.202304\_002. We use the numbering of the version HAL hal-04097900v4.
+
+\bibitem[Cu26]{Cu26} E.~Curc\u{a}, \emph{Bourgain--Brezis spaces obtained by real interpolation}, arXiv:2604.23158v1, 25 April 2026. Preprint, not refereed.
+
+\bibitem[DDSWY26]{DDSWY26} X.~Dai, W.~Deng, Y.~Shi, T.~Wu and Y.~Yang, \emph{Bounded representatives in critical Sobolev--Hodge spaces}, arXiv:2608.07845v1, 8 August 2026. Preprint, not refereed, AI-assisted.
+
+\bibitem[EG92]{EG92} L.~C.~Evans and R.~F.~Gariepy, \emph{Measure theory and fine properties of functions}, Studies in Advanced Mathematics, CRC Press, Boca Raton, 1992.
+
+\bibitem[FS72]{FS72} C.~Fefferman and E.~M.~Stein, \emph{$H^p$ spaces of several variables}, Acta Math. \textbf{129} (1972), 137--193.
+
+\bibitem[Ja77]{Ja77} S.~Janson, \emph{Characterizations of $H^1$ by singular integral transforms on martingales and $\mathbf R^n$}, Math. Scand. \textbf{41} (1977), no.~1, 140--152.
+
+\bibitem[LX21]{LX21} L.~Liu and J.~Xiao, \emph{Fractional Hardy--Sobolev $L^1$-embedding per capacity-duality}, Appl. Comput. Harmon. Anal. \textbf{51} (2021), 17--55; arXiv:1904.03994v2. We use the numbering of the arXiv version.
+
+\bibitem[Ma10]{Ma10} V.~Maz'ya, \emph{Estimates for differential operators of vector analysis involving $L^1$-norm}, J. Eur. Math. Soc. (JEMS) \textbf{12} (2010), no.~1, 221--240; arXiv:0808.0414v2.
+
+\bibitem[Mi10]{Mi10} P.~Mironescu, \emph{On some inequalities of Bourgain, Brezis, Maz'ya, and Shaposhnikova related to $L^1$ vector fields}, C. R. Math. Acad. Sci. Paris \textbf{348} (2010), no.~9--10, 513--515.
+
+\bibitem[SSS25]{SSS25} D.~Spector, C.~B.~Stockdale and D.~Stolyarov, \emph{An atomic decomposition for functions of bounded variation}, Commun. Contemp. Math., published online 22 October 2025, doi:10.1142/S0219199725400024; arXiv:2505.02053v1. We use the numbering of the arXiv version.
+
+\bibitem[St93]{St93} E.~M.~Stein, \emph{Harmonic analysis: real-variable methods, orthogonality, and oscillatory integrals}, Princeton Mathematical Series \textbf{43}, Princeton University Press, Princeton, 1993.
+
+\bibitem[Uc82]{Uc82} A.~Uchiyama, \emph{A constructive proof of the Fefferman--Stein decomposition of BMO\textup{(}$\mathbf R^n$\textup{)}}, Acta Math. \textbf{148} (1982), 215--241.
+
+\bibitem[VS06]{VS06} J.~Van Schaftingen, \emph{Function spaces between BMO and critical Sobolev spaces}, J. Funct. Anal. \textbf{236} (2006), no.~2, 490--516.
+
+\bibitem[VS10]{VS10} J.~Van Schaftingen, \emph{Limiting fractional and Lorentz space estimates of differential forms}, Proc. Amer. Math. Soc. \textbf{138} (2010), no.~1, 235--240; arXiv:0903.2182v1.
+
+\bibitem[VS14]{VS14} J.~Van Schaftingen, \emph{Limiting Bourgain--Brezis estimates for systems of linear differential equations: theme and variations}, J. Fixed Point Theory Appl. \textbf{15} (2014), no.~2, 273--297; arXiv:1311.6624v2. We use the numbering of the arXiv version.
+
+\bibitem[YQL16]{YQL16} Q.~Yang, T.~Qian and P.~Li, \emph{Fefferman--Stein decomposition for $Q$-spaces and micro-local quantities}, Nonlinear Anal. \textbf{145} (2016), 24--48; arXiv:1309.2029v2. We use the numbering of the arXiv version.
+
+\bibitem[YY13]{YY13} D.~Yang and W.~Yuan, \emph{Relations among Besov-type spaces, Triebel--Lizorkin-type spaces and generalized Carleson measure spaces}, Appl. Anal. \textbf{92} (2013), no.~3, 549--561; arXiv:1109.0789v2. We use the numbering of the arXiv version.
+
+\bibitem[Zh26]{Zh26} C.~Zhang, \emph{A counterexample to a Bourgain--Brezis sum-space estimate}, arXiv:2610.35882v1, 4 September 2026. Preprint, not refereed.
+
+\end{thebibliography}
+
+\end{document}

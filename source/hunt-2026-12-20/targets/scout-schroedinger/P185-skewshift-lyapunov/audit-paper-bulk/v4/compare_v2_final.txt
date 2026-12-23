@@ -1,0 +1,100 @@
+old e64cec7e24744b0e027c592de6e7ae163a64aaa87ef1240bf70219c320b98423
+new 5ec08a5a11ff58454db1c789c1998730f7f9aef2f852d44a8f88f1abc50d60a4
+
+== replacement texts
+R1   OLD gone: True  NEW verbatim: True  (required (announced by you))
+R2   OLD gone: True  NEW verbatim: False (required)
+R3   OLD gone: True  NEW verbatim: True  (required)
+R4   OLD gone: True  NEW verbatim: True  (required)
+R4b  OLD gone: True  NEW verbatim: True  (required (goes with R4))
+R4c  OLD gone: True  NEW verbatim: True  (required (goes with R4; the writer has to read the last page of the file first))
+R5   OLD gone: True  NEW verbatim: True  (required)
+R6   OLD gone: True  NEW verbatim: True  (required)
+R7   OLD gone: True  NEW verbatim: False (required)
+R8   OLD gone: True  NEW verbatim: True  (required (after this audit))
+R8b  OLD gone: True  NEW verbatim: True  (required (after this audit))
+S1   OLD gone: True  NEW verbatim: True  (recommended)
+S2   OLD gone: True  NEW verbatim: False (recommended; this corrects my own text K1)
+S3   OLD gone: True  NEW verbatim: True  (recommended)
+S4   OLD gone: True  NEW verbatim: True  (recommended (announced by you))
+S5   OLD gone: True  NEW verbatim: False (recommended (announced by you))
+S6   OLD gone: True  NEW verbatim: True  (recommended (Section 1.4, not my part))
+S7   OLD gone: True  NEW verbatim: True  (optional)
+S8   OLD gone: True  NEW verbatim: False (needed for R2)
+
+== changed lines
+
+--- block 1: old l. 46-46, new l. 46-46 [preamble/abstract]
+Consider the skew-shift Schr\"odinger operator $H$ on $\ell^2(\Z)$ with potential $\lambda\cos(2\pi(y+nx+\frac{n(n-1)}2\alpha))$. [-It-]{+For irrational $\alpha$ it+} is open whether its Lyapunov exponent $L(E)$ is positive for all $\lambda>0$ and all energies $E$. For small $\lambda$  <...> log^{15}\frac1\lambda$ is $(1+o(1))$ times the mean of $L_*$. This says nothing about any single point of the spectrum. [-We-]{+In this paper we+} obtain no lower bound for $L$ at single energies in $(-2,2)$ for a typical fixed $\alpha$ and arbitrarily small couplings{+ (a later paper treats special intervals of couplings for almost every $\alpha$)+}, no lower bound at excluded energies such as $E=0$, and nothing on localization. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+
+--- block 2: old l. 62-62, new l. 62-62 [The question}\label{subsec:question}]
+be the Lyapunov exponent. It is expected that {+for typical $\alpha$ and every $\lambda\ne0$ the operator +}$H$ behaves{+ in many respects+} like a Schr\"odinger operator with a random potential{+;+} [-for-]{+see+} [-every-]{+\cite[p.~38]{Bo02a},+} [-$\lambda\ne0$-]{+\cite[p.~80]{Bo04}+} and [-irrational $\alpha$-]{+\cite[p.~114]{Bo05}+}. In particular $L(E)$ should be positive for all $\lambda>0$ and all $E$[-;-]{+.+} [-see-]{+This+} [-\cite[p.~80]{Bo04},-]{+is in the list of expected properties in+} \cite[p.~114]{Bo05}{+, for Diophantine $\alpha$,+} and{+ it is+} \cite[Conjecture~1.1]{HLS}{+, for irrational $\alpha$+}.{+ (Another item of this list, that the spectrum has no gaps, fails according to the unrefereed companion paper \cite{SG}: for almost every $\alpha$ there are arbitrarily small $\lambda>0$ for which there is a gap near $-2$.)+} Only the couplings $0<\lambda\le2$ are in question, because $L(E)\ge\log\frac\lambda2$ \cite[Section~1]{HLS}. For $|E|<2$ we write $E=2\cos\kappa$, $0<\kappa<\pi$, and
+
+--- block 3: old l. 66-66, new l. 66-66 [The question}\label{subsec:question}]
+For $E\ne0$ this is the leading term, for small $\lambda$, of the exponent of a random potential with independent values <...> or potentials with slowly varying period and away from $E=0$, by local regions in which a Bragg condition is satisfied. [-These-]{+As+} [-papers-]{+far as we have seen, \cite{GF}, \cite{BrF} and \cite{Th}+} contain no [-theorem.-]{+rigorous proof.+} So the value $L_*$ is not new. What we prove is that $L$ has this value in some cases.
+
+--- block 4: old l. 78-78, new l. 78-78 [The main result}\label{subsec:results}]
+[-The-]{+For fixed $\frac pq$ and $\kappa$ the+} power $A^{-5/2}$ [-is-]{+cannot+} [-optimal-]{+be improved+}, see{+ the end of+} Remark~\ref{rem:next}. The number $\eps_0$ is not computed, and our proof gives only an extremely small value. The reas <...> a norm of about $e^{s^2/4}\ge e^{A^2/16}$, $s=\frac A{2\sin\kappa}$, and the proof needs it with a small absolute error.
+
+--- block 5: old l. 84-84, new l. 84-84 [The main result}\label{subsec:results}]
+It consists of $2q+1$ intervals around the points $2\cos\frac{\pi m}{2q}$, $0\le m\le2q$. Their total length is at most  <...> s $\pm2$ and $0$ are always excluded. Computations indicate that the formula fails at the points $2\cos\frac{\pi m}{2q}${+ with $0<m<2q$+}, see Section~\ref{sec:num}. The coupling is small, of the size $\sqrt{q\eps}$, and the exponent has the size $q\eps$.
+
+--- block 6: old l. 102-102, new l. 102-102 [The main result}\label{subsec:results}]
+The set $\cG$ that we construct has Lebesgue measure $0$, see the end of Section~\ref{sec:cor}. So (c) is a statement on special frequencies, not on typical ones. For almost every $\alpha$ one would need Theorem~\ref{thm:main} with [-a lower bound for-]{+numbers+} $\eps_0{+(q)+}$ [-in terms of $q$,-]{+for+} which [-we-]{+$\sum_qq\,\eps_0(q)$ diverges, roughly $\eps_0(q)\ge q^{-2}$. We+} do not have {+this +}in this [-paper.-]{+paper; a version of this kind, with a larger error, is proved in the later paper \cite{LU}.+} The set $\cX$ depends on $\alpha,\delta$ and $\lambda_1$. In all these results the pairs $(\alpha,\lambda)$ are special <...> $ in (a) is not computed either, and it is extremely small, because it is determined by $\eps_0(1,\rho,A_1)$ and $\rho$.
+
+--- block 7: old l. 105-105, new l. 105-105 [Means over short intervals of energies}\label{subsec:mean-in]
+For almost every fixed $\alpha$ and all small couplings we have no lower bound for $L$ at single [-energies.-]{+energies in $(-2,2)$.+} We have a result on means, an upper bound at every energy, and bounds for the density of states at small scales (Corollary~\ref{cor:dos}). Put $\Lambda=\log\frac1\lambda$. Let $c_\alpha>0$ be a number with
+
+--- block 8: old l. 123-123, new l. 123-123 [Means over short intervals of energies}\label{subsec:mean-in]
+\emph{Limits of Theorem~\ref{thm:mean}.} Parts (1) and (3) say nothing about any single point of the spectrum. [-All-]{+As far as Theorem~\ref{thm:mean} says, all+} energies in $(-2,2)$ with $L(E)>0$ could lie in gaps of the spectrum. We only get an alternative for every $I$ as in (1 <...> on extremely small couplings: for $\lambda\le0.2$ there is an interval $I$ as in (1) only if $\lambda<1.4\cdot10^{-10}$.
+
+--- block 9: old l. 126-126, new l. 126-126 [The idea of the proof}\label{subsec:idea}]
+Let $\alpha=\frac pq+\eps$ and $\ell=\frac1{q\eps}$. By a Gauss sum, $e(nx+\frac{n(n-1)}2\alpha)$ is a sum of $q$ chirps <...> ^{\pm i\pi t^2}$, $t=\sqrt\eps\,n$. For the Bragg points this is the hyperbolic form of the system of Landau and Zener. [-Its-]{+The norm of its+} solution operator [-has the norm-]{+is+} $e^{s^2/8}[-(1+o(1))-]$ up to a bounded factor, where $s=\frac A{2\sin\kappa}$. Two Bragg points in each cell of length $\ell$ give the exponent $\frac{2}{\ell}\cdot\frac{s^2}8=L_*(E)$, if these factors are really attained in the products of many matrices.
+
+--- block 10: old l. 128-128, new l. 128-128 [The idea of the proof}\label{subsec:idea}]
+This last point is the problem. The product of two hyperbolic matrices can be small, and for real phases this happens. I <...>  cell contains the factor $|f(z_K)|$ with an explicit entire function $f$, see \eqref{eq:f} and \eqref{eq:modf}, and $f${+ has no real zeros, but it+} can be very small at real points. A symmetry of Gauss sums shows that $f$ is the same function for all cells and all $x <...> . So on this line the products of matrices grow exactly as expected, and the exponent $\cL(h)$ with the complex phase is
+
+--- block 11: old l. 139-139, new l. 139-139 [What was known}\label{subsec:known}]
+\emph{Most energies, frequencies near $0$.} Bourgain \cite[Proposition~5]{Bo00} proved: for small $\lambda$ and $|\alpha <...> a_0(\delta,\tau)>0$, for all $E\in[-2+\delta,-\delta]\cup[\delta,2-\delta]$ outside of a set of measure at most $\tau$. {+If $\alpha$ also satisfies a Diophantine condition, then this set can be chosen as a finite union of intervals \cite[Theorem~1.2]{Kr10}; he remarks that he cannot ensure that there is spectrum outside of it. +}His proof gives $\alpha_0(\lambda)$ of the order $\lambda^4$, and with an improvement that he mentions at the end of his <...>  reciprocals are printed there, which is a slip.) So positivity for \emph{most} energies and special frequencies is not [-new.-]{+new, and neither is positivity outside of finitely many intervals of energies.+} Corollary~\ref{cor:main}(a) concerns the larger frequencies $\alpha\asymp\lambda^2$, and the excluded energies form three explicit intervals.
+
+--- block 12: old l. 143-143, new l. 143-143 [What was known}\label{subsec:known}]
+\emph{Energies near $\pm2$ and beyond.} Bourgain \cite{+[Theorem~2]+}{Bo02a} [-and-]{+proved that for every $\lambda>0$ there is a set of frequencies of positive measure for which the operator with the potential $\lambda\cos(2\pi\frac{n(n-1)}2\alpha)$ has some point spectrum whose closure has positive measure.+} Wang \cite{+[Theorem~1.1]+}{Wa26} [-treat energies near the upper edge of the spectrum-]{+states,+} for every $\lambda>0$ and [-special-]{+a+} [-sets-]{+set+} of [-frequencies.-]{+frequencies of positive measure, a positive lower bound for $L(E)$ on a short interval with the upper end $2+\lambda$, outside of a small exceptional set; he writes that this extends results of \cite{Bo02a}.+} (We read only the first two pages of \cite{Bo02a}, and we did not check the proof of \cite{Wa26}.) In \cite{LE} the exp <...> on $\alpha$. There the exponent is close to that of the free operator, and there is no overlap with the present results.
+
+--- block 13: old l. 149-148, new l. 149-150 [What was known}\label{subsec:known}]
+{+\emph{Means and the Thouless formula.} At large coupling Shamis and Spencer \cite{ShSp} derive from the Thouless formula and from bounds for the density of states a lower bound for $L$ outside of a small set of energies, for a large family of ergodic potentials; their main example is the $d$-dimensional skew-shift. The proof of Theorem~\ref{thm:mean} also uses this formula, but at small coupling and for means.
++}
+
+--- block 14: old l. 151-151, new l. 153-153 [What was known}\label{subsec:known}]
+\emph{What is new,} as far as we know: the proof that $L$ [-is positive, with-]{+has+} the predicted value, {+up to a relative error of $34A^{-5/2}$, +}at every energy [-of a non-empty part of the spectrum inside-]{+in+} $[-(-]{+[+}-2,2[-)-]{+]+}$ [-at-]{+outside+} [-small-]{+of+} [-coupling-]{+$2q+1$ explicit intervals+}, in the regime ${+|+}\alpha-\frac pq{+|+}\asymp\frac{\lambda^2}q$ for every fraction $\frac pq${+, where for irrational $\alpha$ and small $\lambda$ these energies carry a positive part of the density of states+}; and the proof of Theorem~\ref{thm:mean}, with intervals of the length $\lambda^2$ up to logarithms and an upper bound at every energy. {+(Positivity alone, outside of finitely many intervals that are not explicit, is stated in \cite[Theorem~1.2]{Kr10} for small Diophantine $\alpha$.) +}For intervals of fixed length the first part of Theorem~\ref{thm:mean} is ordinary perturbation theory (Remark~\ref{rem:soft}).
+
+--- block 15: old l. 154-154, new l. 156-156 [What stays open}\label{subsec:open}]
+The question of Section~\ref{subsec:question} stays open. In the cases (i) to (iii) [-we-]{+this+} [-have-]{+paper gives+} no lower bound for $L$ at single energies{+ in $[-2,2]$+}, and [-we-]{+it+} [-have-]{+has+} no result on (iv).
+
+--- block 16: old l. 156-156, new l. 158-158 [What stays open}\label{subsec:open}]
+\emph{(i)} Energies in $(-2,2)$ for a fixed typical $\alpha$ and arbitrarily small $\lambda$. For this [-one-]{+it+} [-needs-]{+would be enough to have+} a version of Theorem~\ref{thm:main} that is uniform in $q$, for $q^2\eps$ small and $\lambda=A\sqrt{q\eps}$. In Lemma~\ref{lem:cell} we sum absolute values over $8q$ terms, and so our $\eps_0$ is much smaller than $q^{-2}$.{+ In the later paper \cite{LU} such a version is proved, with a larger error and for fractions $\frac pq$ from an explicit class. For almost every $\alpha$ it applies to special intervals of couplings that tend to $0$. For the other small couplings the question stays open.+}
+
+--- block 17: old l. 794-794, new l. 796-796 [Floating point computations}\label{sec:num}]
+$1/2$ & [-1.722-]{+1.721+} & 217.08 & 217.01 (0.04) & 0.9997 & 1181.87 & 1182.24 (0.12) & 1.0003 \\
+
+--- block 18: old l. 806-806, new l. 808-808 [Floating point computations}\label{sec:num}]
+Some of the deviations of $\ell L$ from $\frac{s^2}4$ are larger than the standard error. {+For $A=70$ two of the quotients ($1.0009$ and $0.9989$) are outside of the first bound, and five of the twelve deviations are larger than the second one. This does not contradict Theorem~\ref{thm:main}, because the number $\eps_0$ of our proof is much smaller than $10^{-8}$. +}We [-expect-]{+see+} [-two-]{+three+} reasons. First, a deviation of the size $s^{-1/2}$, which oscillates with $\eps$, remains for $\eps\to0$, see \eqref{eq:next}[-.-]{+; it is always smaller than the second bound.+} Second, $\eps$ is not small enough. [-For-]{+In+} [-example-]{+the case with the quotient $0.9989$ another program gave $752.93\ (0.13)$, $753.77\ (0.05)$ and $753.71\ (0.12)$ for $\eps=10^{-8}$, $10^{-9}$ and $10^{-10}$; the predicted value is $753.74$. Also+}, for $\frac pq=\frac25$, $A=30$ and the smaller value $\eps=10^{-8}$ we found $138.38\ (0.05)$ and $73.34\ (0.04)$ in place of the numbers in the last two lines of the table.{+ Third, one orbit is not typical. In the case with the quotient $1.0009$ we have $q=1$, and the phase $z_K$ changes by almost the same angle from each cell to the next. For the starting point of this computation the angle is very small, and the phases of all $60$ cells lie on an arc of about $15$ percent of the circle. So this orbit does not give the mean over $(x,y)$. With $64$ other starting points we found $612.44\ (0.03)$ and the quotient $0.9999$.+}
+
+--- block 19: old l. 826-826, new l. 828-828 [Provenance}]
+The proof was generated using Grok Bot using Grok Build. All proofs and computations were made by AI agents. A first ver <...> } use this formula at other heights. They were checked in a further hostile audit by another AI agent, which found them [-valid.-]{+valid with minor corrections.+} The same agent checked Theorem~\ref{thm:mean} in one hostile audit. The proof that the power $A^{-5/2}$ is optimal (end <...> {cor:dos} and the idea of its proof come from this agent. It also checked the printed proof of Corollary~\ref{cor:dos}. [-The proofs of Corollaries~\ref{cor:main} and~\ref{cor:dos} were checked by another-]{+Another+} AI agent{+ read the complete paper+} in a further hostile [-audit,-]{+audit.+} [-which-]{+It+} found [-them-]{+no+} [-valid.-]{+error+} [-This-]{+in+} [-other-]{+the+} [-agent-]{+proofs, and its corrections of the text are included. It+} also found that the set $\cG$ of Corollary~\ref{cor:main} has measure $0$[-.-]{+, and it tested \eqref{eq:next} numerically.+} There was no independent reconstruction of these results. No human has checked the proofs.
+
+--- block 20: old l. 856-856, new l. 858-858 [Bibliography]
+\bibitem[Kr10]{Kr10} H.~Kr\"uger, \emph{On positive Lyapunov exponent for the skew-shift potential}, preprint, April 2010, not published. We read the introduction and [-Section-]{+Sections+}~3{+ and~5+}, in a copy of the \TeX{} file from the web archive of the author's page at Rice University.
+
+--- block 21: old l. 863-862, new l. 865-870 [Bibliography]
+{+
+\bibitem[LU]{LU} \emph{The Lyapunov exponent of the skew-shift Schr\"odinger operator at small coupling: almost every frequency}, curated by Paata Ivanisvili, 22 December 2026. Unrefereed and generated with an AI system; file \texttt{papers/p185-lyapunov-exponent-skew-shift-almost-every-frequency.pdf} in the repository that contains this paper. It uses the present paper and is not used here.
+
+\bibitem[SG]{SG} \emph{Spectral gaps of the skew-shift Schr\"odinger operator at small coupling}, curated by Paata Ivanisvili, 22 December 2026. Unrefereed and generated with an AI system; in the repository that contains this paper, file \texttt{papers/p192-skew-shift-spectral-gaps.pdf}.
+
+\bibitem[ShSp15]{ShSp} M.~Shamis and T.~Spencer, \emph{Bounds on the Lyapunov exponent via crude estimates on the density of states}, Comm. Math. Phys. \textbf{338} (2015), no.~2, 705--720; arXiv:1407.6433. We read the introduction in the arXiv version.+}
+
+21 changed blocks; lines old 873, new 881
+labels in the same order: True ; removed [] ; new []
+cited but no entry: [] ; entry but not cited: []
+new entries: ['LU', 'SG', 'ShSp']
+environments balanced: True ; $ count even: True

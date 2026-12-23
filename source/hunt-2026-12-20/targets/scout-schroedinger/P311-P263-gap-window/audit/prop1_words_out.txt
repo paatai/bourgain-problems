@@ -1,0 +1,32 @@
+Step 1: k, max over random n_i of |log w_k/(prod s^k) - Z_k|/s^(1-tau1), max length/(2^(k+1)R)
+ tau1=0.5 s=1e-10 R=1.0e+05  k=2: 1.0, 0.274 | k=3: 1.0, 0.434 | k=5: 4.0, 0.591 | k=8: 30.5, 0.702 | k=12: 108.0, 0.507
+ tau1=0.5 s=1e-20 R=1.0e+10  k=2: 1.0, 0.5 | k=3: 1.0, 0.555 | k=5: 4.0, 0.5 | k=8: 24.0, 0.5 | k=12: 150.0, 0.568
+ tau1=0.5 s=1e-40 R=1.0e+20  k=2: 1.0, 0.495 | k=3: 1.0, 0.518 | k=5: 4.0, 0.638 | k=8: 18.2, 0.428 | k=12: 133.0, 0.475
+ tau1=0.25 s=1e-10 R=3.2e+02  k=2: 0.999, 0.5 | k=3: 0.749, 0.486 | k=5: 4.0, 0.719 | k=8: 19.2, 0.577 | k=12: 139.0, 0.701
+ tau1=0.25 s=1e-20 R=1.0e+05  k=2: 1.0, 0.5 | k=3: 0.361, 0.288 | k=5: 4.0, 0.577 | k=8: 22.8, 0.433 | k=12: 129.0, 0.576
+ tau1=0.25 s=1e-40 R=1.0e+10  k=2: 1.0, 0.32 | k=3: 1.0, 0.394 | k=5: 3.4, 0.446 | k=8: 30.4, 0.633 | k=12: 160.0, 0.693
+Step 2: |log w - tV|/(s^k+s^(1-tau1)|t|), length/(k 2^(k+1) R), t up to the end of the range
+ tau1=0.5 s=1e-10  k=3: 1.4, 0.417 | k=6: 2.8, 0.367 | k=9: 11.2, 0.409 | k=14: 50.7, 0.391
+ tau1=0.5 s=1e-20  k=3: 1.4, 0.329 | k=6: 2.8, 0.361 | k=9: 11.2, 0.353 | k=14: 57.0, 0.241
+ tau1=0.5 s=1e-40  k=3: 1.4, 0.329 | k=6: 2.8, 0.441 | k=9: 11.2, 0.46 | k=14: 57.0, 0.416
+ tau1=0.25 s=1e-10  k=3: 1.4, 0.284 | k=6: 2.89, 0.415 | k=9: 11.2, 0.393 | k=14: 57.0, 0.362
+ tau1=0.25 s=1e-20  k=3: 1.4, 0.375 | k=6: 4.0, 0.41 | k=9: 11.2, 0.474 | k=14: 57.0, 0.468
+ tau1=0.25 s=1e-40  k=3: 1.4, 0.375 | k=6: 4.0, 0.411 | k=9: 11.2, 0.489 | k=14: 57.0, 0.424
+Steps 3-6: random g with |g-1| = s^rho0
+ tau1=0.500 rho0=8.0 M=17.0 s=1e-20: smallest gain in Step 3 = 0.380 (needs >= 0.25)
+    i=0: log_s(err)=18.870, length/(5^i R)=3.032e+6, length/bound=26.17
+    i=1: log_s(err)=28.300, length/(5^i R)=5.109e+6, length/bound=44.12, err/prev^1.5=1.27
+    i=2: log_s(err)=42.426, length/(5^i R)=4.295e+6, length/bound=37.17, err/prev^1.5=2.93
+    i=3: log_s(err)=63.651, length/(5^i R)=4.445e+6, length/bound=38.44, err/prev^1.5=0.59
+ tau1=0.500 rho0=8.0 M=17.0 s=1e-40: smallest gain in Step 3 = 0.441 (needs >= 0.25)
+    i=0: log_s(err)=18.950, length/(5^i R)=4.7e+6, length/bound=39.89
+    i=1: log_s(err)=28.399, length/(5^i R)=4.317e+6, length/bound=36.77, err/prev^1.5=10.1
+    i=2: log_s(err)=42.594, length/(5^i R)=3.991e+6, length/bound=34.01, err/prev^1.5=1.63
+ tau1=0.333 rho0=12.0 M=25.0 s=1e-30: smallest gain in Step 3 = 0.380 (needs >= 0.25)
+    i=0: log_s(err)=26.873, length/(5^i R)=1.726e+9, length/bound=3660.0
+    i=1: log_s(err)=40.315, length/(5^i R)=1.301e+9, length/bound=2757.0, err/prev^1.5=0.688
+    i=2: log_s(err)=60.436, length/(5^i R)=1.437e+9, length/bound=3053.0, err/prev^1.5=12.6
+ tau1=0.250 rho0=16.0 M=33.0 s=1e-40: smallest gain in Step 3 = 0.381 (needs >= 0.25)
+    i=0: log_s(err)=34.874, length/(5^i R)=5.035e+11, length/bound=3.795e+5
+    i=1: log_s(err)=52.309, length/(5^i R)=4.699e+11, length/bound=3.542e+5, err/prev^1.5=1.3
+exit 0

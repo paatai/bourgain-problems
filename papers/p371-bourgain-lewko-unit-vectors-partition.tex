@@ -1,0 +1,401 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A negative answer to the partition problem of Bourgain and Lewko for unit vectors},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\makeatletter
+\@beginparpenalty=0
+\@endparpenalty=0
+\makeatother
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cV}{\mathcal{V}}
+\DeclareMathOperator{\sgn}{sgn}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\RS}[1]{\mathrm{RS}_{#1}}
+
+\begin{document}
+
+\title[The partition problem of Bourgain and Lewko]{A negative answer to the partition problem\\ of Bourgain and Lewko for unit vectors}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46B09; Secondary 43A46, 46B07, 46E30}
+\keywords{Rademacher averages, Sidon systems, Elton's theorem, partitions into $\ell_1$-systems, cotype, K\"othe function spaces}
+
+\begin{abstract}
+Let $x_1,\dots,x_n$ be unit vectors in a Banach space whose Rademacher averages satisfy $\E\|\sum\lambda_ir_ix_i\|\ge\gamma\sum|\lambda_i|$ for all scalars $\lambda_i$. Bourgain and Lewko asked (Problem~10.5 of their paper on Kaczmarz's problem, 2017) whether the indices can be divided into $M(\gamma)$ classes such that $\|\sum\lambda_ix_i\|\ge\beta(\gamma)\sum|\lambda_i|$ for all sums over one class. We give a complete proof that the answer is no for every $\gamma<1$, for real and for complex scalars; for $\gamma=1$ it is trivially yes. The construction, a tree of colour histories with predictable gates, is due to L.~Eriksson. He introduced it for Problem~10.4 of the same paper, in an AI-assisted and unrefereed working paper of 15 December 2026, and he announces there a manuscript with the title ``The Bourgain--Lewko partition problem for unit vectors has threshold one'', which we have not seen. G.~Pisier had suggested this type of construction in 2019. For real scalars, Eriksson's published systems give the negative answer for every $\gamma<1$ by an argument of two lines, which we include as a second proof. We also show that the answer is no in every Banach space without finite cotype, and that $n$ vectors may need at least $c\,(\log n/\log\log n)^{1/2}$ classes. In K\"othe function spaces of finite cotype known arguments give a positive answer. The negative answer, and its transfer to spaces that contain the spaces $\ell_\infty^m$ uniformly, are verified in Lean. The proof was generated using Grok Bot using Grok Build and audited by a second AI agent; the main theorem for real scalars was also reconstructed blind. The paper is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $X$ be a Banach space over $\K=\R$ or $\K=\C$. Let $r_1,r_2,\dots$ be independent uniform random signs (Rademacher functions), and write $\E$ for the expectation. We say that $x_1,\dots,x_n\in X$ satisfy $\RS\gamma$, where $\gamma>0$, if
+\begin{equation}\label{eq:RS}
+\gamma\sum_{i=1}^n|\lambda_i|\ \le\ \E\,\Bigl\|\sum_{i=1}^n\lambda_ir_ix_i\Bigr\|\qquad\text{for all }\lambda_1,\dots,\lambda_n\in\K .
+\end{equation}
+For $\beta>0$ we call a set $A\subset\{1,\dots,n\}$ \emph{$\beta$-good} if
+\begin{equation}\label{eq:good}
+\beta\sum_{i\in A}|\lambda_i|\ \le\ \Bigl\|\sum_{i\in A}\lambda_ix_i\Bigr\|\qquad\text{for all scalars }(\lambda_i)_{i\in A} .
+\end{equation}
+For unit vectors, \eqref{eq:good} means that $(x_i)_{i\in A}$ is equivalent to the unit vector basis of $\ell_1^{|A|}$ with constant $1/\beta$, and \eqref{eq:RS} is an averaged form of this. For bounded orthonormal systems in $L_\infty$ the two properties are called Sidon and Rademacher--Sidon. Bourgain and Lewko ask \cite[Problem~10.5, pp.~1348--1349]{BL17}:
+
+\begin{quote}\small
+Let $x_1,x_2,\dots,x_n$ be a set of unit vectors in a Banach space $X$. Assume that
+\[
+\gamma\sum_{i=1}^n|\lambda_i|\leqslant\int\Bigl\|\sum_{i=1}^n\lambda_ir_i(\omega)x_i\Bigr\|\,d\omega
+\]
+for all scalar sequences $\{\lambda_i\}$ and $\gamma>0$. Does there exists a $M:=M(\gamma)$ and $\beta:=\beta(\gamma)>0$ such that $\{1,2,\dots,n\}$ may be partitioned into $M$ sets $\{A_j\}_{j=1}^M$ such that
+\[
+\beta\sum_{i\in A_j}|\lambda_i|\leqslant\Bigl\|\sum_{i\in A_j}\lambda_ix_i\Bigr\|\,?
+\]
+\end{quote}
+
+\noindent Here $M$ and $\beta$ may depend on $\gamma$, but not on $n$, on $X$ or on the vectors. By a theorem of Elton and Pajor \cite[Theorem~1.8]{BL17} there is always one $\beta$-good set with at least $cn$ elements, where $c$ and $\beta$ depend only on $\gamma$; this needs \eqref{eq:RS} only for $\lambda_1=\dots=\lambda_n=1$.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{theorem}\label{thm:main}
+Let $\K=\R$ or $\K=\C$. For every $\gamma\in(0,1)$, every integer $M\ge1$ and every $\beta>0$ there are $n$, $N$ and unit vectors $x_1,\dots,x_n$ in $\ell_\infty^N(\K)$ that satisfy $\RS\gamma$, such that for every partition $\{1,\dots,n\}=A_1\cup\dots\cup A_M$ there are $j$ and a set $L\subset A_j$ with
+\[
+\Bigl\|\sum_{i\in L}x_i\Bigr\|_\infty<\beta\,|L| .
+\]
+In particular, $A_j$ is not $\beta$-good.
+\end{theorem}
+
+So the answer to the question is no, for every $\gamma<1$ and for both scalar fields. For $\gamma=1$ the answer is yes, with $M=\beta=1$: the norm in \eqref{eq:RS} never exceeds $\sum|\lambda_i|$, so $\RS1$ forces equality for every choice of signs.
+
+The answer remains negative if $M$ and $\beta$ are allowed to depend on the space $X$. Recall that $X$ has finite cotype if there are $q<\infty$ and $C$ with $(\sum\|y_i\|^q)^{1/q}\le C\,(\E\|\sum r_iy_i\|^q)^{1/q}$ for all finite families $(y_i)$ in $X$.
+
+\begin{corollary}\label{cor:transfer}
+Let $X$ be a Banach space over $\K$ and let $\rho\ge1$. Suppose that $X$ contains the spaces $\ell_\infty^m(\K)$ $\rho$-uniformly: for every $m$ there is a $\K$-linear map $J\colon\ell_\infty^m(\K)\to X$ with $\rho^{-1}\|y\|\le\|Jy\|\le\|y\|$ for all $y$. Then for all $\gamma\in(0,1/\rho)$, $M\ge1$ and $\beta>0$ there are finitely many unit vectors in $X$ that satisfy $\RS\gamma$ and cannot be partitioned into $M$ sets that are $\beta$-good. In particular, this holds for every $\gamma\in(0,1)$ if
+\begin{enumerate}
+\item[(i)] $X$ is $c_0$, $\ell_\infty$ or $C(K)$ with an infinite compact Hausdorff space $K$, over $\R$ or $\C$;
+\item[(ii)] $X$ is any real or complex Banach space without finite cotype.
+\end{enumerate}
+\end{corollary}
+
+Next we ask how many classes are needed for $n$ vectors. For $\gamma\in(0,1)$ and $\beta\in(0,1]$ let $M_{\gamma,\beta}(n)$ be the least $M$ such that any $n$ unit vectors with $\RS\gamma$, in any real or complex Banach space, can be partitioned into at most $M$ sets that are $\beta$-good.
+
+\begin{proposition}\label{prop:number}
+Let $\gamma\in(0,1)$.
+\begin{enumerate}
+\item[(a)] There are $\beta_0\in(0,1]$ and $C$, depending only on $\gamma$, with $M_{\gamma,\beta_0}(n)\le C\log(n+1)$.
+\item[(b)] For every $\beta\in(0,1]$ there is $c>0$, depending only on $\gamma$ and $\beta$, such that for all $n\ge16$ we have $M_{\gamma,\beta}(n)\ge c\,(\log n/\log\log n)^{1/2}$.
+\end{enumerate}
+\end{proposition}
+
+Finally, there is a class of spaces in which the answer is positive. A \emph{K\"othe function space} is a Banach space $X$ of (classes of) measurable $\K$-valued functions on a measure space such that $f\in X$ and $|g|\le|f|$, with $g$ measurable, imply $g\in X$ and $\|g\|\le\|f\|$. We assume for some $Q$
+\begin{equation}\label{eq:SF}
+\E\,\Bigl\|\sum_ir_iy_i\Bigr\|\ \le\ Q\,\Bigl\|\Bigl(\sum_i|y_i|^2\Bigr)^{1/2}\Bigr\|\qquad\text{for all finite families $(y_i)$ in $X$.}
+\end{equation}
+For $X=L_1(\mu)$ this holds with $Q=1$, by Fubini's theorem and the Cauchy--Schwarz inequality.
+
+\begin{theorem}\label{thm:koethe}
+Let $X$ be a real or complex K\"othe function space with \eqref{eq:SF}, and let $0<\gamma\le1$. Any unit vectors $x_1,\dots,x_n\in X$ with $\RS\gamma$ can be partitioned into at most $\lceil8Q^2/\gamma^2\rceil$ sets that are $\gamma^2/(4Q^2)$-good.
+\end{theorem}
+
+\begin{corollary}\label{cor:koethe}
+Let $X$ be a K\"othe function space over $\R$ or $\C$. \textup{(a)} If $X$ has finite cotype, then for every $\gamma\in(0,1]$ there are $M$ and $\beta>0$, depending only on $\gamma$ and $X$, such that any unit vectors $x_1,\dots,x_n\in X$ with $\RS\gamma$ can be partitioned into $M$ sets that are $\beta$-good. \textup{(b)} If $X$ does not have finite cotype, then there are no such $M$ and $\beta$ for any $\gamma\in(0,1)$.
+\end{corollary}
+
+For example, part (a) applies to $L_1(\mu)$ and to $L_1(\ell_q)$ for $q<\infty$. It also applies to $L_p(\mu)$ for $1<p<\infty$, but there it is trivial: these spaces have non-trivial type, so the number of unit vectors with $\RS\gamma$ is bounded. The proof of Theorem~\ref{thm:koethe} consists of known arguments of Dor, Rosenthal, Bourgain and K.~Ball; see Section~\ref{sec:credit}. We did not find the statement in print, not even for $L_1(\mu)$. There the order $\gamma^{-2}$ of the number of classes cannot be improved: by Khintchine's inequality $n$ copies of one unit vector satisfy $\RS\gamma$ with $\gamma=c\,n^{-1/2}$, and no good set contains two of them.
+
+\subsection{Relation to the work of Eriksson and Pisier}\label{subsec:eriksson}
+The construction behind Theorem~\ref{thm:main} is not ours. It is due to L.~Eriksson, who introduced it in a working paper deposited on 15 December 2026 \cite{Er26}. He uses it there to give a negative answer to Problem~10.4 of \cite{BL17}, which asks whether every uniformly bounded subgaussian orthonormal system is a finite union of Sidon systems. The paper \cite{Er26} is AI-assisted (``Developed with OpenAI GPT-6.3 Astra under Lluis Eriksson'') and unrefereed. We take from it the tree whose vertices are colour histories, the partial sums with one coordinate for each colour, the gates that depend only on earlier signs, and the path that follows a given colouring. Section~3 of \cite{Er26} contains the sentence: ``The same rule for following a coloring occurs in the author's manuscript \emph{The Bourgain--Lewko partition problem for unit vectors has threshold one}, on Problem~10.5.'' The title indicates the same result as Theorem~\ref{thm:main}. We have not seen this manuscript, and on 22 December 2026 we found no public version of it.
+
+Moreover, for real scalars the systems published in \cite{Er26} already give a negative answer to Problem~10.5 for every $\gamma<1$. The argument takes two lines; it is not in \cite{Er26}, but it may be in the announced manuscript. We give it in Section~\ref{sec:second}, as a second proof. So the negative answer should be credited to Eriksson.
+
+G.~Pisier had suggested this type of construction. The proof of \cite[Theorem~1]{Pi19} uses the sums $S_n=S_{n-1}+\eps_n\one_{A_{n-1}}$ with independent signs $\eps_n$ and with the predictable sets $A_n=\{|S_n|\le a_n\}$. This is the case of one colour. In the problem after \cite[Remark~6]{Pi19} he considers Problem~10.4 for martingale difference sequences and writes: ``we believe that a more involved one with values in $\{-1,0,1\}$ as in (4) but with a more subtle choice of the predictable sets $A_{n-1}$, should yield a counterexample.'' Eriksson refers to this suggestion.
+
+What we add is a complete written proof for all $\gamma<1$, for real and for complex scalars, Corollary~\ref{cor:transfer}, the lower bound in Proposition~\ref{prop:number}(b), the version for K\"othe function spaces, for which known arguments suffice, and the formal verification described next.
+
+\subsection{Formal verification}\label{subsec:lean}
+The AI agent that audited the proof also verified a part of it in Lean~4 with the library Mathlib. The verification covers the negation of the statement in Problem~10.5, for every $\gamma\in(0,1)$ over $\R$ and over $\C$, and the transfer in Corollary~\ref{cor:transfer} to all spaces that contain the spaces $\ell_\infty^m(\K)$ $\rho$-uniformly. It also covers the passage from real to complex copies of $\ell_\infty^m$ (Lemma~\ref{lem:complex}) and the trivial case $\gamma=1$. The file is \nolinkurl{source/hunt-2026-12-20/targets/strong-elton/audit2/BL105.lean} in the repository \url{https://github.com/paatai/bourgain-problems}. It has no \texttt{sorry}, and the results depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The following is not formalized: the second proof and the infinite form in Section~\ref{sec:second}, the examples in Corollary~\ref{cor:transfer}(i), Proposition~\ref{prop:number}, Theorem~\ref{thm:koethe}, Corollary~\ref{cor:koethe}, and the theorems that we only quote, such as the Maurey--Pisier theorem in Corollary~\ref{cor:transfer}(ii).
+
+\subsection{What is not settled}\label{subsec:open}
+First, suppose that $M$ and $\beta$ may depend on $X$. Then the question is open for general Banach spaces of finite cotype, as far as we know even for the trace class. Secondly, we do not know the growth of $M_{\gamma,\beta}(n)$ between the bounds in Proposition~\ref{prop:number}; see also Remark~\ref{rem:levels}. We also note that a negative answer to Problem~10.5 does not settle Problem~10.4. The implication goes the other way: by \cite[Theorem~1.5]{BL17} a uniformly bounded subgaussian orthonormal system satisfies $\RS\gamma$ for some $\gamma>0$ after normalization in $L_\infty$, so a positive answer to Problem~10.5 would have given one to Problem~10.4.
+
+\section{\texorpdfstring{The tree of colour histories: proof of Theorem~\ref{thm:main}}{The tree of colour histories: proof of Theorem 1}}\label{sec:tree}
+
+\subsection{The construction}\label{subsec:construction}
+Let $U\subset\K$ be a finite set of numbers of absolute value $1$ with $-U=U$, and let $\kappa\in(0,1]$ be such that
+\begin{equation}\label{eq:U}
+\text{for every }\lambda\in\K\text{ there is }u\in U\text{ with }\Re(\lambda u)\ge\kappa|\lambda| .
+\end{equation}
+For $\K=\R$ we take $U=\{1,-1\}$ and $\kappa=1$. For $\K=\C$ we take the $2k$-th roots of unity for some integer $k\ge2$; then \eqref{eq:U} holds with $\kappa=\cos(\pi/(2k))$, which is as close to $1$ as we like if $k$ is large.
+
+Fix integers $M,h\ge1$ and a real number $B\ge1$. Put $D=Mh$ and $[M]=\{1,\dots,M\}$. Let $V$ be the set of all words of length at most $D$ over the alphabet $[M]$, including the empty word $\emptyset$. We write $|w|$ for the length of a word $w$, and $wj$ for the word $w$ followed by the letter $j\in[M]$. The vectors will be indexed by $V$, so their number is $n=\sum_{d=0}^DM^d$. They are functions on the finite set $\Omega=U^V$, that is, elements of $\ell_\infty(\Omega)=\ell_\infty^N(\K)$ with $N=|\Omega|$.
+
+Let $e_1,\dots,e_M$ be the unit vectors of $\K^M$, let $|\cdot|$ also denote the Euclidean norm on $\K^M$, and let $\omega=(\omega_w)_{w\in V}$ be a point of $\Omega$. Put $S(\emptyset)=0\in\K^M$ and define recursively, for $w\in V$ and $j\in[M]$,
+\begin{equation}\label{eq:recursion}
+G_w=\begin{cases}1&\text{if }|S(w)|<B,\\0&\text{otherwise,}\end{cases}\qquad\quad x_w=G_w\,\omega_w,\qquad\quad S(wj)=S(w)+x_w\,e_j .
+\end{equation}
+Thus $S(w)=(S_1(w),\dots,S_M(w))\in\K^M$ is defined for all words of length at most $D+1$. We call $S(w)$ the \emph{state} and $G_w$ the \emph{gate} at $w$. They depend only on $\omega_v$ for the strict prefixes $v$ of $w$.
+
+The idea is to read a word as a colour history: the letter that follows a strict prefix $v$ in $w$ is the colour of $v$. Then $S_j(w)$ is the sum of the functions $x_v$ over all strict prefixes $v$ of colour $j$. The colour of $w$ itself is not yet known at $w$, so the gate is open only if the whole state is small.
+
+\begin{lemma}\label{lem:bounded}
+We have $|S_j(w)|<B+1$ on $\Omega$ for all words $w$ of length at most $D+1$ and all $j\in[M]$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $|w|$. The case $w=\emptyset$ is clear. Let the claim be true for $w\in V$. If $G_w=0$, then $S(wj)=S(w)$. If $G_w=1$, then all coordinates of $S(w)$ are smaller than $B$ in absolute value, and $S(wj)$ arises from $S(w)$ by adding a number of absolute value $1$ to one of them.
+\end{proof}
+
+\begin{lemma}[Eriksson; see {\cite[Lemma~3]{Er26}}]\label{lem:path}
+For every map $\chi\colon V\to[M]$ there are $i\in[M]$ and a set $L\subset V$ with $|L|=h+1$ such that $\chi=i$ on $L$ and $\bigl|\sum_{w\in L}x_w\bigr|<B+1$ everywhere on $\Omega$.
+\end{lemma}
+
+\begin{proof}
+Follow the colouring: let $w_0=\emptyset$ and $w_{t+1}=w_t\,\chi(w_t)$ for $0\le t\le D$. Then $|w_t|=t$. By \eqref{eq:recursion} we have $S(w_{t+1})=S(w_t)+x_{w_t}e_{\chi(w_t)}$, and therefore
+\begin{equation}\label{eq:pathsum}
+S_i(w_t)=\sum_{s<t,\ \chi(w_s)=i}x_{w_s}\qquad(i\in[M],\ 0\le t\le D+1).
+\end{equation}
+Among the $D+1=Mh+1$ colours $\chi(w_0),\dots,\chi(w_D)$ some colour $i$ occurs at least $h+1$ times. Let $T$ be the index of its $(h+1)$-st occurrence, and let $L=\{w_s:s\le T,\ \chi(w_s)=i\}$. The words in $L$ have different lengths, so $|L|=h+1$. By \eqref{eq:pathsum} the sum of $x_w$ over $w\in L$ is $S_i(w_{T+1})$, and Lemma~\ref{lem:bounded} applies. The path and the set $L$ depend only on $\chi$ and not on the point of $\Omega$.
+\end{proof}
+
+\begin{lemma}\label{lem:gates}
+Let $(\omega_v)_{v\in V}$ be independent random variables with values in $U$ and mean $0$. Then $\P(G_w=1)\ge1-D/B^2$ for every $w\in V$.
+\end{lemma}
+
+\begin{proof}
+Let $w\in V$ and $j\in[M]$. By \eqref{eq:recursion}, $|S(wj)|^2=|S(w)|^2+2\Re\bigl(\overline{S_j(w)}\,G_w\,\omega_w\bigr)+G_w$. The factor $\overline{S_j(w)}\,G_w$ depends only on the variables $\omega_v$ for the strict prefixes $v$ of $w$, so it is independent of $\omega_w$, which has mean $0$. Hence $\E|S(wj)|^2=\E|S(w)|^2+\P(G_w=1)\le\E|S(w)|^2+1$. By induction $\E|S(w)|^2\le|w|\le D$ for all $w\in V$, and Markov's inequality gives $\P(G_w=0)\le D/B^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:RS}
+For all $\lambda=(\lambda_w)_{w\in V}\in\K^V$ we have $\E\,\bigl\|\sum_{w\in V}\lambda_wr_wx_w\bigr\|_\infty\ge\kappa\,(1-D/B^2)\sum_{w\in V}|\lambda_w|$.
+\end{lemma}
+
+\begin{proof}
+For each $w$ choose $u_w\in U$ with $\Re(\lambda_wu_w)\ge\kappa|\lambda_w|$. For given signs $r=(r_w)$ consider the point $\omega(r)=(r_wu_w)_{w\in V}$; it belongs to $\Omega$ because $-U=U$. At this point $\lambda_wr_wx_w=\lambda_wr_w^2u_wG_w=\lambda_wu_wG_w$. The norm is at least the real part of the value at $\omega(r)$, so
+\[
+\Bigl\|\sum_{w\in V}\lambda_wr_wx_w\Bigr\|_\infty\ \ge\ \sum_{w\in V}\Re(\lambda_wu_w)\,G_w(\omega(r))\ \ge\ \kappa\sum_{w\in V}|\lambda_w|\,G_w(\omega(r)) .
+\]
+If $r$ is uniformly distributed on $\{-1,1\}^V$, then the coordinates $r_wu_w$ of $\omega(r)$ are independent, take values in $U$ and have mean $0$. Now take expectations and use Lemma~\ref{lem:gates}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{subsec:proof}
+We may assume that $\beta\le1$. Let $\delta=(1-\gamma)/2$, choose $U$ with $\kappa\ge1-\delta$, and put
+\[
+B=\frac{2M}{\beta\delta},\qquad h=\Bigl\lfloor\frac{\delta B^2}{M}\Bigr\rfloor .
+\]
+Then $B>4$ and $\delta B^2/M=4M/(\beta^2\delta)>8$, because $\delta<\frac12$. So $h\ge1$, and $(x_w)_{w\in V}$ is defined.
+
+By the choice of $h$ we have $D/B^2=Mh/B^2\le\delta$. So Lemma~\ref{lem:RS} gives \eqref{eq:RS}, because $\kappa\,(1-D/B^2)\ge(1-\delta)^2\ge1-2\delta=\gamma$. The $x_w$ are unit vectors: $|x_w|\le1$ everywhere, and if $\omega$ is uniformly distributed on $\Omega$, then $\P(G_w=1)\ge1-\delta>0$ by Lemma~\ref{lem:gates}, so $|x_w|=1$ at some point.
+
+Now let $V=A_1\cup\dots\cup A_M$ be a partition, where some of the sets may be empty, and let $\chi(w)=j$ for $w\in A_j$. Lemma~\ref{lem:path} gives $j$ and a set $L\subset A_j$ with $|L|=h+1$ and
+\[
+\Bigl\|\sum_{w\in L}x_w\Bigr\|_\infty<B+1<2B=\beta\cdot\frac{\delta B^2}M<\beta(h+1)=\beta\,|L| .
+\]
+So \eqref{eq:good} fails for $A_j$ and the coefficients $\lambda_w=\one_L(w)$. This proves Theorem~\ref{thm:main}. We also note that
+\begin{equation}\label{eq:depth}
+D=Mh\le\delta B^2=\frac{4M^2}{\beta^2\delta} .
+\end{equation}
+
+\section{A second proof from Eriksson's published systems}\label{sec:second}
+
+In this section the scalars are real, unless we say otherwise. We recall what we need from \cite{Er26}. Fix an integer $s\ge1$ and let $p=s/(s+1)$. For all integers $M\ge1$, $h\ge0$ and $B\ge1$ with $B^2\ge sMh$ there is a finite system of the following kind. Every word $w$ of length at most $Mh$ over $[M]$ carries a uniform random sign $\eps_w$. There is one more random variable, the seed, which is uniformly distributed on $\{0,\dots,s\}$, and all these variables are independent. States $S(w)$ are defined as in \eqref{eq:recursion}, with $x_w$ replaced by $X_w=\one_{H_w}\eps_w$. Here $H_w$ is an event that depends only on the seed and on the signs $\eps_v$ for the strict prefixes $v$ of $w$, and it is chosen such that
+\[
+\P(H_w)=p\qquad\text{and}\qquad H_w\subset\{|S(w)|<B\} .
+\]
+We use one property, which is proved like Lemma~\ref{lem:path} \cite[Lemma~3]{Er26}: for every colouring of the words with $M$ colours there is a one-coloured set $L$ of $h+1$ words with
+\begin{equation}\label{eq:E3}
+\Bigl\|\sum_{w\in L}X_w\Bigr\|_\infty\le B .
+\end{equation}
+The system of \cite{Er26} consists of independent copies of all these finite systems, one for each triple $(M,h,B)$ with $B^2\ge sMh$. The functions $p^{-1/2}X_w$ are orthonormal.
+
+\begin{proposition}\label{prop:second}
+We have $\|X_w\|_\infty=1$ for all $w$, and $\E_r\|\sum_w\lambda_wr_wX_w\|_\infty\ge p\sum_w|\lambda_w|$ for every finitely supported real family $(\lambda_w)$, where $r=(r_w)$ are uniform signs.
+\end{proposition}
+
+\begin{proof}
+The first claim holds because $|X_w|\le1$ and $\P(X_w\ne0)=p>0$. For the second, we may restrict ourselves to finitely many of the finite systems. Then the functions $X_w$ live on a finite probability space. Its points $(z,\eps)$ consist of the values $z$ of the seeds and the values $\eps$ of the signs, and every point has positive mass. Fix $z$ and $r$, and let $\eps_w=\sgn(\lambda_w)r_w$, where $\sgn0=1$. At this point $\lambda_wr_wX_w=|\lambda_w|\one_{H_w}$, so
+\[
+\Bigl\|\sum_w\lambda_wr_wX_w\Bigr\|_\infty\ge\sum_w|\lambda_w|\,\one_{H_w}(z,\eps) .
+\]
+If $z$ and $r$ are independent and uniformly distributed, then so are $z$ and $\eps$. Averaging over $z$ and $r$ gives the claim, because $\P(H_w)=p$.
+\end{proof}
+
+\begin{proof}[Second proof of Theorem~\ref{thm:main} for $\K=\R$]
+Given $\gamma$, $M$ and $\beta$, choose $s$ with $p=s/(s+1)\ge\gamma$, then an integer $B>sM/\beta$, and let $h=\lfloor B^2/(sM)\rfloor$. Consider the finite system with the parameters $(M,h,B)$. Its functions live on a finite probability space, so they are vectors in some $\ell_\infty^N(\R)$. By Proposition~\ref{prop:second} they are unit vectors with $\RS\gamma$. By \eqref{eq:E3}, for every partition into $M$ classes one of the classes contains a set $L$ of $h+1$ words with
+\[
+\Bigl\|\sum_{w\in L}X_w\Bigr\|_\infty\le B<\beta\cdot\frac{B^2}{sM}<\beta(h+1)=\beta\,|L| .\qedhere
+\]
+\end{proof}
+
+For complex coefficients $\lambda_w$ there is $u\in\C$ with $|u|=1$ and $\sum|\Re(u\lambda_w)|\ge\frac2\pi\sum|\lambda_w|$, because $\frac2\pi$ is the mean value of $|\cos|$. With $\eps_w=\sgn(\Re(u\lambda_w))\,r_w$ the proof of Proposition~\ref{prop:second} then gives the constant $2p/\pi$. So the systems of \cite{Er26} also give a negative answer over $\C$ if $\gamma<2/\pi$.
+
+In \cite{Er26} all gates are open with the same probability $p$, because for Problem~10.4 the functions must be orthonormal after multiplication by one constant. For Problem~10.5 this is not needed, and the seed can be omitted as in Section~\ref{sec:tree}.
+
+\begin{remark}[An infinite sequence]\label{rem:infinite}
+The whole sequence $(X_w)$ satisfies the lower estimate of Proposition~\ref{prop:second}, but it is not a finite union of sequences that are equivalent to the unit vector basis of $\ell_1$. Indeed, let it be divided into $M$ classes. By the second proof, with the given $s$ and with $\beta=1/m$, for every $m\ge1$ one of the classes contains a finite set $L$ with $\|\sum_{w\in L}X_w\|_\infty<|L|/m$. Some class occurs for infinitely many $m$, and it is not equivalent to the unit vector basis of $\ell_1$. For complex scalars and any $\gamma<1$ we obtain such a sequence as follows: list the systems of Theorem~\ref{thm:main} for the parameters $(\gamma,M,1/m)$, $M,m\ge1$, one after the other, in the $\ell_1$-sum of the corresponding spaces $\ell_\infty^N(\C)$. By contrast, every bounded sequence that satisfies such a lower estimate for its Rademacher averages has a subsequence equivalent to the unit vector basis of $\ell_1$. This is a theorem of Bourgain \cite[Proposition~6.2]{LT16}.
+\end{remark}
+
+\section{\texorpdfstring{Spaces that contain $\ell_\infty^m$'s uniformly: proof of Corollary~\ref{cor:transfer}}{Spaces that contain finite-dimensional l-infinity spaces: proof of Corollary 2}}\label{sec:transfer}
+
+\begin{proof}[Proof of the first assertion]
+We apply Theorem~\ref{thm:main} with $\gamma\rho<1$, $M$ and $\beta/\rho$ in place of $\gamma$, $M$ and $\beta$, and obtain unit vectors $x_1,\dots,x_n$ in $\ell_\infty^N(\K)$. Let $J\colon\ell_\infty^N(\K)\to X$ be as in the hypothesis, and put $y_i=Jx_i/\|Jx_i\|$, where $1/\rho\le\|Jx_i\|\le1$.
+
+For $\lambda\in\K^n$ let $\mu_i=\lambda_i/\|Jx_i\|$, so that $|\mu_i|\ge|\lambda_i|$. Then
+\[
+\E\,\Bigl\|\sum\lambda_ir_iy_i\Bigr\|=\E\,\Bigl\|J\sum\mu_ir_ix_i\Bigr\|\ge\frac1\rho\,\E\,\Bigl\|\sum\mu_ir_ix_i\Bigr\|_\infty\ge\gamma\sum|\mu_i|\ge\gamma\sum|\lambda_i| .
+\]
+Given a partition of $\{1,\dots,n\}$ into $M$ sets, one of them contains a set $L$ with $\|\sum_{i\in L}x_i\|_\infty<(\beta/\rho)|L|$. For the coefficients $\lambda_i=\|Jx_i\|\ge1/\rho$, $i\in L$, we get
+\[
+\Bigl\|\sum_{i\in L}\lambda_iy_i\Bigr\|=\Bigl\|J\sum_{i\in L}x_i\Bigr\|\le\Bigl\|\sum_{i\in L}x_i\Bigr\|_\infty<\frac\beta\rho\,|L|\le\beta\sum_{i\in L}\lambda_i .
+\]
+So this set of the partition is not $\beta$-good for $y_1,\dots,y_n$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(i)}]
+Here $\rho=1$. This is clear for $c_0$ and $\ell_\infty$. If $K$ is an infinite compact Hausdorff space, then it contains $m$ disjoint non-empty open sets, and by Urysohn's lemma there are continuous functions $f_1,\dots,f_m\colon K\to[0,1]$ with disjoint supports and maximum $1$. The map $a\mapsto\sum a_kf_k$ is an isometric embedding of $\ell_\infty^m(\K)$ into $C(K)$.
+\end{proof}
+
+For (ii) we use the Maurey--Pisier theorem: a real Banach space without finite cotype contains the spaces $\ell_\infty^m(\R)$ $\rho$-uniformly for every $\rho>1$ \cite[Theorem~1.1 and Remark~0.2]{MP76} (see also \cite[Theorem~2.3]{KVW16}, where it is quoted without proof). For real spaces this proves (ii), because every $\gamma<1$ satisfies $\gamma<1/\rho$ for some $\rho>1$. Let $X$ be a complex Banach space without finite cotype. The definition of cotype involves only norms and signs, so $X$ does not have finite cotype as a real space either. Hence $X$ contains the \emph{real} spaces $\ell_\infty^m(\R)$ $2$-uniformly, by real-linear maps. So (ii) follows from the next lemma. Maurey and Pisier work with real spaces and remark that most of their results extend easily to complex spaces \cite[p.~47]{MP76}. We prove what we need.
+
+\begin{lemma}\label{lem:complex}
+Let $X$ be a complex Banach space that contains, as a real space, the spaces $\ell_\infty^m(\R)$ $2$-uniformly. Then $X$ contains the spaces $\ell_\infty^m(\C)$ $\rho$-uniformly for every $\rho>1$.
+\end{lemma}
+
+\begin{proof}
+For $n\ge1$ and $R\ge1$ let $P(n,R)$ be the following statement: there are $x_1,\dots,x_n\in X$ with $\|x_i\|\ge1$ for all $i$ and $\|\sum a_ix_i\|\le R$ for all $a\in\C^n$ with $\max|a_i|\le1$.
+
+\emph{$P(n,4)$ holds for all $n$.} Let $J\colon\ell_\infty^n(\R)\to X$ be real-linear with $\frac12\|a\|\le\|Ja\|\le\|a\|$, and let $x_i=2Je_i$. Then $\|x_i\|\ge1$, and $\sum a_ix_i=2J(\Re a)+2i\,J(\Im a)$ has norm at most $4$ if $\max|a_i|\le1$.
+
+\emph{$P(n^2,R^2)$ implies $P(n,R)$.} This is the blocking argument in the proof of \cite[Proposition~0.1]{MP76}, which is usually attributed to James. Let the vectors $x_{ij}$, $1\le i,j\le n$, be as in $P(n^2,R^2)$. If for some $i$ we have $\|\sum_jb_jx_{ij}\|\le R$ whenever $\max|b_j|\le1$, then $x_{i1},\dots,x_{in}$ are as required in $P(n,R)$. Otherwise there are for every $i$ numbers $b_{ij}$ with $|b_{ij}|\le1$ such that $\|y_i\|>R$ for $y_i=\sum_jb_{ij}x_{ij}$. Then $y_1/R,\dots,y_n/R$ are as required, because $\|\sum_ia_iy_i\|=\|\sum_{i,j}a_ib_{ij}x_{ij}\|\le R^2$ if $\max|a_i|\le1$.
+
+\emph{Conclusion.} If we apply the second step $k$ times, starting from $P(n^{2^k},4)$, we obtain $P(n,4^{1/2^k})$. So $P(n,1+\eta)$ holds for all $n$ and all $\eta\in(0,1)$. Let $x_1,\dots,x_n$ be as in $P(n,1+\eta)$, and let $a\in\C^n$ with $\max|a_i|=1$, say $|a_1|=1$. With $y=\sum_{i\ge2}a_ix_i$ we have
+\[
+2\le\|2a_1x_1\|\le\|a_1x_1+y\|+\|a_1x_1-y\|\le\Bigl\|\sum a_ix_i\Bigr\|+1+\eta .
+\]
+Hence $(1-\eta)\|a\|\le\|\sum a_ix_i\|\le(1+\eta)\|a\|$ for all $a\in\ell_\infty^n(\C)$, and $a\mapsto(1+\eta)^{-1}\sum a_ix_i$ is a map as required, with $\rho=(1+\eta)/(1-\eta)$. This $\rho$ is as close to $1$ as we like.
+\end{proof}
+
+\section{\texorpdfstring{The number of classes: proof of Proposition~\ref{prop:number}}{The number of classes: proof of Proposition 3}}\label{sec:number}
+
+\begin{proof}[Proof of \textup{(a)}]
+Let $c\in(0,1)$ and $\beta$ be the constants of the Elton--Pajor theorem \cite[Theorem~1.8]{BL17} for the given $\gamma$, and let $\beta_0=\min(\beta,1)$. Every subfamily of a family with $\RS\gamma$ has $\RS\gamma$. So from any $m\ge1$ remaining vectors we can remove a $\beta_0$-good set of at least $cm$ vectors. After $k$ steps at most $(1-c)^kn$ vectors remain, hence none if $(1-c)^kn<1$. So $M_{\gamma,\beta_0}(n)\le1+\log n/\log\frac1{1-c}$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+For $M\ge2$ let $n_M=\sum_{d=0}^DM^d\le M^{D+1}$ be the number of vectors in the system of Section~\ref{sec:tree} for the parameters $(\gamma,M,\beta)$. By \eqref{eq:depth} there is $C_1\ge1$, depending only on $\gamma$ and $\beta$, with $\log n_M\le(D+1)\log M\le C_1M^2\log M$.
+
+If $n\ge n_M$, then $M_{\gamma,\beta}(n)>M$. To see this, let $e_1,\dots,e_{n-n_M}$ be the unit vectors of $\ell_1^{n-n_M}$, and consider the $n$ unit vectors $x_w$ and $e_k$ in the $\ell_1$-sum of $\ell_\infty^N$ and $\ell_1^{n-n_M}$. They satisfy $\RS\gamma$, because the norm is the sum of the two norms and the $e_k$ satisfy $\RS1$. Subsets of $\beta$-good sets are $\beta$-good, so a partition of all $n$ vectors into $M$ sets that are $\beta$-good would give one of the $x_w$, a contradiction.
+
+Let $n\ge16$, so that $\log\log n>1$, and put $x=(\log n/(C_1\log\log n))^{1/2}$ and $M=\lfloor x\rfloor$. If $M\ge2$, then $M\le(\log n)^{1/2}$ and $C_1M^2\log M\le C_1x^2\log\log n=\log n$. Hence $n\ge n_M$ and $M_{\gamma,\beta}(n)\ge M+1>x$. If $M\le1$, then $M_{\gamma,\beta}(n)\ge1>x/2$. So we can take $c=C_1^{-1/2}/2$.
+\end{proof}
+
+\begin{remark}[Levels of the tree]\label{rem:levels}
+If $\beta\le\gamma$, then the system of Section~\ref{sec:tree} can be divided into $D+1$ sets that are $\beta$-good. So these systems cannot give a lower bound of larger order than $\log n$, because $n\ge M^D\ge2^D$ for $M\ge2$. The sets are the levels $V_d=\{w\in V:|w|=d\}$, $0\le d\le D$. To see that $V_d$ is $\gamma$-good, let $(\lambda_w)_{w\in V_d}$ be given, choose $u_w$ as in the proof of Lemma~\ref{lem:RS} and fix the coordinates $\omega_w=u_w$ for $w\in V_d$. Let all other coordinates be independent and uniformly distributed on $U$. The gates $G_w$ with $w\in V_d$ do not depend on the fixed coordinates. So by Lemma~\ref{lem:gates} we get $\|\sum_{w\in V_d}\lambda_wx_w\|_\infty\ge\E\Re\sum_{w\in V_d}\lambda_wx_w\ge\kappa(1-D/B^2)\sum_{w\in V_d}|\lambda_w|\ge\gamma\sum_{w\in V_d}|\lambda_w|$.
+\end{remark}
+
+\section{\texorpdfstring{K\"othe function spaces: proof of Theorem~\ref{thm:koethe} and Corollary~\ref{cor:koethe}}{Koethe function spaces: proof of Theorem 4 and Corollary 5}}\label{sec:koethe}
+
+We need a lemma on partitions. It goes back to Bourgain, and the proof with the constant $2/k$ is due to K.~Ball; a short proof is given in \cite[Lemma~9]{GKP17}.
+
+\begin{lemma}[{\cite[Lemma~3]{GKP17}}]\label{lem:colour}
+Let $b_{ij}\ge0$ for $i,j\in\{1,\dots,n\}$, $i\ne j$, and suppose that $\sum_{j\ne i}b_{ij}\le1$ for every $i$. For every $k\ge1$ there is a partition of $\{1,\dots,n\}$ into $k$ sets such that $\sum_{j\in A,\,j\ne i}b_{ij}\le2/k$ for each of these sets $A$ and every $i\in A$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:koethe}]
+Let $x_i$ be as in the theorem, $a_i=|x_i|$, $c=(\gamma/Q)^2$ and $X_+=\{g\in X:g\ge0\}$.
+
+\emph{Step 1: $\|\max_it_ia_i\|\ge c\sum t_i$ for all $t\in[0,\infty)^n$.} Let $m=\max_it_ia_i$, $f=\sum t_ia_i$, $\tau>0$. Pointwise,
+\[
+\Bigl(\sum t_i^2a_i^2\Bigr)^{1/2}\le(mf)^{1/2}\le\frac12\Bigl(\tau m+\frac f\tau\Bigr) .
+\]
+By $\RS\gamma$ and \eqref{eq:SF}, $\gamma\sum t_i\le\E\|\sum t_ir_ix_i\|\le Q\|(\sum t_i^2a_i^2)^{1/2}\|\le\frac Q2(\tau\|m\|+\|f\|/\tau)$. The infimum of the right-hand side over $\tau>0$ is $Q(\|m\|\|f\|)^{1/2}$, and $\|f\|\le\sum t_i$. So $\gamma^2(\sum t_i)^2\le Q^2\|m\|\sum t_i$.
+
+\emph{Step 2: there are additive and positively homogeneous maps $\vphi_1,\dots,\vphi_n\colon X_+\to[0,\infty)$ with}
+\begin{equation}\label{eq:functionals}
+\sum_i\vphi_i(g)\le\|g\|\quad(g\in X_+)\qquad\text{and}\qquad\vphi_i(a_i)\ge\frac c2\quad(1\le i\le n).
+\end{equation}
+Let $\cV$ be the set of all vectors $(\vphi_i(a_i))_i\in\R^n$, where $(\vphi_i)$ runs through the $n$-tuples of such maps that satisfy the first condition in \eqref{eq:functionals}. This is a convex set and $0\in\cV$. Suppose that it does not meet the convex set of all $u\in\R^n$ with $u_i\ge c/2$ for all $i$. By the separation theorem there is $t\in\R^n$, $t\ne0$, with $\sum t_iv_i\le\sum t_iu_i$ for all $v\in\cV$ and all such $u$. Since $0\in\cV$, the right-hand side is bounded from below, so $t_i\ge0$ for all $i$. With $u=(c/2,\dots,c/2)$ we get
+\begin{equation}\label{eq:sep}
+\sum t_iv_i\le\frac c2\sum t_i\qquad\text{for all }v\in\cV .
+\end{equation}
+Let $m=\max_it_ia_i$. By the Hahn--Banach theorem there is a linear functional $\psi$ of norm at most $1$ on the real space of all real-valued functions in $X$ with $\psi(m)=\|m\|$. Its modulus $\vphi(g)=\sup\{\psi(u):|u|\le g\}$, $g\in X_+$, is additive and positively homogeneous, $0\le\vphi(g)\le\|g\|$ and $\vphi(m)=\|m\|$. Let $E_i$ be the set of all points at which $i$ is the least index with $t_ia_i=m$, and put $\vphi_i(g)=\vphi(\one_{E_i}g)$. The $E_i$ form a partition of the measure space, so $\sum\vphi_i(g)=\vphi(g)\le\|g\|$. Hence $v=(\vphi_i(a_i))_i\in\cV$, and by Step~1
+\[
+\sum t_iv_i=\sum\vphi(\one_{E_i}t_ia_i)=\sum\vphi(\one_{E_i}m)=\vphi(m)=\|m\|\ge c\sum t_i .
+\]
+This contradicts \eqref{eq:sep}, because $\sum t_i>0$.
+
+\emph{Step 3: the partition.} Let $\vphi_1,\dots,\vphi_n$ be as in Step~2. Being additive and non-negative, they are monotone. Put $b_{ij}=\vphi_j(a_i)$ for $i\ne j$. Then $\sum_{j\ne i}b_{ij}\le\|a_i\|=1$. We apply Lemma~\ref{lem:colour} with $k=\lceil8/c\rceil$. For each of the $k$ sets $A$ and each $i\in A$ we obtain $\sum_{j\in A,\,j\ne i}b_{ij}\le2/k\le c/4$.
+
+\enlargethispage{2\baselineskip}
+\emph{Step 4: each of these sets $A$ is $c/4$-good.} Let $f=\sum_{i\in A}\lambda_ix_i$. For $j\in A$ we have $|\lambda_j|a_j\le|f|+\sum_{i\in A,\,i\ne j}|\lambda_i|a_i$ pointwise, so $\vphi_j(|f|)\ge|\lambda_j|\vphi_j(a_j)-\sum_{i\in A,\,i\ne j}|\lambda_i|b_{ij}$. We sum over $j\in A$:
+\[
+\|f\|\ge\sum_{j\in A}\vphi_j(|f|)\ge\sum_{i\in A}|\lambda_i|\Bigl(\vphi_i(a_i)-\sum_{j\in A,\,j\ne i}b_{ij}\Bigr)\ge\frac c4\sum_{i\in A}|\lambda_i| .
+\]
+Since $8/c=8Q^2/\gamma^2$ and $c/4=\gamma^2/(4Q^2)$, the theorem is proved.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:koethe}]
+Part (b) is contained in Corollary~\ref{cor:transfer}(ii). For (a) it suffices to verify \eqref{eq:SF} with some constant $Q$. For real spaces this is a known fact about Banach lattices of finite cotype \cite[Section~5]{LT16}. If $X$ is complex, then the real-valued functions in $X$ form a real K\"othe function space of finite cotype, which satisfies \eqref{eq:SF} with some constant $Q_0$. For $y_i\in X$ we write $y_i=\Re y_i+i\Im y_i$ and use $|\Re y_i|,|\Im y_i|\le|y_i|$. This gives \eqref{eq:SF} for $X$ with $Q=2Q_0$.
+\end{proof}
+
+By definition, Theorem~\ref{thm:koethe} and Corollary~\ref{cor:koethe}(a) also hold for the closed subspaces of $X$.
+
+\section{Credit and earlier work}\label{sec:credit}
+
+\emph{Theorem~\ref{thm:main}.} The construction, Lemma~\ref{lem:path} and the energy estimate in Lemma~\ref{lem:gates} are taken from \cite[Sections~2 and~3]{Er26}; see Section~\ref{subsec:eriksson}. The evaluation at one point in the proof of Lemma~\ref{lem:RS} is not in \cite{Er26}. The AI agent that audited the proof noticed that it also applies to the systems of \cite{Er26} (Section~\ref{sec:second}). Apart from the announcement in \cite{Er26} we found no answer to Problem~10.5.
+
+\emph{Corollary~\ref{cor:transfer} and Proposition~\ref{prop:number}.} The auditing agent supplied the proof of Lemma~\ref{lem:complex}. It is a standard argument, and we do not claim that the lemma is new. Part (a) of Proposition~\ref{prop:number} is a standard iteration of the Elton--Pajor theorem. Remark~\ref{rem:levels} comes from the blind reconstruction.
+
+\emph{Theorem~\ref{thm:koethe}.} Steps~1 and~2 are lattice versions of two lemmas of L.~Dor on functions in $L_1$, which we know from Maurey's exposition \cite[Lemmas~4 and~3]{Ma75}. Step~4 is an estimate of Rosenthal for relatively disjoint families of measures \cite[Proposition~3.1]{Ro70}. For the history of Lemma~\ref{lem:colour}, which is a statement about matrices as operators on $\ell_1^n$, see \cite[Section~4.1]{JS01}. The step from $L_1(\mu)$ to K\"othe function spaces was suggested by the AI agent that audited the case of $L_1(\mu)$. Two related results for $L_1$ are in print. If non-negative functions $a_1,\dots,a_n$ of norm $1$ satisfy $\|\max_ia_i\|\ge cn$, then there is one $\beta$-good set with at least $c'n$ elements, where $\beta,c'>0$ depend only on $c$ (Bourgain; see \cite[Exercise~VII.13]{LQ18}). Uniformly discrete translates of one non-zero function in $L_1(\R)$ can be split into finitely many sequences that are equivalent to the unit vector basis of $\ell_1$ (D.~Freeman; see \cite[Remark~2.8(c)]{OSSZ11}).
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. It passed a hostile audit by a second AI agent, and Theorem~\ref{thm:main} for real scalars was reconstructed blind by a separate AI agent (December 2026). The reconstruction uses the same tree with slightly different gates. The audit changed the statements about credit and sources, but not the proof, and it contributed the additions named in Section~\ref{sec:credit} and the formal verification. Another AI agent audited \cite{Er26}, on which Section~\ref{sec:second} depends, and found no error. Later the agent that coordinates the project read the whole paper and derived each step again, except for the quoted results; it found no error. The paper is unrefereed. No human has checked the proof.
+
+\enlargethispage{4\baselineskip}
+\begin{thebibliography}{99}
+
+\bibitem[BL17]{BL17} J.~Bourgain and M.~Lewko, \emph{Sidonicity and variants of Kaczmarz's problem}, Ann. Inst. Fourier (Grenoble) \textbf{67} (2017), no.~3, 1321--1352; arXiv:1504.05290.
+
+\bibitem[Er26]{Er26} L.~Eriksson, \emph{A uniformly bounded subgaussian orthonormal system with no finite Sidon cover (Bourgain--Lewko Problem 10.4)}, AIRR working paper ARR-2026-2BW50K12FP9PRBJT, version~1, 15 December 2026, AI-assisted, not peer reviewed; \url{https://airr.science/papers/ARR-2026-2BW50K12FP9PRBJT/versions/v1/}.
+
+\bibitem[GKP17]{GKP17} A.~Gir\~ao, T.~Kittipassorn and K.~Popielarz, \emph{Generalised majority colourings of digraphs}, Combin. Probab. Comput. \textbf{26} (2017), no.~6, 850--855; arXiv:1701.03780. Numbering of arXiv version~2.
+
+\bibitem[JS01]{JS01} W.~B.~Johnson and G.~Schechtman, \emph{Finite dimensional subspaces of $L_p$}, Handbook of the Geometry of Banach Spaces, vol.~1, North-Holland, Amsterdam, 2001, 837--870. Numbering of the preprint of 31 January 2001.
+
+\bibitem[KVW16]{KVW16} S.~Kwapie\'n, M.~Veraar and L.~Weis, \emph{$R$-boundedness versus $\gamma$-boundedness}, Ark. Mat. \textbf{54} (2016), no.~1, 125--145; arXiv:1404.7328.
+
+\bibitem[LQ18]{LQ18} D.~Li and H.~Queff\'elec, \emph{Introduction to Banach Spaces: Analysis and Probability}, vol.~1, Cambridge Stud. Adv. Math. 166, Cambridge Univ. Press, 2018.
+
+\bibitem[LT16]{LT16} J.~Lopez-Abad and P.~Tradacete, \emph{Bases of random unconditional convergence in Banach spaces}, Trans. Amer. Math. Soc. \textbf{368} (2016), no.~12, 9001--9032; arXiv:1408.0478. Numbering of arXiv version~1.
+
+\bibitem[Ma75]{Ma75} B.~Maurey, \emph{Projections dans $L^1$, d'apr\`es L.~Dor}, S\'eminaire Maurey--Schwartz 1974--1975, expos\'e no.~21, \'Ecole Polytechnique, Paris, 1975.
+
+\bibitem[MP76]{MP76} B.~Maurey and G.~Pisier, \emph{S\'eries de variables al\'eatoires vectorielles ind\'ependantes et propri\'et\'es g\'eom\'etriques des espaces de Banach}, Studia Math. \textbf{58} (1976), no.~1, 45--90.
+
+\bibitem[OSSZ11]{OSSZ11} E.~Odell, B.~Sar\i, Th.~Schlumprecht and B.~Zheng, \emph{Systems formed by translates of one element in $L_p(\mathbb R)$}, Trans. Amer. Math. Soc. \textbf{363} (2011), no.~12, 6505--6529; arXiv:0906.1162.
+
+\bibitem[Pi19]{Pi19} G.~Pisier, \emph{A note on Sidon sets in bounded orthonormal systems}, J. Fourier Anal. Appl. \textbf{25} (2019), no.~3, 995--1007; arXiv:1704.02969.
+
+\bibitem[Ro70]{Ro70} H.~P.~Rosenthal, \emph{On relatively disjoint families of measures, with some applications to Banach space theory}, Studia Math. \textbf{37} (1970), 13--36.
+
+\end{thebibliography}
+
+\end{document}

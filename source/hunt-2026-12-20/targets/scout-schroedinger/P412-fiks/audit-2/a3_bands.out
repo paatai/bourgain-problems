@@ -1,0 +1,16 @@
+(A) s=0: lowest pair band, E_1(kappa)-u  (kappa measured in the commutator gauge)
+  q=13 kappa=0.0: E-u=-1.776e-15, kappa^2/(q^2 p_0)=0.000e+00; next eigenvalue below the pair band: 6.7171
+  q=13 kappa=0.2: E-u=4.443e-05, kappa^2/(q^2 p_0)=4.439e-05; next eigenvalue below the pair band: 6.7171
+  q=13 kappa=0.4: E-u=1.777e-04, kappa^2/(q^2 p_0)=1.776e-04; next eigenvalue below the pair band: 6.7171
+  q=21 kappa=0.0: E-u=0.000e+00, kappa^2/(q^2 p_0)=0.000e+00; next eigenvalue below the pair band: 6.7505
+  q=21 kappa=0.2: E-u=1.701e-05, kappa^2/(q^2 p_0)=1.701e-05; next eigenvalue below the pair band: 6.7505
+  q=21 kappa=0.4: E-u=6.803e-05, kappa^2/(q^2 p_0)=6.805e-05; next eigenvalue below the pair band: 6.7505
+(C) reduced nonlinear problem: smallest singular value of F(E_j) for the 21 branches at kappa=0.7, s=0.004
+  max_j smin F(E_j) = 5.5e-15
+(B) total band length (sum over q branches of max-min over 5 values of kappa in [0,pi])
+  u=12 s=0: 5/8: 0.644698 | 8/13: 0.644371 | 13/21: 0.644269 | 21/34: 0.644307 | 34/55: 0.644292
+  u=12 s=0.002: 5/8: 0.572119 | 8/13: 0.569256 | 13/21: 0.569309 | 21/34: 0.569251 | 34/55: 0.569269
+  u=12 s=0.01: 5/8: 0.348222 | 8/13: 0.332060 | 13/21: 0.333018 | 21/34: 0.332247 | 34/55: 0.332499
+  u=10.2 s=0.002: 5/8: 0.672634 | 8/13: 0.667092 | 13/21: 0.666887 | 21/34: 0.666814 | 34/55: 0.666822
+  u=12 s=0.05: 5/8: 0.000589 | 8/13: 0.000006 | 13/21: 0.000000 | 21/34: 0.000000 | 34/55: 0.000000
+  u=12 s=0.5: 5/8: 0.000001 | 8/13: 0.000000 | 13/21: 0.000000 | 21/34: 0.000000 | 34/55: 0.000000

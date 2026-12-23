@@ -1,0 +1,53 @@
+   s  theta     B  delta |      r        J      M_J   gamma      G     exponent in T  exponent of the norm   log10(1/eps_0) (example)
+ 1.00  0.90     1      1 |     6.08 =      203     3.35  0.6711     2.02   4.9804          2.006               1.36e+03 
+ 1.00  0.90     1    0.1 |    42.80 =    16073     4.29  0.9533     2.86   4.0980          2.000               1.69e+05 
+ 1.00  0.90    10      1 |     6.08 =     1906     10.1  0.6711     8.05   4.9804         11.002               1.65e+04 
+ 1.00  0.90    10    0.1 |    42.80 =   174633     13.8  0.9533     11.4   4.0980         11.001               2.19e+06 
+ 1.00  0.50     1      1 |     6.08 =      683     6.03  0.6711     2.01   4.9804          2.002                5.3e+03 
+ 1.00  0.50     1    0.1 |    42.80 =    53961     7.72  0.9533     2.86   4.0980          2.000               6.23e+05 
+ 1.00  0.50    10      1 |     6.08 =     6145     18.1  0.6711     8.05   4.9804         11.002               5.93e+04 
+ 1.00  0.50    10    0.1 |    42.80 =   567109     24.9  0.9533     11.4   4.0980         11.001                7.7e+06 
+ 1.00  0.10     1      1 |     6.08 =    16941     30.1  0.6711     2.01   4.9804          2.000               1.79e+05 
+ 1.00  0.10     1    0.1 |    42.80 =  1365446     38.6  0.9533     2.86   4.0980          2.000               1.96e+07 
+ 1.00  0.10    10      1 |     6.08 =   152021     90.5  0.6711     8.05   4.9804         11.001               1.89e+06 
+ 1.00  0.10    10    0.1 |    42.80 = 14179459      124  0.9533     11.4   4.0980         11.001               2.32e+08 
+ 0.75  0.90     1      1 |    11.10 =     1527     5.01  0.6711     2.01   4.9804          2.000               1.29e+04 
+ 0.75  0.90     1    0.1 |   149.71 =   533900     6.97  0.9533     2.86   4.0980          2.000               7.23e+06 
+ 0.75  0.90    10      1 |    11.10 =    29201     21.7  0.6711     8.05   4.9804         11.001               3.21e+05 
+ 0.75  0.90    10    0.1 |   149.71 = 12326491     33.2  0.9533     11.4   4.0980         11.001                  2e+08 
+ 0.75  0.50     1      1 |    11.10 =     7455       11  0.6711     2.01   4.9804          2.001               7.33e+04 
+ 0.75  0.50     1    0.1 |   149.71 =  2600058     15.3  0.9533     2.86   4.0980          2.000               3.88e+07 
+ 0.75  0.50    10      1 |    11.10 =   139650     47.5  0.6711     8.05   4.9804         11.001               1.73e+06 
+ 0.75  0.50    10    0.1 |   149.71 < 59522682     72.6  0.9533     11.4   4.0980         11.001               1.05e+09 
+ 0.75  0.10     1      1 |    11.10 =   542362     93.8  0.6711     2.01   4.9804          2.000               7.35e+06 
+ 0.75  0.10     1    0.1 |   149.71 <192002611      130  0.9533     2.86   4.0980          2.000               3.58e+09 
+ 0.75  0.10    10      1 |    11.10 = 10179773      407  0.6711     8.05   4.9804         11.001               1.64e+08 
+ 0.75  0.10    10    0.1 |   149.71 <4351134438      621  0.9533     11.4   4.0980         11.001               9.29e+10 
+ 0.50  0.90     1      1 |    36.97 =    85559     11.2  0.6711     2.01   4.9804          2.000               1.02e+06 
+ 0.50  0.90     1    0.1 |  1831.84 <568075241     18.4  0.9533     2.86   4.0980          2.000               1.11e+10 
+ 0.50  0.90    10      1 |    36.97 =  6999315      101  0.6711     8.05   4.9804         11.001                1.1e+08 
+ 0.50  0.90    10    0.1 |  1831.84 <61284255606      191  0.9533     11.4   4.0980         11.001               1.45e+12 
+ 0.50  0.50     1      1 |    36.97 =   902001     36.3  0.6711     2.01   4.9804          2.000               1.26e+07 
+ 0.50  0.50     1    0.1 |  1831.84 <5963426646     59.6  0.9533     2.86   4.0980          2.000               1.29e+11 
+ 0.50  0.50    10      1 |    36.97 < 75431105      328  0.6711     8.05   4.9804         11.001               1.34e+09 
+ 0.50  0.50    10    0.1 |  1831.84 <643337601644      619  0.9533     11.4   4.0980         11.001               1.65e+13 
+ 0.50  0.10     1      1 |    36.97 <578602363      908  0.6711     2.01   4.9804          2.000               1.13e+10 
+ 0.50  0.10     1    0.1 |  1831.84 <3727141653494 1.49e+03  0.9533     2.86   4.0980          2.000               1.01e+14 
+ 0.50  0.10    10      1 |    36.97 <47144440594  8.2e+03  0.6711     8.05   4.9804         11.001                1.1e+12 
+ 0.50  0.10    10    0.1 |  1831.84 <402086001027091 1.55e+04  0.9533     11.4   4.0980         11.001               1.26e+16 
+failures: 0
+rational points near xi_j = 1 + r M_{j-1} with r fixed:
+  periodic, r=7, J=1: region ok True, common denominator 50851, |X|=3, M_J=1.0177; (K1) solutions 18, bad 0; (K2) up 6 down 6 (expected 6 each), other bad 0
+  odd/even, r=7, J=1: region ok True, common denominator 795615, |X|=6, M_J=1.0176; (K1) solutions 126, bad 0; (K2) up 6 down 6 (expected 6 each), other bad 0
+  periodic, r=7, J=2: region ok True, common denominator 2400944, |X|=5, M_J=1.0352; (K1) solutions 75, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+  odd/even, r=7, J=2: region ok True, common denominator 48276890904, |X|=10, M_J=1.0353; (K1) solutions 550, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+  periodic, r=7, J=3: region ok True, common denominator 45621587568960, |X|=7, M_J=1.0522; (K1) solutions 196, bad 0; (K2) up 18 down 18 (expected 18 each), other bad 0
+  odd/even, r=7, J=3: region ok True, common denominator 999052544513088, |X|=14, M_J=1.0521; (K1) solutions 1470, bad 0; (K2) up 18 down 18 (expected 18 each), other bad 0
+  periodic, r=7, J=4: region ok True, common denominator 26549736052785264, |X|=9, M_J=1.0692; (K1) solutions 405, bad 0; (K2) up 24 down 24 (expected 24 each), other bad 0
+  periodic, r=43, J=1: region ok True, common denominator 1485765, |X|=3, M_J=1.0005; (K1) solutions 18, bad 0; (K2) up 6 down 6 (expected 6 each), other bad 0
+  odd/even, r=43, J=1: region ok True, common denominator 69705663, |X|=6, M_J=1.0005; (K1) solutions 126, bad 0; (K2) up 6 down 6 (expected 6 each), other bad 0
+  periodic, r=43, J=2: region ok True, common denominator 788371048530, |X|=5, M_J=1.0011; (K1) solutions 75, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+  odd/even, r=43, J=2: region ok True, common denominator 82730444954202, |X|=10, M_J=1.0011; (K1) solutions 550, bad 0; (K2) up 12 down 12 (expected 12 each), other bad 0
+  periodic, r=43, J=3: region ok True, common denominator 8428576028458015323, |X|=7, M_J=1.0016; (K1) solutions 196, bad 0; (K2) up 18 down 18 (expected 18 each), other bad 0
+  odd/even, r=43, J=3: region ok True, common denominator 168119612323857504, |X|=14, M_J=1.0016; (K1) solutions 1470, bad 0; (K2) up 18 down 18 (expected 18 each), other bad 0
+  periodic, r=43, J=4: region ok True, common denominator 1391993777090679194304000, |X|=9, M_J=1.0021; (K1) solutions 405, bad 0; (K2) up 24 down 24 (expected 24 each), other bad 0

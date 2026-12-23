@@ -1,0 +1,813 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The Anderson-Bernoulli model at small coupling: a spectral gap in a window of frequencies and the density of states at finite scales},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ss}{\mathbb{S}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\tg}{\tilde g}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\slt}{\mathfrak{sl}_2(\R)}
+
+\begin{document}
+
+\title[The Anderson--Bernoulli model at small coupling]{The Anderson--Bernoulli model at small coupling:\\ a spectral gap in a window of frequencies\\ and the density of states at finite scales}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 47B80; Secondary 82B44, 37H15, 60B15, 22D10}
+\keywords{Anderson--Bernoulli model, density of states, Furstenberg measure, spectral gap, transfer matrices, Solovay--Kitaev algorithm}
+
+\begin{abstract}
+Let $\Delta+\lambda V$ be the one-dimensional Anderson--Bernoulli model, with independent signs $V_n=\pm1$. In 2014 Bourgain proved that its integrated density of states is $C^k$ on $(-2+\delta,2-\delta)$ if $\lambda$ is small, algebraic, and satisfies further arithmetic conditions. His main tool is a restricted spectral gap for the projective action $\rho$ of the two transfer matrices $g_\pm$: one has $\|f-\rho_{g_+}f\|+\|f-\rho_{g_-}f\|\ge\frac18\lambda^\tau\|f\|$ for all $f\in L^2$ that have no frequencies below a cut-off. He suggested that the arithmetic conditions are not needed. We prove such a gap for all small $\lambda$ and all energies, but only in a window of frequencies: from $\lambda^{-m}$ to $\exp(\lambda^{-a})$, where $m$ and $a>0$ depend on $\tau$. For a fixed $\lambda$ the window contains only finitely many frequencies, so the conjecture itself stays open. The window suffices for a statement at finite scales: for every $k$, all small $\lambda$ and all energies in $[-2+\delta,2-\delta]$ the integrated density of states and the Lyapunov exponent are within $\exp(-\lambda^{-1/12})$ of functions whose $C^k$ norm is at most $\lambda^{-C}$, and the Furstenberg measure is, in the weak sense, within $\exp(-\frac12\lambda^{-1/12})$ of a measure with such a density. We also show that averages over $\lambda^{-\tau}$ steps of the random walk contract in such a window, and that, already at the energy $0$, the lower end of the window cannot be a power of $1/\lambda$ that does not depend on $\tau$. Smoothness at all scales, and even a Lipschitz bound for the integrated density of states, remains open for general small $\lambda$. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The questions}\label{subsec:question}
+Let $V_n$, $n\in\Z$, be independent random variables with $\Pr(V_n=1)=\Pr(V_n=-1)=\frac12$, let $\lambda>0$, and let
+\[
+(\cH\psi)(n)=\psi(n+1)+\psi(n-1)+\lambda V_n\psi(n)
+\]
+on $\ell^2(\Z)$. This is the Anderson--Bernoulli model. Let $\cN(E)$ be its integrated density of states and $L(E)\ge0$ its Lyapunov exponent. For small $\lambda$ one expects that $\cN$ is smooth inside $(-2,2)$. Bourgain \cite[Section~0]{Bo14} writes:
+
+\begin{quote}\small
+It is believed that in fact for $\lambda\to0$, $\cN(E)$ becomes arbitrarily smooth and in particular $\frac{d\cN(E)}{dE}$ is bounded for $|\lambda|$ small enough. No result of this type for the A-B model seems presently known.
+\end{quote}
+
+\noindent In the same paper he proves that for all $\delta>0$, $C>0$ and $k\ge1$ there is $\lambda_0>0$ such that $\cN$ is $C^k$ on $(-2+\delta,2-\delta)$ if $0<|\lambda|<\lambda_0$ and if $\lambda$ satisfies the following arithmetic conditions: it is algebraic of degree less than $C$, its minimal polynomial has coefficients bounded by $|\lambda|^{-C}$, and it has a conjugate of modulus at least~$1$.
+
+The proof uses the action of the transfer matrices on directions. Let $\Ss=\R/2\pi\Z$ and $e(\theta)=(\cos\theta,\sin\theta)$. For $g\in\SL_2(\R)$ let $\tau_g$ be the map of $\Ss$ with $g\,e(\theta)=|g\,e(\theta)|\,e(\tau_g\theta)$. Then $\tau_g'(\theta)=|g\,e(\theta)|^{-2}$, and
+\begin{equation}\label{eq:rho}
+\rho_gf=(\tau_{g^{-1}}')^{1/2}\,f\circ\tau_{g^{-1}}
+\end{equation}
+defines a unitary representation of $\SL_2(\R)$ on $L^2(\Ss)$. We write $\|\cdot\|$ for the norm of $L^2(\Ss)$ with respect to $d\theta/2\pi$, and we say that $f$ \emph{has spectrum in} a set $M\subset\Z$ if $\hat f(n)=0$ for all $n\notin M$, where $\hat f(n)=\int f(\theta)e^{-in\theta}\,d\theta/2\pi$. For $E\in\R$ let
+\begin{equation}\label{eq:gpm}
+g_\pm=\begin{pmatrix}E\pm\lambda&-1\\1&0\end{pmatrix}.
+\end{equation}
+The main step in \cite{Bo14} is the following \emph{restricted spectral gap}. For every $\tau>0$ and all sufficiently small $\lambda$ with the arithmetic conditions there is $K=K(\lambda)$ such that
+\begin{equation}\label{eq:gap}
+\|f-\rho_{g_+}f\|+\|f-\rho_{g_-}f\|>\tfrac18\lambda^\tau\qquad\text{if }\|f\|=1\text{ and }\hat f(n)=0\text{ for }|n|<K
+\end{equation}
+\cite[(0.12) and Proposition~3]{Bo14}. (Bourgain works on the projective line $P_1(\R)$. Functions on $P_1(\R)$ are the $\pi$-periodic functions on $\Ss$, and the frequency $n$ on $P_1(\R)$ is the frequency $2n$ on $\Ss$.) In \cite[Section~4]{Bo14} he writes:
+
+\begin{quote}\small
+One could conjecture a restricted spectral gap of the form (0.12) to be valid without arithmetical assumptions on $\lambda$. This would enable us to show that the density of states of the A-B model is $C^k$-smooth provided the coupling $\lambda\ne0$ is sufficiently small (at least with $E$ restricted as in the above Theorem).
+\end{quote}
+
+\noindent A related question is in the earlier paper \cite[Section~5]{Bo12}. Let $\cP=\cP_{\lambda,E}$ be the averaging operator
+\[
+\cP f=\tfrac12\bigl(f\circ\tau_{g_+}+f\circ\tau_{g_-}\bigr),
+\]
+so that $\cP^\ell f=\sum_g\nu^{(\ell)}(g)\,f\circ\tau_g$, where $\nu=\nu_{\lambda,E}=\frac12\delta_{g_+}+\frac12\delta_{g_-}$ and $\nu^{(\ell)}$ is its $\ell$-fold convolution. Bourgain says that ``it seems reasonable to believe that''
+\begin{equation}\label{eq:contr}
+\|\cP^\ell f\|\le\tfrac12\|f\|
+\end{equation}
+for all $f$ without frequencies below some $K(\lambda)$, ``where $\ell$ is some positive integer independent of $\lambda$, or at least $\ell=o(\lambda^{-2})$'' \cite[(5.6)]{Bo12}. (The text has ``$\hat f(n)=0$ for $|n|>K(\lambda)$'', but it must be $|n|<K(\lambda)$, because constants are invariant under $\cP$.)
+
+In this paper we prove \eqref{eq:gap} and \eqref{eq:contr} for all small $\lambda$, without arithmetic conditions, in a window of frequencies, and we derive the consequences for $\cN$, $L$ and the stationary measure at finite scales. We also show that at $E=0$ the lower end of the window must be a power of $1/\lambda$ whose exponent is of order $1/\tau$.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{theorem}[Spectral gap]\label{thm:gap}
+Let $0<\tau<1$ and $m=\lceil8/\tau\rceil+3$. There is $\lambda_0=\lambda_0(\tau)>0$ such that for all $0<\lambda<\lambda_0$, all $E\in\R$, all $N\ge\lambda^{-m}$ and all $f\in L^2(\Ss)$ with spectrum in $\lambda^{-m}\le|n|\le N$
+\begin{equation}\label{eq:thmgap}
+\|f-\rho_{g_+}f\|+\|f-\rho_{g_-}f\|\ \ge\ \lambda^\tau(\log N)^{-5}\,\|f\| .
+\end{equation}
+\end{theorem}
+
+If we use this with $\tau/2$ in place of $\tau$ and $N=\exp(\lambda^{-\tau/10})$, we obtain \eqref{eq:gap}, even without the factor $\frac18$, in a window: with $m=\lceil16/\tau\rceil+3$,
+\begin{equation}\label{eq:window}
+\|f-\rho_{g_+}f\|+\|f-\rho_{g_-}f\|\ge\lambda^\tau\|f\|\qquad\text{if $f$ has spectrum in }\lambda^{-m}\le|n|\le\exp(\lambda^{-\tau/10}).
+\end{equation}
+
+\begin{theorem}[Contraction]\label{thm:contr}
+Let $0<\delta<1$, $0<\tau<1$ and $k\ge1$. There are $m,\lambda_0>0$, depending on $\delta,\tau,k$, such that for $0<\lambda<\lambda_0$, $|E|\le2-\delta$, $\ell=\lceil\lambda^{-\tau}\rceil$ and all $f\in L^2(\Ss)$ with spectrum in $\lambda^{-m}\le|n|\le\exp(\lambda^{-\tau/12})$
+\[
+\|\cP^\ell f\|\le\lambda^k\|f\| .
+\]
+\end{theorem}
+
+A probability measure $\nu_E$ on $P_1(\R)$ is \emph{stationary} if $\int\cP F\,d\nu_E=\int F\,d\nu_E$ for all continuous functions $F$ on $P_1(\R)$. It is unique by a theorem of Furstenberg, and it is called the Furstenberg measure; we do not use the uniqueness. We regard measures and functions on $P_1(\R)$ as $\pi$-periodic objects on $\Ss$, and densities are taken with respect to $d\theta/2\pi$. In particular $\hat\nu_E(n)=\int e^{-in\theta}\,d\nu_E(\theta)$ is defined for $n\in\Z$ and vanishes for odd $n$.
+
+\begin{theorem}[Furstenberg measure]\label{thm:furst}
+Let $0<\delta<1$ and $k\ge1$. There are $m,C,\lambda_0>0$, depending on $\delta,k$, such that for $0<\lambda<\lambda_0$ and $|E|\le2-\delta$ every stationary measure $\nu_E$ has the following properties.
+
+\textup{(a)} $|\hat\nu_E(n)|\le|n|^{-k}$ for $\lambda^{-m}\le|n|\le\exp(\lambda^{-1/12})$.
+
+\textup{(b)} There is a smooth probability density $p$ on $P_1(\R)$ with $\|p\|_{C^k}\le\lambda^{-C}$ and
+\[
+\Bigl|\int F\,d\nu_E-\int Fp\,\frac{d\theta}{2\pi}\Bigr|\le\exp\bigl(-\tfrac12\lambda^{-1/12}\bigr)\,\|F'\|_\infty\qquad\text{for all }F\in C^1(P_1(\R)).
+\]
+\end{theorem}
+
+The proof also gives $\nu_E(I)\le\lambda^{-C}|I|$ for all arcs $I$ with $|I|\ge2\exp(-\lambda^{-1/12})$.
+
+\begin{theorem}[Density of states]\label{thm:dos}
+Let $0<\delta<1$, $k\ge1$ and $I=[-2+\delta,2-\delta]$. There are $C,\lambda_0>0$, depending on $\delta,k$, such that for all $0<\lambda<\lambda_0$ there are functions $\cN^\sharp,L^\sharp\in C^k(I)$ with
+\[
+\|\cN^\sharp\|_{C^k(I)},\ \|L^\sharp\|_{C^k(I)}\le\lambda^{-C},\qquad \sup_I|\cN-\cN^\sharp|,\ \sup_I|L-L^\sharp|\le\exp\bigl(-\lambda^{-1/12}\bigr).
+\]
+\end{theorem}
+
+So $\cN$ behaves like a $C^k$ function with norm at most $\lambda^{-C}$ at all scales $h\ge\exp(-\lambda^{-1/12})$: for $\exp(-\lambda^{-1/12})\le h\le1$ and small $\lambda$ the $k$-th differences of $\cN$ with step $h$ on $I$ are at most $2\lambda^{-C}h^k$ in absolute value. For $k\ge2$ this needs a slightly smaller error than in the theorem. The proof gives $\exp(-(k+1)\lambda^{-1/12})$ in place of $\exp(-\lambda^{-1/12})$, because, up to factors $\lambda^{-C}$, the errors in Section~\ref{sec:dos} are powers of $\exp(-\lambda^{-1/11})$ with positive exponents that depend only on $k$. The exponent $\frac1{12}$ is not the best one that the method gives; see Remark~\ref{rem:exponents}.
+
+The last theorem shows that the cut-off $K(\lambda)$ in \eqref{eq:gap} and \eqref{eq:contr} must be large.
+
+\begin{theorem}[Lower bounds for the cut-off]\label{thm:lower}
+\textup{(a)} Let $E\in(-2,2)$, $k,\ell\ge1$ and $\eta>0$. For all sufficiently small $\lambda$, depending on $E,k,\ell,\eta$, there is a $\pi$-periodic $f\ne0$ with $\hat f(n)=0$ for $|n|\le\lambda^{-k}$ and $\|\cP^\ell f-f\|\le\eta\|f\|$.
+
+\textup{(b)} Let $E=0$ and $k\ge2$. For all sufficiently small $\lambda$, depending on $k$, there is a $\pi$-periodic $f\ne0$ with $\hat f(n)=0$ for $|n|\le\lambda^{-k+1}$ and
+\[
+\|f-\rho_{g_+}f\|+\|f-\rho_{g_-}f\|\le\lambda^{1/(100k)}\|f\| .
+\]
+\end{theorem}
+
+By (a), \eqref{eq:contr} with $\ell$ independent of $\lambda$ can hold only if $K(\lambda)$ grows faster than every power of $1/\lambda$. By Theorem~\ref{thm:contr}, already $\ell=\lceil\lambda^{-\tau}\rceil$ with an arbitrarily small $\tau$ allows a power of $1/\lambda$ as the lower end of the window. By (b), if \eqref{eq:gap} holds at $E=0$ for some $\tau<\frac1{200}$ and all small $\lambda$, then
+\begin{equation}\label{eq:cutoff}
+K(\lambda)\ge\lambda^{2-\frac1{100\tau}}
+\end{equation}
+for small $\lambda$: take the largest integer $k<\frac1{100\tau}$. So the exponent $m=O(1/\tau)$ in Theorem~\ref{thm:gap} has the right order as $\tau\to0$.
+
+\subsection{What is not proved}\label{subsec:scope}
+The two suggestions of Bourgain remain open. For a fixed small $\lambda$ the window in \eqref{eq:window} contains only finitely many frequencies, so neither \eqref{eq:gap} nor \eqref{eq:contr} is proved here for any new $\lambda$. Above the window Theorem~\ref{thm:gap} gives little. By a general inequality of Shubin, Vakilian and Wolff \cite{SVW98}, see \cite[(0.13)]{Bo14},
+\[
+\|f-\rho_{g_+}f\|+\|f-\rho_{g_-}f\|\ge c\lambda\|f\|\qquad\text{for all }f\in L^2(\Ss)
+\]
+with an absolute constant $c>0$; Lemma~\ref{lem:general} and \eqref{eq:Dg} give $c=\frac1{36}$ for $\lambda\le\frac12$. So \eqref{eq:thmgap} is new only as long as $(\log N)^5<36\lambda^{-(1-\tau)}$. For a fixed $\lambda$ and $N\to\infty$ it is weaker than what is known. The open problem is the lower bound $\lambda^\tau$, which is much larger than $\lambda$, for a fixed $\lambda$ and for all $f$ without frequencies below some $K(\lambda)$. The known proofs need arithmetic information on the generators. Bourgain writes that ``it is a major problem in this area of group expansion to treat non-algebraic generators'' \cite[Section~0]{Bo14}, and we have nothing to say about it. Consequently Theorem~\ref{thm:dos} gives no information on $\cN$ at scales below $\exp(-\lambda^{-1/12})$. It does not show that $\cN$ is $C^k$, and not even that $\cN$ is Lipschitz, for any $\lambda$. In the same way Theorem~\ref{thm:furst} does not show that $\nu_E$ is absolutely continuous. The strong form of \eqref{eq:contr}, with $\ell$ independent of $\lambda$ and a non-explicit $K(\lambda)$, is also open. The numbers $\lambda_0$ in our theorems are not explicit, and they are extremely small. For example, for $\lambda\le\frac12$ and $0<\tau<1$ the window in \eqref{eq:window} is empty unless $\lambda<10^{-31}$.
+
+\subsection{What was known}\label{subsec:known}
+The words that we use in the proof of Theorem~\ref{thm:gap} come from the Solovay--Kitaev algorithm \cite{DN06}. It is known that such words give lower bounds for spectral gaps without Diophantine conditions. For compact semisimple Lie groups Dolgopyat \cite[Theorems A.2 and~A.3]{Do02} obtained in this way a lower bound that is a negative power of the frequency, and Varj\'u remarks after \cite[Theorem~6]{Va13} that the argument would give a power of the logarithm ``without significant changes''. By a different method Varj\'u \cite[Theorem~6]{Va13} proved that for every semisimple compact connected Lie group $G$ there are $c,r_0$ and $A\le2$ with
+\[
+\mathrm{gap}_r(G,\mu)\ge c\cdot\mathrm{gap}_{r_0}(G,\mu)\cdot(\log r)^{-A}
+\]
+for every probability measure $\mu$ on $G$. Here $1-\mathrm{gap}_r(G,\mu)$ is the largest norm of $\mu$ in the irreducible representations of $G$ with highest weight $v$, $0<|v|\le r$. For $\SL_2(\R)$ acting on the circle there is even a bound without any logarithm, but only with a constant of the size of $\lambda$; see Section~\ref{subsec:scope}. What is new here, as far as we know, is the constant $\lambda^\tau$ in place of $\lambda$, for all small $\lambda$, above the cut-off $\lambda^{-m}$ and up to $\exp(\lambda^{-\tau/10})$, together with its consequences and the lower bounds for the cut-off.
+
+For the density of states at finite scales the following is known. Bourgain \cite{Bo12} proved that $\cN$ is H\"older continuous on $\delta<|E|<2-\delta$ with an exponent that tends to $1$ for $\lambda\to0$. Hart and Vir\'ag \cite[Theorem~1]{HV17} proved for all single-site distributions with mean $0$, variance $1$ and support in $[-c_0,c_0]$ that
+\begin{equation}\label{eq:HV}
+\cN(E+h)-\cN(E)\le\frac2{\lambda^3}\,h^{1-460c_0^3\lambda/\gamma}\qquad(\gamma<|E|<2-\gamma,\ 0<h\le1,\ \lambda\le1).
+\end{equation}
+For $h\ge e^{-1/\lambda}$ the right side is at most $C_\gamma\lambda^{-3}h$. So for $k=1$ and away from $E=0$ the statement on $\cN$ in Theorem~\ref{thm:dos} follows from \eqref{eq:HV}, even at smaller scales. For $k\ge2$, and for energies near $0$, we know of no earlier result for general small $\lambda$. For fixed $\lambda$ the regularity of $\cN$ is limited: by an argument of Halperin, $\cN$ is not H\"older continuous of any order larger than $2\log2/\operatorname{arccosh}(1+\lambda)$; see \cite[(0.1)]{Bo14}. This order tends to infinity for $\lambda\to0$, so there is no contradiction to the expected $C^k$ smoothness.
+
+Perturbation theory gives smooth approximations of the stationary measure with errors that are powers of $\lambda$. Sadel and Schulz-Baldes \cite{SS10} consider products of random matrices of the form $R\exp(\lambda P_1+\lambda^2P_2+\cdots)$ with a fixed $R$ and random $P_n$. If $R=1$, if $P_1$ has mean zero and if a coupling hypothesis holds, they find smooth functions $\rho_i$ such that
+\[
+\int F\,d\nu=\sum_{i=0}^M\lambda^i\int F\rho_i+O(\lambda^{M+1})
+\]
+for every smooth $F$ and every $M$ \cite[Theorem~1 and~(8)]{SS10}. For more general $R$ they find the term with $i=0$ under further hypotheses, for instance Diophantine conditions on $R$ \cite[Theorem~2]{SS10}. The constants in the error terms depend on $F$ and on $M$. In Theorem~\ref{thm:furst}(b) the error is $\exp(-\frac12\lambda^{-1/12})$, uniformly for $|E|\le2-\delta$ and $\|F'\|_\infty\le1$, but we do not identify $p$. For a fixed $\lambda$ one knows that $\hat\nu_E(n)=O(|n|^{-\eps})$ for all $n\ne0$, with some $\eps>0$ that depends on $\lambda$ and $E$ (J.~Li \cite{Li22}). The point of Theorem~\ref{thm:furst}(a) is the arbitrary power and the uniformity for $\lambda\to0$, but only in a window. For the algebraic couplings of \cite{Bo14} the measure $\nu_E$ is absolutely continuous with a $C^k$ density \cite[Section~4]{Bo14}. Kittle \cite[Theorem~1.6]{Ki25} proves absolute continuity, without smoothness, for finitely supported measures on $\SL_2(\R)$ under a condition on their entropy, their Lyapunov exponent and the separation of different products of the same matrices. Such a separation is known for algebraic matrices, but not for general $\lambda$.
+
+The way from the spectral gap to Theorems~\ref{thm:contr}--\ref{thm:dos} follows the plan of \cite[Sections~2 and~3]{Bo14}. The new difficulty is that the gap is available only in a window; see the end of the next subsection.
+
+\subsection{The idea of the proof}\label{subsec:idea}
+Let $X=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ and $Y=\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)$. As Bourgain observed,
+\begin{equation}\label{eq:uv}
+g_+g_-^{-1}=\begin{pmatrix}1&2\lambda\\0&1\end{pmatrix}=:u,\qquad g_+^{-1}g_-=\begin{pmatrix}1&0\\2\lambda&1\end{pmatrix}=:v
+\end{equation}
+for all $E$ \cite[(0.11)]{Bo14}. If $f$ is almost invariant under $\rho_{g_+}$ and $\rho_{g_-}$, then it is almost invariant under $\rho_u$ and $\rho_v$, and under $\rho_w$ for every word $w$ in $u^{\pm1},v^{\pm1}$, with a loss that is proportional to the length of $w$. So we look for short words that are close to $\exp(dX)$ and $\exp(dY)$, where $d=\frac1{2N}$. These two elements move functions of frequency about $N$ by a definite amount (Lemma~\ref{lem:dyadic}).
+
+Commutators of order $k$ of powers $u^{n_i}$, $v^{n_i}$ with $n_i\le R=\lambda^{-\tau/2}$ are close to $\exp(n_1\cdots n_k(2\lambda)^kZ)$ with $Z\in\slt$. They cover the scales between $\lambda^k$ and $(R\lambda)^k$. If $k$ is larger than a constant times $1/\tau$, then these ranges overlap for successive $k$, and so all scales below $\lambda^{O(1/\tau)}$ can be reached by words of length $O(R)$. This is the reason for the cut-off $\lambda^{-m}$. Scales that are smaller than every power of $\lambda$ are reached by the Solovay--Kitaev iteration, and this costs the power of $\log N$.
+
+For the lower bounds in Theorem~\ref{thm:lower} we observe that for frequencies below $\lambda^{-k}$ only the terms of order less than $k$ in the expansion of a word in powers of $\lambda$ matter. Modulo $\lambda^k$ the group generated by $g_\pm$ is solvable, hence amenable, and a F\o lner set applied to a suitable wave packet gives an almost invariant function.
+
+For Theorem~\ref{thm:dos} we consider the random walk on the circle for $\lambda^{-3}$ steps. This is long enough for convergence to the equilibrium up to an error $\exp(-\lambda^{-1/12})$. In $\lambda^{-3}$ steps smooth functions do not develop frequencies above $\exp(\lambda^{-a})$, because in the window the contraction, by a factor $1-c\lambda^\vartheta$ with $\vartheta<1$ in each step, beats the growth of the Sobolev norms, which is by a factor $1+O(\lambda)$ in each step. So one may cut off all frequencies above $\exp(\lambda^{-a})$, and the unknown behavior above the window does not matter.
+
+\medskip
+
+\emph{Notation.} $C,c>0$ denote constants that may change from line to line; they are absolute or depend on parameters that are named. The norm of a matrix is the operator norm. The commutator is $[a,b]=aba^{-1}b^{-1}$ for group elements and $[P,Q]=PQ-QP$ for operators and for elements of the Lie algebra $\slt$. We write $e_n(\theta)=e^{in\theta}$.
+
+\section{Words in two unipotent matrices}\label{sec:words}
+
+Let $X$ and $Y$ be as in Section~\ref{subsec:idea} and $H=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$, so that $[X,Y]=H$, $[H,X]=2X$ and $[H,Y]=-2Y$. For $0<s<1$ let
+\[
+u=\exp(sX)=1+sX,\qquad v=\exp(sY)=1+sY .
+\]
+A \emph{word} $w$ is a finite product of factors $u^{\pm1}$, $v^{\pm1}$, and $|w|$ is the number of its factors. We fix $0<\tau_1\le\frac12$ and let $R=\lfloor s^{-\tau_1}\rfloor$. In this section ``$s$ is small'' means $s<s_0$, where $s_0$ depends on $\tau_1$ and on further parameters that are named; constants depend on the same parameters.
+
+\begin{proposition}\label{prop:words}
+Let $\rho_0=4/\tau_1$ and $A=\log5/\log\frac32<3.97$. There is $C=C(\tau_1)$ such that for all small $s$, all $g\in\SL_2(\R)$ with $\|g-1\|\le s^{\rho_0}$ and all $\eps\in(0,s]$ there is a word $w$ with
+\[
+\|g-w\|\le\eps,\qquad |w|\le C\,s^{-\tau_1}\Bigl(\frac{\log(1/\eps)}{\log(1/s)}\Bigr)^A .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: iterated commutators.} For $k\ge1$, $n_1,\dots,n_k\in\{1,\dots,R\}$ and $X_1,\dots,X_k\in\{X,Y\}$ let
+\[
+w_1=\exp(n_1sX_1),\quad w_{j+1}=[w_j,\exp(n_{j+1}sX_{j+1})],\qquad Z_1=X_1,\quad Z_{j+1}=[Z_j,X_{j+1}] .
+\]
+Then
+\begin{equation}\label{eq:comm}
+\log w_k=n_1\cdots n_k\,s^k\bigl(Z_k+O_k(s^{1-\tau_1})\bigr),\qquad |w_k|\le2^{k+1}R .
+\end{equation}
+Indeed, the function $(P,Q)\mapsto\log[e^P,e^Q]$ is analytic near $0$, it vanishes for $P=0$ and for $Q=0$, and its bilinear part is $[P,Q]$. So $\log[e^P,e^Q]=[P,Q]+O((\|P\|+\|Q\|)\|P\|\|Q\|)$ for small $P,Q$. The first claim in \eqref{eq:comm} follows by induction with $P=\log w_j$ and $Q=n_{j+1}sX_{j+1}$, because $\|P\|\le C_kn_1\cdots n_js^j\le C_ks^{1-\tau_1}$ and $\|Q\|\le Rs\le s^{1-\tau_1}$. The second claim follows from $|w_1|\le R$ and $|w_{j+1}|\le2|w_j|+2R$.
+
+For the letters $X,Y,X,Y,\dots$ one gets $Z_k=X,H,2X,2H,4X,\dots$, and for $Y,X,Y,X,\dots$ one gets $Z_k=Y,-H,2Y,-2H,4Y,\dots$. So with $c_k=2^{\lfloor(k-1)/2\rfloor}$ both $c_kX$ and $c_kY$ occur as $Z_k$ if $k$ is odd, and $c_kH$ occurs if $k$ is even.
+
+\emph{Step 2: one-parameter groups.} Let $\Xi\in\{X,Y\}$ if $k$ is odd and $\Xi=H$ if $k$ is even. For all real $t$ with $|t|\le\frac12c_k(Rs)^k$ there is a word $w$ with
+\begin{equation}\label{eq:oneparam}
+\log w=t\,\Xi+O_k\bigl(s^k+s^{1-\tau_1}|t|\bigr),\qquad |w|\le k2^{k+1}R .
+\end{equation}
+We may assume that $t>0$; for $t<0$ we take the inverse word. Let $n=\lfloor t/(c_ks^k)\rfloor<R^k$, and write $n=\sum_{i=0}^{k-1}d_iR^i$ with $0\le d_i<R$. If $d_i\ne0$, then $d_iR^i$ is a product of $k$ numbers from $\{1,\dots,R\}$, and Step~1 gives a word $w^{(i)}$ with $\log w^{(i)}=d_iR^is^k(c_k\Xi+O(s^{1-\tau_1}))$. Let $w$ be the product of these words. Its logarithm is the sum of the logarithms up to $O(t^2)$, and $t^2\le C_k(Rs)^kt\le C_ks^{1-\tau_1}t$. The sum is $ns^kc_k\Xi+O(s^{1-\tau_1}t)$, and $|ns^kc_k-t|\le c_ks^k$.
+
+\emph{Step 3: one correction.} Let $\rho\ge\rho_0$. For small $s$, depending on $\rho$, every $g$ with $\|g-1\|\le s^\rho$ has a word $w$ with
+\begin{equation}\label{eq:correction}
+\|gw^{-1}-1\|\le s^{\rho+1/4},\qquad |w|\le C_\rho R .
+\end{equation}
+We write $g=\exp(xX+yY+hH)$ with $|x|,|y|,|h|\le2s^\rho$. Let $k$ be the smallest odd integer with $k\ge\rho+\frac12$. Then $k+1<\rho+\frac72$. Since $\frac72(1-\tau_1)<4\le\tau_1\rho$, we have $(1-\tau_1)(k+1)<\rho$. As $Rs\ge\frac12s^{1-\tau_1}$, it follows that $2s^\rho\le\frac12c_j(Rs)^j$ for $j=k,k+1$ if $s$ is small. So Step~2 can be applied to $xX$ and $yY$ with the odd number $k$, and to $hH$ with the even number $k+1$. We obtain words $w_X,w_Y,w_H$ whose logarithms are $xX,yY,hH$ up to $O(s^{\rho+1/2}+s^{1-\tau_1}s^\rho)=O(s^{\rho+1/2})$. For $w=w_Xw_Yw_H$ this gives $\log w=xX+yY+hH+O(s^{\rho+1/2}+s^{2\rho})$, and hence $\|gw^{-1}-1\|\le Cs^{\rho+1/2}\le s^{\rho+1/4}$.
+
+\emph{Step 4: a base net.} For every $M\ge\rho_0$ there is $C_M$ such that for small $s$ every $g$ with $\|g-1\|\le s^{\rho_0}$ has a word $w$ with $|w|\le C_MR$ and $\|g-w\|\le s^M$. To see this we apply Step~3 with $\rho=\rho_0,\rho_0+\frac14,\rho_0+\frac12,\dots$ to $g,\ gw_0^{-1},\ gw_0^{-1}w_1^{-1},\dots$ until the exponent is at least $M+1$. This gives $g=g'w$ with $w=w_I\cdots w_1w_0$ and $\|g'-1\|\le s^{M+1}$, and $\|w\|\le2$.
+
+\emph{Step 5: the Solovay--Kitaev iteration.} Let $M=2\rho_0+1$, $\eps_0=s^M$, $\eps_{i+1}=C_1\eps_i^{3/2}$ and $L_i=5^iC_MR$, where $C_1\ge1$ is an absolute constant that is chosen below. We claim that for every $i\ge0$ every $g$ with $\|g-1\|\le s^{\rho_0}$ has a word $w_i$ with $\|g-w_i\|\le\eps_i$ and $|w_i|\le L_i$. For $i=0$ this is Step~4. Suppose that it is true for $i$, and let $g$ be given. Write $gw_i^{-1}=\exp(Z)$ with $Z\in\slt$, $\|Z\|\le3\eps_i$. Since $\tr Z=0$, there is a unit vector $x$ with $\langle Zx,x\rangle=0$. So in a suitable orthonormal basis $Z$ has zero diagonal, that is, $Z=K(\alpha X+\beta Y)K^{-1}$ with $K$ orthogonal and $|\alpha|,|\beta|\le\|Z\|$. Because of $[H,\frac\alpha2X-\frac\beta2Y]=\alpha X+\beta Y$ we have $Z=[P,Q]$ with
+\[
+P=\|Z\|^{1/2}KHK^{-1},\qquad Q=\|Z\|^{-1/2}K\bigl(\tfrac\alpha2X-\tfrac\beta2Y\bigr)K^{-1},\qquad \|P\|,\|Q\|\le\|Z\|^{1/2}
+\]
+(and $P=Q=0$ if $Z=0$). Let $a_0=e^P$ and $b_0=e^Q$. Then $\|a_0-1\|,\|b_0-1\|\le4\eps_i^{1/2}\le4s^{\rho_0+1/2}\le s^{\rho_0}$ and $\|[a_0,b_0]-e^Z\|\le C\eps_i^{3/2}$. By the claim for $i$ there are words $a,b$ with $\|a-a_0\|,\|b-b_0\|\le\eps_i$ and $|a|,|b|\le L_i$. From
+\[
+[a,b]-1=\bigl((a-1)(b-1)-(b-1)(a-1)\bigr)a^{-1}b^{-1}
+\]
+and the same identity for $a_0,b_0$ we get $\|[a,b]-[a_0,b_0]\|\le C\eps_i^{3/2}$. So the word $w_{i+1}=[a,b]w_i$ satisfies $\|g-w_{i+1}\|=\|(e^Z-[a,b])w_i\|\le C_1\eps_i^{3/2}$, with an absolute constant $C_1$, and $|w_{i+1}|\le5L_i$. This proves the claim.
+
+\emph{Step 6: conclusion.} For small $s$ we have $C_1^2\eps_0\le\eps_0^{1/2}<1$, and $\log\frac1{C_1^2\eps_i}=(\frac32)^i\log\frac1{C_1^2\eps_0}$. Let $0<\eps\le s$. If $\eps\ge\eps_0$ we take the word $w_0$. Otherwise let $i\ge1$ be the smallest index with $\eps_i\le\eps$. Then
+\[
+\bigl(\tfrac32\bigr)^{i-1}\cdot\tfrac12\log\tfrac1{\eps_0}\ \le\ \log\tfrac1{C_1^2\eps_{i-1}}\ \le\ \log\tfrac1\eps ,
+\]
+and $\log\frac1{\eps_0}\ge\log\frac1s$. So $5^i=5\bigl((\frac32)^{i-1}\bigr)^A\le5\bigl(2\log\frac1\eps/\log\frac1s\bigr)^A$, and the word $w_i$ has the required properties.
+\end{proof}
+
+\section{One dyadic scale}\label{sec:dyadic}
+
+For $M\in\slt$ let $\xi_M(\theta)=\langle Me(\theta),e(\theta)^\perp\rangle$, where $e(\theta)^\perp=(-\sin\theta,\cos\theta)$. This is the vector field of the flow $t\mapsto\tau_{\exp(tM)}$ on $\Ss$. It is a trigonometric polynomial with frequencies $0,\pm2$ and coefficients $O(\|M\|)$. By \eqref{eq:rho},
+\begin{equation}\label{eq:generator}
+\rho_{\exp(tM)}=e^{t\delta_M},\qquad \delta_M=-\bigl(\xi_M\partial_\theta+\tfrac12\xi_M'\bigr),
+\end{equation}
+and $\delta_M$ is skew-adjoint. For $X$ and $Y$ we have
+\begin{equation}\label{eq:xiXY}
+\xi_X(\theta)=-\sin^2\theta,\qquad\xi_Y(\theta)=\cos^2\theta,\qquad|\xi_X|+|\xi_Y|=1 .
+\end{equation}
+
+\begin{lemma}\label{lem:dyadic}
+There are absolute constants $N_0,c_1,c_2>0$ with the following property. Let $N\ge N_0$, $d=\frac1{2N}$, let $f$ have spectrum in $N\le|n|\le4N$, and let $g_X,g_Y\in\SL_2(\R)$ satisfy $\|g_\Xi-\exp(d\,\Xi)\|\le c_2d$ for $\Xi\in\{X,Y\}$. Then
+\[
+\|f-\rho_{g_X}f\|^2+\|f-\rho_{g_Y}f\|^2\ge c_1\|f\|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} For $g,g'$ in a fixed neighborhood of $1$ we have $\|\rho_gf-\rho_{g'}f\|\le C\|g-g'\|(\|f'\|+\|f\|)\le CN\|g-g'\|\|f\|$. So the replacement of $\exp(d\,\Xi)$ by $g_\Xi$ costs at most $CNc_2d\|f\|=\frac12Cc_2\|f\|$. If $c_2$ is small, it therefore suffices to prove the lemma for $g_\Xi=\exp(d\,\Xi)$.
+
+\emph{(ii)} Let $(\chi_j)$ be real smooth functions on $\Ss$ with $\sum_j\chi_j^2=1$, supported in arcs of length at most $N^{-1/2}$ with centers $\theta_j$ and with bounded overlap, such that $|\chi_j'|\le CN^{1/2}$. Let $F_j=\chi_jf$. By \eqref{eq:xiXY} there is $\Xi(j)\in\{X,Y\}$ with $|\xi_{\Xi(j)}(\theta_j)|\ge\frac12$. Let $\eta_j=d\,\xi_{\Xi(j)}(\theta_j)$, so $\frac1{4N}\le|\eta_j|\le\frac1{2N}$. On the support of $\chi_j$
+\[
+\tau_{\exp(-d\,\Xi(j))}\theta=\theta-\eta_j+O(dN^{-1/2}+d^2),
+\]
+and the factor $(\tau_{\exp(-d\,\Xi(j))}')^{1/2}$ is $1+O(d)$. Hence
+\begin{align*}
+\|\chi_j(f-\rho_{\exp(d\,\Xi(j))}f)\|&\ge\|\chi_j(f-f(\cdot-\eta_j))\|-r_j,\\
+\sum_jr_j^2&\le C\bigl((dN^{-1/2})^2\|f'\|^2+d^2\|f\|^2\bigr)\le CN^{-1}\|f\|^2 .
+\end{align*}
+To see this, write $f(\theta-\eta_j+\kappa(\theta))-f(\theta-\eta_j)=\int_0^1\kappa(\theta)f'(\theta-\eta_j+t\kappa(\theta))\,dt$ with $|\kappa|\le CdN^{-1/2}$, note that the maps $\theta\mapsto\theta-\eta_j+t\kappa(\theta)$ change lengths at most by a factor $2$, and use the bounded overlap. Moreover $\chi_jf(\cdot-\eta_j)-F_j(\cdot-\eta_j)$ is at most $C|\eta_j|N^{1/2}|f(\cdot-\eta_j)|$ and vanishes outside of an arc of length $2N^{-1/2}$ around $\theta_j$. This gives a second error of the same size, and we obtain
+\begin{equation}\label{eq:local}
+\sum_{\Xi}\|f-\rho_{\exp(d\,\Xi)}f\|^2\ \ge\ \sum_j\|\chi_j(f-\rho_{\exp(d\,\Xi(j))}f)\|^2\ \ge\ \tfrac12\sum_j\|F_j-F_j(\cdot-\eta_j)\|^2-CN^{-1}\|f\|^2 .
+\end{equation}
+
+\emph{(iii)} Let $b$ be a smooth function on $\R$ with $0\le b\le1$, $b(x)=1$ for $1\le|x|\le4$ and $b(x)=0$ unless $\frac12\le|x|\le5$, and let $B$ be the Fourier multiplier with symbol $b(n/N)$. Then $Bf=f$ and $F_j-BF_j=[\chi_j,B]f$. The operator $f\mapsto([\chi_j,B]f)_j$ has the kernel $\bigl(k(\theta-\theta')(\chi_j(\theta)-\chi_j(\theta'))\bigr)_j$, where $k$ is the kernel of $B$. We have $\int|k(t)||t|\,dt\le C/N$ and $\bigl(\sum_j|\chi_j(\theta)-\chi_j(\theta')|^2\bigr)^{1/2}\le CN^{1/2}|\theta-\theta'|$. Hence $\sum_j\|F_j-BF_j\|^2\le CN^{-1}\|f\|^2$. The spectrum of $BF_j$ is in $\frac N2\le|n|\le5N$. For these $n$ we have $\frac1{16}\le\frac12|n\eta_j|\le\frac54<\frac\pi2$, so $|e^{-in\eta_j}-1|=2|\sin(n\eta_j/2)|\ge c:=2\sin\frac1{16}$. Therefore $\|F_j-F_j(\cdot-\eta_j)\|\ge c\|BF_j\|-2\|F_j-BF_j\|$, and
+\[
+\sum_j\|F_j-F_j(\cdot-\eta_j)\|^2\ \ge\ \tfrac{c^2}2\sum_j\|BF_j\|^2-CN^{-1}\|f\|^2\ \ge\ \tfrac{c^2}4\|f\|^2-C'N^{-1}\|f\|^2 .
+\]
+Together with \eqref{eq:local} this proves the lemma for $N\ge N_0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:gap}}\label{sec:gap}
+
+From now on $s=2\lambda$, so that $u$ and $v$ are the matrices in \eqref{eq:uv}. For $f\in L^2(\Ss)$ let
+\[
+D(f)=\|f-\rho_uf\|+\|f-\rho_vf\| .
+\]
+Since $u=g_+g_-^{-1}$ and $v=g_+^{-1}g_-$, we have $\|f-\rho_uf\|=\|\rho_{g_+}^{-1}f-\rho_{g_-}^{-1}f\|$ and $\|f-\rho_vf\|=\|\rho_{g_+}f-\rho_{g_-}f\|$. Hence
+\begin{equation}\label{eq:Dg}
+\|f-\rho_{g_+}f\|+\|f-\rho_{g_-}f\|\ge\tfrac12D(f)\qquad\text{for all }E\in\R .
+\end{equation}
+Moreover $\|f-\rho_wf\|\le|w|\,D(f)$ for every word $w$ in $u^{\pm1},v^{\pm1}$.
+
+Let $\chi$ be a smooth function on $(0,\infty)$ with support in $[1,4]$ and $\sum_{l\in\Z}\chi(2^{-l}r)^2=1$ for all $r>0$. For $l\ge0$ let $\chi_l$ also denote the Fourier multiplier with symbol $\chi(2^{-l}|n|)$.
+
+\begin{lemma}\label{lem:commutator}
+There is an absolute constant $C$ with $\|[\rho_{\exp(M)},\chi_l]\|\le C\|M\|$ for all $l\ge0$ and all $M\in\slt$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:generator}, $\delta_Me_n$ is a combination of $e_{n-2},e_n,e_{n+2}$ with coefficients $O(\|M\|(1+|n|))$. The matrix coefficient of $[\delta_M,\chi_l]$ from $n$ to $n\pm2$ is, up to the sign, that of $\delta_M$ times $\chi(2^{-l}|n|)-\chi(2^{-l}|n\pm2|)=O(2^{-l})$, and it vanishes unless $2^l-2\le|n|\le4\cdot2^l+2$. From $n$ to $n$ it is $0$. So $\|[\delta_M,\chi_l]f\|\le C\|M\|\|f\|$ for smooth $f$. The claim follows from Duhamel's formula $[e^{\delta_M},\chi_l]=\int_0^1e^{(1-r)\delta_M}[\delta_M,\chi_l]e^{r\delta_M}\,dr$.
+\end{proof}
+
+\begin{proposition}\label{prop:D}
+Let $0<\tau<1$ and $m=\lceil8/\tau\rceil+3$. There is $\lambda_0(\tau)>0$ such that for $0<\lambda<\lambda_0(\tau)$, $N\ge\lambda^{-m}$ and all $f$ with spectrum in $\lambda^{-m}\le|n|\le N$
+\[
+D(f)\ge2\lambda^\tau(\log N)^{-5}\|f\| .
+\]
+\end{proposition}
+
+By \eqref{eq:Dg} this proves Theorem~\ref{thm:gap}.
+
+\begin{proof}
+Let $f_l=\chi_lf$. If $f_l\ne0$, then $\frac14\lambda^{-m}\le2^l\le N$. For small $\lambda$ this holds for at most $2\log N$ integers $l$, and all of them are positive; so $\sum_{l\ge0}\|f_l\|^2=\|f\|^2$. For each of these $l$ let $d_l=2^{-l-1}$. We use Proposition~\ref{prop:words} with $\tau_1=\frac\tau2$ and $\rho_0=\frac8\tau$. Since $d_l\le2\lambda^m\le s^{\rho_0}$, there are words $w_{l,X}$ and $w_{l,Y}$ with
+\[
+\|w_{l,\Xi}-\exp(d_l\Xi)\|\le d_l^{3/2}\le c_2d_l,\qquad |w_{l,\Xi}|\le W:=C(\tau)\,\lambda^{-\tau/2}(\log N)^A .
+\]
+Here we used that $\log(d_l^{-3/2})\le2\log N$ and $\log\frac1s\ge1$. The function $f_l$ has spectrum in $2^l\le|n|\le4\cdot2^l$. So Lemma~\ref{lem:dyadic}, with $2^l$ in place of $N$, gives
+\[
+c_1\|f_l\|^2\le\sum_{\Xi}\|f_l-\rho_{w_{l,\Xi}}f_l\|^2 .
+\]
+We have $w_{l,\Xi}=\exp(M)$ with $M\in\slt$, $\|M\|\le3d_l$. By Lemma~\ref{lem:commutator} the operators $\rho_{w_{l,\Xi}}$ and $\chi_l$ commute up to an error of norm $Cd_l$. Hence $\|f_l-\rho_{w_{l,\Xi}}f_l\|\le\|f-\rho_{w_{l,\Xi}}f\|+Cd_l\|f\|$, and
+\[
+c_1\|f_l\|^2\le2\sum_\Xi\|f-\rho_{w_{l,\Xi}}f\|^2+C'd_l^2\|f\|^2\le4W^2D(f)^2+C'd_l^2\|f\|^2 .
+\]
+Now we sum over $l$. Since $\sum_ld_l^2\le C\lambda^{2m}$, we obtain $(c_1-C''\lambda^{2m})\|f\|^2\le8W^2(\log N)D(f)^2$. So $D(f)\ge c(\tau)\lambda^{\tau/2}(\log N)^{-A-1/2}\|f\|$ for small $\lambda$. As $A+\frac12<5$, the proposition follows.
+\end{proof}
+
+\begin{remark}\label{rem:words}
+Every dyadic block of $f$ is compared with its own words. These words are so close to $1$ that they almost commute with the projection to the block. A comparison of the blocks with $u$ and $v$ themselves would cost an error of size $C\lambda\|f\|$, and this is more than the gain if $\log N$ is a large power of $1/\lambda$.
+\end{remark}
+
+\section{Contraction}\label{sec:contr}
+
+\subsection{Coordinates}\label{subsec:coord}
+We fix $0<\delta<1$. In this section and in the next one $|E|\le2-\delta$ and $E=2\cos\kappa$ with $0<\kappa<\pi$. Constants may depend on $\delta$ and on further parameters that are named, but not on $E$ and $\lambda$. Let $R_\kappa$ be the rotation by $\kappa$. As in \cite[(0.16), (0.17)]{Bo14} we use the Figotin--Pastur transformation
+\begin{equation}\label{eq:FP}
+S_E=\frac1{(\sin\kappa)^{1/2}}\begin{pmatrix}1&-\cos\kappa\\0&\sin\kappa\end{pmatrix},\qquad \tg_\pm:=S_Eg_\pm S_E^{-1}=R_\kappa\pm\lambda\begin{pmatrix}1&\cot\kappa\\0&0\end{pmatrix}.
+\end{equation}
+So $\tg_\pm=R_\kappa\exp(\lambda M_\pm)$ with $M_\pm\in\slt$, $\|M_\pm\|\le C$, for small $\lambda$. It follows that
+\begin{equation}\label{eq:bounds}
+|\tau_{\tg_\pm}'-1|\le C\lambda,\qquad \|w\|\le C\quad\text{for all products $w$ of at most $1/\lambda$ factors }\tg_+,\tg_- .
+\end{equation}
+Let
+\[
+PF=\tfrac12\bigl(F\circ\tau_{\tg_+}+F\circ\tau_{\tg_-}\bigr),\qquad QF=\tfrac12\bigl(\rho_{\tg_+}^{-1}F+\rho_{\tg_-}^{-1}F\bigr),\qquad \rho_g^{-1}F=(\tau_g')^{1/2}\,F\circ\tau_g .
+\]
+$Q$ is an average of unitary operators, so $\|Q\|\le1$, and by \eqref{eq:bounds}
+\begin{equation}\label{eq:PQ}
+\|P-Q\|\le C\lambda,\qquad\|P\|\le1+C\lambda,\qquad\|P^2-Q^2\|\le C\lambda .
+\end{equation}
+Since $\tau_{g_\pm}=\tau_{S_E}^{-1}\circ\tau_{\tg_\pm}\circ\tau_{S_E}$, we have
+\begin{equation}\label{eq:conj}
+\cP^jf=\bigl(P^j(f\circ\tau_{S_E}^{-1})\bigr)\circ\tau_{S_E},
+\end{equation}
+and the composition with $\tau_{S_E}$ or its inverse changes norms at most by a bounded factor.
+
+\subsection{Gain of the unitary average}
+
+\begin{lemma}\label{lem:freq}
+Let $B,K\ge1$ and $b\in C^\infty(\Ss)$. There is a constant $C$, depending on $B$, $K$ and on bounds for the derivatives of $b$, such that for all $g\in\SL_2(\R)$ with $\|g\|\le B$, all $1\le N_1\le N_2\le\infty$ and all $f$ with spectrum in $N_1\le|n|\le N_2$ the part of $b\cdot(f\circ\tau_g)$ with frequencies outside of $\frac{N_1}{2B^2}\le|n|\le2B^2N_2$ has norm at most $CN_1^{-K}\|f\|$.
+\end{lemma}
+
+\begin{proof}
+We have $\langle b\,(e_n\circ\tau_g),e_{n'}\rangle=\int b(\theta)e^{i(n\tau_g(\theta)-n'\theta)}\,\frac{d\theta}{2\pi}$ and $B^{-2}\le\tau_g'\le B^2$. For the pairs $(n,n')$ in question $|n'|>2B^2|n|$ or $|n'|<|n|/(2B^2)$. So $|n\tau_g'-n'|\ge c(|n|+|n'|)$, and the higher derivatives of the phase are $O(|n|)$. If we integrate by parts $K+2$ times, we obtain the bound $C(|n|+|n'|)^{-K-2}$. The Hilbert--Schmidt norm of this part of the matrix is at most $CN_1^{-K}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Dq}
+Let $0<\tau<1$, $B\ge1$ and $m=\lceil8/\tau\rceil+4$. There is $\lambda_0>0$, depending on $\tau$ and $B$, such that for $0<\lambda<\lambda_0$, $\lambda^{-m}\le N_1\le N_2\le e^{1/\lambda}$, all $F$ with spectrum in $N_1\le|n|\le N_2$ and all $q\in\SL_2(\R)$ with $\|q\|\le B$
+\[
+D(\rho_qF)\ge\lambda^\tau(\log N_2)^{-5}\|F\| .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\rho_qF=(\tau_{q^{-1}}')^{1/2}F\circ\tau_{q^{-1}}$. By Lemma~\ref{lem:freq} with $K=1$, $\rho_qF=f'+f''$, where $f'$ has spectrum in $\frac{N_1}{2B^2}\le|n|\le2B^2N_2$ and $\|f''\|\le CN_1^{-1}\|F\|\le C\lambda^m\|F\|$. For small $\lambda$ we have $\frac{N_1}{2B^2}\ge\lambda^{-m+1}$. So Proposition~\ref{prop:D} gives $D(f')\ge2\lambda^\tau(\log(2B^2N_2))^{-5}\|f'\|$. Moreover $D(f'')\le4\|f''\|\le4C\lambda^m\|F\|$. As $(\log N_2)^{-5}\ge\lambda^5$ and $m\ge12$, the contributions of $f''$ are negligible, and the lemma follows for small $\lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:Q2}
+Let $q_E=\left(\begin{smallmatrix}1&-(E+\lambda)\\0&1\end{smallmatrix}\right)S_E^{-1}$. For all $F\in L^2(\Ss)$
+\[
+\|Q^2F\|^2\le\|F\|^2-\tfrac1{36}D(\rho_{q_E}F)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $G=\rho_{S_E}^{-1}F$ and $Q_0=\frac12(\rho_{g_+}^{-1}+\rho_{g_-}^{-1})$. Then $Q=\rho_{S_E}Q_0\rho_{S_E}^{-1}$ and $\|Q^2F\|=\|Q_0^2G\|$. Let $\alpha=\|G-\rho_uG\|$. By the parallelogram law and $u=g_+g_-^{-1}$ we have $\|Q_0G\|^2=\|G\|^2-\frac14\|\rho_{g_+}^{-1}G-\rho_{g_-}^{-1}G\|^2=\|G\|^2-\frac14\alpha^2$. We use this also for $G_1=Q_0G$ and get
+\[
+\|Q_0^2G\|^2=\|G\|^2-\tfrac14\alpha^2-\tfrac14\|G_1-\rho_uG_1\|^2 .
+\]
+The function $G_1-\rho_{g_+}^{-1}G=\frac12(\rho_{g_-}^{-1}G-\rho_{g_+}^{-1}G)$ has norm $\frac\alpha2$. Hence $\|G_1-\rho_uG_1\|\ge\|\rho_{g_+}^{-1}G-\rho_u\rho_{g_+}^{-1}G\|-\alpha=\beta-\alpha$ with $\beta=\|G-\rho_hG\|$, $h=g_+ug_+^{-1}$. If $\beta\le2\alpha$, then $\alpha^2\ge\frac19(\alpha+\beta)^2$. If $\beta>2\alpha$, then $\beta-\alpha\ge\frac13(\alpha+\beta)$. In both cases
+\[
+\|Q_0^2G\|^2\le\|G\|^2-\tfrac1{36}(\alpha+\beta)^2 .
+\]
+Let $n_E=\left(\begin{smallmatrix}1&-(E+\lambda)\\0&1\end{smallmatrix}\right)$. A calculation gives $n_Ehn_E^{-1}=1-sY=v^{-1}$ and $n_Eun_E^{-1}=u$. So for $G'=\rho_{n_E}G=\rho_{q_E}F$ we have $\alpha=\|G'-\rho_uG'\|$ and $\beta=\|G'-\rho_v^{-1}G'\|=\|G'-\rho_vG'\|$, that is, $\alpha+\beta=D(\rho_{q_E}F)$.
+\end{proof}
+
+\subsection{Contraction for long times}
+
+\begin{proposition}\label{prop:contr}
+Let $0<\tau\le1$ and $K\ge1$. There are $m,C_0,\lambda_0>0$, depending on $\delta,\tau,K$, such that for $0<\lambda<\lambda_0$, $|E|\le2-\delta$, $N_1\ge\lambda^{-m}$, all $f$ with spectrum in $N_1\le|n|\le\exp(\lambda^{-\tau/12})$ and all integers $j$ with
+\[
+C_0\lambda^{-7\tau/8}\log N_1\le j\le\frac1\lambda
+\]
+we have $\|\cP^jf\|\le N_1^{-K}\|f\|$.
+\end{proposition}
+
+\begin{proof}
+Let $\tau'=\frac\tau{48}$ and $m=\lceil8/\tau'\rceil+5$. For $0\le j\le1/\lambda$ let $F_j=P^j(f\circ\tau_{S_E}^{-1})$. This is an average of $2^j$ functions $f\circ\tau_{S_E^{-1}w}$, where $w$ is a product of $j$ factors $\tg_\pm$. By \eqref{eq:bounds} and Lemma~\ref{lem:freq} there is a constant $C$ with $F_j=F_j'+F_j''$, where $F_j'$ has spectrum in
+\[
+\frac{N_1}C\le|n|\le N_2:=C\exp(\lambda^{-\tau/12})
+\]
+and $\|F_j''\|\le CN_1^{-K-2}\|f\|$. For small $\lambda$ we have $\frac{N_1}C\ge\lambda^{-m+1}$ and $\log N_2\le2\lambda^{-\tau/12}$. As $\|q_E\|\le C$, Lemmas~\ref{lem:Q2} and~\ref{lem:Dq} (with $\tau'$ in place of $\tau$) show that
+\[
+\|Q^2F_j'\|\le(1-c\lambda^\vartheta)\|F_j'\|,\qquad\vartheta=2\tau'+10\cdot\frac\tau{12}=\frac{7\tau}8<1 .
+\]
+With \eqref{eq:PQ} we get
+\[
+\|F_{j+2}\|\le\|Q^2F_j\|+C\lambda\|F_j\|\le(1-c\lambda^\vartheta+C\lambda)\|F_j\|+2\|F_j''\|\le\bigl(1-\tfrac c2\lambda^\vartheta\bigr)\|F_j\|+2CN_1^{-K-2}\|f\|
+\]
+for $j\le\frac1\lambda-2$ and small $\lambda$. Since $\|F_0\|,\|F_1\|\le C\|f\|$, iteration gives
+\[
+\|F_j\|\le C\exp\bigl(-\tfrac c4\lambda^\vartheta(j-1)\bigr)\|f\|+C\lambda^{-\vartheta}N_1^{-K-2}\|f\|\qquad(0\le j\le1/\lambda).
+\]
+If $j\ge C_0\lambda^{-\vartheta}\log N_1$ and $C_0$ is large, the first term is at most $CN_1^{-K-1}\|f\|$, and so is the second one, because $\lambda^{-\vartheta}\le N_1$. By \eqref{eq:conj}, $\|\cP^jf\|\le C\|F_j\|\le C'N_1^{-K-1}\|f\|\le N_1^{-K}\|f\|$ for small $\lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contr}]
+We use Proposition~\ref{prop:contr} with $K=k$ and $N_1=\lambda^{-m}$. For small $\lambda$ the number $\ell=\lceil\lambda^{-\tau}\rceil$ satisfies $C_0\lambda^{-7\tau/8}m\log\frac1\lambda\le\ell\le\frac1\lambda$. So $\|\cP^\ell f\|\le\lambda^{mk}\|f\|\le\lambda^k\|f\|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:furst}]
+(a) Let $n$ be even, $\lambda^{-m}\le|n|\le\exp(\lambda^{-1/12})$. We use Proposition~\ref{prop:contr} with $\tau=1$, $K=2k+2$, $N_1=|n|$, $f=e_{-n}$ and
+\[
+j=\bigl\lceil C_0\lambda^{-7/8}\log|n|\bigr\rceil\le C_0\lambda^{-23/24}+1\le\frac1\lambda .
+\]
+So the function $F=\cP^je_{-n}$ satisfies $\|F\|\le|n|^{-2k-2}$. By \eqref{eq:conj} and \eqref{eq:bounds}, $\|F'\|_\infty\le C|n|$. The inequality $\|F\|_\infty^2\le C(\|F\|^2+\|F\|\|F'\|)$ gives $\|F\|_\infty\le C|n|^{-k-1/2}\le|n|^{-k}$ for small $\lambda$. As $e_{-n}$ is $\pi$-periodic and $\nu_E$ is stationary, $|\hat\nu_E(n)|=|\int e_{-n}\,d\nu_E|=|\int F\,d\nu_E|\le|n|^{-k}$. For odd $n$ there is nothing to prove.
+
+(b) We use (a) for $k+2$ in place of $k$; this fixes $m$. Let $N=\lfloor\exp(\lambda^{-1/12})\rfloor$, let $\Phi_N(t)=\sum_{|n|<N}(1-\frac{|n|}N)e^{int}\ge0$ be the Fej\'er kernel, and let $p(\theta)=\int\Phi_N(\theta-\vphi)\,d\nu_E(\vphi)$. Then $p\ge0$ is a $\pi$-periodic trigonometric polynomial of mean $1$. For $0\le r\le k$
+\[
+\|p^{(r)}\|_\infty\le1+\sum_{0<|n|<N}|n|^r|\hat\nu_E(n)|\le1+2\lambda^{-m(r+1)}+\sum_{n\ne0}|n|^{-2}\le\lambda^{-C} .
+\]
+For $F\in C^1(P_1(\R))$ we have $\int Fp\,\frac{d\theta}{2\pi}=\int(F*\Phi_N)\,d\nu_E$. Since $\Phi_N(t)\le\min(N,\frac{\pi^2}{Nt^2})$ for $|t|\le\pi$,
+\[
+|F*\Phi_N-F|\le\|F'\|_\infty\int_{-\pi}^\pi\Phi_N(t)|t|\,\frac{dt}{2\pi}\le C\,\frac{\log N}N\,\|F'\|_\infty\le\exp\bigl(-\tfrac12\lambda^{-1/12}\bigr)\|F'\|_\infty
+\]
+for small $\lambda$. This proves (b). Moreover $\Phi_N\ge cN$ on $[-\frac1N,\frac1N]$, so $\nu_E(I)\le\frac CN\|p\|_\infty$ for all arcs $I$ of length $\frac2N$. We cover longer arcs by such arcs and get the bound that is stated after the theorem.
+\end{proof}
+
+\section{The density of states}\label{sec:dos}
+
+In this section all functions on $\Ss$ are $\pi$-periodic. We keep $\delta$ and the notation of Section~\ref{subsec:coord}. Let $\Lambda=(1-\partial_\theta^2)^{1/2}$ and $\|F\|_{H^\sigma}=\|\Lambda^\sigma F\|$ for $\sigma\ge0$. We consider the lazy versions of $P$ and $Q$,
+\[
+T=\tfrac13(1+2P),\qquad U=\tfrac13(1+2Q).
+\]
+$T$ is an average of compositions, so $\|TF\|_\infty\le\|F\|_\infty$. $U$ is an average of unitary operators, and it is positive: $F\ge0$ implies $UF\ge0$.
+
+\subsection{Gain and loss}
+
+\begin{lemma}\label{lem:sobolev}
+For $\lambda\le\lambda_0(\delta)$ and $\sigma=0,1,2,\dots$ we have $\|[\Lambda^\sigma,T]F\|\le C_\sigma\lambda\|F\|_{H^\sigma}$ and $\|[\Lambda^\sigma,U]F\|\le C_\sigma\lambda\|F\|_{H^\sigma}$. Moreover $\|T-U\|\le C\lambda$.
+\end{lemma}
+
+\begin{proof}
+We have $F\circ\tau_{\tg_\pm}=G\circ\tau_{\exp(\lambda M_\pm)}$ with $G(\theta)=F(\theta+\kappa)$. The translation commutes with $\Lambda^\sigma$ and is an isometry of $H^\sigma$. For $M=M_\pm$ let $\Theta=\xi_M\partial_\theta$. Then $G\circ\tau_{\exp(tM)}=e^{t\Theta}G$. The matrix coefficients of $[\Lambda^\sigma,\Theta]$ connect $n$ only with $n\pm2$ and are $O((1+|n|)^\sigma)$, so $\|[\Lambda^\sigma,\Theta]G\|\le C_\sigma\|G\|_{H^\sigma}$. As $\Theta+\Theta^*=-\xi_M'$ is bounded, it follows that $\frac d{dt}\|e^{t\Theta}G\|_{H^\sigma}^2\le C_\sigma\|e^{t\Theta}G\|_{H^\sigma}^2$. So $e^{t\Theta}$ is bounded on $H^\sigma$ for $|t|\le1$, and Duhamel's formula $[\Lambda^\sigma,e^{\lambda\Theta}]=\int_0^\lambda e^{(\lambda-r)\Theta}[\Lambda^\sigma,\Theta]e^{r\Theta}\,dr$ gives the first claim. For $U$ one replaces $\Theta$ by $\xi_M\partial_\theta+\frac12\xi_M'$. The last claim is contained in \eqref{eq:PQ}.
+\end{proof}
+
+The next lemma is a general inequality for all $f$. Bourgain quotes an inequality of this kind from Shubin, Vakilian and Wolff \cite{SVW98}; see \cite[(0.13)]{Bo14}. We give a short proof.
+
+\begin{lemma}\label{lem:general}
+$D(f)\ge\frac\lambda{18}\|f\|$ for all $f\in L^2(\Ss)$ and $0<\lambda\le\frac12$.
+\end{lemma}
+
+\begin{proof}
+Let $\|f\|=1$, $\eps=D(f)$, $s=2\lambda$, $n=\lceil\frac2s\rceil\le\frac3s$ and $a=u^n$, $b=v^n$, so that $a(x,y)=(x+ty,y)$ and $b(x,y)=(x,y+tx)$ with $t=ns\ge2$. Let $\mu$ be the probability measure $|f|^2\frac{d\theta}{2\pi}$, and let $\Omega_1=\{|\cos\theta|<|\sin\theta|\}$ and $\Omega_2=\{|\cos\theta|>|\sin\theta|\}$. If $|x|<|y|$ and $j\ne0$, then $|x+jty|\ge2|y|-|x|>|y|$. So $\tau_{a^j}\Omega_1\subset\Omega_2$ for $j\ne0$, and the three sets $\tau_{a^j}\Omega_1$, $j=0,1,2$, are disjoint. Since $|\rho_gf|^2\frac{d\theta}{2\pi}$ is the image of $\mu$ under $\tau_g$,
+\[
+\bigl|\mu(\tau_{a^j}\Omega_1)-\mu(\Omega_1)\bigr|\le\int\bigl||f|^2-|\rho_{a^j}f|^2\bigr|\,\frac{d\theta}{2\pi}\le2\|f-\rho_{a^j}f\|\le2jn\eps .
+\]
+Hence $3\mu(\Omega_1)\le1+6n\eps$. In the same way $3\mu(\Omega_2)\le1+6n\eps$. As $\mu(\Omega_1)+\mu(\Omega_2)=1$, we get $3\le2+12n\eps$ and $\eps\ge\frac1{12n}\ge\frac s{36}$.
+\end{proof}
+
+\emph{Parameters.} For the rest of this section let
+\[
+\tau=\tfrac1{44},\quad m=\lceil\tfrac8\tau\rceil+4,\quad N_1=\lambda^{-m},\quad N_2=\exp(\lambda^{-1/11}),\quad \vartheta=2\tau+\tfrac{10}{11}=\tfrac{21}{22}<1,\quad J=\lceil\lambda^{-3}\rceil ,
+\]
+and let $\Pi$ be the orthogonal projection of $L^2(\Ss)$ onto the functions with spectrum in $|n|\le N_2$.
+
+\begin{lemma}\label{lem:gain}
+For small $\lambda$ we have $\|U\|\le1-c\lambda^2$. If $F$ has spectrum in $N_1\le|n|\le N_2$, then
+\[
+\|UF\|\le(1-c\lambda^\vartheta)\|F\|\qquad\text{and}\qquad\|TF\|\le(1-c\lambda^\vartheta)\|F\| .
+\]
+\end{lemma}
+
+\begin{proof}
+For vectors $a_1,a_2,a_3$ of equal norm $\|\frac13(a_1+a_2+a_3)\|^2=\|a_1\|^2-\frac19\sum_{i<j}\|a_i-a_j\|^2$. Hence, with $f=\rho_{S_E}^{-1}F$ and \eqref{eq:Dg},
+\begin{align*}
+\|UF\|^2&\le\|F\|^2-\tfrac1{18}\bigl(\|F-\rho_{\tg_+}F\|+\|F-\rho_{\tg_-}F\|\bigr)^2\\
+&=\|F\|^2-\tfrac1{18}\bigl(\|f-\rho_{g_+}f\|+\|f-\rho_{g_-}f\|\bigr)^2\le\|F\|^2-\tfrac1{72}D(f)^2 .
+\end{align*}
+The first claim follows from Lemma~\ref{lem:general}. If $F$ has spectrum in $N_1\le|n|\le N_2$, then Lemma~\ref{lem:Dq} gives $D(f)\ge\lambda^{\tau+5/11}\|F\|$, and the claim for $U$ follows. By Lemma~\ref{lem:sobolev} the claim for $T$ follows as well, because $\lambda$ is much smaller than $\lambda^\vartheta$.
+\end{proof}
+
+\subsection{Sobolev bounds that are uniform in time}
+
+\begin{proposition}\label{prop:uniform}
+Let $\sigma\ge1$ be an integer. There are $C,\lambda_0>0$, depending on $\delta$ and $\sigma$, such that for $0<\lambda<\lambda_0$, $0\le j\le J$ and $F\in H^\sigma$
+\begin{gather*}
+\|(\Pi T)^jF\|_{H^\sigma}\le\lambda^{-C}\|F\|_{H^\sigma},\qquad\|(\Pi U)^jF\|_{H^\sigma}\le\lambda^{-C}\|F\|_{H^\sigma},\\
+\|T^jF-(\Pi T)^jF\|_\infty\le\lambda^{-C}N_2^{-1/2}\|F\|_{H^\sigma} .
+\end{gather*}
+\end{proposition}
+
+\begin{proof}
+Let $R\in\{T,U\}$ and $F_j=(\Pi R)^jF$. For $j\ge1$ we write $F_j=F_j^\flat+F_j^\sharp$, where $F_j^\flat$ has spectrum in $|n|<N_1$ and $F_j^\sharp$ in $N_1\le|n|\le N_2$. By Lemma~\ref{lem:sobolev} and by Lemma~\ref{lem:gain} for $\Lambda^\sigma F_j^\sharp$
+\[
+\|RF_j^\sharp\|_{H^\sigma}\le\|R\Lambda^\sigma F_j^\sharp\|+C_\sigma\lambda\|F_j^\sharp\|_{H^\sigma}\le(1-c\lambda^\vartheta+C_\sigma\lambda)\|F_j^\sharp\|_{H^\sigma}\le\bigl(1-\tfrac c2\lambda^\vartheta\bigr)\|F_j\|_{H^\sigma},
+\]
+and $\|RF_j^\flat\|_{H^\sigma}\le C_\sigma\|F_j^\flat\|_{H^\sigma}\le C_\sigma N_1^\sigma\|F_j\|$. So
+\[
+\|F_{j+1}\|_{H^\sigma}\le\bigl(1-\tfrac c2\lambda^\vartheta\bigr)\|F_j\|_{H^\sigma}+C_\sigma N_1^\sigma\|F_j\|\qquad(j\ge1),
+\]
+and $\|F_1\|_{H^\sigma}\le2\|F\|_{H^\sigma}$. By iteration
+\begin{equation}\label{eq:iter}
+\|F_j\|_{H^\sigma}\le2\|F\|_{H^\sigma}+C_\sigma\lambda^{-\vartheta}N_1^\sigma\max_{i<j}\|F_i\| .
+\end{equation}
+For $R=U$ we have $\|F_i\|\le\|F\|$, and the second bound of the proposition follows.
+
+Let $R=T$ and $S_j=\max_{i\le j}\|F_i\|_{H^\sigma}$. The operator $T$ does not increase the sup norm. From
+\[
+T^i-(\Pi T)^i=\sum_{r<i}T^{i-1-r}(1-\Pi)T(\Pi T)^r,\qquad\|(1-\Pi)G\|_\infty\le\sum_{|n|>N_2}|\hat G(n)|\le C_\sigma N_2^{-(\sigma-1/2)}\|G\|_{H^\sigma}
+\]
+we get
+\begin{equation}\label{eq:sup}
+\|T^iF-F_i\|_\infty\le C_\sigma\,i\,N_2^{-1/2}S_{i-1},\qquad\|F_i\|\le\|F_i\|_\infty\le\|F\|_\infty+C_\sigma JN_2^{-1/2}S_j\qquad(1\le i\le j\le J).
+\end{equation}
+We insert this into \eqref{eq:iter}. Since $N_2$ grows faster than every power of $1/\lambda$, the coefficient of $S_j$ on the right side is at most $\frac12$ for small $\lambda$. Hence $S_j\le4\|F\|_{H^\sigma}+2C_\sigma\lambda^{-\vartheta}N_1^\sigma\|F\|_\infty\le\lambda^{-C}\|F\|_{H^\sigma}$. This is the first bound, and the third one follows from \eqref{eq:sup}.
+\end{proof}
+
+\begin{proposition}\label{prop:osc}
+For small $\lambda$ and $0\le j\le J$
+\[
+\|U^j1\|_\infty\le\lambda^{-C}e^{-c\lambda^2j}+N_2^{-1/4},\qquad\max T^jF-\min T^jF\le C\|F\|_{C^1}\|U^j1\|_\infty\quad\text{for real }F\in C^1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $v_j=(\Pi U)^j1$ and $\beta=\max_{j\le J}\|U^j1\|_\infty<\infty$. As $U$ is positive, $\|U^iG\|_\infty\le\beta\|G\|_\infty$ for $i\le J$. From $U^j1=v_j+\sum_{r<j}U^{j-1-r}(1-\Pi)Uv_r$ and Proposition~\ref{prop:uniform} with $\sigma=1$ we get
+\[
+\|U^j1\|_\infty\le\|v_j\|_\infty+\beta\,J\,CN_2^{-1/2}\lambda^{-C}.
+\]
+For small $\lambda$ the last term is at most $\beta/2$. So $\beta\le2\max_j\|v_j\|_\infty\le C\max_j\|v_j\|_{H^1}\le\lambda^{-C}$, and then the last term is at most $N_2^{-1/4}$. Moreover $\|v_j\|_\infty\le C\|v_j\|^{1/2}\|v_j\|_{H^1}^{1/2}$ and $\|v_j\|\le\|U\|^j\le e^{-c\lambda^2j}$ by Lemma~\ref{lem:gain}. This proves the first claim.
+
+Let $w$ be the product of $j$ independent random matrices with the uniform distribution on $\{1,\tg_+,\tg_-\}$. Then
+\[
+T^jF(\theta)=\Ex F(\tau_w\theta),\qquad U^j1(\theta)=\Ex\,\tau_w'(\theta)^{1/2}=\Ex|w\,e(\theta)|^{-1}.
+\]
+For $\pi$-periodic $F$ we have $|F(\vphi)-F(\vphi')|\le C\|F\|_{C^1}|\sin(\vphi-\vphi')|^{1/2}$. As $\det w=1$,
+\[
+|\sin(\tau_w\theta-\tau_w\theta')|=\frac{|\sin(\theta-\theta')|}{|w\,e(\theta)||w\,e(\theta')|} .
+\]
+So the Cauchy--Schwarz inequality gives $|T^jF(\theta)-T^jF(\theta')|\le C\|F\|_{C^1}\Ex\bigl(|w\,e(\theta)||w\,e(\theta')|\bigr)^{-1/2}\le C\|F\|_{C^1}\|U^j1\|_\infty$.
+\end{proof}
+
+\subsection{The Lyapunov exponent}
+
+Let
+\[
+\Phi_E(\theta)=\tfrac13\bigl(\log|\tg_+e(\theta)|+\log|\tg_-e(\theta)|\bigr).
+\]
+This function is $\pi$-periodic, and its derivatives with respect to $(E,\theta)$ are bounded for $|E|\le2-\delta$, uniformly in $\lambda\le\lambda_0$. For the random product $w$ of $j$ factors as above, $\Ex\log|w\,e(\theta)|=\sum_{i<j}T^i\Phi_E(\theta)$. The number of factors different from $1$ is binomial with mean $\frac23j$, and $\log\|w\|-\log2\le\int\log|w\,e(\theta)|\,\frac{d\theta}{2\pi}\le\log\|w\|$. The Lyapunov exponent of the products of $\tg_\pm$ is that of the products of $g_\pm$, that is, $L(E)$. Therefore
+\begin{equation}\label{eq:L}
+\tfrac23L(E)=\lim_{j\to\infty}\frac1j\sum_{i<j}\int T^i\Phi_E\,\frac{d\theta}{2\pi} .
+\end{equation}
+For $i\ge J$ the values of $T^i\Phi_E$ lie between the minimum and the maximum of $T^J\Phi_E$. So \eqref{eq:L} and Proposition~\ref{prop:osc} give
+\[
+\bigl|\tfrac23L(E)-T^J\Phi_E(0)\bigr|\le C\bigl(\lambda^{-C}e^{-c/\lambda}+N_2^{-1/4}\bigr)\le N_2^{-1/5} .
+\]
+We write $T_E$ for $T$ and define
+\[
+L^\sharp(E)=\tfrac32\bigl((\Pi T_E)^J\Phi_E\bigr)(0).
+\]
+By Proposition~\ref{prop:uniform} with $\sigma=1$ we have, for $|E|\le2-\delta$ and small $\lambda$,
+\begin{equation}\label{eq:eps1}
+|L(E)-L^\sharp(E)|\le\eps_1:=N_2^{-1/6}=\exp\bigl(-\tfrac16\lambda^{-1/11}\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:derivatives}
+Let $k\ge1$. There are $C,\lambda_0>0$, depending on $\delta,k$, such that $|\partial_E^rL^\sharp(E)|\le\lambda^{-C}$ for $0<\lambda<\lambda_0$, $|E|\le2-\delta$ and $0\le r\le k+1$.
+\end{lemma}
+
+\begin{proof}
+On the finite-dimensional range of $\Pi$ the operator $\Pi T_E$ is a matrix with smooth entries, so $L^\sharp$ is smooth. The map $(E,\theta)\mapsto\tau_{\tg_\pm(E)}\theta$ is smooth, with bounds for its derivatives that do not depend on $\lambda\le\lambda_0$. Hence $\partial_E^r(F\circ\tau_{\tg_\pm(E)})$ is a combination of the functions $F^{(i)}\circ\tau_{\tg_\pm(E)}$, $i\le r$, with bounded smooth coefficients, and
+\[
+\|(\partial_E^rT_E)F\|_{H^\sigma}\le C_{r,\sigma}\|F\|_{H^{\sigma+r}} .
+\]
+By the Leibniz rule $\partial_E^r[(\Pi T_E)^J\Phi_E]$ is a sum of at most $(J+1)^r$ terms of the form
+\[
+(\Pi T)^{j_0}(\Pi\,\partial^{r_1}T)(\Pi T)^{j_1}\cdots(\Pi\,\partial^{r_q}T)(\Pi T)^{j_q}\,\partial^{r_{q+1}}\Phi_E,\qquad r_1+\dots+r_{q+1}=r,\quad j_i\le J .
+\]
+We start with $\partial^{r_{q+1}}\Phi_E$ in $H^{1+r_1+\dots+r_q}$. By Proposition~\ref{prop:uniform} the powers of $\Pi T$ are bounded by $\lambda^{-C}$ on each of the spaces $H^\sigma$, $1\le\sigma\le r+1$, and the factor $\Pi\,\partial^{r_i}T$ costs $r_i$ derivatives. So the $H^1$ norm of each term is at most $\lambda^{-C}$. As $J+1\le3\lambda^{-3}$, the lemma follows.
+\end{proof}
+
+Lemma~\ref{lem:derivatives} and \eqref{eq:eps1} prove the statement on $L$ in Theorem~\ref{thm:dos}.
+
+\subsection{The integrated density of states}
+
+By the Thouless formula \cite[(0.2)]{Bo14}
+\[
+L(E)=\int\log|E-E'|\,d\cN(E')\qquad\text{for almost every }E\in\R .
+\]
+In particular $0\le L(E)\le\log(|E|+3)$ for almost every $E$. For $\eta>0$ let $L(E+i\eta)=\int\log|E+i\eta-E'|\,d\cN(E')$. As $\log|x+i\eta|$ is the Poisson integral of $\log|x|$,
+\[
+L(E+i\eta)=\int P_\eta(t)L(E+t)\,dt,\qquad P_\eta(t)=\frac\eta{\pi(t^2+\eta^2)} .
+\]
+
+\emph{Step 1: a Lipschitz bound at finite scales.} For $0<\eta\le1$ and almost every $E$ with $|E|\le2-2\delta$
+\begin{multline*}
+\tfrac12\log2\cdot\cN([E-\eta,E+\eta])\le\tfrac12\int\log\Bigl(1+\frac{\eta^2}{(E-E')^2}\Bigr)d\cN(E')\\
+=L(E+i\eta)-L(E)=\int P_\eta(t)\bigl(L(E+t)-L(E)\bigr)\,dt .
+\end{multline*}
+Here $\cN([a,b])$ is the mass of $[a,b]$ for the measure $d\cN$. By \eqref{eq:eps1} and Lemma~\ref{lem:derivatives}, $|L(E+t)+L(E-t)-2L(E)|\le\lambda^{-C}t^2+4\eps_1$ for $|t|\le\delta$. So the part $|t|\le\delta$ of the last integral is at most $\lambda^{-C}\eta+4\eps_1$. The part $|t|>\delta$ is at most $C\eta$. Hence
+\begin{equation}\label{eq:lip}
+\cN([E-\eta,E+\eta])\le\lambda^{-C}\eta+C\eps_1\qquad(|E|<2-2\delta,\ 0<\eta\le1),
+\end{equation}
+first for almost every $E$ and then for all $E$.
+
+\emph{Step 2: mollification.} Let $\psi\in C_c^\infty(-1,1)$, $\psi\ge0$, $\int\psi=1$, $h=\eps_1^{1/(k+2)}$, $\psi_h(x)=\frac1h\psi(\frac xh)$ and $\cN^\sharp=\cN*\psi_h$. By \eqref{eq:lip}
+\[
+|\cN-\cN^\sharp|(E)\le\cN([E-h,E+h])\le\lambda^{-C}h+C\eps_1\le\exp(-\lambda^{-1/12})
+\]
+for $|E|\le2-3\delta$ and small $\lambda$, because $\log\frac1h=\frac1{6(k+2)}\lambda^{-1/11}$.
+
+\emph{Step 3: the $C^k$ bound.} Let $\cL=L*\psi_h$. Then $\cL(E)=\int\log|E-E'|\,n_h(E')\,dE'$ with $n_h=(\cN^\sharp)'\in C_c^\infty(\R)$. For $|E|\le2-\frac32\delta$ and $0\le r\le k+1$
+\[
+|\cL^{(r)}|\le|(\partial^rL^\sharp)*\psi_h|+|(L-L^\sharp)*\partial^r\psi_h|\le\lambda^{-C}+C_r\eps_1h^{-r}\le2\lambda^{-C}.
+\]
+Let $\mathcal T f(x)=\frac1\pi\,\mathrm{p.v.}\!\int\frac{f(y)}{x-y}\,dy$ be the Hilbert transform. Then $\cL'=\pi\,\mathcal Tn_h$ and $\mathcal T^2=-1$ on $L^2(\R)$, so $n_h=-\frac1\pi\mathcal T\cL'$. Let $\chi\in C_c^\infty(\R)$ be supported in $|E|<2-\frac32\delta$ with $\chi=1$ for $|E|\le2-2\delta$. The Hilbert transform commutes with derivatives, and $\|\mathcal Tf\|_\infty\le C(\|f\|_\infty+\|f'\|_\infty)$ for $f$ supported in $[-2,2]$. So the $C^{k-1}$ norm of $\mathcal T(\chi\cL')$ is at most $\lambda^{-C}$. For $|E|\le2-3\delta$ and $0\le r\le k-1$ an integration by parts in $E'$ gives
+\[
+\Bigl|\partial_E^r\int\frac{(1-\chi(E'))\cL'(E')}{E-E'}\,dE'\Bigr|\le C\int\frac{|\cL(E')|}{1+E'^2}\,dE'\le C,
+\]
+since $0\le\cL(E')\le\log(|E'|+4)$. So the $C^{k-1}$ norm of $n_h$ on $|E|\le2-3\delta$ is at most $\lambda^{-C}$, and the $C^k$ norm of $\cN^\sharp$ is at most $\lambda^{-C}$ as well. If we do all this with $\delta/3$ in place of $\delta$, we obtain Theorem~\ref{thm:dos}.\qed
+
+\begin{remark}[Exponents, and a second proof of Theorem~\ref{thm:dos}]\label{rem:exponents}
+We did not try to find the best exponents. The number $\frac1{12}$ in Theorems~\ref{thm:furst} and~\ref{thm:dos} comes from the power $5$ of the logarithm in Theorem~\ref{thm:gap}: the gain $\lambda^{2\tau}(\log N)^{-10}$ must be larger than the loss $C\lambda$ from the comparison of $P$ with $Q$. The power of $1/\lambda$ in the $C^k$ norms comes from $N_1^\sigma$ in \eqref{eq:iter} and from the number $J$ of steps.
+
+An independent reconstruction by another AI agent, which saw only the statement of Theorem~\ref{thm:dos} and used Theorem~\ref{thm:gap} as a hypothesis, gives a different proof and a better exponent. We describe it briefly. Let $P^*$ and $Q^*$ be the adjoints of $P$ and $Q$ on $L^2(\Ss)$. A stationary density is a solution of $P^*f=f$. This equation is not iterated but truncated at a frequency $N=\exp(\lambda^{-b})$ and solved, with bounds that are polynomial in $1/\lambda$ in every Sobolev norm, and the solution $f_E$ is smooth in $E$. For $F$ with spectrum in $N_1\le|n|\le N$ the gap is used only once, in the form
+\[
+\operatorname{Re}\langle F-Q^*F,F\rangle=\tfrac14\sum_\pm\|F-\rho_{\tg_\pm}F\|^2\ge c\gamma^2\|F\|^2,\qquad\gamma=\lambda^\tau(\log N)^{-5}.
+\]
+For the lower frequencies one shows that the random walk contracts a norm that is dual to a H\"older norm. This needs a lower bound for the growth of the products $\tg_{\pm}\cdots\tg_\pm$ that is uniform near $E=0$. Finally $\cN$ is computed as a rotation number, and the Hilbert transform is not needed. Since $\|P^*-Q^*\|\le C\lambda$, the condition is $\lambda\ll\gamma^2$. This allows every $b<\frac1{10}$ and gives errors $\exp(-\lambda^{-c})$ in Theorem~\ref{thm:dos} for every $c<\frac1{10}$. The condition can be weakened to $\lambda\ll\gamma$, and so every $c<\frac15$ is possible: up to $O(\lambda^2)\|F\|$ the difference $P^*F-Q^*F$ is the product of $\frac\lambda2(\rho_{\tg_+}F-\rho_{\tg_-}F)$ with a bounded function, and this is small if $F$ is almost invariant. The same proof gives Theorem~\ref{thm:furst}(b) with the same exponents and with the density $f_E$, transported back to the original coordinates, in place of $p$. This density depends smoothly on $E$, but it may be negative somewhere.
+\end{remark}
+
+\section{Lower bounds for the cut-off}\label{sec:lower}
+
+\subsection{A wave packet}\label{subsec:packet}
+We fix a real function $a_0\in C_c^\infty(\R)$, $a_0\ne0$, with support in $|t|<\frac12$. For $N\ge1$ let $\phi=\phi_N$ be the $\pi$-periodic function on $\Ss$ that vanishes for $|\tan\theta|\ge\frac12$ and is given by
+\[
+\phi(\theta)=c\,e^{iN\Phi(\theta)}a_0(\tan\theta),\qquad\Phi(\theta)=e^{\tan\theta},\qquad\text{for }|\tan\theta|<\tfrac12 ,
+\]
+with $c>0$ such that $\|\phi\|=1$. Up to translations by $\pi$ its support is contained in an arc of length less than $\frac\pi2$. Note that $\rho_{-g}f=\rho_gf$ for $\pi$-periodic $f$.
+
+\begin{lemma}\label{lem:packet}
+\textup{(a)} For $g,g'$ in a compact set $\cK\subset\SL_2(\R)$ we have $\|\rho_g\phi_N-\rho_{g'}\phi_N\|\le C_\cK N\|g-g'\|$.
+
+\textup{(b)} For every compact $\cK\subset\SL_2(\R)$ there is $c_\cK>0$ such that for all $g\in\cK$ and $K\ge1$ the part of $\rho_g\phi_N$ with frequencies $|n|\le c_\cK N$ has norm at most $C_{\cK,K}N^{-K}$. If $\cK$ consists of the matrices $\pm g_1R_{j\pi/2}$ with $j\in\Z$ and $\|g_1-1\|\le c$, where $c$ is a small absolute constant, one can take $c_\cK=\frac12$.
+
+\textup{(c)} There are absolute constants $C,c_4>0$ with the following property. If $g=\pm(1+\mu(M+M'))\in\SL_2(\R)$ with $M\in\slt$, $\|M\|=1$, $0<\mu\le c_4$, $\|M'\|\le c_4$ and $N\mu\ge1$, then
+\[
+|\langle\rho_g\phi_N,\phi_N\rangle|\le C(N\mu)^{-1/3} .
+\]
+
+\textup{(d)} If $g_\lambda\to h$ for $\lambda\to0$, where $h\in\SL_2(\R)$, $h\ne\pm1$, and if $N=N(\lambda)\to\infty$, then $\langle\rho_{g_\lambda}\phi_N,\phi_N\rangle\to0$.
+\end{lemma}
+
+\begin{proof}
+(a) The function $\rho_g\phi_N(\theta)=\tau_{g^{-1}}'(\theta)^{1/2}\phi_N(\tau_{g^{-1}}\theta)$ is differentiable in $g$, with derivative $O(N)$.
+
+(b) With $t=\tan\theta$ we have $\Phi'(\theta)=e^t(1+t^2)$, and on the support of $\phi_N$ this is between $e^{-1/2}>0.6$ and a constant. The phase of $\rho_g\phi_N\cdot e_{-n}$ is $N\Phi(\tau_{g^{-1}}\theta)-n\theta$, with derivative $N\Phi'(\tau_{g^{-1}}\theta)\tau_{g^{-1}}'(\theta)-n$. The factor $\tau_{g^{-1}}'$ is bounded below on $\cK$, and it is close to $1$ in the second case. So the derivative of the phase is at least $c'N$ for $|n|\le c_\cK N$, and the claim follows by integration by parts.
+
+(c) For $M=\left(\begin{smallmatrix}p&q\\r&-p\end{smallmatrix}\right)$ and $t=\tan\theta$ we have $\xi_M(\theta)=\cos^2\theta\,(r-2pt-qt^2)$ and $\Phi'(\theta)=e^t/\cos^2\theta$. So
+\[
+y_M(t):=\xi_M\Phi'=(r-2pt-qt^2)\,e^t .
+\]
+Suppose that for $y=\mathsf Pe^t$, where $\mathsf P$ is a polynomial of degree at most $2$, the derivatives $y',y'',y'''$ vanish at one point. Then $\mathsf P+\mathsf P'=0$, $\mathsf P+2\mathsf P'+\mathsf P''=0$ and $\mathsf P+3\mathsf P'+3\mathsf P''=0$ at this point. This implies $\mathsf P=\mathsf P'=\mathsf P''=0$ there, and hence $\mathsf P=0$. By compactness there is $c>0$ such that $\max_{1\le i\le3}|y_M^{(i)}(t)|\ge c$ for $|t|\le\frac12$ and $\|M\|=1$. Now $\langle\rho_g\phi_N,\phi_N\rangle$ is the integral of a smooth amplitude with compact support and bounded derivatives times $e^{iN\Psi}$, where $\Psi=\Phi\circ\tau_{g^{-1}}-\Phi=-\mu(\xi_M\Phi'+O(\|M'\|+\mu))$ with an error in the $C^4$ norm on the support. So in the variable $t$ the function $\mu^{-1}\Psi$ has at every point a derivative of order $1$, $2$ or $3$ of modulus at least $\frac c2$, and its $C^4$ norm is bounded. We divide the interval into a bounded number of intervals on each of which the modulus of one of these derivatives, of a fixed order $i$, is at least $\frac c4$. Van der Corput's lemma (for $i=1$ an integration by parts, as $\Psi''=O(\mu)$) gives the bound $C(N\mu)^{-1/i}$ for the integral over each of them.
+
+(d) Let $\cS=\supp\phi_N\cap\tau_h(\supp\phi_N)$; this set does not depend on $N$. For small $\lambda$ the inner product is $\int b_\lambda e^{iN\Psi_\lambda}\,d\theta$, where $b_\lambda$ is supported in a given neighborhood of $\cS$ (so it is $0$ for small $\lambda$ if $\cS=\emptyset$), and where $\Psi_\lambda=\Phi\circ\tau_{g_\lambda^{-1}}-\Phi$ converges to $\Psi_0=\Phi\circ\tau_{h^{-1}}-\Phi$, and $b_\lambda$ to $b_0$, in $C^\infty$ near $\cS$. The function $\Psi_0$ is real-analytic near $\cS$. It is not constant on any interval. To see this, note that in the variable $t=\tan\theta$ the map $\tau_{h^{-1}}$ is a real M\"obius transformation $\mu_h$. If $e^{\mu_h(t)}-e^t$ is constant on an interval, then $e^{\mu_h(z)}-e^z$ is constant for all $z\in\C$ that are not the pole of $\mu_h$. If $\mu_h$ has a finite pole $t_0$, then $t_0\in\R$, $\mu_h(t)\to+\infty$ if $t$ tends to $t_0$ from one of the two sides, and $e^{\mu_h(t)}-e^t$ is unbounded, a contradiction. If $\mu_h(t)=\alpha t+\beta$, then $\alpha>0$, $t\to-\infty$ shows that the constant is $0$, and so $\alpha=1$, $\beta=0$ and $h=\pm1$, a contradiction. So at every point of $\cS$ some derivative of $\Psi_0$ of order at least $1$ is not zero. By compactness and van der Corput's lemma the integral is $O(N^{-1/i_0})$ for some $i_0$ and all small $\lambda$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:lower}(b)}\label{subsec:lowerb}
+
+\emph{The group.} Let $J_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)=R_{\pi/2}$. At $E=0$ we have $g_\pm=(1\pm\lambda X)J_0$. Since $J_0XJ_0^{-1}=-Y$, $J_0YJ_0^{-1}=-X$ and $J_0^2=-1$, every word $w$ of length at most $L$ in $g_\pm^{\pm1}$ has, up to the sign, the form
+\begin{equation}\label{eq:expansion}
+w=\prod_{i\le L}(1\pm\lambda Z_i)\cdot J_0^\epsilon=\Bigl(1+\sum_{i=1}^L\lambda^iM_i\Bigr)J_0^\epsilon,\qquad Z_i\in\{X,Y\},\quad\epsilon\in\{0,1\},
+\end{equation}
+where $M_i$ is an integer matrix. It is a sum of at most $\binom Li$ products of $i$ factors $\pm X,\pm Y$, so $\|M_i\|\le L^i$, and its entries are at most $L^i$ in modulus. Let $x$ be a variable, and let $\Gamma$ be the group generated by $\hat g_\pm=(1\pm xX)J_0$ in $\SL_2(\Z[x]/(x^k))/\{\pm1\}$. The image of $w$ in $\Gamma$ is determined by $\epsilon$ and $M_1,\dots,M_{k-1}$, and it determines them. Hence for $1\le j\le k-1$ the number of $\gamma\in\Gamma$ that have a word of length at most $L$ with $\epsilon=0$ and $M_1=\dots=M_{j-1}=0$ is at most
+\begin{equation}\label{eq:count}
+\prod_{i=j}^{k-1}(2L^i+1)^4\le(3L)^{4k(k-j)},
+\end{equation}
+and the ball $B_L$ of radius $L$ in $\Gamma$ has at most $2(3L)^{4k^2}$ elements.
+
+\emph{Parameters.} Let $N=\lambda^{-k+1/2}$, $R=\lfloor\frac1{15}\lambda^{-1/(48k)}\rfloor$ and $L=5R$. So $(3L)^{4k}\le\lambda^{-1/12}$ and $L\lambda\le\lambda^{1/2}$. Since the product of the quotients $|B_{r+1}|/|B_r|$, $R\le r<2R$, is at most $|B_{2R}|$, there is $r$ with
+\[
+R\le r<2R,\qquad|B_{r+1}|\le(1+\zeta)|B_r|,\qquad1+\zeta=\bigl(2(6R)^{4k^2}\bigr)^{1/R},
+\]
+and $\zeta\le C_kR^{-1}\log R$ for small $\lambda$.
+
+\emph{Near orthogonality.} Let $A'\subset\Gamma$ be a finite set, and for every $\gamma\in A'$ let $w^{(\gamma)}$ be a word of length at most $L/2$ with image $\gamma$. For $\gamma\ne\gamma'$ we have $\langle\rho_{w^{(\gamma)}}\phi,\rho_{w^{(\gamma')}}\phi\rangle=\langle\rho_W\phi,\phi\rangle$ with $W=(w^{(\gamma')})^{-1}w^{(\gamma)}$, a word of length at most $L$ whose image in $\Gamma$ is not $1$. We write $W$ in the form \eqref{eq:expansion}. If $\epsilon=1$, then $\rho_W\phi$ is supported near the support of $\phi$ shifted by $\frac\pi2$, and the inner product is $0$. If $\epsilon=0$, then $W=\pm(1+\sum_{i\ge j}\lambda^iM_i)$ with $M_j\ne0$ for some $1\le j\le k-1$. As $\det W=1$ holds identically in $\lambda$, we have $\tr M_j=0$. As $M_j$ is an integer matrix, $\|M_j\|\ge1$. Moreover
+\[
+\sum_{i>j}\lambda^i\|M_i\|\le2(L\lambda)^{j+1}\le2L^k\lambda\cdot\lambda^j\le\lambda^{1/2}\lambda^j .
+\]
+So we can use Lemma~\ref{lem:packet}(c) with $\mu=\lambda^j\|M_j\|\le(L\lambda)^j$. It gives
+\[
+|\langle\rho_W\phi,\phi\rangle|\le C(N\lambda^j)^{-1/3}=C\lambda^{(k-j-\frac12)/3}\le C\lambda^{(k-j)/6} .
+\]
+By \eqref{eq:count}, used for the elements $\gamma'^{-1}\gamma$ with fixed $\gamma$, the sum of the moduli of the off-diagonal elements in each row of the Gram matrix of the functions $\rho_{w^{(\gamma)}}\phi$ is at most
+\[
+\cE:=\sum_{j=1}^{k-1}(3L)^{4k(k-j)}\,C\lambda^{(k-j)/6}\le C\sum_{j=1}^{k-1}\lambda^{(k-j)/12}\le C'\lambda^{1/12} .
+\]
+Consequently
+\begin{equation}\label{eq:gram}
+(1-\cE)|A'|\le\Bigl\|\sum_{\gamma\in A'}\rho_{w^{(\gamma)}}\phi\Bigr\|^2\le(1+\cE)|A'| .
+\end{equation}
+
+\emph{The function.} For $\gamma\in B_r$ let $w_\gamma$ be a word of length at most $r$ with image $\gamma$, and let $f=\sum_{\gamma\in B_r}\rho_{w_\gamma}\phi$. By \eqref{eq:gram}, $\|f\|^2\ge\frac12|B_r|$. Let $g$ be $g_+$ or $g_-$, and let $\hat g$ be its image. Then
+\[
+\rho_gf-f=\sum_{\substack{\gamma\in B_r\\\hat g\gamma\in B_r}}\psi_\gamma+\sum_{\substack{\gamma\in B_r\\\hat g\gamma\notin B_r}}\rho_{gw_\gamma}\phi-\sum_{\gamma\in B_r\setminus\hat gB_r}\rho_{w_\gamma}\phi,\qquad\psi_\gamma=\rho_{gw_\gamma}\phi-\rho_{w_{\hat g\gamma}}\phi .
+\]
+The second and the third sum have at most $|B_{r+1}\setminus B_r|\le\zeta|B_r|$ terms each. By \eqref{eq:gram} their norms are at most $(2\zeta|B_r|)^{1/2}$. In the first sum $gw_\gamma$ and $w_{\hat g\gamma}$ are words of length at most $L/2$ with the same $\epsilon$ and the same $M_1,\dots,M_{k-1}$. So up to the sign they differ by at most $2\sum_{i\ge k}(L\lambda)^i\le4(L\lambda)^k$, and Lemma~\ref{lem:packet}(a) gives $\|\psi_\gamma\|\le CN(L\lambda)^k=CL^k\lambda^{1/2}\le\lambda^{1/4}$. For $\gamma\ne\gamma'$ the inner product $\langle\psi_\gamma,\psi_{\gamma'}\rangle$ is a sum of four inner products as above, so the sum over $\gamma'\ne\gamma$ of their moduli is at most $4\cE$. Hence the square of the norm of the first sum is at most $(\lambda^{1/2}+4\cE)|B_r|$. Altogether
+\[
+\|\rho_gf-f\|^2\le C(\zeta+\lambda^{1/12})\|f\|^2\le C_k\lambda^{1/(48k)}\log\tfrac1\lambda\,\|f\|^2 .
+\]
+
+\emph{Frequencies.} By Lemma~\ref{lem:packet}(b) the part $f_0$ of $f$ with frequencies $|n|\le\frac N2$ has norm at most $|B_r|\,C_KN^{-K}$ for every $K$. As $|B_r|\le\lambda^{-k}$ for small $\lambda$, we get $\|f_0\|\le\lambda\|f\|$. Since $\frac N2>\lambda^{-k+1}$, the function $f-f_0$ has the required spectrum, and
+\[
+\sum_\pm\|\rho_{g_\pm}(f-f_0)-(f-f_0)\|\le\bigl(C_k\lambda^{1/(96k)}(\log\tfrac1\lambda)^{1/2}+4\lambda\bigr)\|f\|\le\lambda^{1/(100k)}\|f-f_0\|
+\]
+for small $\lambda$. This proves Theorem~\ref{thm:lower}(b).\qed
+
+\begin{remark}\label{rem:uv}
+The same proof, without $J_0$, shows the following. For $k\ge2$ and small $s$ there is a $\pi$-periodic $f\ne0$ with $\hat f(n)=0$ for $|n|\le s^{-k+1}$ and $\|f-\rho_uf\|+\|f-\rho_vf\|\le s^{1/(100k)}\|f\|$, where $u=1+sX$ and $v=1+sY$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:lower}(a)}\label{subsec:lowera}
+Let $k'=k+1$ and $N=\lambda^{-k'+1/2}$, and let $\Gamma$ be the group generated by
+\[
+\hat g_\pm=\begin{pmatrix}E\pm x&-1\\1&0\end{pmatrix}\quad\text{in}\quad\SL_2(\R[x]/(x^{k'}))/\{\pm1\} .
+\]
+The kernel of the reduction modulo $x$ is nilpotent, because the commutator of two elements that are $1$ modulo $x^i$ and modulo $x^j$ is $1$ modulo $x^{i+j}$. The image of $\Gamma$ under this reduction is cyclic, generated by the image of $g_0=\left(\begin{smallmatrix}E&-1\\1&0\end{smallmatrix}\right)$. So $\Gamma$ is solvable, hence amenable. For given $\eps>0$ there is a finite non-empty set $A\subset\Gamma$ with $|\hat g_\pm A\setminus A|\le\eps|A|$ for both signs. For every $\gamma\in A$ we fix a word $w_\gamma$ in $\hat g_\pm^{\pm1}$, and we write $w_\gamma(\lambda)$ for the matrix that we get from this word with $g_\pm$ in place of $\hat g_\pm$. In the following $\lambda\to0$, while $\eps$, $A$ and the words are fixed. Let $f=\sum_{\gamma\in A}\rho_{w_\gamma(\lambda)}\phi_N$.
+
+For $\gamma\ne\gamma'$ the matrix $W(\lambda)=w_{\gamma'}(\lambda)^{-1}w_\gamma(\lambda)$ is a polynomial in $\lambda$, $W(0)$ is a power of $g_0$, and the image of $W$ in $\Gamma$ is not $1$. If $W(0)\ne\pm1$, then $\langle\rho_{W(\lambda)}\phi_N,\phi_N\rangle\to0$ by Lemma~\ref{lem:packet}(d). If $W(0)=\pm1$, then $\pm W(\lambda)=1+\lambda^j(M_j+O(\lambda))$ with $M_j\ne0$, $\tr M_j=0$ and $1\le j\le k'-1$, and the inner product is $O((N\lambda^j)^{-1/3})\to0$ by Lemma~\ref{lem:packet}(c). It follows that $\|\sum_{\gamma\in A'}\rho_{w_\gamma(\lambda)}\phi_N\|^2=|A'|+o(1)$ for all $A'\subset A$, and the same holds for the words $\hat g_\pm w_\gamma$ in place of $w_\gamma$. If $\gamma$ and $\hat g_\pm\gamma$ are in $A$, then $g_\pm w_\gamma(\lambda)$ and $w_{\hat g_\pm\gamma}(\lambda)$ agree up to the sign and an error $O(\lambda^{k'})$, and by Lemma~\ref{lem:packet}(a) the functions $\rho_{g_\pm w_\gamma(\lambda)}\phi_N$ and $\rho_{w_{\hat g_\pm\gamma}(\lambda)}\phi_N$ differ by $O(N\lambda^{k'})=o(1)$. As in Section~\ref{subsec:lowerb} we obtain
+\[
+\|\rho_{g_\pm}f-f\|\le(2\eps^{1/2}+o(1))\|f\| .
+\]
+
+Now we use the notation of Section~\ref{subsec:coord} with some $\delta\in(0,1)$ such that $|E|\le2-\delta$. The function $F=\rho_{S_E}f$ satisfies $\|\rho_{\tg_\pm}^{-1}F-F\|=\|\rho_{g_\pm}f-f\|$. By \eqref{eq:PQ}, and because $\ell$ is fixed,
+\[
+\|P^\ell F-F\|\le\|Q^\ell F-F\|+C_\ell\lambda\|F\|\le\ell\max_\pm\|\rho_{\tg_\pm}^{-1}F-F\|+C_\ell\lambda\|F\|\le(2\ell\eps^{1/2}+o(1))\|F\| .
+\]
+Let $f_1=F\circ\tau_{S_E}=(\tau_{S_E}')^{-1/2}f$. By \eqref{eq:conj}, $\cP^\ell f_1-f_1=(P^\ell F-F)\circ\tau_{S_E}$. Hence $\|\cP^\ell f_1-f_1\|\le C(2\ell\eps^{1/2}+o(1))\|f_1\|$ with $C=C(E)$. We choose $\eps$ at the beginning such that this is at most $\frac\eta2\|f_1\|$ for small $\lambda$. Finally, $f_1$ is $\pi$-periodic, and by the argument for Lemma~\ref{lem:packet}(b), in which the smooth factor $(\tau_{S_E}')^{-1/2}$ changes nothing, the part of $f_1$ with frequencies $|n|\le cN$ has norm $O(N^{-1})$ for some $c>0$ that does not depend on $\lambda$. Since $cN>\lambda^{-k}$ for small $\lambda$, we may remove this part of $f_1$. This proves Theorem~\ref{thm:lower}(a).\qed
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. Another AI agent checked all proofs of this paper line by line in a hostile audit (22 December 2026) and found no error in them. Theorem~\ref{thm:dos} was also proved independently by a third AI agent, which saw only its statement and, as a hypothesis, the statement of Theorem~\ref{thm:gap}; see Remark~\ref{rem:exponents}. Theorems~\ref{thm:gap}, \ref{thm:contr}, \ref{thm:furst} and~\ref{thm:lower} were not reconstructed independently: for them the audit is the only check. The paper is unrefereed, and no human has checked the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bo12]{Bo12} J.~Bourgain, \emph{On the Furstenberg measure and density of states for the Anderson--Bernoulli model at small disorder}, J. Anal. Math. \textbf{117} (2012), 273--295; arXiv:1101.2148. We use the numbering of the arXiv version.
+
+\bibitem[Bo14]{Bo14} J.~Bourgain, \emph{An application of group expansion to the Anderson--Bernoulli model}, Geom. Funct. Anal. \textbf{24} (2014), no.~1, 49--62; arXiv:1307.6867. We use the numbering of the arXiv version.
+
+\bibitem[DN06]{DN06} C.~M.~Dawson and M.~A.~Nielsen, \emph{The Solovay--Kitaev algorithm}, Quantum Inf. Comput. \textbf{6} (2006), no.~1, 81--95. Quoted through \cite{Va13}.
+
+\bibitem[Do02]{Do02} D.~Dolgopyat, \emph{On mixing properties of compact group extensions of hyperbolic systems}, Israel J. Math. \textbf{130} (2002), 157--205.
+
+\bibitem[HV17]{HV17} E.~Hart and B.~Vir\'ag, \emph{H\"older continuity of the integrated density of states in the one-dimensional Anderson model}, Comm. Math. Phys. \textbf{355} (2017), 839--863; arXiv:1506.06385. We use the numbering of the arXiv version.
+
+\bibitem[Ki25]{Ki25} S.~Kittle, \emph{Absolutely continuous Furstenberg measures}, Proc. Lond. Math. Soc. \textbf{131} (2025), no.~1, Paper No. e70072; arXiv:2305.05757. We use the numbering of the arXiv version.
+
+\bibitem[Li22]{Li22} J.~Li, \emph{Fourier decay, renewal theorem and spectral gaps for random walks on split semisimple Lie groups}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{55} (2022), no.~6, 1613--1686; arXiv:1811.06484.
+
+\bibitem[SS10]{SS10} C.~Sadel and H.~Schulz-Baldes, \emph{Random Lie group actions on compact manifolds: a perturbative analysis}, Ann. Probab. \textbf{38} (2010), no.~6, 2224--2257; arXiv:0802.2909.
+
+\bibitem[SVW98]{SVW98} C.~Shubin, R.~Vakilian and T.~Wolff, \emph{Some harmonic analysis questions suggested by Anderson--Bernoulli models}, Geom. Funct. Anal. \textbf{8} (1998), 932--964. Quoted through \cite{Bo14}.
+
+\bibitem[Va13]{Va13} P.~P.~Varj\'u, \emph{Random walks in compact groups}, Doc. Math. \textbf{18} (2013), 1137--1175; arXiv:1209.1745.
+
+\end{thebibliography}
+
+\end{document}

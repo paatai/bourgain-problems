@@ -25,7 +25,7 @@ Counts: SOLVED 33, PARTIALLY SOLVED 14, STILL OPEN 16, UNCLEAR 2, EXCLUDED-OWNER
 | P067 | Milman's averaged norm: Euclidean up to log n? | PARTIALLY SOLVED | Gluskin-Milman, LNM 1850 (2004) (lower bound); Skarmogiannis arXiv:2208.06365 with 2025-26 isotropic M-bounds (upper bound, worker's combination) | 3 |
 | P086 | long APs in A+A': the exponent | PARTIALLY SOLVED | Green, GAFA 12 (2002) (exponent 1/2); Ruzsa, Acta Arith. 60 (1991) (at most 2/3) | 1 |
 | P112 | uniform L^p bounds for toral eigenfunctions | PARTIALLY SOLVED | Xie-Zhang arXiv:2610.37423 (T^2, p < 6; unrefereed) | 2 |
-| P113 | Bourgain's discrete restriction conjecture on T^n, n >= 3 | PARTIALLY SOLVED | Bourgain-Demeter 2013/2015; Pezzi arXiv:2603.10927 | 1 |
+| P113 | Bourgain's discrete restriction conjecture on T^n, n >= 3 | PARTIALLY SOLVED | Bourgain-Demeter 2013/2015; Cook-Hughes-Palsson 2023; Pezzi arXiv:2603.10927 | 1 |
 | P133 | mass quantization for L^2-critical NLS; stability of Bourgain-Wang solutions | PARTIALLY SOLVED | Krieger-Schlag, JEMS 11 (2009); Merle-Raphael-Szeftel, Amer. J. Math. 135 (2013) | 1 |
 | P134 | sum-free subsets beyond abs(B)/3 | SOLVED | Bedert arXiv:2502.08624 (2025 preprint) | n/a |
 | P140 | Wick ordering substitute for abs(phi)^p, p not even | UNCLEAR | imprecise; Gubinelli-Koch-Oh arXiv:1703.05461, Oh-Okamoto-Robert arXiv:1905.06278 | 2 |
@@ -142,6 +142,13 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
   Dvoretzky"; zbMATH API query au:Schmuckenschlaeger ti:dependence (review read).
 
 ### P067 Milman's question: is |||t|||_K = avg over x_i in K of ||sum t_i x_i||_K Euclidean up to log n? (ZB-069) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: now listed as SOLVED (part claimed) (see the Solution column of README.md). positive
+  answer: for every symmetric convex body K in R^n, every number of vectors and every t, Milman's averaged norm of t
+  lies between c and C(log n)² times the Euclidean norm of t, by A. Giannopoulos, M. Pafis and N. Tziotziou, Bull.
+  Hellenic Math. Soc. 69 (2025), 89–188, Theorem 10.15. Its bound for M(K) is from the unrefereed preprint P. Bizeul,
+  B. Klartag, arXiv:2510.20511; the lower bound is due to E. Gluskin and V. Milman (2004). The single factor log n of
+  Milman's wording follows by applying Theorem 1.2 of P. Bizeul, Adv. Math. 507 (2026), 111388, twice (short deduction
+  of ours, see our check).
 - Statement (zbMATH review 0653.46015, H. Koenig): |||t|||_K = int_K...int_K ||sum_{i<=m} t_i x_i|| dx_1..dx_m/|K|^m on
   R^m; "general question by V. Milman whether the norm |||.|||_K is, up to (log n)-factors, close to the standard
   Euclidean norm on R^m." BMMP prove |||(1,..,1)||| >= c sqrt(m) (m >= n) via Steiner symmetrization.
@@ -203,8 +210,11 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
 
 ### P113 Bourgain's discrete restriction conjecture on T^n, n >= 3 (ZB-048, LD-005, PL-038, AX1-075, AX2-028) -- STATUS: PARTIALLY SOLVED
 - Evidence: Proved with N^eps loss for p >= 2(n-1)/(n-3), n >= 4 (Bourgain-Demeter decoupling 2015 combined with
-  Bourgain-Demeter, Illinois J. Math. 57 (2013), arXiv:1205.2414, p >= 2n/(n-3)); loss removed for p > 2d/(d-4),
-  d >= 5 (D. Pezzi, arXiv:2603.10927, 2026; logarithmic loss in a larger range). Pezzi (2026): "Combining the results
+  Bourgain-Demeter, Illinois J. Math. 57 (2013), arXiv:1205.2414, p >= 2n/(n-3)). Without loss, for large p and n >= 5:
+  first Cook-Hughes-Palsson, Proc. Edinburgh Math. Soc. 66 (2023) 923-939 (arXiv:2004.02301; numbers of the journal), Theorem 1, for the sphere
+  p > 2 + 192/(n-4); with the better error bound of their Section 1.1 their proof gives p > 2n/(n-4) (our reading). This
+  range is also the theorem of D. Pezzi, arXiv:2603.10927v2 (2026), Theorem 1.2, unrefereed (logarithmic loss in a larger
+  range; the preprint does not cite the earlier result). Pezzi (2026): "Combining the results
   of these two papers yields the conjecture with loss when p >= 2(d-1)/(d-3)." T^3: only interpolation-type
   improvements (Mudgal) beyond the trivial p = 4 / p = infinity bounds.
 - What remains: the critical bound M_{p_c} << N^eps, p_c = 2n/(n-2), for every n >= 3; the range
@@ -342,10 +352,15 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
 - Searches done: arXiv au:Mudgal (2303.15910, 2308.04191); au:Gowers AND au:Green AND au:Manners AND au:Tao; BSSZ TeX.
 
 ### P181 H^1 bound on |u_eps| for GL minimizers with H^{1/2} data (IHES OP 4) (ZC-011) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: Open Problem 4 of Bourgain, Brezis and Mironescu (2004) has a positive answer for all g
+  in H^(1/2)(dG;S^1) and all minimizers: int |grad|u_eps||^2 + int V_eps(u_eps) <= C_G (1+||g||^2). Paper:
+  papers/p181-ginzburg-landau-minimizers-modulus-jacobian.pdf (AI-generated; two hostile audits and two blind
+  reconstructions of each of the two main theorems; not checked by a human). Known before: the interior case (Bethuel,
+  Orlandi and Smets, 2005) and dimension two (Monteil, Rodiac and Van Schaftingen, ARMA 242 (2021), Theorem 7.3).
 - Evidence: interior bound: Bethuel-Orlandi-Smets, "Improved estimates for the Ginzburg-Landau equation: the elliptic
   case", Ann. SNS Pisa (5) 4 (2005) 319-355, Prop. 1.3 with Thm 1.1 (bound on int_{B_{1/2}} |grad|u_eps||^2 when
   E_eps <= M_0|log eps|, which holds for minimizers with H^{1/2} data). Their global Corollary 1.4 only controls
-  int (|grad|u_eps||^2 + V_eps) |1 + log dist(x, boundary)|^{-1} <= C Phi(E_eps/|log eps|).
+  int (|grad|u_eps||^2 + V_eps) (1 + |log dist(x, boundary)|)^{-1} <= C Phi(E_eps/|log eps|).
 - What remains: the bound up to the boundary, int_G |grad|u_eps||^2 <= C, for general g in H^{1/2}(boundary; S^1).
 - Searches done: arXiv ti:"Improved estimates for the Ginzburg-Landau equation" (none); arXiv abs:Ginzburg-Landau AND
   H^{1/2} AND (modulus OR Mironescu); Semantic Scholar citations of doi:10.1007/s10240-004-0019-5 (127, filtered;
@@ -625,6 +640,13 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
   natural random models fail).
 
 ### P291 Dos Santos Ferreira-Kenig-Salo question: uniform L^{2n/(n+2)} -> L^{2n/(n-2)} resolvent bounds on |Im zeta| >= delta (AX1-073) -- STATUS: PARTIALLY SOLVED
+- Update of 22 December 2026: partial progress of this project (hostile audit passed, no blind reconstruction, not
+  checked by a human): a negative answer on the flat torus T^n and on all rational tori for n = 3 and every even n >=
+  4. For n = 3, 4 this follows from published results. Odd n >= 5 and almost every irrational torus stay open. See the
+  problem sheet.
+- Update of 22 December 2026: the best known region for flat tori is now the one on the sheet of P292: abs(mu) >=
+  lambda^{-1/2+kappa} for n = 3 (arXiv:2508.05573) and abs(mu) >= lambda^{-(3n-4)/(5n-4)+kappa} for n >= 4
+  (arXiv:2104.13274).
 - Evidence: negative for the round sphere and Zoll manifolds: Bourgain-Shao-Sogge-Yao, Comm. Math. Phys. 333
   (2015) 1483-1527, arXiv:1204.3927, Thm 1.1; a positive answer for any (M,g) would need N(lambda + 1/lambda) -
   N(lambda - 1/lambda) = O(lambda^{n-2}), "an almost impossibly strong condition". Flat tori, best known: J. Hickman,
@@ -808,6 +830,10 @@ check); P067 (polylog upper bound from combining 2022-2026 results); P397 (duali
 - Attackability: 3 (an audit of the Xie-Zhang preprint is worthwhile; the k = 4 bound is a natural next target).
 
 ### P372 Rademacher-Sidon implies 2- or 3-fold tensor Sidon? (E2-NoteRS, AX3-006 part) -- STATUS: STILL OPEN
+- Update of 22 December 2026: now listed as SOLVED (claimed) (see the Solution column of README.md). Solved (claimed):
+  the three-fold tensor of a Rademacher–Sidon system is Sidon, the two-fold tensor need not be. L. Eriksson, AIRR
+  working paper ARR-2026-7PS6KN0T34826TC6, version 1, 15 December 2026 (unrefereed). This project found a second proof
+  independently on 21 December 2026, with weaker constants; it passed our audit and blind reconstruction (paper).
 - Deep-status pointers: targets/sidon-union/STATUS.md and catalog/status_early.md, entry E2-NoteRS (verdict
   copied). Pisier, Math. Res. Lett. 24 (2017), Thm 2.7: randomly Sidon iff 4-fold tensor Sidon iff k-fold for every
   k >= 4; the 1-fold case is false (BL's example); k = 2, 3 unresolved. No later progress found.

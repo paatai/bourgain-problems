@@ -1,0 +1,226 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Sets with small approximate spectral norm in locally compact abelian groups},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\numberwithin{equation}{section}
+\raggedbottom
+\makeatletter
+\@secpenalty=0 \@beginparpenalty=0 \@endparpenalty=0 \@itempenalty=0
+\makeatother
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sd}{\mathbin{\triangle}}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\ulim}{\lim\nolimits_{\cU}}
+
+\begin{document}
+
+\title[Small approximate spectral norm in abelian groups]{Sets with small approximate spectral norm\\ in locally compact abelian groups}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 43A25; Secondary 11B30, 43A10, 43A46}
+\keywords{Fourier--Stieltjes algebra, approximate spectral norm, idempotent measure, coset ring, Riesz products, ultrafilter}
+
+\begin{abstract}
+Let $H$ be a locally compact abelian group, and let $A\subset H$ be a set whose indicator function has uniform distance at most $\eps<\frac12$ from a function of norm at most $M$ in the Fourier--Stieltjes algebra $B(H)$. We call a set $k$-connected if any $k$ of its elements have a combination with coefficients $-1,0,1$, with coefficient sum $1$ and with at least three nonzero coefficients, that is again in the set. We prove that if $A$ and $H\setminus A$ are $k$-connected, then $A$ is a Boolean combination of at most $\ell(k,M,\eps)$ cosets of open subgroups, where $\ell(k,M,\eps)$ does not depend on $H$. If one of the two sets is not $k$-connected, then the norm of $1_A$ in $B(H)$ is at least $\sqrt{k/48}$. For $H=\F_2^n$ this is a theorem of Cheung, Hatami, Zhao and Zilberstein (Discrete Anal.\ 2024:6), who asked whether it extends to all locally compact abelian groups, or to all locally compact groups. So the answer is yes for abelian groups. The main step is a criterion for a single group, which is due to B.~Host and F.~Parreau (1978, 1986); we give a self-contained proof of the form that we need. The uniformity in $H$ then follows from a standard compactness argument. The proof gives no explicit bound for $\ell(k,M,\eps)$, and the question for nonabelian groups remains open. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $H$ be a locally compact abelian group, written additively, with dual group $\widehat H$. The Fourier--Stieltjes algebra $B(H)$ consists of the functions $\hat\mu(x)=\int\overline{\langle x,t\rangle}\,d\mu(t)$, $x\in H$, where $\mu$ is a complex measure on $\widehat H$, with the norm $\norm{\hat\mu}_{B(H)}=\norm\mu$. For finite $H$ this is the sum of the absolute values of the Fourier coefficients, the \emph{spectral norm}. In this note a \emph{coset} is a coset of a subgroup. By Cohen's idempotent theorem \cite{Co60} the indicator function $1_A$ of a set $A\subset H$ belongs to $B(H)$ if and only if $A$ is a Boolean combination of finitely many open cosets. Green and Sanders \cite[Theorem~1.2]{GS08} bounded the number of cosets by a function of $\norm{1_A}_{B(H)}$ that does not depend on $H$.
+
+Here we only assume that $1_A$ is close to a function in $B(H)$. Let $M\ge1$ and $0\le\eps<\frac12$, and let $A\subset H$ and $g\in B(H)$ be such that
+\begin{equation}\label{eq:approx}
+\norm g_{B(H)}\le M\qquad\text{and}\qquad\abs{1_A(x)-g(x)}\le\eps\quad\text{for all }x\in H .
+\end{equation}
+For finite $H$ this says that the \emph{$\eps$-approximate spectral norm} of $1_A$ is at most $M$. In general, \eqref{eq:approx} gives no bound for the number of cosets. For example, the set $\{\pm3^j:j\ge1\}\subset\Z$ satisfies \eqref{eq:approx} for every $\eps\in(0,\frac12)$ with $M=\frac2\eps$, and it is not a Boolean combination of finitely many cosets \cite[1.7]{Me82}. For $H=\F_2^n$ Cheung, Hatami, Zhao and Zilberstein \cite{CHZZ24} found a condition that excludes such sets, the \emph{$k$-affine connectivity}. By \cite[Theorem~2]{CHZZ24}, if \eqref{eq:approx} holds and if $A$ and its complement are $k$-affine connected, then $A$ is a Boolean combination of at most $\ell(k,M,\eps)$ cosets, where $\ell(k,M,\eps)$ does not depend on $n$; if one of the two sets is not $k$-affine connected, then $\norm{1_A}_{B(H)}\ge\frac12\sqrt k$. The first question in the last section of \cite{CHZZ24} is: ``Can Theorem~2 be extended to all locally compact Abelian groups, or more generally to all locally compact groups?'' The authors believe that this is possible, with ``a proper generalization of the notion of affine connectivity'' \cite[pp.~4 and~19]{CHZZ24}. We show that the answer is yes for abelian groups.
+
+For elements $x_1,\dots,x_k$ of an abelian group and $\eta\in\{-1,0,1\}^k$ we put
+\[
+x_\eta=\eta_1x_1+\dots+\eta_kx_k,\qquad\sigma(\eta)=\eta_1+\dots+\eta_k,\qquad\abs\eta=\abs{\eta_1}+\dots+\abs{\eta_k}.
+\]
+
+\begin{definition}
+Let $k\ge3$. A subset $D$ of an abelian group is \emph{$k$-connected} if for all $x_1,\dots,x_k\in D$ there is $\eta\in\{-1,0,1\}^k$ with $\sigma(\eta)=1$, $\abs\eta\ge3$ and $x_\eta\in D$.
+\end{definition}
+
+This property is invariant under translations, because $\sigma(\eta)=1$. Every coset is $k$-connected, because it contains $x_1-x_2+x_3$ together with $x_1$, $x_2$ and $x_3$. For subsets of $\F_2^n$ the property is the same as ``$(k-1)$-affine connected'' in \cite[Definition~1]{CHZZ24}; see the beginning of Section~\ref{sec:lower}. A related notion for all abelian groups is the arithmetic connectedness in \cite[Definition~6.4]{GS08} and \cite[Section~9]{Sa20}. There $\sigma(\eta)$ is arbitrary, and in \cite{GS08} only dissociated elements $x_1,\dots,x_k$ are considered. A condition of this kind on $x_1,\dots,x_k$ is not necessary here; see \eqref{eq:indep}.
+
+\begin{theorem}\label{thm:main}
+\textup{(i)} For all $k\ge3$, $M\ge1$ and $0\le\eps<\frac12$ there is a number $\ell=\ell(k,M,\eps)$ with the following property. Let $H$ be a locally compact abelian group, and let $A\subset H$ and $g\in B(H)$ satisfy \eqref{eq:approx}. If $A$ and $H\setminus A$ are $k$-connected, then $A$ is a Boolean combination of at most $\ell$ open cosets.
+
+\textup{(ii)} Let $H$ be a locally compact abelian group, $A\subset H$ and $k\ge3$. If $A$ or $H\setminus A$ is not $k$-connected, then $\norm{1_A}_{B(H)}\ge\sqrt{k/48}$, where $\norm{1_A}_{B(H)}=\infty$ if $1_A\notin B(H)$.
+\end{theorem}
+
+The number $\ell(k,M,\eps)$ does not depend on $H$ and $A$, but our proof gives no explicit bound for it. For $H=\F_2^n$ Theorem~\ref{thm:main} is \cite[Theorem~2]{CHZZ24}, up to a change of $k$ by $1$ and the constant in~(ii). The proof in \cite{CHZZ24} is different, and it gives in addition a tower bound for $\ell$ \cite[Remark~2]{CHZZ24}. For nonabelian groups the question remains open.
+
+In (i) we have $\norm{1_A}_{B(H)}\le3^\ell$, by the proof of \cite[Lemma~1]{CHZZ24}. By (ii), $A$ and $H\setminus A$ are $k$-connected if $k\ge3$ and $k>48\,\norm{1_A}_{B(H)}^2$. So for $\eps=0$ and $g=1_A$ the theorem contains the result of Green and Sanders quoted above, but without their explicit bound.
+
+\medskip
+\noindent\emph{What was known.} The main step of the proof concerns a single group. Host and Parreau characterized, for one group and one function $g$ with \eqref{eq:approx}, the sets $A$ that are Boolean combinations of finitely many open cosets, by a condition on limits of characters. Their criterion is \cite[Proposition~5]{HP78a} for functions $g$ that vanish outside $A$. For functions with a gap between the values on $A$ and outside $A$ it is \cite[Th\'eor\`eme~4]{Me80} and \cite[Chapitre~IV, Lemme~10 and (7.2.16), pp.~158--161]{HMP86}, and our form is close to the last one. The proof in \cite{HMP86} follows the paper \cite{HP78b}, in which Host and Parreau solved a problem of Glicksberg. For (i) we also need that the cosets can be obtained from $A$ by translations, reflections and Boolean operations. Therefore we give a complete proof, in Section~\ref{sec:one}. The passage to all groups in Section~\ref{sec:all} is a standard compactness argument with an ultrafilter. Part (ii) is close to known results. Green and Sanders proved, also with a Riesz product and the fourth moment, that a set $D\not\ni0$ in a finite abelian group is arithmetically connected, with a parameter that depends only on the norm of $1_D$ \cite[proof of Proposition~7.1]{GS08}; see also \cite[Proposition~9.2]{Sa20}. If $D\subset H$ is not $k$-connected and $N\ge k+2$, then $D\times\{1\}\subset H\times(\Z/N\Z)$ is not $k$-arithmetically connected in the sense of \cite[Definition~6.4]{GS08}. So for finite $H$ their argument, applied to the indicator function of $D\times\{1\}$, gives (ii). The average of Riesz products in our proof is as in \cite[Section~7.1]{Me82}; for $\F_2^n$ see \cite[Lemma~3]{CHZZ24}. Except for $\F_2^n$, we did not find (i) in the literature, that is, a bound that does not depend on the group, for every $\eps<\frac12$ and under a condition on finitely many elements $x_1,\dots,x_k$. As far as we know, this is new.
+
+Without a condition on $A$, structure theorems for sets with \eqref{eq:approx} need that $\eps$ is exponentially small in $M$. M\'ela \cite[Th\'eor\`eme~1]{Me82} proved for all locally compact abelian groups that $A$ is a Boolean combination of finitely many open cosets if $0<\eps<\frac12$ and $M\le\abs{\log\eps}/\log(1+\sqrt2)-2$, and that for infinite discrete $H$ this is false if $M\ge2\abs{\log\eps}+6$. For finite abelian groups and $\eps\le e^{-CM}$ the number of cosets is bounded in terms of $M$ \cite[Theorem~10.1]{Sa20}; see also \cite[Section~9]{GS08}.
+
+We searched arXiv and the papers that Semantic Scholar and OpenAlex list as citing \cite{CHZZ24}, and we found no extension of \cite[Theorem~2]{CHZZ24} to other groups. We had no access to MathSciNet. This note does not answer a question of Bourgain. It is a by-product of the paper \cite{TI} on translation invariant subspaces of $L^1$, where the same criterion is used in a different way.
+
+\section{One group}\label{sec:one}
+
+In this section $\Gamma$ is an abelian group with the discrete topology, $G$ is its compact dual group, and $e_x\colon G\to\C$ is the character that belongs to $x\in\Gamma$. So $e_{x+y}=e_xe_y$ and $e_{-x}=\overline{e_x}$. Let $\mu$ be a complex measure on $G$ and let $A\subset\Gamma$ be such that $\abs{\hat\mu(x)-1_A(x)}\le\eps$ for all $x\in\Gamma$, where $0\le\eps<\frac12$. Let $\cA$ be the Boolean algebra of subsets of $\Gamma$ that is generated by the sets $x+A$ and $x-A$, $x\in\Gamma$. Let $\cC\subset\cA$ be the Boolean algebra that is generated by all cosets that belong to $\cA$.
+
+\begin{proposition}\label{prop:one}
+If $A$ and $\Gamma\setminus A$ are $k$-connected for some $k\ge3$, then $A\in\cC$.
+\end{proposition}
+
+\subsection*{A compact semigroup}
+We consider $L^\infty(\abs\mu)$ as the dual space of $L^1(\abs\mu)$ and use the weak$^*$ topology on it. Let $T$ be the closure of $\{e_x:x\in\Gamma\}$ in $L^\infty(\abs\mu)$. It is contained in the unit ball, so it is compact. For fixed $g\in L^\infty(\abs\mu)$ the maps $h\mapsto gh$ and $h\mapsto\bar h$ are continuous. Hence $e_xT\subset T$ for $x\in\Gamma$, and then $hT\subset T$ for $h\in T$. So $T$ is closed under multiplication and complex conjugation, and the multiplication by a fixed element is continuous. This semigroup is a main tool in \cite{HMP86}. The function $\phi(h)=\int\bar h\,d\mu$ is continuous on $T$, and $\phi(e_x)=\hat\mu(x)$. The two closed discs with radius $\eps$ and centers $0$ and $1$ have distance $1-2\eps>0$. By continuity $\phi(h)$ is in one of them for every $h\in T$. We put $v(h)=1$ if it is in the disc with center $1$, and $v(h)=0$ otherwise. So $v$ is continuous, and $v(e_x)=1_A(x)$.
+
+For $h\in T$ let $\pi(h)$ be the pair of the functions $x\mapsto v(e_xh)$ and $x\mapsto v(e_x\bar h)$ on $\Gamma$. This defines a continuous map $\pi$ from $T$ to the compact space $\{0,1\}^\Gamma\times\{0,1\}^\Gamma$. Let $S=\pi(T)$. If $\pi(h)=\pi(g)$, then clearly $\pi(\bar h)=\pi(\bar g)$, and also $\pi(hf)=\pi(gf)$ for every $f\in T$. Indeed, let $(y_i)$ be a net in $\Gamma$ with $e_{y_i}\to f$. Then $v(e_xhf)=\lim_iv(e_{x+y_i}h)=\lim_iv(e_{x+y_i}g)=v(e_xgf)$, and in the same way $v(e_x\bar h\bar f)=\lim_iv(e_{x-y_i}\bar h)=\lim_iv(e_{x-y_i}\bar g)=v(e_x\bar g\bar f)$. So we can define an addition on $S$ by $\pi(h)+\pi(g)=\pi(hg)$, and we put $-\pi(h)=\pi(\bar h)$. The addition is commutative and associative, and $-(p+q)=(-p)+(-q)$. Since $\pi$ is a continuous map from a compact space onto a Hausdorff space, the maps $p\mapsto-p$ and $p\mapsto p+q$ (with fixed $q$) are continuous on $S$. We write $p-q=p+(-q)$.
+
+For $x\in\Gamma$ let $\dot x=\pi(e_x)$. The points $\dot x$ are dense in $S$. We write $x+p$ for $\dot x+p$. Then $0+p=p$ and $x+(y+p)=(x+y)+p$, so $p\mapsto x+p$ is a homeomorphism of $S$. We have $\dot x-\dot x=\dot0$, but in general $p-p\ne\dot0$. For $m\ge1$ let $mp=p+\dots+p$ ($m$ terms), and let $0p=\dot0$.
+
+For $E\subset\Gamma$ let $[E]$ be the closure of $\{\dot x:x\in E\}$ in $S$. By compactness the clopen (closed and open) subsets of $S$ are the finite Boolean combinations of the sets $\{\pi(h):v(e_yh)=1\}$ and $\{\pi(h):v(e_y\bar h)=1\}$ with $y\in\Gamma$. The point $\dot x$ is in these sets if and only if $x\in-y+A$ or $x\in y-A$, respectively. Since the points $\dot x$ are dense, it follows that $E\mapsto[E]$ is an isomorphism of $\cA$ onto the Boolean algebra of all clopen subsets of $S$. For $E\in\cA$ and $x\in\Gamma$ we have $\dot x\in[E]$ if and only if $x\in E$, and $[x+E]=x+[E]$.
+
+\begin{lemma}\label{lem:iso}
+\textup{(a)} If $h,g\in T$ and $\int\abs{h-g}\,d\abs\mu<1-2\eps$, then $\pi(h)=\pi(g)$. \textup{(b)} Every nonempty closed set $K\subset S$ has an isolated point.
+\end{lemma}
+
+\begin{proof}
+(a) For every $x\in\Gamma$ the numbers $\abs{\phi(e_xh)-\phi(e_xg)}$ and $\abs{\phi(e_x\bar h)-\phi(e_x\bar g)}$ are at most $\int\abs{h-g}\,d\abs\mu$, so $v(e_xh)=v(e_xg)$ and $v(e_x\bar h)=v(e_x\bar g)$.
+
+(b) By compactness and Zorn's lemma there is a minimal closed set $L\subset T$ with $\pi(L)=K$. The function $N(h)=\int\abs h^2\,d\abs\mu$ is lower semicontinuous on the compact space $L$. By Baire's theorem it is continuous at some point $h\in L$. If $h_i\to h$ in $L$, then $\int\abs{h_i-h}^2\,d\abs\mu=N(h_i)+N(h)-2\re\int h_i\bar h\,d\abs\mu\to0$. So by (a) and the Cauchy--Schwarz inequality there is an open subset $W$ of $L$ with $h\in W$ and $\pi(W)=\{\pi(h)\}$. The set $L\setminus W$ is closed, and $\pi(L\setminus W)\ne K$ because $L$ is minimal. Hence $\pi(L\setminus W)=K\setminus\{\pi(h)\}$. This set is closed, so $\pi(h)$ is an isolated point of $K$.
+\end{proof}
+
+\begin{lemma}\label{lem:coset}
+Let $C\in\cC$, $p\in S$ and $m\ge1$. Then $p\in[C]$ if and only if $p+m(p-p)\in[C]$.
+\end{lemma}
+
+\begin{proof}
+It is enough to consider cosets $C\in\cA$. Let $C$ be a coset of the subgroup $\Sigma$. Then all cosets $K$ of $\Sigma$ belong to $\cA$, and the sets $[K]$ are pairwise disjoint. We have $z+[\Sigma]=[\Sigma]$ for $z\in\Sigma$. So by continuity $[\Sigma]$ is closed under addition, and it is also closed under $q\mapsto-q$. Let $K=x+\Sigma$ and $p\in[K]$. Then $p=x+q$ with $q\in[\Sigma]$. So $p-p=q-q\in[\Sigma]$, and $p+m(p-p)\in x+[\Sigma]=[K]$. This gives one direction. Conversely, let $p+m(p-p)\in[C]$. Since $[C]$ is open, $p$ has a neighbourhood $U$ such that $x+m(p-p)\in[C]$, that is, $m(p-p)\in[-x+C]$, for all $x\in\Gamma$ with $\dot x\in U$. So $-x+C$ is the same coset of $\Sigma$ for all these $x$, and these $x$ belong to one coset $K$ of $\Sigma$. Hence $p\in[K]$, and $p+m(p-p)\in[K]$ by the first part. So $[K]\cap[C]\ne\emptyset$, $K=C$ and $p\in[C]$.
+\end{proof}
+
+The next lemma is the criterion of Host and Parreau. If $p=\pi(h)$, then $p+m(p-p)=\pi(h\abs h^{2m})$, and the lemma says that $A\in\cC$ if the implications (7.2.9) and (7.2.10) in \cite[p.~158]{HMP86} hold for all $h\in T$. The proof below is different from those in \cite{HP78a,Me80,HMP86}. It is a shorter version of the proof in \cite{TI}, where also its connection with model theory is explained.
+
+\begin{lemma}\label{lem:crit}
+Suppose that $A\notin\cC$. Then there is $p\in S$ such that for $D=A$ or for $D=\Gamma\setminus A$ we have $p\in[D]$ and $p+m(p-p)\notin[D]$ for all $m\ge1$.
+\end{lemma}
+
+\begin{proof}
+We call a closed set $Y\subset S$ an \emph{ideal} if $p+q\in Y$ for all $p\in S$ and $q\in Y$. Since the points $\dot x$ are dense in $S$, it is enough to have $x+Y\subset Y$ for all $x\in\Gamma$. For an ideal $Y$ let $Y'$ be the set of all non-isolated points of $Y$. This is again an ideal, because $p\mapsto x+p$ is a homeomorphism of $Y$ for $x\in\Gamma$. If $Y\ne\emptyset$, then $Y'\ne Y$ by Lemma~\ref{lem:iso}(b).
+
+We call an ideal $Y$ \emph{good} if there is $C\in\cC$ with $[A\sd C]\cap Y=\emptyset$. The ideal $S$ is not good, because $A\notin\cC$. By compactness the intersection of a chain of ideals that are not good is not good. So by Zorn's lemma there is a minimal ideal $Y$ among the ideals that are not good. Since $\emptyset$ is good, we have $Y\ne\emptyset$, and so $Y'$ is good. Let $C\in\cC$ be such that $[A\sd C]\cap Y'=\emptyset$. Then all points of the compact set $[A\sd C]\cap Y$ are isolated in $Y$. So this set is finite, and it is not empty, because $Y$ is not good. We choose $C$ such that the number of its points is as small as possible. Let $p\in[A\sd C]\cap Y$.
+
+We claim that $p+p\in Y'$. Suppose that this is false. Then $p+p$ is an isolated point of $Y$. Let $(y_i)$ be a net in $\Gamma$ with $\dot y_i\to p$. The points $y_i+p$ belong to $Y$ and converge to $p+p$. So $y_i+p=p+p$ for all large $i$, that is, $p=-y_i+(p+p)$. In the limit we get $p=-p+p+p$. For $e=p-p$ this means $p+e=p$. So $e+e=(p+e)-p=e$, and $e=-p+p\in Y$. The points $y_i+e$ belong to $Y$ and converge to $p+e=p$, and $p$ is isolated in $Y$. So there is $y\in\Gamma$ with $y+e=p$, and $e=-y+p$ is also isolated in $Y$. Let $V=\{q\in S:q+e=e\}$. The map $q\mapsto q+e$ from $S$ to $Y$ is continuous, and $e$ is isolated in $Y$. So $V$ is clopen. Hence $\Sigma=\{x\in\Gamma:x+e=e\}$ belongs to $\cA$, and $[\Sigma]=V$. Clearly $\Sigma$ is a subgroup of $\Gamma$. We have $e\in V\cap Y$. Let $q\in V\cap Y$, and let $(z_i)$ be a net in $\Gamma$ with $\dot z_i\to e$. Then $z_i+q\to e+q=e$ and $z_i+e\to e+e=e$, and all these points belong to $Y$. So $z_i+q=e=z_i+e$ for all large $i$, and $q=e$. We have shown that $V\cap Y=\{e\}$. For the coset $K=y+\Sigma$ it follows that $[K]\cap Y=y+(V\cap Y)=\{p\}$. Now $C\sd K\in\cC$, and $[A\sd(C\sd K)]=[A\sd C]\sd[K]$ contains the same points of $Y$ as $[A\sd C]$, except $p$. This contradicts the choice of $C$, and the claim is proved.
+
+By the claim we have $p+p+q\in Y'$ for all $q\in S$, and so $p+p+q\notin[A\sd C]$. Let $m\ge1$. The point $p+m(p-p)$ has the form $p+p+q$, so it is not in $[A\sd C]=[A]\sd[C]$, while $p$ is in this set. By Lemma~\ref{lem:coset} we have $p\in[C]$ if and only if $p+m(p-p)\in[C]$. So exactly one of the points $p$ and $p+m(p-p)$ belongs to $[A]$. We take $D=A$ if $p\in[A]$, and $D=\Gamma\setminus A$ if $p\notin[A]$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:one}}]
+Suppose that $A\notin\cC$, let $p$ and $D$ be as in Lemma~\ref{lem:crit}, and let $k\ge3$. We show that $D$ is not $k$-connected. For this we choose $x_1,\dots,x_k\in D$ one after the other such that for $n=0,1,\dots,k$
+\begin{equation}\label{eq:choice}
+\sum_{j\le n}\eta_j\dot x_j+\sum_{j>n}\eta_jp\notin[D]\qquad\text{for all }\eta\in\{-1,0,1\}^k\text{ with }\sigma(\eta)=1\text{ and }\abs\eta\ge3 .
+\end{equation}
+For $n=0$ the left side is $p+m(p-p)$, where $m\ge1$ is the number of all $j$ with $\eta_j=-1$. So \eqref{eq:choice} holds for $n=0$. Suppose that \eqref{eq:choice} holds for some $n<k$. If we replace $\eta_{n+1}p$ by $\eta_{n+1}r$ on the left side, then we get a continuous function of $r\in S$, and for $r=p$ its value is in the open set $S\setminus[D]$. There are only finitely many $\eta$. So $p$ has a neighbourhood $U$ such that \eqref{eq:choice} holds for $n+1$ if $\dot x_{n+1}\in U$. Since $[D]$ is an open set that contains $p$, there is such an $x_{n+1}\in D$. For $n=k$ we get $x_\eta\notin D$ for all $\eta$ in \eqref{eq:choice}. So $D$ is not $k$-connected.
+\end{proof}
+
+\section{All groups: proof of Theorem~\ref{thm:main}(i)}\label{sec:all}
+
+Let $\cU$ be a free ultrafilter on $\N$. We say that a statement holds \emph{for almost all $n$} if the set of all $n$ for which it holds belongs to $\cU$. Let $H_1,H_2,\dots$ be abelian groups, and let $\Gamma=\prod_nH_n$ be their full product, with the discrete topology. For sets $E_n\subset H_n$ let $\ulim E_n$ be the set of all $x=(x_n)\in\Gamma$ such that $x_n\in E_n$ for almost all $n$. This operation commutes with the Boolean operations, and $x+\ulim E_n=\ulim(x_n+E_n)$ and $x-\ulim E_n=\ulim(x_n-E_n)$ for $x\in\Gamma$. We need two more facts.
+
+(1) \emph{If $\ulim E_n=\ulim F_n$, then $E_n=F_n$ for almost all $n$.} Otherwise there is $x\in\Gamma$ with $x_n\in E_n\sd F_n$ for almost all $n$. But then $x\in\ulim(E_n\sd F_n)=(\ulim E_n)\sd(\ulim F_n)=\emptyset$.
+
+(2) \emph{If $\ulim E_n$ is a coset, then $E_n$ is a coset for almost all $n$.} A subset $K$ of an abelian group is a coset if and only if it is not empty and $x-y+z\in K$ for all $x,y,z\in K$. If this fails for almost all sets $E_n$, then $E_n=\emptyset$ for almost all $n$, or for almost all $n$ there are $x_n,y_n,z_n\in E_n$ with $x_n-y_n+z_n\notin E_n$. In both cases $\ulim E_n$ is not a coset.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:main}(i)}]
+Suppose that the statement is false for some $k$, $M$ and $\eps$. Then for every $n\in\N$ there are $H_n$, $A_n\subset H_n$ and $g_n\in B(H_n)$ with \eqref{eq:approx} such that $A_n$ and $H_n\setminus A_n$ are $k$-connected, but $A_n$ is not a Boolean combination of at most $n$ open cosets. We have $\re g_n\ge1-\eps>\frac12$ on $A_n$ and $\re g_n\le\eps<\frac12$ on $H_n\setminus A_n$, and $g_n$ is continuous. So $A_n$ is clopen in $H_n$.
+
+Let $\Gamma=\prod_nH_n$ as above, let $G$ be the dual group of $\Gamma$, and let $A=\ulim A_n$. The function $x\mapsto g_n(x_n)$ on $\Gamma$ is the transform $\hat\mu_n$ of a measure $\mu_n$ on $G$ with $\norm{\mu_n}\le M$. Indeed, we can take the image of the measure that belongs to $g_n$ under the continuous homomorphism $\widehat{H_n}\to G$ that is dual to the projection $\Gamma\to H_n$. Let $\mu$ be the weak$^*$ limit of the measures $\mu_n$ along $\cU$ in the dual space of $C(G)$. It exists, because the ball of radius $M$ is weak$^*$ compact. Then $\hat\mu(x)=\ulim g_n(x_n)$ and $1_A(x)=\ulim 1_{A_n}(x_n)$ for $x\in\Gamma$. So $\abs{\hat\mu-1_A}\le\eps$ on $\Gamma$.
+
+The set $A$ is $k$-connected. Indeed, let $x_1,\dots,x_k\in A$. For almost all $n$ the $n$-th coordinates of $x_1,\dots,x_k$ belong to $A_n$, and so there is $\eta\in\{-1,0,1\}^k$ with $\sigma(\eta)=1$ and $\abs\eta\ge3$ such that the $n$-th coordinate of $x_\eta$ belongs to $A_n$. There are only finitely many $\eta$, so one of them occurs for almost all $n$, and for this $\eta$ we have $x_\eta\in A$. In the same way, $\Gamma\setminus A=\ulim(H_n\setminus A_n)$ is $k$-connected.
+
+By Proposition~\ref{prop:one}, $A$ is a Boolean combination of some cosets $K_1,\dots,K_r\in\cA$. Every $K_i$ is a Boolean combination of finitely many sets of the form $x+A$ and $x-A$ with $x\in\Gamma$. So $K_i=\ulim K_{i,n}$, where $K_{i,n}$ is the same Boolean combination of the sets $x_n+A_n$ and $x_n-A_n$. In particular $K_{i,n}$ is open in $H_n$. By (2) and (1), for almost all $n$ the sets $K_{1,n},\dots,K_{r,n}$ are cosets, and $A_n$ is the same Boolean combination of them as $A$ is of $K_1,\dots,K_r$. Since $\cU$ is free, this holds for some $n\ge r$, contradicting the choice of $A_n$.
+\end{proof}
+
+\section{The lower bound: proof of Theorem~\ref{thm:main}(ii)}\label{sec:lower}
+
+Let $k\ge3$, and let $D$ be a subset of an abelian group that is not $k$-connected. So there are $x_1,\dots,x_k\in D$ such that $x_\eta\notin D$ for all $\eta\in\{-1,0,1\}^k$ with $\sigma(\eta)=1$ and $\abs\eta\ge3$. Then also
+\begin{equation}\label{eq:indep}
+x_\eta\ne0\qquad\text{for all }\eta\in\{-1,0,1\}^k\text{ with }\eta\ne0\text{ and }\sigma(\eta)=0 ,
+\end{equation}
+and in particular the $x_j$ are different. To see this, suppose that $x_\eta=0$, $\eta\ne0$ and $\sigma(\eta)=0$. Take $m$ with $\eta_m=-1$, and let $\eta'$ be the vector that arises from $\eta$ if $\eta_m$ is replaced by $0$. Then $\sigma(\eta')=1$ and $x_{\eta'}=x_m\in D$, so $\abs{\eta'}=1$. This means that $x_i=x_m$ for some $i\ne m$. But then $x_i-x_m+x_j=x_j\in D$ for every third index $j$, a contradiction.
+
+In $\F_2^n$ the sums $x_\eta$ with $\sigma(\eta)=1$ and $\abs\eta\ge3$ are the sums of an odd number $\ge3$ of the $x_j$, and \eqref{eq:indep} says that $x_1,\dots,x_k$ are affinely independent. So a subset of $\F_2^n$ is $k$-connected if and only if it is $(k-1)$-affine connected in the sense of \cite[Definition~1]{CHZZ24}.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:main}(ii)}]
+Let $1_A\in B(H)$, and let $D=A$ or $D=H\setminus A$ be not $k$-connected. Let $x_1,\dots,x_k\in D$ be as above. Let $\Gamma$ be the group $H$ with the discrete topology, let $G$ be its dual group with normalized Haar measure, and let $e_x$ be the character of $G$ that belongs to $x\in\Gamma$. Then $1_D=\hat\nu$ for a measure $\nu$ on $G$ with $\norm\nu\le\norm{1_D}_{B(H)}$, namely the image of the corresponding measure on $\widehat H$ under the continuous injection $\widehat H\to G$. For $\theta\in[0,2\pi]$ let
+\[
+R_\theta=\prod_{j=1}^k\bigl(1+\re(e^{i\theta}e_{x_j})\bigr)=\sum_{\eta\in\{-1,0,1\}^k}2^{-\abs\eta}e^{i\theta\sigma(\eta)}e_{x_\eta},\qquad
+P=\frac1\pi\int_0^{2\pi}e^{-i\theta}R_\theta\,d\theta=2\sum_{\sigma(\eta)=1}2^{-\abs\eta}e_{x_\eta}.
+\]
+Since $R_\theta\ge0$, the number $\norm{R_\theta}_1=\int_GR_\theta$ is the sum of all $2^{-\abs\eta}e^{i\theta\sigma(\eta)}$ with $x_\eta=0$. So by \eqref{eq:indep}
+\[
+\norm P_1\le\frac1\pi\int_0^{2\pi}\norm{R_\theta}_1\,d\theta=2\sum\bigl\{2^{-\abs\eta}:\sigma(\eta)=0,\ x_\eta=0\bigr\}=2 .
+\]
+If $\sigma(\eta)=1$, then $\abs\eta$ is odd. For $\abs\eta=1$ we get the terms $e_{x_j}$ of $P$, and for $\abs\eta\ge3$ we have $\hat\nu(x_\eta)=1_D(x_\eta)=0$. So $\nu*P=f$ with $f=\sum_{j=1}^ke_{x_j}$, and $\norm f_1\le2\norm\nu\le2\norm{1_D}_{B(H)}$.
+
+Since the $x_j$ are different, $\norm f_2^2=k$. The number $\norm f_4^4$ is the number of all $(i,j,l,m)$ with $x_i+x_j=x_l+x_m$. There are $2k^2-k$ trivial solutions, that is, solutions with $(i,j)=(l,m)$ or $(i,j)=(m,l)$. For all other solutions $\{i,j\}$ and $\{l,m\}$ are disjoint, because the $x_j$ are different. The case $i\ne j$, $l\ne m$ is excluded by \eqref{eq:indep}. If $i=j$ and $l\ne m$, then $x_l+x_m-x_i=x_i\in D$, which contradicts the choice of $x_1,\dots,x_k$. In the same way $i\ne j$, $l=m$ is excluded. So $i=j$ and $l=m$, and there are at most $k(k-1)$ such solutions. Hence $\norm f_4^4\le3k^2$. By H\"older's inequality $\norm f_1\ge\norm f_2^3\,\norm f_4^{-2}\ge\sqrt{k/3}$, and hence $\norm{1_D}_{B(H)}\ge\sqrt{k/12}$. This proves (ii) if $D=A$. If $D=H\setminus A$, then $A\ne\emptyset$, because $H$ is $k$-connected. So $\norm{1_A}_{B(H)}\ge1$ and $\norm{1_D}_{B(H)}\le1+\norm{1_A}_{B(H)}\le2\norm{1_A}_{B(H)}$, and (ii) follows.
+\end{proof}
+
+\section{Remarks and open questions}\label{sec:open}
+
+(1) In Theorem~\ref{thm:main}(i) the assumption $\abs{1_A-g}\le\eps<\frac12$ can be replaced by $\abs g\le\eps$ on $H\setminus A$ and $\abs g\ge1$ on $A$, where $0\le\eps<1$. The corresponding measures are called $\eps$-quasi-idempotent in \cite[p.~82]{HMP86}; see also \cite[D\'efinition~2]{Me82}. The proof is the same, with $v(h)=0$ if $\abs{\phi(h)}\le\eps$ and $v(h)=1$ if $\abs{\phi(h)}\ge1$, and with $1-\eps$ in place of $1-2\eps$ in Lemma~\ref{lem:iso}(a).
+
+(2) In Theorem~\ref{thm:main}(i) the connectedness alone is not sufficient. For example, the set $\{1,2,3,\dots\}\subset\Z$ and its complement are $3$-connected, but they are not Boolean combinations of finitely many cosets. For $\F_2^n$ see \cite[Remark~4]{CHZZ24}.
+
+(3) Is there an explicit bound for $\ell(k,M,\eps)$ for all abelian groups, for example a tower bound as in \cite[Remark~2]{CHZZ24}? For $\F_2^n$ it is asked in \cite{CHZZ24} whether a tower bound is necessary.
+
+(4) For nonabelian groups we have no result. In Sections~\ref{sec:one} and~\ref{sec:lower} we use that the group is abelian.
+
+\section*{Provenance}
+The statements and the proofs were found by an AI system (Grok Bot using Grok Build). One hostile audit by another AI agent checked an earlier version and found no gap. It proposed a translation invariant form of the definition and the estimate of $\norm f_1$ in Section~\ref{sec:lower}, and it corrected the credits. After that the proofs were simplified: \eqref{eq:indep} was a part of the definition before, the proof of Lemma~\ref{lem:crit} used Cantor--Bendixson ranks, and Section~\ref{sec:all} used an ultraproduct. The same agent then audited the present text line by line and found no gap. Because the estimate in Section~\ref{sec:lower} is due to this agent, the agent that wrote the note also checked that section line by line, and it found no error. There was no independent reconstruction of the proofs. Later the agent that coordinates the project read the whole note and derived each step again; it found no error. The note is unrefereed and has not been checked by a human.
+
+\begin{thebibliography}{99}
+
+\bibitem[CHZZ24]{CHZZ24} T.-M.~Cheung, H.~Hatami, R.~Zhao and I.~Zilberstein, \emph{Boolean functions with small approximate spectral norm}, Discrete Anal. (2024), Paper No.~6, 22~pp.; arXiv:2409.10634.
+
+\bibitem[Co60]{Co60} P.~J.~Cohen, \emph{On a conjecture of Littlewood and idempotent measures}, Amer. J. Math. \textbf{82} (1960), 191--212.
+
+\bibitem[GS08]{GS08} B.~Green and T.~Sanders, \emph{A quantitative version of the idempotent theorem in harmonic analysis}, Ann. of Math. (2) \textbf{168} (2008), 1025--1054; arXiv:math/0611286 (cited version).
+
+\bibitem[HMP86]{HMP86} B.~Host, J.-F.~M\'ela and F.~Parreau, \emph{Analyse harmonique des mesures}, Ast\'erisque \textbf{135--136} (1986).
+
+\bibitem[HP78a]{HP78a} B.~Host and F.~Parreau, \emph{Sur les mesures quasi-idempotentes et la fermeture de $\mu*L^1$}, S\'eminaire sur la g\'eom\'etrie des espaces de Banach (\'Ecole Polytechnique) 1977--1978, Expos\'es 21--22, 19~pp.
+
+\bibitem[HP78b]{HP78b} B.~Host and F.~Parreau, \emph{Sur un probl\`eme de I.~Glicksberg: les id\'eaux ferm\'es de type fini de $M(G)$}, Ann. Inst. Fourier (Grenoble) \textbf{28} (1978), no.~3, 143--164.
+
+\bibitem[Me80]{Me80} J.-F.~M\'ela, \emph{Le calcul sur les caract\`eres de l'alg\`ebre $M(G)$ et le probl\`eme ``$\mu*L^1$ ferm\'e?''}, S\'eminaire Bourbaki 1978/79, Expos\'e 534, 151--169, Springer, 1980.
+
+\bibitem[Me82]{Me82} J.-F.~M\'ela, \emph{Mesures $\eps$-idempotentes de norme born\'ee}, Studia Math. \textbf{72} (1982), 131--149.
+
+\bibitem[Sa20]{Sa20} T.~Sanders, \emph{Bounds in Cohen's idempotent theorem}, J. Fourier Anal. Appl. \textbf{26} (2020), Paper No.~25; arXiv:1610.07092 (cited version).
+
+\bibitem[TI]{TI} \emph{Translation invariant subspaces of $L^1(G)$ isomorphic to $L^1(G)$ are complemented}, curated by P.~Ivanisvili, 22 December 2026, \url{https://github.com/paatai/bourgain-problems}. Generated with an AI system, unrefereed.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,54 @@
+1./2. pointwise bounds and the integral of Proposition P
+configuration                        (4.5)     (4.7)  integral/(Sigma+n log(2+n))
+random n=1                          1.0000    1.0000                        12.13
+random n=2                          1.0000    0.6180                        13.35
+random n=5                          1.0000    0.4929                        12.75
+random n=20                         1.0000    0.4213                         8.72
+random n=80                         1.0000    0.4060                         8.25
+random n=256                        1.0000    0.4016                         8.98
+grid n=16                           1.0000    0.4290                        14.03
+grid n=64                           1.0000    0.4104                        13.30
+grid n=256                          1.0000    0.4030                        12.66
+nested n=16 q=0.5                   1.0000    0.9857                        19.73
+nested n=40 q=0.5                   1.0000    0.9968                        21.97
+nested n=40 q=0.8                   1.0000    0.9731                        17.10
+nested n=120 q=0.9                  1.0000    0.9910                        17.09
+Cantor n=64                         1.0000    0.4136                        12.90
+Cantor n=256                        1.0000    0.4074                        13.18
+one point, multiplicity 50          1.0000    1.0000                        12.84
+multiplicity 50 and 50 random       1.0000    0.4058                         9.78
+12 tight clusters of 10             1.0000    1.0000                        19.86
+
+3. Lemma P1 (bound 4 n log n, four grids) and Lemma P2 (bound 13 log n)
+random n=2                       P1:  0.0093   P2:  0.1996   (both must be <= 1)
+random n=5                       P1:  0.0399   P2:  0.1840   (both must be <= 1)
+random n=20                      P1:  0.0296   P2:  0.1827   (both must be <= 1)
+random n=80                      P1:  0.0268   P2:  0.1597   (both must be <= 1)
+random n=256                     P1:  0.0270   P2:  0.1528   (both must be <= 1)
+grid n=16                        P1:  0.0182   P2:  0.1653   (both must be <= 1)
+grid n=64                        P1:  0.0294   P2:  0.1513   (both must be <= 1)
+grid n=256                       P1:  0.0273   P2:  0.1441   (both must be <= 1)
+nested n=16 q=0.5                P1:  0.0338   P2:  0.1823   (both must be <= 1)
+nested n=40 q=0.5                P1:  0.0335   P2:  0.1712   (both must be <= 1)
+nested n=40 q=0.8                P1:  0.0325   P2:  0.1663   (both must be <= 1)
+nested n=120 q=0.9               P1:  0.0317   P2:  0.1559   (both must be <= 1)
+Cantor n=64                      P1:  0.0396   P2:  0.1747   (both must be <= 1)
+Cantor n=256                     P1:  0.0365   P2:  0.1741   (both must be <= 1)
+one point, multiplicity 50       P1:  0.0000   P2:  0.0000   (both must be <= 1)
+multiplicity 50 and 50 random    P1:  0.0130   P2:  0.1514   (both must be <= 1)
+12 tight clusters of 10          P1:  0.0238   P2:  0.1790   (both must be <= 1)
+
+4. Lemma D: max of |w| on |z|=1/2 divided by 6 (9/r)^nu max_{|z|=r} |w|
+largest quotient in 4000 cases: 0.2504 (must be <= 1)
+
+5. (3.2), (3.3) and the density in 4.8 for a non-harmonic u, by finite differences
+|delbar G - beta G|/|G| <= 4.8e-10,  |grad alpha + i conj(h_1)| <= 4.8e-10
+density of d(arg H)^d(alpha) against -Im((H'/H) conj(h_1)): relative error 6.0e-07
+
+6. Lemma G: smallest omega = r^2 Q_S(zeta) at which a conclusion fails, over random configurations
+4329 discs, 130 of them good (omega <= 1e-9)
+least omega with |H| < 1/(1000 r) somewhere: 0.00238;  with |H'/H| > 1.1/r somewhere: 0.00238
+
+real	0m22.285s
+user	0m22.650s
+sys	0m0.020s

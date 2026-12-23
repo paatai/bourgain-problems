@@ -1,0 +1,6 @@
+seed 1  M = 2048  K = 256
+example 0.4: R = 1.018592, expected (4/pi)/(5/4) = 1.018592, quotient norms [1.25 1.25], gap 1.6e-05
+n=2  largest R:  poly 1.045 (gap 1e-04)   lacunary 1.063 (gap 2e-05)   bumps 1.058->1.381 (gap 8e-05)   tree 1.142->1.362 (gap 7e-05)   mixed 1.136->1.344 (gap 7e-05)
+n=3  largest R:  poly 1.100 (gap 9e-05)   lacunary 1.052 (gap 7e-05)   bumps 1.168->1.471 (gap 7e-05)   tree 1.245->1.495 (gap 9e-05)   mixed 1.137->1.506 (gap 8e-05)
+n=4  largest R:  poly 1.093 (gap 1e-04)   lacunary 1.049 (gap 7e-05)   bumps 1.119->1.519 (gap 9e-05)   tree 1.196->1.485 (gap 9e-05)   mixed 1.163->1.565 (gap 7e-05)
+n=6  largest R:  poly 1.135 (gap 7e-05)   lacunary 1.054 (gap 5e-05)   bumps 1.149->1.517 (gap 6e-05)   tree 1.396->1.622 (gap 6e-05)   mixed 1.074->1.619 (gap 2e-05)

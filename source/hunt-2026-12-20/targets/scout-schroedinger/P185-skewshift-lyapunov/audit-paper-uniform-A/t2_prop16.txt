@@ -1,0 +1,17 @@
+identities (decomposition of T_K, (7.2), (7.3), |kappa_1|): max relative deviation 1.4e-14
+Step 1: for random parameters, max over tau in [1/4,1/2] of min_Gamma log|f|, divided by -s log s (worst case over 60 parameter sets); same at tau=0
+  s= 2.0   needed C_2 = 1.560    (tau=0: 1.679 on the grid)
+  s= 3.0   needed C_2 = 0.505    (tau=0: 1.079 on the grid)
+  s= 4.0   needed C_2 = 0.377    (tau=0: 0.968 on the grid)
+  s= 6.0   needed C_2 = 0.144    (tau=0: 0.921 on the grid)
+  s= 8.0   needed C_2 = 0.051    (tau=0: 0.878 on the grid)
+  s=12.0   needed C_2 = 0.029    (tau=0: 0.428 on the grid)
+  s=16.0   needed C_2 = 0.015    (tau=0: 0.292 on the grid)
+  s=24.0   needed C_2 = 0.004    (tau=0: 0.177 on the grid)
+Step 2: 300 parameter sets, 40 cells each; phases of the next cell chosen to minimize |l_+ T v|/|T v| over 24 candidates, error matrix of norm 1/100 opposite to T v
+  s= 4.5   min |l_+ T v|/|T v| = 0.376 (needed 0.1; proof 0.27)   min |T v|/(|a|^2 min|f| |v|) = 0.1522 (needed 1/40 = 0.025)
+  s= 6.0   min |l_+ T v|/|T v| = 0.398 (needed 0.1; proof 0.27)   min |T v|/(|a|^2 min|f| |v|) = 0.1632 (needed 1/40 = 0.025)
+  s= 8.0   min |l_+ T v|/|T v| = 0.399 (needed 0.1; proof 0.27)   min |T v|/(|a|^2 min|f| |v|) = 0.1632 (needed 1/40 = 0.025)
+  s=12.0   min |l_+ T v|/|T v| = 0.399 (needed 0.1; proof 0.27)   min |T v|/(|a|^2 min|f| |v|) = 0.1632 (needed 1/40 = 0.025)
+  s=16.0   min |l_+ T v|/|T v| = 0.399 (needed 0.1; proof 0.27)   min |T v|/(|a|^2 min|f| |v|) = 0.1632 (needed 1/40 = 0.025)
+  s=24.0   min |l_+ T v|/|T v| = 0.399 (needed 0.1; proof 0.27)   min |T v|/(|a|^2 min|f| |v|) = 0.1632 (needed 1/40 = 0.025)

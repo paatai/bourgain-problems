@@ -1,0 +1,520 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={All small analytic data are stable beyond every power of 1/epsilon only for affine nonlinearities},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\vth}{\vartheta}
+\newcommand{\vrho}{\varrho}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[All small analytic data and affine nonlinearities]{All small analytic data are stable beyond every power of $1/\eps$ only for affine nonlinearities}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 35Q55; Secondary 37K55, 37K10, 35B35, 35B34}
+\keywords{nonlinear Schr\"odinger equation, long time stability, analytic and Gevrey norms, Birkhoff coordinates, resonances}
+
+\begin{abstract}
+We consider the equation $iu_t+u_{xx}=\vphi(|u|^2)u$ on the circle, where $\vphi$ is real analytic near $0$, and we measure periodic data and their solutions in the analytic or Gevrey norm $\sum_ne^{a|n|^s}|u_n|$ with $a>0$ and $0<s\le1$. If $\vphi$ is affine near $0$, that is, for the linear and the cubic equation, all small data are stable for all times. Suppose that $\vphi$ is not affine, and let $q$ be the least integer $j\ge2$ with $\vphi^{(j)}(0)\ne0$. Then all data of size $\eps$ are stable up to the time $c\,\eps^{-2q}$. But for all $B,\delta>0$ and all small $\eps$ there is a trigonometric polynomial of size at most $\eps$ whose solution is larger than $\eps^{-B}$ at some time before $\eps^{-2q-\delta}$. So in these norms all small data are stable for longer than every power of $1/\eps$ if and only if $\vphi$ is affine near $0$. The new part is the growth for $q\ge3$. The case $q=2$ is contained in a companion paper, and the stability statements follow easily from known theorems on the cubic equation. The proof uses the Birkhoff coordinates of the cubic equation, a chain of resonances, and a tuning of the amplitudes of the low modes. The paper says nothing about most data, or about the stability time conjectured by Bourgain. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Results}\label{subsec:results}
+Let $\vphi$ be a real-valued function that is real analytic near $0\in\R$. We consider
+\begin{equation}\label{eq:nls}
+iu_t+u_{xx}=\vphi(|u|^2)u,\qquad x\in\T=\R/2\pi\Z,
+\end{equation}
+and write $u=\sum_nu_ne^{inx}$. For $a>0$, $0<s\le1$ and $1\le p\le\infty$ let $\|u\|_{a,s,p}$ be the $\ell^p(\Z)$ norm of the sequence $e^{a|n|^s}u_n$. Then $\|u\|_{a,s,\infty}\le\|u\|_{a,s,p}\le\|u\|_{a,s,1}$. A \emph{solution} is a solution in $C(I;\ell^1)$, that is, its Fourier coefficients are absolutely summable; see Section~\ref{subsec:conv}. We call $\vphi$ \emph{affine} if $\vphi(y)=\vphi(0)+\vphi'(0)y$ near $0$. Then \eqref{eq:nls} is the linear or the cubic equation, up to the factor $e^{i\vphi(0)t}$. If $\vphi$ is not affine, let $q=q(\vphi)$ be the least integer $j\ge2$ with $\vphi^{(j)}(0)\ne0$.
+
+\begin{theorem}\label{thm:main}
+\textup{(A)} Let $\vphi$ be affine. For every $A>1$ there is $\eps_0>0$, which depends only on $\vphi$ and $A$, such that for all $a>0$, $0<s\le1$ and $0<\eps\le\eps_0$: if $\|u_0\|_{a,s,1}\le\eps$, then the solution with $u(0)=u_0$ is global and $\|u(t)\|_{a,s,1}\le A\eps$ for all $t\in\R$.
+
+\textup{(B)} Let $\vphi$ be not affine and $q=q(\vphi)$.
+\begin{enumerate}
+\item[(B1)] For every $A>1$ there are $c,\eps_0>0$, which depend only on $\vphi$ and $A$, such that for all $a>0$, $0<s\le1$ and $0<\eps\le\eps_0$: if $\|u_0\|_{a,s,1}\le\eps$, then the solution exists for $|t|\le c\,\eps^{-2q}$ and $\|u(t)\|_{a,s,1}\le A\eps$ there.
+\item[(B2)] For all $a>0$, $0<s\le1$, $\vth\in(0,1)$, $B>0$ and $\delta>0$ there is $\eps_0>0$ such that for every $0<\eps<\eps_0$ there are a trigonometric polynomial $u_0$ with $\|u_0\|_{a,s,1}\le\eps$ and a time $0<T\le\eps^{-2q-\delta}$ such that the solution exists on $[0,T]$, $\sum_n|u_n(t)|\le\eps$ for $0\le t\le T$, and $\|u(T)\|_{\vth a,s,\infty}\ge\eps^{-B}$.
+\item[(B3)] Let in addition $\vphi'(0)=0$. For all $a>0$, $0<s\le1$, $\vth\in(0,1)$ and $A>1$ there are $C,\eps_0>0$ such that for every $0<\eps<\eps_0$ there are a trigonometric polynomial $u_0$ with $\|u_0\|_{a,s,1}\le\eps$ and a time $0<T\le C\eps^{-2q}$ such that the solution exists on $[0,T]$, $\sum_n|u_n(t)|\le\eps$ for $0\le t\le T$, and $\|u(T)\|_{\vth a,s,\infty}\ge A\eps$.
+\end{enumerate}
+\end{theorem}
+
+In (B2) and (B3) the data are measured in the largest of the norms and the solutions in the smallest one. So these statements also hold with $\|u_0\|_{a,s,p}$ and $\|u(T)\|_{\vth a,s,p}$ for every $1\le p\le\infty$. The proof gives (A) and (B1) for all weights in the class $\cW$ of Section~\ref{subsec:conv}.
+
+\begin{corollary}\label{cor:main}
+Fix $a>0$ and $0<s\le1$. Let $T_\vphi(\eps)\in(0,\infty]$ be the supremum of all $T$ such that all data with $\|u_0\|_{a,s,1}\le\eps$ satisfy $\|u(t)\|_{a,s,1}\le2\eps$ for $|t|\le T$. If $\vphi$ is affine, then $T_\vphi(\eps)=\infty$ for all small $\eps$. If $\vphi$ is not affine, then for every $\delta>0$ and all small $\eps$
+\[
+c\,\eps^{-2q}\le T_\vphi(\eps)\le\eps^{-2q-\delta},\qquad\text{and}\quad T_\vphi(\eps)\le C\eps^{-2q}\quad\text{if }\vphi'(0)=0 .
+\]
+\end{corollary}
+
+This follows from (A) and (B1) with $A=2$, (B2) with $B=1$ and (B3) with $A=3$. So for periodic data and the norms $\|\cdot\|_{a,s,1}$ all small data are stable for longer than every power of $1/\eps$ if and only if $\vphi$ is affine near $0$. If $\vphi$ is not affine, then $\log T_\vphi(\eps)/\log\frac1\eps\to2q(\vphi)$ as $\eps\to0$.
+
+\subsection{What is known, and what seems to be new}\label{subsec:known}
+If $\vphi'(0)\ne0$, then \emph{most} small data are stable for very long times. Liu and Xiang \cite[Theorem~2.1]{LX24} prove $\|u(t)\|_{a,s,2}\le2\eps$ up to the time $\eps^{-|\ln\eps|^\beta}$, for $0<s<1$ and every $\beta<1$, if the datum lies in an open set of almost full measure in the ball of radius $\eps$. There is no condition on the higher derivatives of $\vphi$. By (B2) this does not extend to all data if $\vphi$ is not affine. Such a failure was expected: for Sobolev norms on tori Bernier and Camps expect the corresponding statements for all data ``to be false after some polynomial time scales'' \cite[Section~1]{BC25}. For $\vphi''(0)\ne0$ it was proved in the companion paper \cite{I26}, which also contains a longer discussion of the literature. The answer depends on the norm: for Dirichlet conditions and $\vphi'(0)\ne0$ Bambusi \cite[Corollary~1.4]{Bam99} proved for all small data in certain spaces of entire functions that the actions, measured in a norm of $H^1$ type, are almost constant for longer than every power of $1/\eps$.
+
+\emph{Part \textup{(A)}} is known, up to the exact form of the norm. For $\vphi'(0)>0$ it is due to Maspero \cite[Corollary~1.3]{Mas18}, for the weights $(1+|n|)^\sigma e^{a|n|}$ and $1\le p\le2$. For $\vphi'(0)<0$ Kappeler, Lohrmann, Topalov and Zung \cite[Theorem~1.1 and Remark~1.1]{KLTZ09} constructed Birkhoff coordinates near $0$, also in Hilbert spaces with subexponential weights. Bernier and Procesi write that ``for algebraic reasons, in the completely integrable case'' the actions ``are almost preserved for all times and all sufficiently small initial data'' \cite[Section~1]{BP26}; they refer to the book of Gr\'ebert and Kappeler. \emph{Part \textup{(B1)}} is an easy consequence of Maspero's theorem. For $q=2$ it is \cite[Theorem~2]{I26}. \emph{Part \textup{(B3)}} is an easy variant of the mechanism that Gr\'ebert and Thomann \cite{GT12} found for the quintic equation, and we do not count it as new. For $\vth$ close to $1$ their four modes $0,k,3k$ and $4k$ would suffice.
+
+\emph{Part \textup{(B2)}} for $q=2$ is contained in \cite[Theorem~4]{I26}, after a small change of $\vth$ and $B$; the bound for $\sum_n|u_n(t)|$ follows from the proof there. As far as we know, (B2) is new for $q\ge3$, above all for $\vphi'(0)\ne0$, and therefore also the ``only if'' part of the equivalence if $\vphi''(0)=0$ and $\vphi'(0)\ne0$. (If $\vphi'(0)=0$, then (B3) is enough for this part.) We found no earlier statement of this kind (December 2026), but our search was not complete.
+
+\subsection{Idea of the proof}\label{subsec:idea}
+As in \cite{I26} we use resonances of degree six: $\{m_r,0,0\}$ and $\{m_{r-1},x,x'\}$ are triples of integers with the same sum and the same sum of squares. The low modes $0,x,x'$ of all these resonances have about the same amplitude $\rho$. The high modes $m_0<m_1<\dots<m_J$ form a chain. At the beginning only $m_0$ is present, with a much smaller amplitude $\eta$; in the weighted norm it counts as much as the low modes. The coupling comes from the term $\mu|u|^{2q}u$, $\mu=\vphi^{(q)}(0)/q!$, where $q-2$ pairs of low modes are only spectators. After a time of order $\rho^{-2q}$ a fixed part of $\eta$ has arrived in the mode $m_J$, whose weight is much larger. For $q\ge4$ some resonances of the same order jump over several links of the chain. They cannot be avoided, but they do no harm, because the matrix that describes the transfer has nonnegative entries.
+
+If $\vphi'(0)\ne0$, then the cubic term changes the frequencies by amounts of order $\rho^2$. In the resonances of the chain these changes cancel if the low modes have the same amplitude, but corrections of order $\rho^4$ remain. For $q=2$ they are as large as the coupling $\rho^{2q}$, and harmless for short times \cite{I26}. For $q\ge3$ they are larger. Moreover, for $q\ge5$ the usual normal form of the cubic term also contains resonant couplings that are formally larger than $\rho^{2q}$; by a computer calculation, which we do not use, the first ones have degree $10$. Both difficulties disappear in the Birkhoff coordinates of the cubic equation. There the cubic part is a function of the actions. So it produces only frequencies, and these depend only on the actions. We tune the amplitudes of the low modes in these coordinates such that the combinations of frequencies that belong to the resonances of the chain vanish \emph{exactly} at time $0$. They stay small enough if $\eta\ll\rho^q$. This is allowed, because the weight of $m_0$ is much larger than the weights of the low modes.
+
+\subsection{What is not proved}\label{subsec:open}
+We say nothing about \emph{most} data, and nothing about the stability time that Bourgain conjectured, $\exp(c|\log\eps|^2/\log|\log\eps|)$; see \cite[Section~1]{I26}. We do not treat Sobolev norms, and for $q\ge3$ we do not treat odd or even data (Dirichlet or Neumann conditions); for $q=2$ see \cite{I26}. Parts (A) and (B1) are proved only for $p=1$. If $\vphi'(0)\ne0$, then we do not know whether the exponent $\delta$ in the upper bound for $T_\vphi(\eps)$ can be removed. Finally, our unstable solutions stay small in $\ell^1$, and hence in $L^\infty$, for $0\le t\le T$. Only high Fourier coefficients become large, compared with the weight.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Conventions}\label{subsec:conv}
+The function $e^{i\vphi(0)t}u$ solves \eqref{eq:nls} with $\vphi-\vphi(0)$ in place of $\vphi$. So we may assume $\vphi(0)=0$. Let $\lambda=\vphi'(0)$. If $\vphi$ is not affine, then $\vphi(y)=\lambda y+\sum_{j\ge q}\vphi_jy^j$ near $0$ with $\mu:=\vphi_q\ne0$. We fix $r_\vphi\in(0,1]$ with $\sum_{j\ge q}|\vphi_j|(2r_\vphi)^{2j}<\infty$.
+
+\emph{Weights.} Let $\cW$ be the set of all $w:\Z\to[1,\infty)$ with $w_{-n}=w_n$ and $w_{m+n}\le w_mw_n$. For $w\in\cW$ let $\|u\|_w=\sum_nw_n|u_n|$ and $\ell^1_w=\{u:\|u\|_w<\infty\}$. For $w\equiv1$ we write $\|\cdot\|_1$ and $\ell^1$. Then $\|u\|_1\le\|u\|_w=\|\bar u\|_w$ and $\|uv\|_w\le\|u\|_w\|v\|_w$. The weights $e^{a|n|^s}$ with $a>0$ and $0<s\le1$, $(1+|n|)^2$ and $b_n:=e^{|n|}$ belong to $\cW$. If $w\in\cW$ and $k\ge1$ is an integer, then $w^{(k)}_n:=w_{kn}$ defines an element $w^{(k)}$ of $\cW$.
+
+\emph{Solutions.} Let $k\ge1$ be an integer. If $U(t,\theta)$ solves
+\begin{equation}\label{eq:nlsk}
+iU_t+k^2U_{\theta\theta}=\vphi(|U|^2)U,\qquad\theta\in\T,
+\end{equation}
+then $u(t,x)=U(t,kx)$ solves \eqref{eq:nls}, $u_{km}=U_m$, the other $u_n$ vanish, and $\|u(t)\|_w=\|U(t)\|_{w^{(k)}}$. The linear group of \eqref{eq:nlsk} is isometric in $\ell^1_w$, and $U\mapsto\vphi(|U|^2)U$ is Lipschitz continuous on $\{\|U\|_w\le r_\vphi\}$ with a constant that does not depend on $w$ and $k$. So for $\|U(0)\|_w<r_\vphi/2$ there is a unique local solution in $C(I;\ell^1_w)$. It can be continued as long as $\|U(t)\|_w<r_\vphi/2$, and on compact intervals on which this holds it depends continuously on $U(0)\in\ell^1_w$. If $\sum_m(1+|m|)^2|U_m(0)|<\infty$, then this sum stays finite as long as $\|U(t)\|_1<r_\vphi/2$, by Gronwall's inequality, because $(1+|m_1+\dots+m_d|)^2\le d\sum_i(1+|m_i|)^2$; and then $U\in C^1(I;\ell^1)$.
+
+\subsection{Phase space}\label{subsec:phase}
+For $w\in\cW$ let $E_w=\ell^1_w\times\ell^1_w$, with elements $\zeta=(u,v)$ and the norm $\|\zeta\|_w=\max(\|u\|_w,\|v\|_w)$. For $w\equiv1$ we write $E$ and $\|\cdot\|_1$. The pair $(u,v)$ is called \emph{real} if $v=\bar u$, and we identify the sequence $u$ with the real pair $(u,\bar u)$. Let $\sigma(\zeta,\zeta')=i\sum_n(u_nv_n'-v_nu_n')$. For a complex-valued analytic function $F$ on an open subset of $E_w$ let
+\begin{equation}\label{eq:XF}
+X_F=\bigl((-i\,\partial F/\partial v_n)_n,(i\,\partial F/\partial u_n)_n\bigr),\qquad\text{so that}\quad dF(\zeta)[\zeta']=\sigma(X_F(\zeta),\zeta')\quad(\zeta'\in E_w) .
+\end{equation}
+The sum converges absolutely, because the partial derivatives of $F$ are $O(w_n)$.
+
+A monomial $\prod_{i=1}^lu_{n_i}\prod_{i=1}^{l'}v_{n_i'}$ has the \emph{charge} $l-l'$ and the \emph{momentum} $\sum n_i-\sum n_i'$. A map $F=(F^{(1)},F^{(2)})$ with values in $E$ is called \emph{equivariant} if $F^{(1)}_n$ contains only monomials of charge $1$ and momentum $n$, and $F^{(2)}_n$ contains only monomials of charge $-1$ and momentum $-n$. Compositions and inverses of equivariant maps are equivariant. If a function $F$ contains only monomials of charge $0$ and momentum $0$ and $\Psi$ is equivariant, then $F\circ\Psi$ contains only such monomials.
+
+Let $F$ be an analytic map from the ball $\|\zeta\|_1<r$ of $E$ to $\mathbb C$ or to $E$ that is bounded by $M$. Its homogeneous Taylor polynomials are $F_d(\zeta)=\tilde F_d(\zeta,\dots,\zeta)$ with symmetric $d$-linear maps $\tilde F_d$ of norm at most $(e/r)^dM$. Let $\beta$ run through the unit vectors $(\delta_n,0)$ and $(0,\delta_n)$ of $E$. Let $\zeta_\beta\in\{u_n,v_n\}$ be the coordinates and $n(\beta)=n$. Then
+\begin{equation}\label{eq:taylor}
+F_d(\zeta)=\sum_{\beta_1,\dots,\beta_d}\tilde F_d(\beta_1,\dots,\beta_d)\,\zeta_{\beta_1}\cdots\zeta_{\beta_d},\qquad\sum_\beta w_{n(\beta)}|\zeta_\beta|\le2\|\zeta\|_w .
+\end{equation}
+So $F_d$ is an absolutely convergent sum of monomials. The same is true for analytic functions on a ball of $E_w$, with the unit vectors divided by $w_n$.
+
+\begin{lemma}\label{lem:weights}
+Let $F$ be an equivariant analytic map from the ball $\|\zeta\|_1<r$ of $E$ to $E$ that is bounded by $M$. Then $\|F_d(\zeta)\|_w\le M(2e/r)^d\|\zeta\|_w^d$ for all $w\in\cW$, $d\ge1$ and $\zeta\in E_w$. So $F$ is analytic from $\{\zeta\in E_w:\|\zeta\|_w<r/(4e)\}$ to $E_w$, with bounds that do not depend on $w$.
+\end{lemma}
+
+\begin{proof}
+Since $F$ is equivariant, $\tilde F_d(\beta_1,\dots,\beta_d)$ has at most one non-zero component. Its index is $\pm\sum_i\pm n(\beta_i)$, and its modulus is at most $\|\tilde F_d\|$. The weight of this index is at most $\prod_iw_{n(\beta_i)}$. So \eqref{eq:taylor} gives $\|F_d(\zeta)\|_w\le\|\tilde F_d\|\bigl(\sum_\beta w_{n(\beta)}|\zeta_\beta|\bigr)^d\le(e/r)^dM(2\|\zeta\|_w)^d$.
+\end{proof}
+
+\section{Birkhoff coordinates of the cubic equation}\label{sec:birkhoff}
+
+Let $b_n=e^{|n|}$ as above, and
+\[
+H^c(\zeta)=\sum_nn^2u_nv_n+\frac\lambda2\sum_{n_1+n_3=n_2+n_4}u_{n_1}v_{n_2}u_{n_3}v_{n_4}\qquad(\zeta=(u,v)\in E_b) .
+\]
+For a real pair, $X_{H^c}(u)_n=-i\bigl(n^2u_n+\lambda(|u|^2u)_n\bigr)$. So $u'=X_{H^c}(u)$ is the cubic equation.
+
+\begin{proposition}\label{prop:birkhoff}
+There are $r_1\in(0,1)$ and $C_1\ge1$, which depend only on $\lambda$, and equivariant analytic maps $\Phi,\Psi:\{\zeta\in E:\|\zeta\|_1<2r_1\}\to E$ with the following properties.
+\begin{enumerate}
+\item[(a)] $\|\Phi(\zeta)-\zeta\|_w\le C_1\|\zeta\|_w^3$ and $\|\Psi(\zeta)-\zeta\|_w\le C_1\|\zeta\|_w^3$ for all $w\in\cW$ and all $\zeta\in E_w$ with $\|\zeta\|_w\le r_1$. If $\|\zeta\|_1\le r_1$, then $\Psi(\Phi(\zeta))=\Phi(\Psi(\zeta))=\zeta$.
+\item[(b)] $\Phi$ and $\Psi$ map real pairs to real pairs.
+\item[(c)] $\sigma(d\Phi(\zeta)\zeta',d\Phi(\zeta)\zeta'')=\sigma(\zeta',\zeta'')$ for $\|\zeta\|_1<r_1$ and $\zeta',\zeta''\in E$.
+\item[(d)] The function $h=H^c\circ\Psi$, which is analytic on $\{\zeta\in E_b:\|\zeta\|_b<r_1\}$, contains only monomials of the form $\prod_n(u_nv_n)^{a_n}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $\lambda=0$ take $\Phi=\Psi=\mathrm{id}$.
+
+\emph{The case $\lambda>0$.} Maspero \cite{Mas18} considers $i\phi_t=-\phi_{xx}+2|\phi|^2\phi$ on $\R/\Z$ with the coordinates $\phi=\sum_ju_je^{-2\pi ijx}$ and $\bar\phi=\sum_jv_je^{2\pi ijx}$. In these coordinates his Hamiltonian is $H_{NLS}=4\pi^2\sum_jj^2u_jv_j+\sum u_{j_1}v_{j_2}u_{j_3}v_{j_4}$, where the last sum is over $j_1+j_3=j_2+j_4$, and his symplectic form is $\sigma$ on real pairs. Let $\Phi^M$ be his Birkhoff map, $\Psi^M$ its inverse, and $\kappa=\pi\sqrt{2\lambda}$. Then $H^c(\zeta)=(4\pi^2\kappa^2)^{-1}H_{NLS}(\kappa\zeta)$. Put $\Phi(\zeta)=\kappa^{-1}\Phi^M(\kappa\zeta)$ and $\Psi(\zeta)=\kappa^{-1}\Psi^M(\kappa\zeta)$. By \cite[Theorem~1.1]{Mas18} $\Phi^M$ is real analytic and canonical on the real pairs in a ball of $\ell^2\times\ell^2$, and it maps real pairs to real pairs. By \cite[Theorem~1.2]{Mas18} with $p=1$, $s=0$ and $a\in\{0,1\}$ the maps $\Phi^M-1$ and $\Psi^M-1$ are analytic from balls around $0$ in the complex spaces $E$ and $E_b$ to $E$ and $E_b$, and they are $O(\|\zeta\|^3)$ there. This gives (b), and it gives (c) for real $\zeta,\zeta',\zeta''$. Both sides of (c) are analytic in $\zeta$ and complex bilinear in $\zeta',\zeta''$. So (c) holds for all arguments.
+
+\emph{Equivariance.} Let $L(\zeta)=\sum_nl_nu_nv_n$ with $l_n=1$ for all $n$, or with $l_n=n$ for all $n$. By \cite[Theorem~1.1(iv)]{Mas18} the mass and the momentum have the same form in the coordinates $\Phi(u)$ as in the coordinates $u$. (In the printed formula for the momentum a factor $2\pi$ is missing. It must be there, because $d\Phi^M(0)=1$.) So $L\circ\Phi=L$ near $0$ in $E_b$, first for real pairs and then, by analytic continuation, for all pairs. Let $\zeta$ have finite support and let $\|\zeta\|_b$ be small. By \eqref{eq:XF} and (c) we have for all $\zeta'\in E_b$
+\[
+\sigma\bigl(d\Phi(\zeta)X_L(\zeta),d\Phi(\zeta)\zeta'\bigr)=\sigma(X_L(\zeta),\zeta')=dL(\zeta)[\zeta']=dL(\Phi(\zeta))[d\Phi(\zeta)\zeta']=\sigma\bigl(X_L(\Phi(\zeta)),d\Phi(\zeta)\zeta'\bigr) .
+\]
+Since $d\Phi(\zeta)$ is close to $1$ on $E_b$, it maps $E_b$ onto $E_b$. So $d\Phi(\zeta)X_L(\zeta)=X_L(\Phi(\zeta))$. The flow of $X_L$ is $R_\tau(u,v)=\bigl((e^{-i\tau l_n}u_n)_n,(e^{i\tau l_n}v_n)_n\bigr)$. It preserves the norm and the support, and $\frac d{d\tau}\Phi(R_\tau\zeta)=X_L(\Phi(R_\tau\zeta))$. This means $\Phi(R_\tau\zeta)=R_\tau\Phi(\zeta)$. We compare the coefficients of the monomials and see that $\Phi$ is equivariant. Then its inverse $\Psi$ is equivariant, too.
+
+Now (a) follows from Lemma~\ref{lem:weights}, applied to $\Phi-1$ and $\Psi-1$, if $r_1$ is small. By (a) $h$ is analytic on the ball in (d), because $n^2\le b_n^2$. By \cite[Theorem~1.1(iv)]{Mas18} $h(z,\bar z)$ is a function of the numbers $|z_n|^2$ for small real pairs. So $h$ is invariant under $(u_n,v_n)\mapsto(e^{i\alpha_n}u_n,e^{-i\alpha_n}v_n)$ for all real $\alpha_n$, first for real pairs and then for all pairs in the ball. This gives (d).
+
+\emph{The case $\lambda<0$.} Let $S(u,v)=(u,-v)$, and let $\Phi_+,\Psi_+,H^c_+,h_+$ belong to $|\lambda|$. Put $\Phi=S\Phi_+S$ and $\Psi=S\Psi_+S$. These maps are equivariant and satisfy (a). (c) holds because $\sigma(S\zeta',S\zeta'')=-\sigma(\zeta',\zeta'')$. The quartic term of $H^c$ contains two factors $v$, so $H^c_+\circ S=-H^c$ and $H^c\circ\Psi=-H^c_+\circ\Psi_+\circ S=-h_+\circ S$, which gives (d). For (b) note that $\Phi_+^{(2)}(u,v)=\overline{\Phi_+^{(1)}(\bar v,\bar u)}$ for all pairs, because both sides are analytic and agree for real pairs. Moreover, $\Phi_+(-\zeta)=-\Phi_+(\zeta)$, because monomials of charge $\pm1$ have odd degree. So the second half of $\Phi(u,\bar u)$ is $-\Phi_+^{(2)}(u,-\bar u)=-\overline{\Phi_+^{(1)}(-u,\bar u)}=\overline{\Phi_+^{(1)}(u,-\bar u)}$, which is the complex conjugate of its first half. The same holds for $\Psi$.
+\end{proof}
+
+\begin{remark}\label{rem:blackbox}
+Proposition~\ref{prop:birkhoff} is the only place where we use a theorem from the literature. Maspero's theorems are stated for the defocusing equation and for the weights $(1+|n|)^\sigma e^{a|n|}$. We use only $\sigma=0$ and $a\in\{0,1\}$. All other weights in $\cW$, for example $e^{a|n|^s}$ with $s<1$, are covered by Lemma~\ref{lem:weights}, that is, by the conservation of mass and momentum, with constants that do not depend on the weight. The focusing equation is covered by the change of sign $S$. Lemma~\ref{lem:weights} remains true, with the same proof, if $F$ is bounded on a ball of $\ell^2\times\ell^2$. So even less would suffice: analytic Birkhoff coordinates near $0$ in $L^2$ and in $H^1$, as in \cite[Theorem~1.1]{Mas18} with $p=2$.
+\end{remark}
+
+\emph{Dilations.} For integers $k\ge1$ let $\Phi_k(\zeta)=k\Phi(\zeta/k)$ and $\Psi_k(\zeta)=k\Psi(\zeta/k)$. They satisfy (a), (b), (c) with the same $r_1$ and $C_1$. By (a) and Cauchy's estimate there is $r_2\in(0,r_1/4]$, which depends only on $\lambda$, such that for all $w\in\cW$ and $k\ge1$
+\begin{equation}\label{eq:dPhi}
+\|d\Phi_k(\zeta)-1\|_{E_w\to E_w}\le\tfrac12\qquad(\|\zeta\|_w\le2r_2) .
+\end{equation}
+
+\begin{lemma}\label{lem:fields}
+Let $w\equiv1$ or $w=b$, let $\zeta\in E_w$ with $\|\zeta\|_w<r_2$, let $F$ be a complex-valued analytic function near $\zeta$ in $E_w$, and suppose that $X_F(\zeta)\in E$. Then $d\Phi_k(\zeta)[X_F(\zeta)]=X_{F\circ\Psi_k}(\Phi_k(\zeta))$.
+\end{lemma}
+
+\begin{proof}
+Near $\zeta$ we have $F=(F\circ\Psi_k)\circ\Phi_k$. So (c) and \eqref{eq:XF} give for $\zeta'\in E_w$
+\[
+\sigma\bigl(d\Phi_k(\zeta)X_F(\zeta),d\Phi_k(\zeta)\zeta'\bigr)=dF(\zeta)[\zeta']=d(F\circ\Psi_k)(\Phi_k(\zeta))[d\Phi_k(\zeta)\zeta']=\sigma\bigl(X_{F\circ\Psi_k}(\Phi_k(\zeta)),d\Phi_k(\zeta)\zeta'\bigr) .
+\]
+By \eqref{eq:dPhi} the vector $d\Phi_k(\zeta)\zeta'$ can be any unit vector.
+\end{proof}
+
+\begin{lemma}[Frequencies]\label{lem:freq}
+For every $n\in\Z$ there is an analytic function $\omega_n$ on $\{\zeta\in E_b:\|\zeta\|_b<2r_2\}$ that is real for real pairs and contains only monomials $\prod_m(u_mv_m)^{a_m}$, such that $\partial h/\partial v_n=\omega_nu_n$ and
+\begin{equation}\label{eq:omega}
+\omega_n(\zeta)=n^2+\lambda\Bigl(2\sum_mu_mv_m-u_nv_n\Bigr)+\omega_n^*(\zeta),\qquad|\omega_n^*(\zeta)|\le C_n\|\zeta\|_b^4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By (d) every monomial of $\partial h/\partial v_n$ contains the factor $u_n$, and the quotient contains only products $u_mv_m$. So $\omega_n(\zeta)=\int_0^1(\partial_{u_n}\partial_{v_n}h)(\zeta|_{u_n\to\tau u_n})\,d\tau$ has all the properties except perhaps \eqref{eq:omega}, and by Cauchy's estimate it is bounded by a constant $C_n$. For \eqref{eq:omega} it remains to compute the parts $h_2$ and $h_4$ of degree $2$ and $4$ of $h$. Let $H_2=\sum_nn^2u_nv_n$ and $H_4=H^c-H_2$, and let $\Psi_{(3)}$ be the cubic part of $\Psi$. Then $h_2=H_2$ and $h_4=H_4+dH_2[\Psi_{(3)}]$. The map $\Psi$ satisfies (c), too, and the terms of order two in (c) give $\sigma(d\Psi_{(3)}(\zeta)\zeta',\zeta'')+\sigma(\zeta',d\Psi_{(3)}(\zeta)\zeta'')=0$. For $\zeta''=\zeta$ this says $\sigma(d\Psi_{(3)}(\zeta)\zeta',\zeta)=3\sigma(\Psi_{(3)}(\zeta),\zeta')$. So the function $\chi(\zeta)=\frac14\sigma(\Psi_{(3)}(\zeta),\zeta)$ satisfies $d\chi(\zeta)[\zeta']=\sigma(\Psi_{(3)}(\zeta),\zeta')$. For $\zeta$ with finite support we get
+\[
+dH_2(\zeta)[\Psi_{(3)}(\zeta)]=\sigma\bigl(X_{H_2}(\zeta),\Psi_{(3)}(\zeta)\bigr)=-d\chi(\zeta)[X_{H_2}(\zeta)] .
+\]
+The derivative of a monomial $\prod u_{n_i}\prod v_{n_i'}$ in the direction $X_{H_2}=\bigl((-in^2u_n),(in^2v_n)\bigr)$ is $i(\sum n_i'^2-\sum n_i^2)$ times the monomial. So $dH_2[\Psi_{(3)}]$ contains only monomials with $\sum n_i^2\ne\sum n_i'^2$, while $h_4$ contains only monomials with $\sum n_i^2=\sum n_i'^2$ by (d). Hence $h_4$ is the sum of the terms of $H_4$ with $n_1^2+n_3^2=n_2^2+n_4^2$. Together with $n_1+n_3=n_2+n_4$ this means $\{n_1,n_3\}=\{n_2,n_4\}$. So $h_4=\frac\lambda2\bigl(2(\sum_nu_nv_n)^2-\sum_n(u_nv_n)^2\bigr)$, and \eqref{eq:omega} follows.
+\end{proof}
+
+\section{The full equation, and stability}\label{sec:full}
+
+Let $\vphi$ be not affine; for affine $\vphi$ put $P=G=0$ below. Let $H^c_k(\zeta)=k^4H^c(\zeta/k)$, which is $H^c$ with $k^2n^2$ in place of $n^2$, and
+\[
+P(\zeta)=\sum_{j\ge q}\frac{\vphi_j}{j+1}\sum_{n_1+\dots+n_{j+1}=n_1'+\dots+n_{j+1}'}\,\prod_iu_{n_i}\prod_iv_{n_i'},\qquad P_k=P\circ\Psi_k,\qquad G=X_{P_k} .
+\]
+For real pairs $X_P(U)=-i\sum_{j\ge q}\vphi_j|U|^{2j}U$. So \eqref{eq:nlsk} is the equation $U'=X_{H^c_k}(U)+X_P(U)$. For real pairs $Z$ we write $Z_m$ and $\bar Z_m$ for the coordinates $u_m$ and $v_m$. Then $G_m(Z)=-i\,\partial P_k/\partial\bar Z_m$.
+
+\begin{lemma}\label{lem:full}
+There are $r_3\in(0,\frac12\min(r_2,r_\vphi)]$ and $C\ge1$, which depend only on $\vphi$, such that for all $k\ge1$ and $w\in\cW$:
+\begin{enumerate}
+\item[(a)] $G$ is analytic from $\{\zeta\in E_w:\|\zeta\|_w<2r_3\}$ to $E_w$, $\|G(\zeta)\|_w\le C\|\zeta\|_w^{2q+1}$, and the norm of $dG(\zeta)$ as an operator on $E_w$ is at most $C\|\zeta\|_w^{2q}$.
+\item[(b)] $P_k$ is real for real pairs and bounded by $C$ for $\|\zeta\|_1<2r_3$. It contains only monomials of charge $0$, momentum $0$ and degree at least $2q+2$, and its part of degree $2q+2$ is that of $P$.
+\item[(c)] If $U\in C([0,T];\ell^1_b)$ solves \eqref{eq:nlsk} and $\|U(t)\|_b<r_3$ on $[0,T]$, then $Z=\Phi_k(U)$ satisfies
+\begin{equation}\label{eq:Z}
+Z_m'=-i\,\omega_{k,m}(Z)\,Z_m+G_m(Z)\quad(m\in\Z),\qquad\omega_{k,m}(\zeta):=k^2\omega_m(\zeta/k) .
+\end{equation}
+\item[(d)] If $U\in C([0,T];\ell^1)$ solves \eqref{eq:nlsk}, $\sum_mm^2|U_m(0)|<\infty$ and $\|U(t)\|_1<r_3$ on $[0,T]$, then $Z=\Phi_k(U)$ satisfies
+\begin{equation}\label{eq:Zmod}
+|Z_m(t)|\le|Z_m(0)|+\int_0^t|G_m(Z(t'))|\,dt'\qquad(m\in\Z,\ 0\le t\le T) .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $\|X_P(\zeta)\|_w\le C\|\zeta\|_w^{2q+1}$ for $\|\zeta\|_w\le r_\vphi$. By Lemma~\ref{lem:fields} with $w\equiv1$ and $F=P$ at the point $\Psi_k(\zeta)$ we have $G(\zeta)=d\Phi_k(\Psi_k(\zeta))\bigl[X_P(\Psi_k(\zeta))\bigr]$. If $\zeta\in E_w$, then by Proposition~\ref{prop:birkhoff}(a) and \eqref{eq:dPhi} the right-hand side is in $E_w$ and has the required bound. Cauchy's estimate gives the bound for $dG$.
+
+(b) $P$ is real for real pairs and contains only monomials of charge and momentum $0$, $\Psi_k$ is equivariant and maps real pairs to real pairs, and $\Psi_k(\zeta)=\zeta+O(\|\zeta\|_1^3)$.
+
+(c) By Section~\ref{subsec:conv} $U$ is in $C^1([0,T];\ell^1)$. So $Z'=d\Phi_k(U)[X_{H^c_k}(U)]+d\Phi_k(U)[X_P(U)]$. By Lemma~\ref{lem:fields} with $w=b$ the first term is $X_{h_k}(Z)$ with $h_k=H^c_k\circ\Psi_k=k^4h(\cdot/k)$, and $\partial h_k/\partial v_m=k^3(\partial h/\partial v_m)(\cdot/k)=\omega_{k,m}u_m$. The second term is $G(Z)$.
+
+(d) We claim that for every sequence $U$ with $\|U\|_1<r_3$ and $\sum_mm^2|U_m|<\infty$
+\begin{equation}\label{eq:Re}
+\Re\Bigl(\overline{\Phi_{k,m}(U)}\,\bigl(d\Phi_k(U)[X_{H^c_k}(U)]\bigr)_m\Bigr)=0\qquad(m\in\Z) .
+\end{equation}
+If $\|U\|_b$ is small, then the second factor is $-i\omega_{k,m}(Z)Z_m$ with $Z=\Phi_k(U)$, as in (c), and $\omega_{k,m}(Z)$ is real. So \eqref{eq:Re} holds. On the space of sequences with support in $[-n_0,n_0]$ the vector field $X_{H^c_k}$ is a polynomial map with values in the sequences with support in $[-3n_0,3n_0]$. So the left-hand side of \eqref{eq:Re} is real analytic on the convex set of all $U$ with $\|U\|_1<r_3$ and support in $[-n_0,n_0]$. It vanishes near $0$, hence everywhere. For general $U$ we approximate by truncations; then $X_{H^c_k}$ converges in $\ell^1$. This proves \eqref{eq:Re}. The solution in (d) is in $C^1([0,T];\ell^1)$. By \eqref{eq:Re} and Lemma~\ref{lem:fields} we get $\frac d{dt}|Z_m|^2=2\Re(\bar Z_mG_m(Z))$, and this implies \eqref{eq:Zmod}.
+\end{proof}
+
+By \eqref{eq:omega} we have for $\|\zeta\|_b<2r_2$ and all $k\ge1$
+\begin{equation}\label{eq:omegak}
+\omega_{k,m}(\zeta)=k^2m^2+\lambda\Bigl(2\sum_nu_nv_n-u_mv_m\Bigr)+\omega_{k,m}^*(\zeta),\qquad|\omega_{k,m}^*(\zeta)|\le C_mk^{-2}\|\zeta\|_b^4 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(A)} and \textup{(B1)}]
+Let $w\in\cW$, for example $w_n=e^{a|n|^s}$, and $k=1$. We may assume $A\le2$. Now $C$ depends only on $\vphi$. Let $\|u_0\|_w\le\eps$. First let $u_0$ be a trigonometric polynomial, and let $[0,T_*)$ be the maximal interval on which the solution exists in $\ell^1_w$ and satisfies $\|u(t)\|_w<A\eps$. For small $\eps$ the function $z=\Phi(u)$ satisfies $\bigl|\|z\|_w-\|u\|_w\bigr|\le C\eps^3$ on this interval. We multiply \eqref{eq:Zmod} by $w_m$, sum over $m$ and use Lemma~\ref{lem:full}(a):
+\[
+\|u(t)\|_w\le\|z(0)\|_w+C\int_0^t\|z(t')\|_w^{2q+1}\,dt'+C\eps^3\le\eps+C\eps^3+C\,t\,\eps^{2q+1}\qquad(0\le t<T_*) .
+\]
+If $\vphi$ is affine, then the term with $t$ is absent. Let $A'=\frac{1+A}2$. If $\eps$ is small and $t\le c\,\eps^{-2q}$ with a small $c$, then the right-hand side is at most $A'\eps$. So $T_*>c\,\eps^{-2q}$, and $T_*=\infty$ if $\vphi$ is affine.
+
+For general $u_0$ the solution $u$ is the limit in $C([0,T];\ell^1_w)$ of the solutions with truncated data, on every interval $[0,T]$ on which $\|u(t)\|_w<r_\vphi/2$. So $\|u(t)\|_w\le A'\eps$ on $[0,T]$ if $T\le c\,\eps^{-2q}$ (for every $T$ if $\vphi$ is affine), and the solution can be continued with this bound. Since $\overline{u(-t)}$ is a solution, too, the same holds for negative times.
+\end{proof}
+
+\section{Chains of resonances}\label{sec:chains}
+
+\subsection{Identities}\label{subsec:identities}
+The chains are those of \cite[Section~8]{I26}. Let $J\ge1$, let $\xi_1,\dots,\xi_J>1$, $M_0=1$ and, for $1\le j\le J$,
+\begin{equation}\label{eq:chain}
+\alpha_j=\frac{M_{j-1}}{\xi_j-1},\qquad\beta_j=-\frac{M_{j-1}}{\xi_j},\qquad M_j=M_{j-1}+\alpha_j+\beta_j .
+\end{equation}
+Then $|\beta_j|<\alpha_j$ and $1=M_0<M_1<\dots<M_J$. Since $\alpha_j+\beta_j=M_{j-1}/(\xi_j(\xi_j-1))$, we have
+\begin{equation}\label{eq:prod}
+\alpha_j\beta_j=-M_{j-1}(\alpha_j+\beta_j),\qquad M_j^2=M_{j-1}^2+\alpha_j^2+\beta_j^2 .
+\end{equation}
+The second relation follows from the first, because $(\alpha_j+\beta_j)^2+2M_{j-1}(\alpha_j+\beta_j)=\alpha_j^2+\beta_j^2$. Let $\cL$ be the set of the $2J+1$ labels $0$, $(j,1)$, $(j,2)$, and let $f_0=0$, $f_{(j,1)}=\alpha_j$, $f_{(j,2)}=\beta_j$. We call $j$ the index of $(j,1)$ and $(j,2)$. We regard $\alpha_j,\beta_j,M_j$ as rational functions of $\xi_1,\dots,\xi_j$. ``Identically'' means: as rational functions.
+
+For $0\le j\le i\le J$ let $e^{(j,i)}\in\Z^\cL$ be the vector with $e_{(r,1)}=e_{(r,2)}=1$ for $j<r\le i$, $e_0=-2(i-j)$ and all other components $0$. For $i<j$ let $e^{(j,i)}=-e^{(i,j)}$. Then $\sum_\ell e^{(j,i)}_\ell=0$ and $M_j+\sum_\ell e^{(j,i)}_\ell f_\ell=M_i$.
+
+\begin{lemma}\label{lem:identities}
+\begin{enumerate}
+\item[(a)] The functions $1,\alpha_1,\beta_1,\dots,\alpha_J,\beta_J$ are linearly independent. So $M_i=1+\sum_{j\le i}(\alpha_j+\beta_j)$ is not a linear combination of the $f_\ell$.
+\item[(b)] Let $1\le i\le J$ and $p,p'\in\Z$, let $\Gamma,\Delta$ be functions of $\xi_1,\dots,\xi_{i-1}$, and suppose that $(\Gamma+p\alpha_i+p'\beta_i)^2=\Delta+p\alpha_i^2+p'\beta_i^2$ identically. Then $\Gamma^2=\Delta$ and $p,p'\in\{0,1\}$. If exactly one of $p,p'$ is $1$, then $\Gamma=0$. If $p=p'=1$, then $\Gamma=M_{i-1}$.
+\item[(c)] Let $e\in\Z^\cL$, $\sum_\ell e_\ell=1$ and $(\sum_\ell e_\ell f_\ell)^2=\sum_\ell e_\ell f_\ell^2$ identically. Then $e$ is a unit vector.
+\item[(d)] Let $0\le j\le J$, $e\in\Z^\cL$, $\sum_\ell e_\ell=0$ and $(M_j+\sum_\ell e_\ell f_\ell)^2=M_j^2+\sum_\ell e_\ell f_\ell^2$ identically. Then $e=e^{(j,i)}$ for some $i\in\{0,\dots,J\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In a non-trivial linear relation let $i$ be the largest index such that $\alpha_i$ or $\beta_i$ has a non-zero coefficient. As a function of $\xi_i$, $\alpha_i$ has a pole at $1$ and $\beta_i$ has a pole at $0$, and all other terms do not depend on $\xi_i$. This is a contradiction.
+
+(b) As functions of $\xi_i$, $\alpha_i$ and $\beta_i$ have simple poles at $1$ and at $0$. The terms of order two at these poles give $p^2=p$ and $p'^2=p'$. By \eqref{eq:prod} the rest of the identity is
+\[
+2p(\Gamma-p'M_{i-1})\alpha_i+2p'(\Gamma-pM_{i-1})\beta_i+\Gamma^2-\Delta=0,
+\]
+and $1,\alpha_i,\beta_i$ are linearly independent as functions of $\xi_i$.
+
+(c) If $e_\ell=0$ for all $\ell\ne0$, then $e_0=1$. Otherwise let $i$ be the largest index with $(p,p'):=(e_{(i,1)},e_{(i,2)})\ne(0,0)$, and apply (b), where $\Gamma$ and $\Delta$ are the sums of $e_\ell f_\ell$ and $e_\ell f_\ell^2$ over the labels of smaller index. By (a) $\Gamma\ne M_{i-1}$. So exactly one of $p,p'$ is $1$, and $\Gamma=0$. By (a) $e_\ell=0$ for all $\ell\ne0$ of smaller index, and $e_0=0$ because $\sum_\ell e_\ell=1$.
+
+(d) \emph{Case 1: $(e_{(i,1)},e_{(i,2)})\ne(0,0)$ for some $i>j$.} Take the largest such $i$. Since $M_j$ does not depend on $\xi_i$, we can apply (b) with $\Gamma=M_j+\sum'e_\ell f_\ell$ and $\Delta=M_j^2+\sum'e_\ell f_\ell^2$, where $\sum'$ is the sum over the labels of index less than $i$. By (a) $\Gamma\ne0$. So $p=p'=1$ and $\Gamma=M_{i-1}$, that is, $\sum'e_\ell f_\ell=\sum_{j<r<i}(\alpha_r+\beta_r)$. By (a) and $\sum_\ell e_\ell=0$ we get $e=e^{(j,i)}$.
+
+\emph{Case 2: $e_\ell=0$ for all labels of index greater than $j$.} We show by induction on $j$ that $e=e^{(j,i)}$ for some $i\le j$. For $j=0$ we have $e=0$. Let $j\ge1$ and $(p,p')=(e_{(j,1)},e_{(j,2)})$. By \eqref{eq:chain} and \eqref{eq:prod} the identity in (d) is
+\[
+\bigl(\Gamma+(1+p)\alpha_j+(1+p')\beta_j\bigr)^2=\Delta+(1+p)\alpha_j^2+(1+p')\beta_j^2
+\]
+with $\Gamma=M_{j-1}+\sum'e_\ell f_\ell$ and $\Delta=M_{j-1}^2+\sum'e_\ell f_\ell^2$, where $\sum'$ is the sum over the labels of index less than $j$. We apply (b) with $i=j$. By (a) $\Gamma\ne0$. So either $p=p'=0$ and $\Gamma=M_{j-1}$, and then $e=0$ by (a) and $\sum_\ell e_\ell=0$. Or $p=p'=-1$ and $\Gamma^2=\Delta$. In the second case $e'=e-e^{(j,j-1)}$ vanishes at all labels of index at least $j$, $\sum_\ell e'_\ell=0$, and since $f_0=0$, the relation $\Gamma^2=\Delta$ is the identity in (d) for $j-1$ and $e'$. By induction $e'=e^{(j-1,i)}$ with $i\le j-1$, and $e=e^{(j,j-1)}+e^{(j-1,i)}=e^{(j,i)}$.
+\end{proof}
+
+\subsection{Integer modes}\label{subsec:modes}
+Let the $\xi_j$ be rational, and let $N\ge1$ be an integer such that all $x_\ell:=Nf_\ell$ and $m_j:=NM_j$ are integers. Let $X=\{x_\ell:\ell\in\cL\}$ be the set of the \emph{low} modes, and $L_0=\max_j\alpha_j=\max_\ell|f_\ell|$. By \eqref{eq:chain} and \eqref{eq:prod} we have for $1\le r\le J$, with $x_0=0$,
+\begin{equation}\label{eq:chainres}
+m_r+2x_0=m_{r-1}+x_{(r,1)}+x_{(r,2)},\qquad m_r^2+2x_0^2=m_{r-1}^2+x_{(r,1)}^2+x_{(r,2)}^2 .
+\end{equation}
+A \emph{relation of length $l$} consists of integers $n_1,\dots,n_l$ (the left entries) and $n_1',\dots,n_l'$ (the right entries) with $\sum n_i=\sum n_i'$ and $\sum n_i^2=\sum n_i'^2$.
+
+\begin{lemma}\label{lem:relations}
+There are finitely many polynomials in $(\xi_1,\dots,\xi_J)$, none of them identically zero, such that the following holds for all rational $\xi_1,\dots,\xi_J>1$ with $(q+1)L_0^2<1$ at which none of these polynomials vanishes. The numbers $x_\ell$ are pairwise different, and $m_0,\dots,m_J\notin X$. Moreover:
+\begin{enumerate}
+\item[(R0)] $m_J\ne\sum_\ell e_\ell x_\ell$ for all $e\in\Z^\cL$ with $\sum_\ell e_\ell=1$ and $\sum_\ell|e_\ell|\le2q+1$.
+\item[(R1)] If in a relation of length $l\le2q$ at most one of the $2l$ entries is not in $X$, then all entries are in $X$, and the right entries are a permutation of the left ones.
+\item[(R2)] Suppose that in a relation of length $q+1$ exactly two entries are not in $X$, and that one of them is $m_j$, at the right. Then the other one is at the left, and it is $m_i$ for some $i\in\{0,\dots,J\}$ with $2|i-j|\le q$. There is a multiset $\cC$ of $q-2|i-j|$ elements of $X$ such that the $q$ other left entries and the $q$ other right entries are
+\begin{align*}
+&\{x_{(r,1)},x_{(r,2)}:i<r\le j\}\cup\cC&&\text{and}\quad\{x_0\text{ taken $2(j-i)$ times}\}\cup\cC&&\text{if }i\le j,\\
+&\{x_0\text{ taken $2(i-j)$ times}\}\cup\cC&&\text{and}\quad\{x_{(r,1)},x_{(r,2)}:j<r\le i\}\cup\cC&&\text{if }i\ge j .
+\end{align*}
+Conversely, all these are relations of length $q+1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The functions below are quotients of polynomials with denominators that do not vanish for $\xi_j>1$. ``We put a function on the list'' means its numerator. We put on the list the functions $f_\ell-f_{\ell'}$ with $\ell\ne\ell'$, and $M_J-\sum e_\ell f_\ell$ with $e$ as in (R0). They are not identically zero by Lemma~\ref{lem:identities}(a). Since $|f_\ell|\le L_0<1\le M_j$, we have $m_j\notin X$.
+
+(R1) By symmetry we may assume that $n_1,\dots,n_l,n_1',\dots,n_{l-1}'\in X$. Let $e_\ell$ be the number of the left entries equal to $x_\ell$ minus the number of $i<l$ with $n_i'=x_\ell$. Then $\sum e_\ell=1$, $\sum|e_\ell|\le4q-1$, $n_l'=N\sum e_\ell f_\ell$ and $n_l'^2=N^2\sum e_\ell f_\ell^2$. So the function $(\sum e_\ell f_\ell)^2-\sum e_\ell f_\ell^2$ vanishes at our point. We put all functions of this form with $\sum e_\ell=1$ and $\sum|e_\ell|\le4q-1$ on the list, unless they are identically zero. So our function is identically zero, and $e$ is a unit vector by Lemma~\ref{lem:identities}(c). This is (R1).
+
+(R2) If the second entry $n'\notin X$ were at the right, then $m_j^2\le\sum n_i^2\le(q+1)N^2L_0^2<N^2\le m_j^2$, a contradiction. So $n'$ is at the left. Let $e_\ell$ be the number of the $q$ other right entries equal to $x_\ell$ minus the number of the $q$ other left entries equal to $x_\ell$. Then $\sum e_\ell=0$, $\sum|e_\ell|\le2q$, $n'=N(M_j+\sum e_\ell f_\ell)$ and $n'^2=N^2(M_j^2+\sum e_\ell f_\ell^2)$. We put on the list all functions $(M_j+\sum e_\ell f_\ell)^2-M_j^2-\sum e_\ell f_\ell^2$ with $0\le j\le J$, $\sum e_\ell=0$ and $\sum|e_\ell|\le2q$ that are not identically zero. By Lemma~\ref{lem:identities}(d) $e=e^{(j,i)}$ and $n'=m_i$ for some $i$. Let $\cC$ be the common part of the two multisets. It has $q-\sum_\ell\max(e_\ell,0)=q-2|i-j|$ elements. The converse follows from \eqref{eq:chainres}.
+\end{proof}
+
+\section{Transfer along a chain}\label{sec:transfer}
+
+We fix $J$ and a rational point as in Lemma~\ref{lem:relations}, and with it $N$, $X$ and $m_0,\dots,m_J$.
+
+\begin{proposition}\label{prop:transfer}
+Let $\vphi$ be not affine. There are $\tau_0,c_1,\vrho\in(0,1)$ and $C_2\ge1$, which depend only on $\vphi$ and the chosen point, such that the following holds for all integers $k\ge1$ and all $\rho,\eta>0$ with
+\begin{equation}\label{eq:cond}
+\rho\le\vrho,\qquad\rho^{2q+1}\le\vrho\,\eta,\qquad\eta\le\vrho\,\rho^q .
+\end{equation}
+There is a sequence $Z^0$ with $0<Z^0_x\le2\rho$ for $x\in X$, $Z^0_{m_0}=\eta$ and $Z^0_m=0$ for all other $m$, such that the solution $U$ of \eqref{eq:nlsk} with $U(0)=\Psi_k(Z^0)$ exists on $[0,T]$, $T=\tau_0\rho^{-2q}$, and satisfies $\|U(t)\|_b\le C_2\rho$ there and $|U_{m_J}(T)|\ge c_1\eta$. If $\vphi'(0)=0$, then the condition $\eta\le\vrho\rho^q$ can be replaced by $\eta\le\vrho\rho$.
+\end{proposition}
+
+\begin{proof}
+In this proof $C$ depends only on $\vphi$ and the chosen point, and not on $k,\rho,\eta,t$ and $\tau_0\in(0,1)$. By $o(1)$ we denote quantities that tend to $0$ if $\tau_0$ is fixed and $\rho$, $\rho^{2q+1}/\eta$ and $\eta/\rho^q$ (or $\eta/\rho$ if $\lambda=0$) tend to $0$, uniformly in $k\ge1$ and $t\in[0,T]$. We may assume $\rho^{2q+1}\le\eta\le\rho$. The condition $\eta\le\vrho\rho^q$ is used only in \eqref{eq:detuning}.
+
+\emph{Step 1: the matrix $\cA$ and the choice of $\tau_0$.} Let $0\le i,j\le J$. For $2|i-j|\le q$ and $I=(I_x)_{x\in X}$ let
+\[
+s_{ji}(I)=(q+1)\sum_\cC c_{\mathrm l}(\cC)\,c_{\mathrm r}(\cC)\prod_{x\in\cC}I_x,
+\]
+where $\cC$ runs through the multisets of $q-2|i-j|$ elements of $X$, and $c_{\mathrm l}(\cC)$ and $c_{\mathrm r}(\cC)$ are the numbers of different orderings of the $q$ other left and of the $q$ other right entries in (R2). For $2|i-j|>q$ let $s_{ji}=0$. Let $a_{ji}=s_{ji}(1,\dots,1)$ and $\cA=(a_{ji})_{0\le i,j\le J}$. This is a symmetric matrix with entries $\ge0$, and $a_{j,j\pm1}>0$ because $q\ge2$. So $(\cA^J)_{J0}>0$. The entire function $\tau\mapsto[\exp(-i\mu\tau\cA)]_{J0}$ is not identically zero, because its derivative of order $J$ at $0$ is $(-i\mu)^J(\cA^J)_{J0}$. So we can choose $\tau_0$ as small as we like such that $c_*:=\bigl|[\exp(-i\mu\tau_0\cA)]_{J0}\bigr|>0$.
+
+\emph{Step 2: a priori bound.} We take $Z^0_x=\sqrt{I^0_x}$ with $I^0_x=\rho^2(1+\nu_x)$ and $\nu_x=O(\rho^2)$ for $x\in X$; the numbers $\nu_x$ are chosen in Step~6. Then $\|Z^0\|_b\le C\rho$. Let $U(0)=\Psi_k(Z^0)$ and $Z=\Phi_k(U)$, so $Z(0)=Z^0$. As in the proof of (B1), \eqref{eq:Zmod} and Lemma~\ref{lem:full}(a) with $w=b$ show that $U$ exists on $[0,T]$ and $\|U\|_b+\|Z\|_b\le C\rho$ there, if $\tau_0$ is smaller than a constant that depends only on $\vphi$ and the chosen point, and $\rho$ is small. We fix $\tau_0$ with this property and with $c_*>0$. By Lemma~\ref{lem:full}(c) equation \eqref{eq:Z} holds. Put
+\[
+\Theta_m(t)=\int_0^t\omega_{k,m}(Z(t'))\,dt',\qquad Y_m=e^{i\Theta_m}Z_m,\qquad\text{so that}\quad Y_m'=e^{i\Theta_m}G_m(Z) .
+\]
+Then $\|Y'\|_b\le C\rho^{2q+1}$. The indices $m\notin X$ are called \emph{outside}. Let $Z_X=(Z_x)_{x\in X}$ and $y=\sum_{m\notin X}b_m|Z_m|$.
+
+\emph{Step 3: non-resonant monomials.} Let $\fm(Z)=\prod_{i=1}^lZ_{n_i}\prod_{i=1}^l\bar Z_{n_i'}$ be a monomial of $P_k$. Then $\fm(Z)=e^{i\Theta_\fm}\fm(Y)$ with $\Theta_\fm=\sum_i\Theta_{n_i'}-\sum_i\Theta_{n_i}$, and by \eqref{eq:omegak} $\Theta_\fm'=k^2\Omega+O(\rho^2)$ with $\Omega=\sum n_i'^2-\sum n_i^2\in\Z$. We call $\fm$ \emph{resonant} if $\Omega=0$, that is, if the $n_i$ and $n_i'$ form a relation. The functions $\omega_{k,m}$ depend only on the products $|Z_n|^2=|Y_n|^2$. So \eqref{eq:omegak}, Cauchy's estimate and the bound for $Y'$ give $|\Theta_\fm''|\le C\rho^{2q+2}$. (These constants depend on $\fm$. But we use them only for finitely many $\fm$, which depend only on $q$ and the chosen point.) If $\Omega\ne0$, then $|\Theta_\fm'|\ge\frac12$ for small $\rho$. Since $T\sup|\Theta_\fm''|\le C$, integration by parts gives for every $C^1$ function $f$
+\begin{equation}\label{eq:parts}
+\Bigl|\int_0^te^{i\Theta_\fm}f\,dt'\Bigr|\le C\bigl(\sup|f|+T\sup|f'|\bigr)\qquad(\fm\text{ not resonant},\ 0\le t\le T) .
+\end{equation}
+
+\emph{Step 4: the contributions of the monomials.} For $m\in\Z$ we have $Y_m'=-ie^{i\Theta_m}(\partial P_k/\partial\bar Z_m)(Z)$. We sort the monomials $\fm$ of $P_k$ that contain $\bar Z_m$ by their degree $2l$ and by the number $o$ of the outside factors of $\partial\fm/\partial\bar Z_m$. We claim that $y\le C\eta$ on $[0,T]$, and that the monomials contribute to $Y_m(t)-Y_m(0)$ at most
+\begin{equation}\label{eq:contrib}
+\begin{array}{ll}
+C\rho^{2q+1}&\text{if }o=0,\text{ without the resonant monomials of degree $2l\le4q$};\\
+C(\rho^{2q}\eta+\rho^{2q+1})&\text{if }o=1,\text{ without the resonant monomials of degree $2l\le4q$};\\
+C\rho^2\eta&\text{if }o=1\text{ and }2l\ge2q+4;\\
+C\eta^2/\rho&\text{if }o\ge2 .
+\end{array}
+\end{equation}
+Here $C$ may depend on $m$, but the first bound also holds for the sum over $m$ with the weights $b_m$.
+
+By Lemma~\ref{lem:full}(b) and Cauchy's estimate the coefficients of the monomials of a given degree are bounded uniformly in $k$. Since the momentum is $0$, there are only finitely many $\fm$ with $2l\le4q$ and $o=0$, and for every $m$ only finitely many with $2l\le4q$ and $o=1$. If such an $\fm$ is not resonant, then we apply \eqref{eq:parts}, because $e^{i\Theta_m}(\partial\fm/\partial\bar Z_m)(Z)=e^{i\Theta_\fm}f$ with $f=(\partial\fm/\partial\bar Z_m)(Y)$. For $o=0$ we have $|f|\le C\rho^{2l-1}$ and $|f'|\le C\rho^{2l-2}\rho^{2q+1}$, and $l\ge q+1$. This gives the first bound for $2l\le4q$. The terms with $o=0$ and $2l>4q$ are the terms of degree at least $4q+1$ of $G_m(Z_X)$. By Lemma~\ref{lem:full}(a) they contribute at most $CT\rho^{4q+1}\le C\rho^{2q+1}$. This proves the first bound.
+
+Now let $m\notin X$. By (R1) no $\fm$ with $o=0$ and $2l\le4q$ is resonant. The terms with $o\ge1$ add up to $G_m(Z)-G_m(Z_X)$, and $\sum_mb_m|G_m(Z)-G_m(Z_X)|\le C\rho^{2q}y$ by Lemma~\ref{lem:full}(a). Hence $y(t)\le b_{m_0}\eta+C\rho^{2q+1}+C\rho^{2q}\int_0^ty\,dt'$, so $y\le C\eta$ by Gronwall's inequality, because $\rho^{2q}T\le1$ and $\rho^{2q+1}\le\eta$.
+
+If $o=1$ and $\fm$ is not resonant, then $|f|\le C\rho^{2l-2}\eta$ and $|f'|\le C(\rho^{2l-3}\eta+\rho^{2l-2})\rho^{2q+1}$, and \eqref{eq:parts} gives the second bound for $2l\le4q$. By Lemma~\ref{lem:full}(a) and Cauchy's estimate the sum of all terms of $G_m(Z)$ of degree at least $d$ with at least $o$ outside factors is at most $C\rho^{d-o}y^o$. This proves the rest.
+
+\emph{Step 5: the low modes.} Let $x\in X$ and $I_x=|Z_x|^2$. By (R1) a resonant monomial of degree $2l\le4q$ with at most one outside factor is a product of the numbers $I_{x'}$, $x'\in X$. These terms of $P_k$ add up to a polynomial $\cQ(I)$ in $I=(I_x)_{x\in X}$, with coefficients that are bounded uniformly in $k$, and real because $P_k$ is real. They contribute $-i(\partial\cQ/\partial I_x)Y_x$ to $Y_x'$. So with the real function $B_x(t)=\int_0^t(\partial\cQ/\partial I_x)(I(t'))\,dt'$ we have $(e^{iB_x}Y_x)'=e^{iB_x}g_x$, where $|\int_0^tg_x\,dt'|\le C(\rho^{2q+1}+\eta^2/\rho)$ by \eqref{eq:contrib}. Since $T\sup|B_x'|\le CT\rho^{2q}\le C$, integration by parts gives for $0\le t\le T$
+\begin{equation}\label{eq:yI}
+|e^{iB_x(t)}Y_x(t)-Y_x(0)|\le C(\rho^{2q+1}+\eta^2/\rho),\qquad|I_x(t)-I_x(0)|\le C(\rho^{2q+2}+\eta^2) .
+\end{equation}
+In particular $I_x(t)=\rho^2(1+o(1))$. By Lemma~\ref{lem:full}(b) the part of lowest degree of $\cQ$ is
+\[
+\cQ_{q+1}(I)=\frac\mu{q+1}\sum_{|\alpha|=q+1}\Bigl(\frac{(q+1)!}{\alpha!}\Bigr)^2I^\alpha .
+\]
+This is a symmetric function of the $I_x$. So at $I=(\rho^2,\dots,\rho^2)$ the derivative $\partial\cQ_{q+1}/\partial I_x$ is the same number $\mu\kappa_0\rho^{2q}$ for all $x\in X$, where $\kappa_0$ depends only on $q$ and $J$. Hence $B_x(t)=\mu\kappa_0\rho^{2q}t+o(1)$, and by \eqref{eq:yI}
+\begin{equation}\label{eq:low}
+Y_x(t)=\rho\,e^{-i\mu\kappa_0\rho^{2q}t}(1+o(1))\qquad(x\in X,\ 0\le t\le T) .
+\end{equation}
+
+\emph{Step 6: tuning.} For $1\le r\le J$ let
+\[
+\cF_r=\omega_{k,m_r}-\omega_{k,m_{r-1}}+2\omega_{k,x_0}-\omega_{k,x_{(r,1)}}-\omega_{k,x_{(r,2)}} .
+\]
+By \eqref{eq:chainres} the terms $k^2m^2$ cancel. For pairs with support in $X$, $\cF_r$ is a power series $F_{k,r}(I)$ in the products $I_x=u_xv_x$, $x\in X$, with real coefficients. By \eqref{eq:omegak}, with $I_\ell:=I_{x_\ell}$,
+\begin{equation}\label{eq:F}
+F_{k,r}(I)=\lambda\bigl(I_{(r,1)}+I_{(r,2)}-2I_0\bigr)+E_{k,r}(I),\qquad|E_{k,r}(I)|\le C|I|^2,\quad|dE_{k,r}(I)|\le C|I|
+\end{equation}
+for small $|I|$, uniformly in $k$, because $E_{k,r}(I)=k^2E_{1,r}(I/k^2)$. If $\lambda=0$, then $\omega_{k,m}=k^2m^2$ and $\cF_r=0$, and we take $\nu=0$. Let $\lambda\ne0$. We take $\nu_x=0$ for $x=x_0$ and $x=x_{(r,2)}$, and look for $\nu_{(r,1)}:=\nu_{x_{(r,1)}}$ such that $F_{k,r}(I^0)=0$ for $1\le r\le J$, that is,
+\[
+\nu_{(r,1)}=-\frac1{\lambda\rho^2}\,E_{k,r}\bigl((\rho^2(1+\nu_x))_{x\in X}\bigr)\qquad(1\le r\le J) .
+\]
+By \eqref{eq:F} for small $\rho$ the right-hand side is a contraction of a ball $\max_r|\nu_{(r,1)}|\le C\rho^2$ of $\R^J$ into itself. So there is a solution, and $\nu=O(\rho^2)$. This fixes $Z^0$. Note that we tune the actions of $Z(0)$, not those of $U(0)=\Psi_k(Z^0)$. They may differ by terms of order $\rho^4$, and these are not small compared with $\rho^{2q}$.
+
+Only products $u_mv_m$ occur in $\cF_r$. So $\tau\mapsto\cF_r(Z_X+\tau(Z-Z_X))$ is an even function that is analytic and bounded for complex $|\tau|\le c/y$, and $|\cF_r(Z)-\cF_r(Z_X)|\le Cy^2$. Together with \eqref{eq:F}, $F_{k,r}(I^0)=0$ and \eqref{eq:yI} we get $|\cF_r(Z(t))|\le C(\rho^{2q+2}+\eta^2)$ and
+\begin{equation}\label{eq:detuning}
+\int_0^T|\cF_r(Z(t))|\,dt\le C(\rho^2+\eta^2\rho^{-2q})=o(1)\qquad(1\le r\le J) .
+\end{equation}
+If $\lambda=0$, then the integral is $0$.
+
+\emph{Step 7: the chain.} Let $V_j=Y_{m_j}$ for $0\le j\le J$. Then $V_j(0)=\eta\delta_{j0}$ and $|V_j|\le C\eta$. For $m=m_j$ no monomial with $o=0$ and $2l\le4q$ is resonant, by (R1). So by \eqref{eq:contrib} all monomials together contribute $\eta\,o(1)$ to $V_j(t)-V_j(0)$, except for the resonant ones with $o=1$ and $2l=2q+2$. By Lemma~\ref{lem:full}(b) the part of degree $2q+1$ of $\partial P_k/\partial\bar Z_{m_j}$ is
+\[
+\mu\sum_{n_1+\dots+n_{q+1}=m_j+n_1'+\dots+n_q'}Z_{n_1}\cdots Z_{n_{q+1}}\bar Z_{n_1'}\cdots\bar Z_{n_q'} .
+\]
+By (R2) the resonant terms with exactly one outside factor have this factor among the $Z_{n_i}$, where it can have $q+1$ places, and it is $Z_{m_i}$ with $2|i-j|\le q$. The sum of these terms is $\mu\sum_i\cG_{ji}(Z)\,s_{ji}(I)\,Z_{m_i}$ with
+\[
+\cG_{ji}(Z)=\prod_{i<r\le j}Z_{x_{(r,1)}}Z_{x_{(r,2)}}\bar Z_{x_0}^{\,2}\quad(i\le j),\qquad\cG_{ji}=\overline{\cG_{ij}}\quad(i>j) .
+\]
+Let $i<j$. By the definition of $\cF_r$ and by \eqref{eq:detuning}
+\[
+\Theta_{m_j}-\Theta_{m_i}-\sum_{i<r\le j}\bigl(\Theta_{x_{(r,1)}}+\Theta_{x_{(r,2)}}-2\Theta_{x_0}\bigr)=\int_0^t\sum_{i<r\le j}\cF_r(Z)\,dt'=o(1) .
+\]
+So $e^{i\Theta_{m_j}}\cG_{ji}(Z)Z_{m_i}=(1+o(1))\,\cG_{ji}(Y)V_i$. By \eqref{eq:low} $\cG_{ji}(Y)=\rho^{4(j-i)}(1+o(1))$, because for every $r$ there are two factors $Y$ and two factors $\bar Y$, and their common phases cancel. The case $i>j$ is the same. Moreover $s_{ji}(I)=\rho^{2q-4|i-j|}(a_{ji}+o(1))$, because $s_{ji}$ is homogeneous of degree $q-2|i-j|$. Altogether, for $0\le j\le J$ and $0\le t\le T$,
+\begin{equation}\label{eq:V}
+V_j(t)=\eta\,\delta_{j0}-i\mu\rho^{2q}\int_0^t\sum_{i=0}^J\bigl(a_{ji}+o(1)\bigr)V_i(t')\,dt'+\eta\,o(1) .
+\end{equation}
+The function $W(t)=\eta\exp(-i\mu\rho^{2q}t\cA)\mathbf e_0$ solves \eqref{eq:V} without the terms $o(1)$. Since $|V|\le C\eta$ and $\rho^{2q}T=\tau_0$, Gronwall's inequality gives $|V-W|\le\eta\,o(1)$ on $[0,T]$. So $|Z_{m_J}(T)|=|V_J(T)|\ge(c_*-o(1))\eta$.
+
+\emph{Step 8: back to $U$.} We have $U=Z+(\Psi_k(Z)-Z)$. The component of $\Psi_k(Z)-Z$ with index $m_J$ contains only monomials of charge $1$, momentum $m_J$ and odd degree $d\ge3$. If all factors of such a monomial are in $X$, then $m_J=\sum e_\ell x_\ell$ with $\sum e_\ell=1$ and $\sum|e_\ell|\le d$. By (R0) this is impossible for $d\le2q+1$, and the monomials with $d\ge2q+3$ contribute at most $C\rho^{2q+3}\le C\rho^2\eta$. The monomials with an outside factor contribute at most $C\rho^2y\le C\rho^2\eta$. So $|U_{m_J}(T)|\ge(c_*-o(1))\eta$, and this is at least $c_1\eta$ with $c_1=\frac12\min(c_*,1)$ if $\vrho$ is small enough.
+\end{proof}
+
+\section{End of the proof}\label{sec:end}
+
+\begin{proof}[Proof of \textup{(B2)}]
+Let $a>0$, $0<s\le1$, $\vth\in(0,1)$, $B>0$ and $\delta>0$.
+
+\emph{The chain.} For $r>1$ and $\xi_j=1+rM_{j-1}$ $(j=1,2,\dots)$ we have $\alpha_j=\frac1r$ for all $j$, and
+\[
+M_j-M_{j-1}=\frac{M_{j-1}}{\xi_j(\xi_j-1)}=\frac1{r(1+rM_{j-1})}\ge\frac1{r(1+r)M_{j-1}},\qquad\text{hence}\quad M_J^2\ge1+\frac{2J}{r(1+r)} .
+\]
+At this point $L_0=\frac1r$. Put $\gamma=1-qL_0^s$. First we fix $r$ so large that
+\begin{equation}\label{eq:choice}
+(q+1)L_0^2<1,\qquad\gamma>\tfrac12,\qquad\frac{q(2q-1)L_0^s}\gamma<\delta,
+\end{equation}
+and then $J$ so large that $\vth M_J^s>B+3$. These are finitely many strict inequalities between continuous functions of $(\xi_1,\dots,\xi_J)$, so they hold in a neighbourhood of the point. The zero set of a non-zero polynomial has no interior points. So this neighbourhood contains a rational point at which none of the polynomials of Lemma~\ref{lem:relations} vanishes. We fix this point, with $N$, $X$, $m_j$ and the constants of Proposition~\ref{prop:transfer}. All this does not depend on $\eps$.
+
+\emph{The data.} For $k\ge1$ let $K=kN$ and $w_m=e^{a(k|m|)^s}$, which is a weight in $\cW$. For $x\in X$ we have $w_x\le\Lambda:=e^{aK^sL_0^s}$. Moreover $w_{m_j}=e^{aK^sM_j^s}$, in particular $w_{m_0}=e^{aK^s}$. Let $C_3=8J+6$ and
+\[
+\rho=\frac\eps{C_3\Lambda},\qquad\eta=\frac\eps{C_3e^{aK^s}},
+\]
+and let $k$ be the least integer $\ge1$ with $aK^s\gamma\ge(q-\frac12)\log\frac1\eps$. Since $k^s-(k-1)^s\le1$, for small $\eps$ we have
+\begin{equation}\label{eq:K}
+\eps^{-(q-\frac12)}\le e^{aK^s\gamma}\le C\eps^{-(q-\frac12)},
+\end{equation}
+where $C$, also below, does not depend on $\eps$. So $\rho\le\eps$, and
+\[
+\frac\eta{\rho^q}=C_3^{q-1}\eps^{1-q}e^{-aK^s\gamma}\le C\eps^{1/2},\qquad\frac{\rho^{2q+1}}\eta\le\eps^{2q}e^{aK^s}\le C\eps^{2q-(q-\frac12)/\gamma}\le C\eps,
+\]
+because $\gamma>\frac12$. So \eqref{eq:cond} holds for small $\eps$. Let $Z^0$ and $U$ be as in Proposition~\ref{prop:transfer}. Then
+\[
+\|Z^0\|_w\le(2J+1)2\rho\Lambda+\eta w_{m_0}=\frac{4J+3}{C_3}\,\eps=\frac\eps2 ,
+\]
+so $\|U(0)\|_w\le\frac\eps2+C_1\eps^3\le\eps$ for small $\eps$, by Proposition~\ref{prop:birkhoff}(a) for $\Psi_k$. The function $u(t,x)=U(t,kx)$ solves \eqref{eq:nls} on $[0,T]$, $T=\tau_0\rho^{-2q}$, and $\|u(0)\|_{a,s,1}=\|U(0)\|_w\le\eps$. Moreover, $\sum_n|u_n(t)|=\|U(t)\|_1\le C_2\rho\le\frac\eps2$ for small $\eps$, because $\Lambda\to\infty$ as $\eps\to0$.
+
+\emph{Time and growth.} By \eqref{eq:K} and \eqref{eq:choice} we have for small $\eps$
+\[
+T=\tau_0C_3^{2q}\eps^{-2q}\bigl(e^{aK^s\gamma}\bigr)^{2qL_0^s/\gamma}\le C\eps^{-2q-q(2q-1)L_0^s/\gamma}\le\eps^{-2q-\delta} .
+\]
+Since $km_J=KM_J$, $\vth M_J^s-1>B+2$ and $\frac1\gamma(q-\frac12)\ge1$, we have
+\[
+e^{\vth a|km_J|^s}|u_{km_J}(T)|\ge c_1\eta\,e^{\vth aK^sM_J^s}=\frac{c_1}{C_3}\,\eps\,e^{aK^s(\vth M_J^s-1)}\ge\frac{c_1}{C_3}\,\eps\,\eps^{-(B+2)}\ge2\eps^{-B}
+\]
+for small $\eps$.
+
+\emph{Trigonometric polynomials.} Let $u_0$ be the truncation of $u(0)$ to the modes $|n|\le n_0$. Then $\|u_0\|_{a,s,1}\le\eps$. Since $\|u(t)\|_1\le\frac\eps2$ on $[0,T]$, for fixed $\eps$ and $n_0\to\infty$ the solutions with these data exist on $[0,T]$ and converge to $u$ in $C([0,T];\ell^1)$. So for large $n_0$ their $\ell^1$ norm is at most $\eps$ on $[0,T]$, and at the time $T$ the coefficient with index $km_J$ is at least half as large as that of $u$. This proves (B2).
+\end{proof}
+
+\begin{proof}[Proof of \textup{(B3)}]
+Let $\lambda=0$. We take $\xi_j=1+rM_{j-1}$ with $r=2q$, so that $(q+1)L_0^2<1$, then $J$ with $\vth M_J^s>1$, and then, as above, a rational point nearby at which these two inequalities hold and none of the polynomials of Lemma~\ref{lem:relations} vanishes. Define $K,w,\Lambda,C_3,\rho,\eta$ as above. Then $\eta/\rho=e^{-aK^s(1-L_0^s)}$. Since $0<L_0<1$, we can fix $k$, independently of $\eps$, so large that
+\[
+\frac\eta\rho\le\vrho,\qquad\frac{C_2}{C_3\Lambda}\le1,\qquad\frac{c_1}{C_3}\,e^{aK^s(\vth M_J^s-1)}\ge A .
+\]
+Now $\rho$ and $\eta$ are constant multiples of $\eps$. So $\rho\le\vrho$ and $\rho^{2q+1}\le\vrho\eta$ for small $\eps$, and Proposition~\ref{prop:transfer} applies. Since $\lambda=0$, we have $\Psi=\mathrm{id}$, and $U(0)=Z^0$ has finite support. So $u_0=u(0)$ is a trigonometric polynomial. As above, $\|u_0\|_{a,s,1}\le\eps$, $\|u(t)\|_1\le C_2\rho\le\eps$ on $[0,T]$, $T=\tau_0\rho^{-2q}=\tau_0(C_3\Lambda)^{2q}\eps^{-2q}$, and
+\[
+e^{\vth a|km_J|^s}|u_{km_J}(T)|\ge\frac{c_1}{C_3}\,\eps\,e^{aK^s(\vth M_J^s-1)}\ge A\eps .\qedhere
+\]
+\end{proof}
+
+\section*{Provenance}
+The proof was generated by an AI system (Grok Bot using Grok Build) on 22 December 2026. It is unrefereed, and no human has checked it. Other AI agents checked it on the same day.
+
+\emph{Audit.} A second agent, which had no part in finding the proof, checked a longer version of it line by line, with the task to refute it, and found no gap. Its corrections concerned the introduction, above all the credits and the claims of novelty. The present text is shorter. The computation of $h_4$ in the proof of Lemma~\ref{lem:freq} and the estimates in Steps~4 and~5 of the proof of Proposition~\ref{prop:transfer} are written differently. The same agent compared the two versions, read the present text line by line, and found no error in the proof.
+
+\emph{Independent proof.} A third agent saw the statement of Theorem~\ref{thm:main} and a hint of one sentence, which named the Birkhoff coordinates of the cubic equation and the tuning of the low modes, but not our proof. It had found an independent proof of \cite[Theorems~1 to~3]{I26} before. It proved all parts of Theorem~\ref{thm:main}, without Birkhoff coordinates from the literature. For (A) it uses, for both signs of $\vphi'(0)$, that the gaps between pairs of periodic eigenvalues of the Zakharov--Shabat operator do not change in time. For (B) it uses a normal form of finite order for the squared gaps, chains of resonances of degree six, and a tuning.
+
+\emph{Computations.} The proof uses no computations. As a sanity check, Lemma~\ref{lem:relations} was tested exactly for some parameters, and Proposition~\ref{prop:transfer} was compared with simulations for $q=3$.
+
+\emph{Sources.} The papers in the list of references were read at the cited places, \cite{Bam99} in the preprint version mp\_arc 98-153. We did not read the book of Gr\'ebert and Kappeler that is mentioned in Section~\ref{subsec:known}. The paper \cite{I26} was generated by the same AI system and is unrefereed. We use the numbering of the arXiv versions.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bam99]{Bam99} D.~Bambusi, \emph{Nekhoroshev theorem for small amplitude solutions in nonlinear Schr\"odinger equations}, Math. Z. \textbf{230} (1999), no.~2, 345--387.
+
+\bibitem[BC25]{BC25} J.~Bernier and N.~Camps, \emph{Long time stability for cubic nonlinear Schr\"odinger equations on non-rectangular flat tori}, J. \'Ec. polytech. Math. \textbf{12} (2025), 713--800; arXiv:2402.04122.
+
+\bibitem[BP26]{BP26} J.~Bernier and M.~Procesi, \emph{Lagrangian invariant tori for completely resonant nonlinear Schr\"odinger equations}, preprint (October 2026), not refereed; arXiv:2610.26044.
+
+\bibitem[GT12]{GT12} B.~Gr\'ebert and L.~Thomann, \emph{Resonant dynamics for the quintic nonlinear Schr\"odinger equation}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{29} (2012), no.~3, 455--477; arXiv:1111.6827.
+
+\bibitem[I26]{I26} \emph{Small analytic data for the cubic-quintic nonlinear Schr\"odinger equation on the circle: most, but not all, are stable for a long time}, curated by P.~Ivanisvili, 22 December 2026, AI-generated manuscript, not refereed.
+
+\bibitem[KLTZ09]{KLTZ09} T.~Kappeler, P.~Lohrmann, P.~Topalov and N.~T.~Zung, \emph{Birkhoff coordinates for the focusing NLS equation}, Comm. Math. Phys. \textbf{285} (2009), no.~3, 1087--1107.
+
+\bibitem[LX24]{LX24} J.~Liu and D.~Xiang, \emph{Exact global control of small divisors in rational normal form}, Nonlinearity \textbf{37} (2024), no.~7, 075020; arXiv:2307.12652.
+
+\bibitem[Mas18]{Mas18} A.~Maspero, \emph{Tame majorant analyticity for the Birkhoff map of the defocusing nonlinear Schr\"odinger equation on the circle}, Nonlinearity \textbf{31} (2018), no.~5, 1981--2030; arXiv:1707.01668.
+
+\end{thebibliography}
+
+\end{document}

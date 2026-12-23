@@ -1,0 +1,10 @@
+A  Theorem 21: 300 random simple binary trees, annihilator of the g_Q = M(T,W) in all cases; largest p/(1-p) at a full node: 1e+06
+A  forests: restriction M(T^,W^) -> M(T,W) is injective (norm = maximum over the same leaves) and the dimensions agree, 60 cases
+B  Theorem 1: 60 random sets A (levels < K <= 5): E_K = M(T_K,W), E_L(E_K) in E_K, projection x - mean stays in E
+F  rank of f -> 1_Q f modulo {f : int f h_I = 0, I in A} is 0 or 1 in all cases
+C  Prop. 22: 200 random equal-path graphs, 600 functions; Lip(f) = max|x_f(e)|, relations, dimensions, surjectivity: OK; largest ratio of edge lengths 1.0e+33
+D  Remark 18: simple s-t paths have [3, 3, 3, 5] edges; dist(s,t) = 1; every edge on a path of length 1; equal-path condition fails for all 15 pairs of terminals; dim Lip_0(Gamma_K) = dim M(T_K,W): 5 (K=1), 33 (K=2)
+E  countable branching: 15 inclusions Gamma_{K,b} -> Gamma_{K,b+1}, Gamma_{K+1,b} are isometric (up to 131 vertices)
+E  diamond graphs: V_{K-1} in V_K isometric for K <= 4 (172 vertices); the equal-path condition holds
+E  Laakso graphs: V_{K-1} in V_K isometric for K <= 3 (174 vertices); the equal-path condition holds
+ALL CHECKS PASSED

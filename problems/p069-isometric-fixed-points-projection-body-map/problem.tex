@@ -62,23 +62,48 @@ For which Banach space X is B$_{X}$ = Z(Z($\cdots{}$(Z(K$_{k}$)))) [k-fold] for 
 \paragraph{Short form recorded in the catalog index.} Isometric characterization of the zonotope/projection map.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence updated on 22~December 2026.
 
-Pointer in the status table: Weil 1971 (polytopes); Ivaki, Mathematika 64 (2018).
+Pointer in the status table: Weil 1971 (polytopes); Saroglou--Zvavitch, JFA 272 (2017); Ivaki, Mathematika 64 (2018).
 
 \paragraph{Evidence}
 \begin{itemize}
 \item The question asks for which X the space with ball Z(B$_{X}$) is isometric to X, i.e. fixed points of the projection-body map modulo GL(n).
-\item Polytopes: Weil (1971). Local uniqueness near the ball for $\Pi{}${}$^{2}$K = cK: Ivaki, Mathematika 64 (2018). Related: Ortega-Moreno--Schuster, arXiv:2104.11552; arXiv:2605.25666 (2026, L$_{p}$ versions).
+\item Polytopes: W. Weil, "{\"{U}}ber die Projektionenk{\"{o}}rper konvexer Polytope", Arch. Math. 22 (1971) 664--672. For a polytope K, the body $\Pi{}${}$^{2}$K is homothetic to K if and only if K is a linear image of a Cartesian product of planar symmetric polygons and segments (as quoted by Saroglou and Zvavitch, see the next item).
+\item C. Saroglou, A. Zvavitch, "Iterations of the projection body operator and a remark on Petty's conjectured projection inequality", J. Funct. Anal. 272 (2017) 613--630, arXiv:1511.03381. The introduction says about Weil's theorem: "But no other description of fixed points of projection body operator is known". Theorem 1.1: let n $\ge{}$ 3, let K have an absolutely continuous surface area measure, and let its curvature function be close enough to 1 after a linear map; then \(\Pi^mK\) tends to the Euclidean ball in the Banach--Mazur distance. The introduction also quotes Schneider's inequality \(P(K)\ge P(\Pi K)\) for the affine invariant \(P(K)=|\Pi K|/|K|^{n-1}\), with equality if and only if K is homothetic to \(\Pi^2K\).
+\item Local uniqueness near the ball for $\Pi{}${}$^{2}$K = cK: Ivaki, Mathematika 64 (2018). Related: Ortega-Moreno--Schuster, arXiv:2104.11552; arXiv:2605.25666 (2026, L$_{p}$ versions).
 \item For the intersection-body operator, the analogous question was solved by Milman--Shabelman--Yehudayoff, arXiv:2408.08171. No projection-body analogue was found.
+\item\sloppy Added on 22~December 2026: problem N108 of the public collection \texttt{paatai/nazarov-problems}, "Fixed points of the projection body operator in \(\R^3\): finitely many atoms, bodies of revolution and a scalar equation" (9--10~December 2026, AI-generated, unrefereed), treats the first question in \(\R^3\). Theorem~A, without symmetry: if \(\Pi K=TK\) with \(T\in GL(3)\) and the generating measure has finitely many atoms, then \(K\) is strictly convex or a linear image of a prism \(C\times[-1,1]\). Theorem~C: a body of revolution with \(\Pi^2K=cK\) is strictly convex or a cylinder.
 \end{itemize}
 \paragraph{What remains}
 the general classification.
 \paragraph{Most recent source confirming openness}
-arXiv:2605.25666 (2026), L$_{p}$ variant.
+for the equation \(\Pi^2K=cK\): E. Milman, S. Shabelman, A. Yehudayoff, "Fixed and periodic points of the intersection body operator", Invent. Math. 241 (2025) 509--558, arXiv:2408.08171v4, end of the paper ("Inaccessible results"): "It is therefore very interesting to classify those convex bodies \(K\) in \(\mathbb R^n\) (\(n\ge3\)) such that \(\Pi^2K=cK\)". The same question of W. Weil is Problem 1.44 of the AIM problem list "Fourier analytic methods in convex geometry". Also arXiv:2605.25666 (2026), L$_{p}$ variant.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: verified (passed hostile audit and blind reconstruction).} Two partial results of 22~December 2026. The classification asked for in each of the two questions stays open.
+
+\subsection*{1. The two questions have different answers}
+For symmetric polytopes the two properties are equivalent (Weil). In general they are not.
+
+\emph{Theorem 1.} For every \(n\ge3\) there is an \(n\)-dimensional normed space \(X\) whose unit ball is, for every \(k\), the \(k\)-fold projection body of some convex body, although no iterate \(Z^i(B_X)\), \(i\ge1\), is a linear image of \(B_X\).
+
+So Weil's equivalence (\(Z(Z(K))=\rho K\) for some \(\rho>0\) if and only if \(K\) is in the range of every iterate of \(Z\)) fails for general convex bodies in every dimension \(n\ge3\). The proof is an existence proof without an explicit example.
+
+\subsection*{2. Bodies of revolution}
+Let \(\Pi K\) be the projection body; up to normalization it is \(Z(K)\).
+
+\emph{Theorem 2.} Let \(n\ge3\), and let the unit ball of \(X\) be a linear image of a body of revolution in \(\R^n\). Then \(X\) is isometric to the space with unit ball \(Z(B_X)\) if and only if \(X=\ell_2^n\) or \(X=\ell_2^{n-1}\oplus_\infty\R\). More generally, the bodies of revolution \(K\) with \(\Pi^iK=AK\) for some \(i\ge1\) and some \(A\in GL(n)\) are exactly the ellipsoids of revolution and the right circular cylinders with centre \(0\). For every body of revolution \(K\) that is not a right circular cylinder, \(\Pi^kK\) tends to the Euclidean ball in the Banach--Mazur distance.
+
+\emph{Theorem 3.} In the same class, \(B_X\) is a \(k\)-fold projection body for every \(k\) if and only if \(X\) is one of these two spaces, or \(X=X_0\) for a two-sided sequence \((X_j)_{j\in\Z}\) of spaces of this class such that \(X_{j+1}\) is the space with unit ball \(Z(B_{X_j})\), \(X_j\to\ell_2^{n-1}\oplus_\infty\R\) as \(j\to-\infty\) and \(X_j\to\ell_2^n\) as \(j\to+\infty\). There are uncountably many such \(X\).
+
+The spaces of the last kind are described only through the iteration; no explicit example is known to us.
+
+{\sloppy\emph{Credit.} The classification in Theorem~2 is not new. It was proved some hours earlier, by another method, in the paper ``The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution'' (Theorem~3 there; collection \texttt{paatai/}\allowbreak\texttt{nazarov-problems}, 22~December 2026, AI-generated, unrefereed). Our proof was written down without use of that paper. When \(K\) is compared with a ball, its key inequality is Petty's inequality for bodies of revolution, due to F.~Mielke-Sulz (arXiv:2609.13517) and, independently and with AI, to F.~Dorrek. For \(n=3\), problem N108 of the same collection (see above) had already shown that a body of revolution with \(\Pi^2K=cK\) is a cylinder or strictly convex, that the cylinder is unstable to first order, and that every orbit converges to the ball or to the cylinder if the classification holds. New here, as far as we know, are Theorem~1, Theorem~3 and the last statement of Theorem~2, the convergence to the ball for every body of revolution that is not a cylinder.\par}
+
+\emph{What stays open.} Both questions without rotational symmetry, in particular the classification of all convex bodies with \(\Pi^2K=cK\) (W.~Weil's Problem 1.44 in the AIM list). The only solutions known to us are linear images of products of segments, centrally symmetric planar bodies and Euclidean balls. For \(n=3\) every solution that is not strictly convex is a linear image of a prism \(C\times[-1,1]\) (``Fixed points of the projection body operator in dimension three that are not strictly convex'', Theorem~1, same collection, 22~December 2026, AI-generated, unrefereed).
+
+{\sloppy The proofs are written up in the paper ``Iterated projection bodies and two questions of Bourgain and Lindenstrauss'' (17 pages, 2026, \texttt{papers/}\allowbreak\texttt{p069-iterated-}\allowbreak\texttt{projection-}\allowbreak\texttt{bodies.pdf} in the repository). It was generated by an AI system (Grok Bot using Grok Build). The main statements of Theorems 1 to 3 passed hostile audits and blind reconstructions by other AI agents. In the paper Theorem~1 is deduced from Theorem~3, and there is a new proof that only the orbits of cylinders converge to the cylinder. For \(n=3\) its key inequality comes from a blind reconstruction; for \(n\ge4\) it was found while the paper was written. The AI agent that had audited the second part then checked a first version of the complete paper, including this proof, and found no mathematical error. The same agent then compared the final version, which has small corrections, one more remark and more credits, with the first one word by word, and found no mathematical error. The classification in Theorem~2 had been proved some hours before ours, by another method, in the paper ``The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution'' (Theorem~3 there; collection \texttt{paatai/}\allowbreak\texttt{nazarov-problems}, 22~December 2026, AI-generated, unrefereed). Our paper is not refereed, and no human has checked it.\par}
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

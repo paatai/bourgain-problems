@@ -1,0 +1,22 @@
+lemma  = (log n - log(1+pi))/(pi/2+log 2), the constant claimed in CONSTRUCTOR.md
+dual   = lower bound for lambda*(n) from a feasible F found by the solver (rational basis)
+primal = upper bound for lambda*(n) from an explicit h (rational basis)
+poly   = lower bound from a second discretisation (plain polynomials), small n only
+       n    lemma     poly      dual    primal  (2/pi)log n  dual-(2/pi)log n    sec
+       2  -0.3215   1.4140   1.43300   1.43327       0.4413            0.9917    7.8  ok [optimal_inaccurate,optimal]
+       3  -0.1424   1.6712   1.69059   1.69089       0.6994            0.9912   11.6  ok [optimal,optimal]
+       4  -0.0154   1.8540   1.87363   1.87393       0.8825            0.9911   11.5  ok [optimal_inaccurate,optimal]
+       5   0.0832   1.9959   2.01566   2.01600       1.0246            0.9911   16.9  ok [optimal_inaccurate,optimal]
+      10   0.3894   2.4266   2.45690   2.45732       1.4659            0.9910   22.4  ok [optimal_inaccurate,optimal]
+      20   0.6955   2.8400   2.89816   2.89872       1.9071            0.9910   24.2  ok [optimal_inaccurate,optimal]
+      50   1.1003      nan   3.48147   3.48225       2.4905            0.9910   12.1  ok [optimal_inaccurate,optimal]
+     100   1.4064      nan   3.92273   3.92409       2.9317            0.9910   14.4  ok [optimal_inaccurate,optimal]
+    1000   2.4235      nan   5.38858   5.39489       4.3976            0.9910   16.3  ok [optimal_inaccurate,optimal]
+   10000   3.4406      nan   6.85444   6.85495       5.8635            0.9910   18.0  ok [optimal_inaccurate,optimal]
+  100000   4.4576      nan   8.32028   8.32110       7.3294            0.9909   26.1  ok [optimal_inaccurate,optimal]
+ 1000000   5.4747      nan   9.78614   9.95795       8.7952            0.9909   67.0  ok [optimal_inaccurate,optimal_inaccurate]
+slope against log n for n >= 100:  dual 0.6366, primal 0.6512   (2/pi = 0.6366; slope in the lemma = 0.4417)
+
+real	4m9.875s
+user	2m54.048s
+sys	0m2.853s

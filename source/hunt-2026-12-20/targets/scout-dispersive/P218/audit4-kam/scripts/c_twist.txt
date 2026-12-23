@@ -1,0 +1,16 @@
+(A) p = 1: (2.6) exact: True
+(A) p = 2: (2.6) exact: True
+(A) p = 3: (2.6) exact: True
+(B) p = 1: max of |d_n d_j| / (p(p+1)! g^(p-1)) = 1.0000 (must be <= 1)
+(B) p = 2: max of |d_n d_j| / (p(p+1)! g^(p-1)) = 0.9999 (must be <= 1)
+(B) p = 3: max of |d_n d_j| / (p(p+1)! g^(p-1)) = 0.7475 (must be <= 1)
+(B) p = 4: max of |d_n d_j| / (p(p+1)! g^(p-1)) = 0.4076 (must be <= 1)
+(C) chain, hopping 0.01, p = 1, theta_p = 8.33e-04, 154/240 good, S F (all good modes within distance 12), |S| = 12: min d_j^2/(p eta^(p-1)) = 0.9989 (>= .5), max sum off = 0.00211 (<= 1/32 = .03125), (2.9) worst = 0.9954 (>= .25)
+(C) chain, hopping 0.01, p = 1, theta_p = 8.33e-04, 154/240 good, S I (doubling distances from 3), |S| = 6: min d_j^2/(p eta^(p-1)) = 0.9991 (>= .5), max sum off = 0.00175 (<= 1/32 = .03125), (2.9) worst = 0.9960 (>= .25)
+(C) chain, hopping 0.01, p = 2, theta_p = 9.26e-05, 49/240 good, S F (all good modes within distance 12), |S| = 3: min d_j^2/(p eta^(p-1)) = 1.0588 (>= .5), max sum off = 0.00036 (<= 1/32 = .03125), (2.9) worst = 1.0584 (>= .25)
+(C) chain, hopping 0.01, p = 2, theta_p = 9.26e-05, 49/240 good, S I (doubling distances from 3), |S| = 5: min d_j^2/(p eta^(p-1)) = 1.0012 (>= .5), max sum off = 0.00046 (<= 1/32 = .03125), (2.9) worst = 1.0009 (>= .25)
+(C) square 14x14, hopping 0.004, p = 1, theta_p = 8.33e-04, 150/196 good, S F (all good modes within distance 12), |S| = 12: min d_j^2/(p eta^(p-1)) = 0.9986 (>= .5), max sum off = 0.00277 (<= 1/32 = .03125), (2.9) worst = 0.9958 (>= .25)
+(C) square 14x14, hopping 0.004, p = 1, theta_p = 8.33e-04, 150/196 good, S I (doubling distances from 3), |S| = 2: min d_j^2/(p eta^(p-1)) = 0.9995 (>= .5), max sum off = 0.00102 (<= 1/32 = .03125), (2.9) worst = 0.9983 (>= .25)
+(C) square 14x14, hopping 0.004, p = 2, theta_p = 9.26e-05, 77/196 good, S F (all good modes within distance 12), |S| = 12: min d_j^2/(p eta^(p-1)) = 1.0275 (>= .5), max sum off = 0.00059 (<= 1/32 = .03125), (2.9) worst = 1.0271 (>= .25)
+(C) square 14x14, hopping 0.004, p = 2, theta_p = 9.26e-05, 77/196 good, S I (doubling distances from 3), |S| = 2: min d_j^2/(p eta^(p-1)) = 1.1218 (>= .5), max sum off = 0.00021 (<= 1/32 = .03125), (2.9) worst = 1.1216 (>= .25)
+ALL OK

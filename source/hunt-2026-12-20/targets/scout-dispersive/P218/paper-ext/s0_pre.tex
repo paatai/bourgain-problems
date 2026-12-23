@@ -1,0 +1,81 @@
+% This paper depends on the Diophantine theorem of the companion paper [CP1] (Theorem A).
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.87in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Almost-periodic solutions of the nonlinear random Schr\"odinger equation with the amplitudes as parameters},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{inputthm}{Theorem A}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\JJ}{\mathbb{J}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\kap}{\kappa}
+\newcommand{\vsi}{\varsigma}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bm}{\mathbf{m}}
+\newcommand{\bl}{\mathbf{l}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\qt}{\tilde q}
+\newcommand{\zt}{\tilde z}
+\newcommand{\bra}{\langle}
+\newcommand{\ket}{\rangle}
+% \withDtrue: the companion paper [CP3] (positive density of excited modes) is mentioned.
+% \withDfalse: the mention disappears; nothing else in this paper depends on it.
+\newif\ifwithD
+\withDtrue
+\newcommand{\CPex}{\ifwithD\cite{CP2,CP3}\else\cite{CP2}\fi}
+\newcommand{\CompThm}{Theorem~5(iii) and Proposition~6}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Almost-periodic solutions with the amplitudes as parameters]{Almost-periodic solutions of the nonlinear random Schr\"odinger equation with the amplitudes as parameters}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 37K55, 35Q55; Secondary 82B44, 37K60, 35B15}
+\keywords{nonlinear random Schr\"odinger equation, Anderson localization, almost-periodic solutions, infinite-dimensional invariant tori, KAM theory}
+
+\begin{abstract}
+We consider the equation $iu_t=(\eps\Delta+V)u+\lambda|u|^{2p}u$ on $\Z^d$ with an integer $p\ge1$. The values of the random potential $V$ are independent and identically distributed with a bounded density of compact support, and $\eps\ne0$ is fixed and small. Bourgain and Wang (2008) constructed time quasi-periodic solutions, with values of the potential as parameters, and remarked that their method does not yet extend to a construction of almost-periodic solutions. The existence of almost-periodic solutions is proved in a companion paper, again with parameters that are taken from the potential. Here the potential is fixed, and the amplitudes are the parameters. We prove that for almost every $V$ the following holds for all real $\lambda\neq0$ and for all sparse sequences of eigenfunctions of $\eps\Delta+V$, each of which is concentrated near a single site: for most choices of small amplitudes, which decay exponentially in the position, there is an invariant torus of infinite dimension close to the corresponding torus of the linear equation. The solutions on it are almost periodic in time with infinitely many rationally independent frequencies, and exponentially localized in space, uniformly in time. For $d=1$ we find solutions of this kind for every $\eps\neq0$; they are built on special eigenfunctions, which are rare if $|\eps|$ is large. The tori are not of full dimension, and a stronger question in a survey of Bourgain (2006), which asks for almost-periodic solutions on a full set of frequencies, stays open. The proof consists of a Birkhoff normal form of high order and a KAM iteration in which more and more modes are used. These results depend on a Diophantine theorem for the eigenvalues of $\eps\Delta+V$, which controls the small divisors of the normal form; it is proved in another companion paper, which is unrefereed too. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+\enlargethispage{2pt}

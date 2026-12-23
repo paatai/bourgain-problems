@@ -1,0 +1,238 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A logarithmic lower bound for the function alpha(n) in Bourgain's paper "H-infinity is a Grothendieck space"},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[A lower bound for Bourgain's function $\alpha(n)$]{A logarithmic lower bound for the function $\alpha(n)$\\ in Bourgain's paper ``$H^\infty$ is a Grothendieck space''}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 46J15, 30H05; Secondary 42A50}
+\keywords{Bounded analytic functions, Grothendieck spaces, class $L\log L$, conjugate functions}
+
+\begin{abstract}
+Let $f_1,\dots,f_n$ be disjointly supported functions in $L^1$ of the circle, of norm at most $1$, whose norms in $L^1/H^1_0$ are bounded below. Theorem~3 of J.~Bourgain's paper ``$H^\infty$ is a Grothendieck space'' (Studia Math., 1983) provides functions $\vphi_k,\psi_k\in H^\infty$ with $|\vphi_k|+|\psi_k|\le1$, $\langle f_k,\vphi_k\rangle=\delta_1$ and $\sum_k|1-\psi_k|\le\alpha(n)$, where $\alpha(n)/n\to0$. Bourgain asked whether $\alpha(n)$ can be replaced by a constant. We show that it cannot: $\alpha(n)\ge c\,\delta_1\log n$ for all large $n$, with an absolute constant $c>0$. To see this it suffices to take for $f_1,\dots,f_n$ the normalised indicator functions of $n$ equal arcs, and for these functions the order $\log n$ is correct. The proof is short and uses a localised form of a classical theorem of M.~Riesz and Zygmund on the class $L\log L$. We do not determine the order of growth of the best $\alpha(n)$. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+We use the notation of \cite{Bo83}. Let $\Pi$ be the circle, $m$ its Haar measure, normalised by $m(\Pi)=1$, and $D$ the open unit disc. Let $H^1_0$ be the space of all $f\in L^1(\Pi)$ with $\hat f(j)=0$ for $j\le0$, and let $q\colon L^1(\Pi)\to L^1(\Pi)/H^1_0$ be the quotient map. The duality $\langle f,\vphi\rangle=\int_\Pi f\vphi\,dm$, without conjugation, identifies the dual of $L^1(\Pi)/H^1_0$ with the space $H^\infty$ of bounded analytic functions on $D$. A function in $H^\infty$ and its boundary function on $\Pi$ are denoted by the same letter, and $\log$ is the natural logarithm.
+
+Bourgain proved in \cite{Bo83} that an operator on $H^\infty$ that is not weakly compact is an isomorphism on some subspace isomorphic to $\ell^\infty$. He derived this from the following local theorem (p.~194).
+
+\begin{quote}\small\emergencystretch=3em
+\textsc{Theorem 3.} For each $\delta>0$, there exist $\delta_1>0$ and a function $\alpha(n)$ satisfying $\lim\limits_{n\to\infty}(\alpha(n)/n)=0$, so that the following property holds:
+
+Let $f_1,\dots,f_n$ be disjointly supported functions in $L^1(\Pi)$ such that
+\begin{enumerate}
+\item[(i)] $1\ge\|f_m\|_1\ge\|q(f_m)\|\ge\delta$ \quad $(1\le m\le n)$.
+\end{enumerate}
+Then there exist $H^\infty$-functions $\vphi_m,\psi_m$ $(1\le m\le n)$ fulfilling
+\begin{enumerate}
+\item[(ii)] $|\vphi_m|+|\psi_m|\le1$ \quad for each $m$,
+\item[(iii)] $\sum|1-\psi_m|\le\alpha(n)$,
+\item[(iv)] $\langle f_m,\vphi_m\rangle=\delta_1$ \quad for each $m$.
+\end{enumerate}
+\end{quote}
+
+\noindent Two of the remarks at the end of \cite{Bo83} concern us (p.~215). Remark~2 is a variant of the theorem; in the quotation, [3] stands for our reference \cite{Bo84}.
+
+\begin{quote}\small
+2. In fact, Th.~3 can be combined with results of [3] as follows. Given $\delta>0$, there exist $\delta_1>0$ and a function $\alpha(n)$ s.t.\ $\alpha(n)/n\xrightarrow{n\to\infty}0$ so that the following holds:
+
+If $f_1,\dots,f_n$ in $L^1(\Pi)$ are $\delta$-Rademacher $l^1$, i.e.\ if
+\[
+\int\Bigl\|\sum\eps_kc_kf_k\Bigr\|_1d\eps\ge\delta\sum|c_k|\,\|f_k\|_1
+\]
+and if
+\[
+\|q(f_k)\|\ge(1-\delta_1)\|f_k\|_1\qquad(1\le k\le n)
+\]
+(in particular, if the $f_k$ are minimum norm liftings), then there are $H^\infty$-functions $\vphi_1,\dots,\vphi_n$ and $\psi_1,\dots,\psi_n$ satisfying following properties
+\begin{enumerate}
+\item[(i)] $|\vphi_k|+|\psi_k|\le1$ \quad $(1\le k\le n)$,
+\item[(ii)] $\sum|\vphi_k|\le1$,
+\item[(iii)] $\sum|1-\psi_k|\le\alpha(n)$,
+\item[(iv)] $\langle f_k,\vphi_k\rangle=\delta_1\|f_k\|_1$.
+\end{enumerate}
+\end{quote}
+
+\noindent Remark~3 contains the question.
+
+\begin{quote}\small
+3. Our methods provides [sic] estimates of the form $\alpha(n)/n<(\log n)^{-1/2+\delta}$. Is it possible to replace $\alpha(n)$ by a constant?
+\end{quote}
+
+\noindent The answer is no. We first say how we read the question. In Theorem~3 the number $\delta_1$ is chosen after $\delta$, but before $n$ and the functions $f_m$. So one asks for $\delta_1>0$ and a constant $K$, which may both depend on $\delta$ but not on $n$ and the $f_m$, such that the theorem holds with $\alpha(n)=K$ for all $n$. We exclude this for every $\delta\in(0,1]$, and the excluded constant $K$ may depend on $\delta$ and on $\delta_1$. It matters that $\delta_1$ is fixed before $n$: if $\vphi_m,\psi_m$ satisfy conditions (ii)--(iv) of Theorem~3 and $0<t\le1$, then $t\vphi_m$ and $1-t+t\psi_m$ satisfy them with $t\delta_1$ and $t\alpha(n)$ in place of $\delta_1$ and $\alpha(n)$. So only the quotient $\alpha(n)/\delta_1$ is of interest, and this is what we bound from below.
+
+In (ii) and (iii) of Theorem~3 it does not matter whether the inequalities are required in $D$ or almost everywhere on $\Pi$, because sums of moduli of functions in $H^\infty$ are bounded subharmonic functions. From now on we number functions by $k$, since $m$ also denotes the measure.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c>0$ and $n_0$ such that the following holds for every $n\ge n_0$. Let $I_1,\dots,I_n$ be disjoint arcs of $\Pi$ with $m(I_k)=\frac1n$, and let $f_k=n\one_{I_k}$. Then $f_1,\dots,f_n$ are disjointly supported, and $\|f_k\|_1=\|q(f_k)\|=1$. If $\delta_1>0$ and if $\vphi_k,\psi_k\in H^\infty$ $(1\le k\le n)$ satisfy
+\begin{equation}\label{eq:hyp}
+|\vphi_k|+|\psi_k|\le1\quad\text{a.e.\ on }\Pi\qquad\text{and}\qquad|\langle f_k,\vphi_k\rangle|\ge\delta_1\qquad(1\le k\le n),
+\end{equation}
+then
+\[
+\Bigl\|\sum_{k=1}^n|1-\psi_k|\Bigr\|_\infty\ \ge\ \int_\Pi\sum_{k=1}^n|1-\psi_k|\,dm\ \ge\ c\,\delta_1\log n .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:answer}
+Let $0<\delta\le1$, and suppose that the statement of Theorem~3 of \cite{Bo83}, or that of Remark~2 of \cite{Bo83}, holds for $\delta$ with a number $\delta_1>0$ and a function $\alpha(n)$. Then $\alpha(n)\ge c\,\delta_1\log n$ for all $n\ge n_0$, with the constants $c$ and $n_0$ of Theorem~\ref{thm:main}. In particular, $\alpha(n)$ cannot be replaced by a constant in either statement, not even by one that depends on $\delta$ and $\delta_1$.
+\end{corollary}
+
+For $\delta>1$ hypothesis (i) of Theorem~3 cannot be satisfied. Remark~1 of \cite{Bo83} extends Theorem~3 to functions whose supports have bounded overlap; disjoint supports are a special case, so the lower bound holds there too. The functions $f_k$ are of the simplest kind: the proof of Theorem~3 in \cite{Bo83} begins with a lemma that ``solves the problem in the case the functions $f_m$ are $L^1$-normalized characteristic functions of disjoint subsets of $\Pi$'' (pp.~203--204).
+
+\medskip
+\noindent\emph{The idea.} Put $h_k=1-\psi_k$. By \eqref{eq:hyp} we have $\Re h_k\ge|\vphi_k|\ge0$ on $\Pi$ and $\int_{I_k}\Re h_k\,dm\ge\delta_1/n$. If the real part of an analytic function is nonnegative and has mass $\delta_1/n$ on an arc of measure $1/n$, then one expects the imaginary part to be of size $(\delta_1/n)/t$ at distance $t\ge1/n$ from this arc, as for the Poisson kernel and its conjugate. So $\int_\Pi|h_k|\,dm$ should be at least of order $(\delta_1/n)\log n$, and there are $n$ such functions. Lemma~\ref{lem:key} makes this precise. It is a localised form of a classical fact, as explained at the end of Section~\ref{sec:lemma}, and a specialist may well find the answer easy.
+
+\section{The lemma}\label{sec:lemma}
+
+\begin{lemma}\label{lem:key}
+There are absolute constants $C$ and $n_0$ such that, for every $n\ge n_0$, every arc $I\subset\Pi$ with $m(I)=\frac1n$ and every $h\in H^\infty$ with $\Re h\ge0$ a.e.\ on $\Pi$,
+\[
+\log n\int_I\Re h\,dm\ \le\ C\int_\Pi|h|\,dm .
+\]
+\end{lemma}
+
+We give two proofs. In both of them we write $h=u+iv$ on $\Pi$, with $u=\Re h\ge0$ and $v=\Im h$.
+
+\begin{proof}[First proof]
+By rotation we may assume that $I=\{e^{i\theta}:|\theta|\le\pi/n\}$. Let $n\ge25$ and $r=1-\frac1n$, and let
+\[
+F(z)=-\log(1-rz)=\sum_{j\ge1}\frac{r^jz^j}j
+\]
+with the principal branch of the logarithm. This function is analytic in $|z|<1/r$, so it is bounded on $D$, and $F(0)=0$. Write $F=A+iB$ on $\Pi$, with $A$ and $B$ real. Then:
+\begin{enumerate}
+\item[(a)] $|B|\le\frac\pi2$ on $\Pi$, because $\Re(1-rz)>0$;
+\item[(b)] $A\ge-\log2$ on $\Pi$, because $|1-rz|\le2$;
+\item[(c)] $A\ge\log\frac n5\ge\frac12\log n$ on $I$, because $|1-re^{i\theta}|\le(1-r)+r|1-e^{i\theta}|\le\frac1n+|\theta|\le\frac5n$ for $|\theta|\le\frac\pi n$, and because $n\ge25$.
+\end{enumerate}
+The function $hF$ is in $H^\infty$ and vanishes at $0$, so $\int_\Pi hF\,dm=0$. The real part of this identity and (a) give
+\[
+\int_\Pi uA\,dm=\int_\Pi vB\,dm\le\frac\pi2\int_\Pi|v|\,dm .
+\]
+On the other hand, (b), (c) and $u\ge0$ give
+\[
+\int_\Pi uA\,dm\ \ge\ \frac12\log n\int_Iu\,dm-\log2\int_{\Pi\setminus I}u\,dm .
+\]
+Since $|v|\le|h|$ and $0\le u\le|h|$, the lemma follows, with $C=\pi+2\log2$ and $n_0=25$.
+\end{proof}
+
+\begin{proof}[Second proof]
+We may assume that $u$ is not zero almost everywhere and, after multiplying $h$ by a positive number, that $\int_\Pi|h|\,dm=1$. By the Poisson formula $\Re h>0$ in $D$. So $h\log h$, with the principal branch of the logarithm, is analytic in $D$, and it is bounded because $w\log w$ is bounded on bounded subsets of the half-plane $\Re w>0$. Since $h$ is not identically zero, $h\ne0$ a.e.\ on $\Pi$, and so the boundary values of $h\log h$ are those obtained from the boundary values of $h$. Hence $\int_\Pi h\log h\,dm=h(0)\log h(0)$. The real part of the right-hand side is
+\[
+\Re h(0)\,\log|h(0)|-\Im h(0)\,\arg h(0)\ \le\ 0,
+\]
+because $|h(0)|\le\int_\Pi|h|\,dm=1$ and because $\Im h(0)$ and $\arg h(0)$ have the same sign. With $0\le u\le|h|$ and $0\log0=0$ we obtain
+\begin{equation}\label{eq:LlogL}
+\int_\Pi u\log u\,dm\ \le\ \int_\Pi u\log|h|\,dm\ \le\ \int_\Pi v\arg h\,dm\ \le\ \frac\pi2\int_\Pi|v|\,dm\ \le\ \frac\pi2 .
+\end{equation}
+Let $a=\int_Iu\,dm$, and assume that $a>0$. The function $x\log x$ is convex, so $\int_Iu\log u\,dm\ge a\log(na)$ by Jensen's inequality. On $\Pi\setminus I$ we use $x\log x\ge-\frac1e$. Therefore $a\log(na)\le\frac\pi2+\frac1e$, and since $a\log\frac1a\le\frac1e$ we get $a\log n\le\frac\pi2+\frac2e$. This is the lemma with $C=\frac\pi2+\frac2e$, for every $n\ge1$.
+\end{proof}
+
+The second proof does not use that $I$ is an arc: it works for every measurable set $I$ with $m(I)=\frac1n$. So in Theorem~\ref{thm:main} the arcs may be replaced by any disjoint measurable sets of measure $\frac1n$.
+
+\medskip
+\noindent\emph{Relation to the class $L\log L$.} The second proof is a classical argument; compare the proof of \cite[Theorem~2.4]{Pi72}, which follows Zygmund's \emph{Trigonometric Series}. Let $\tilde u$ be the conjugate function of $u$. Zygmund \cite{Zy29} proved that $\tilde u$ is integrable if $u\in L\log L$. For $u\ge0$ the converse is due to M.~Riesz (see \cite{Zh68}): if $u\ge0$ and $\tilde u$ are integrable, then $u\in L\log L$. Stein \cite[Theorem~2]{St69} proved this equivalence for nonnegative periodic functions of several variables and their Riesz transforms. A quantitative form of the converse, which corresponds to \eqref{eq:LlogL}, is the inequality of Pichorides \cite[(2.6) and Theorem~2.12(e)]{Pi72}: if $u\ge0$, $u\in L\log L$ and $\int_\Pi u\,dm=1$, then
+\[
+\int_\Pi u\log u\,dm\ \le\ \frac\pi2\int_\Pi|\tilde u|\,dm
+\]
+(in (2.6) of \cite{Pi72} the tilde is missing in print). For $h=u+iv$ as in Lemma~\ref{lem:key} we have $\tilde u=v-\Im h(0)$, hence $\int_\Pi|\tilde u|\,dm\le2\int_\Pi|v|\,dm$, and with Jensen's inequality on $I$, as above, the lemma follows. So Lemma~\ref{lem:key} is not new in substance; it is a localised form of a known fact.
+
+\section{Proof of Theorem \ref*{thm:main} and Corollary \ref*{cor:answer}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The $f_k$ are disjointly supported and $\|f_k\|_1=1$. The constant function $1$ is in the unit ball of $H^\infty$, the dual of $L^1(\Pi)/H^1_0$, and $\langle f_k,1\rangle=1$. Hence $1\le\|q(f_k)\|\le\|f_k\|_1=1$.
+
+Now let $\vphi_k,\psi_k$ satisfy \eqref{eq:hyp}, and put $h_k=1-\psi_k\in H^\infty$. Almost everywhere on $\Pi$ we have
+\[
+\Re h_k=1-\Re\psi_k\ \ge\ 1-|\psi_k|\ \ge\ |\vphi_k|\ \ge\ 0 ,
+\]
+and therefore
+\[
+\int_{I_k}\Re h_k\,dm\ \ge\ \int_{I_k}|\vphi_k|\,dm\ \ge\ \Bigl|\int_{I_k}\vphi_k\,dm\Bigr|=\frac1n\,|\langle f_k,\vphi_k\rangle|\ \ge\ \frac{\delta_1}n .
+\]
+By Lemma~\ref{lem:key}, applied to $h_k$ and $I_k$,
+\[
+\int_\Pi|1-\psi_k|\,dm\ \ge\ \frac{\delta_1}{Cn}\log n\qquad(1\le k\le n,\ n\ge n_0).
+\]
+Summing over $k$ we obtain the second inequality of the theorem, with $c=1/C$. The first one holds because $m(\Pi)=1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:answer}]
+Let $n\ge n_0$ and let $f_1,\dots,f_n$ be the functions of Theorem~\ref{thm:main}. They satisfy hypothesis (i) of Theorem~3 of \cite{Bo83} for every $\delta\le1$. They also satisfy the hypotheses of Remark~2 for every $\delta\le1$ and every $\delta_1>0$. Indeed, their supports are disjoint, so $\|\sum\eps_kc_kf_k\|_1=\sum|c_k|\,\|f_k\|_1$ for all signs $\eps_k$ and scalars $c_k$, and $\|q(f_k)\|=\|f_k\|_1$. Since $\|f_k\|_1=1$, the functions $\vphi_k,\psi_k$ provided by either statement satisfy \eqref{eq:hyp}. By Theorem~\ref{thm:main}, $\alpha(n)\ge\bigl\|\sum|1-\psi_k|\bigr\|_\infty\ge c\,\delta_1\log n$. Since $\delta_1$ does not depend on $n$, the function $\alpha(n)$ is unbounded.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[For these functions the order $\log n$ is correct]\label{rem:order}
+Let $I_1,\dots,I_n$ and $f_1,\dots,f_n$ be as in Theorem~\ref{thm:main}, let $\zeta_k$ be the centre of $I_k$, and put
+\[
+w_k(z)=\frac1{1+n(1-\bar\zeta_kz)},\qquad\psi_k=1-w_k,\qquad\vphi_k=\tfrac12w_k^2 .
+\]
+For $|z|\le1$ we have $\Re(1/w_k)\ge1$, that is, $\Re w_k\ge|w_k|^2$. Hence $|\psi_k|^2=1-2\Re w_k+|w_k|^2\le1-|w_k|^2\le(1-\frac12|w_k|^2)^2$, and so $|\vphi_k|+|\psi_k|\le1$. Since $\Re(1-\bar\zeta_kz)\ge0$ and $|1-\bar\zeta_kz|=|z-\zeta_k|$, we also have $|w_k(z)|\le\min\bigl(1,\frac1{n|z-\zeta_k|}\bigr)$. For given $z\in\Pi$ we order the centres by their distance from $z$, beginning with number $j=0$. The angular distance of number $j$ from $z$ is at least $\pi j/n$, so its distance from $z$ is at least $2j/n$. Therefore
+\[
+\sum_{k=1}^n|1-\psi_k|\le1+\sum_{j=1}^{n-1}\frac1{2j}\le2+\log n,\qquad\sum_{k=1}^n|\vphi_k|\le\frac12\Bigl(1+\sum_{j\ge1}\frac1{4j^2}\Bigr)<1\qquad\text{on }\Pi .
+\]
+By symmetry the number $\gamma_n=\langle f_k,\vphi_k\rangle$ is real and does not depend on $k$, and
+\[
+\gamma_n=\frac1{4\pi}\int_{-\pi}^\pi\frac{ds}{\bigl(1+n(1-e^{is/n})\bigr)^2}\ \longrightarrow\ \frac1{4\pi}\int_{-\pi}^\pi\frac{ds}{(1-is)^2}=\frac1{2(1+\pi^2)}\qquad(n\to\infty).
+\]
+So there is an absolute constant $\gamma>0$ with $\gamma_n\ge\gamma$ for all large $n$. If $0<\delta_1\le\gamma$ and $n$ is large, then the functions $t\vphi_k$ and $1-t+t\psi_k$ with $t=\delta_1/\gamma_n\le1$ satisfy (ii) and (iv) of Theorem~3 of \cite{Bo83} for these $f_k$, and (iii) holds with $(\delta_1/\gamma)(2+\log n)$ in place of $\alpha(n)$. The additional condition (ii) of Remark~2 is satisfied as well. So for small $\delta_1$ the functions of Theorem~\ref{thm:main} cannot give a lower bound of larger order than $\delta_1\log n$. The logarithm comes from the imaginary parts: on $\Pi$ we have $\Re w_k=|w_k|^2\bigl(1+\frac n2|z-\zeta_k|^2\bigr)\le|w_k|^2+\frac1{2n}$, and therefore $\sum_k\Re(1-\psi_k)<2$. This remark is not used elsewhere.
+\end{remark}
+
+\begin{remark}[What is not claimed]\label{rem:open}
+We do not determine the order of growth of the best $\alpha(n)$ in Theorem~3 of \cite{Bo83}. By Corollary~\ref{cor:answer} it is at least of order $\log n$, for fixed $\delta$ and $\delta_1$, and according to Remark~3 of \cite{Bo83} one can take $\alpha(n)=n(\log n)^{-1/2+\eps}$ for large $n$, for every $\eps>0$. (The $\delta$ in the exponent in Remark~3 is an arbitrarily small number and not the $\delta$ of Theorem~3; compare p.~207 of \cite{Bo83}.) We also do not consider the function $\beta(n)$ in Proposition~1 of \cite{Bo83}, which is a version of Theorem~3 for the dual of $H^\infty$.
+\end{remark}
+
+\section{Literature}\label{sec:lit}
+
+We have not found an answer to Bourgain's question in print, in either direction. We searched arXiv and the titles of the papers that cite \cite{Bo83} (about 60, according to OpenAlex and Semantic Scholar). We also consulted later papers of Bourgain on $H^\infty$, in particular \cite{Bo84}, and the surveys of M.~D\'echamps-Gondim (S\'em.\ Bourbaki, exp.~623), S.~V.~Kislyakov (Algebra i Analiz 3:4, 1991), T.~W.~Gamelin and S.~V.~Kislyakov (Handbook of the Geometry of Banach Spaces~I, 2001) and M.~Gonz\'alez and T.~Kania (arXiv:2102.03838). Theorem~4.1 of \cite{Bo84} gives, under other hypotheses, functions $g_k\in H^\infty$ with $\sum|g_k|\le1$ and $\langle f_k,g_k\rangle=\delta_1\|f_k\|_1$. It contains no functions $\psi_k$ close to $1$, so it does not answer the question. The zbMATH review of \cite{Bo83} (Zbl 0533.46035) does not mention the question.
+
+The following texts were not accessible to us, and one of them may contain an answer. The first to be checked is the book of Wojtaszczyk \cite{Wo91}. The others are three shorter papers of Bourgain from 1983 (Publ.\ Math.\ Univ.\ Paris~VII 16, 19--27; Simon Stevin 57, 145--155; Lecture Notes in Math.\ 995, 8--13), a paper of F.~Lancien (Houston J.\ Math.\ 20 (1994), 47--61), the \emph{Linear and Complex Analysis Problem Book} (first edition and Book~3), and the review of \cite{Bo83} in Mathematical Reviews. We did not look up Bourgain's Comptes Rendus notes of 1980--81, which are earlier than \cite{Bo83}.
+
+\section*{Provenance}
+The proof was generated using Grok Bot using Grok Build. It passed a hostile audit and an independent blind reconstruction, both done by separate AI workers (December 2026). The second proof of Lemma~\ref{lem:key} and functions as in Remark~\ref{rem:order} were found independently in the audit and in the blind reconstruction. Later the agent that coordinates the project read the whole note and derived each step again, except for the quoted results; it found no error. No human referee has checked this note.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bo83]{Bo83} J.~Bourgain, \emph{$H^\infty$ is a Grothendieck space}, Studia Math. \textbf{75} (1983), no.~2, 193--216.
+
+\bibitem[Bo84]{Bo84} J.~Bourgain, \emph{New Banach space properties of the disc algebra and $H^\infty$}, Acta Math. \textbf{152} (1984), 1--48.
+
+\bibitem[Pi72]{Pi72} S.~K.~Pichorides, \emph{On the best values of the constants in the theorems of M.~Riesz, Zygmund and Kolmogorov}, Studia Math. \textbf{44} (1972), no.~2, 165--179.
+
+\bibitem[St69]{St69} E.~M.~Stein, \emph{Note on the class $L\log L$}, Studia Math. \textbf{32} (1969), no.~3, 305--310.
+
+\bibitem[Wo91]{Wo91} P.~Wojtaszczyk, \emph{Banach Spaces for Analysts}, Cambridge Univ. Press, Cambridge, 1991.
+
+\bibitem[Zh68]{Zh68} L.~V.~Zhizhiashvili, \emph{A generalization of a theorem of M.~Riesz to the case of functions of several variables}, Mat. Zametki \textbf{4} (1968), no.~3, 269--280 (Russian); English transl. in Math. Notes \textbf{4} (1968), 655--661.
+
+\bibitem[Zy29]{Zy29} A.~Zygmund, \emph{Sur les fonctions conjugu\'ees}, Fund. Math. \textbf{13} (1929), 284--303.
+
+\end{thebibliography}
+
+\end{document}

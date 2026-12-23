@@ -59,14 +59,20 @@ The quotation above is the statement. Notation not expanded in this safe transcr
 
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}; revised on 6~December 2026: \textbf{PARTIALLY SOLVED} (the sphere statement is Kerdelhu\'e, arXiv:1312.4480, 2013, found by this project's audit).
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; revised on 6~December 2026: \textbf{PARTIALLY SOLVED} (the sphere statement is Kerdelhu\'e, arXiv:1312.4480, 2013, found by this project's audit); evidence corrected on 22~December 2026; the item ``What remains'' was revised on the same day after the result under ``Our progress''.
 
-Pointer in the status table: Bourgain-Burq-Zworski (source).
+Pointer in the status table: Bourgain-Burq-Zworski (source); Kerdelhu\'e arXiv:1312.4480.
 
 \begin{quote}
 - Evidence:
   - Source (Bourgain-Burq-Zworski): Lipschitz on compact sets of L\^{}2(T\^{}2) and on bounded sets of L\^{}p, p > 2. "It would be interesting to investigate such properties on other manifolds". The S\^{}2 counterexample is claimed only as "likely" (via Burq-Gerard-Tzvetkov concentration).
-  - Kerdelhu\'e (arXiv:1312.4480, 2013) proves the sphere statement; tori \(\mathbb T^d\), \(d\ge3\), are not covered. Other hits are observability and propagation papers.
+  - Kerdelhu\'e (arXiv:1312.4480, 2013, unrefereed) proves the sphere statement (Theorem 2.1 and Section 3). Other hits are observability and propagation papers.
+
+{\sloppy  - Corrected on 22~December 2026 (the sheet said that tori \(\mathbb T^d\), \(d\ge3\), are not covered): Theorem 4.1 of the same paper treats every Riemannian manifold \(M\) of dimension \(d\ge3\). There are smooth bounded potentials \(W_n\) with \(\|W_n\|_{L^p}\to0\) for all \(p<d/2\) such that for every \(T>0\) the norm \(\|e^{-it(-\Delta+W_n)}-e^{it\Delta}\|_{L^\infty((0,T);\mathcal L(L^2(M)))}\) tends to \(2\). So on tori of dimension \(d\ge3\) continuity fails for \(p<d/2\).\par}
+
+{\sloppy  - What remains (22~December 2026): on the standard torus of dimension \(d\ge3\) the range \(p>d/2\), which is equivalent to Bourgain's conjecture on eigenfunctions (problem P112, see ``Our progress''), and the exponent \(p=d/2\) for odd \(d\ge5\); the other flat tori; and the other manifolds to which Theorem 2.1 of Kerdelhu\'e does not apply. (For \(p=\infty\) continuity is clear from Duhamel's formula.)\par}
+
+{\sloppy  - A related conjecture (added on 22~December 2026), on observability on tori with bounded potentials: N.~Burq, H.~Zhu, "Observability of Schr\"odinger propagators on tori in rough settings", arXiv:2509.23965v2 (unrefereed), Conjecture 1.9. By Theorem 1.11 there it is equivalent to the uniform integrability of the functions \(|e^{it\Delta}u_0|^2\), \(\|u_0\|_{L^2}=1\). The authors know it for \(d=1\) only.\par}
 - Note (ours, unaudited) on the S\^{}2 sub-claim:
   - Take zonal V\_n = 1 on an M k\_n\^{}\{-1/2\}-neighbourhood of the equator, so \textbackslash{}|\textbackslash{}|V\_n\textbackslash{}|\textbackslash{}|\_p [rightwards-arrow] 0 for every p < [infinity].
   - V\_n commutes with L\_z, so [greek-capital-letter-pi]\_k V\_n [greek-capital-letter-pi]\_k is diagonal in \{Y\_k\^{}m\}. The highest-weight Y\_k\^{}k is an eigenvector with eigenvalue a [almost-equal-to] 1.
@@ -75,18 +81,35 @@ Pointer in the status table: Bourgain-Burq-Zworski (source).
 - Searches done: arXiv `abs:"Bourgain" AND abs:"Burq" AND abs:"Zworski"` (1); `(abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) AND (abs:"rough potential" OR abs:"rough potentials" ...)` (18); `abs:"observability" AND (abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) AND (abs:"sphere" OR abs:"Zoll" OR ...)` (28); `(abs:Schr[latin-small-letter-o-with-diaeresis]dinger OR abs:Schrodinger) AND abs:"propagator" AND abs:"potential" AND (abs:"continuity" OR abs:"Lipschitz") AND (...)` (2).
 - Most recent source confirming openness: none found (not studied).
 - Attackability: 4. The S\^{}2 sub-claim is short and checkable; the T\^{}d (d >= 3) or negatively curved cases are harder.
-
-
-<a id="p303"></a>
 \end{quote}
 
 
 \section{Our progress}
 \textbf{Label: verified (passed hostile audit and blind reconstruction).}
 
+\subsection*{Standard tori (22 December 2026)}
+Let \(d\ge2\), let \(\T^d=(\R/2\pi\Z)^d\) be the standard torus, and let \(U_V(t)=e^{it(\Delta-V)}\) for real \(V\). Bourgain's conjecture (0.7) in arXiv:1107.1129 (problem P112) says that \(\|f\|_q\le C_q\|f\|_2\) for all eigenfunctions \(f\) of \(\Delta\) on \(\T^d\) and all \(q<2d/(d-2)\).
+
+\emph{Theorem.}
+\begin{itemize}
+\item[(a)] The map \(V\mapsto U_V\) from \(L^p(\T^d)\) to \(L^\infty((0,T);\mathcal L(L^2))\) is Lipschitz on bounded subsets of \(L^p\) for every \(p>d/2\) if and only if Bourgain's conjecture holds on \(\T^d\). If the conjecture fails, then for some \(p>d/2\) the map is not even continuous at \(V=0\).
+\item[(b)] At the exponent \(p=d/2\) continuity at \(V=0\) fails for \(d=3\) and for every even \(d\ge2\): there are smooth \(V_n\ge0\) with \(\|V_n\|_{L^{d/2}}\to0\) and \(\sup_{0<t<T}\|U_{V_n}(t)-U_0(t)\|\to2\) for every \(T>0\). The limit \(2\) is the largest possible one.
+\item[(c)] For every \(d\), \(0<s<1\) and \((d+2)/2\le r<\infty\) the map is Lipschitz on bounded subsets of \(W^{s,r}(\T^d)\).
+\end{itemize}
+The theorems behind (a) and (b) passed both a hostile audit and a blind reconstruction. The short deduction of (a) from them, and part (c), passed the audit only.
+
+{\sloppy The proofs are written up in the paper ``\(L^p\) potentials on the standard torus: Lipschitz dependence of the Schr\"odinger propagator for all \(p>d/2\) is equivalent to Bourgain's eigenfunction conjecture'' (11 pages, 2026, \texttt{papers/p302-propagator-rough-potentials-tori.pdf} in the repository). It was generated by an AI system (Grok Bot using Grok Build) and has not been checked by a human.\par}
+
+\emph{Credit and what was known.} For \(d\ge3\) and \(p<d/2\) the failure is due to Kerdelhu\'e (see above). On \(\T^2\) the case \(p>2\), and compact subsets of \(L^2\), are due to Bourgain, Burq and Zworski; our proof of (a) follows their scheme. The unboundedness of eigenfunctions behind (b) is not new in all dimensions: for \(d=3,4\) the argument is in N.~Burq, P.~Germain, M.~Sorella, H.~Zhu, Forum Math. Sigma 14 (2026), e47 (Theorem 3.3, Proposition 5.3), and Bourgain states it for \(d\ge4\) without proof in arXiv:1107.1129, after (3.10). We found no earlier source for (a), for (b) as a statement on propagators, or for (c).
+
+\emph{What is unconditional.} For \(d\ge3\) Bourgain's conjecture is open, and no uniform bound is known for any \(q>2\). For \(d=2\) it is known for \(q<6\) (G.~Xie, C.~Zhang, arXiv:2610.37423) and claimed for all \(q<\infty\) (L.~Zhang, W.~Zhang, arXiv:2612.21341); both papers are unrefereed. With the second one, (a) gives the Lipschitz property on \(\T^2\) for every \(p>1\), and by (b) this range is sharp.
+
+\emph{What stays open.} On standard tori: \(p>d/2\) for \(d\ge3\), which is now the same question as P112, and \(p=d/2\) for odd \(d\ge5\). Other flat tori are not covered. On generic irrational tori of dimension \(d\ge3\) all normalized eigenfunctions are uniformly bounded, but by Kerdelhu\'e's theorem continuity still fails for \(p<d/2\); so bounds for eigenfunctions do not decide the question there. Nothing is proved for manifolds of negative curvature.
+
+\subsection*{Spheres and surfaces of revolution (6 December 2026)}
 The sphere statement anticipated by Bourgain, Burq and Zworski is true, but it was already proved in print by Kerdelhu\'e (arXiv:1312.4480, 2013), in answer to their remark; the audit found the project's proof valid and not new. What is new is modest. On \(S^d\), \(d\ge2\), indicator potentials \(V_k\) of tubes around a great circle, with widths tending to \(0\), satisfy \(\|V_k\|_{L^p}\to0\) for every \(p<\infty\), while \(\sup_{0<t<T}\|e^{it\Delta}-e^{it(\Delta-V_k)}\|\to2\sin(\min(T,\pi)/2)\), the largest value possible for \(0\le V\le1\) (the universal upper bound itself is classical); for each fixed width, the tube already has this maximal defect. The same instability holds at every zonal background potential on \(S^2\), on surfaces of revolution whose profile radius has a unique maximum, and on compact manifolds with an isometric circle action whose longest orbit is unique and free. An elementary criterion identifies continuity of this kind on spheres and tori with uniform integrability of the densities of eigenfunctions.
 
-On tori \(\T^d\) with \(d\ge3\) the question remains open. No paper was written; the proofs are recorded only in the project's audit record and report.
+For the results on spheres and surfaces of revolution no paper was written; their proofs are recorded in the project's files.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

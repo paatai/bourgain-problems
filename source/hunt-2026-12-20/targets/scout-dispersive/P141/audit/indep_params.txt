@@ -1,0 +1,29 @@
+== Lemma 2: exact counts against min_theta(theta K + log S(theta)), d=1, gamma=3, c_V=1
+  K=3: log count in [3.0445,3.0445]   Rankin bound 5.1343
+  K=6: log count in [5.8608,5.8608]   Rankin bound 8.0136
+  K=10: log count in [8.8112,8.8112]   Rankin bound 11.1137
+  K=15: log count in [11.9049,11.9068]   Rankin bound 14.2974
+  K=20: log count in [14.5591,14.5606]   Rankin bound 17.0318
+  K=30: log count in [19.1129,19.1175]   Rankin bound 21.6951
+  Lemma 2 (3.1): loglog S(sigma) * sigma^{1/(gamma-1)} for sigma=1,1e-2,..:  [0.758, 0.851, 0.589, 0.551, 0.548, 0.546]
+== d=1 gamma=3.0 c_V=1.0 eta=0.1 m=0.0:  S_d=9.159 B_*=38.612 C_F=1.151e+05 C_6=7.705e+01 C_7=24.301
+  case (a): not satisfied for log L_0 <= 500 (double range).  At log L_0=500: P1a 0.2572, max count/L 0.504
+  case (b): not satisfied for log L_0 <= 500 (double range).  At log L_0=500: P1a 0.2572, max count/L 0.504
+== d=1 gamma=4.0 c_V=1.0 eta=0.1 m=100.0:  S_d=9.159 B_*=29.719 C_F=5.250e+04 C_6=4.953e+01 C_7=19.389
+  case (a): all of (P1)-(P4) hold at log L_0=56, nu=0..2839: (P1) exponents -0.0832, -1.2500; log10 of sums: N*ell -3.028e+23, tau -3.026e+23, N*kappa -3.027e+23; (P4) exponent -0.288; max log(1/alpha)/L 0.2739; rho>=16^-nu alpha/(4K): True
+      log L_0=73: ok=True, (P1) exponent -0.0833, max log(1/alpha)/L 0.2022, at the last nu=2763: (P1) -0.5432
+      log L_0=112: ok=True, (P1) exponent -0.0833, max log(1/alpha)/L 0.1249, at the last nu=2588: (P1) -0.5686
+  case (b): all of (P1)-(P4) hold at log L_0=56, nu=0..2839: (P1) exponents -0.2022, -1.2500; log10 of sums: N*ell -9.084e+23, tau -9.082e+23, N*kappa -9.083e+23; (P4) exponent -0.288; max log(1/alpha)/L 0.2739; rho>=16^-nu alpha/(4K): True
+      log L_0=73: ok=True, (P1) exponent -0.3455, max log(1/alpha)/L 0.2022, at the last nu=2763: (P1) -0.5432
+      log L_0=112: ok=True, (P1) exponent -0.5002, max log(1/alpha)/L 0.1249, at the last nu=2588: (P1) -0.5686
+== d=2 gamma=4.0 c_V=1.0 eta=0.01 m=2.0:  S_d=18.172 B_*=144.149 C_F=5.991e+06 C_6=3.865e+02 C_7=68.972
+  case (a): all of (P1)-(P4) hold at log L_0=450, nu=0..1073: (P1) exponents -0.0833, -1.2500; log10 of sums: N*ell -3.919e+194, tau -3.919e+194, N*kappa -3.919e+194; (P4) exponent -0.333; max log(1/alpha)/L 0.2496; rho>=16^-nu alpha/(4K): True
+      log L_0=585: ok=True, (P1) exponent -0.0833, max log(1/alpha)/L 0.0479, at the last nu=468: (P1) -0.6543
+  case (b): all of (P1)-(P4) hold at log L_0=450, nu=0..1073: (P1) exponents -0.2508, -1.2500; log10 of sums: N*ell -1.176e+195, tau -1.176e+195, N*kappa -1.176e+195; (P4) exponent -0.352; max log(1/alpha)/L 0.2496; rho>=16^-nu alpha/(4K): True
+      log L_0=585: ok=True, (P1) exponent -0.6543, max log(1/alpha)/L 0.0479, at the last nu=468: (P1) -0.6543
+== d=3 gamma=6.0 c_V=0.5 eta=0.1 m=0.0:  S_d=35.680 B_*=625.084 C_F=4.885e+08 C_6=1.638e+03 C_7=304.934
+  case (a): not satisfied for log L_0 <= 500 (double range).  At log L_0=500: P1a inf, max count/L inf
+  case (b): not satisfied for log L_0 <= 500 (double range).  At log L_0=500: P1a inf, max count/L inf
+== d=1 gamma=6.0 c_V=0.05 eta=0.1 m=3.0:  S_d=9.159 B_*=108.894 C_F=2.582e+06 C_6=1.536e+02 C_7=64.026
+  case (a): not satisfied for log L_0 <= 500 (double range).  At log L_0=500: P1a inf, max count/L inf
+  case (b): not satisfied for log L_0 <= 500 (double range).  At log L_0=500: P1a inf, max count/L inf

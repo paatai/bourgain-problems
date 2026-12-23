@@ -1,0 +1,9 @@
+A  sup |k| |s|(delta+|s|)/delta = 3.000 (claim <= 3);  regular functions: sup ratio 51.2 (claim <= 100)
+B  Step 2 (i): relative error 3.2e-15;  Step 2 (ii): y-frequencies <= 0 of R Z: 1.7e-15
+C  L1 norms: (a) sup over delta=2^-1..2^-12: 0.537;  (b) 0.537;  kappa_i in (4.6): 0.392
+D  norm in (3.5), Psi = 1:  1/4: 0.80 (B=15)  1/8: 0.78 (B=28)  1/16: 0.83 (B=79)  1/32: 0.82 (B=54)  1/64: 0.88 (B=77)  1/128: 0.92 (B=61)
+E  (1-q) int S / M, q=0.8:  1/4: 0.89  1/8: 0.96  1/16: 1.00  1/32: 1.04  1/64: 1.07  1/128: 1.11
+E  (1-q) int S / M, q=0.95:  1/4: 0.25  1/8: 0.25  1/16: 0.25  1/32: 0.25  1/64: 0.25  1/128: 0.24
+F  b Blaschke of degree 2: negative frequencies of b^N (V_N g)(z(y),y): 2.8e-15;  sup norm 0.48 (claim <= 3)
+G  Theorem 5: iint G p r = 0 up to 6.7e-18;  iint G g = int gamma(y) g(z(y),y) dy up to 2.5e-17
+H  delta = 2^-2,-4,..,-10:  R_-: 1.22 1.58 2.00 2.43 2.87;  (1-P_delta)R_-: 0.33 0.34 0.34 0.34 0.34;  (1-P_1/4)R_- on the functional of scale delta: 0.33 0.80 1.31 1.79 2.24

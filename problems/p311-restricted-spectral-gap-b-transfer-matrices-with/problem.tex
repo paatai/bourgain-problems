@@ -45,7 +45,7 @@
 
 \subsection{Verbatim quotation}
 \begin{quote}
-"One could conjecture a restricted spectral gap of the form (0.12) to be valid without arithmetical assumptions on $\lambda$. This would enable us to show that the density of states of the A-B model is $C^k$-smooth provided the coupling $\lambda\not=0$ is sufficiently small (at least with $E$ restricted as in the above Theorem). Note that algebraic hypothesis on $\lambda$ appear in two places. Firstly in the expansion result from [\texttt{B-Y}], where it is used to establish the non-commutative diophantine property of the group (see also [\texttt{B-G}]). In fact weaker properties (such as positive box dimension at appropriate scales) would suffice. But the only available technique so far is that from [\texttt{G-J-S}] using arithmetic heights." where (0.12) is "\textbackslash be \label{0.12} \textbackslash Vert  f- \textbackslash rho $_{g_+}$ f\textbackslash Vert $_{2}$+ \textbackslash Vert  f-\textbackslash rho $_{g_-}$ f\textbackslash Vert $_{2}$>\textbackslash frac  18 \textbackslash lambda \^{}\textbackslash tau  \textbackslash ee  if $f\in L^2(\mathbb T), \Vert f\Vert_2=1, f\in V^\bot$." with $g_\pm=\begin{pmatrix} E\pm\lambda \&-1\\ 1\&0\end{pmatrix}$ acting projectively on $P_1(\mathbb R)\simeq\mathbb T$ and $V=[e(n\theta); |n|<K]$.
+"One could conjecture a restricted spectral gap of the form (0.12) to be valid without arithmetical assumptions on $\lambda$. This would enable us to show that the density of states of the A-B model is $C^k$-smooth provided the coupling $\lambda\not=0$ is sufficiently small (at least with $E$ restricted as in the above Theorem). Note that algebraic hypothesis on $\lambda$ appear in two places. Firstly in the expansion result from [\texttt{B-Y}], where it is used to establish the non-commutative diophantine property of the group (see also [\texttt{B-G}]). In fact weaker properties (such as positive box dimension at appropriate scales) would suffice. But the only available technique so far is that from [\texttt{G-J-S}] using arithmetic heights." where (0.12) is "$\Vert f-\rho_{g_+}f\Vert_2+\Vert f-\rho_{g_-}f\Vert_2>\frac18\lambda^\tau$ if $f\in L^2(\mathbb T), \Vert f\Vert_2=1, f\in V^\bot$." with $g_\pm=\begin{pmatrix} E\pm\lambda&-1\\ 1&0\end{pmatrix}$ acting projectively on $P_1(\mathbb R)\simeq\mathbb T$ and $V=[e(n\theta); |n|<K]$.
 \end{quote}
 
 
@@ -54,7 +54,7 @@ The quotation is the statement as recorded. Cross-references inside the quotatio
 \paragraph{Definitions in the quotation.}
 \begin{itemize}
 \item Firstly in the expansion result from [\texttt{B-Y}], where it is used to establish the non-commutative diophantine property of the group (see also [\texttt{B-G}]).
-\item But the only available technique so far is that from [\texttt{G-J-S}] using arithmetic heights." where (0.12) is "\textbackslash be \label{0.12} \textbackslash Vert  f- \textbackslash rho $_{g_+}$ f\textbackslash Vert $_{2}$+ \textbackslash Vert  f-\textbackslash rho $_{g_-}$ f\textbackslash Vert $_{2}$>\textbackslash frac  18 \textbackslash lambda \^{}\textbackslash tau  \textbackslash ee  if $f\in L^2(\mathbb T), \Vert f\Vert_2=1, f\in V^\bot$." with $g_\pm=\begin{pmatrix} E\pm\lambda \&-1\\ 1\&0\end{pmatrix}$ acting projectively on $P_1(\mathbb R)\simeq\mathbb T$ and $V=[e(n\theta); |n|<K]$.
+\item But the only available technique so far is that from [\texttt{G-J-S}] using arithmetic heights." where (0.12) is "$\Vert f-\rho_{g_+}f\Vert_2+\Vert f-\rho_{g_-}f\Vert_2>\frac18\lambda^\tau$ if $f\in L^2(\mathbb T), \Vert f\Vert_2=1, f\in V^\bot$." with $g_\pm=\begin{pmatrix} E\pm\lambda&-1\\ 1&0\end{pmatrix}$ acting projectively on $P_1(\mathbb R)\simeq\mathbb T$ and $V=[e(n\theta); |n|<K]$.
 \end{itemize}
 \paragraph{Question.}
 \begin{question}
@@ -68,12 +68,37 @@ Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
 Pointer in the status table: Bourgain arXiv:1307.6867 (source).
 
 \paragraph{Evidence}
-the conjectured restricted gap (0.12) of arXiv:1307.6867 needs a non-commutative Diophantine property for non-algebraic generators. No technique beyond arithmetic heights was found (see P263).
+\begin{itemize}
+\item The known proof of (0.12), without a loss and for all frequencies above \(K(\lambda)\), uses a non-commutative Diophantine property of the generators, and the only available technique for it is that of arithmetic heights (source, Section 4, item 1). Bourgain adds that ``weaker properties (such as positive box dimension at appropriate scales) would suffice''.
+\item\sloppy Added on 22~December 2026 (refereed). With a loss of a power of the logarithm of the frequency no Diophantine property is needed. In compact semisimple Lie groups this is P.~Varj\'u, ``Random walks in compact groups'', Doc. Math. 18 (2013), 1137--1175, arXiv:1209.1745, Theorem~6: \(\mathrm{gap}_r(G,\mu)\ge c\,\mathrm{gap}_{r_0}(G,\mu)\log^{-A}r\) with \(A\le2\), for every probability measure \(\mu\). He calls it ``a very interesting open problem'' whether algebraicity can be removed in the theorems of Bourgain and Gamburd. The circle with the action of \(\mathrm{SL}_2(\R)\) is not treated there. For the matrices \(g_\pm\) a bound without any loss, but with the small constant \(c|\lambda|\) in place of \(\lambda^\tau\), is (0.13) of the source.
+\end{itemize}
+\paragraph{What remains}
+The inequality (0.12), with a constant \(\lambda^\tau\) that is much larger than \(\lambda\), for functions with arbitrarily high frequencies and a fixed small \(\lambda\) that is not algebraic. As far as we know, this is open even for almost every \(\lambda\). For functions with frequencies at most \(\exp(\lambda^{-\tau/10})\) the best power of \(1/\lambda\) in the cut-off is between \(1/(100\tau)-2\) (at \(E=0\), small \(\tau\)) and \(16/\tau+4\).
 \paragraph{Most recent source confirming openness}
-none newer than the source (2013). Kittle 2023 (P262) avoids spectral gaps.
+none newer than the source (2013). Kittle 2023 (P262) avoids spectral gaps. Searches on 22~December 2026 (arXiv, by keywords and by citations) found no later paper on (0.12) for non-algebraic \(\lambda\).
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: partial progress. Passed one hostile audit (22 December 2026). Audit only: not reconstructed independently.}
+
+For every sufficiently small coupling \(\lambda>0\), without arithmetic conditions, and for every energy, Bourgain's gap inequality (0.12) holds for all functions whose frequencies lie between \(\lambda^{-m}\) and \(\exp(\lambda^{-\tau/10})\), where \(m=\lceil16/\tau\rceil+3\). For each fixed \(\lambda\) these are finitely many frequencies. So the conjecture, which concerns all frequencies above a cut-off, is not proved for any new \(\lambda\) and stays open. At the energy \(0\) and for \(\tau<\frac1{200}\) the cut-off must be at least \(\lambda^{2-1/(100\tau)}\).
+
+\emph{Setting.} Let \(\rho\) be the unitary representation of \(\mathrm{SL}_2(\R)\) on \(L^2\) of the circle, \(\rho_gf=(\tau_{g^{-1}}')^{1/2}f\circ\tau_{g^{-1}}\), and \(g_\pm=\begin{pmatrix}E\pm\lambda&-1\\1&0\end{pmatrix}\). Put \(D(f)=\|f-\rho_{g_+}f\|_2+\|f-\rho_{g_-}f\|_2\). Frequencies are counted on the circle \(\R/2\pi\Z\); functions on \(P_1(\R)\) have only even frequencies there.
+
+\emph{Theorem 1.} Let \(0<\tau<1\) and \(m=\lceil8/\tau\rceil+3\). There is \(\lambda_0(\tau)>0\) such that for all \(0<\lambda<\lambda_0(\tau)\), all real \(E\) and all \(N\ge\lambda^{-m}\) the following holds. If \(\hat f(n)=0\) unless \(\lambda^{-m}\le|n|\le N\), then
+\[D(f)\ \ge\ \lambda^\tau(\log N)^{-5}\,\|f\|_2 .\]
+Used with \(\tau/2\) in place of \(\tau\), this gives \(D(f)\ge\lambda^\tau\|f\|_2\) for all \(f\) with frequencies between \(\lambda^{-m}\), now with \(m=\lceil16/\tau\rceil+3\), and \(\exp(\lambda^{-\tau/10})\). For all \(f\) one has \(D(f)\ge c|\lambda|\,\|f\|_2\) ((0.13) of the source). So Theorem~1 is new only as long as \((\log N)^5<c^{-1}\lambda^{-(1-\tau)}\).
+
+\emph{Theorem 2 (the cut-off).} Let \(E=0\) and \(k\ge2\). For all sufficiently small \(\lambda\) there is \(f\ne0\) with \(\hat f(n)=0\) for \(|n|\le\lambda^{-k+1}\) and \(D(f)\le\lambda^{1/(100k)}\|f\|_2\). So if (0.12) holds at \(E=0\) with some \(\tau<\frac1{200}\) for all small \(\lambda\), then \(K(\lambda)\ge\lambda^{2-1/(100\tau)}\), and the order \(1/\tau\) of the exponent \(m\) in Theorem~1 is right.
+
+\emph{Consequences.} Bourgain wants (0.12) in order to prove that the density of states is \(C^k\) for small \(\lambda\). Theorem 1 gives this at finite scales: up to an error \(\exp(-\lambda^{-1/12})\) the integrated density of states is a function with \(C^k\) norm at most \(\lambda^{-C}\), for \(|E|\le2-\delta\). See the sheet P263 for this and for the averages over many steps.
+
+\emph{Ideas of the proofs.} The matrices \(u=g_+g_-^{-1}\) and \(v=g_+^{-1}g_-\) are unipotent and at distance \(2\lambda\) from the identity. Iterated commutators of their powers and the algorithm of Solovay and Kitaev give words of length \(O(\lambda^{-\tau/2}(\log N)^4)\) that are very close to shears of size \(1/N\). Such shears move every function with frequencies near \(N\) by a fixed proportion of its norm. This gives the bound for one dyadic block. Every block is compared with its own words, which almost commute with the projection to the block, and so the blocks can be added up. For Theorem~2 one uses that at \(E=0\) and modulo \(\lambda^k\) the matrices \(g_\pm\) generate a virtually nilpotent group. A sum of translates of a wave packet over a ball of this group is almost invariant, because different translates are almost orthogonal.
+
+\emph{What was known.} For algebraic \(\lambda\) with conditions on degree, height and conjugates (0.12) is Bourgain's theorem in the cited paper. For fixed generators in compact groups, bounds with a loss and without a Diophantine condition are known: D.~Dolgopyat, Israel J. Math. 130 (2002), 157--205, Theorems A.2 and A.3 (with Solovay--Kitaev words; the loss is a power of the frequency), and P.~Varj\'u, Doc. Math. 18 (2013), 1137--1175, Theorem~6 (the loss is a power of the logarithm). For the matrices \(g_\pm\) and all \(f\) the constant \(c|\lambda|\) was known (C.~Shubin, R.~Vakilian, T.~Wolff, Geom. Funct. Anal. 8 (1998), 932--964). As far as we know, the constant \(\lambda^\tau\) in place of \(\lambda\), for all small \(\lambda\) and above the cut-off \(\lambda^{-m}\), and Theorem~2 are new.
+
+\emph{What stays open.} The inequality (0.12) for all functions without frequencies below some \(K(\lambda)\), for a fixed small \(\lambda\) that is not algebraic. The constant \(\lambda^\tau\), much larger than \(\lambda\), has to be kept for all high frequencies. The known methods need arithmetic information on the generators. So the smoothness of the density of states at all scales does not follow.
+
+{\sloppy The proofs are written up in the paper ``The Anderson--Bernoulli model at small coupling: a spectral gap in a window of frequencies and the density of states at finite scales'' (18 pages, 2026, \texttt{papers/}\allowbreak\texttt{p311-gap-}\allowbreak\texttt{window-}\allowbreak\texttt{anderson-}\allowbreak\texttt{bernoulli.pdf} in the repository). They were generated by an AI system (Grok Bot using Grok Build). Another AI agent checked all proofs line by line in a hostile audit and found no error in them. Theorems 1 and 2 were not reconstructed independently. The proofs are AI-generated, not refereed, and not checked by a human.\par}
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

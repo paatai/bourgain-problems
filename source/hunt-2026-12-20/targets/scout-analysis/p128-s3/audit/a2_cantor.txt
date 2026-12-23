@@ -1,0 +1,53 @@
+C1 inequality (1): min over 600 random x in X and all j >= k of dist(x, boundary of I_j(x))/L_j; printed bound (7/16)^3 = 0.0837
+   eps_j=1/(2(j+1)log(j+1))             k= 2  min = 0.1510
+   eps_j=1/(j+1)                        k= 6  min = 0.1376
+   eps_j=2/(j+2)                        k=13  min = 0.1356
+   eps_j=1/8 for j<=20, then 1/(j-12)   k= 0  min = 0.1332
+C2 contribution of the generation j to M_E(x) divided by eps_j^2: max over 12 random x in X and j > k
+   eps_j=1/(2(j+1)log(j+1))             max =  142.9  (bound from the printed proof 1070);  M_E(x), generations <= 44: 10.80 ... 14.16;  tail sum eps_j^2, j>44: 0.0002
+   eps_j=1/(j+1)                        max =  123.6  (bound from the printed proof 1070);  M_E(x), generations <= 44: 24.30 ... 33.39;  tail sum eps_j^2, j>44: 0.0197
+   eps_j=2/(j+2)                        max =  122.4  (bound from the printed proof 1070);  M_E(x), generations <= 44: 45.36 ... 60.25;  tail sum eps_j^2, j>44: 0.0770
+   eps_j=1/8 for j<=20, then 1/(j-12)   max =  114.6  (bound from the printed proof 1070);  M_E(x), generations <= 44: 19.86 ... 21.25;  tail sum eps_j^2, j>44: 0.0284
+C3 D_E(x,y), x and y in X with a common word of length n, then different letters (generations <= 44)
+   eps_j=1/(2(j+1)log(j+1))
+      n= 2  |x-y|=1.02e-01  D_E=2.20249  D_E/sum_(n<j<=44)eps_j^2=111.29
+      n= 6  |x-y|=3.30e-03  D_E=0.37301  D_E/sum_(n<j<=44)eps_j^2=86.95
+      n=10  |x-y|=2.07e-04  D_E=0.12853  D_E/sum_(n<j<=44)eps_j^2=67.08
+      n=14  |x-y|=1.48e-05  D_E=0.06596  D_E/sum_(n<j<=44)eps_j^2=61.33
+      n=18  |x-y|=8.37e-07  D_E=0.03899  D_E/sum_(n<j<=44)eps_j^2=58.32
+      n=22  |x-y|=5.10e-08  D_E=0.02516  D_E/sum_(n<j<=44)eps_j^2=57.78
+      n=26  |x-y|=2.49e-09  D_E=0.01566  D_E/sum_(n<j<=44)eps_j^2=54.45
+      n=30  |x-y|=1.41e-10  D_E=0.01036  D_E/sum_(n<j<=44)eps_j^2=55.53
+      n=34  |x-y|=9.31e-12  D_E=0.00633  D_E/sum_(n<j<=44)eps_j^2=55.58
+   eps_j=1/(j+1)
+      n= 6  |x-y|=1.21e-03  D_E=5.17898  D_E/sum_(n<j<=44)eps_j^2=46.59
+      n=10  |x-y|=4.14e-05  D_E=2.67978  D_E/sum_(n<j<=44)eps_j^2=41.28
+      n=14  |x-y|=2.80e-06  D_E=1.94840  D_E/sum_(n<j<=44)eps_j^2=45.83
+      n=18  |x-y|=1.11e-07  D_E=1.46444  D_E/sum_(n<j<=44)eps_j^2=49.99
+      n=22  |x-y|=5.35e-09  D_E=1.01116  D_E/sum_(n<j<=44)eps_j^2=49.16
+      n=26  |x-y|=2.16e-10  D_E=0.63737  D_E/sum_(n<j<=44)eps_j^2=44.32
+      n=30  |x-y|=1.97e-11  D_E=0.45856  D_E/sum_(n<j<=44)eps_j^2=46.95
+      n=34  |x-y|=1.03e-12  D_E=0.30049  D_E/sum_(n<j<=44)eps_j^2=48.54
+   eps_j=2/(j+2)
+      n=13  |x-y|=5.95e-07  D_E=6.95201  D_E/sum_(n<j<=44)eps_j^2=40.43
+      n=17  |x-y|=3.22e-08  D_E=5.04226  D_E/sum_(n<j<=44)eps_j^2=42.35
+      n=21  |x-y|=1.06e-09  D_E=3.72223  D_E/sum_(n<j<=44)eps_j^2=44.22
+      n=25  |x-y|=5.75e-11  D_E=2.76079  D_E/sum_(n<j<=44)eps_j^2=46.46
+      n=29  |x-y|=1.86e-12  D_E=1.93214  D_E/sum_(n<j<=44)eps_j^2=47.18
+      n=33  |x-y|=1.39e-13  D_E=1.20440  D_E/sum_(n<j<=44)eps_j^2=45.19
+D  Examples 18 and 19 of the paper (c = 1)
+   Ex.18 (in S_3):      D_E(b_1,b_2) = 1.5786, part of the gap (1,2pi): 1.4940;  2 log 2 = 1.3863
+   Ex.18 (in S_3):      D_E(b_3,b_4) = 1.3674, part of the gap (1,2pi): 1.3483;  2 log 2 = 1.3863
+   Ex.18 (in S_3):      D_E(b_6,b_7) = 1.3823, part of the gap (1,2pi): 1.3801;  2 log 2 = 1.3863
+   Ex.18 (in S_3):      D_E(b_9,b_10) = 1.3857, part of the gap (1,2pi): 1.3855;  2 log 2 = 1.3863
+   Ex.18 (in S_3):      D_E(b_12,b_13) = 1.3862, part of the gap (1,2pi): 1.3862;  2 log 2 = 1.3863
+   Ex.19 (not in S_3):  i= 1: D_E(b,b*) = 0.3623, part of the gap (1,2pi): 0.3271;  -2 log(1-1/(8i)) = 0.2671
+   Ex.19 (not in S_3):  i= 2: D_E(b,b*) = 0.1305, part of the gap (1,2pi): 0.1264;  -2 log(1-1/(8i)) = 0.1291
+   Ex.19 (not in S_3):  i= 4: D_E(b,b*) = 0.0624, part of the gap (1,2pi): 0.0622;  -2 log(1-1/(8i)) = 0.0635
+   Ex.19 (not in S_3):  i= 8: D_E(b,b*) = 0.0314, part of the gap (1,2pi): 0.0314;  -2 log(1-1/(8i)) = 0.0315
+   Ex.19 (not in S_3):  i=16: D_E(b,b*) = 0.0157, part of the gap (1,2pi): 0.0157;  -2 log(1-1/(8i)) = 0.0157
+   Ex.19 (not in S_3):  i=24: D_E(b,b*) = 0.0104, part of the gap (1,2pi): 0.0104;  -2 log(1-1/(8i)) = 0.0104
+
+real	1m10.586s
+user	0m10.053s
+sys	0m0.009s

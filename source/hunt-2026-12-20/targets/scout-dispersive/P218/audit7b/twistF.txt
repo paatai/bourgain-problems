@@ -1,0 +1,13 @@
+(A) and Lemma 28.  Errors divided by kap; 'ring'/'shell': type of n0.  Lemma 28: active a in out_2: number, number of different c(a), largest second entry |eta_c(a)|; max T_la (a inactive); max |sum eta_c(a)^2 T_la - T_ln|; max|D|
+d=1 R=[8, 24, 72] ell=[3, 5, 8] eps=0.10 rho=[0.0001, 1e-07, 1e-10]: |S|=129, of these shell modes 42, |X|=16; error tau: ring 1.5e-04 (22), shell 2.2e-04 (38), error V 7.9e-05; 1/|Bh_3| = 7.8e-03 | Lemma 28: 6 6 4.4e-02 3.4e-02 2.0e-05 3.4e-08
+d=1 R=[8, 24, 72] ell=[3, 5, 8] eps=0.02 rho=[0.0001, 1e-07, 1e-10]: |S|=129, of these shell modes 42, |X|=16; error tau: ring 4.6e-05 (22), shell 2.5e-05 (38), error V 1.2e-05; 1/|Bh_3| = 7.8e-03 | Lemma 28: 6 6 1.9e-04 3.8e-07 5.1e-13 1.5e-08
+d=1 R=[12, 36, 108] ell=[6, 9, 14] eps=0.10 rho=[1e-05, 1e-08, 1e-11]: |S|=189, of these shell modes 76, |X|=28; error tau: ring 4.5e-04 (21), shell 4.3e-04 (39), error V 4.0e-07; 1/|Bh_3| = 5.2e-03 | Lemma 28: 10 10 1.0e-01 1.3e-04 9.6e-05 2.7e-09
+d=1 R=[12, 36, 108] ell=[6, 9, 14] eps=0.10 rho=[0.001, 1e-06, 1e-09]: |S|=189, of these shell modes 76, |X|=28; error tau: ring 4.1e-06 (21), shell 5.1e-06 (39), error V 5.2e-05; 1/|Bh_3| = 5.2e-03 | Lemma 28: 10 10 1.0e-01 1.3e-04 9.6e-05 2.7e-07
+d=2 R=[2, 5, 11] ell=[1, 2, 3] eps=0.02 rho=[1e-05, 1e-07, 1e-09]: |S|=290, of these shell modes 257, |X|=239; error tau: ring 3.2e-04 (4), shell 6.5e-06 (14), error V 7.9e-07; 1/|Bh_3| = 2.0e-03 | Lemma 28: 33 33 1.3e-01 2.3e-02 3.3e-05 7.3e-09
+(B) dichotomy, min over k of max(a,b), a = 4|Bh_q| max|D_x|/kap, b = |Bh_q||[...]|/(0.48 kap) (must be >= 1); 'exact null': k integer, sum k_n psi_n^2 = 0 up to rounding
+random V: 3525 vectors k; min max(a,b) = 5.65 at a = 5.7, b = 5.62 (null j=7 K=30; type of n0: r, q = 1); min with n0 a shell mode 15.65
+V = 0: 3525 vectors k; min max(a,b) = 1.70 at a = 1.7, b = 1.16 (null j=6 K=3; type of n0: r, q = 1); min with n0 a shell mode 2.89
+V symmetric (pairs): 3525 vectors k; min max(a,b) = 4.49 at a = 0.66, b = 4.49 (null j=4 K=30; type of n0: r, q = 1); min with n0 a shell mode 12.20
+V 2-periodic: 3530 vectors k; min max(a,b) = 2.33 at a = 2, b = 2.33 (null j=6 K=3; type of n0: r, q = 1); min with n0 a shell mode 4.20
+d=2 random: 985 vectors k; min max(a,b) = 6.38 at a = 6.4, b = 5.09 (null j=11 K=1000000; type of n0: r, q = 1); min with n0 a shell mode 63.54
+Tue Dec 22 05:56:30 PM UTC 2026

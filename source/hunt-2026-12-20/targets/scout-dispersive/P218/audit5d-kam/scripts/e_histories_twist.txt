@@ -1,0 +1,15 @@
+ring: 26 sites, inner sites 20, eps=0.0003, h=1e-07
+trial 0: i=11, 509 samples, 17 histories seen, |S'| from 14 to 16 of 20, i in S' in 1 of them
+trial 1: i=11, 510 samples, 17 histories seen, |S'| from 14 to 16 of 20, i in S' in 1 of them
+trial 2: i=4, 507 samples, 17 histories seen, |S'| from 13 to 16 of 20, i in S' in 1 of them
+trial 3: i=16, 509 samples, 17 histories seen, |S'| from 14 to 16 of 20, i in S' in 1 of them
+trial 4: i=16, 508 samples, 17 histories seen, |S'| from 14 to 16 of 20, i in S' in 1 of them
+Lemma 13(a): largest goodness for V of the 2-good sites of [V]: 2.0008 (must be <= 4)
+(N1') observed: sum_j |d(xi_j-V_j)|/|dV_i| <= 0.0005406; ||dM||/|dV_i| <= 0.0003268  (allowed 0.125)
+smallest |d(V)-d(V')|/|V_i-V_i'| inside one history, 1930926 comparisons: 0.99946 (proved: >= 0.625), case (type,k_i,s,|S'|) = (3, 1.0, (1, 1), 16)
+k = e_i+e_j-e_l-e_n, g = 2e-03: measure of {|d|<g} = 0.00400 in 1 histories; bound (number of these histories)*4g = 0.00800
+k = e_i+e_j-e_l-e_n, g = 2e-03: measure of {|d|<g} = 0.00400 in 1 histories; bound (number of these histories)*4g = 0.00800
+k = e_i+e_j-e_l-e_n, g = 2e-03: measure of {|d|<g} = 0.00400 in 1 histories; bound (number of these histories)*4g = 0.00800
+k = e_i+e_j-e_l-e_n, g = 2e-03: measure of {|d|<g} = 0.00000 in 0 histories; bound (number of these histories)*4g = 0.00800
+k = e_i+e_j-e_l-e_n, g = 2e-03: measure of {|d|<g} = 0.00400 in 1 histories; bound (number of these histories)*4g = 0.00800
+ALL OK

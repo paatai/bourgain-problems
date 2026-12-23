@@ -1,0 +1,86 @@
+-- n=3, start: chamfered cylinder, chamfer 0.001 (flat top .999, belt .999);  P(ball)=7.40220, P(cyl)=8.00000
+   j= 0  P=7.999996  P(C)-P=3.623e-06  dist(ball)=0.4135  dist(cyl)=0.0007  flat top=0.9990  belt=0.9990
+   j= 1  P=7.999993  P(C)-P=7.130e-06  dist(ball)=0.4135  dist(cyl)=0.0008  flat top=0.9990  belt=0.9980
+   j= 2  P=7.999987  P(C)-P=1.261e-05  dist(ball)=0.4132  dist(cyl)=0.0010  flat top=0.9980  belt=0.9980
+   j= 3  P=7.999978  P(C)-P=2.204e-05  dist(ball)=0.4130  dist(cyl)=0.0012  flat top=0.9980  belt=0.9960
+   j= 4  P=7.999961  P(C)-P=3.851e-05  dist(ball)=0.4126  dist(cyl)=0.0017  flat top=0.9960  belt=0.9960
+   j= 5  P=7.999933  P(C)-P=6.741e-05  dist(ball)=0.4122  dist(cyl)=0.0021  flat top=0.9960  belt=0.9920
+   j= 6  P=7.999882  P(C)-P=1.182e-04  dist(ball)=0.4114  dist(cyl)=0.0028  flat top=0.9920  belt=0.9920
+   j= 7  P=7.999793  P(C)-P=2.073e-04  dist(ball)=0.4108  dist(cyl)=0.0035  flat top=0.9921  belt=0.9841
+   j= 8  P=7.999636  P(C)-P=3.636e-04  dist(ball)=0.4095  dist(cyl)=0.0047  flat top=0.9842  belt=0.9842
+   j=12  P=7.996649  P(C)-P=3.351e-03  dist(ball)=0.4004  dist(cyl)=0.0138  flat top=0.9384  belt=0.9385
+   j=16  P=7.973477  P(C)-P=2.652e-02  dist(ball)=0.3745  dist(cyl)=0.0397  flat top=0.7773  belt=0.7779
+   j=20  P=7.861793  P(C)-P=1.382e-01  dist(ball)=0.3117  dist(cyl)=0.1025  flat top=0.3723  belt=0.3750
+   j=24  P=7.637862  P(C)-P=3.621e-01  dist(ball)=0.2054  dist(cyl)=0.2088  flat top=0.0213  belt=0.0229
+   j=28  P=7.469804  P(C)-P=5.302e-01  dist(ball)=0.1013  dist(cyl)=0.3129  flat top=0.0000  belt=0.0000
+   j=32  P=7.413733  P(C)-P=5.863e-01  dist(ball)=0.0397  dist(cyl)=0.3745  flat top=0.0000  belt=0.0000
+   P nonincreasing: True
+-- n=3, start: truncated double cone, flat top .05;  P(ball)=7.40220, P(cyl)=8.00000
+   j= 0  P=8.977501  P(C)-P=-9.775e-01  dist(ball)=0.2750  dist(cyl)=0.6887  flat top=0.0500  belt=0.0000
+   j= 1  P=7.587013  P(C)-P=4.130e-01  dist(ball)=0.1662  dist(cyl)=0.5694  flat top=0.0000  belt=0.0025
+   j= 2  P=7.465115  P(C)-P=5.349e-01  dist(ball)=0.0754  dist(cyl)=0.4886  flat top=0.0039  belt=0.0000
+   j= 3  P=7.429741  P(C)-P=5.703e-01  dist(ball)=0.0569  dist(cyl)=0.4706  flat top=0.0000  belt=0.0000
+   j= 4  P=7.415235  P(C)-P=5.848e-01  dist(ball)=0.0373  dist(cyl)=0.4513  flat top=0.0000  belt=0.0000
+   j= 5  P=7.408730  P(C)-P=5.913e-01  dist(ball)=0.0285  dist(cyl)=0.4426  flat top=0.0000  belt=0.0000
+   j= 6  P=7.405514  P(C)-P=5.945e-01  dist(ball)=0.0199  dist(cyl)=0.4340  flat top=0.0000  belt=0.0000
+   j= 7  P=7.403853  P(C)-P=5.961e-01  dist(ball)=0.0152  dist(cyl)=0.4293  flat top=0.0000  belt=0.0000
+   j= 8  P=7.402985  P(C)-P=5.970e-01  dist(ball)=0.0109  dist(cyl)=0.4251  flat top=0.0000  belt=0.0000
+   j=12  P=7.402097  P(C)-P=5.979e-01  dist(ball)=0.0035  dist(cyl)=0.4177  flat top=0.0000  belt=0.0000
+   P nonincreasing: True
+-- n=3, start: cylinder with a cone of height .001 on it (no flat top, belt .999);  P(ball)=7.40220, P(cyl)=8.00000
+   j= 0  P=7.999758  P(C)-P=2.423e-04  dist(ball)=0.4135  dist(cyl)=0.0010  flat top=0.0000  belt=0.9990
+   j= 1  P=7.999419  P(C)-P=5.811e-04  dist(ball)=0.4139  dist(cyl)=0.0005  flat top=0.9995  belt=0.0000
+   j= 2  P=7.999262  P(C)-P=7.380e-04  dist(ball)=0.4135  dist(cyl)=0.0010  flat top=0.0000  belt=0.9990
+   j= 3  P=7.999114  P(C)-P=8.863e-04  dist(ball)=0.4137  dist(cyl)=0.0007  flat top=0.9993  belt=0.0000
+   j= 4  P=7.998937  P(C)-P=1.063e-03  dist(ball)=0.4132  dist(cyl)=0.0014  flat top=0.0000  belt=0.9986
+   j= 5  P=7.998718  P(C)-P=1.282e-03  dist(ball)=0.4134  dist(cyl)=0.0011  flat top=0.9989  belt=0.0000
+   j= 6  P=7.998435  P(C)-P=1.565e-03  dist(ball)=0.4127  dist(cyl)=0.0021  flat top=0.0000  belt=0.9978
+   j= 7  P=7.998073  P(C)-P=1.927e-03  dist(ball)=0.4130  dist(cyl)=0.0017  flat top=0.9982  belt=0.0000
+   j= 8  P=7.997602  P(C)-P=2.398e-03  dist(ball)=0.4117  dist(cyl)=0.0033  flat top=0.0000  belt=0.9964
+   j=12  P=7.993823  P(C)-P=6.177e-03  dist(ball)=0.4074  dist(cyl)=0.0086  flat top=0.0000  belt=0.9897
+   j=16  P=7.982782  P(C)-P=1.722e-02  dist(ball)=0.3956  dist(cyl)=0.0220  flat top=0.0000  belt=0.9683
+   j=20  P=7.950380  P(C)-P=4.962e-02  dist(ball)=0.3666  dist(cyl)=0.0530  flat top=0.0000  belt=0.9012
+   j=24  P=7.861639  P(C)-P=1.384e-01  dist(ball)=0.3062  dist(cyl)=0.1140  flat top=0.0000  belt=0.7070
+   P nonincreasing: True
+-- n=4, start: chamfered cylinder, chamfer 0.001 (flat top .999, belt .999);  P(ball)=12.64198, P(cyl)=14.80441
+   j= 0  P=14.804384  P(C)-P=2.213e-05  dist(ball)=0.4135  dist(cyl)=0.0007  flat top=0.9990  belt=0.9990
+   j= 1  P=14.804348  P(C)-P=5.883e-05  dist(ball)=0.4135  dist(cyl)=0.0008  flat top=0.9990  belt=0.9970
+   j= 2  P=14.804260  P(C)-P=1.464e-04  dist(ball)=0.4128  dist(cyl)=0.0014  flat top=0.9970  belt=0.9970
+   j= 3  P=14.804042  P(C)-P=3.648e-04  dist(ball)=0.4124  dist(cyl)=0.0019  flat top=0.9970  belt=0.9910
+   j= 4  P=14.803495  P(C)-P=9.111e-04  dist(ball)=0.4109  dist(cyl)=0.0033  flat top=0.9911  belt=0.9911
+   j= 5  P=14.802135  P(C)-P=2.271e-03  dist(ball)=0.4097  dist(cyl)=0.0047  flat top=0.9911  belt=0.9734
+   j= 6  P=14.798780  P(C)-P=5.627e-03  dist(ball)=0.4063  dist(cyl)=0.0079  flat top=0.9735  belt=0.9735
+   j= 7  P=14.790681  P(C)-P=1.373e-02  dist(ball)=0.4031  dist(cyl)=0.0114  flat top=0.9737  belt=0.9225
+   j= 8  P=14.771708  P(C)-P=3.270e-02  dist(ball)=0.3952  dist(cyl)=0.0190  flat top=0.9229  belt=0.9231
+   j=12  P=14.237614  P(C)-P=5.668e-01  dist(ball)=0.3168  dist(cyl)=0.0975  flat top=0.4958  belt=0.5000
+   j=16  P=12.987300  P(C)-P=1.817e+00  dist(ball)=0.1372  dist(cyl)=0.2770  flat top=0.0025  belt=0.0034
+   j=20  P=12.657640  P(C)-P=2.147e+00  dist(ball)=0.0280  dist(cyl)=0.3862  flat top=0.0000  belt=0.0000
+   j=24  P=12.641873  P(C)-P=2.163e+00  dist(ball)=0.0040  dist(cyl)=0.4103  flat top=0.0000  belt=0.0000
+   P nonincreasing: True
+-- n=4, start: truncated double cone, flat top .05;  P(ball)=12.64198, P(cyl)=14.80441
+   j= 0  P=16.036446  P(C)-P=-1.232e+00  dist(ball)=0.2750  dist(cyl)=0.6887  flat top=0.0500  belt=0.0000
+   j= 1  P=12.801403  P(C)-P=2.003e+00  dist(ball)=0.1340  dist(cyl)=0.5378  flat top=0.0000  belt=0.0001
+   j= 2  P=12.678061  P(C)-P=2.126e+00  dist(ball)=0.0374  dist(cyl)=0.4513  flat top=0.0002  belt=0.0000
+   j= 3  P=12.652586  P(C)-P=2.152e+00  dist(ball)=0.0236  dist(cyl)=0.4377  flat top=0.0000  belt=0.0000
+   j= 4  P=12.645151  P(C)-P=2.159e+00  dist(ball)=0.0125  dist(cyl)=0.4267  flat top=0.0000  belt=0.0000
+   j= 5  P=12.642768  P(C)-P=2.162e+00  dist(ball)=0.0078  dist(cyl)=0.4220  flat top=0.0000  belt=0.0000
+   j= 6  P=12.641961  P(C)-P=2.162e+00  dist(ball)=0.0045  dist(cyl)=0.4186  flat top=0.0000  belt=0.0000
+   j= 7  P=12.641683  P(C)-P=2.163e+00  dist(ball)=0.0028  dist(cyl)=0.4170  flat top=0.0000  belt=0.0000
+   j= 8  P=12.641585  P(C)-P=2.163e+00  dist(ball)=0.0016  dist(cyl)=0.4158  flat top=0.0000  belt=0.0000
+   j=12  P=12.641534  P(C)-P=2.163e+00  dist(ball)=0.0003  dist(cyl)=0.4145  flat top=0.0000  belt=0.0000
+   P nonincreasing: True
+-- n=4, start: cylinder with a cone of height .001 on it (no flat top, belt .999);  P(ball)=12.64198, P(cyl)=14.80441
+   j= 0  P=14.803171  P(C)-P=1.236e-03  dist(ball)=0.4135  dist(cyl)=0.0010  flat top=0.0000  belt=0.9990
+   j= 1  P=14.802306  P(C)-P=2.100e-03  dist(ball)=0.4140  dist(cyl)=0.0003  flat top=0.9997  belt=0.0001
+   j= 2  P=14.801643  P(C)-P=2.764e-03  dist(ball)=0.4135  dist(cyl)=0.0010  flat top=0.0000  belt=0.9990
+   j= 3  P=14.800747  P(C)-P=3.660e-03  dist(ball)=0.4138  dist(cyl)=0.0006  flat top=0.9994  belt=0.0001
+   j= 4  P=14.799399  P(C)-P=5.007e-03  dist(ball)=0.4129  dist(cyl)=0.0018  flat top=0.0000  belt=0.9982
+   j= 5  P=14.797446  P(C)-P=6.961e-03  dist(ball)=0.4133  dist(cyl)=0.0012  flat top=0.9987  belt=0.0000
+   j= 6  P=14.794449  P(C)-P=9.958e-03  dist(ball)=0.4116  dist(cyl)=0.0036  flat top=0.0000  belt=0.9962
+   j= 7  P=14.790061  P(C)-P=1.435e-02  dist(ball)=0.4122  dist(cyl)=0.0027  flat top=0.9971  belt=0.0000
+   j= 8  P=14.783255  P(C)-P=2.115e-02  dist(ball)=0.4084  dist(cyl)=0.0075  flat top=0.0000  belt=0.9915
+   j=12  P=14.697910  P(C)-P=1.065e-01  dist(ball)=0.3868  dist(cyl)=0.0320  flat top=0.0000  belt=0.9527
+   j=16  P=14.271462  P(C)-P=5.329e-01  dist(ball)=0.3077  dist(cyl)=0.1135  flat top=0.0000  belt=0.7414
+   j=20  P=13.143714  P(C)-P=1.661e+00  dist(ball)=0.1480  dist(cyl)=0.2690  flat top=0.0000  belt=0.1347
+   j=24  P=12.668029  P(C)-P=2.136e+00  dist(ball)=0.0340  dist(cyl)=0.3804  flat top=0.0000  belt=0.0000
+   P nonincreasing: True

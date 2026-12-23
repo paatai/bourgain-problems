@@ -1,0 +1,1307 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The Lyapunov exponent for trigonometric polynomials over expanding circle maps and toral automorphisms},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PR}{\mathbb{P}^1(\R)}
+\newcommand{\PC}{\mathbb{P}^1(\C)}
+\newcommand{\PNR}{\mathbb{P}^N(\R)}
+\newcommand{\PNC}{\mathbb{P}^N(\C)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\Xh}{\widehat{X}}
+\newcommand{\Th}{\widehat{T}}
+\newcommand{\Fh}{\widehat{F}}
+\newcommand{\Hh}{\widehat{H}}
+\newcommand{\Sh}{\widehat{S}}
+\newcommand{\mh}{\widehat{m}}
+\newcommand{\zh}{\hat\zeta}
+\newcommand{\sh}{\varsigma}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Leb}{Leb}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Hol}{Hol}
+\DeclareMathOperator{\RE}{Re}
+\DeclareMathOperator{\IM}{Im}
+
+\begin{document}
+
+\title[Lyapunov exponents for trigonometric polynomials]{The Lyapunov exponent for trigonometric polynomials\\ over expanding circle maps and toral automorphisms}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 37H15, 47B36; Secondary 32D15, 37D20, 82B44}
+\keywords{Lyapunov exponents, discrete Schr\"odinger operators, doubling map, expanding maps, hyperbolic toral automorphisms, invariant sections, trigonometric polynomials, separately meromorphic functions}
+
+\begin{abstract}
+Let $f$ be a non-constant real trigonometric polynomial. We study the Lyapunov exponent $L_\lambda(E)$ of the discrete Schr\"odinger operators with the potentials $\lambda f(T^jx)$ in the two model cases of Bourgain and Bourgain-Chang (2015). For the map $Tx=Kx$ of the circle, $K\ge2$ an integer, we prove that $L_\lambda(E)>0$ for every coupling $\lambda\ne0$ and every energy $E\in\R$. For a hyperbolic automorphism $A\in SL_2(\Z)$ of the torus $\T^2$ this is false: for every $A$ there is an $f$ with $L_1(0)=0$. However, for given $A$ and $f$ a zero with $\lambda\ne0$ is possible only at two values of the coupling, $\lambda=\pm1/|c|$, where $c$ is the coefficient of $f$ at the extreme frequency in the expanding direction, and only under further conditions on $f$ and $A$, which fail for generic coefficients. The zeros at these two couplings can be found by linear algebra. The lower bounds for the exponent are uniform in the energy, but not explicit. Avila, Damanik and Zhang (2023) had proved in both models, for all $\lambda\ne0$, that the exponent is positive outside a discrete set of energies. For general real-analytic $f$ positivity at every energy is false in both models, by a formula of Bjerkl\"ov. In the proofs, a zero of the exponent gives an invariant section (or an invariant pair of sections) of the projective cocycle. It extends to a meromorphic function on $\C$ or $\C^2$, and the extension is a rational function of exponentials. The proofs were generated using Grok Bot using Grok Build. They are unrefereed and have not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\noindent\emph{Scope.} All three theorems are about non-constant real trigonometric polynomials $f$. For $x\mapsto Kx$ the exponent is positive at every energy, for all integers $K\ge2$, all $f$ and all $\lambda\ne0$ (Theorem~\ref{thm:main}). For $x\mapsto Ax$ and every hyperbolic $A$ this fails for some $f$ (Theorem~\ref{thm:toral}), but for each $f$ it is true except for at most two couplings $\lambda\neq0$, given by one coefficient of $f$ (Theorem~\ref{thm:three}). The lower bounds are not explicit and cannot be uniform in the degree of $f$. For general real-analytic $f$ positivity at every energy can fail in both models (Section~\ref{subsec:examples}). What is not settled is listed in Section~\ref{subsec:notsettled}.
+
+\subsection{The two models}\label{subsec:models}
+Let $H_x=\Delta+V_x$ with $(\Delta u)(j)=u(j+1)+u(j-1)$ be discrete Schr\"odinger operators. Bourgain and Bourgain-Chang \cite[Section~1]{BBC15} consider potentials that are generated by a strongly mixing map:
+\begin{align}
+V_x(j)&=\lambda f(K^jx),& &x\in\T=\R/\Z,\quad K\in\Z,\ K\ge2;\label{eq:model1}\\
+V_x(j)&=\lambda f(A^jx),& &x\in\T^2=\R^2/\Z^2,\quad A\in SL_2(\Z)\ \text{hyperbolic, that is, }|\tr A|\ge3.\label{eq:model2}
+\end{align}
+Here $\lambda\in\R$ is the coupling constant and $f$ is a non-constant real function, at least of class $C^1$. In \eqref{eq:model1} the potential is defined for $j\ge0$, and $H_x$ acts on the half-line; in \eqref{eq:model2} it acts on $\Z$. Let $T$ be the map $x\mapsto Kx$ or $x\mapsto Ax$. The equation $H_xu=Eu$ has the transfer matrices
+\begin{equation}\label{eq:cocycle}
+M_n(x)=S(T^{n-1}x)\cdots S(Tx)S(x),\qquad S(x)=\begin{pmatrix}E-\lambda f(x)&-1\\1&0\end{pmatrix},
+\end{equation}
+which map $(u(0),u(-1))$ to $(u(n),u(n-1))$, and the Lyapunov exponent at the energy $E\in\R$ is
+\begin{equation}\label{eq:L}
+L_\lambda(E)=\lim_{n\to\infty}\frac1n\int\log\|M_n(x)\|\,dx=\inf_{n\ge1}\frac1n\int\log\|M_n(x)\|\,dx\ \ge0 .
+\end{equation}
+Since $T$ is ergodic, $\frac1n\log\|M_n(x)\|\to L_\lambda(E)$ for almost every $x$.
+
+\subsection{Results}\label{subsec:results}
+
+\begin{theorem}\label{thm:main}
+Let $K\ge2$ be an integer and let $f$ be a non-constant real trigonometric polynomial on $\T$. Let $L_\lambda(E)$ be the Lyapunov exponent for the potential $V_x(j)=\lambda f(K^jx)$.
+\begin{enumerate}
+\item[(a)] $L_\lambda(E)>0$ for every $\lambda\in\R\setminus\{0\}$ and every $E\in\R$.
+\item[(b)] $\inf\{L_\lambda(E):\ |\lambda|\ge\lambda_1,\ E\in\R\}>0$ for every $\lambda_1>0$.
+\item[(c)] More generally, let $L_g(E)$ be the exponent for the potential $g(K^jx)$. If $D\ge1$ and $\cF$ is a compact set of non-constant real trigonometric polynomials of degree at most $D$, then $\inf\{L_g(E):\ g\in\cF,\ E\in\R\}>0$.
+\end{enumerate}
+\end{theorem}
+
+For the second model the corresponding statement is false. Let $\cU_m$ denote the Chebyshev polynomials of the second kind, defined for all integers $m$ by $\cU_m(\cos s)=\sin((m+1)s)/\sin s$; so $\cU_{-1}=0$ and $\cU_{-m-2}=-\cU_m$.
+
+\begin{theorem}\label{thm:toral}
+Let $A\in SL_2(\Z)$ be hyperbolic, with trace $t$. There is a non-constant real trigonometric polynomial $f$ on $\T^2$ such that the Lyapunov exponent for the potential $V_x(j)=f(A^jx)$ is zero at the energy $E=0$. For example, let $w\in\Z^2$ be a non-zero row vector and let $\theta_n=2\pi wA^nx$. Then
+\begin{equation}\label{eq:ftoral}
+f(x)=\cU_{t-2}\Bigl(\cos\frac{\theta_0+\theta_1}2\Bigr)\,\cU_t\Bigl(\cos\frac{\theta_0-\theta_1}2\Bigr)-1
+\end{equation}
+is such a trigonometric polynomial, and so is $-f$.
+\end{theorem}
+
+For the third theorem let $\mu$ and $\mu^{-1}$ be the eigenvalues of $A$, $|\mu|>1$, let $\sigma\in\{1,-1\}$ be the sign of $\mu$, which is also the sign of $\tr A$, and let $v^u,v^s\in\R^2$ be eigenvectors, $Av^u=\mu v^u$, $Av^s=\mu^{-1}v^s$. Let $f(x)=\sum_{k\in\Z^2}c_k\,e(k\cdot x)$, where $e(t)=e^{2\pi it}$ and $c_{-k}=\overline{c_k}$, be a non-constant real trigonometric polynomial on $\T^2$. Among the $k$ with $c_k\ne0$ let $k_u$ be the one for which $k\cdot v^u$ is maximal, and $k_s$ the one for which $k\cdot v^s$ is maximal. They are unique, because the slopes of $v^u$ and $v^s$ are irrational, and $k_u\cdot v^u>0$, $k_s\cdot v^s>0$. Vectors in $\Z^2$ are row vectors.
+
+\begin{theorem}\label{thm:three}
+Let $A\in SL_2(\Z)$ be hyperbolic and let $f$ be a non-constant real trigonometric polynomial on $\T^2$. For the potentials \eqref{eq:model2} the following holds.
+\begin{enumerate}
+\item[(a)] $L_\lambda(E)>0$ for every $E\in\R$ and every $\lambda\in\R$ different from $0$ and $\pm1/|c_{k_u}|$.
+\item[(b)] If $L_\lambda(E)=0$ for some $\lambda\ne0$ and some $E\in\R$, then
+\begin{equation}\label{eq:border}
+|\lambda c_{k_u}|=|\lambda c_{k_s}|=1,\qquad |k_u\cdot v^s|\le|\mu|^{-1}\,k_s\cdot v^s,\qquad |k_s\cdot v^u|\le|\mu|^{-1}\,k_u\cdot v^u ,
+\end{equation}
+and at least one of the vectors $k_s-k_u$, $k_s+k_u$ lies in the lattice $\Z^2(A-\sigma I)$, which has index $|\tr A|-2$ in $\Z^2$. If $\tr A>0$, then moreover $\lambda c_{k_u}=\lambda c_{k_s}\in\{1,-1\}$ and $2k_u\in\Z^2(A-I)$.
+\item[(c)] Let $\lambda\ne0$ and $E\in\R$. Then $L_\lambda(E)=0$ if and only if there are $\eps\in\{1,-1\}$ and a real function $U(x)=\sum_\kappa U_\kappa\,e(\kappa\cdot x)$, $U\not\equiv0$, a finite sum over $\kappa\in\Q^2$, such that
+\begin{equation}\label{eq:criterion}
+U(Ax)+U(A^{-1}x)=\eps\,(E-\lambda f(x))\,U(x)\qquad(x\in\R^2).
+\end{equation}
+For given $f$ and $\lambda$ the set of these energies is finite, and it can be computed by linear algebra; see Section~\ref{subsec:finite}.
+\item[(d)] Let $\Lambda_0$ be a closed subset of $\R$ with $0\notin\Lambda_0$, and suppose that $L_\lambda(E)>0$ for all $\lambda\in\Lambda_0$ and $E\in\R$; by \textup{(a)} this holds if $\pm1/|c_{k_u}|\notin\Lambda_0$. Then $\inf\{L_\lambda(E):\lambda\in\Lambda_0,\ E\in\R\}>0$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{What is not settled}\label{subsec:notsettled}
+\begin{itemize}
+\item \emph{The two exceptional couplings.} We do not have a list of all $A$ and $f$ for which the exponent has a zero at $\lambda=\pm1/|c_{k_u}|$. For given $A$ and $f$ this is a finite computation, by Theorem~\ref{thm:three}(c).
+\item \emph{Explicit lower bounds.} We have none; the uniform bounds are proved by compactness.
+\item \emph{More general functions $f$.} The theorems say nothing about them. In both models there are entire functions $f$ with a zero of the exponent (Section~\ref{subsec:examples}), and we have no criterion; see also Remarks~\ref{rem:entire} and~\ref{rem:checks}.
+\item \emph{Localization.} We make no claim about Anderson localization; see Section~\ref{sec:credit}.
+\end{itemize}
+
+\subsection{The question}\label{subsec:question}
+If the values of the potential were independent random variables, then $L(E)>0$ for all $E$ by a theorem of Furstenberg, and one expects a similar behaviour for potentials generated by strongly mixing maps; see \cite{DK05} and \cite[Section~1.1]{Zh24}. In \cite[Section~1]{BBC15} the state of knowledge is described as follows:
+\begin{quote}\small
+For small coupling $\lambda\ne0$, positivity of the Lyapunov exponents was established in [C-S] using the Figotin-Pastur perturbative method. [\dots] At the other end, if we assume for instance $f$ a non-constant trigonometric polynomial and $|\lambda|>\lambda_f$, M.~Herman subharmonicity technique applies to prove positivity of the exponents (and hence Anderson localization using the arguments from [B-S]). These seemed to be the only available strategies, which do not cover intermediate ranges of $\lambda$ (note also that Herman's method is quite restrictive for the function $f$).
+\end{quote}
+\noindent Here [C-S] and [B-S] are the papers \cite{CS95} and \cite{BS00}. The theorems of \cite{BBC15} give $L_\lambda(E)>0$ for all $E$ if $K$ is large enough, respectively if $A$ is sufficiently expanding, where the condition depends on $f$ and $\lambda$. We consider a fixed map, for example the doubling map $x\mapsto2x$ or Arnold's cat map, and arbitrary couplings.
+
+For trigonometric polynomials the answer is as follows. In the model \eqref{eq:model1} the exponent is positive at every energy for all $\lambda\ne0$. In the model \eqref{eq:model2} this is true for all $\lambda\ne0$ except possibly $\lambda=\pm1/|c_{k_u}|$. Herman's method gives $L_\lambda(E)\ge\log|\lambda c_{k_u}|$ and $L_\lambda(E)\ge\log|\lambda c_{k_s}|$ (Lemma~\ref{lem:herman}), so it covers the couplings with $|\lambda|\max(|c_{k_u}|,|c_{k_s}|)>1$. Below this range positivity always holds. A zero is possible only if $|c_{k_u}|=|c_{k_s}|$, and then the two exceptional values are the end of the range. At these values positivity can fail (Theorem~\ref{thm:toral}), and it can hold (Corollary~\ref{cor:cosine}).
+
+\subsection{Examples and consequences}\label{subsec:examples}
+\emph{The functions in Theorem~\ref{thm:toral}.} For Arnold's cat map $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ and $w=(1,0)$ the function \eqref{eq:ftoral} is $f=v-1$ with
+\begin{equation}\label{eq:cat}
+\begin{split}
+v(x)&=4\cos2\pi(x_1+x_2)\,\bigl[\cos2\pi x_1+\cos2\pi(2x_1+x_2)\bigr]\\
+&=2\bigl[\cos2\pi x_1+\cos2\pi x_2+\cos2\pi(2x_1+x_2)+\cos2\pi(3x_1+2x_2)\bigr].
+\end{split}
+\end{equation}
+So the exponent for the potential $v(A^jx)$ is zero at the energy $E=1$. The reason is that the equation has a bounded solution for every $x$, namely $u(j)=(-1)^j(\cos\theta_j-\cos\theta_{j+1})$, where $\theta_j$ is $2\pi$ times the first coordinate of $A^jx$. In general, \eqref{eq:criterion} says that the sequence $j\mapsto\eps^jU(A^jx)$ is a bounded solution of the equation $H_xu=Eu$; in the example we have $\eps=-1$ and $U=\cos\theta_0-\cos\theta_1$. By Theorem~\ref{thm:three}(a) the exponent for the potential $\lambda v(A^jx)$ is positive at every energy if $\lambda\ne0,\pm1$.
+
+\emph{Functions without zeros.} For the doubling map and $f(x)=\cos2\pi x$ the exponent is positive at every energy, no matter how small $\lambda\ne0$ is. In the model \eqref{eq:model2} we have the following consequence of Theorem~\ref{thm:three}.
+
+\begin{corollary}\label{cor:cosine}
+Let $A$ and $f$ be as in Theorem~\ref{thm:three}. Suppose that $|c_{k_u}|\ne|c_{k_s}|$, or that $k_u$ and $k_s$ violate one of the two inequalities in \eqref{eq:border} or the condition on the lattice $\Z^2(A-\sigma I)$. Then $L_\lambda(E)>0$ for all $\lambda\ne0$ and all $E\in\R$, and $\inf\{L_\lambda(E):|\lambda|\ge\lambda_1,\ E\in\R\}>0$ for every $\lambda_1>0$. This applies in the following cases.
+\begin{enumerate}
+\item[(i)] $k_s=\pm k_u$. So it applies to $f(x)=\cos2\pi(k\cdot x+\alpha)$ with $k\in\Z^2\setminus\{0\}$, $\alpha\in\R$, for every hyperbolic $A\in SL_2(\Z)$; for example to $f(x)=\cos2\pi x_1$ and Arnold's cat map.
+\item[(ii)] Generic coefficients. If $\Xi\subset\Z^2$ is a finite set with $\Xi=-\Xi$ and $\Xi\not\subset\{0\}$, then it applies to all real functions $f=\sum_{k\in\Xi}c_k\,e(k\cdot x)$ with coefficients outside of a closed set of measure zero.
+\item[(iii)] Powers. If $f$ and $A$ are fixed, then it applies to $f$ and $A^n$ for all $n\ge n_0(f,A)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+These conditions do not depend on $\lambda$ and $E$. So the first statement follows from Theorem~\ref{thm:three}(b), and the second one from (d) with $\Lambda_0=\{|\lambda|\ge\lambda_1\}$. (i) If $k_s=\pm k_u$, then $|k_u\cdot v^s|=k_s\cdot v^s>|\mu|^{-1}k_s\cdot v^s$. (ii) Let $k_u$, $k_s$ be the extreme elements of $\Xi$. We exclude the coefficients with $c_{k_u}c_{k_s}=0$ and, if $k_s\ne\pm k_u$, those with $|c_{k_u}|=|c_{k_s}|$. (iii) $A^n$ has the same eigenvectors as $A$ and the expanding eigenvalue $\mu^n$. Since $k_u\cdot v^s\ne0$, the first inequality in \eqref{eq:border} with $|\mu|^{-n}$ in place of $|\mu|^{-1}$ is false for large $n$.
+\end{proof}
+
+In (iii) the number $n_0$ does not depend on $\lambda$. In \cite[Theorem~2]{BBC15}, which is about all non-constant $f\in C^1(\T^2)$, the matrix has to be sufficiently mixing depending on the oscillation and the $C^1$ norm of the potential.
+
+\emph{Real-analytic functions.} Theorem~\ref{thm:main} cannot be extended to all real-analytic functions. Bjerkl\"ov \cite[Section~1]{Bj20} observed the following for the maps $x\mapsto Kx$. Let $\vphi$ be a bounded measurable function with $\int\vphi=0$ and let $f=e^{\vphi\circ T}+e^{-\vphi}$. Then $L(0)=0$ for the potential $V_x(j)=f(T^jx)$. If $Tx=Kx$ and $\vphi(x)=\cos2\pi x$, then
+\begin{equation}\label{eq:bjerk}
+f(x)=e^{\cos2\pi Kx}+e^{-\cos2\pi x}
+\end{equation}
+is even an entire function of $x$. The reason is again an explicit solution: $u(j)=(-1)^j\exp(\vphi(Tx)+\dots+\vphi(T^jx))$ solves the equation at $E=0$, and $\frac1j\log|u(j)|\to\int\vphi=0$ by the ergodic theorem. So for general real-analytic functions $f$ the statement of Theorem~\ref{thm:main} is false. Bjerkl\"ov's formula works for every ergodic map $T$. Hence it was clear that in the model \eqref{eq:model2}, too, there are entire functions $f$ with a zero of the exponent. The point of Theorem~\ref{thm:toral} is that there $f$ can be a trigonometric polynomial.
+
+The lower bound in Theorem~\ref{thm:main}(c) cannot be uniform in the degree: the non-constant Fourier partial sums of the function \eqref{eq:bjerk} are bounded in every $C^r$ norm and stay away from the constants, but they converge to it uniformly, and the exponent is upper semicontinuous, so their exponents at the energy $E=0$ tend to $0$. The same argument works in the model \eqref{eq:model2}, with $\vphi(x)=\cos2\pi x_1$. For a given $f$ the infimum can be very small: in non-rigorous numerical experiments for $K=2$ and $f(x)=\frac12(\cos2\pi x+\cos4\pi x)$ we found the value $L_1\approx2\cdot10^{-4}$ near $E=-0.23$.
+
+\subsection{What was known, and what is new}\label{subsec:known}
+\emph{Large coupling.} For trigonometric polynomials and large $|\lambda|$, positivity at all energies follows from Herman's subharmonicity argument \cite{Her83}. For the doubling map this is pointed out in \cite[Section~4]{Dam07} (with credit to Bjerkl\"ov) and \cite[Section~1]{Bj20}, and for both models in \cite[Section~1]{BBC15} and \cite[Remark~7.3]{ADZ23}. We recall it in Section~\ref{subsec:herman} and Lemma~\ref{lem:herman}: it suffices that $|\lambda c|>1$, where $c$ is the leading coefficient of $f$, respectively $c=c_{k_u}$ or $c=c_{k_s}$. Zhang \cite[Theorem~1]{Zh24} (doubling map) and Chiem \cite[Theorems~1 and~2]{Ch26} (cat map and hyperbolic matrices in $SL_2(\Z)$) proved uniform positivity at large coupling for certain discontinuous functions $f$ that are monotone in the expanding direction.
+
+\emph{Strong expansion.} For $K$ large, depending on $f$ and $\lambda$, positivity at all energies is proved in \cite[Theorem~1]{BBC15}. In \cite[Theorem~1]{Bj20} it is proved, with the lower bound $\frac14\log\lambda$, for $\lambda\ge\lambda_0(f)$ and $K\ge\lambda^3$, for a class of functions that contains all non-constant real-analytic ones; an asymptotic formula for $\lambda>2$ and $K\ge\lambda^3$ is given in \cite[Theorem~1.1]{BR25}. For fixed $K$ the authors of \cite{BR25} write in their Remark~1.1 that ``even uniform bounds like $\inf_{E\in\R}L(E,\lambda)>0$ do not seem to be known for many classes of $v$'' (their $v$ is our $f$). For toral automorphisms that are sufficiently mixing, depending on $f$ and $\lambda$, positivity at all energies is proved in \cite[Theorem~2]{BBC15}.
+
+\emph{Small coupling.} Chulaevsky and Spencer \cite[Theorems~1--3]{CS95} obtained an asymptotic formula for the exponent as $\lambda\to0$, for energies with $|\lambda|^{1/2}<|E|<2-|\lambda|^{1/2}$. The leading term at $E=2\cos k$ is $\lambda^2D(2k)/(8\sin^2k)$, where $D(s)=\sum_{n\in\Z}e^{isn}\int f(x)f(T^{|n|}x)\,dx$ is the spectral density of the process $f(T^jx)$ and it is assumed that $\int f=0$. (In \cite[formula~(6)]{SSB08}, arXiv version, this is printed with $D(k)$ in place of $D(2k)$. The argument has to be $2k$; this agrees with the value $D(\pi)$ at $E=0$ in \cite[Theorem~1]{SSB08}.) Sadel and Schulz-Baldes \cite[Theorem~1]{SSB08} derived formulas of this kind also near $E=0$ and $E=\pm2$, if $D(0)>0$ and $D(\pi)>0$. Their Remark~1 names the doubling map and Arnold's cat map as examples. They say that under adequate hypotheses this shows that the exponent is positive on the whole spectrum if $\lambda$ is small, but a part of the argument is only indicated (``We do not provide the detailed argument here, but do claim to have presented all the essential ingredients in order to complete it''). For $f(x)=\cos2\pi x$ in the model \eqref{eq:model1}, and for $f(x)=\cos2\pi(k\cdot x+\alpha)$ with $k\ne0$ in the model \eqref{eq:model2}, we have $D(s)=\frac12$ for all $s$. So for these functions and small $|\lambda|$ positivity at all energies was essentially known.
+
+\emph{Almost all energies.} For the doubling map, $\lambda\ne0$ and every bounded measurable non-constant $f$, Damanik and Killip \cite[Theorem~1]{DK05} proved that $L_\lambda(E)>0$ for almost every $E$. They write that positivity is expected for every energy $E$, and that such a result was out of reach. Avila, Damanik and Zhang \cite[Theorem~7.1 and Corollary~7.2]{ADZ23} proved much more, for all maps in \eqref{eq:model1} and \eqref{eq:model2}: if $f$ is non-constant and H\"older continuous, then the set of zeros $\{E:L(E)=0\}$ is discrete; it is empty for all $f$ in a residual set; and it is finite if $\|f\|_\infty$ is small. Moreover, $\inf_{E\in\R}L(E)>0$ for all $f$ in an open and dense subset (in the H\"older topology) of the set of H\"older continuous functions with small $\|f\|_\infty$. These theorems do not decide for a given $f$ whether there are zeros. The question when the set of zeros is discrete, finite or empty is posed in \cite[Section~1.1]{ADZ23}. The authors point out that there are plenty of locally constant functions over full shifts for which it is not empty, and they describe one example over a Markov chain, the random dimer model (at the end of \cite[Section~7]{ADZ23}). For trigonometric polynomials and $\lambda\ne0$ the theorems above give the following answer: in the model \eqref{eq:model1} the set of zeros is empty; in the model \eqref{eq:model2} it is finite for every $\lambda\ne0$ and empty for all but at most two values of $\lambda$, and for given $f$ and $\lambda$ it can be found by linear algebra.
+
+\emph{The cosine.} For $K=2$ and $f(x)=\cos2\pi x$, positivity at all energies was proved earlier in this project for $|\lambda|\ge0.1125$, with explicit lower bounds, by a computer-assisted proof \cite{Cos26} that carries out the finite-scale scheme of \cite{BBC15}. Theorem~\ref{thm:main} has no restriction on $\lambda\ne0$ and does not use a computer, but it gives no explicit bound.
+
+\emph{What is new.} As far as we know, Theorem~\ref{thm:main} is new for every $K$ and every $f$ outside the ranges just described, that is, apart from large $|\lambda|$, from strong expansion, from small $|\lambda|$ under a condition on the spectral density, and from the computer-assisted result for the cosine; trigonometric polynomials with a zero of the exponent over hyperbolic toral automorphisms were not known; and Theorem~\ref{thm:three} is new for every $A$ and every $f$ outside the same ranges. (We searched the literature in December 2026; the search was not exhaustive.) The general mechanism in the proofs of Theorems~\ref{thm:main} and~\ref{thm:three}, which produces an invariant section from a zero of the exponent, is known. We found no earlier source for the analytic part: the extension of the section to $\C$ or $\C^2$, its rationality, and the algebra in Sections~\ref{sec:algebra} and~\ref{sec:frequencies}. Details are given in Section~\ref{sec:credit}.
+
+\subsection{Idea of the proofs}\label{subsec:idea}
+\emph{Theorem~\ref{thm:main}.} The matrices $S(x)$ act on the projective line; in the coordinate $z=v_1/v_2$ the action is $z\mapsto E-\lambda f(x)-1/z$. Suppose that $L_\lambda(E)=0$. By an invariance principle in the spirit of Ledrappier, the skew product has an invariant measure whose fibre measures depend only on $x$, and not on the choice of the backward orbit of $x$. On the other hand, along a fixed backward orbit $x_{-n}=(x+k_n)/K^n$ the dependence on $x$ is weaker and weaker, and it extends to complex $x$. In this way we get an invariant section that is a meromorphic function $Z$ on $\C$ with
+\begin{equation}\label{eq:Zintro}
+Z(Kx)=E-\lambda f(x)-\frac1{Z(x)},\qquad Z(x+1)=Z(x),
+\end{equation}
+or a pair of such functions with period $2$ that are exchanged by the dynamics. The growth of $f$ in the complex plane implies that $Z$ is a rational function $R$ of $q=e^{2\pi ix}$. Then $R(q^K)=a(q)-1/R(q)$ with a Laurent polynomial $a$ whose lowest and highest exponents are $-d$ and $d$, because $f$ is real. The orders of $R$ at $0$ and $\infty$ and the number of its zeros and poles turn out to be determined by this equation. If one then splits all functions according to exponents modulo $K$, it follows that everything is a function of $q^K$, and the argument can be repeated for ever. This is a contradiction.
+
+For the uniform bound we need to exclude that $L_\lambda(E_n)\to0$ while $L_\lambda(E)>0$ at the limit energy $E$. In this case the stable directions at the energies $E_n$ converge to an invariant measure at $E$, which forces the \emph{unstable} direction at $E$ to depend on $x$ only. This again gives a function $Z$ as in \eqref{eq:Zintro}.
+
+\emph{Theorem~\ref{thm:toral}.} In the model \eqref{eq:model2}, the equation \eqref{eq:Zintro} is replaced by $Z(Ax)=E-\lambda f(x)-1/Z(x)$, and for some $f$ this equation does have non-constant solutions that are rational functions of $e(x_1)$ and $e(x_2)$. They come from trigonometric polynomials $U$ that satisfy \eqref{eq:criterion}: then $Z(x)=\eps\,U(x)/U(A^{-1}x)$ is a solution. An example is $U=\cos\theta_0-\cos\theta_1$; see Remark~\ref{rem:noanalogue}.
+
+\emph{Theorem~\ref{thm:three}.} Suppose that $L_\lambda(E)=0$ in the model \eqref{eq:model2}. Then the projective cocycle has an invariant measure whose fibre measures are invariant under the stable and the unstable holonomies (Section~\ref{sec:measure}). The holonomies along a leaf $x+\R v^s$ or $x+\R v^u$ extend to entire functions on $x+\C v^s$, $x+\C v^u$. So we get an invariant section which is, along almost every leaf of both foliations, the restriction of a holomorphic map of $\C$. By a theorem on separately meromorphic functions it extends to a meromorphic object on $\C^2$ (Section~\ref{sec:cross}; a second proof is in Appendix~\ref{sec:second}). It is $\Z^2$-periodic, and the growth of the cocycle in the complex domain implies that it is a rational function of $e(x_1),e(x_2)$ (Section~\ref{sec:rational}). Unique factorization in the ring of Laurent polynomials then gives an equation $(E-\lambda f(x))\,U(x)=c^{-1}U(Ax)+c\,U(A^{-1}x)$ with a real constant $c\ne0$, which for $c=\eps$ is \eqref{eq:criterion}, and comparing the extreme frequencies on both sides one finds $|\lambda c_{k_s}|=|c|=1/|\lambda c_{k_u}|$ and $L_\lambda(E)=|\log|c||$ (Section~\ref{sec:frequencies}). For (d) we show that if the exponents of $a_n=E_n-\lambda_nf$ tend to $0$ and the exponent $L_0$ of the limit $a=E-\lambda f$ is positive, then both Oseledets directions of $a$ are rational; one of them gives $|\lambda c_{k_s}|=e^{L_0}$, $|\lambda c_{k_u}|=e^{-L_0}$, and the other one gives the opposite (Section~\ref{sec:unif}).
+
+\emph{Plan of the paper.} Section~\ref{sec:notation} contains the notation. Theorem~\ref{thm:main} is proved in Sections~\ref{sec:algebra}--\ref{sec:uniform}, Theorem~\ref{thm:toral} in Section~\ref{sec:toral}, and Theorem~\ref{thm:three} in Sections~\ref{sec:not}--\ref{sec:unif}. These three parts can be read independently of each other; only Remarks~\ref{rem:noanalogue} and~\ref{rem:border} compare them.
+
+\section{Notation}\label{sec:notation}
+
+\subsection{Both models}\label{subsec:common}
+We put $e(t)=e^{2\pi it}$. The map of the model is denoted by $T$, so $Tx=Kx$ on $\T$ or $Tx=Ax$ on $\T^2$. It preserves Lebesgue measure and is ergodic. The energy and the coupling constant are included in one function $a$. Let $a$ be a real trigonometric polynomial on $\T$ or $\T^2$ (in Remark~\ref{rem:perturbation} any real continuous function), and let
+\[
+S(x)=\begin{pmatrix}a(x)&-1\\1&0\end{pmatrix},\qquad M_n(x)=S(T^{n-1}x)\cdots S(Tx)S(x)\quad(n\ge1),\qquad M_0=I,
+\]
+\begin{equation}\label{eq:La}
+L(a)=\lim_{n\to\infty}\frac1n\int\log\|M_n(x)\|\,dx=\inf_{n\ge1}\frac1n\int\log\|M_n(x)\|\,dx\ \ge0 .
+\end{equation}
+For $a=E-\lambda f$ this is $L_\lambda(E)$. The functions $a$, $S$ and $M_n$ extend to entire functions on $\C$ or $\C^2$, and $\det S=1$. We write $\|S\|_\infty$ for the maximum of $\|S(x)\|=\|S(x)^{-1}\|$ over all real $x$.
+
+\emph{Projective action.} The group $SL_2(\C)$ acts on $\PC=\C\cup\{\infty\}$. We identify the line spanned by $(v_1,v_2)$ with $z=v_1/v_2$ and write $g\cdot z$ for the action. So
+\begin{equation}\label{eq:action}
+S(x)\cdot z=a(x)-\frac1z .
+\end{equation}
+Let $F(x,v)=(Tx,S(x)\cdot v)$ be the skew product on $\T\times\PR$ or $\T^2\times\PR$. For $v\in\PR$ let $\hat v$ be a unit vector in the line $v$. The rotation invariant probability measure on $\PR$ is denoted by $\vartheta$. For $g\in SL_2(\R)$ the derivative of $v\mapsto g\cdot v$ is $|g\hat v|^{-2}$ (with respect to the angle), so
+\begin{equation}\label{eq:density}
+\text{the density of $g_*\vartheta$ with respect to $\vartheta$ at the point $g\cdot v$ is }|g\hat v|^2 .
+\end{equation}
+
+\emph{Relative entropy.} For probability measures let $D(\nu|\nu')=\int\log\frac{d\nu}{d\nu'}\,d\nu$ be the relative entropy ($=\infty$ if $\nu\not\ll\nu'$). We use the following standard facts. We have $D\ge0$ with equality only for $\nu=\nu'$, and by the formula of Donsker and Varadhan
+\begin{equation}\label{eq:DV}
+D(\nu|\nu')=\sup_g\Bigl\{\int g\,d\nu-\log\int e^g\,d\nu'\Bigr\},
+\end{equation}
+where $g$ runs over the continuous functions; so $D$ is jointly convex and weakly lower semicontinuous. By \eqref{eq:density}
+\begin{equation}\label{eq:entropy}
+D(g_*\nu|\vartheta)=D(\nu|\vartheta)+2\int\log|g\hat v|\,d\nu(v)\qquad\text{if }g\in SL_2(\R),\ D(\nu|\vartheta)<\infty .
+\end{equation}
+
+\emph{Barycenter.} We attach a point $b(\nu)\in\PC$ to every probability measure $\nu$ on $\PR$ that is not of the form $\frac12(\delta_{\zeta_1}+\delta_{\zeta_2})$ with $\zeta_1\ne\zeta_2$. If $\nu$ has an atom of mass at least $\frac12$, then there is only one such atom, and this is $b(\nu)$. Otherwise let $b(\nu)$ be the conformal barycenter of $\nu$ \cite{DE86}, a point of the upper half-plane; see \cite[Proposition~4.10]{ADZ23}. In both cases
+\begin{equation}\label{eq:bary}
+b(g_*\nu)=g\cdot b(\nu)\qquad\text{for }g\in SL_2(\R).
+\end{equation}
+
+\emph{Measures.} Let $X$ be $\T$ or $\T^2$ with Lebesgue measure, or the probability space $\Xh$ defined below. Every probability measure $m$ on $X\times\PR$ whose first marginal is the measure of $X$ has a disintegration into probability measures $m_x$ on $\PR$, which are called fibre measures. These measures $m$ form a bounded set in the dual of the separable Banach space $L^1(X;C(\PR))$. So every sequence of them has a subsequence that converges in the following sense: the integrals converge for every $\Phi\in L^1(X;C(\PR))$, in particular for every bounded function $\Phi(x,v)$ that is measurable in $x$ and continuous in $v$. The limit has the same first marginal. The terms ``almost every'' and ``a.e.'' refer to the measure of $X$, to the measure $\beta$ on the space $\Omega$ defined below, or to Lebesgue measure on $\R$, $\R^2$ or $\C$.
+
+\emph{Identity theorem.} Two meromorphic functions on $\C$ that agree on a subset of $\R$ of positive measure are equal. We use this without further comment. A version for $\C^2$ is given in Section~\ref{sec:not}.
+
+\subsection{The model \texorpdfstring{$x\mapsto Kx$}{x -> Kx}}\label{subsec:notfirst}
+In Sections~\ref{sec:algebra}--\ref{sec:uniform} we consider the first model. We identify $\T$ with $[0,1)$. For a non-constant real trigonometric polynomial $a$ on $\T$ we write
+\[
+a(x)=\sum_{|k|\le d}a_k\,e(kx),\qquad a_{-k}=\overline{a_k},\quad d\ge1,\quad a_d\ne0 .
+\]
+The functions $a$ and $S$ on $\C$ have period $1$, and $M_n(x)=S(K^{n-1}x)\cdots S(Kx)S(x)$ for $x\in\C$.
+
+\emph{Backward orbits.} Let $\Omega=\{0,\dots,K-1\}^{\N}$, $\N=\{1,2,\dots\}$, with the uniform product measure $\beta$ and the shift $\sh$. For $\omega\in\Omega$, $n\ge0$ and $x\in\C$ let
+\[
+k_n=\sum_{i=1}^n\omega_iK^{i-1},\qquad x_{-n}=\frac{x+k_n}{K^n},\qquad G_n(x)=G_n^\omega(x)=S(x_{-1})S(x_{-2})\cdots S(x_{-n}).
+\]
+Then $Kx_{-n}=x_{-n+1}+\omega_n$. So $x_0,x_{-1},x_{-2},\dots$ is a backward orbit of $x$ under $T$. If $x\in[0,1)$, then $x_{-n}\in[0,1)$ and $G_n(x)=M_n(x_{-n})$. The functions $G_n$ are entire.
+
+Let $\Xh=[0,1)\times\Omega$ with the measure $\Leb\times\beta$, and let
+\[
+\Th(x,\omega)=\bigl(Kx-\lfloor Kx\rfloor,(\lfloor Kx\rfloor,\omega_1,\omega_2,\dots)\bigr).
+\]
+Up to null sets this is a bijection of $\Xh$ which preserves the measure, and $\Th^{-n}(x,\omega)=(x_{-n},\sh^n\omega)$ for $n\ge0$. In terms of the $K$-adic digits of $x$ it is a two-sided Bernoulli shift; hence it is ergodic. It is the natural extension of $T$.
+
+\section{An algebraic lemma}\label{sec:algebra}
+
+\begin{lemma}\label{lem:algebra}
+Let $K\ge2$ and $D\ge1$ be integers, and let $a\in\C[q,q^{-1}]$ be a Laurent polynomial with lowest exponent $-D$ and highest exponent $D$. There are no $R_1,R_2\in\C(q)\cup\{\infty\}$ with
+\begin{equation}\label{eq:Rsystem}
+R_2(q^K)=a(q)-\frac1{R_1(q)},\qquad R_1(q^K)=a(q)-\frac1{R_2(q)} .
+\end{equation}
+Here constants are allowed, and $R_1=R_2$ is allowed.
+\end{lemma}
+
+\begin{proof}
+Suppose that $R_1,R_2$ satisfy \eqref{eq:Rsystem}.
+
+\emph{Step 1: $R_i\not\equiv0,\infty$.} If $R_1\equiv0$, then $R_2\equiv\infty$ by the first equation, and $R_1(q^K)=a(q)$ by the second one; so $a=0$. If $R_1\equiv\infty$, then $R_2(q^K)=a(q)$ by the first equation and $R_2\equiv0$ by the second one; so again $a=0$. Both are impossible. By symmetry the same holds for $R_2$.
+
+\emph{Step 2: orders at $0$ and $\infty$.} Let $m_i=\ord_0R_i$. By the first equation $Km_2=\ord_0(a-1/R_1)$, where $\ord_0a=-D$ and $\ord_0(1/R_1)=-m_1$.
+\begin{itemize}
+\item If $m_1<D$, then $Km_2=-D$. So $m_2<0<D$, and by symmetry $Km_1=-D$.
+\item If $m_1>D$, then $Km_2=-m_1<0$. So $m_2<D$, and by the first case (with the indices exchanged) $Km_1=-D<0$. This contradicts $m_1>D$.
+\item If $m_1=D$, then $m_2=D$, because $m_2<D$ would give $m_1=-D/K$, and $m_2>D$ is excluded by the second case.
+\end{itemize}
+So $m_1=m_2=m$ with $m=D$ or $m=-D/K$. In the same way the orders of $R_1$ and $R_2$ at $\infty$ are equal to a number $m'$ with $m'=D$ or $m'=-D/K$.
+
+\emph{Step 3: zeros and poles in $\C^*$.} The function $a$ is regular on $\C^*=\C\setminus\{0\}$. Let $q_0\in\C^*$ and $k\ge1$. Then $R_1$ has a zero of order $k$ at $q_0$ if and only if $a(q)-1/R_1(q)=R_2(q^K)$ has a pole of order $k$ at $q_0$, and this holds if and only if $R_2$ has a pole of order $k$ at $q_0^K$, because $q\mapsto q^K$ is locally biholomorphic on $\C^*$. Let $N_i$ and $P_i$ be the numbers of zeros and of poles of $R_i$ in $\C^*$, counted with multiplicity. Since every point of $\C^*$ has exactly $K$ preimages under $q\mapsto q^K$, we get $N_1=KP_2$, and by symmetry $N_2=KP_1$. The sum of all orders of a rational function on $\PC$ is zero. So
+\[
+KP_2-P_1+m+m'=0,\qquad KP_1-P_2+m+m'=0 .
+\]
+Adding the equations we get $(K-1)(P_1+P_2)=-2(m+m')$, hence $m+m'\le0$. Since $D+D>0$ and $D-D/K>0$, the only possibility is $m=m'=-\ell$ with $\ell=D/K$, and $\ell$ is a positive integer. Subtracting the equations we get $P_1=P_2=P$. Finally $(K-1)P=2\ell$, so $P\ge1$.
+
+\emph{Step 4: normal form.} Let $V_i$ be the monic polynomial of degree $P$ whose zeros are the poles of $R_i$ in $\C^*$, with multiplicity. Then $V_i(0)\ne0$. By Step 3 there are constants $c_1,c_2\ne0$ with
+\[
+R_1(q)=c_1\frac{V_2(q^K)}{q^\ell\,V_1(q)},\qquad R_2(q)=c_2\frac{V_1(q^K)}{q^\ell\,V_2(q)} .
+\]
+We insert this into \eqref{eq:Rsystem} and multiply by $V_2(q^K)$ and $V_1(q^K)$, respectively:
+\begin{equation}\label{eq:Vsystem}
+\begin{split}
+c_2\,q^{-\ell K}V_1(q^{K^2})+c_1^{-1}q^\ell\,V_1(q)&=a(q)\,V_2(q^K),\\
+c_1\,q^{-\ell K}V_2(q^{K^2})+c_2^{-1}q^\ell\,V_2(q)&=a(q)\,V_1(q^K).
+\end{split}
+\end{equation}
+
+\emph{Step 5: descent.} Now let $a$ be any Laurent polynomial, let $\ell,P\ge1$ be integers, and let $V_1,V_2$ be monic polynomials of degree $P$ with $V_i(0)\ne0$ which satisfy \eqref{eq:Vsystem} with some constants $c_1,c_2\neq0$. We claim that $K$ divides $\ell$ and $P$, and that there are a Laurent polynomial $a'$ and monic polynomials $V_1',V_2'$ of degree $P/K$ with $V_i'(0)\ne0$ such that
+\[
+a(q)=a'(q^K),\qquad V_i(q)=V_i'(q^K),
+\]
+and such that \eqref{eq:Vsystem} holds for $a',\ell/K,V_1',V_2'$ with the same constants. If this is shown, then we can repeat the argument, and we see that $\ell$ is divisible by every power of $K$, a contradiction.
+
+To prove the claim, write $V_1(q)=\sum_{s=0}^{K-1}q^sV_{1,s}(q^K)$ with polynomials $V_{1,s}$. Let $s$ be such that $\ell+s\not\equiv0$ modulo $K$, and compare in the first equation of \eqref{eq:Vsystem} the terms with exponents congruent to $\ell+s$ modulo $K$. The first term on the left has only exponents that are divisible by $K$, so it does not contribute. We get
+\begin{equation}\label{eq:parts}
+c_1^{-1}V_{1,s}(t)=b_s(t)\,V_2(t),
+\end{equation}
+where the Laurent polynomial $b_s$ is defined by the condition that $q^{\ell+s}b_s(q^K)$ is the part of $a$ with exponents congruent to $\ell+s$. Since $V_2(0)\neq0$, \eqref{eq:parts} implies that $V_2$ divides $V_{1,s}$ in $\C[t]$. But $\deg V_{1,s}\le P/K<P=\deg V_2$. So $V_{1,s}=0$ and $b_s=0$. Therefore $V_1(q)=q^{s_0}V_{1,s_0}(q^K)$ with the only $s_0\in\{0,\dots,K-1\}$ for which $\ell+s_0\equiv0$ modulo $K$. Since $V_1(0)\ne0$, we have $s_0=0$. So $K$ divides $\ell$, $V_1$ is a polynomial in $q^K$, and because of $b_s=0$ for all $s\ne0$ also $a$ is a Laurent polynomial in $q^K$. By the second equation of \eqref{eq:Vsystem}, $V_2$ is a polynomial in $q^K$ as well. This defines $a',V_1',V_2'$. If we write $\tau=q^K$ and $\ell=K\ell'$ in \eqref{eq:Vsystem}, we get
+\[
+c_2\,\tau^{-\ell'K}V_1'(\tau^{K^2})+c_1^{-1}\tau^{\ell'}V_1'(\tau)=a'(\tau)V_2'(\tau^K)
+\]
+and the corresponding second equation. This proves the claim and the lemma.
+\end{proof}
+
+\begin{remark}\label{rem:symmetry}
+It is essential that the two extreme exponents of $a$ are $D$ and $-D$. Without this assumption the lemma is false: for $m\ge1$ and $c\neq0$ the Laurent polynomial $a(q)=cq^{Km}+c^{-1}q^{-m}$ satisfies \eqref{eq:Rsystem} with $R_1(q)=R_2(q)=cq^m$. This $a$ is not real on $|q|=1$. In our application $a$ is real on $|q|=1$, and therefore its extreme exponents are opposite to each other.
+\end{remark}
+
+\section{There is no meromorphic invariant section}\label{sec:section}
+
+\begin{proposition}\label{prop:nosection}
+Let $a$ be a non-constant real trigonometric polynomial on $\T$. There are no meromorphic functions $Z_1,Z_2$ on $\C$ with period $2$ such that
+\begin{equation}\label{eq:Zsystem}
+Z_2(Kx)=S(x)\cdot Z_1(x),\qquad Z_1(Kx)=S(x)\cdot Z_2(x)\qquad(x\in\C).
+\end{equation}
+Here constant functions with values in $\PC$ are allowed, and $Z_1=Z_2$ is allowed.
+\end{proposition}
+
+\begin{proof}
+Suppose that $Z_1,Z_2$ exist. The map $x\mapsto e(x/2)$ identifies $\C/2\Z$ with $\C^*$. So there are functions $R_1,R_2$, meromorphic on $\C^*$, with $R_i(e(x/2))=Z_i(x)$. We first show that they are rational. This is clear for a constant function. So let $i\in\{1,2\}$ be such that $Z_i$ is not constant. Indices of $Z$ are taken modulo $2$.
+
+\emph{Step 1: growth.} There are holomorphic maps $g_1,g_2:\{|x|<2\}\to\C^2\setminus\{0\}$ such that the line spanned by $g_j(x)$ is $Z_j(x)$; for example, if $Z_j\not\equiv\infty$, multiply $(Z_j,1)$ by a polynomial whose zeros are exactly the poles of $Z_j$ in $|x|\le2$, with multiplicity. For $n\ge1$ and $|x|<2K^n$ let
+\[
+W(x)=S\Bigl(\frac xK\Bigr)S\Bigl(\frac x{K^2}\Bigr)\cdots S\Bigl(\frac x{K^n}\Bigr)\,g_{i+n}\Bigl(\frac x{K^n}\Bigr)\in\C^2\setminus\{0\}.
+\]
+By \eqref{eq:Zsystem} we have $Z_j(y)=S(y/K)\cdot Z_{j+1}(y/K)$ for all $j$ and $y$. So the line spanned by $W(x)$ is $Z_i(x)$. There is $C_0\ge1$ with $\|S(y)\|=\|S(y)^{-1}\|\le C_0e^{2\pi d|\operatorname{Im}y|}$ for all $y\in\C$. Hence for $|x|\le K^n$
+\begin{equation}\label{eq:growthW}
+\bigl|\log|W(x)|\bigr|\le\sum_{j=1}^n\bigl(\log C_0+2\pi dK^{n-j}\bigr)+C\le C_1K^n
+\end{equation}
+with a constant $C_1$ that does not depend on $n$.
+
+\emph{Step 2: counting.} Let $c\in\PC$ with $c\ne Z_i(0)$, and let $(\gamma_1,\gamma_2)$ be a unit vector in the line $c$. The solutions of $Z_i(x)=c$ in $|x|<2K^n$ are the zeros of the holomorphic function $h=\gamma_2W_1-\gamma_1W_2$, where $W=(W_1,W_2)$. We have $|h|\le|W|$ and $|h(0)|=\delta|W(0)|$, where $\delta>0$ depends only on $c$ and on the line $Z_i(0)$. By \eqref{eq:growthW} and Jensen's formula, $h$ has at most
+\[
+\frac1{\log2}\Bigl(\max_{|x|=K^n}\log|h(x)|-\log|h(0)|\Bigr)\le\frac{2C_1K^n+\log(1/\delta)}{\log2}
+\]
+zeros in $|x|\le K^n/2$. Now suppose that $R_i$ takes the value $c$ at $N$ different points of $\C^*$. Then there are $N$ solutions of $Z_i(x)=c$ which are different modulo $2$. Since $Z_i$ has period $2$, the number of solutions in $|x|\le K^n/2$ is at least $N(K^n/2-C')$, where $C'$ does not depend on $n$. We divide by $K^n$ and let $n\to\infty$. This gives $N\le N_0$ with $N_0=4C_1/\log2$.
+
+\emph{Step 3: rationality.} So $R_i$ takes every value $c\ne Z_i(0)$ at most $N_0$ times on $\C^*$. By the great Picard theorem, a function that is meromorphic in a punctured neighbourhood of a point and does not extend meromorphically to the point takes all values in $\PC$, with at most two exceptions, infinitely often in this neighbourhood. Hence $R_i$ extends meromorphically to $0$ and to $\infty$, and so it is a rational function.
+
+\emph{Step 4: conclusion.} Let $\tilde a(p)=\sum_{|k|\le d}a_kp^{2k}$. With $p=e(x/2)$ the equations \eqref{eq:Zsystem} become
+\[
+R_2(p^K)=\tilde a(p)-\frac1{R_1(p)},\qquad R_1(p^K)=\tilde a(p)-\frac1{R_2(p)} .
+\]
+The extreme exponents of $\tilde a$ are $-2d$ and $2d$, because $a_{-d}=\overline{a_d}\ne0$. This contradicts Lemma~\ref{lem:algebra} with $D=2d$.
+\end{proof}
+
+\section{\texorpdfstring{The exponent is not zero: proof of Theorem~\ref{thm:main}(a)}{The exponent is not zero: proof of Theorem 1(a)}}\label{sec:positive}
+
+Let $a$ be a non-constant real trigonometric polynomial on $\T$. In this section we assume that $L(a)=0$, and we show that then there are functions $Z_1,Z_2$ as in Proposition~\ref{prop:nosection}. This contradiction proves Theorem~\ref{thm:main}(a), because $a=E-\lambda f$ is not constant for $\lambda\ne0$.
+
+\subsection{Growth along backward orbits, and analytic holonomies}\label{subsec:holonomy}
+The first lemma holds for every $a$; the assumption $L(a)=0$ is not needed for it. We shall use it again in Section~\ref{subsec:continuation}.
+
+\begin{lemma}\label{lem:growth}
+Let $a$ be a real trigonometric polynomial on $\T$. For almost every $\omega\in\Omega$ we have
+\[
+\limsup_{n\to\infty}\frac1n\log\max_{x\in\C,\,|x|\le R}\|G_n^\omega(x)\|\le L(a)\qquad\text{for all }R>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\eps>0$. By \eqref{eq:La} there is $N\ge1$ with $\frac1N\int_\T\log\|M_N\|\,dx\le L(a)+\eps$. The function $\log\|M_N\|$ is continuous on $\C$ and has period $1$, and it is non-negative because $\det M_N=1$. So there is $\delta>0$ with
+\[
+\log\|M_N(y+s)\|\le\log\|M_N(y)\|+N\eps\qquad\text{for }y\in\R,\ s\in\C,\ |s|\le\delta .
+\]
+Let $x\in[0,1)$, $\omega\in\Omega$, $R>0$ and $t\in\C$ with $|t|\le R$, and write $n=lN+r$ with $0\le r<N$. Since $S$ has period $1$,
+\[
+G_n(x+t)=M_N\bigl(x_{-N}+K^{-N}t\bigr)\,M_N\bigl(x_{-2N}+K^{-2N}t\bigr)\cdots M_N\bigl(x_{-lN}+K^{-lN}t\bigr)\,M_r\bigl(x_{-n}+K^{-n}t\bigr).
+\]
+The number of indices $i$ with $K^{-iN}R>\delta$ is finite. For these $i$ the norms of the factors $M_N$ are bounded, and so is the norm of the last factor. It follows that
+\[
+\log\|G_n(x+t)\|\le\sum_{i=1}^l\log\|M_N(x_{-iN})\|+lN\eps+C
+\]
+with a constant $C$ that does not depend on $n$, $x$, $\omega$ and $t$. The map $\Th^{-N}$ is ergodic, because $\Th$ is a Bernoulli shift. By Birkhoff's ergodic theorem for $\Th^{-N}$, for a.e.\ $(x,\omega)$ the sum on the right-hand side is at most $lN(L(a)+\eps+o(1))$. Hence
+\[
+\limsup_{n\to\infty}\frac1n\log\max_{|t|\le R}\|G_n^\omega(x+t)\|\le L(a)+2\eps\qquad\text{for a.e.\ }(x,\omega).
+\]
+We let $\eps\to0$ and $R\to\infty$ through sequences and see that for a.e.\ $(x,\omega)$ this upper limit is at most $L(a)$ for all $R>0$. By Fubini's theorem, for a.e.\ $\omega$ there is at least one such $x\in[0,1)$. Since $\{|y|\le R\}\subset\{x+t:|t|\le R+1\}$, the lemma follows.
+\end{proof}
+
+\begin{lemma}\label{lem:holonomy}
+For almost every $\omega\in\Omega$ the limit
+\[
+H^\omega(x)=\lim_{n\to\infty}G_n^\omega(x)\,G_n^\omega(0)^{-1}
+\]
+exists locally uniformly for $x\in\C$. So $H^\omega$ is an entire function with values in $SL_2(\C)$, and $H^\omega(x)\in SL_2(\R)$ for $x\in\R$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:growth} and $L(a)=0$, for a.e.\ $\omega$ there is $n(\omega)$ with
+\begin{equation}\label{eq:slow}
+\|G_n^\omega(0)\|\le K^{n/8}\qquad\text{for }n\ge n(\omega).
+\end{equation}
+Let $R>0$ and $|x|\le R$. We have
+\[
+G_n(x)G_n(0)^{-1}=G_{n-1}(x)G_{n-1}(0)^{-1}\bigl[I+G_{n-1}(0)\,\Delta_n(x)\,G_{n-1}(0)^{-1}\bigr],
+\]
+where $\Delta_n(x)=S(x_{-n})S(0_{-n})^{-1}-I$. Since $x_{-n}-0_{-n}=x/K^n$ and $S$ is Lipschitz continuous on horizontal strips, $\|\Delta_n(x)\|\le C_RK^{-n}$. As $\|G_{n-1}(0)^{-1}\|=\|G_{n-1}(0)\|$, by \eqref{eq:slow} the second term in the brackets is at most $C_RK^{-n+n/4}$ for $n>n(\omega)$. This is summable, and so the products converge uniformly for $|x|\le R$. The factors have determinant $1$ and are real for real $x$.
+\end{proof}
+
+\subsection{An invariant measure}\label{subsec:measure}
+Let $\Fh((x,\omega),v)=(\Th(x,\omega),S(x)\cdot v)$ on $\Xh\times\PR$. The projection $(x,\omega,v)\mapsto(x,v)$ maps this skew product to the skew product $F$ on $\T\times\PR$. For $j\ge0$ let
+\[
+\mh^{(j)}=\Fh^j_*(\Leb\times\beta\times\vartheta),\qquad m^{(j)}=F^j_*(\Leb\times\vartheta).
+\]
+The fibre measures of $\mh^{(j)}$ are $\mh^{(j)}_{(x,\omega)}=G_j^\omega(x)_*\vartheta$.
+
+By Section~\ref{subsec:common} there is a sequence $n_i\to\infty$ such that the measures $\frac1{n_i}\sum_{j<n_i}\mh^{(j)}$ converge to a measure $\mh$ in the following sense: the integrals converge for every bounded function $\Phi(x,\omega,v)$ that is measurable in $(x,\omega)$ and continuous in $v$. The limit $\mh$ is an $\Fh$-invariant probability measure with marginal $\Leb\times\beta$. Let $m$ be its projection to $\T\times\PR$. Then $m$ is $F$-invariant, $\frac1{n_i}\sum_{j<n_i}m^{(j)}\to m$ weakly, and $m_x=\int\mh_{(x,\omega)}\,d\beta(\omega)$.
+
+\subsection{The measure is invariant along the forward dynamics}\label{subsec:sstate}
+
+\begin{lemma}\label{lem:sstate}
+$S(x)_*m_x=m_{Tx}$ for almost every $x\in\T$.
+\end{lemma}
+
+\begin{proof}
+For a probability measure $m$ on $\T\times\PR$ with first marginal $\Leb$ (not necessarily invariant) let $m'$ be the measure with fibre measures $S(x)_*m_x$, and let $m''$ be the measure with fibre measures $(F_*m)_{Tx}$, where
+\[
+(F_*m)_y=\frac1K\sum_{x:\,Tx=y}S(x)_*m_x .
+\]
+Let $\cE(m)=D(m'|m'')\in[0,\infty]$.
+
+The maps $m\mapsto m'$ and $m\mapsto m''$ are affine and weakly continuous. For $m'$ this is clear. For $m''$, let $\phi\in C(\T)$, $\psi\in C(\PR)$ and let
+\begin{equation}\label{eq:transfer}
+\cT\phi(y)=\frac1K\sum_{x:\,Tx=y}\phi(x)
+\end{equation}
+be the transfer operator, which maps $C(\T)$ to itself. Since $\int\phi(x)h(Tx)\,dx=\int\cT\phi(y)h(y)\,dy$, we have
+\[
+\int\phi(x)\psi(w)\,dm''(x,w)=\int_\T\cT\phi(y)\int\psi\,d(F_*m)_y\,dy=\int\cT\phi(y)\,\psi(w)\,d(F_*m)(y,w).
+\]
+So $\cE$ is convex and weakly lower semicontinuous, because $D$ has these properties.
+
+Next we compute $\cE(m^{(j)})$. The measure $m^{(j)}$ has a continuous positive density $\rho_j$ with respect to $\Leb\times\vartheta$, with $\rho_0=1$. By \eqref{eq:density}, the density of $(m^{(j)})'$ at the point $(x,S(x)\cdot v)$ is $\rho_j(x,v)\,|S(x)\hat v|^2$. The density of $(m^{(j)})''$ at this point is $\rho_{j+1}(F(x,v))$, because $F_*m^{(j)}=m^{(j+1)}$. Let $I_j=\int\log\rho_j\,dm^{(j)}=D(m^{(j)}|\Leb\times\vartheta)\ge0$. Then $I_0=0$, and
+\[
+\cE(m^{(j)})=\int\bigl[\log\rho_j(x,v)+2\log|S(x)\hat v|-\log\rho_{j+1}(F(x,v))\bigr]\,dm^{(j)}=I_j+2\int\log|S(x)\hat v|\,dm^{(j)}-I_{j+1}.
+\]
+Since $\log|M_n(x)\hat v|$ is the sum of the values of $\log|S(y)\hat w|$ at the points $(y,w)=F^j(x,v)$, $0\le j<n$, summation gives
+\[
+\sum_{j<n}\cE(m^{(j)})=-I_n+2\iint\log|M_n(x)\hat v|\,d\vartheta(v)\,dx\le2\int_\T\log\|M_n(x)\|\,dx .
+\]
+By convexity $\cE\bigl(\frac1n\sum_{j<n}m^{(j)}\bigr)\le\frac2n\int\log\|M_n\|\,dx$, and the right-hand side tends to $2L(a)=0$. By lower semicontinuity the invariant measure $m$ of Section~\ref{subsec:measure} satisfies $\cE(m)=0$. So $m'=m''$, that is, $S(x)_*m_x=(F_*m)_{Tx}=m_{Tx}$ for a.e.\ $x$.
+\end{proof}
+
+\begin{lemma}\label{lem:xonly}
+$\mh_{(x,\omega)}=m_x$ for almost every $(x,\omega)$.
+\end{lemma}
+
+\begin{proof}
+Let $\psi\in C(\PR)$. By invariance, $\mh_{(x,\omega)}=G_n^\omega(x)_*\mh_{(x_{-n},\sh^n\omega)}$ for a.e.\ $(x,\omega)$. The matrix $G_n^\omega(x)$ and the point $x_{-n}$ depend only on $x,\omega_1,\dots,\omega_n$, and $\sh^n\omega$ is independent of these variables and has the distribution $\beta$. So the conditional expectation of $\int\psi\,d\mh_{(x,\omega)}$, given $x,\omega_1,\dots,\omega_n$, is $\int\psi\,d\bigl(G_n^\omega(x)_*m_{x_{-n}}\bigr)$. By Lemma~\ref{lem:sstate}, applied $n$ times, this is $\int\psi\,dm_x$. For $n\to\infty$ the conditional expectations converge to $\int\psi\,d\mh_{(x,\omega)}$ almost everywhere, by the martingale convergence theorem. Apply this to a countable dense set of functions $\psi$.
+\end{proof}
+
+\subsection{The measure is invariant under the holonomies}\label{subsec:ustate}
+
+\begin{lemma}\label{lem:ustate}
+For almost every $\omega$ there is a probability measure $\nu_\omega$ on $\PR$ such that $\mh_{(x,\omega)}=H^\omega(x)_*\nu_\omega$ for almost every $x\in[0,1)$.
+\end{lemma}
+
+\begin{proof}
+Let $g$ be a bounded measurable function on $\Omega$, let $\phi$ be a bounded measurable function on $[0,1)$ with $\int\phi=0$, and let $\psi\in C(\PR)$. Then $\Phi(x,\omega,v)=g(\omega)\phi(x)\psi(H^\omega(x)^{-1}\cdot v)$ is bounded, measurable in $(x,\omega)$ and continuous in $v$ (the matrix $H^\omega(x)$ is a limit of functions that are continuous in $x$ and depend on finitely many $\omega_i$), and
+\[
+\int\Phi\,d\mh^{(j)}=\int g(\omega)\int_0^1\phi(x)\int\psi\bigl(H^\omega(x)^{-1}G_j^\omega(x)\cdot v\bigr)\,d\vartheta(v)\,dx\,d\beta(\omega).
+\]
+We write $H^\omega(x)^{-1}G_j^\omega(x)=\bigl[H^\omega(x)^{-1}G_j^\omega(x)G_j^\omega(0)^{-1}\bigr]\,G_j^\omega(0)$. By Lemma~\ref{lem:holonomy}, for a.e.\ $\omega$ the factor in brackets tends to $I$ as $j\to\infty$, uniformly for $x\in[0,1]$. So the innermost integral is equal to $\int\psi(G_j^\omega(0)\cdot v)\,d\vartheta(v)+o(1)$, uniformly in $x$. The main term does not depend on $x$, and $\int\phi=0$. By dominated convergence $\int\Phi\,d\mh^{(j)}\to0$, and therefore $\int\Phi\,d\mh=0$. Since $g$, $\phi$ and $\psi$ are arbitrary, for a.e.\ $\omega$ the measure $(H^\omega(x)^{-1})_*\mh_{(x,\omega)}$ is equal to a fixed measure $\nu_\omega$ for a.e.\ $x$.
+\end{proof}
+
+\subsection{The section}\label{subsec:conclusion}
+By Lemmas~\ref{lem:xonly} and~\ref{lem:ustate} we can fix $\omega\in\Omega$ such that, with $H=H^\omega$ and $\nu_0=\nu_\omega$,
+\begin{equation}\label{eq:mxH}
+m_x=H(x)_*\nu_0\qquad\text{for a.e.\ }x\in[0,1).
+\end{equation}
+Here $H$ is entire with values in $SL_2(\C)$ and real on $\R$. We combine this with Lemma~\ref{lem:sstate}.
+
+\emph{Case 1: $\nu_0$ is not of the form $\frac12(\delta_{\zeta_1}+\delta_{\zeta_2})$ with $\zeta_1\ne\zeta_2$.} Let $Z(x)=H(x)\cdot b(\nu_0)$ for $x\in\C$, with the point $b(\nu_0)$ from Section~\ref{subsec:common}. This is a meromorphic function on $\C$ (or $\equiv\infty$). By \eqref{eq:mxH} and \eqref{eq:bary}, $b(m_x)=Z(x)$ for a.e.\ $x\in[0,1)$. Let $j\in\{0,\dots,K-1\}$. For a.e.\ $x\in(\frac jK,\frac{j+1}K)$ the point $Tx$ is represented by $Kx-j\in(0,1)$, and Lemma~\ref{lem:sstate} gives
+\begin{equation}\label{eq:Zj}
+Z(Kx-j)=b(m_{Tx})=b(S(x)_*m_x)=S(x)\cdot Z(x).
+\end{equation}
+By the identity theorem \eqref{eq:Zj} holds for all $x\in\C$ and all $j\in\{0,\dots,K-1\}$. Comparing $j=0$ and $j=1$ we see that $Z$ has period $1$. So the pair $Z_1=Z_2=Z$ satisfies \eqref{eq:Zsystem}. This contradicts Proposition~\ref{prop:nosection}.
+
+\emph{Case 2: $\nu_0=\frac12(\delta_{\zeta_1}+\delta_{\zeta_2})$ with $\zeta_1\ne\zeta_2$.} Let $Z_i(x)=H(x)\cdot\zeta_i$ for $x\in\C$. These are meromorphic functions (or $\equiv\infty$), and $Z_1(x)\ne Z_2(x)$ for every $x$. Let $j\in\{0,\dots,K-1\}$. By \eqref{eq:mxH} and Lemma~\ref{lem:sstate}, for a.e.\ $x\in(\frac jK,\frac{j+1}K)$ the sets $\{S(x)\cdot Z_1(x),S(x)\cdot Z_2(x)\}$ and $\{Z_1(Kx-j),Z_2(Kx-j)\}$ are equal. One of the two possible ways to match the points occurs on a set of positive measure, and by the identity theorem it occurs for all $x\in\C$. So there is a permutation $\pi_j$ of $\{1,2\}$ with
+\[
+S(x)\cdot Z_i(x)=Z_{\pi_j(i)}(Kx-j)\qquad(x\in\C,\ i=1,2).
+\]
+Comparing $j=0$ and $j=1$ we get a permutation $\tau$ with $Z_i(y)=Z_{\tau(i)}(y-1)$ for all $y$. Since $\tau^2$ is the identity, $Z_1$ and $Z_2$ have period $2$. If $\pi_0$ is the identity, then the pair $(Z_1,Z_1)$ satisfies \eqref{eq:Zsystem}. If $\pi_0$ is the transposition, then the pair $(Z_1,Z_2)$ satisfies \eqref{eq:Zsystem}. Both contradict Proposition~\ref{prop:nosection}. This completes the proof of Theorem~\ref{thm:main}(a).\qed
+
+\section{\texorpdfstring{Uniform lower bounds: proof of Theorem~\ref{thm:main}(b) and (c)}{Uniform lower bounds: proof of Theorem 1(b) and (c)}}\label{sec:uniform}
+
+\subsection{Large coupling, and reduction of (b) to (c)}\label{subsec:herman}
+The following is Herman's argument. Let $a$ be as in Section~\ref{subsec:notfirst}. The $(1,1)$ entry of $M_n(x)$ is a Laurent polynomial in $q=e(x)$. The product of the $(1,1)$ entries of the $n$ matrices contributes the exponent $d(1+K+\dots+K^{n-1})$ with the coefficient $a_d^n$, and all other contributions to this entry have smaller exponents only. By Jensen's formula, $\int_0^1\log|p(e(x))|\,dx\ge\log|b|$ for every Laurent polynomial $p$ with leading coefficient $b$. So $\int\log\|M_n\|\ge n\log|a_d|$ for all $n$, and
+\begin{equation}\label{eq:herman}
+L(a)\ge\log|a_d| .
+\end{equation}
+Now let $a=E-\lambda f$, let $d$ be the degree of $f$ and let $c_d$ be the coefficient of $f$ at $e(dx)$. If $|\lambda|\ge3/|c_d|$, then $L_\lambda(E)\ge\log3$ for all $E$ by \eqref{eq:herman}. The set of all $\lambda f$ with $\lambda_1\le|\lambda|\le3/|c_d|$ is compact and consists of non-constant trigonometric polynomials. So (b) follows from (c).
+
+\subsection{Setup for the proof of (c)}\label{subsec:setup}
+Let $\cF$ be as in (c), and suppose that the infimum is $0$. Let $B=\max_{g\in\cF}\|g\|_\infty$. If $|E|\ge B+3$ and $g\in\cF$, then $|E-g(x)|\ge3$ for all $x$. So $|v_1|\ge|v_2|$ implies $|(E-g(x))v_1-v_2|\ge2|v_1|$, the cone $\{|v_1|\ge|v_2|\}$ is preserved, and $L_g(E)\ge\log2$. Therefore there are $f_n\in\cF$ and $E_n\in[-B-3,B+3]$ such that $L(a_n)\to0$ for the functions $a_n=E_n-f_n$ (from here on $a_n$ is not a Fourier coefficient). After passing to a subsequence, $f_n\to f$ in $\cF$ and $E_n\to E$. Let $a=E-f$, and let $S_n$ and $S$ be the matrix functions of $a_n$ and $a$. Then $S_n\to S$ uniformly on $\R$. By part (a),
+\[
+L_n=L(a_n)>0,\qquad L_0=L(a)>0,\qquad L_n\to0 .
+\]
+The function $a$ is not constant (its degree may be smaller than the degrees of the $a_n$, which does no harm), so Proposition~\ref{prop:nosection} applies to $a$. We shall construct a function $Z$ which contradicts it.
+
+\subsection{Limits of stable directions}\label{subsec:stable}
+Since $L_n>0$, Oseledets' theorem for the (non-invertible) map $T$ and the cocycle $S_n$ gives, for a.e.\ $x$, a line $E_n^s(x)\in\PR$, depending measurably on $x$, with $S_n(x)\cdot E_n^s(x)=E_n^s(Tx)$ and
+\[
+\lim_{k\to\infty}\frac1k\log\bigl|S_n(K^{k-1}x)\cdots S_n(x)\hat v\bigr|=-L_n\quad\text{for }v=E_n^s(x).
+\]
+Let $m_n$ be the measure on $\T\times\PR$ with fibre measures $\delta_{E_n^s(x)}$. Then $S_n(x)_*(m_n)_x=(m_n)_{Tx}$ for a.e.\ $x$, and $\int\log|S_n(x)\hat v|\,dm_n=-L_n$ by Birkhoff's theorem. After passing to a subsequence, $m_n\to m$ weakly. A probability measure $m$ with first marginal $\Leb$ satisfies $S(x)_*m_x=m_{Tx}$ for a.e.\ $x$ if and only if
+\[
+\int\phi(x)\,\psi(S(x)\cdot v)\,dm(x,v)=\int\cT\phi(x)\,\psi(v)\,dm(x,v)\qquad\text{for all }\phi\in C(\T),\ \psi\in C(\PR),
+\]
+with the transfer operator $\cT$ from \eqref{eq:transfer}. This relation passes to the limit, because $S_n\to S$ uniformly. Hence
+\begin{equation}\label{eq:limitm}
+S(x)_*m_x=m_{Tx}\ \text{ for a.e.\ }x,\qquad\int\log|S(x)\hat v|\,dm=-\lim_nL_n=0 .
+\end{equation}
+
+\subsection{The unstable direction depends on \texorpdfstring{$x$}{x} only}\label{subsec:unstable}
+From now on we consider only the cocycle $S$, whose exponent is $L_0>0$. Let $\mh$ be the measure on $\Xh\times\PR$ with fibre measures $\mh_{(x,\omega)}=m_x$. By \eqref{eq:limitm} it is $\Fh$-invariant. Over the invertible map $\Th$ the cocycle has the Oseledets lines $E^u(x,\omega)$ and $E^s(x)$; the latter is determined by the forward orbit, and so it depends on $x$ only. If $v\ne E^s(x)$, then the distance between $M_k(x)\cdot v$ and $E^u(\Th^k(x,\omega))$ tends to $0$ as $k\to\infty$. So for $\eps>0$ the orbit of the point $((x,\omega),v)$ under $\Fh$ visits the set $\{((x,\omega),v):v\neq E^s(x),\ \operatorname{dist}(v,E^u(x,\omega))>\eps\}$ only finitely many times. By Poincar\'e's recurrence theorem this set has $\mh$-measure zero. Hence $\mh$ is carried by the two Oseledets lines,
+\[
+m_x=\alpha\,\delta_{E^u(x,\omega)}+(1-\alpha)\,\delta_{E^s(x)}\qquad\text{for a.e.\ }(x,\omega),
+\]
+where $\alpha$ is constant because $\Th$ is ergodic. By \eqref{eq:limitm}
+\[
+0=\int\log|S(x)\hat v|\,dm=\alpha L_0-(1-\alpha)L_0,
+\]
+so $\alpha=\frac12$. Since $m_x$ and $E^s(x)$ do not depend on $\omega$, the same is true for $E^u$: there is a measurable function $\zeta:[0,1)\to\PR$ with $E^u(x,\omega)=\zeta(x)$ for a.e.\ $(x,\omega)$. It satisfies, for a.e.\ $x$,
+\begin{equation}\label{eq:zeta}
+\zeta(Tx)=S(x)\cdot\zeta(x),\qquad\lim_{k\to\infty}\frac1k\log|M_k(x)\zh(x)|=L_0>0 ,
+\end{equation}
+where $\zh(x)$ is a unit vector in the line $\zeta(x)$, chosen measurably.
+
+\subsection{Analytic continuation of the section}\label{subsec:continuation}
+
+\begin{lemma}\label{lem:continuation}
+Let $\zeta$ be the function from Section~\ref{subsec:unstable}. There is a meromorphic function $Z$ on $\C$ (or $Z\equiv\infty$) with
+\[
+Z=\zeta\ \text{ a.e.\ on }[0,1),\qquad Z(x+1)=Z(x),\qquad Z(Kx)=S(x)\cdot Z(x)\qquad(x\in\C).
+\]
+\end{lemma}
+
+With $Z_1=Z_2=Z$ this contradicts Proposition~\ref{prop:nosection}, and so it completes the proof of Theorem~\ref{thm:main}(c).
+
+\begin{proof}
+By \eqref{eq:zeta}, for a.e.\ $x$ there is a number $\chi(x)\in\R$ with $S(x)\zh(x)=\chi(x)\,\zh(Tx)$. We have $\|S\|_\infty^{-1}\le|\chi|\le\|S\|_\infty$, and $\int_\T\log|\chi|\,dx=L_0$ by \eqref{eq:zeta} and Birkhoff's theorem.
+
+\emph{Step 1: entire vector functions.} Let $(x_0,\omega)\in\Xh$, and let $y_j=(x_0+k_j)/K^j$ for $j\ge0$. So $y_0=x_0$ and $\Th^{-j}(x_0,\omega)=(y_j,\sh^j\omega)$. Let $\chi_n=\chi(y_1)\chi(y_2)\cdots\chi(y_n)$ and $\chi_0=1$. By Birkhoff's theorem for $\Th^{-1}$,
+\begin{equation}\label{eq:chin}
+\frac1n\log|\chi_n|\to L_0\qquad\text{for a.e.\ }(x_0,\omega).
+\end{equation}
+For $x\in\C$ and $n\ge0$ let
+\[
+h_n(x)=\chi_n^{-1}\,G_n^\omega(x)\,\zh(y_n)\in\C^2 .
+\]
+This is an entire function of $x$, and it is real on $\R$. By the definition of $\chi$, for a.e.\ $(x_0,\omega)$ and all $n\ge0$ we have $S(y_{n+1})\zh(y_{n+1})=\chi(y_{n+1})\zh(y_n)$. Hence $h_n(x_0)=\zh(x_0)$ for all $n$, and
+\[
+h_{n+1}(x)-h_n(x)=\chi_{n+1}^{-1}\,G_n^\omega(x)\,\bigl[S(x_{-n-1})-S(y_{n+1})\bigr]\,\zh(y_{n+1}),\qquad x_{-n-1}-y_{n+1}=\frac{x-x_0}{K^{n+1}} .
+\]
+Let $\eps=\frac14\log K$. By \eqref{eq:chin} and Lemma~\ref{lem:growth}, for a.e.\ $(x_0,\omega)$ and every $R>0$ there is a constant $C$ with
+\[
+|h_{n+1}(x)-h_n(x)|\le C\,e^{-n(L_0-\eps)}\,e^{n(L_0+\eps)}\,K^{-n}=C\,K^{-n/2}\qquad(|x|\le R,\ n\ge0).
+\]
+So $h_n$ converges, uniformly on compact subsets of $\C$, to an entire function $h=h^{(x_0,\omega)}$ with values in $\C^2$. It is real on $\R$, and $h(x_0)=\zh(x_0)\ne0$.
+
+\emph{Step 2: for a.e.\ $x\in[0,1)$ the vector $h(x)$ lies in the line $\zeta(x)$.} Let $m\ge0$. By definition
+\[
+h_{m+n}^{(x_0,\omega)}(x)=\chi_m^{-1}\,G_m^\omega(x)\,h_n^{\Th^{-m}(x_0,\omega)}(x_{-m})\qquad(n\ge0).
+\]
+For $n\to\infty$ we get, for a.e.\ $(x_0,\omega)$, all $m\ge0$ and all $x\in\C$,
+\begin{equation}\label{eq:backward}
+G_m^\omega(x)^{-1}\,h^{(x_0,\omega)}(x)=\chi_m^{-1}\,h^{\Th^{-m}(x_0,\omega)}(x_{-m}).
+\end{equation}
+Choose $B_0$ such that the set of all $(x_0,\omega)$ with $\max_{|x-x_0|\le1}|h^{(x_0,\omega)}(x)|\le B_0$ has positive measure. Since $\Th$ is ergodic, for a.e.\ $(x_0,\omega)$ there are infinitely many $m$ such that $\Th^{-m}(x_0,\omega)=(y_m,\sh^m\omega)$ lies in this set. Let $x\in[0,1)$. Then $|x_{-m}-y_m|\le1$, so for these $m$ the right-hand side of \eqref{eq:backward} has norm at most $B_0|\chi_m|^{-1}$, and this tends to $0$ by \eqref{eq:chin}. On the other hand, by Oseledets' theorem for the invertible map $\Th$, for a.e.\ $(x,\omega)$ we have $|G_m^\omega(x)^{-1}v|\to\infty$ as $m\to\infty$ for every vector $v\ne0$ outside the line $E^u(x,\omega)=\zeta(x)$. By Fubini's theorem, for a.e.\ $\omega$ this is true for a.e.\ $x\in[0,1)$. Therefore, for a.e.\ $(x_0,\omega)$, we have $h(x)\in\zeta(x)$ for a.e.\ $x\in[0,1)$.
+
+\emph{Step 3: the function $Z$.} Fix $(x_0,\omega)$ for which Steps 1 and 2 are valid. Let $Z$ be the quotient of the first and the second component of $h$. Since $h\not\equiv0$, this is a meromorphic function on $\C$ (or $\equiv\infty$), and $Z(x)$ is the line spanned by $h(x)$ whenever $h(x)\ne0$. So $Z=\zeta$ a.e.\ on $[0,1)$. For $j\in\{0,\dots,K-1\}$ and a.e.\ $x\in(\frac jK,\frac{j+1}K)$ we have
+\[
+Z(Kx-j)=\zeta(Tx)=S(x)\cdot\zeta(x)=S(x)\cdot Z(x).
+\]
+By the identity theorem this holds for all $x\in\C$. Comparing $j=0$ and $j=1$ we see that $Z$ has period $1$.
+\end{proof}
+
+\begin{remark}[Perturbations]\label{rem:perturbation}
+The proof of (c) gives more: \emph{for every non-constant real trigonometric polynomial $f$ there are $\delta>0$ and $c>0$ such that $L_g(E)\ge c$ for all $E\in\R$ and all real continuous functions $g$ on $\T$ with $\|g-f\|_\infty\le\delta$.} Suppose not. Then there are continuous functions $g_n\to f$, uniformly, and $E_n\in\R$ with $L_{g_n}(E_n)\to0$. As in Section~\ref{subsec:setup} we can assume that $E_n\to E$. Let $a_n=E_n-g_n$ with the matrix function $S_n$, and let $a=E-f$. If $L(a_n)>0$, let $m_n$ be the measure from Section~\ref{subsec:stable}, which is given by the stable directions. If $L(a_n)=0$, let $m_n$ be the invariant measure from Sections~\ref{subsec:measure} and~\ref{subsec:sstate}; these sections work for every continuous potential. In both cases $S_n(x)_*(m_n)_x=(m_n)_{Tx}$ for a.e.\ $x$. Moreover, $|\int\log|S_n(x)\hat v|\,dm_n|\le L(a_n)$, because by invariance this integral is the average of $\frac1k\log|S_n(K^{k-1}x)\cdots S_n(x)\hat v|$ for every $k$. So every weak limit $m$ satisfies \eqref{eq:limitm}, and the rest of the proof concerns only $a$.
+
+Consequently $\inf_{E\in\R}L_g(E)>0$ for all $g$ in an open and dense subset of the space of real continuous functions on $\T$ with the maximum norm. Also, in (c) the bound on the degree is not needed if $\cF$ is compact in the maximum norm. Viana and Yang \cite[Theorems~A and~B]{VY19} discovered that over expanding maps the exponent can be bounded away from zero on a ball in the maximum norm; they prove this for single cocycles.
+\end{remark}
+
+\section{\texorpdfstring{Zeros over toral automorphisms: proof of Theorem~\ref{thm:toral}}{Zeros over toral automorphisms: proof of Theorem 2}}\label{sec:toral}
+
+Let $A\in SL_2(\Z)$ be hyperbolic with trace $t$. Then $|t|\ge3$, and the eigenvalues of $A$ are irrational, because $t^2-4$ is not a square. So $w$ and $wA$ are linearly independent for every row vector $w\in\Z^2\setminus\{0\}$. Fix $w$, and for $x\in\R^2$ let $\theta_n=2\pi wA^nx$, $n\in\Z$. Since $A^{n+1}+A^{n-1}=tA^n$ by the Cayley--Hamilton theorem,
+\begin{equation}\label{eq:CH}
+\theta_{n+1}+\theta_{n-1}=t\,\theta_n\qquad(n\in\Z).
+\end{equation}
+
+\begin{proposition}\label{prop:identity}
+Let $f$ be defined by \eqref{eq:ftoral}.
+\begin{enumerate}
+\item[(i)] $f$ is a non-constant real trigonometric polynomial on $\T^2$.
+\item[(ii)] For every $x\in\T^2$ the sequence $u_n=\cos\theta_n-\cos\theta_{n+1}$ satisfies
+\[
+u_{n+1}+u_{n-1}=f(A^nx)\,u_n\qquad(n\in\Z).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $s=\frac12(\theta_0+\theta_1)$ and $r=\frac12(\theta_1-\theta_0)$.
+
+(i) For $m\ge0$ we have $\cU_m(\cos y)=\sum_{j=0}^me^{i(m-2j)y}$, and $\cU_{-m-2}=-\cU_m$, $\cU_{-1}=0$. So $\cU_{t-2}(\cos s)$ is a linear combination of exponentials $e^{ijs}$ with $j\equiv t$ modulo $2$, and $\cU_t(\cos r)$ is a linear combination of $e^{ikr}$ with $k\equiv t$ modulo $2$. Now
+\[
+js+kr=\frac{j-k}2\,\theta_0+\frac{j+k}2\,\theta_1
+\]
+has integer coefficients. So $f$ is a trigonometric polynomial in $\theta_0=2\pi wx$ and $\theta_1=2\pi wAx$, and hence on $\T^2$. It is real. Since $w$ and $wA$ are linearly independent, $s$ and $r$ are independent real variables. The polynomials $\cU_{t-2}$ and $\cU_t$ have the degrees $|t-1|-1\ge1$ and $|t+1|-1\ge1$. So $f$ is not constant.
+
+(ii) It is enough to consider $n=0$, because $\theta_{n+k}(x)=\theta_k(A^nx)$. By \eqref{eq:CH}, $\theta_2=t\theta_1-\theta_0$ and $\theta_{-1}=t\theta_0-\theta_1$. Hence
+\[
+\theta_2+\theta_{-1}=(t-1)(\theta_0+\theta_1)=2(t-1)s,\qquad\theta_2-\theta_{-1}=(t+1)(\theta_1-\theta_0)=2(t+1)r .
+\]
+We use $\cos p-\cos q=2\sin\frac{q+p}2\sin\frac{q-p}2$ twice:
+\[
+\cos\theta_{-1}-\cos\theta_2=2\sin((t-1)s)\,\sin((t+1)r),\qquad u_0=\cos\theta_0-\cos\theta_1=2\sin s\,\sin r .
+\]
+So $\cos\theta_{-1}-\cos\theta_2=\cU_{t-2}(\cos s)\,\cU_t(\cos r)\,u_0$. This is an identity between trigonometric polynomials, and therefore it also holds where $\sin s\sin r=0$. Finally
+\[
+u_1+u_{-1}=(\cos\theta_1-\cos\theta_2)+(\cos\theta_{-1}-\cos\theta_0)=(\cos\theta_{-1}-\cos\theta_2)-u_0=f(x)\,u_0 ,
+\]
+because $\cos r=\cos\frac{\theta_0-\theta_1}2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:toral}]
+We show that the function $f$ in \eqref{eq:ftoral} and the function $-f$ have the required property. Consider first the potential $V_x(j)=-f(A^jx)$ and the energy $E=0$. In the notation of Section~\ref{subsec:common} this is $a=f$; so the transfer matrices are $M_n(x)=S(A^{n-1}x)\cdots S(x)$ with $S(x)=\begin{pmatrix}f(x)&-1\\1&0\end{pmatrix}$. With $u_n$ as in Proposition~\ref{prop:identity} let $W(x)=(u_0,u_{-1})$. Then $M_n(x)W(x)=W(A^nx)$ for $n\ge0$. The function $W$ is bounded, and $W(x)\ne0$ for a.e.\ $x$, because $u_0=\cos2\pi wx-\cos2\pi wAx$ is a non-zero trigonometric polynomial.
+
+Suppose that $L(f)>0$. By Oseledets' theorem, for a.e.\ $x$ and every vector $v\ne0$ either $|M_n(x)v|\to0$ or $|M_n(x)v|\to\infty$ as $n\to\infty$. Since $W$ is bounded, it follows that $W(A^nx)\to0$ for a.e.\ $x$. But by Poincar\'e's recurrence theorem, a.e.\ point $x$ of the set $\{|W|>1/k\}$ returns to this set infinitely often, for every $k\ge1$; and the union of these sets has full measure. This is a contradiction. So $L(f)=0$.
+
+If $u$ is a solution for the potential $V$ at the energy $E$, then $(-1)^ju(j)$ is a solution for $-V$ at the energy $-E$. So the exponent for $V_x(j)=f(A^jx)$ vanishes at $E=0$, too.
+\end{proof}
+
+\begin{remark}[Arnold's cat map]\label{rem:cat}
+For $t=3$ we have $\cU_1(\cos s)=2\cos s$ and $\cU_3(\cos r)=4\cos r\cos2r$. So
+\[
+f+1=8\cos s\cos r\cos2r=4\cos(\theta_1-\theta_0)\,[\cos\theta_0+\cos\theta_1].
+\]
+With $\theta_0=2\pi x_1$ and $\theta_1=2\pi(2x_1+x_2)$ this is \eqref{eq:cat}. The automorphism $C=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ satisfies $C^2=A$, and $v(x)=v'(Cx)$ with
+\[
+v'(x)=4\cos(2\pi x_1)\bigl[\cos(2\pi x_2)+\cos(2\pi(x_1+x_2))\bigr].
+\]
+Since $C$ commutes with $A$ and preserves the measure, the exponent for the potential $v'(A^jx)$ also vanishes at $E=1$.
+\end{remark}
+
+\begin{remark}[Other examples]\label{rem:other}
+(1) If $t$ is even, then $u_n=\sin\theta_n$ is a simpler choice. By \eqref{eq:CH}, $u_{n+1}+u_{n-1}=2\sin\frac{t\theta_n}2\cos\bigl(\theta_{n+1}-\frac{t\theta_n}2\bigr)=g(A^nx)u_n$ with
+\[
+g(x)=2\,\cU_{t/2-1}(\cos\theta_0)\,\cos\bigl(\theta_1-\tfrac t2\theta_0\bigr).
+\]
+For $A=\begin{pmatrix}2&1\\3&2\end{pmatrix}$ and $w=(1,0)$ this is $g(x)=4\cos(2\pi x_1)\cos(2\pi x_2)$. As in the proof of Theorem~\ref{thm:toral}, the exponent for the potential $g(A^jx)$ vanishes at $E=0$.
+
+(2) If $t$ is odd, let $p_n=wA^nx$, $q_n=p_{n+1}-p_{n-1}$ and $\Delta=t^2-4$. From $p_{\pm1}=\frac12(tp_0\pm q_0)$ and $q_{\pm1}=\frac12(\pm\Delta p_0+tq_0)$ one obtains for $u_n=\sin(\pi p_n)\sin(\pi q_n)$
+\[
+u_1+u_{-1}=\sin\bigl(\pi\tfrac{\Delta+t}2p_0\bigr)\sin\bigl(\pi\tfrac{t+1}2q_0\bigr)-\sin\bigl(\pi\tfrac{\Delta-t}2p_0\bigr)\sin\bigl(\pi\tfrac{t-1}2q_0\bigr).
+\]
+The four fractions are integers, so the right-hand side is $h(x)u_0$ with
+\[
+h(x)=\cU_{\frac{\Delta+t}2-1}(\cos\pi p_0)\,\cU_{\frac{t+1}2-1}(\cos\pi q_0)-\cU_{\frac{\Delta-t}2-1}(\cos\pi p_0)\,\cU_{\frac{t-1}2-1}(\cos\pi q_0).
+\]
+This is a combination of exponentials $e^{\pi i(jp_0+kq_0)}$ with integers $j,k$. The sums $\frac{\Delta+t}2+\frac{t+1}2=\frac{(t-1)(t+3)}2$ and $\frac{\Delta-t}2+\frac{t-1}2=\frac{t^2-5}2$ are even, and so $j+k$ is even in all these exponentials. Since $q_0=w(2A-t)x$ and $t$ is odd, $\frac12(p_0\pm q_0)$ are integer linear forms in $x$, and so is $\frac12(jp_0+kq_0)=\frac{j+k}2\cdot\frac{p_0+q_0}2+\frac{j-k}2\cdot\frac{p_0-q_0}2$. Hence $h$ and $u_0$ are trigonometric polynomials on $\T^2$. The function $h$ is not constant, because $u_1$ has higher frequencies in the expanding direction than $u_0$ and $u_{-1}$. By the argument in the proof of Theorem~\ref{thm:toral}, the exponent for the potential $h(A^jx)$ vanishes at $E=0$. For $|t|=3$ this is the example of Theorem~\ref{thm:toral} with another vector $w$; for odd $|t|\ge5$ it is different.
+\end{remark}
+
+\begin{remark}[Lemma~\ref{lem:algebra} has no analogue on the torus]\label{rem:noanalogue}
+Let $U(x)=\cos2\pi wx-\cos2\pi wAx$ and $Z(x)=U(x)/U(A^{-1}x)$. Then $Z(Ax)=f(x)-1/Z(x)$, and $Z$ is a non-constant rational function of $e(x_1),e(x_2)$. This is the equation that Lemma~\ref{lem:algebra} excludes in the first model.
+\end{remark}
+
+\begin{remark}[The end of Herman's range]\label{rem:border}
+The examples lie exactly at the end of the range of Herman's method. For the polynomial \eqref{eq:ftoral} all non-zero coefficients, except possibly the constant one, are equal to $1$. By Lemma~\ref{lem:herman} the exponent for the potential $\lambda f(A^jx)$ is at least $\log|\lambda|$ at all energies. So it is positive at all energies if $|\lambda|>1$, and for $\lambda=\pm1$ it vanishes at $E=0$. By Theorem~\ref{thm:three} this position is no accident. The examples do not contradict \cite[Theorem~2]{BBC15}, where $A$ has to be sufficiently mixing depending on $f$; here the degree of $f$ grows with $A$.
+\end{remark}
+
+\section{Toral automorphisms: notation, and Herman's bound}\label{sec:not}
+
+In Sections~\ref{sec:not}--\ref{sec:unif} and in Appendix~\ref{sec:second} we consider the second model, with a hyperbolic matrix $A\in SL_2(\Z)$, and we use the notation of Sections~\ref{subsec:results} and~\ref{subsec:common}. In particular $\mu$ is the eigenvalue of $A$ with $|\mu|>1$, $\sigma\in\{1,-1\}$ is the sign of $\mu$, and $v^u$, $v^s$ are eigenvectors for $\mu$ and $\mu^{-1}$.
+
+Since $|\tr A|\ge3$, the number $(\tr A)^2-4$ is not a square and $\mu$ is irrational. Points $x$ are column vectors, frequencies $k$ are row vectors. So $e(k\cdot Ax)=e(kA\cdot x)$, $kA\cdot v^u=\mu\,k\cdot v^u$ and $kA\cdot v^s=\mu^{-1}\,k\cdot v^s$. The slopes of $v^u$ and $v^s$ are irrational; hence
+\begin{equation}\label{eq:irr}
+k\cdot v^u\ne0\quad\text{and}\quad k\cdot v^s\ne0\qquad\text{for all }k\in\Q^2\setminus\{0\}.
+\end{equation}
+So different rational frequencies have different values of $k\cdot v^u$, and of $k\cdot v^s$. The linear flows $x\mapsto x+sv^u$ and $x\mapsto x+rv^s$ on $\T^2$ are ergodic and minimal. We write the points of $\C^2$ as $x=sv^u+rv^s$ with $s,r\in\C$; then $Ax=\mu s\,v^u+\mu^{-1}r\,v^s$.
+
+An \emph{exponential polynomial} is a finite sum $U(x)=\sum_\kappa U_\kappa\,e(\kappa\cdot x)$ with $\kappa\in\Q^2$. The $\kappa$ with $U_\kappa\ne0$ are the frequencies of $U$. It is called real if it is real on $\R^2$. If all frequencies are in $\Z^2$, it is a trigonometric polynomial on $\T^2$.
+
+Let $a$ be a real trigonometric polynomial on $\T^2$, and let $S$, $M_n$ and $L(a)$ be as in Section~\ref{subsec:common}. For $n\ge0$ let $M_{-n}(x)=M_n(A^{-n}x)^{-1}$ and
+\[
+G_n(x)=M_{-n}(x)^{-1}=S(A^{-1}x)S(A^{-2}x)\cdots S(A^{-n}x),
+\]
+the product along the backward orbit. Then $M_{n+m}(x)=M_n(A^mx)M_m(x)$ for $n,m\in\Z$. The function $S$ is holomorphic on $\C^2$, it has the period lattice $\Z^2$, and there is a constant $C_a$ with
+\begin{equation}\label{eq:growth}
+\|S(x)\|,\ \|S(x)^{-1}\|\le e^{C_a(1+|\IM x|)}\qquad(x\in\C^2).
+\end{equation}
+
+\emph{Extreme coefficients.} Suppose that $a$ is not constant. Let $k_u$, $k_s$ be the frequencies of $a$ with the largest value of $k\cdot v^u$, respectively $k\cdot v^s$, let $a_u$, $a_s$ be the coefficients of $a$ at $k_u$, $k_s$, and let $d_u=k_u\cdot v^u$, $d_s=k_s\cdot v^s$. Since $a$ is real, $-k_u$ is the frequency with the smallest value of $k\cdot v^u$, and its coefficient is $\overline{a_u}$; so $d_u>0$, and similarly $d_s>0$. For $a=E-\lambda f$ these are the $k_u,k_s$ of Section~\ref{subsec:results}, and $a_u=-\lambda c_{k_u}$, $a_s=-\lambda c_{k_s}$.
+
+\emph{Time reversal.} Let $J=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Then $JS(x)^{-1}J=S(x)$, and so
+\begin{equation}\label{eq:reversal}
+J\,M_{-n}(x)\,J=S(A^{-n}x)\cdots S(A^{-2}x)S(A^{-1}x)\qquad(n\ge0).
+\end{equation}
+This is the $n$-th product for the automorphism $A^{-1}$ and the function $a\circ A^{-1}$. For $A^{-1}$ the vectors $v^u$ and $v^s$ exchange their roles, and the number $\mu$ is the same. Since $\|M_{-n}(x)\|=\|M_n(A^{-n}x)\|$, the exponent is the same. The largest value of $k\cdot v^u$ among the frequencies $kA^{-1}$ of $a\circ A^{-1}$ occurs for $k=k_u$ or $k=-k_u$, and similarly for $v^s$. So the moduli of the extreme coefficients of $a\circ A^{-1}$ in the directions $v^u$, $v^s$ are $|a_u|$, $|a_s|$. Therefore every statement about $M_n$ and the direction $v^s$ gives a statement about $M_{-n}$ and the direction $v^u$. We refer to this as time reversal.
+
+\emph{Identity theorem.} If two meromorphic functions on $\C^2$ agree a.e.\ on a set $B\subset\R^2$ of positive measure, then they are equal. Indeed, an entire function $P$ on $\C^2$ which vanishes a.e.\ on $B$ vanishes identically: in the coordinates $(s,r)$, for $s$ in a set of positive measure $P(s,\cdot)$ vanishes on a set of positive measure, so $P(s,\cdot)\equiv0$; so for each $r\in\C$ the function $P(\cdot,r)$ vanishes on a set of positive measure. The same is true for meromorphic functions on a connected open set $\cO\subset\C^2$ if $B\subset\cO\cap\R^2$: apply the argument on a small polydisc (in the coordinates $s,r$) around a point of density of $B$.
+
+\begin{lemma}[Herman]\label{lem:herman}
+If $a$ is not constant, then $L(a)\ge\log|a_u|$ and $L(a)\ge\log|a_s|$.
+\end{lemma}
+
+\begin{proof}
+By time reversal it is enough to prove the first inequality. Let $P$ be the $(1,1)$ entry of $M_n$. It is the sum of $\prod_{j<n}a(A^jx)$ and of products, with signs, of fewer factors, which arise if one deletes pairs of neighbouring factors. The largest value of $k\cdot v^u$ among the frequencies of $a\circ A^j$ is $|\mu|^jd_u>0$, and it belongs to one frequency with a coefficient of modulus $|a_u|$. So $P$ has one frequency $\kappa$ with the largest value of $\kappa\cdot v^u$, and $|P_\kappa|=|a_u|^n$. Let $p(t)=\int_{\T^2}\log|P(\xi-itv^u)|\,d\xi$ for $t\in\R$. The function $t\mapsto p(t)$ is convex, because $\log|P|$ is plurisubharmonic, and $p(t)=2\pi t\,\kappa\cdot v^u+\log|P_\kappa|+o(1)$ for $t\to\infty$. So the convex function $p(t)-2\pi t\,\kappa\cdot v^u$ has a finite limit at $+\infty$; hence it is non-increasing, and $\int\log\|M_n\|\ge p(0)\ge\log|P_\kappa|=n\log|a_u|$.
+\end{proof}
+
+\section{Holonomies if the exponent is zero}\label{sec:hol}
+
+\begin{lemma}\label{lem:ld}
+Suppose that $L(a)=0$. For every $\eps>0$ there are $C,\delta>0$ such that
+\[
+\Leb\{x\in\T^2:\|M_n(x)\|>e^{\eps n}\}\le Ce^{-\delta n}\qquad(n\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+There is $N\ge1$ such that $\vphi=\frac1N\log\|M_N\|\ge0$ satisfies $\int\vphi<\eps/4$. For each $i\in\{0,\dots,N-1\}$ the product $M_n(x)$ consists of blocks $M_N(A^lx)$ with $l\equiv i$ modulo $N$, $0\le l\le n-N$, and of fewer than $2N$ single matrices at the ends. Averaging over $i$ we get
+\[
+\log\|M_n(x)\|\le\sum_{l=0}^{n-1}\vphi(A^lx)+2N\log\|S\|_\infty .
+\]
+Since $\vphi$ is continuous, there is a real trigonometric polynomial $P$ with $\vphi\le P\le\vphi+\eps/4$. So $\int P<\eps/2$, and for $n\ge n_0$ the set in the lemma is contained in the set where $\sum_{l<n}(P-\int P)(A^lx)>\eps n/4$. Write $P-\int P=\sum_{i=1}^Ip_i\cos2\pi(k_i\cdot x+\alpha_i)$ with $p_i>0$ and $k_i\in\Z^2\setminus\{0\}$, and choose $q\ge1$ with $|\mu|^q\ge3$. We split the sum over $l$ according to the residue $\varrho$ of $l$ modulo $q$ and according to $i$. If the total sum is larger than $\eps n/4$, then for at least one pair $(i,\varrho)$
+\[
+\sum_{j=0}^{n'-1}\cos2\pi(\kappa_j\cdot x+\alpha_i)>\delta_1n,\qquad\kappa_j=k_iA^{\varrho+jq},\quad n'\le n,\quad\delta_1=\frac{\eps}{4qI\max_ip_i} .
+\]
+Let $\eta_0,\dots,\eta_{n'-1}\in\{-1,0,1\}$ be not all zero. Then $\sum_j\eta_j\kappa_j\ne0$, because its product with $v^u$ is $(k_i\cdot v^u)\mu^\varrho\sum_j\eta_j\mu^{jq}$, and the last non-zero term of this sum is larger in modulus than the sum of the moduli of the previous terms. So for $0<t\le\frac12$ the integral of the Riesz product $\prod_j(1+t\cos2\pi(\kappa_j\cdot x+\alpha_i))$ is $1$. We use $e^y\le(1+y)e^{y^2}$ for $|y|\le\frac12$ and get
+\[
+\int_{\T^2}\exp\Bigl(t\sum_j\cos2\pi(\kappa_j\cdot x+\alpha_i)\Bigr)dx\le e^{t^2n} .
+\]
+By Chebyshev's inequality the set where the sum is larger than $\delta_1n$ has measure at most $e^{t^2n-t\delta_1n}$. Take $t=\min(\frac12,\frac{\delta_1}2)$. Then this is at most $e^{-t\delta_1n/2}$. There are $qI$ pairs $(i,\varrho)$.
+\end{proof}
+
+\begin{lemma}\label{lem:hol}
+Suppose that $L(a)=0$. For almost every $x\in\T^2$ the limits
+\[
+H^s_x(r)=\lim_{n\to\infty}M_n(x+rv^s)^{-1}M_n(x),\qquad H^u_x(s)=\lim_{n\to\infty}M_{-n}(x+sv^u)^{-1}M_{-n}(x)
+\]
+exist locally uniformly for $r\in\C$ and $s\in\C$. They are entire functions with values in $SL_2(\C)$, and they are real for real $r$, $s$. For every $R>0$ the function $x\mapsto\sup_{|r|\le R}\log\|H^s_x(r)\|$ is integrable on $\T^2$.
+\end{lemma}
+
+\begin{proof}
+Let $\eps=\frac18\log|\mu|$, and let $N(x)$ be the smallest $N\ge1$ such that $\|M_n(x)\|\le e^{\eps n}$ for all $n\ge N$. By Lemma~\ref{lem:ld}, $\Leb\{N(x)>N\}\le C'e^{-\delta N}$. So $N(x)$ is finite a.e.\ and integrable. Let $N(x)<\infty$, $|r|\le R$ and $y=x+rv^s$. Then $A^ny=A^nx+\mu^{-n}rv^s$. For $H_n(r)=M_n(y)^{-1}M_n(x)$ we have
+\[
+H_{n+1}(r)=H_n(r)\,[I+B_n(r)],\qquad B_n(r)=M_n(x)^{-1}\bigl[S(A^ny)^{-1}S(A^nx)-I\bigr]M_n(x).
+\]
+On the set $\{|\IM x|\le R|v^s|\}$ the functions $S$, $S^{-1}$ are bounded, say by $\Lambda_R$, and Lipschitz continuous. So $\|S(A^ny)^{-1}S(A^nx)-I\|\le C_R|\mu|^{-n}$, and $\|B_n(r)\|\le C_R\,e^{2\eps n}|\mu|^{-n}\le C_R|\mu|^{-n/2}$ for $n\ge N(x)$. Hence $H_n\to H^s_x$ uniformly for $|r|\le R$. All $H_n$ are entire in $r$, have determinant $1$ and are real for real $r$. Moreover $\|H_{N(x)}(r)\|\le\Lambda_R^{2N(x)}$, and so $\log\|H^s_x(r)\|\le C_R'(1+N(x))$, which is integrable. The statement on $H^u$ follows by time reversal.
+\end{proof}
+
+Let $X^s$ be the set of all $x$ with $\frac1n\log\|M_n(x)\|\to0$ for $n\to\infty$. It has full measure and is invariant under $A$. If $x\in X^s$, then $H^s_x(r)$ exists for all $r$, and since $M_n(x+rv^s)=M_n(x)H_n(r)^{-1}$ we have $x+\R v^s\subset X^s$. For $x\in X^s$ and $y=x+rv^s$, $r\in\R$, we write $H_{x,y}=H^s_x(r)\in SL_2(\R)$. From the definition
+\begin{equation}\label{eq:Hrel}
+H_{y,z}H_{x,y}=H_{x,z},\qquad S(y)H_{x,y}=H_{Ax,Ay}S(x)\qquad(x\in X^s,\ y,z\in x+\R v^s).
+\end{equation}
+
+\section{An invariant measure that respects both holonomies}\label{sec:measure}
+
+Every probability measure $m$ on $\T^2\times\PR$ with first marginal $\Leb$ has fibre measures $m_x$ on $\PR$. It is $F$-invariant if and only if $S(x)_*m_x=m_{Ax}$ for a.e.\ $x$. The following is a form of the known principle that a zero of the exponent produces measures that are invariant under holonomies (Ledrappier; Bonatti, G\'omez-Mont and Viana; Avila and Viana; Avila, Damanik and Zhang \cite[Proposition~4.8]{ADZ23}). In our situation the proof is short, and we give it completely.
+
+\begin{proposition}\label{prop:measure}
+Suppose that $L(a)=0$. There is an $F$-invariant probability measure $m$ on $\T^2\times\PR$ with first marginal $\Leb$ such that for almost every $x$
+\[
+m_{x+rv^s}=H^s_x(r)_*m_x\ \text{ for a.e. }r\in\R,\qquad m_{x+sv^u}=H^u_x(s)_*m_x\ \text{ for a.e. }s\in\R .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: definition of $m$.} Let $m^{(j)}=F^j_*(\Leb\times\vartheta)$. Its fibre measures are $m^{(j)}_x=G_j(x)_*\vartheta$ with $G_j(x)=M_j(A^{-j}x)=M_{-j}(x)^{-1}$. By the compactness property in Section~\ref{subsec:common} there are $n_i\to\infty$ such that the measures $\frac1{n_i}\sum_{j<n_i}m^{(j)}$ converge to a measure $m$, in the sense that the integrals of every $\Phi\in L^1(\T^2;C(\PR))$ converge. The measure $m$ is $F$-invariant and has first marginal $\Leb$.
+
+\emph{Step 2: invariance along $v^u$.} Let $s\in\R$ and let $\Phi(x,v)$ be bounded, measurable in $x$ and continuous in $v$. Since $G_j(x+sv^u)_*\vartheta=\bigl(G_j(x+sv^u)G_j(x)^{-1}\bigr)_*m^{(j)}_x$, we have
+\[
+\iint\Phi(x,v)\,dm^{(j)}_{x+sv^u}(v)\,dx=\iint\Phi\bigl(x,\,G_j(x+sv^u)G_j(x)^{-1}\cdot v\bigr)\,dm^{(j)}_x(v)\,dx .
+\]
+By Lemma~\ref{lem:hol}, $G_j(x+sv^u)G_j(x)^{-1}=M_{-j}(x+sv^u)^{-1}M_{-j}(x)\to H^u_x(s)$ for a.e.\ $x$. So if we replace this matrix on the right-hand side by $H^u_x(s)$, the error tends to $0$ for $j\to\infty$, by dominated convergence. We take averages over $j<n_i$ and let $i\to\infty$. This gives $\iint\Phi(x,v)\,dm_{x+sv^u}(v)\,dx=\iint\Phi(x,H^u_x(s)\cdot v)\,dm_x(v)\,dx$. So for every $s\in\R$ we have $m_{x+sv^u}=H^u_x(s)_*m_x$ for a.e.\ $x$. By Fubini's theorem, for a.e.\ $x$ this holds for a.e.\ $s$.
+
+\emph{Step 3: a partition into stable segments.} Let $\cJ\subset\T^2$ be the image of the segment $\{sv^u:|s|\le1\}$. The flow in the direction $v^s$ is minimal and transversal to $\cJ$. So there is $R_0$ such that for every $x$ the closed discrete set $\{r\in\R:x+rv^s\in\cJ\}$ meets every interval of length $R_0$. For $x\notin\cJ$ let $(r_-(x),r_+(x))\ni0$ be the component of the complement of this set that contains $0$, and let
+\[
+\xi(x)=\{x+rv^s:r_-(x)<r<r_+(x)\},\qquad p(x)=x+r_-(x)v^s\in\cJ .
+\]
+The sets $\xi(x)$ form a partition of $\T^2\setminus\cJ$ into segments of length at most $R_0|v^s|$. Let $x\notin\cJ$. The set $A\xi(x)$ does not meet $A\cJ$, and $\cJ\subset A\cJ$. So $A\xi(x)$ does not meet $\cJ$. Therefore $Ax\notin\cJ$ and
+\begin{equation}\label{eq:xi}
+A\xi(x)\subset\xi(Ax)\qquad(x\notin\cJ).
+\end{equation}
+Let $\cB$ be the $\sigma$-algebra of all Borel sets that are, up to null sets, unions of sets $\xi(x)$, and let $\EE[\,\cdot\,|\cB]$ be the conditional expectation with respect to $\Leb$. We have $\T^2\setminus\cJ=\{y+rv^s:y\in\cJ,\,0<r<\varrho(y)\}$, where $\varrho(y)$ is the first return time of $y\in\cJ$ to $\cJ$, a piecewise constant function. So $\EE[\phi|\cB](x)$ is the mean value of $\phi$ on the segment $\xi(x)$. By \eqref{eq:xi} we have $A^{-1}\cB\subset\cB$, hence $\cB\subset A\cB\subset A^2\cB\subset\dots$, and $\EE[\phi|A^n\cB](x)=\EE[\phi\circ A^n|\cB](A^{-n}x)$ is the mean value of $\phi$ on the segment $A^n\xi(A^{-n}x)$, which contains $x$ and has length at most $R_0|v^s||\mu|^{-n}$. So
+\begin{equation}\label{eq:martingale}
+\EE[\phi|A^n\cB]\to\phi\ \text{ in }L^1(\T^2)\qquad\text{for all }\phi\in L^1(\T^2),
+\end{equation}
+because this is clear for continuous $\phi$. For measure-valued functions conditional expectations are defined by integration against functions $\psi\in C(\PR)$.
+
+\emph{Step 4: a cocycle that is constant on the segments.} For $x\in X^s\setminus\cJ$ let $\Hh(x)=H_{x,p(x)}$, and let $\Sh(x)=\Hh(Ax)S(x)\Hh(x)^{-1}$. By \eqref{eq:Hrel},
+\[
+\Sh(x)=H_{Ax,p(Ax)}\,H_{Ap(x),Ax}\,S(p(x))=H_{Ap(x),p(Ax)}\,S(p(x)) .
+\]
+By \eqref{eq:xi} the points $p(x)$ and $p(Ax)$ depend only on $\xi(x)$. So $\Sh$ is $\cB$-measurable. By Lemma~\ref{lem:hol}, $\log\|\Hh\|$ and $\log\|\Sh\|$ are integrable. For a probability measure $m'$ with first marginal $\Leb$, not necessarily invariant, let
+\[
+\mh'_x=\Hh(x)_*m'_x,\qquad\nu[m']_x=\EE[\mh'|\cB](x) .
+\]
+We have $(F_*m')_{Ax}=S(x)_*m'_x$. So the measure $\mh''$ that belongs to $m''=F_*m'$ satisfies $\mh''_{Ax}=\Sh(x)_*\mh'_x$. Since $\Sh$ is $\cB$-measurable, $\EE[\mh''\circ A|\cB](x)=\Sh(x)_*\nu[m']_x$, and since $A^{-1}\cB\subset\cB$,
+\begin{equation}\label{eq:nuF}
+\nu[F_*m']_{Ax}=\EE\bigl[\,y\mapsto\Sh(y)_*\nu[m']_y\,\big|\,A^{-1}\cB\bigr](x) .
+\end{equation}
+
+\emph{Step 5: relative entropy.} Let
+\[
+\cE(m')=\int_{\T^2}D\bigl(\Sh(x)_*\nu[m']_x\,\big|\,\nu[F_*m']_{Ax}\bigr)\,dx\in[0,\infty] .
+\]
+This is the relative entropy of the measures on $\T^2\times\PR$ with first marginal $\Leb$ and with the fibre measures $\Sh(x)_*\nu[m']_x$ and $\nu[F_*m']_{Ax}$. The integrals of a function $\Phi\in L^1(\T^2;C(\PR))$ with respect to these two measures are of the form $\int\Phi'dm'$ and $\int\Phi''dm'$ with $\Phi',\Phi''\in L^1(\T^2;C(\PR))$ which depend only on $\Phi$. By the formula of Donsker and Varadhan \eqref{eq:DV}, with continuous functions $\Phi$ on $\T^2\times\PR$ in place of $g$, the functional $\cE$ is convex and lower semicontinuous with respect to the convergence in Step~1.
+
+We compute $\cE(m^{(j)})$. Let $\nu^{(j)}=\nu[m^{(j)}]$ and $I_j=\int D(\nu^{(j)}_x|\vartheta)\,dx$. By convexity of $D(\cdot|\vartheta)$ and \eqref{eq:entropy},
+\[
+I_0\le\int D(\Hh(x)_*\vartheta|\vartheta)\,dx=2\iint\log|\Hh(x)\hat v|\,d\vartheta(v)\,dx\le2\int\log\|\Hh(x)\|\,dx<\infty .
+\]
+If $\beta_x$ are the fibre measures of a probability measure with $\int D(\beta_x|\vartheta)\,dx<\infty$, $\mathcal C$ is a $\sigma$-algebra and $\bar\beta=\EE[\beta|\mathcal C]$, then
+\[
+\int D(\beta_x|\vartheta)\,dx=\int D(\beta_x|\bar\beta_x)\,dx+\int D(\bar\beta_x|\vartheta)\,dx ,
+\]
+because $\log\frac{d\bar\beta_x}{d\vartheta}(v)$ is $\mathcal C$-measurable in $x$. We apply this to $\beta_x=\Sh(x)_*\nu^{(j)}_x$ and $\mathcal C=A^{-1}\cB$. By \eqref{eq:nuF}, $\bar\beta_x=\nu^{(j+1)}_{Ax}$. With \eqref{eq:entropy} we obtain, by induction on $j$, that all $I_j$ are finite and
+\[
+\cE(m^{(j)})=I_j-I_{j+1}+2\iint\log|\Sh(x)\hat v|\,d\nu^{(j)}_x(v)\,dx .
+\]
+In the last integral we can replace $\nu^{(j)}_x$ by $\mh^{(j)}_x=\Hh(x)_*m_x^{(j)}$, because $\Sh$ is $\cB$-measurable. Since $\mh^{(j)}_{A^jx}=\Sh_j(x)_*\mh^{(0)}_x$ with $\Sh_j(x)=\Sh(A^{j-1}x)\cdots\Sh(x)=\Hh(A^jx)M_j(x)\Hh(x)^{-1}$, summation over $j<n$ gives
+\[
+\sum_{j<n}\cE(m^{(j)})=I_0-I_n+2\iint\log|\Sh_n(x)\hat v|\,d\mh^{(0)}_x(v)\,dx\le6\int\log\|\Hh\|\,dx+2\int\log\|M_n\|\,dx .
+\]
+The right-hand side is $o(n)$, because $L(a)=0$. By convexity and lower semicontinuity, $\cE(m)=0$ for the measure $m$ of Step~1. So with $\nu=\nu[m]$ and $F_*m=m$ we get
+\begin{equation}\label{eq:nuinv}
+\Sh(x)_*\nu_x=\nu_{Ax}\qquad\text{for a.e.\ }x .
+\end{equation}
+
+\emph{Step 6: invariance along $v^s$.} Let $n\ge1$. By the invariance of $m$ we have $\mh_{A^nx}=\Sh_n(x)_*\mh_x$, and $\Sh_n$ is $\cB$-measurable. So by \eqref{eq:nuinv}
+\[
+\EE[\mh|A^n\cB](A^nx)=\EE[\mh\circ A^n|\cB](x)=\Sh_n(x)_*\nu_x=\nu_{A^nx} .
+\]
+Hence $\EE[\mh|A^n\cB]=\nu$ for all $n$. By \eqref{eq:martingale}, $\mh_x=\nu_x$ for a.e.\ $x$. So $\mh$ is $\cB$-measurable, that is, there is a null set $\mathcal N$ such that $\mh_x=\mh_y$ if $x,y\notin\mathcal N$ and $y\in\xi(x)$. Because of $\Hh(y)^{-1}\Hh(x)=H_{x,y}$ this means $m_y=(H_{x,y})_*m_x$ for these $x,y$.
+
+Let $n\ge0$. If $A^nx,A^ny\notin\mathcal N$ and $A^ny\in\xi(A^nx)$, then, by \eqref{eq:Hrel} and the invariance of $m$ (outside of a null set),
+\[
+m_y=M_n(y)^{-1}_*m_{A^ny}=\bigl(M_n(y)^{-1}H_{A^nx,A^ny}M_n(x)\bigr)_*m_x=(H_{x,y})_*m_x .
+\]
+So for a.e.\ $x$ the relation $m_{x+rv^s}=H^s_x(r)_*m_x$ holds for a.e.\ $r$ with $\mu^{-n}r\in(r_-(A^nx),r_+(A^nx))$. Let $d(y)=\min(|r_-(y)|,r_+(y))$. Then $\Leb\{d<\delta\}\le C\delta$. By the lemma of Borel and Cantelli, for a.e.\ $x$ we have $d(A^nx)\ge n^{-2}$ for all large $n$. Since $|\mu|^nn^{-2}\to\infty$, the relation holds for a.e.\ $r\in\R$.
+\end{proof}
+
+\section{Separately meromorphic functions}\label{sec:cross}
+
+\begin{lemma}\label{lem:cross}
+Let $g:\R^2\to\PR$ be measurable, with coordinates $(s,r)$ on $\R^2$. Suppose that for a.e.\ $s\in\R$ there is a meromorphic function $g_s\not\equiv\infty$ on $\C$ with $g(s,r)=g_s(r)$ for a.e.\ $r\in\R$, and that for a.e.\ $r\in\R$ there is a meromorphic function $g^r\not\equiv\infty$ on $\C$ with $g(s,r)=g^r(s)$ for a.e.\ $s\in\R$. Then there is a meromorphic function $\tilde g$ on $\C^2$ with $g=\tilde g$ a.e.\ on $\R^2$.
+\end{lemma}
+
+In our application a second proof is possible, which uses the dynamics and only textbook theorems; see Appendix~\ref{sec:second}.
+
+\begin{proof}
+We use the following theorem of Jarnicki and Pflug on separately meromorphic functions. It is Theorem~1.3 of \cite{JP03} for $N=2$, $M=\varnothing$, $D_1=D_2=\C$ and singular sets with discrete fibres. A set $Y\subset\C$ is called locally regular if $h^*_{Y\cap\cO,\cO}(y)=0$ for every $y\in Y$ and every open neighbourhood $\cO$ of $y$, where $h_{Y,\cO}=\sup\{u:u\text{ subharmonic on }\cO,\ u\le1,\ u\le0\text{ on }Y\}$ and $h^*$ is the upper semicontinuous regularization.
+
+\emph{Theorem (Jarnicki--Pflug). Let $Y_1,Y_2\subset\C$ be non-empty and locally regular, $X=(Y_1\times\C)\cup(\C\times Y_2)$, let $\Sigma\subset X$ be relatively closed, and suppose that all fibres $\Sigma_{(y,\cdot)}$, $y\in Y_1$, and $\Sigma_{(\cdot,y)}$, $y\in Y_2$, are discrete in $\C$. Let $\phi:X\setminus\Sigma\to\C$ be separately meromorphic on $X$, that is, for each $y\in Y_1$ the function $\phi(y,\cdot)$ is the restriction to $\C\setminus\Sigma_{(y,\cdot)}$ of a meromorphic function on $\C$, and similarly for $\phi(\cdot,y)$, $y\in Y_2$. Then there is a meromorphic function $\hat\phi$ on $\widehat X=\{(z,w)\in\C^2:\omega_{Y_1}(z)+\omega_{Y_2}(w)<1\}$ with $\hat\phi=\phi$ on $X\setminus\Sigma$.}
+
+\noindent Here $\omega_Y=\lim_{k\to\infty}h^*_{Y\cap\{|z|<k\},\{|z|<k\}}$. This is a decreasing limit of subharmonic functions with values in $[0,1]$. So $\omega_Y$ is a bounded subharmonic function on $\C$, hence constant, and it vanishes on $Y$. Therefore $\omega_{Y_1}\equiv\omega_{Y_2}\equiv0$ and $\widehat X=\C^2$ in our case.
+
+\emph{Density points.} Let $Y^0\subset\R$ be measurable and let $Y$ be the set of all points of $Y^0$ that are density points of $Y^0$. Then $Y^0\setminus Y$ is a null set. We claim that $Y$ is locally regular. By \cite[Remark~2.1(d)]{JP03} it is enough to show that $Y$ is not thin at any $y\in Y$, that is, $\limsup_{Y\setminus\{y\}\ni z\to y}u(z)\ge u(y)$ for every function $u$ that is subharmonic near $y$. Let $y=0$ and $u(0)>-\infty$. By the Riesz decomposition $u(z)=h(z)+\int\log|z-w|\,d\varsigma(w)$ near $0$ with $h$ harmonic and a finite measure $\varsigma$ with $\varsigma(\{0\})=0$. The function
+\[
+\frac1{2\varrho}\int_{-\varrho}^\varrho\log|t-w|\,dt-\log|w|=\frac12\int_{-1}^1\log\Bigl|\tau-\frac w\varrho\Bigr|\,d\tau-\log\Bigl|\frac w\varrho\Bigr|
+\]
+is at least $-C\min(1,\varrho^2/|w|^2)$. So by dominated convergence $\liminf_{\varrho\to0}\frac1{2\varrho}\int_{-\varrho}^\varrho u(t)\,dt\ge u(0)$. As $u$ is bounded above near $0$ and $0$ is a density point of $Y$, the part of the interval outside $Y$ contributes at most $o(1)$ to the mean value. Hence $\limsup_{Y\setminus\{0\}\ni t\to0}u(t)\ge u(0)$.
+
+\emph{Application of the theorem.} Let $\Hol(\C,\PC)$ be the space of holomorphic maps with locally uniform convergence. It is a Polish space, and restriction to $\R$ is an injective continuous map of it to the Polish space $L^0(\R;\PC)$ of classes of measurable functions with convergence in measure on bounded intervals. By the theorem of Lusin and Souslin the inverse map, defined on the image, is a Borel map. Therefore $s\mapsto g_s$ and $r\mapsto g^r$ are measurable maps to $\Hol(\C,\PC)$. Let $n\ge2$. By Lusin's theorem there are compact sets $Y_1^0,Y_2^0\subset[-n,n]$ of measure larger than $2n-n^{-2}$ such that these maps are defined and continuous on $Y_1^0$ and $Y_2^0$, respectively. Let $Y_1$ and $Y_2$ be the sets of those points of $Y_1^0$ and $Y_2^0$ that are density points. The functions $(s,r)\mapsto g_s(r)$ and $(s,r)\mapsto g^r(s)$ are continuous on $Y_1^0\times Y_2^0$, and they are equal a.e.\ on this set. If $(s,r)$ is in the closure of $Y_1\times Y_2$, then every neighbourhood of it meets $Y_1^0\times Y_2^0$ in a set of positive measure. So $g_s(r)=g^r(s)$ on $\overline{Y_1}\times\overline{Y_2}$. Therefore
+\[
+\phi(s,w)=g_s(w)\ \ (s\in\overline{Y_1},\ w\in\C),\qquad \phi(z,r)=g^r(z)\ \ (z\in\C,\ r\in\overline{Y_2})
+\]
+is a well-defined function on $(\overline{Y_1}\times\C)\cup(\C\times\overline{Y_2})$ with values in $\PC$, and it is continuous, because it is continuous on each of the two closed sets. Let $X=(Y_1\times\C)\cup(\C\times Y_2)$ and $\Sigma=\{\phi=\infty\}\cap X$. Then $\Sigma$ is relatively closed in $X$, and its fibres are discrete, because $g_s\not\equiv\infty$ and $g^r\not\equiv\infty$. The theorem gives a meromorphic function $\hat\phi_n$ on $\C^2$ with $\hat\phi_n=\phi$ on $X\setminus\Sigma$. In particular $\hat\phi_n=g$ a.e.\ on $Y_1\times Y_2$, and $[-n,n]^2\setminus(Y_1\times Y_2)$ has measure at most $4/n$. For $n,n'\ge2$ the functions $\hat\phi_n$ and $\hat\phi_{n'}$ agree on a set of positive measure in $[-1,1]^2$, since the exceptional sets in this square have measure at most $4(n^{-2}+n'^{-2})\le2<4$. By the identity theorem $\hat\phi_n=\hat\phi_{n'}=:\tilde g$. For $n\to\infty$ we get $g=\tilde g$ a.e.\ on $\R^2$.
+\end{proof}
+
+\section{The section is rational}\label{sec:rational}
+
+Let $N\in\{1,2\}$. For $N=1$ let $\rho$ be the standard representation of $SL_2(\C)$ on $\C^2$. For $N=2$ let $\rho(g)Q=Q\circ g^{-1}$ on the space of binary quadratic forms $Q$. The action of $\rho(g)$ on $\PNC$ is also denoted by $\rho(g)$. The points of $\PNR$ are the classes of real vectors, respectively of real forms.
+
+\begin{proposition}\label{prop:rational}
+Let $\Psi:\T^2\to\PNR$ be measurable, with the following properties.
+\begin{enumerate}
+\item[(i)] $\Psi(Ax)=\rho(S(x))\Psi(x)$ for a.e.\ $x\in\T^2$.
+\item[(ii)] For a.e.\ $x\in\R^2$ there are holomorphic maps $\Phi^s_x,\Phi^u_x:\C\to\PNC$ with $\Psi(x+rv^s)=\Phi^s_x(r)$ for a.e.\ $r\in\R$ and $\Psi(x+sv^u)=\Phi^u_x(s)$ for a.e.\ $s\in\R$.
+\end{enumerate}
+Then there are Laurent polynomials $\alpha_0,\dots,\alpha_N\in\C[q_1^{\pm1},q_2^{\pm1}]$ without a common factor such that $\Psi(x)=[\alpha_0:\dots:\alpha_N](e(x_1),e(x_2))$ for a.e.\ $x\in\R^2$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a meromorphic extension.} For every holomorphic map $\Phi:\C\to\PNC$ the linear forms that vanish on $\Phi(\C)$ form a proper subspace. The set of all pairs $(x,\psi)$ for which the linear form $\psi$ vanishes on $\Phi^s_x(\C)$ is measurable, because this means that $\psi(\Psi(x+rv^s))=0$ for a.e.\ $r\in\R$; the same is true for $\Phi^u_x$. So by Fubini's theorem we can choose linear coordinates $\psi_0,\dots,\psi_N$, real on real vectors, such that for a.e.\ $x$ the form $\psi_0$ does not vanish identically on $\Phi^s_x$ and on $\Phi^u_x$. In the coordinates $x=sv^u+rv^s$ the functions $g_i=\psi_i(\Psi)/\psi_0(\Psi)$, $1\le i\le N$, satisfy the hypotheses of Lemma~\ref{lem:cross}. So there are meromorphic functions $\tilde g_i$ on $\C^2$ with $g_i=\tilde g_i$ a.e.\ on $\R^2$. Let $\tilde\Psi=[1:\tilde g_1:\dots:\tilde g_N]$. By the identity theorem
+\begin{equation}\label{eq:Psi}
+\tilde\Psi(x+k)=\tilde\Psi(x)\quad(k\in\Z^2),\qquad\tilde\Psi(Ax)=\rho(S(x))\tilde\Psi(x) .
+\end{equation}
+Here and below we write $\rho(S)$ in the coordinates $\psi_i$. A linear change of coordinates with constant coefficients does not matter for the conclusion.
+
+\emph{Step 2: a lift that is periodic up to signs.} On $\C^2$ every divisor is the divisor of an entire function. So there is an entire vector function $W=(W_0,\dots,W_N)$ without a common divisor of its components such that $\tilde g_i=W_i/W_0$. We call such a $W$ a reduced lift of $\tilde\Psi$. It is unique up to a factor which is an entire function without zeros.
+
+Let $W^*(x)=\overline{W(\bar x)}$. Since $\Psi$ is real a.e.\ on $\R^2$, $W^*$ is also a reduced lift of $\tilde\Psi$. So $W^*=e^{i\tau}W$ with an entire function $\tau$. From $W^{**}=W$ we get $e^{i(\tau-\tau^*)}=1$. So $\tau-\tau^*$ is a constant in $2\pi\Z$; it is purely imaginary on $\R^2$, hence $0$. Therefore $\tau=\tau^*$, and if we replace $W$ by $e^{i\tau/2}W$, then $W=W^*$, that is, $W$ is real on $\R^2$.
+
+For $k\in\Z^2$ the function $W(x+k)$ is a reduced lift, too. So $W(x+k)=\eta_k(x)W(x)$ with $\eta_k$ entire, without zeros, and real on $\R^2$. Hence $\eta_k=\eps_ke^{\phi_k}$ with a sign $\eps_k$ and an entire function $\phi_k$ that is real on $\R^2$. From $\eta_{k+l}(x)=\eta_k(x+l)\eta_l(x)$ we get $\eps_{k+l}=\eps_k\eps_l$ and $\phi_{k+l}(x)=\phi_k(x+l)+\phi_l(x)$.
+
+There is an entire function $g$ with $g(x+k)-g(x)=\phi_k(x)$ for all $k$. To see this, choose $\chi\in C_c^\infty(\R^2)$ with $\sum_{l\in\Z^2}\chi(y+l)=1$ and let $g_0(x)=-\sum_l\chi(\RE x+l)\phi_l(x)$. Since $\phi_l(x+k)=\phi_{k+l}(x)-\phi_k(x)$, we have $g_0(x+k)-g_0(x)=\phi_k(x)$. So $\bar\partial g_0$ is $\Z^2$-periodic, that is, a smooth $\bar\partial$-closed $(0,1)$-form on the Stein manifold $\C^2/\Z^2\cong(\C\setminus\{0\})^2$. Hence $\bar\partial g_0=\bar\partial g_1$ with a smooth $\Z^2$-periodic function $g_1$, and $g=g_0-g_1$ has the required properties.
+
+We replace $W$ by $e^{-g}W$. (This lift need not be real on $\R^2$, but this is not needed any more.) Then $W$ is a reduced lift with
+\begin{equation}\label{eq:Gper}
+W(x+k)=\eps_kW(x)\qquad(k\in\Z^2),
+\end{equation}
+and $|W|$ is $\Z^2$-periodic.
+
+\emph{Step 3: growth.} Both $W(Ax)$ and $\rho(S(x))W(x)$ are reduced lifts of $\tilde\Psi\circ A$. So $W(Ax)=h(x)\rho(S(x))W(x)$ with an entire function $h$ without zeros. By \eqref{eq:Gper}, $h(x+k)=\pm h(x)$. So $h^2$ is a function without zeros on $(\C\setminus\{0\})^2$, and therefore $h(x)^2=e(\kappa\cdot x)\,e^{g_2(x)}$ with $\kappa\in\Z^2$ and a $\Z^2$-periodic entire function $g_2$. The mean value of $g_2(\xi+iy)$ over $\xi\in[0,1]^2$ does not depend on $y$. So $\int_{[0,1]^2}\log|h(\xi+iy)|\,d\xi$ is an affine function of $y$.
+
+For $y\in\R^2$ let $P(y)=\int_{[0,1]^2}\log|W(\xi+iy)|\,d\xi$. The function $x\mapsto P(\IM x)$ is a mean value of translates of the plurisubharmonic function $\log|W|$; hence it is plurisubharmonic, and so $P$ is convex. It is finite for a.e.\ $y$, because $\log|W|$ is locally integrable, and therefore for all $y$. Since $A$ preserves the measure on $\T^2$, $P(Ay)=\int\log|W(A(\xi+iy))|\,d\xi$. With \eqref{eq:growth} we get a constant $C_1$ with
+\begin{equation}\label{eq:PA}
+|P(Ay)-P(y)|\le C_1(1+|y|)\qquad(y\in\R^2).
+\end{equation}
+If we iterate this along $\R v^u$, starting from the compact set $1\le|t|\le|\mu|$, we get $P(tv^u)\le C_2(1+|t|)$ for $t\in\R$, because $\sum_{i<n}(1+|\mu|^i)\le C|\mu|^n$. In the same way, with $A^{-1}$, $P(tv^s)\le C_2(1+|t|)$. If $y=y^u+y^s$ with $y^u\in\R v^u$, $y^s\in\R v^s$, then $P(y)\le\frac12P(2y^u)+\frac12P(2y^s)$ by convexity. Hence
+\begin{equation}\label{eq:Plin}
+P(y)\le C_3(1+|y|)\qquad(y\in\R^2).
+\end{equation}
+
+\emph{Step 4: rationality in each variable.} For $x_2=\xi_2+iy_2$ let $P_{x_2}(y_1)=\int_0^1\log|W(\xi_1+iy_1,x_2)|\,d\xi_1$. If $W_0(\cdot,x_2)\not\equiv0$, which excludes only a discrete set of $x_2$, this is a finite convex function of $y_1$, and $\int_0^1P_{\xi_2+iy_2}(y_1)\,d\xi_2=P(y_1,y_2)$. For fixed $y_2$ and $Y\ge1$ the quotients $\frac1Y(P_{\xi_2+iy_2}(Y)-P_{\xi_2+iy_2}(0))$ are non-decreasing in $Y$, and by \eqref{eq:Plin} their integrals over $\xi_2\in[0,1]$ are bounded for $Y\to\infty$. By monotone convergence their limit is finite for a.e.\ $\xi_2$. The same holds for $y_1\to-\infty$. So for a.e.\ $x_2\in\C$ there is a constant $C(x_2)$ with
+\begin{equation}\label{eq:slice}
+P_{x_2}(y_1)\le C(x_2)(1+|y_1|)\qquad(y_1\in\R).
+\end{equation}
+Fix such an $x_2$ with $W_0(\cdot,x_2)\not\equiv0$, and $i\in\{1,\dots,N\}$. We claim that $\tilde g_i(\cdot,x_2)$ is a rational function of $q_1=e(x_1)$. Suppose that it is not constant. Let $\ell_b=W_i(\cdot,x_2)-b\,W_0(\cdot,x_2)$ for $b\in\C$, and $\ell_\infty=W_0(\cdot,x_2)$. These functions are not identically zero, and $\ell_b(x_1+1)=\pm\ell_b(x_1)$. Let $p_b(y_1)=\int_0^1\log|\ell_b(\xi_1+iy_1)|\,d\xi_1$. This is a finite convex function with $p_b\le P_{x_2}+C_b$. So by \eqref{eq:slice} all slopes of $p_b$ are in $[-C(x_2),C(x_2)]$. On the other hand, by Jensen's formula, $p_b'(Y)-p_b'(-Y)$ is $2\pi$ times the number of zeros of $\ell_b$ in $\{0\le\RE x_1<1,\ |\IM x_1|<Y\}$, if there are no zeros on the lines $|\IM x_1|=Y$. So $\ell_b$ has at most $C(x_2)/\pi$ zeros modulo $1$, and this bound does not depend on $b$. Hence $\tilde g_i(\cdot,x_2)$, considered as a meromorphic function of $q_1\in\C\setminus\{0\}$, takes every value $b\in\PC$ at most $C(x_2)/\pi$ times. By Picard's great theorem $0$ and $\infty$ are not essential singularities. So the function is rational in $q_1$.
+
+By symmetry, for a.e.\ $x_1\in\C$ the function $\tilde g_i(x_1,\cdot)$ is a rational function of $q_2=e(x_2)$.
+
+\emph{Step 5: rationality in both variables.} We consider $\gamma=\tilde g_i$ as a meromorphic function of $(q_1,q_2)\in(\C\setminus\{0\})^2$. There is $D\ge0$ such that for $q_2$ in a set of positive measure $\gamma(\cdot,q_2)$ is a rational function of degree at most $D$. For $t\in\C\setminus\{0\}$ let
+\[
+\omega(t,q_2)=\bigl(1,t,\dots,t^D,\gamma(t,q_2),t\gamma(t,q_2),\dots,t^D\gamma(t,q_2)\bigr)\in\C^{2D+2}.
+\]
+The function $\gamma(\cdot,q_2)$ is rational of degree at most $D$ if and only if all determinants of the matrices with the $2D+2$ rows $\omega(t_1,q_2),\dots,\omega(t_{2D+2},q_2)$ vanish. These determinants are meromorphic functions of the $2D+3$ variables $t_1,\dots,t_{2D+2},q_2$, and they vanish for all $q_2$ in a set of positive measure. So they vanish identically. Hence $\gamma(\cdot,q_2)$ is rational of degree at most $D$ for a.e.\ $q_2$. Choose different numbers $t_0,\dots,t_{2D}$ such that $\gamma(t_j,\cdot)$ is a rational function for each $j$. The linear system $p(t_j)+\gamma(t_j,q_2)\,p'(t_j)=0$ $(j=0,\dots,2D)$ for two polynomials $p,p'\in\C(q_2)[q_1]$ of degree at most $D$ has $2D+1$ equations and $2D+2$ unknown coefficients. So it has a non-trivial solution. For a.e.\ $q_2$ we write $\gamma(\cdot,q_2)=p_0/p_0'$ with polynomials of degree at most $D$, $p_0'(t_j)\ne0$. The polynomial $p\,p_0'+p_0\,p'$ has degree at most $2D$ and vanishes at the $2D+1$ points $t_j$. So it is zero, $p'\not\equiv0$, and $\gamma=-p/p'\in\C(q_1,q_2)$.
+
+So $\tilde\Psi=[1:\tilde g_1:\dots:\tilde g_N]$ has rational components. We multiply by a common denominator and divide by the greatest common divisor in the factorial ring $\C[q_1^{\pm1},q_2^{\pm1}]$.
+\end{proof}
+
+\section{Rational sections and extreme frequencies}\label{sec:frequencies}
+
+Let $\cL$ be the ring of all exponential polynomials with frequencies in $\frac12\Z^2$, and let $\cK$ be its field of fractions. $\cL$ is isomorphic to the ring of Laurent polynomials in $e(x_1/2)$ and $e(x_2/2)$. So it is a factorial ring, and its units are the functions $c\,e(\kappa\cdot x)$ with $c\ne0$, $\kappa\in\frac12\Z^2$. The map $U\mapsto U\circ A$ is an automorphism of $\cL$.
+
+\begin{proposition}\label{prop:algebra}
+Let $a$ be a non-constant real trigonometric polynomial on $\T^2$. Suppose that there are $R_1,R_2\in\cK\setminus\{0\}$, $R_1=R_2$ allowed, with
+\begin{equation}\label{eq:RR}
+R_2(Ax)=a(x)-\frac1{R_1(x)},\qquad R_1(Ax)=a(x)-\frac1{R_2(x)} .
+\end{equation}
+Then there are $c\in\C\setminus\{0\}$ and an exponential polynomial $U\not\equiv0$ with
+\begin{equation}\label{eq:star}
+a(x)U(x)=c^{-1}U(Ax)+c\,U(A^{-1}x) .
+\end{equation}
+If $R_1=R_2=R$, then one can choose $c$ and $U$ such that $R(x)=U(x)/(c\,U(A^{-1}x))$.
+
+For all $c\in\C\setminus\{0\}$ and all exponential polynomials $U\not\equiv0$ with \eqref{eq:star} the following holds.
+\begin{enumerate}
+\item[(i)] $c$ is real, and $|a_s|=|c|=1/|a_u|$. If $\mu>0$, then $a_s=c$ and $a_u=1/c$.
+\item[(ii)] Let $\kappa_0=k_u(\sigma A-I)^{-1}$ and $\kappa_0'=k_s(\sigma A^{-1}-I)^{-1}$. Then $\pm\kappa_0$ and $\pm\kappa_0'$ are frequencies of $U$, and every frequency $\kappa$ of $U$ satisfies $|\kappa\cdot v^u|\le d_u/(|\mu|-1)$ and $|\kappa\cdot v^s|\le d_s/(|\mu|-1)$.
+\item[(iii)] $L(a)=|\log|c||$.
+\item[(iv)] $k_s-k_u$ or $k_s+k_u$ lies in $\Z^2(A-\sigma I)$. If $\mu>0$, then $2k_u\in\Z^2(A-I)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{The equation \eqref{eq:star}.} Write $R_i=P_i/Q_i$ with $P_i,Q_i\in\cL\setminus\{0\}$ without a common factor. The first equation in \eqref{eq:RR} is $\frac{P_2\circ A}{Q_2\circ A}=\frac{aP_1-Q_1}{P_1}$. On both sides numerator and denominator have no common factor. So there is a unit $\eta_1=c_1e(\kappa_1\cdot x)$ with
+\[
+Q_2\circ A=\eta_1P_1,\qquad P_2\circ A=\eta_1(aP_1-Q_1) .
+\]
+In the same way $Q_1\circ A=\eta_2P_2$ and $P_1\circ A=\eta_2(aP_2-Q_2)$ with a unit $\eta_2=c_2e(\kappa_2\cdot x)$. We eliminate $P_1$ and $P_2$:
+\begin{equation}\label{eq:QQ}
+a\,Q_2\circ A=(\eta_2\circ A)^{-1}\,Q_1\circ A^2+\eta_1Q_1,\qquad a\,Q_1\circ A=(\eta_1\circ A)^{-1}\,Q_2\circ A^2+\eta_2Q_2 .
+\end{equation}
+Since $A^2-I$ is invertible over $\Q$, there are $l_1,l_2\in\Q^2$ with $l_2A-l_1=\kappa_1$ and $l_1A-l_2=\kappa_2$: take $l_1=(\kappa_1+\kappa_2A)(A^2-I)^{-1}$ and $l_2=l_1A-\kappa_2$. Choose $t\in\C$ with $t^2=c_1/c_2$ and let $c=c_2t$. Then $c=c_1/t$. Write $Q_1=e(l_1\cdot x)\,\tilde Q_1$ and $Q_2=t\,e(l_2\cdot x)\,\tilde Q_2$ with exponential polynomials $\tilde Q_1,\tilde Q_2$. In \eqref{eq:QQ} all exponential factors cancel, and we get
+\[
+a\,\tilde Q_2\circ A=c^{-1}\tilde Q_1\circ A^2+c\,\tilde Q_1,\qquad a\,\tilde Q_1\circ A=c^{-1}\tilde Q_2\circ A^2+c\,\tilde Q_2 .
+\]
+If $\tilde Q_1+\tilde Q_2\ne0$, then $U=(\tilde Q_1+\tilde Q_2)\circ A$ satisfies \eqref{eq:star}. Otherwise $\tilde Q_1-\tilde Q_2\ne0$, and $U=(\tilde Q_1-\tilde Q_2)\circ A$ satisfies \eqref{eq:star} with $-c$ in place of $c$.
+
+If $R_1=R_2=R$, we take $P_1=P_2$, $Q_1=Q_2=Q$; then $\eta_1=\eta_2$, $l_1=l_2=l$, $t=1$, $c=c_1$, $\tilde Q_1=\tilde Q_2=\tilde Q$ and $U=2\tilde Q\circ A$. Since $lA-l=\kappa_1$, we have
+\[
+R=\frac{\eta_1^{-1}\,Q\circ A}{Q}=\frac{\tilde Q\circ A}{c\,\tilde Q}=\frac{U}{c\,U\circ A^{-1}} .
+\]
+
+\emph{(i) and (ii).} Let $\kappa_+$ and $\kappa_-$ be the frequencies of $U$ with the largest and the smallest value of $\kappa\cdot v^u$. We write $U_+$, $U_-$ for the coefficients and $M_+=\kappa_+\cdot v^u\ge M_-=\kappa_-\cdot v^u$. By \eqref{eq:irr} different frequencies have different values. So among the frequencies of $aU$ the largest value is $d_u+M_+$, at $k_u+\kappa_+$ with the coefficient $a_uU_+$, and the smallest value is $-d_u+M_-$, at $-k_u+\kappa_-$ with the coefficient $\overline{a_u}\,U_-$. The frequencies of $U\circ A$ are $\kappa A$ with the value $\mu\,\kappa\cdot v^u$, and those of $U\circ A^{-1}$ are $\kappa A^{-1}$ with the value $\mu^{-1}\kappa\cdot v^u$.
+
+\emph{Let $\mu>0$.} Suppose that $M_+\le0$. Then all values on the right-hand side of \eqref{eq:star} are at most $M_+/\mu$. If $M_+=0$, this contradicts $d_u+M_+>0$. If $M_+<0$, then the largest value on the right is $M_+/\mu$ and the smallest is $\mu M_-$. So $d_u+M_+=M_+/\mu$ and $-d_u+M_-=\mu M_-$, which gives $M_+=-\frac{\mu d_u}{\mu-1}<-\frac{d_u}{\mu-1}=M_-$, a contradiction. So $M_+>0$, and by symmetry (replace $v^u$ by $-v^u$) $M_-<0$. Now the largest value on the right is $\mu M_+$ and the smallest is $\mu M_-$, and both come from $U\circ A$ only. Therefore
+\[
+k_u+\kappa_+=\kappa_+A,\quad a_uU_+=c^{-1}U_+,\qquad-k_u+\kappa_-=\kappa_-A,\quad\overline{a_u}\,U_-=c^{-1}U_- .
+\]
+So $\kappa_+=k_u(A-I)^{-1}=\kappa_0$, $\kappa_-=-\kappa_0$, $M_+=-M_-=d_u/(\mu-1)$, and $a_u=\overline{a_u}=c^{-1}$.
+
+\emph{Let $\mu<0$.} If $M_-\ge0$, then all values on the right-hand side of \eqref{eq:star} are at most $0$, but $d_u+M_+>0$. So $M_-<0$, and similarly $M_+>0$. The largest value on the right is $|\mu||M_-|$, only at $\kappa_-A$ from $U\circ A$, and the smallest is $-|\mu|M_+$, only at $\kappa_+A$ from $U\circ A$. Therefore
+\[
+k_u+\kappa_+=\kappa_-A,\quad a_uU_+=c^{-1}U_-,\qquad-k_u+\kappa_-=\kappa_+A,\quad\overline{a_u}\,U_-=c^{-1}U_+ .
+\]
+Adding the equations for the frequencies we get $(\kappa_++\kappa_-)(A-I)=0$, so $\kappa_-=-\kappa_+$ and $\kappa_+(-A-I)=k_u$, that is, $\kappa_+=\kappa_0$. Hence $M_+=-M_-=d_u/(|\mu|-1)$. Multiplying the equations for the coefficients we get $|a_u|^2=c^{-2}$. So $c^2>0$, $c$ is real and $|c|=1/|a_u|$.
+
+Equation \eqref{eq:star} does not change if we replace $A,c$ by $A^{-1},c^{-1}$. For $A^{-1}$ the vector $v^s$ belongs to the eigenvalue $\mu$. So the same argument gives that $\pm\kappa_0'$ are frequencies of $U$, that $|\kappa\cdot v^s|\le d_s/(|\mu|-1)$ for all frequencies, $|a_s|=|c|$, and $a_s=c$ if $\mu>0$.
+
+\emph{(iii).} Let $W(x)=(U(x),c\,U(A^{-1}x))\in\C^2$ for $x\in\R^2$. By \eqref{eq:star}, $S(x)W(x)=c^{-1}W(Ax)$, and so $M_n(x)W(x)=c^{-n}W(A^nx)$. The function $W$ is bounded, and it is non-zero a.e. There is an integer $q\ge1$ such that $W$ has the period lattice $q\Z^2$. $A$ acts on $\R^2/q\Z^2$ and preserves Lebesgue measure. By Poincar\'e's recurrence theorem for a.e.\ $x$ there are $\delta>0$ and infinitely many $n\ge1$ with $|W(A^nx)|\ge\delta$. For these $n$ we have $\frac1n\log|M_n(x)W(x)|=-\log|c|+O(\frac1n)$. On the other hand, for a.e.\ $x$ and every $v\in\C^2\setminus\{0\}$ the limit of $\frac1n\log|M_n(x)v|$ exists and is equal to $L(a)$ or $-L(a)$ (Oseledets). So $L(a)=|\log|c||$.
+
+\emph{(iv).} We have $\kappa_0A=\sigma(\kappa_0+k_u)$. So the set $\Gamma=(\kappa_0+\Z^2)\cup(-\kappa_0+\Z^2)$ satisfies $\Gamma A=\Gamma$ and $\Gamma+\Z^2=\Gamma$. Hence the part $U'$ of $U$ with frequencies in $\Gamma$ also satisfies \eqref{eq:star}, and $U'\not\equiv0$, because $\kappa_0$ is a frequency of $U$. By (ii), applied to $U'$, we have $\kappa_0'\in\Gamma$. From $\sigma A^{-1}-I=-\sigma A^{-1}(\sigma A-I)$ we get $\kappa_0'=-k_s(\sigma A-I)^{-1}\sigma A=-k_s-k_s(\sigma A-I)^{-1}$. So $\kappa_0'\in\pm\kappa_0+\Z^2$ means that $(k_s\pm k_u)(\sigma A-I)^{-1}\in\Z^2$, that is, $k_s\pm k_u\in\Z^2(\sigma A-I)=\Z^2(A-\sigma I)$. If $\mu>0$, then the coset $\Gamma_1=\kappa_0+\Z^2$ alone satisfies $\Gamma_1A=\Gamma_1$. By (ii), applied to the part of $U$ with frequencies in $\Gamma_1$, we have $-\kappa_0\in\Gamma_1$. So $2\kappa_0\in\Z^2$ and $2k_u=2\kappa_0(A-I)\in\Z^2(A-I)$.
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:three}(a), (b), (c)}{Proof of Theorem 3(a), (b), (c)}}\label{sec:ab}
+
+\subsection{A quadratic form}
+To every probability measure $\nu$ on $\PR$ we attach a non-zero real binary quadratic form $Q_\nu$, up to a real factor.
+\begin{itemize}
+\item If there is exactly one point $p\in\PR$ with $\nu(\{p\})\ge\frac12$, let $Q_\nu(v)=\det(v,\hat p)^2$.
+\item If $\nu=\frac12(\delta_p+\delta_{p'})$ with $p\ne p'$, let $Q_\nu(v)=\det(v,\hat p)\det(v,\hat p')$.
+\item Otherwise all atoms of $\nu$ have mass less than $\frac12$, and the point $b=b(\nu)$ of Section~\ref{subsec:common} is in the upper half-plane. Let $Q_\nu(v)=(v_1-b\,v_2)(v_1-\bar b\,v_2)$.
+\end{itemize}
+The class $q(\nu)=[Q_\nu]\in\mathbb P^2(\R)$ depends measurably on $\nu$. Indeed, the set of all pairs $(\nu,p)$ with $\nu(\{p\})\ge\frac12$ is closed. So the measures that have an atom of mass at least $\frac12$ form a closed set, and on this set the atoms of mass at least $\frac12$ depend measurably on $\nu$. On the open complement, in the disc model, $b(\nu)$ is the only zero $w$ with $|w|<1$ of the integral $\int\frac{\zeta-w}{1-\bar w\zeta}\,d\nu(\zeta)$ (see \cite[Sections~2 and~5.1]{CS22}, arXiv version), which is continuous in $(\nu,w)$. So the graph of $b$ is closed there, and $b$ is measurable. Moreover $q(g_*\nu)=[Q_\nu\circ g^{-1}]=\rho(g)q(\nu)$ for $g\in SL_2(\R)$, by \eqref{eq:bary}.
+
+\subsection{Proof of (a) and (b)}
+Let $\lambda\ne0$, $E\in\R$ and $a=E-\lambda f$, and suppose that $L(a)=L_\lambda(E)=0$. Let $m$ be the measure of Proposition~\ref{prop:measure} and $\Psi(x)=q(m_x)$. By the invariance of $m$, $\Psi(Ax)=\rho(S(x))\Psi(x)$ for a.e.\ $x$. For a.e.\ $x$ we have $\Psi(x+rv^s)=\rho(H^s_x(r))\Psi(x)$ for a.e.\ $r\in\R$, and $r\mapsto\rho(H_x^s(r))\Psi(x)$ is a holomorphic map $\C\to\mathbb P^2(\C)$ by Lemma~\ref{lem:hol}. The same holds along $v^u$. So Proposition~\ref{prop:rational} with $N=2$ gives $\alpha,\beta,\gamma\in\C[e(x_1)^{\pm1},e(x_2)^{\pm1}]$ without a common factor such that $\Psi(x)$ is the class of
+\[
+Q_x(v)=\alpha(x)v_1^2+\beta(x)v_1v_2+\gamma(x)v_2^2 .
+\]
+There is a function $h$ with $Q_{Ax}(S(x)v)=h(x)Q_x(v)$. The coefficients of $Q_x$ have no common factor, and the same is true for those of $Q_{Ax}(S(x)v)$, because $S$ is invertible over the ring of Laurent polynomials. So $h$ is a unit, $h=c_0e(\kappa\cdot x)$, and comparing coefficients we have
+\begin{equation}\label{eq:abc}
+a^2\,\alpha\circ A+a\,\beta\circ A+\gamma\circ A=h\alpha,\qquad-2a\,\alpha\circ A-\beta\circ A=h\beta,\qquad\alpha\circ A=h\gamma .
+\end{equation}
+If $\alpha\equiv0$, then $\gamma\equiv0$, $\beta\circ A=-h\beta$ and $a\,\beta\circ A=0$, so $\beta\equiv0$, a contradiction. So $\alpha\not\equiv0$ and $\gamma\not\equiv0$.
+
+Let $\mathfrak d=\beta^2-4\alpha\gamma$. Since $\det S=1$, we have $\mathfrak d\circ A=h^2\mathfrak d$. If $\mathfrak d\ne0$, let $\Xi\subset\Z^2$ be the finite set of its frequencies. Then $k\mapsto kA-2\kappa$ is a permutation of $\Xi$, and some power of it is the identity on $\Xi$. But a power of this affine map has only one fixed point, since $A$ is hyperbolic. So $\Xi$ has one element, and $\mathfrak d=\mathfrak d_0\,e(k^*\cdot x)$ with $k^*\in\Z^2$. In all cases $\mathfrak d$ has a square root in $\cL$. So the zeros
+\[
+R_\pm=\frac{-\beta\pm\sqrt{\mathfrak d}}{2\alpha}\in\cK
+\]
+of $Q_x$ in the coordinate $z=v_1/v_2$ are in $\cK$, and they are not $0$, because $R_+R_-=\gamma/\alpha$. By \eqref{eq:action} and $Q_{Ax}(S(x)v)=h(x)Q_x(v)$, the elements $a-1/R_+$ and $a-1/R_-$ of $\cK$ are the zeros of $(\alpha\circ A)z^2+(\beta\circ A)z+\gamma\circ A$, with multiplicity, that is, they are $R_+\circ A$ and $R_-\circ A$ in some order. If $R_+\circ A=a-1/R_+$, then $R_1=R_2=R_+$ satisfies \eqref{eq:RR}. Otherwise $R_-\circ A=a-1/R_+$ and $R_+\circ A=a-1/R_-$, and $R_1=R_+$, $R_2=R_-$ satisfies \eqref{eq:RR}.
+
+Now Proposition~\ref{prop:algebra} gives $c$ and $U$ with \eqref{eq:star}, and $|\log|c||=L(a)=0$. So $|c|=1$, and since $c$ is real,
+\begin{equation}\label{eq:c}
+c=\eps\in\{1,-1\},\qquad|\lambda c_{k_u}|=|a_u|=1=|a_s|=|\lambda c_{k_s}| .
+\end{equation}
+This proves (a). The frequency $\kappa_0$ of $U$ satisfies $\kappa_0(\sigma A-I)=k_u$. We multiply by $v^s$ and get $k_u\cdot v^s=(|\mu|^{-1}-1)\,\kappa_0\cdot v^s$. By Proposition~\ref{prop:algebra}(ii)
+\[
+|k_u\cdot v^s|\le(1-|\mu|^{-1})\frac{d_s}{|\mu|-1}=|\mu|^{-1}d_s=|\mu|^{-1}\,k_s\cdot v^s .
+\]
+The last inequality in \eqref{eq:border} follows in the same way from $\kappa_0'(\sigma A^{-1}-I)=k_s$. The statement on the lattice is Proposition~\ref{prop:algebra}(iv), and its index is $|\det(A-\sigma I)|=|2-\sigma\tr A|=|\tr A|-2$. If $\tr A>0$, then $a_s=c=\eps$ and $a_u=1/c=\eps$ by Proposition~\ref{prop:algebra}(i), so $\lambda c_{k_u}=\lambda c_{k_s}=-\eps$. This proves (b).
+
+\subsection{Proof of (c)}\label{subsec:finite}
+Let $L_\lambda(E)=0$. We have just found $U\not\equiv0$ with \eqref{eq:star} and $c=\eps\in\{1,-1\}$. Since $a$ and $c$ are real, the real and the imaginary part of $U$ on $\R^2$ also satisfy \eqref{eq:star}, and one of them is not zero. So we can take $U$ real. This is \eqref{eq:criterion}. Conversely, \eqref{eq:criterion} is \eqref{eq:star} with $c=\eps$, and $L_\lambda(E)=0$ by Proposition~\ref{prop:algebra}(iii).
+
+\emph{The set of energies.} Suppose that $\lambda$, $k_u$, $k_s$ satisfy the conditions in (b); otherwise there is no zero. The frequency $\kappa_0=k_u(\sigma A-I)^{-1}\in\Q^2$ and the set $\Gamma=(\kappa_0+\Z^2)\cup(-\kappa_0+\Z^2)$ depend only on $A$ and $k_u$. If $U$ is a real solution of \eqref{eq:criterion}, then the part of $U$ with frequencies in $\Gamma$ is also a real solution, and it is not zero; see the proof of Proposition~\ref{prop:algebra}(iv). So we may assume that all frequencies of $U$ are in the finite set
+\[
+\Gamma_0=\Bigl\{\kappa\in\Gamma:\ |\kappa\cdot v^u|\le\frac{d_u}{|\mu|-1},\ |\kappa\cdot v^s|\le\frac{d_s}{|\mu|-1}\Bigr\}.
+\]
+Equation \eqref{eq:criterion} says that $\lambda fU+\eps(U\circ A+U\circ A^{-1})=EU$. So $E$ is an eigenvalue of the linear map $U\mapsto\Pi\bigl[\lambda fU+\eps(U\circ A+U\circ A^{-1})\bigr]$ on the space of exponential polynomials with frequencies in $\Gamma_0$, where $\Pi$ is the projection that deletes all other frequencies. There are at most $2|\Gamma_0|$ such numbers $E$, and for each of them \eqref{eq:criterion} is a finite system of linear equations for the coefficients of $U$.\qed
+
+\begin{remark}
+Equation \eqref{eq:criterion} can also be read as a formula for all potentials with a zero: they are the functions $\lambda f=E-\eps\,(U\circ A+U\circ A^{-1})/U$, where $U$ is a real exponential polynomial that divides $U\circ A+U\circ A^{-1}$ and for which the quotient is not constant and has frequencies in $\Z^2$. We do not know a list of these $U$.
+\end{remark}
+
+\section{\texorpdfstring{Uniform lower bounds: proof of Theorem~\ref{thm:three}(d)}{Uniform lower bounds: proof of Theorem 3(d)}}\label{sec:unif}
+
+If $L(a)>0$, let $E^u(x),E^s(x)\in\PR$ be the Oseledets lines: for a.e.\ $x$ they are different, $S(x)\cdot E^{u}(x)=E^{u}(Ax)$, $S(x)\cdot E^{s}(x)=E^{s}(Ax)$, and $\frac1n\log|M_n(x)\hat v|$ tends to $L(a)$ for $v=E^u(x)$ and to $-L(a)$ for $v=E^s(x)$ as $n\to\infty$. In this section $\area(\Phi)$ is the area of a holomorphic map $\Phi$ from an open subset of $\C$ to $\PC$, counted with multiplicity and normalized such that $\PC$ has area $1$, and $D_R=\{|s|<R\}\subset\C$.
+
+\begin{lemma}\label{lem:compact}
+Let $\Phi_j:D_R\to\PC$ be holomorphic maps with $\area(\Phi_j)\le C$. Then there are a subsequence, a finite set $\Sigma\subset D_R$ and a holomorphic map $\Phi:D_R\to\PC$ such that $\Phi_j\to\Phi$ locally uniformly on $D_R\setminus \Sigma$ along the subsequence. Moreover $\area(\Phi)\le\liminf\area(\Phi_j)$, where the lower limit is taken along the subsequence.
+\end{lemma}
+
+\begin{proof}
+Let $\varsigma_j$ be the measures on $D_R$ given by the area of $\Phi_j$. After passing to a subsequence they converge weakly on compact subsets to a measure $\varsigma$ of mass at most $C$. Let $\Sigma$ be the finite set of points with $\varsigma(\{z\})\ge\frac12$. If $z\in D_R\setminus \Sigma$, there is a closed disc $D'$ around $z$ with $\varsigma(D')<\frac12$. For large $j$ the image $\Phi_j(D')$ has area less than $\frac12$. So its complement contains three points with mutual distances at least $\eps_0$, where $\eps_0>0$ is a numerical constant. By Montel's theorem the maps $\Phi_j$ form a normal family in the interior of $D'$. So a subsequence converges locally uniformly on $D_R\setminus \Sigma$ to a holomorphic map $\Phi$, and $\area(\Phi)\le\liminf\area(\Phi_j)$. A point of $\Sigma$ is not an essential singularity of $\Phi$, because otherwise $\Phi$ would take almost all values infinitely often near this point, by Picard's great theorem, and the area would be infinite.
+\end{proof}
+
+\begin{lemma}\label{lem:unstable}
+Let $\mathcal A$ be a bounded set of real trigonometric polynomials with frequencies in a fixed finite set. For every $R\ge1$ there is a constant $C_R$ such that the following holds for each $a\in\mathcal A$ with $L(a)>0$. For a.e.\ $x\in\T^2$ there is a holomorphic map $\Phi_x:\C\to\PC$ with $E^u(x+sv^u)=\Phi_x(s)$ for a.e.\ $s\in\R$, and $\int_{\T^2}\area(\Phi_x|_{D_R})\,dx\le C_R$.
+\end{lemma}
+
+\begin{proof}
+Choose $v_0\in\PR$ such that $E^s(x)\ne v_0$ for a.e.\ $x$; all but countably many $v_0$ have this property. Let
+\[
+V_j(x)=S(A^{-1}x)S(A^{-2}x)\cdots S(A^{-j}x)\,\hat v_0=M_j(A^{-j}x)\hat v_0\qquad(j\ge0).
+\]
+The components of $V_j$ are trigonometric polynomials. $V_j$ is real on $\R^2$ and has no zeros in $\C^2$. For a.e.\ $y\in\T^2$ we have $E^s(y)\ne v_0$, and then the angle between $M_j(y)\hat v_0$ and $E^u(A^jy)$ tends to $0$. As $A$ preserves the measure, $[V_j]\to E^u$ in measure on $\T^2$. We pass to a subsequence that converges a.e.
+
+For $b\in\R$ let $p_j(b)=\int_{\T^2}\log|V_j(\xi+ibv^u)|\,d\xi$. This is a convex function of $b$, and it is even, because $V_j(\bar x)=\overline{V_j(x)}$. Let $\pi_j(b)=p_j(b)-p_j(0)\ge0$. We have $V_j(x)=S(A^{-1}x)V_{j-1}(A^{-1}x)$ and $A^{-1}(\xi+ibv^u)=A^{-1}\xi+i\mu^{-1}bv^u$. By \eqref{eq:growth}, which holds with one constant for all $a\in\mathcal A$, there is $C_1$ with $|p_j(b)-p_{j-1}(b/\mu)|\le C_1(1+|b|)$. By convexity $\pi_{j-1}(b/\mu)\le|\mu|^{-1}\pi_{j-1}(b)$. So
+\[
+\pi_j(b)\le|\mu|^{-1}\pi_{j-1}(b)+2C_1(1+|b|),\qquad\pi_0=0,
+\]
+and therefore $\pi_j(b)\le C_2(1+|b|)$ with $C_2=2C_1/(1-|\mu|^{-1})$ for all $j$. In particular $p_j'(R)\le\frac1R\pi_j(2R)\le C_2(1+2R)/R$.
+
+For $x\in\T^2$ let $\Phi_{j,x}(s)=[V_j(x+sv^u)]$, $s\in\C$. The area of this map on a set is the integral of $\frac1{2\pi}\Delta_s\log|V_j(x+sv^u)|$ over the set. Since $\int_{\T^2}\log|V_j(x+sv^u)|\,dx=p_j(\IM s)$, we get
+\[
+\int_{\T^2}\area(\Phi_{j,x}|_{D_R})\,dx=\frac1{2\pi}\int_{D_R}p_j''(\IM s)\,dA(s)\le\frac{2R}{2\pi}\cdot2p_j'(R)\le\frac{2C_2(1+2R)}\pi=:C_R .
+\]
+By Fatou's lemma, for a.e.\ $x$ the lower limit of $\area(\Phi_{j,x}|_{D_R})$ along our subsequence is finite. By Lemma~\ref{lem:compact} a further subsequence, which may depend on $x$, converges on $D_R$ outside of a finite set to a holomorphic map $\Phi_x$ with $\area(\Phi_x|_{D_R})\le\liminf_j\area(\Phi_{j,x}|_{D_R})$. For a.e.\ $x$ we also have $\Phi_{j,x}(s)=[V_j(x+sv^u)]\to E^u(x+sv^u)$ for a.e.\ $s\in\R$. So $\Phi_x(s)=E^u(x+sv^u)$ for a.e.\ $s\in(-R,R)$. This holds for all $R\in\N$, and by the identity theorem the maps for different $R$ agree. As in the proof of Lemma~\ref{lem:cross}, $x\mapsto\Phi_x$ is a measurable map to $\Hol(\C,\PC)$. The area of the restriction to $D_R$ is a continuous function on this space, so $\area(\Phi_x|_{D_R})$ is a measurable function of $x$. It is at most $\liminf_j\area(\Phi_{j,x}|_{D_R})$, and the bound for its integral follows from Fatou's lemma.
+\end{proof}
+
+By time reversal, $r\mapsto E^s(x+rv^s)$ is, for a.e.\ $x$, equal a.e.\ on $\R$ to a holomorphic map $\C\to\PC$.
+
+\begin{proposition}\label{prop:limit}
+Let $a_n\to a$ be real trigonometric polynomials with frequencies in a fixed finite set, and let $a$ be non-constant. If $L(a_n)\to0$, then $L(a)=0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Reduction to $L(a_n)>0$.} For large $n$ the function $a_n$ is not constant. By Theorem~\ref{thm:three}(b), if $t>0$ and $L(ta_n)=0$, then the extreme coefficient of $ta_n$ in the direction $v^u$ has modulus $1$. So this happens for at most one $t>0$. The function $L$ is upper semicontinuous, because it is an infimum of continuous functions. So there are $t_n\to1$ with $0<L(t_na_n)\le L(a_n)+\frac1n$. We replace $a_n$ by $t_na_n$.
+
+Suppose that $L_0=L(a)>0$. We denote the matrix functions and Oseledets lines for $a_n$ by $S_n$, $E^u_n$, $E^s_n$, and those for $a$ by $S$, $E^u$, $E^s$.
+
+\emph{Step 1: limits of unstable directions.} Let $m_n$ be the measure on $\T^2\times\PR$ with first marginal $\Leb$ and the fibre measures $\delta_{E^u_n(x)}$. It is invariant under the skew product of $a_n$, and $\int\log|S_n(x)\hat v|\,dm_n=L(a_n)$. After passing to a subsequence, $m_n\to m$ in the sense of Section~\ref{subsec:common}. Since $S_n\to S$ uniformly, $m$ is $F$-invariant and $\int\log|S(x)\hat v|\,dm=0$. For a.e.\ $x$ and all $v\ne E^s(x)$ the distance of $M_n(x)\cdot v$ to $E^u(A^nx)$ tends to $0$. So by Poincar\'e's recurrence theorem $m$ is carried by the lines $E^u(x)$ and $E^s(x)$, and since $A$ is ergodic, $m_x=\alpha\delta_{E^u(x)}+(1-\alpha)\delta_{E^s(x)}$ with a constant $\alpha$. From $0=\int\log|S\hat v|\,dm=(2\alpha-1)L_0$ we get $\alpha=\frac12$.
+
+The function $\phi_1(x,v)=\dist(v,\{E^u(x),E^s(x)\})$ is measurable in $x$ and continuous in $v$, and $\int\phi_1\,dm=0$. So $\int\phi_1(x,E^u_n(x))\,dx\to0$. After passing to a subsequence
+\begin{equation}\label{eq:near}
+\dist\bigl(E^u_n(x),\{E^u(x),E^s(x)\}\bigr)\to0\qquad\text{for a.e.\ }x\in\T^2 .
+\end{equation}
+Let $B_n$ be the set of all $x$ for which $E^u_n(x)$ is closer to $E^s(x)$ than to $E^u(x)$. With the function $\phi_2(x,v)=\frac{\dist(v,E^u(x))}{\dist(v,E^u(x))+\dist(v,E^s(x))}$, for which $\int\phi_2\,dm=\frac12$, and with \eqref{eq:near} we get $\Leb(B_n)\to\frac12$.
+
+\emph{Step 2: $E^s$ is holomorphic along unstable leaves.} Let $R\in\N$. By Lemma~\ref{lem:unstable} there are holomorphic maps $\Phi_{n,x}:\C\to\PC$ with $E^u_n(x+sv^u)=\Phi_{n,x}(s)$ for a.e.\ $s\in\R$, and $\int\area(\Phi_{n,x}|_{D_R})\,dx\le C_R$ with $C_R$ independent of $n$. Let $\beta_n(x)=\frac1{2R}\Leb\{s\in(-R,R):x+sv^u\in B_n\}$. Then $0\le\beta_n\le1$ and $\int\beta_n=\Leb(B_n)\to\frac12$. So for large $n$ the set $\{\beta_n\ge\frac14\}$ has measure at least $\frac3{10}$. The set where $\area(\Phi_{n,x}|_{D_R})>20\,C_R$ has measure at most $\frac1{20}$. Let $Y_n$ be the set of all $x$ with $\beta_n(x)\ge\frac14$ and $\area(\Phi_{n,x}|_{D_R})\le20\,C_R$. Then $\Leb(Y_n)\ge\frac14$ for large $n$, and so the set $Y$ of all $x$ that belong to infinitely many $Y_n$ has measure at least $\frac14$.
+
+Let $x\in Y$, outside of a suitable null set. By Lemma~\ref{lem:compact} there are $n_1<n_2<\dots$ with $x\in Y_{n_i}$ and a holomorphic map $\Phi:D_R\to\PC$ such that $\Phi_{n_i,x}\to\Phi$ on $D_R$ outside of a finite set. By \eqref{eq:near}, $\Phi(s)\in\{E^u(x+sv^u),E^s(x+sv^u)\}$ for a.e.\ $s\in(-R,R)$. The set of those $s\in(-R,R)$ for which $x+sv^u\in B_{n_i}$ for infinitely many $i$ has measure at least $\frac R2$, and for a.e.\ such $s$ we have $\Phi(s)=E^s(x+sv^u)$. On the other hand, by Lemma~\ref{lem:unstable} for $a$ there is a holomorphic map $\Phi_x$ with $\Phi_x(s)=E^u(x+sv^u)\ne E^s(x+sv^u)$ for a.e.\ $s$. So $\Phi\not\equiv\Phi_x$ on $D_R$. Hence $\Phi(s)\ne\Phi_x(s)$ for all but countably many $s$, and therefore $\Phi(s)=E^s(x+sv^u)$ for a.e.\ $s\in(-R,R)$.
+
+So the set $Y'_R$ of all $x$ for which $s\mapsto E^s(x+sv^u)$ is equal a.e.\ on $(-R,R)$ to a holomorphic map on $D_R$ has measure at least $\frac14$. It is measurable, because the image of $\Hol(D_R,\PC)$ in $L^0((-R,R);\PC)$ is a Borel set, by the theorem of Lusin and Souslin (see the proof of Lemma~\ref{lem:cross}). These sets decrease with $R$. So their intersection $Y'$ has measure at least $\frac14$. For $x\in Y'$ the function $s\mapsto E^s(x+sv^u)$ is equal a.e.\ on $\R$ to a holomorphic map $\C\to\PC$. This property is invariant under the flow $x\mapsto x+sv^u$, which is ergodic. So $Y'$ has full measure.
+
+\emph{Step 3: contradiction.} By Step~2 and the remark after Lemma~\ref{lem:unstable}, $\Psi=E^s$ satisfies the hypotheses of Proposition~\ref{prop:rational} with $N=1$. So $E^s$, in the coordinate $z=v_1/v_2$, is given by a rational function $R_1$ of $e(x_1),e(x_2)$ or by $R_1\equiv\infty$, and $R_1\circ A=a-1/R_1$. If $R_1\equiv0$, then $R_1\circ A=\infty$, and if $R_1\equiv\infty$, then $R_1\circ A=a\ne\infty$; both are impossible. So Proposition~\ref{prop:algebra} applies with $R_2=R_1$. We get $c$ and $U$ with \eqref{eq:star} such that $E^s(x)$ is spanned by $W(x)=(U(x),c\,U(A^{-1}x))$. As in the proof of Proposition~\ref{prop:algebra}(iii), $\frac1n\log|M_n(x)W(x)|\to-\log|c|$ along a sequence $n\to\infty$. Since $W(x)\in E^s(x)$, this limit is $-L_0$. So $|c|=e^{L_0}$, and by Proposition~\ref{prop:algebra}(i)
+\[
+|a_s|=e^{L_0},\qquad|a_u|=e^{-L_0} .
+\]
+The hypotheses of the proposition and the assumption $L(a)=L_0>0$ are invariant under time reversal. So we can apply the same argument to $A^{-1}$, $a_n\circ A^{-1}$ and $a\circ A^{-1}$. The directions $v^u$ and $v^s$ exchange their roles, and we get $|a_u|=e^{L_0}$ and $|a_s|=e^{-L_0}$. This is a contradiction, because $L_0>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}(d)]
+Suppose that there are $\lambda_n\in\Lambda_0$ and $E_n\in\R$ with $L_{\lambda_n}(E_n)\to0$. By Lemma~\ref{lem:herman}, $L_\lambda(E)\ge\log|\lambda c_{k_u}|$; so the sequence $(\lambda_n)$ is bounded. If $|E|\ge\|\lambda f\|_\infty+3$, then $|E-\lambda f(x)|\ge3$ for all $x$, the cone $\{|v_1|\ge|v_2|\}$ is mapped into itself, the first component is at least doubled in each step, and $L_\lambda(E)\ge\log2$. So $(E_n)$ is bounded, too. After passing to a subsequence, $\lambda_n\to\lambda\in\Lambda_0$ and $E_n\to E$. Since $\lambda\ne0$, the function $a=E-\lambda f$ is not constant, and it is the limit of $a_n=E_n-\lambda_nf$. By Proposition~\ref{prop:limit}, $L_\lambda(E)=0$. This contradicts the hypothesis on $\Lambda_0$.
+\end{proof}
+
+The same proof gives more: if $\cF$ is a compact set of non-constant real trigonometric polynomials $f$ with frequencies in a fixed finite set, and if $L_1(E)>0$ for all $f\in\cF$ and $E\in\R$, then $L_1(E)$ has a positive lower bound for these $f$ and $E$.
+
+\section{Credit and further remarks}\label{sec:credit}
+
+\emph{Invariant sections from a zero of the exponent.} The principle behind Sections~\ref{sec:positive} and~\ref{sec:measure} is that a zero of the exponent forces the invariant measures of the projective cocycle to be invariant under stable and unstable holonomies. It goes back to Ledrappier \cite{Led86} and was developed by Bonatti, G\'omez-Mont and Viana \cite{BGV03} and by Avila and Viana \cite{AV10}. In \cite[Section~4]{ADZ23} the principle is Proposition~4.8, which is derived there from Ledrappier's theorem for $\sigma$-algebras (Proposition~4.5), and from there we also take the use of the conformal barycenter \cite[Section~4.3]{ADZ23}. In \cite[Section~7]{ADZ23} the theory is applied to all maps in \eqref{eq:model1} and \eqref{eq:model2}. (We use the numbers of the journal version.) If one accepts this principle, then Lemmas~\ref{lem:sstate}--\ref{lem:ustate} and the proof of Proposition~\ref{prop:measure} can be shortened. We gave complete proofs, because for our maps they are short. We know the papers \cite{Led86,BGV03} only through \cite{ADZ23} and \cite{AV10}, and the barycenter paper \cite{DE86} only through \cite{ADZ23} and \cite{CS22}.
+
+\emph{Regularity along both foliations.} The way from the invariance under holonomies to a meromorphic extension has a well-known model in the theory of the cohomological equation $\Phi\circ g-\Phi=\phi$ over an Anosov diffeomorphism $g$, which goes back to Liv\v{s}ic. If $g$ is smooth and preserves a volume and $\phi$ is H\"older continuous, then a measurable solution $\Phi$ is equal a.e.\ to a continuous one \cite[Theorem~0.1, part~III]{Wil13}. The graph of a continuous solution $\Phi$ is invariant under the stable and unstable holonomies of the skew product $(x,t)\mapsto(g(x),t+\phi(x))$. If $g$ and $\phi$ are smooth, it follows that $\Phi$ is smooth along the leaves of both foliations, and then $\Phi$ is smooth by a theorem of Journ\'e; see Wilkinson \cite[Theorem~0.1 and Section~8]{Wil13}. If $g$ and $\phi$ are analytic, then $\Phi$ is analytic. This was proved by de la Llave \cite{Lla97}, with a lemma on functions that are analytic along the leaves of both foliations. If both foliations are analytic, as they are for a toral automorphism, such a lemma is already in the paper of de la Llave, Marco and Moriy\'on \cite{LMM86}, who also proved the smooth case; see \cite[Section~2]{Lla97}. In our problem the equation is not linear, the section is at first only measurable, it can have poles, and it has to be extended to all of $\C^2$. In place of such a lemma we use Lemma~\ref{lem:cross} or Appendix~\ref{sec:second}. For linear cocycles over hyperbolic and partially hyperbolic systems there are theorems which say that certain invariant objects are continuous if they are measurable: see Butler \cite[Theorem~1.6]{But18} for conformal structures, and Kalinin and Sadovskaya \cite[Theorem~3.3]{KS13} for sub-bundles, if the cocycle is fiber bunched and has only one exponent. (Of \cite{Lla97} we have seen only the abstract and the first pages, and we know \cite{LMM86} only through \cite{Lla97}. For \cite{Wil13,KS13,But18} we use the numbers of the arXiv versions.)
+
+\emph{Limits of Oseledets directions.} The arguments of Sections~\ref{subsec:stable} and~\ref{subsec:unstable} are due to Viana and Yang \cite{VY19}: that limits of $s$-states are $s$-states is their Corollary~3.4, and the use of the measure given by the stable directions, whose integral is $-L$, is their Proposition~4.1. (We use the numbers of the version arXiv:1612.09361v1.) Step~1 of the proof of Proposition~\ref{prop:limit} follows the same pattern, with the unstable directions. Viana and Yang prove that a cocycle of class $C^{1+\eps}$ over an expanding map which has no continuous invariant section, in the sense of their Theorem~B, is a point of continuity of the exponent. In their Example~2.3 they exclude sections by an argument with the topological degree. For Schr\"odinger cocycles the degree is zero, and such an argument gives nothing. At this place we use Lemma~\ref{lem:algebra} in the first model and Proposition~\ref{prop:algebra} in the second one.
+
+\emph{The large coupling bounds} \eqref{eq:herman} and Lemma~\ref{lem:herman} are Herman's \cite{Her83}, as explained in Section~\ref{subsec:known}. We know \cite{Her83} and \cite{BS00} only through the papers that cite them.
+
+\emph{Results used without proof for Theorem~\ref{thm:three}.} These are the theorem of Jarnicki and Pflug \cite[Theorem~1.3]{JP03} (we have read the arXiv version v2; it names Sakai, Kazaryan and Shiffman for the case $M=\varnothing$; Appendix~\ref{sec:second} shows how to do without it), the conformal barycenter, and textbook theorems (Oseledets, Poincar\'e recurrence, Donsker--Varadhan, Lusin--Souslin, Picard, Montel, solvability of the second Cousin problem on $\C^2$ and of $\bar\partial$ on Stein manifolds; in the appendix also the envelopes of holomorphy of Reinhardt domains and of tubes, and the extension of meromorphic functions to envelopes of holomorphy).
+
+\emph{What we did not find in the literature} is the extension of the invariant section to an entire or meromorphic object (Lemmas~\ref{lem:holonomy} and~\ref{lem:continuation}, and Step~1 of the proof of Proposition~\ref{prop:rational}), its rationality (Propositions~\ref{prop:nosection} and~\ref{prop:rational}), the algebra in Lemma~\ref{lem:algebra} and Proposition~\ref{prop:algebra}, the examples of Section~\ref{sec:toral}, and Theorem~\ref{thm:three}.
+
+\emph{Localization.} In \cite[Sections~1 and~4]{BBC15} it is said that, once the exponent is known to be positive, H\"older regularity of the integrated density of states and Anderson localization can be obtained by following Bourgain and Schlag \cite{BS00}. For small coupling, localization is proved in the preprint \cite{ADZ24}. We did not check whether such arguments apply in the range of Theorems~\ref{thm:main} and~\ref{thm:three}, and we make no claim about localization.
+
+\begin{remark}[Where the hypothesis on $f$ is used in the first model]\label{rem:entire}
+The assumption that $f$ is a trigonometric polynomial is needed in Section~\ref{sec:section}, for the growth estimate \eqref{eq:growthW} and for Lemma~\ref{lem:algebra}, and in Section~\ref{subsec:herman}. Everything else works for a non-constant entire function $f$ with period $1$ that is real on $\R$. Let $\lambda=1$. If $L_1(E)=0$ for some $E$, then Section~\ref{sec:positive} gives functions $Z_1,Z_2$ as in \eqref{eq:Zsystem}. If $L_1$ is positive and $\inf_{E\in\R}L_1(E)=0$, then Section~\ref{sec:uniform}, with $f_n=f$ for all $n$, gives such functions at a limit energy. So for every such $f$ either $\inf_{E\in\R}L_1(E)>0$, or there are $E\in\R$ and meromorphic functions $Z_1,Z_2$ on $\C$ with period $2$ such that
+\[
+E-f(x)=Z_2(Kx)+\frac1{Z_1(x)}=Z_1(Kx)+\frac1{Z_2(x)} .
+\]
+Bjerkl\"ov's example \eqref{eq:bjerk} is of this form, with $E=0$ and $Z_1(x)=Z_2(x)=-e^{\cos2\pi x}$.
+\end{remark}
+
+\begin{remark}[Where the hypotheses are used in the second model]\label{rem:checks}
+(1) Let $f=e^{\vphi\circ A}+e^{-\vphi}$ with a non-zero real trigonometric polynomial $\vphi$ on $\T^2$ of mean value $0$. By Bjerkl\"ov's formula $L_1(0)=0$, and the invariant section is $z=-e^{\vphi}$. Sections~\ref{sec:hol}--\ref{sec:cross} apply to this example. The growth estimate \eqref{eq:growth} and with it Section~\ref{sec:rational} fail, as they must.
+
+(2) If $a$ is constant with $|a|\le2$, then $L(a)=0$. Here Section~\ref{sec:frequencies} fails, because $d_u=0$.
+
+(3) The function $a$ has to be real. For $c\ne0$ and $k\in\Z^2\setminus\{0\}$ the function $a(x)=c^{-1}e(k(A-I)\cdot x)+c\,e(k(A^{-1}-I)\cdot x)$ satisfies \eqref{eq:star} with $U(x)=e(k\cdot x)$. It is not real; the extreme coefficients at $\pm k_u$ are not conjugate to each other.
+
+(4) If $\tr A<0$, then the number $\lambda c_{k_u}$ in Theorem~\ref{thm:three}(b) need not be real. Let $A=-\begin{pmatrix}2&1\\1&1\end{pmatrix}$, let $f$ be the function \eqref{eq:ftoral} for this $A$ and $w=(1,0)$, and let $\alpha=\frac15(-2,1)^T$. Then $(A-I)\alpha=(1,0)^T\in\Z^2$. So $f(A^jx+\alpha)=f(A^j(x+\alpha))$, the function $f(x+\alpha)$ has the same exponents as $f$, and its coefficient at $k_u=(3,2)$ is $e(-\frac45)$.
+\end{remark}
+
+\emph{The computer-assisted theorem for the cosine.} The note \cite{Cos26} treats $K=2$, $f(x)=\cos2\pi x$ and $|\lambda|\ge0.1125$. It gives explicit bounds, for example $\inf_EL_\lambda(E)\ge0.02066$ for $|\lambda|\ge1$ and $\ge0.00199$ for $0.4\le|\lambda|\le1$. Theorem~\ref{thm:main} covers all $\lambda\ne0$ and all trigonometric polynomials, but without constants. The two proofs are independent of each other.
+
+\appendix
+\section{A second proof of the meromorphic extension}\label{sec:second}
+
+This appendix gives another proof of Step~1 of the proof of Proposition~\ref{prop:rational}. It does not use Lemma~\ref{lem:cross}. So Theorem~\ref{thm:three} does not depend on \cite{JP03}, except for the well-known fact quoted in Step~3.
+
+\begin{proposition}\label{prop:second}
+Let $\Psi$ satisfy \textup{(i)} and \textup{(ii)} of Proposition~\ref{prop:rational}, and let $\psi_0,\dots,\psi_N$ be linear coordinates as in Step~1 of its proof. Then for $1\le i\le N$ there is a meromorphic function $\tilde g_i$ on $\C^2$ that is equal to $g_i=\psi_i(\Psi)/\psi_0(\Psi)$ a.e.\ on $\R^2$.
+\end{proposition}
+
+For $x\in\R^2$ and $\varrho,\varrho'>0$ let $P(x;\varrho,\varrho')=\{x+sv^u+rv^s:s,r\in\C,\ |s|<\varrho,\ |r|<\varrho'\}$.
+
+\begin{proof}
+\emph{Step 1: local extension. For a.e.\ $x_0\in\R^2$ there are $\delta>0$ and a holomorphic map $\Psi_{x_0}:P(x_0;\delta,\delta)\to\PNC$ with $\Psi=\Psi_{x_0}$ a.e.\ on $P(x_0;\delta,\delta)\cap\R^2$.}
+
+As in the proof of Lemma~\ref{lem:cross}, $x\mapsto\Phi^s_x$ and $x\mapsto\Phi^u_x$ are measurable maps to $\Hol(\C,\PNC)$. For a.e.\ $x$ we have $\Phi^s_x(0)=\Psi(x)=\Phi^u_x(0)$; this follows from $\Phi^s_{x+rv^s}(t)=\Phi^s_x(r+t)$ and Fubini's theorem. By Lusin's theorem it is enough to consider a density point $x_0\in B$ of a compact set $B\subset\R^2$ such that the maps $\Psi$, $\Phi^s$, $\Phi^u$ are continuous on $B$ and (ii) and these equations hold at all points of $B$. We choose new linear coordinates, again denoted by $\psi_0,\dots,\psi_N$, real on real vectors, with $\psi_0(\Psi(x_0))\ne0$. The maps $\Phi^s_x$, $\Phi^u_x$, $x\in B$, form a compact set in $\Hol(\C,\PNC)$, so they are equicontinuous. Hence there are $\delta_1\in(0,1]$, $C_1\ge1$ and a neighbourhood $V$ of $x_0$ such that for $x\in B\cap V$ and $|t|\le2\delta_1$ the points $\Phi^s_x(t)$ and $\Phi^u_x(t)$ are in the set $\{\psi_0\ne0,\ |\psi_i|\le C_1|\psi_0|\ (1\le i\le N)\}$.
+
+Let $0<\delta\le\delta_1/2$, $P(x_0;\delta,\delta)\cap\R^2\subset V$ and $I=(-\delta,\delta)$. We write $g_i(s,r)$ for the value of $\psi_i(\Psi)/\psi_0(\Psi)$ at $x_0+sv^u+rv^s$. Let $I_1\subset I$ be the set of all $s$ such that $x_0+sv^u+rv^s\in B$ for all $r$ in some subset of $I$ of positive measure. For $s\in I_1$ we choose one such $r=r_s$. By (ii) at the point $y=x_0+sv^u+r_sv^s\in B\cap V$, the function $g_i(s,\cdot)$ is a.e.\ on $I$ equal to $t\mapsto\frac{\psi_i}{\psi_0}(\Phi^s_y(t-r_s))$, which is holomorphic and bounded by $C_1$ on $\{|t|<\delta_1\}$. Let $I_2\subset I$ be the corresponding set with the roles of $s$ and $r$ exchanged. Since $x_0$ is a density point of $B$, the measures of $I\setminus I_1$ and $I\setminus I_2$ are at most $\delta/2$ if $\delta$ is small.
+
+Let $p_0,p_1,\dots$ and $q_0,q_1,\dots$ be the orthonormal polynomials in $L^2(I_1)$ and $L^2(I_2)$, $\deg p_j=\deg q_j=j$, and let $c_{jk}=\iint_{I_1\times I_2}g_i(s,r)p_j(s)q_k(r)\,ds\,dr$. For $s\in I_1$ the function $g_i(s,\cdot)$ differs on $I$ from its Taylor polynomial of degree less than $k$ at most by $2C_1(\delta/\delta_1)^k$. Since $q_k$ is orthogonal to all polynomials of degree less than $k$, we get $|c_{jk}|\le4C_1\delta\,(\delta/\delta_1)^k$. By symmetry the same holds with $j$ in place of $k$. So
+\[
+|c_{jk}|\le4C_1\delta\,(\delta/\delta_1)^{\max(j,k)}\le4C_1\delta\,(\delta/\delta_1)^{(j+k)/2}.
+\]
+On the other hand there is a numerical constant $C_2$ with
+\begin{equation}\label{eq:remez}
+|p_j(z)|,\ |q_j(z)|\le\delta^{-1/2}C_2^{\,j+1}\qquad(z\in\C,\ |z|\le\delta).
+\end{equation}
+Indeed, the subset of $I_1$ where $|p_j|^2>2/\delta$ has measure at most $\delta/2$. So the set where $|p_j|^2\le2/\delta$ has measure at least $\delta$, and it contains points $s_0<\dots<s_j$ with $s_{l+1}-s_l\ge\delta/(2(j+1))$. Lagrange's interpolation formula gives for $|z|\le\delta$
+\[
+|p_j(z)|\le\Bigl(\frac2\delta\Bigr)^{1/2}\sum_{l=0}^j\frac{(2\delta)^j}{l!\,(j-l)!}\Bigl(\frac{2(j+1)}\delta\Bigr)^j=\Bigl(\frac2\delta\Bigr)^{1/2}\frac{(8(j+1))^j}{j!}\le\delta^{-1/2}C_2^{\,j+1}.
+\]
+Now let $\delta$ be so small that $C_2(\delta/\delta_1)^{1/2}<1$. Then the series $\hat g_i(s,r)=\sum_{j,k}c_{jk}p_j(s)q_k(r)$ converges uniformly for $|s|,|r|\le\delta$ to a holomorphic function. The products $p_jq_k$ form an orthonormal basis of $L^2(I_1\times I_2)$. So $\hat g_i=g_i$ a.e.\ on $I_1\times I_2$. For a.e.\ $r\in I_2$ both $g_i(\cdot,r)$ and $\hat g_i(\cdot,r)$ are a.e.\ on $I$ equal to functions that are holomorphic on $\{|s|<\delta\}$, and they agree a.e.\ on $I_1$; so they agree a.e.\ on $I$. Hence $\hat g_i=g_i$ a.e.\ on $I\times I_2$. For a.e.\ $s\in I$ the function $g_i(s,\cdot)$ is finite a.e.\ on $I_2$. So by (ii) it is a.e.\ equal to a meromorphic function on $\C$, and it agrees with $\hat g_i(s,\cdot)$ a.e.\ on $I_2$; hence they agree a.e.\ on $I$. Therefore $\hat g_i=g_i$ a.e.\ on $I\times I$, and $\Psi_{x_0}=[1:\hat g_1:\dots:\hat g_N]$ has the required property.
+
+\emph{Step 2: use of the dynamics.} Let $\delta(x)\in[0,1]$ be the supremum of all $\delta\le1$ for which a map as in Step~1 exists. The function $\delta$ is $\Z^2$-periodic and Lipschitz continuous, because $P(x';\delta-\delta',\delta-\delta')\subset P(x;\delta,\delta)$ if $x'-x=sv^u+rv^s$ with $|s|,|r|\le\delta'$. By Step~1 it is positive a.e. So there is $\delta_0>0$ such that $\{x\in\T^2:\delta(x)>\delta_0\}$ has positive measure. Since $A$ is ergodic, for a.e.\ $x\in\R^2$ the set $N_x$ of all $n\in\Z$ with $\delta(A^{-n}x)>\delta_0$ is unbounded from above and from below. For $n\in N_x$ the map
+\[
+y\mapsto\rho\bigl(M_n(A^{-n}y)\bigr)\,\Psi_{A^{-n}x}(A^{-n}y)
+\]
+is holomorphic on $A^nP(A^{-n}x;\delta_0,\delta_0)=P(x;|\mu|^n\delta_0,|\mu|^{-n}\delta_0)$, and by (i) it is equal to $\Psi$ a.e.\ on the real points of this set.
+
+\emph{Step 3: a Reinhardt domain.} Let $\psi_0,\dots,\psi_N$ and $g_i$ be as in the proposition again. For a.e.\ $x\in\R^2$ and all $n\in N_x$ we get a meromorphic function on $P(x;|\mu|^n\delta_0,|\mu|^{-n}\delta_0)$ that is equal to $g_i$ a.e.\ on the real points. The intersection of two of these polydiscs is again a polydisc with centre $x$. So by the identity theorem these functions agree on the intersections, and they define a meromorphic function on the union. In the coordinates $s,r$ this union is a complete Reinhardt domain with centre $x$, whose logarithmic image is
+\[
+\bigcup_{n\in N_x}\bigl\{(\log|s|,\log|r|):\ \log|s|<n\log|\mu|+\log\delta_0,\ \log|r|<-n\log|\mu|+\log\delta_0\bigr\}.
+\]
+Its convex hull is the half-plane $\log|s|+\log|r|<2\log\delta_0$, because $N_x$ is unbounded from above and from below. So the envelope of holomorphy of the union is $D_x=\{x+sv^u+rv^s:|s||r|<\delta_0^2\}$. A meromorphic function on a domain in $\C^2$ extends to its envelope of holomorphy (quoted in \cite[Section~1]{JP03}, before Definition~1.2, from the book of the same authors). So for a.e.\ $x\in\R^2$ there is a meromorphic function $g_{i,x}$ on $D_x$ that is equal to $g_i$ a.e.\ on the real points near $x$.
+
+Moreover $g_{i,x}=g_i$ a.e.\ on $D_x\cap\R^2$. Indeed, for a.e.\ $s\in\R$ the function $r\mapsto g_i(x+sv^u+rv^s)$ is a.e.\ equal to a meromorphic function on $\C$, by (ii), the function $r\mapsto g_{i,x}(x+sv^u+rv^s)$ is meromorphic on the disc $|r|<\delta_0^2/|s|$, and they agree a.e.\ on a neighbourhood of $r=0$, because $|s|<|\mu|^n\delta_0$ for some $n\in N_x$.
+
+\emph{Step 4: a tube.} Let $D_*=\{sv^u+rv^s:s,r\in\C,\ |\IM s||\IM r|<\delta_0^2\}$. Let $z\in D_*$. The segment $J_z=\{\RE z+i\tau\IM z:0\le\tau\le1\}$ is a compact subset of the open set $D_{\RE z}$ (which is defined by the same formula for every point of $\R^2$). So there is $\zeta_z>0$ such that $D_x$ contains the $\zeta_z$-neighbourhood $\cO_z$ of $J_z$ if $x\in\R^2$, $|x-\RE z|<\zeta_z$. For a.e.\ such $x$ we have $g_{i,x}=g_i$ a.e.\ on $\cO_z\cap\R^2$. This is a non-empty open subset of $\R^2$, and $\cO_z$ is connected. By the identity theorem all these functions $g_{i,x}$ agree on $\cO_z$. We call the common function $g^{(z)}$. If $z'\in D_*$ is another point and $w\in \cO_z\cap \cO_{z'}$, then $|\RE w-\RE z|<\zeta_z$ and $|\RE w-\RE z'|<\zeta_{z'}$. So we can use points $x$ near $\RE w$ for both, and $g^{(z)}=g_{i,x}=g^{(z')}$ near $w$. Therefore the restrictions of the functions $g^{(z)}$ to $\cO_z\cap D_*$ define a meromorphic function on $D_*$ that is equal to $g_i$ a.e.\ on $\R^2$.
+
+$D_*$ is a tube $\R^2+i\omega$. Its base $\omega=\{sv^u+rv^s:s,r\in\R,\ |s||r|<\delta_0^2\}$ is star-shaped with respect to $0$ and contains the lines $\R v^u$ and $\R v^s$. So $\omega$ is connected, and its convex hull is $\R^2$. By Bochner's tube theorem the envelope of holomorphy of $D_*$ is $\C^2$. So the meromorphic function on $D_*$ extends to $\C^2$.
+\end{proof}
+
+\section*{Provenance}
+The proofs were generated using Grok Bot using Grok Build (December 2026).
+
+\emph{Theorems~\ref{thm:main} and~\ref{thm:toral}} (Sections~\ref{sec:algebra}--\ref{sec:toral}) were first written up in a paper that contained only these two theorems. It passed a hostile audit by a second AI worker and a blind reconstruction by a third one.
+
+The audit covers the final text of that paper. In a first round the auditor checked the whole paper, with all examples and remarks, and found no error in the proofs. The corrections concern the scope of the results, the credit and the description of earlier work. After this round Lemma~\ref{lem:growth}, the present proof of Lemma~\ref{lem:continuation} and Remark~\ref{rem:perturbation} were inserted. In a second round the auditor checked these places, and everything that depends on them, line by line and found no error. For the present paper the notation was changed, so that it fits both models, some standard facts were moved to Section~\ref{subsec:common}, and Remark~\ref{rem:border} was shortened; the proofs in Sections~\ref{sec:algebra}--\ref{sec:toral} are otherwise the same. The auditor compared the two texts token by token and confirms this. Remark~\ref{rem:perturbation} is due to the auditor, and so is the observation that a potential for which $u(j)=\eps^jU(A^jx)$ as in \eqref{eq:criterion} is a solution must have a leading coefficient of modulus $1$. The auditor also checked the identity in Proposition~\ref{prop:identity} in exact arithmetic, at random points over a finite field, for $1494$ pairs $(A,w)$, among them $719$ with negative trace. The proof does not depend on this.
+
+The blind reconstruction was made by a worker who saw only the statements: parts (a) and (c) of Theorem~\ref{thm:main}, with the remark that (a) is false for general real-analytic $f$; the existence statement in Theorem~\ref{thm:toral}; the potential \eqref{eq:cat} for Arnold's cat map; and the example $4\cos(2\pi x_1)\cos(2\pi x_2)$ in Remark~\ref{rem:other}(1). All of them were proved, and formula \eqref{eq:ftoral} was found again. Some steps differ from ours: an invariant quadratic form takes the place of the conformal barycenter, winding numbers take the place of Jensen's formula and Picard's theorem, and divisibility of Laurent polynomials takes the place of the count of zeros and poles. Lemma~\ref{lem:growth} and the present proof of Lemma~\ref{lem:continuation} are taken from the blind reconstruction. They replace a longer argument, which had passed the audit as well. The examples for odd trace in Remark~\ref{rem:other}(2) were not part of the blind reconstruction; they passed the audit only.
+
+\emph{Theorem~\ref{thm:three}}, with Corollary~\ref{cor:cosine}, Sections~\ref{sec:not}--\ref{sec:unif} and Appendix~\ref{sec:second}, was added later. It was first written up as a separate text, which passed a hostile audit by another AI worker on 22 December 2026 (valid with minor corrections, which are included here; the SHA-256 of the audited text begins with \texttt{49d8a4f0}). The auditor has read these corrections as well. The text of Sections~\ref{sec:not}--\ref{sec:unif} and of Appendix~\ref{sec:second} was compared token by token with the audited text; apart from the corrections of the audit, the notation and some standard facts that were moved to Section~\ref{subsec:common} they are the same.
+
+Theorem~\ref{thm:three} also passed a blind reconstruction by a further AI worker, who saw only the statement: the definitions before the theorem and its parts (a)--(d), without the additional remarks that are made there (the index of the lattice in (b), the computation of the energies in (c), the use of (a) in (d)). The worker proved all four parts. Corollary~\ref{cor:cosine} was not part of this statement; it passed the audit only. The reconstruction depends on theorems that it quotes from memory. The two most important ones are Ledrappier's invariance principle \cite{Led86} and a theorem on separately meromorphic functions on crosses, which is of the same kind as the theorem of Jarnicki and Pflug in Section~\ref{sec:cross}. The others are the ergodic theorems of Birkhoff, Kingman, Oseledets and Kac, Markov partitions, the conformal barycenter, the local integrability of $\log|g|$ for real-analytic $g\not\equiv0$, facts on subharmonic functions and on Nevanlinna's characteristic, the second Cousin problem on $\C^2$, the formula of Poincar\'e and Lelong, Stoll's theorem on the growth of analytic sets, the theorems of Lusin and of Lusin--Souslin, and Dufresnoy's criterion for normal families. Our proof uses neither Ledrappier's theorem nor Markov partitions nor Stoll's theorem. Their place is taken by the argument with relative entropy in Section~\ref{sec:measure} and by the growth estimates in Section~\ref{sec:rational}. The algebraic part is essentially the same in both proofs, and part (d) is proved differently. The reconstruction itself has not been audited.
+
+Later the agent that coordinates the project read the whole paper and derived each step again, except for the quoted results; it found no error. The paper is unrefereed, and no human has checked it.
+
+\begin{thebibliography}{99}
+
+\bibitem[ADZ23]{ADZ23} A.~Avila, D.~Damanik and Z.~Zhang, \emph{Schr\"odinger operators with potentials generated by hyperbolic transformations: I---positivity of the Lyapunov exponent}, Invent. Math. \textbf{231} (2023), no.~2, 851--927; arXiv:2011.10146.
+
+\bibitem[ADZ24]{ADZ24} A.~Avila, D.~Damanik and Z.~Zhang, \emph{Schr\"odinger operators with potentials generated by hyperbolic transformations: II. Large deviations and Anderson localization}, arXiv:2402.00215v1, 31 January 2024. Preprint.
+
+\bibitem[AV10]{AV10} A.~Avila and M.~Viana, \emph{Extremal Lyapunov exponents: an invariance principle and applications}, Invent. Math. \textbf{181} (2010), no.~1, 115--178.
+
+\bibitem[BBC15]{BBC15} J.~Bourgain and E.~Bourgain-Chang, \emph{A note on Lyapunov exponents of deterministic strongly mixing potentials}, J. Spectr. Theory \textbf{5} (2015), no.~1, 1--15; arXiv:1312.6164.
+
+\bibitem[BGV03]{BGV03} C.~Bonatti, X.~G\'omez-Mont and M.~Viana, \emph{G\'en\'ericit\'e d'exposants de Lyapunov non-nuls pour des produits d\'eterministes de matrices}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{20} (2003), no.~4, 579--624.
+
+\bibitem[Bj20]{Bj20} K.~Bjerkl\"ov, \emph{Positive Lyapunov exponent for some Schr\"odinger cocycles over strongly expanding circle endomorphisms}, Comm. Math. Phys. \textbf{379} (2020), no.~1, 353--360.
+
+\bibitem[BR25]{BR25} K.~Bjerkl\"ov and K.~Rajasekar, \emph{Large coupling asymptotics for the Lyapunov exponents of some Schr\"odinger cocycles over strongly expanding circle endomorphisms}, Dyn. Syst. \textbf{40} (2025), no.~1, 56--70.
+
+\bibitem[BS00]{BS00} J.~Bourgain and W.~Schlag, \emph{Anderson localization for Schr\"odinger operators on $\Z$ with strongly mixing potentials}, Comm. Math. Phys. \textbf{215} (2000), no.~1, 143--175.
+
+\bibitem[But18]{But18} C.~Butler, \emph{Measurable rigidity of the cohomological equation for linear cocycles over hyperbolic systems}, Israel J. Math. \textbf{227} (2018), no.~1, 27--61; arXiv:1510.07719v5.
+
+\bibitem[Ch26]{Ch26} N.~Chiem, \emph{Uniform positivity of the Lyapunov exponent for $C^1$ monotone potentials generated by the cat map}, Ergodic Theory Dynam. Systems \textbf{46} (2026), no.~12, 2993--3014; arXiv:2502.18628.
+
+\bibitem[Cos26]{Cos26} \emph{Uniform positivity of the Lyapunov exponent for the cosine potential over the doubling map: a computer-assisted proof}, note, 25~pages, curated by P.~Ivanisvili, December 2026; recorded on the sheet P334 of the Bourgain problem collection. AI-generated, not refereed.
+
+\bibitem[CS22]{CS22} J.~Cantarella and H.~Schumacher, \emph{Computing the conformal barycenter}, SIAM J. Appl. Algebra Geom. \textbf{6} (2022), no.~3, 503--530; arXiv:2004.03958v1.
+
+\bibitem[CS95]{CS95} V.~Chulaevsky and T.~Spencer, \emph{Positive Lyapunov exponents for a class of deterministic potentials}, Comm. Math. Phys. \textbf{168} (1995), no.~3, 455--466.
+
+\bibitem[Dam07]{Dam07} D.~Damanik, \emph{Lyapunov exponents and spectral analysis of ergodic Schr\"odinger operators: a survey of Kotani theory and its applications}, in: Spectral Theory and Mathematical Physics: A Festschrift in Honor of Barry Simon's 60th Birthday, Proc. Sympos. Pure Math. \textbf{76}, Part~2, Amer. Math. Soc., 2007, 539--563; arXiv:math-ph/0605054.
+
+\bibitem[DE86]{DE86} A.~Douady and C.~J.~Earle, \emph{Conformally natural extension of homeomorphisms of the circle}, Acta Math. \textbf{157} (1986), 23--48.
+
+\bibitem[DK05]{DK05} D.~Damanik and R.~Killip, \emph{Almost everywhere positivity of the Lyapunov exponent for the doubling map}, Comm. Math. Phys. \textbf{257} (2005), no.~2, 287--290; arXiv:math-ph/0405061.
+
+\bibitem[Her83]{Her83} M.-R.~Herman, \emph{Une m\'ethode pour minorer les exposants de Lyapounov et quelques exemples montrant le caract\`ere local d'un th\'eor\`eme d'Arnold et de Moser sur le tore de dimension $2$}, Comment. Math. Helv. \textbf{58} (1983), no.~1, 453--502.
+
+\bibitem[JP03]{JP03} M.~Jarnicki and P.~Pflug, \emph{An extension theorem for separately meromorphic functions with pluripolar singularities}, Kyushu J. Math. \textbf{57} (2003), no.~2, 291--302; arXiv:math/0209207v2.
+
+\bibitem[KS13]{KS13} B.~Kalinin and V.~Sadovskaya, \emph{Cocycles with one exponent over partially hyperbolic systems}, Geom. Dedicata \textbf{167} (2013), 167--188; arXiv:1111.3400v2.
+
+\bibitem[Led86]{Led86} F.~Ledrappier, \emph{Positivity of the exponent for stationary sequences of matrices}, in: Lyapunov Exponents (Bremen, 1984), Lecture Notes in Math. \textbf{1186}, Springer, 1986, 56--73.
+
+\bibitem[Lla97]{Lla97} R.~de la Llave, \emph{Analytic regularity of solutions of Livsic's cohomology equation and some applications to analytic conjugacy of hyperbolic dynamical systems}, Ergodic Theory Dynam. Systems \textbf{17} (1997), no.~3, 649--662.
+
+\bibitem[LMM86]{LMM86} R.~de la Llave, J.~M.~Marco and R.~Moriy\'on, \emph{Canonical perturbation theory of Anosov systems and regularity results for the Livsic cohomology equation}, Ann. of Math. (2) \textbf{123} (1986), no.~3, 537--611.
+
+\bibitem[SSB08]{SSB08} C.~Sadel and H.~Schulz-Baldes, \emph{Positive Lyapunov exponents and localization bounds for strongly mixing potentials}, Adv. Theor. Math. Phys. \textbf{12} (2008), no.~6, 1377--1399; arXiv:math-ph/0702052.
+
+\bibitem[VY19]{VY19} M.~Viana and J.~Yang, \emph{Continuity of Lyapunov exponents in the $C^0$ topology}, Israel J. Math. \textbf{229} (2019), no.~1, 461--485; arXiv:1612.09361.
+
+\bibitem[Wil13]{Wil13} A.~Wilkinson, \emph{The cohomological equation for partially hyperbolic diffeomorphisms}, in: Cocycles over partially hyperbolic maps, Ast\'erisque \textbf{358} (2013), 75--165; arXiv:0809.4862v2.
+
+\bibitem[Zh24]{Zh24} Z.~Zhang, \emph{Uniform positivity of the Lyapunov exponent for monotone potentials generated by the doubling map}, Comm. Math. Phys. \textbf{405} (2024), no.~10, article~231; arXiv:1610.02137.
+
+\end{thebibliography}
+
+\end{document}

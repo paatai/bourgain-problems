@@ -1,0 +1,9 @@
+1. recursion equals sup over admissible measures: ok (60 random tests, exact)
+2. Lemma 4: ok (4000 random pairs, exact); largest observed loss/eps_m by m: {0: 0.8, 1: 0.889, 2: 0.923, 3: 0.941, 4: 0.952, 5: 0.96, 6: 0.966, 7: 0.97, 8: 0.973, 9: 0.976, 10: 0.978, 11: 0.98, 12: 0.981}
+3. Lemma 1(a),(b), combs: ok (400 random tests, exact)
+4. n=      1  mean ||avg|| = 1.0000   bound 2/Pi_m = 2.0000
+4. n=     10  mean ||avg|| = 0.7157   bound 2/Pi_m = 1.6000
+4. n=    100  mean ||avg|| = 0.5989   bound 2/Pi_m = 1.3128
+4. n=   1000  mean ||avg|| = 0.5297   bound 2/Pi_m = 1.2356
+4. n=  10000  mean ||avg|| = 0.4859   bound 2/Pi_m = 1.1297
+4. n= 100000  mean ||avg|| = 0.4563   bound 2/Pi_m = 1.0577

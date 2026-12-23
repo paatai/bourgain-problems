@@ -1,0 +1,48 @@
+== python3 groups_own.py 17 1 0.0012 5e-6 0.015625
+J=17 k=1 K=A c0=0.0012  a_1=5e-06  gaps=131072  A M_k=221  rho_j/L_{j-1}=0.00109..0.00111  |gap0|=6.28e-05
+attached pairs: 184;  Lemma 1(a): max (number attached)/(6 r/L) = 0.597  (must be <= 1)
+gaps outside G^(k): 131010, roots: 130886, largest number of gaps in a chain set: 2;  Lemma 1(c): gaps with not exactly one root: 0 (must be 0)
+Lemma 1(b): max distance/(3 rho_j) = 0.037, max total length/(2 a_j L_{j-1}) = 0.501  (must be <= 1)
+Lemma 2 (2401 roots tested): (a) min dist/L_{j-1} = 0.2500 (must be >= 0.04);  (b) max of the sum times A M_j rho_j = 0.011 (this is C_1)
+   C_1 by generation: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.01 11:0.01 12:0.00 13:0.01 14:0.01 15:0.00 16:0.00 17:0.00
+Section 7: |gaps of generation > k in G^(k)| / |E_k| = 1.78e-08  (must be <= 1/2)
+== python3 groups_own.py 17 1 0.01 5e-5 0.015625
+J=17 k=1 K=A c0=0.01  a_1=5e-05  gaps=131072  A M_k=184  rho_j/L_{j-1}=0.00907..0.0092  |gap0|=0.000628
+attached pairs: 3666;  Lemma 1(a): max (number attached)/(6 r/L) = 0.574  (must be <= 1)
+gaps outside G^(k): 130560, roots: 127404, largest number of gaps in a chain set: 3;  Lemma 1(c): gaps with not exactly one root: 0 (must be 0)
+Lemma 1(b): max distance/(3 rho_j) = 0.071, max total length/(2 a_j L_{j-1}) = 0.512  (must be <= 1)
+Lemma 2 (2401 roots tested): (a) min dist/L_{j-1} = 0.2490 (must be >= 0.04);  (b) max of the sum times A M_j rho_j = 0.050 (this is C_1)
+   C_1 by generation: 2:0.00 3:0.00 4:0.01 5:0.01 6:0.02 7:0.05 8:0.05 9:0.05 10:0.05 11:0.05 12:0.05 13:0.05 14:0.05 15:0.03 16:0.05 17:0.05
+Section 7: |gaps of generation > k in G^(k)| / |E_k| = 3.73e-06  (must be <= 1/2)
+== python3 groups_own.py 17 3 0.01 5e-5 0.015625
+J=17 k=3 K=A c0=0.01  a_1=5e-05  gaps=131072  A M_k=188  rho_j/L_{j-1}=0.00907..0.0092  |gap0|=0.000628
+attached pairs: 3666;  Lemma 1(a): max (number attached)/(6 r/L) = 0.574  (must be <= 1)
+gaps outside G^(k): 130070, roots: 127398, largest number of gaps in a chain set: 3;  Lemma 1(c): gaps with not exactly one root: 0 (must be 0)
+Lemma 1(b): max distance/(3 rho_j) = 0.071, max total length/(2 a_j L_{j-1}) = 0.510  (must be <= 1)
+Lemma 2 (2395 roots tested): (a) min dist/L_{j-1} = 0.2490 (must be >= 0.04);  (b) max of the sum times A M_j rho_j = 0.050 (this is C_1)
+   C_1 by generation: 4:0.01 5:0.01 6:0.02 7:0.05 8:0.05 9:0.05 10:0.05 11:0.05 12:0.05 13:0.05 14:0.05 15:0.03 16:0.05 17:0.05
+Section 7: |gaps of generation > k in G^(k)| / |E_k| = 5.96e-06  (must be <= 1/2)
+== python3 groups_own.py 17 1 0.05 2.5e-4 0.015625
+J=17 k=1 K=A c0=0.05  a_1=0.00025  gaps=131072  A M_k=182  rho_j/L_{j-1}=0.045..0.0456  |gap0|=0.00314
+attached pairs: 31858;  Lemma 1(a): max (number attached)/(6 r/L) = 0.550  (must be <= 1)
+gaps outside G^(k): 127104, roots: 99944, largest number of gaps in a chain set: 4;  Lemma 1(c): gaps with not exactly one root: 0 (must be 0)
+Lemma 1(b): max distance/(3 rho_j) = 0.118, max total length/(2 a_j L_{j-1}) = 0.617  (must be <= 1)
+Lemma 2 (2371 roots tested): (a) min dist/L_{j-1} = 0.2418 (must be >= 0.04);  (b) max of the sum times A M_j rho_j = 0.256 (this is C_1)
+   C_1 by generation: 2:0.07 3:0.12 4:0.23 5:0.23 6:0.23 7:0.23 8:0.24 9:0.25 10:0.26 11:0.23 12:0.25 13:0.24 14:0.22 15:0.22 16:0.23 17:0.19
+Section 7: |gaps of generation > k in G^(k)| / |E_k| = 0.000186  (must be <= 1/2)
+== python3 groups_own.py 17 2 0.05 5e-4 0.0
+J=17 k=2 K=A c0=0.05  a_1=0.0005  gaps=131072  A M_k=75.4  rho_j/L_{j-1}=0.0377..0.0379  |gap0|=0.00628
+attached pairs: 26804;  Lemma 1(a): max (number attached)/(6 r/L) = 0.655  (must be <= 1)
+gaps outside G^(k): 126736, roots: 104856, largest number of gaps in a chain set: 4;  Lemma 1(c): gaps with not exactly one root: 0 (must be 0)
+Lemma 1(b): max distance/(3 rho_j) = 0.142, max total length/(2 a_j L_{j-1}) = 0.602  (must be <= 1)
+Lemma 2 (2362 roots tested): (a) min dist/L_{j-1} = 0.2417 (must be >= 0.04);  (b) max of the sum times A M_j rho_j = 0.174 (this is C_1)
+   C_1 by generation: 3:0.08 4:0.15 5:0.15 6:0.15 7:0.15 8:0.15 9:0.16 10:0.17 11:0.16 12:0.15 13:0.16 14:0.15 15:0.15 16:0.16 17:0.14
+Section 7: |gaps of generation > k in G^(k)| / |E_k| = 0.000442  (must be <= 1/2)
+== python3 groups_own.py 16 1 0.12 1e-3 0.015625
+J=16 k=1 K=A c0=0.12  a_1=0.001  gaps=65536  A M_k=106  rho_j/L_{j-1}=0.105..0.106  |gap0|=0.0126
+attached pairs: 54046;  Lemma 1(a): max (number attached)/(6 r/L) = 0.666  (must be <= 1)
+gaps outside G^(k): 52636, roots: 20212, largest number of gaps in a chain set: 6;  Lemma 1(c): gaps with not exactly one root: 0 (must be 0)
+Lemma 1(b): max distance/(3 rho_j) = 0.225, max total length/(2 a_j L_{j-1}) = 1.063  (must be <= 1)
+Lemma 2 (1801 roots tested): (a) min dist/L_{j-1} = 0.2139 (must be >= 0.04);  (b) max of the sum times A M_j rho_j = 1.090 (this is C_1)
+   C_1 by generation: 2:0.77 3:0.87 4:0.96 5:1.09 6:1.08 7:1.05 8:1.03 9:1.01 10:0.96 11:0.92 12:0.86 13:0.80 14:0.76 15:0.69 16:0.57
+Section 7: |gaps of generation > k in G^(k)| / |E_k| = 0.00368  (must be <= 1/2)

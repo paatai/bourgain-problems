@@ -1,0 +1,16 @@
+cross-check O(N) routine vs dense AD matrix: max relative deviation 8.77e-9
+generic angles                       min t: N=30: 555.696   N=200: 818.664   N=1000: 981.823
+near cone                            min t: N=30: 20000.0   N=200: 20000.0   N=1000: 20000.0
+near cone, one big outlier angle     min t: N=30: 8008.55   N=200: 20000.0   N=1000: 20000.0
+power-law moduli                     min t: N=30: 623.143   N=200: 6329.84   N=1000: 3830.71
+A = m/4 exactly on average           min t: N=30: 3670.65   N=200: 3909.93   N=1000: 3931.21
+negative cone                        min t: N=30: 302.859   N=200: 302.859   N=1000: 302.859
+half cone, half negative             min t: N=30: 1388.49   N=200: 20000.0   N=1000: 20000.0
+N=1: smallest t found by minimisation 302.85925   at log10 r = [0.], theta = [3.1417], log10(delta/m) = -8.255
+N=2: smallest t found by minimisation 302.85925   at log10 r = [ 0.    -8.298], theta = [3.1416 4.5331], log10(delta/m) = -8.007
+N=3: smallest t found by minimisation 302.85925   at log10 r = [-3.922 -6.632  0.   ], theta = [2.8805 0.9367 3.1415], log10(delta/m) = -8.083
+N=5: smallest t found by minimisation 302.86397   at log10 r = [ 0.    -4.205 -3.765 -5.257 -4.451], theta = [-3.1449  0.3911  1.3444  1.5016  0.0579], log10(delta/m) = -4.545
+
+real	8m45.096s
+user	3m47.228s
+sys	0m0.114s

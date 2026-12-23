@@ -1,0 +1,15 @@
+fixed points used in the simulations
+q=3 xi=['4'] D=12 X=[-3, 0, 4] m=[12, 13] {'distinct': True, 'size': True, 'R0': 1, 'R1': 0, 'R2': 0, 'same_side': 0, 'relations': (168, 26)} A=[[372, 96], [96, 372]]
+q=3 xi=['4', '4'] D=144 X=[-39, -36, 0, 48, 52] m=[144, 156, 169] {'distinct': True, 'size': True, 'R0': 2, 'R1': 0, 'R2': 0, 'same_side': 0, 'relations': (1260, 125)} A=[[2180, 240, 0], [240, 2180, 240], [0, 240, 2180]]
+q=2 J=1: good points 30, exceptional points 0; A=[[45, 6], [6, 45]]
+q=2 J=2: good points 30, exceptional points 0; A=[[135, 6, 0], [6, 135, 6], [0, 6, 135]]
+q=2 J=3: good points 5, exceptional points 1; A=[[273, 6, 0, 0], [6, 273, 6, 0], [0, 6, 273, 6], [0, 0, 6, 273]]
+   exceptional: (['803/203', '686018/163009', '151867253376/23412079295'], {'distinct': False, 'size': True, 'R0': 0, 'R1': 0, 'R2': 0, 'same_side': 0, 'relations': (504, 90)})
+q=3 J=1: good points 30, exceptional points 0; A=[[372, 96], [96, 372]]
+q=3 J=2: good points 12, exceptional points 0; A=[[2180, 240, 0], [240, 2180, 240], [0, 240, 2180]]
+q=4 J=1: good points 20, exceptional points 0; A=[[3195, 1140], [1140, 3195]]
+q=4 J=2: good points 3, exceptional points 0; A=[[39425, 7140, 120], [7140, 39425, 7140], [120, 7140, 39425]]
+
+real	0m0.518s
+user	0m0.518s
+sys	0m0.000s

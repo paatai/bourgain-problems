@@ -1,0 +1,321 @@
+45c45
+< Consider the skew-shift Schr\"odinger operator $H$ on $\ell^2(\Z)$ with the potential $\lambda\cos(2\pi(y+nx+\frac{n(n-1)}2\alpha))$. It is an open question whether its Lyapunov exponent $L(E)$ is positive for all $\lambda>0$ and all energies $E$. For small $\lambda$ and $|E|<2$ the value of the random model, $L_*(E)=\frac{\lambda^2}{4(4-E^2)}$, was predicted by Griniasty and Fishman in 1988. We prove this formula, with an error term, for frequencies near rational numbers and special small couplings. Let $\frac pq$ be a reduced fraction, $E=2\cos\kappa$ and $\lambda=A\,(q|\alpha-\frac pq|)^{1/2}$ with $70\le A\le A_1$. If $\frac{2q\kappa}\pi$ has distance at least $\rho$ to the integers and $0<|\alpha-\frac pq|\le\varepsilon_0(q,\rho,A_1)$, then $|L(E)/L_*(E)-1|\le63A^{-2}$. So $L\ge0.98L_*$ on all of $[-2,2]$ except for $2q+1$ explicit intervals of total length at most $4\pi\rho$. The number $\varepsilon_0>0$ is not computed, and it is extremely small. For $q=1$ this holds for every sufficiently small $\lambda$ and all $\alpha$ between $\lambda^2/A_1^2$ and $\lambda^2/4900$. For a dense $G_\delta$ set of frequencies $\alpha$ there are arbitrarily small couplings for which the exponent is close to $L_*$ for most energies. The proof computes the transfer matrix over one period of the resonances as a product of two Landau--Zener matrices and a diagonal matrix, and it uses the convexity of the exponent in the imaginary part of the phase $y$. The second result is about means. For almost every $\alpha$ and all small $\lambda$, the mean of $L$ over every interval in $(-2+\delta,2-\delta)$ of length at least $\lambda^2\log^{15}\frac1\lambda$ is $(1+o(1))$ times the mean of $L_*$. This does not show that $L$ is positive at any point of the spectrum. We obtain nothing for a typical fixed $\alpha$ at single energies in $(-2,2)$ and arbitrarily small couplings, nothing for the excluded energies such as $E=0$, and nothing on localization. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+---
+> Consider the skew-shift Schr\"odinger operator $H$ on $\ell^2(\Z)$ with potential $\lambda\cos(2\pi(y+nx+\frac{n(n-1)}2\alpha))$. It is open whether its Lyapunov exponent $L(E)$ is positive for all $\lambda>0$ and all energies $E$. For small $\lambda$ and $|E|<2$, Griniasty and Fishman predicted in 1988 the value of the random model, $L_*(E)=\frac{\lambda^2}{4(4-E^2)}$. We prove this formula, with an error term, for frequencies near rational numbers and special small couplings. Let $\frac pq$ be reduced, $E=2\cos\kappa$ and $\lambda=A\,(q|\alpha-\frac pq|)^{1/2}$ with $30\le A\le A_1$. If $\frac{2q\kappa}\pi$ has distance at least $\rho$ to the integers and $0<|\alpha-\frac pq|\le\varepsilon_0(q,\rho,A_1)$, then $|L(E)/L_*(E)-1|\le34A^{-5/2}$. The number $\varepsilon_0>0$ is not computed, and it is extremely small. The second result is about means: for almost every $\alpha$ and all small $\lambda$, the mean of $L$ over every interval in $(-2+\delta,2-\delta)$ of length at least $\lambda^2\log^{15}\frac1\lambda$ is $(1+o(1))$ times the mean of $L_*$. This says nothing about any single point of the spectrum. We obtain nothing for a typical fixed $\alpha$ at single energies in $(-2,2)$ and arbitrarily small couplings, nothing for excluded energies such as $E=0$, and nothing on localization. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+70c70
+< Let $q\ge1$ be an integer, $0<\rho\le\frac14$ and $A_1\ge70$. There is an $\eps_0>0$, which depends only on $q,\rho,A_1$, with the following property. Let $\frac pq$ be a reduced fraction, let $\alpha$ be a real number with $0<\eps:=|\alpha-\frac pq|\le\eps_0$, let $\lambda=A\sqrt{q\eps}$ with $70\le A\le A_1$, and let $E=2\cos\kappa$ with $0<\kappa<\pi$ and $\|\frac{2q\kappa}\pi\|_\T\ge\rho$. Then
+---
+> Let $q\ge1$ be an integer, $0<\rho\le\frac14$ and $A_1\ge30$. There is an $\eps_0>0$, which depends only on $q,\rho,A_1$, with the following property. Let $\frac pq$ be a reduced fraction, let $\alpha$ be a real number with $0<\eps:=|\alpha-\frac pq|\le\eps_0$, let $\lambda=A\sqrt{q\eps}$ with $30\le A\le A_1$, and let $E=2\cos\kappa$ with $0<\kappa<\pi$ and $\|\frac{2q\kappa}\pi\|_\T\ge\rho$. Then
+72c72
+< \Bigl|\frac{L_{\alpha,\lambda}(E)}{L_*(E)}-1\Bigr|\le\frac{63}{A^2} .
+---
+> \Bigl|\frac{L_{\alpha,\lambda}(E)}{L_*(E)}-1\Bigr|\le\frac{34}{A^{5/2}} .
+74c74
+< In particular $L_{\alpha,\lambda}(E)\ge0.98\,L_*(E)\ge\frac{\lambda^2}{17}$.
+---
+> In particular $L_{\alpha,\lambda}(E)\ge0.99\,L_*(E)\ge\frac{\lambda^2}{17}$.
+77c77
+< The number $\eps_0$ is not computed, and our proof gives only an extremely small value. The reason is that the matrix of one cell (Lemma~\ref{lem:cell}) has a norm of about $e^{s^2/4}\ge e^{A^2/16}$, $s=\frac A{2\sin\kappa}$, and the proof needs it with a small absolute error.
+---
+> The power $A^{-5/2}$ is optimal, see Remark~\ref{rem:next}. The number $\eps_0$ is not computed, and our proof gives only an extremely small value. The reason is that the matrix of one cell (Lemma~\ref{lem:cell}) has a norm of about $e^{s^2/4}\ge e^{A^2/16}$, $s=\frac A{2\sin\kappa}$, and the proof needs it with a small absolute error.
+86c86
+< \textup{(a)} Let $0<\rho\le\frac14$ and $A_1\ge70$. There is a $\lambda_0=\lambda_0(\rho,A_1)>0$ such that for all $0<\lambda\le\lambda_0$ and all $\alpha\in[\lambda^2/A_1^2,\,\lambda^2/4900]$
+---
+> \textup{(a)} Let $0<\rho\le\frac14$ and $A_1\ge30$. There is a $\lambda_0=\lambda_0(\rho,A_1)>0$ such that for all $0<\lambda\le\lambda_0$ and all $\alpha\in[\lambda^2/A_1^2,\,\lambda^2/900]$
+88c88
+< L_{\alpha,\lambda}(E)\ge0.98\,L_*(E)\qquad\text{if}\quad2\sin\frac{\pi\rho}2\le|E|\le2\cos\frac{\pi\rho}2 .
+---
+> L_{\alpha,\lambda}(E)\ge0.99\,L_*(E)\qquad\text{if}\quad2\sin\frac{\pi\rho}2\le|E|\le2\cos\frac{\pi\rho}2 .
+127c127
+< This last point is the problem. The product of two hyperbolic matrices can be small, and for real phases this happens. In our case the gain in a cell contains the factor $|f(z_K)|$ with an explicit entire function $f$, see \eqref{eq:f} and \eqref{eq:modf}, and $f$ can have real zeros or be very small at real points. A symmetry of Gauss sums shows that $f$ is the same function for all cells and all $x,y$. Only its argument $z_K$ depends on the cell $K$. We replace $y$ by $y+\frac{ih}{2\pi}$ with a number $h>0$ of the size $s^{-1/2}$. Then $z_K$ moves to the line $\Im z=h$. The function $f$ is a sum of two exponentials. It is small only if they have almost the same modulus and opposite signs, and this restricts $z$ so strongly that we can choose $h$ with $|f|\ge\frac12$ on the whole line. So on this line the products of matrices grow as expected. If we average over $y$, the exponent $\cL(h)$ with the complex phase satisfies
+---
+> This last point is the problem. The product of two hyperbolic matrices can be small, and for real phases this happens. In our case the gain in a cell contains the factor $|f(z_K)|$ with an explicit entire function $f$, see \eqref{eq:f} and \eqref{eq:modf}, and $f$ can be very small at real points. A symmetry of Gauss sums shows that $f$ is the same function for all cells and all $x,y$. Only its argument $z_K$ depends on the cell $K$. We replace $y$ by $y+\frac{ih}{2\pi}$ with a number $h>0$ that is very small, of the size $e^{-s^2/16}$. Then $z_K$ moves to the line $\Im z=h$. We show that $|f|\ge0.49\,s\,h_0^2$ on one of the three lines $h\in\{h_0,2h_0,3h_0\}$, $h_0=e^{-s^2/16}$. This is much larger than the inverse $e^{-s^2/4}$ of the squared norm of a Landau--Zener matrix. So on this line the products of matrices grow exactly as expected, and the exponent $\cL(h)$ with the complex phase is
+129c129
+< \ell\,\cL(h)\ge\frac{s^2}4+\frac{2s'}\pi\sinh h-O(1),\qquad\ell\,\cL(2h)\le\frac{s^2}4+\frac{2s'}\pi\sinh2h+O(1)
+---
+> \frac1\ell\Bigl(\frac{s^2}4+\frac1{2\pi}\int_0^{2\pi}\log|f(\Gamma+ih)|\,d\Gamma+O(h_0)\Bigr).
+131,132c131
+< with a number $s'$ close to $s$. Finally $\cL$ is a convex and even function of $h$, so $L(E)=\cL(0)\ge2\cL(h)-\cL(2h)$. The terms of the size $sh$ cancel, and $\ell L(E)=\frac{s^2}4+O(1)$ follows.
+< 
+---
+> Up to a very small error the integral is a series of Bessel functions, and it is $O(s^{-1/2})$. Finally $\cL$ is a convex and even function of $h$. This gives $L(E)=\cL(0)$ up to $O(h\,\cL(1))$.
+149c148
+< \emph{Rational frequencies.} Let $\frac pq$ be reduced, $q\ge3$. For $0<|\lambda|<\lambda_0(\frac pq)$ and every fixed Diophantine $x$ the exponent for the potential $2\lambda\cos(2\pi(y+nx+n(n-1)\frac pq))$, averaged in $y$, vanishes on the spectrum \cite[Theorem~1.7]{HS}. Theorem~\ref{thm:main} also applies to rational $\alpha$, and the bound \eqref{eq:main} then holds for the exponent with every fixed $x$, averaged in $y$. There is no contradiction. For $\alpha=\frac1Q$ with a large $Q$ our couplings are at least $70\,Q^{-1/2}$, and \cite{HS} does not specify $\lambda_0$.
+---
+> \emph{Rational frequencies.} Let $\frac pq$ be reduced, $q\ge3$. For $0<|\lambda|<\lambda_0(\frac pq)$ and every fixed Diophantine $x$ the exponent for the potential $2\lambda\cos(2\pi(y+nx+n(n-1)\frac pq))$, averaged in $y$, vanishes on the spectrum \cite[Theorem~1.7]{HS}. Theorem~\ref{thm:main} also applies to rational $\alpha$, and the bound \eqref{eq:main} then holds for the exponent with every fixed $x$, averaged in $y$. There is no contradiction. For $\alpha=\frac1Q$ with a large $Q$ our couplings are at least $30\,Q^{-1/2}$, and \cite{HS} does not specify $\lambda_0$.
+259c258
+< z_K^++z_K^-=2z_K+\chi',\qquad\chi'\in\R\text{ independent of }K,x,y,\tau .
+---
+> z_K^++z_K^-\equiv2z_K+\chi'\pmod{2\pi},\qquad\chi'\in\R\text{ independent of }K,x,y,\tau .
+370c369,372
+< From now on $70\le A\le A_1$, so $35\le s\le s_1$.
+---
+> From now on $30\le A\le A_1$, so $15\le s\le s_1$. Put
+> \[
+> h_0=e^{-s^2/16},\qquad\text{so that}\quad h_0\le10^{-6},\quad s\,h_0\le10^{-4} .
+> \]
+373c375
+< By Lemma~\ref{lem:LZ} and because of $|F_T|\to1$ we can fix a number $T$, which depends only on $q,\rho,A_1$, such that for all $s\in[35,s_1]$
+---
+> Let $\varpi=\frac1{100}e^{-s_1^2/16}$, so $\varpi\le\frac{h_0}{100}$. By Lemma~\ref{lem:LZ} and because of $|F_T|\to1$ we can fix a number $T$, which depends only on $q,\rho,A_1$, such that for all $s\in[15,s_1]$
+375c377
+< \Bigl|2\log|a_T|-\frac{s^2}4\Bigr|\le\frac1{100},\qquad\bigl||F_T|-1\bigr|\le\frac1{100},\qquad\frac{C_1}T\le\frac1{200}
+---
+> \Bigl|2\log|a_T|-\frac{s^2}4\Bigr|\le\varpi,\qquad\bigl|s|F_T|-s\bigr|\le\varpi,\qquad\frac{C_1}T\le\frac\varpi2
+377c379
+< with the constant $C_1$ of Lemma~\ref{lem:cell}. Then we choose $\eps_0=\eps_0(q,\rho,A_1)$ such that Lemma~\ref{lem:cell} applies for $\eps\le\eps_0$ and $C_{1,T}\sqrt{\eps_0}\le\frac1{200}$. So
+---
+> with the constant $C_1$ of Lemma~\ref{lem:cell}. Then we choose $\eps_0=\eps_0(q,\rho,A_1)$ such that Lemma~\ref{lem:cell} applies for $\eps\le\eps_0$ and $C_{1,T}\sqrt{\eps_0}\le\frac\varpi2$. So
+379c381
+< \|T_K^{\rm ex}-T_K\|\le\frac1{100}\qquad\text{for }0<\eps\le\eps_0,\ |\tau|\le1\text{ and all }K,x,y .
+---
+> \|T_K^{\rm ex}-T_K\|\le\varpi\qquad\text{for }0<\eps\le\eps_0,\ |\tau|\le1\text{ and all }K,x,y .
+383c385
+< g=|a|^{-2}\le e^{0.01-s^2/4},\qquad \iota=-\log(1-g)\in(0,2g],\qquad\Bigl|\frac ba\Bigr|^2=1-g=e^{-\iota} .
+---
+> g=|a|^{-2}\le1.01\,e^{-s^2/4}=1.01\,h_0^4,\qquad \iota=-\log(1-g)\in(0,h_0^3],\qquad\Bigl|\frac ba\Bigr|^2=1-g=e^{-\iota} .
+385d386
+< So $33<s'\le1.01\,s$ and $\iota\le10^{-132}$.
+401c402
+< We combine these formulas and use $z_K^++z_K^-=2z_K+\chi'$, see \eqref{eq:sumphase}. With $\zeta=\zeta(z_K)$ the result is
+---
+> We combine these formulas and use that $z_K^++z_K^-\equiv2z_K+\chi'$ modulo $2\pi$, see \eqref{eq:sumphase}. With $\zeta=\zeta(z_K)$ the result is
+422,423d422
+< So $f$ is small only if $D\approx0$ and $\theta\approx\pi$ modulo $2\pi$. The first condition forces $\sin w\approx0$, so $w$ is close to $0$ or to $\pi$, and there $\theta\approx\pm2s'\cosh\tau+\beta$. We choose $\tau$ such that $2s'\cosh\tau$ is $0$ or $\pi$ modulo $2\pi$. Then both signs give the same number, and for one of the two choices it has distance at least $\frac\pi2$ from $\pi$.
+< 
+425,429c424
+< There is an $h\in[s'^{-1/2},2.7\,s'^{-1/2}]$ such that $|f(\Gamma+ih)|\ge\frac12$ and, with $D$ and $\theta$ from \eqref{eq:Dtheta} for $\tau=h$,
+< \begin{equation}\label{eq:logf}
+< \tfrac12\log(2\cosh D+2\cos\theta)\ge\tfrac12|D|-\tfrac54e^{-|D|}
+< \end{equation}
+< for all $\Gamma\in\R$.
+---
+> There is an $h\in\{h_0,2h_0,3h_0\}$ with $|f(\Gamma+ih)|\ge\frac12s'h_0^2$ for all $\Gamma\in\R$.
+433c428
+< Note that $h\le2.7\cdot33^{-1/2}\le0.4701$. Let $P=0$ if $\cos\beta\ge0$ and $P=\pi$ if $\cos\beta<0$. So $\cos(P+\beta)=|\cos\beta|\ge0$. The function $\cosh\tau-\frac{\tau^2}2$ increases for $\tau\ge0$. Hence $2s'\cosh\tau$ increases on $[s'^{-1/2},2.7\,s'^{-1/2}]$ by at least $2.7^2-1=6.29>2\pi$, and the interval contains an $h$ with
+---
+> Let $\delta_0=\frac12s'h_0^2$. Let $h$ be one of the three numbers, and suppose that $|f(\Gamma+ih)|<\delta_0$ for some $\Gamma$. We take $\tau=h$ in \eqref{eq:Dtheta}. By \eqref{eq:modf}, $|D|\le1.01\,\delta_0$ and $|2\cos\frac\theta2|\le1.01\,\delta_0$. The second inequality gives $\dist(\theta,\pi+2\pi\Z)\le\frac\pi2\cdot1.01\,\delta_0\le1.59\,\delta_0$. We write
+435c430
+< 2s'\cosh h\equiv P\pmod{2\pi}.
+---
+> D=2s'\sinh h\,(\sin w+\sigma),\qquad\sigma=\sigma(h)=\frac{h+\iota/2}{s'\sinh h}\in(0,0.07].
+437,441c432
+< We take this $h$. The number $\beta$ does not depend on the cell, so one $h$ serves all cells. It may depend on $\eps$.
+< 
+< \emph{Points with $|D|\ge1$.} By \eqref{eq:modf}, $|f|^2\ge e^{-2h-\iota}(2\cosh1-2)\ge0.42$. Moreover $2\cosh D-2=e^{|D|}(1-e^{-|D|})^2$, so the left side of \eqref{eq:logf} is at least $\frac{|D|}2+\log(1-e^{-|D|})$. Since $-\frac1x\log(1-x)$ increases on $(0,1)$ and is at most $1.247$ for $x=e^{-1}$, \eqref{eq:logf} follows.
+< 
+< \emph{Points with $|D|<1$.} Let $u=s'^{-1/2}\le33^{-1/2}$. We have $2s'\sinh h\,|\sin w|\le1+2h+\iota$. The function $(1+2\tau+\iota)/\sinh\tau$ decreases for $\tau>0$, because $\tanh\tau\le\tau$. Since $h\ge u$ and $s'\sinh u\ge s'u=\frac1u$, we get $|\sin w|\le\bigl(\frac12+u+\frac\iota2\bigr)u$. Write $w=m\pi+\delta$ with $m\in\Z$ and $|\delta|\le\frac\pi2$. Then $|\delta|\le\delta^*:=\arcsin\bigl((\frac12+u+\frac\iota2)u\bigr)$ and $\cos w=(-1)^m\cos\delta$. Since $P\in\{0,\pi\}$, also $(-1)^m2s'\cosh h\equiv P$ modulo $2\pi$. So $\theta\equiv P+\beta+r$ with
+---
+> So $|\sin w+\sigma|\le\frac{0.51\,\delta_0}{s'h}\le h_0$. Hence $|\cos w|\ge0.99$, and modulo $2\pi$ the number $w$ has distance at most $\frac{0.52\,\delta_0}{s'h}$ from $w_1=-\arcsin\sigma$ or from $w_2=\pi+\arcsin\sigma$. On the segment between $w$ and this $w_i$ we also have $|D|\le1.01\,\delta_0$, and there
+443c434
+< r=-(-1)^m2s'\cosh h\,(1-\cos\delta)-2\delta,\qquad|r|\le\cosh(2.7\,u)\Bigl(\frac{\delta^*}u\Bigr)^2+2\delta^*\le0.7432 .
+---
+> \Bigl|\frac{d\theta}{dw}\Bigr|=\bigl|2s'\cosh h\sin w+2\bigr|=\bigl|D\coth h-2(h+\tfrac\iota2)\coth h+2\bigr|\le\frac{1.01}h(1.01\,\delta_0+\iota)+h^2 .
+445c436
+< The last bound holds because the expression increases with $u$; its value for $u=33^{-1/2}$ is less than $0.7432$. It follows that
+---
+> So $\theta$ changes on this segment by at most $\frac{0.52\,\delta_0}{s'h}\bigl(\frac{1.03\,\delta_0}h+\frac{1.01\,\iota}h+h^2\bigr)\le0.3\,\delta_0$, because $\frac{\delta_0}{s'h^2}\le\frac12$, $\frac\iota{h^2}\le h_0$. The value of $\theta$ at $w_1$ is $\beta+\Phi(h)$, and at $w_2$ it is $\beta-\Phi(h)$ modulo $2\pi$, where
+447c438
+< \cos\theta=\cos(P+\beta)\cos r-\sin(P+\beta)\sin r\ge-\sin0.7432\ge-0.6768,
+---
+> \Phi(h)=2s'\cosh h\sqrt{1-\sigma(h)^2}+2\arcsin\sigma(h).
+449c440,452
+< and $|f|^2\ge e^{-0.9403}(2-1.3536)\ge0.252>\frac14$. For \eqref{eq:logf} we have to show that $\frac12\log(2\cosh t-1.3536)-\frac t2+\frac54e^{-t}\ge0$ for $0\le t\le1$. On an interval $[t_1,t_2]$ the left side is at least $\frac12\log(2\cosh t_1-1.3536)-\frac{t_2}2+\frac54e^{-t_2}$. For the intervals $[0,\frac12]$, $[\frac12,\frac34]$, $[\frac34,1]$ this is at least $0.28$, $0.16$ and $0.06$.
+---
+> It follows that
+> \begin{equation}\label{eq:bad}
+> \dist\bigl(\beta\pm\Phi(h),\pi+2\pi\Z\bigr)<2\delta_0=s'h_0^2\qquad\text{for one of the two signs.}
+> \end{equation}
+> Since $\sigma'(h)=\frac{1-s'\sigma\cosh h}{s'\sinh h}$ we get
+> \[
+> \Phi'(h)=2s'\sinh h\sqrt{1-\sigma^2}+\frac{2(1-s'\sigma\cosh h)^2}{s'\sinh h\sqrt{1-\sigma^2}} ,\qquad |1-s'\sigma\cosh h|=\bigl|1-(h+\tfrac\iota2)\coth h\bigr|\le h^2 .
+> \]
+> So $1.99\,s'h\le\Phi'(h)\le2.01\,s'h$ for $h_0\le h\le3h_0$. Let $h<h'$ be two of the three numbers. Then $h'^2-h^2\in\{3h_0^2,5h_0^2,8h_0^2\}$ and
+> \[
+> 2.9\,s'h_0^2\le\Phi(h')-\Phi(h)\le8.1\,s'h_0^2 .
+> \]
+> If \eqref{eq:bad} held for $h$ and for $h'$ with the same sign, then $\Phi(h')-\Phi(h)$ would have distance less than $2s'h_0^2$ from $2\pi\Z$. This is impossible, because $10.1\,s'h_0^2<2\pi$. So each sign excludes at most one of the three numbers, and one of them remains.
+452,453c455,459
+< \subsection{The mean value on the line}\label{subsec:mean}
+< Let $h$ be as in Lemma~\ref{lem:heights}, and put $B=s'\sinh h$ and $m(h)=\frac1{2\pi}\int_0^{2\pi}\log|f(\Gamma+ih)|\,d\Gamma$. We have $B\ge s'h\ge s'^{1/2}\ge\sqrt{33}$.
+---
+> \subsection{Mean values on horizontal lines}\label{subsec:mean}
+> For $\tau\ge0$ let $m(\tau)=\frac1{2\pi}\int_0^{2\pi}\log|f(\Gamma+i\tau)|\,d\Gamma$. With the Bessel functions $J_n$ let
+> \[
+> \mathfrak K(S)=\sum_{k=1}^\infty\frac{|J_{2k}(2kS)|}k .
+> \]
+456c462,465
+< $m(h)\ge\frac{2B}\pi-h-\frac\iota2-\frac{0.502}B$.
+---
+> We have $\mathfrak K(S)\le1.48\,S^{-1/2}$ for $S\ge14.9$, and for $0\le\tau\le1$
+> \[
+> -\mathfrak K(s'\cosh\tau)-\tau-\tfrac\iota2\ \le\ m(\tau)\ \le\ \mathfrak K(s')+\tau(1.2\,s'+2).
+> \]
+460c469
+< By \eqref{eq:modf} and \eqref{eq:logf}, $\log|f|\ge-h-\frac\iota2+\frac{|D|}2-\frac54e^{-|D|}$. Here $\frac{|D|}2=|B\sin w+h+\frac\iota2|$. Since $|X+c|+|-X+c|\ge2|X|$, its mean over $w$ is at least the mean of $|B\sin w|$, that is $\frac{2B}\pi$. For the mean of $e^{-|D|}$ we use that $t=\sin w$ has the density $\frac1{\pi\sqrt{1-t^2}}$ on $(-1,1)$. For $|t|\le\frac12$ this is at most $\frac2{\sqrt3\,\pi}$, and $\int_\R e^{-|2Bt+2h+\iota|}dt=\frac1B$. The set $|t|>\frac12$ has the probability $\frac23$, and there $|D|\ge B-2h-\iota\ge B-1$. Since $Be^{-B}$ decreases for $B\ge1$, the mean of $e^{-|D|}$ is at most
+---
+> \emph{Bessel functions.} Let $n\ge1$ and $u(t)=\sqrt t\,J_n(t)$. Then $u''+Gu=0$ with $G(t)=1-\frac{n^2-1/4}{t^2}$, and $(Gu^2+u'^2)'=G'u^2\ge0$ for $t>0$. For $t\to\infty$ the functions $u$ and $u'$ are $\sqrt{\frac2\pi}\cos(t-\frac{n\pi}2-\frac\pi4)+O(\frac1t)$ and $-\sqrt{\frac2\pi}\sin(t-\frac{n\pi}2-\frac\pi4)+O(\frac1t)$, so $Gu^2+u'^2\to\frac2\pi$. Hence $Gu^2\le\frac2\pi$, that is $J_n(t)^2\le\frac2\pi\frac t{t^2-n^2}$ for $t>n$. For $n=2k$ and $t=2kS$ this gives
+462c471
+< \frac1B\Bigl(\frac2{\sqrt3\,\pi}+\frac23\,e\,\sqrt{33}\,e^{-\sqrt{33}}\Bigr)\le\frac{0.401}B .\qedhere
+---
+> |J_{2k}(2kS)|\le\frac1{\sqrt{\pi k}}\,\frac1{\sqrt S}\,\Bigl(1-\frac1{S^2}\Bigr)^{-1/2}\qquad(S>1).
+463a473,481
+> With $\sum k^{-3/2}=\zeta(\frac32)<2.6124$ the first statement follows.
+> 
+> \emph{Fourier series.} Let $S>1$, $0\le r\le1$ and $\vartheta(w)=2S\cos w-2w+\beta$. From $\frac1{2\pi}\int_0^{2\pi}e^{i(t\cos w-nw)}dw=i^nJ_n(t)$ and $\log|1+re^{i\vartheta}|=\Re\sum_{k\ge1}\frac{(-1)^{k+1}}kr^ke^{ik\vartheta}$, $r<1$, we get
+> \begin{equation}\label{eq:kapteyn}
+> \frac1{2\pi}\int_0^{2\pi}\log\bigl|1+re^{i\vartheta(w)}\bigr|\,dw=-\sum_{k=1}^\infty\frac{r^k}kJ_{2k}(2kS)\cos(k\beta)
+> \end{equation}
+> for $r<1$. It holds for $r=1$ too: we have $\sqrt r\,|1+e^{i\vartheta}|\le|1+re^{i\vartheta}|\le2$, the function $\log|1+e^{i\vartheta(w)}|$ is integrable because $\vartheta$ is real analytic and not constant, and the series converges absolutely. So the modulus of \eqref{eq:kapteyn} is at most $\mathfrak K(S)$ for $0\le r\le1$.
+> 
+> \emph{Bounds for $m$.} Let $M(\tau)=m(\tau)+\tau+\frac\iota2$. By \eqref{eq:modf}, $M(\tau)$ is the mean of $\frac12\log(4\sinh^2\frac D2+4\cos^2\frac\theta2)\ge\log|1+e^{i\theta}|$ over $w\in[0,2\pi]$. This gives the lower bound for $m$. For the upper bound note that $M(\tau)-\frac\iota2$ is the mean of $\log|e^{-iz}f(z)|$ over a period of the line $\Im z=\tau$. The function $e^{-iz}f(z)$ is entire and $2\pi$-periodic, so $M$ is convex, and $M(\tau)\le(1-\tau)M(0)+\tau M(1)$. For $\tau=0$ we have $D=\iota$ and $2\cosh\iota+2\cos\theta=e^\iota|1+e^{-\iota}e^{i\theta}|^2$, so $M(0)\le\frac\iota2+\mathfrak K(s')$. For $\tau=1$ we use $\frac12\log(2\cosh D+2\cos\theta)\le\frac{|D|}2+\log2$ and get $M(1)\le s'\sinh1+1+\frac\iota2+\log2\le1.2\,s'+2$.
+469c487
+< Let $h$ be as in Lemma~\ref{lem:heights}. Then $\ell\cL(h)\ge2\log|a|+m(h)+2h-\iota-10^{-50}$.
+---
+> Let $h$ be as in Lemma~\ref{lem:heights}. Then $\bigl|\ell\cL(h)-\frac{s^2}4-m(h)\bigr|\le9h_0$.
+473c491
+< In this proof $\tau=h$. So $|e^{iz_K^\pm}|=e^{-h}$, $|\Im\zeta(z_K)|\le s'\sinh h\le\frac s2$, and $\|\mathbf e_K\|,\|\ell_K\|\le1.9$. Since $|\kappa_1|=|\frac{b_1b_4}{a_1a_3}|$, the number
+---
+> In this proof $\tau=h$. So $|e^{iz_K^\pm}|=e^{-h}$, $|\Im\zeta(z_K)|\le s'\sinh h\le0.01$, and $\|\mathbf e_K\|,\|\ell_K\|\le1.5$. Since $|\kappa_1|=|\frac{b_1b_4}{a_1a_3}|$, the number
+477c495
+< Recall that $\mathcal C_{K+1}$ is the left neighbour of $\mathcal C_K$. Let $\omega=e^{-s^2/8}$. For $s\ge35$ and because of $h\ge(1.01\,s)^{-1/2}$ we have
+---
+> Recall that $\mathcal C_{K+1}$ is the left neighbour of $\mathcal C_K$. Let $\delta_0=\frac12s'h_0^2\ge7h_0^2$ and $\omega=\frac{2g}{\delta_0}$. Because of $g\le1.01\,h_0^4$ we have
+479c497
+< \omega\le10^{-60}h,\qquad g\,e^{s/2}\le10^{-55}\omega h .
+---
+> \frac g{\delta_0}\le0.15\,h_0^2,\qquad\frac g{\delta_0h}\le0.15\,h_0,\qquad\frac\omega h\le0.3\,h_0 .
+484c502
+< T_K^{\rm ex}v=\mu_K(\mathbf e_K+r'),\qquad\|r'\|\le\omega,\qquad\mu_K=a_1a_3\,p_K\,f(z_K)\,(1+\eta_K),\quad|\eta_K|\le10^{-55} .
+---
+> T_K^{\rm ex}v=\mu_K(\mathbf e_K+r'),\qquad\|r'\|\le\omega,\qquad\mu_K=a_1a_3\,p_K\,f(z_K)\,(1+\eta_K),\quad|\eta_K|\le h_0 .
+486c504
+< We use \eqref{eq:TKv} and put $\mu_K=a_1a_3[(\ell_Kv)f(z_K)+\rho_1]$. Here $|v_2|\le1.7$, so $|\rho_1|\le1.7\,g\,e^{s/2}$. Moreover $\ell_Kv=p_K+\ell_Kr$ with $|\ell_Kr|\le1.9\,\omega$, and $|f(z_K)|\ge\frac12$. So
+---
+> We use \eqref{eq:TKv} and put $\mu_K=a_1a_3[(\ell_Kv)f(z_K)+\rho_1]$. Here $|v_2|\le1.02$, so $|\rho_1|\le1.1\,g$. Moreover $\ell_Kv=p_K+\ell_Kr$ with $|\ell_Kr|\le1.5\,\omega$, and $|f(z_K)|\ge\delta_0$. So
+488c506
+< |\eta_K|\le\frac{1.9\,\omega}h+\frac{3.4\,g\,e^{s/2}}h\le10^{-55},\qquad|\mu_K|\ge\frac{0.49}g|p_K| .
+---
+> |\eta_K|\le\frac{1.5\,\omega}h+\frac{1.1\,g}{h\delta_0}\le h_0,\qquad|\mu_K|\ge0.99\,\frac{\delta_0}g|p_K| .
+490c508
+< The vector $r'=\mu_K^{-1}\bigl[(0,\rho_2)^T+(T_K^{\rm ex}-T_K)v\bigr]$ satisfies, by $|\rho_2|\le e^{s/2}(|\ell_Kv|+1.7\,g)$, $\|v\|\le2$ and \eqref{eq:choiceeps},
+---
+> The vector $r'=\mu_K^{-1}\bigl[(0,\rho_2)^T+(T_K^{\rm ex}-T_K)v\bigr]$ satisfies, by $|\rho_2|\le1.02\,|\ell_Kv|+1.1\,g$ and \eqref{eq:choiceeps},
+492c510
+< \|r'\|\le\frac g{0.49\,|p_K|}\Bigl(e^{s/2}\bigl(|p_K|+1.9\,\omega+1.7\,g\bigr)+\frac1{50}\Bigr)\le\frac g{0.49}\Bigl(1.01\,e^{s/2}+\frac1{50h}\Bigr)\le3\,g\,e^{s/2}\le\omega .
+---
+> \|r'\|\le\frac g{0.99\,\delta_0}\cdot\frac{1.02\,|p_K|+1.6\,\omega+1.1\,g+1.6\,\varpi}{|p_K|}\le\frac g{0.99\,\delta_0}(1.02+0.02+h_0)\le\frac{2g}{\delta_0}=\omega .
+495c513
+< \emph{Many cells.} Let $x,y$ be given and let $P_N$ be the product of the matrices $T_K^{\rm ex}$ over the first $N$ complete cells to the right of $0$, $K=K_0,K_0-1,\dots,K_0-N+1$. By \eqref{eq:onecell} the vector $P_N\mathbf e_{K_0+1}$ is $\bigl(\prod_{i<N}\mu_{K_0-i}\bigr)(\mathbf e_{K_0-N+1}+r_N)$ with $\|r_N\|\le\omega$. Its last factor has norm at least $\frac12$. So
+---
+> \emph{Many cells.} Let $x,y$ be given and let $P_N$ be the product of the matrices $T_K^{\rm ex}$ over the first $N$ complete cells to the right of $0$, $K=K_0,K_0-1,\dots,K_0-N+1$. By \eqref{eq:onecell} the vectors $u_j=P_j\mathbf e_{K_0+1}$ are $\bigl(\prod_{i<j}\mu_{K_0-i}\bigr)(\mathbf e_{K_0-j+1}+r_j)$ with $\|r_j\|\le\omega$. We have $\frac12\le\|\mathbf e_K+r_j\|\le2$ and $|\mu_K|\ge0.99\,\frac{\delta_0h}g\ge\frac1{h_0}$. So
+497c515
+< \log\|P_N\|\ge\sum_{i<N}\log|\mu_{K_0-i}|-2 .
+---
+> C_2^{-1}\prod_{i<N}|\mu_{K_0-i}|\le\|P_N\|\le C_2\prod_{i<N}|\mu_{K_0-i}|
+498a517
+> with a constant $C_2$ that does not depend on $N,x,y$. The left inequality is clear. For the right one let $v\in\C^2$ and write $P_jv=\gamma_ju_j+v_j$ with $v_j$ orthogonal to $u_j$. Since $\det P_j=1$, $\|v_j\|\|u_j\|=|\det(\mathbf e_{K_0+1},v)|\le1.5\,\|v\|$. Applying the matrix of the next cell we get $|\gamma_{j+1}-\gamma_j|\|u_{j+1}\|\le\|T^{\rm ex}_{K_0-j}\|\|v_j\|$. The norms of the matrices $T_K^{\rm ex}$ are bounded, uniformly in $K,x,y$, and $\|u_j\|$ grows at least like $(4h_0)^{-j}$. So $\sum_j|\gamma_{j+1}-\gamma_j|\le C\|v\|$, hence $|\gamma_N|\le C\|v\|$ and $\|P_Nv\|\le C\|v\|\|u_N\|$.
+502c521
+< \log|\mu_K|\ge2\log|a|+\log|f(z_K)|+\log|p_K|-10^{-54}.
+---
+> \log|\mu_K|=2\log|a|+\log|f(z_K)|+\log|p_K|+O^*(1.1\,h_0),
+504c523,527
+< We have $z_K=2\pi y+ih+c$ and $z_K^++z_{K+1}^-=4\pi y+2ih+c'$ with real numbers $c,c'$ that do not depend on $y$. So $\int_0^1\log|f(z_K)|\,dy=m(h)$, and by Jensen's formula and \eqref{eq:pK} $\int_0^1\log|p_K|\,dy=2h-\iota$. The transfer matrix $M_n(x,y;h)$ differs from the product over the complete cells in $[1,n]$ by factors that are bounded together with their inverses, uniformly in $n,x,y$ (the incomplete cells at the ends and the change of variables in Section~\ref{subsec:interaction}). The number of complete cells is $\frac n\ell+O(1)$. So \eqref{eq:PN} gives the lemma.
+---
+> where $O^*(t)$ is a number of modulus at most $t$. We have $z_K=2\pi y+ih+c$ and $z_K^++z_{K+1}^-=4\pi y+2ih+c'$ with real numbers $c,c'$ that do not depend on $y$. So $\int_0^1\log|f(z_K)|\,dy=m(h)$, and by Jensen's formula and \eqref{eq:pK} $\int_0^1\log|p_K|\,dy=2h-\iota$. The transfer matrix $M_n(x,y;h)$ differs from the product over the complete cells in $[1,n]$ by factors that are bounded together with their inverses, uniformly in $n,x,y$ (the incomplete cells at the ends and the change of variables in Section~\ref{subsec:interaction}). The number of complete cells is $\frac n\ell+O(1)$. So \eqref{eq:PN} gives
+> \[
+> \ell\cL(h)=2\log|a|+m(h)+2h-\iota+O^*(1.1\,h_0).
+> \]
+> By \eqref{eq:choiceT} the difference between the right side and $\frac{s^2}4+m(h)$ is at most $\varpi+6h_0+\iota+1.1\,h_0\le9h_0$.
+509,513c532
+< \emph{Upper bounds.} Let $0\le\tau\le1$. The moduli of the entries of $M_+(z_K^+)$ and of the transposed matrix of $M_-(z_K^-)$ are at most those of $|a|\bigl(\begin{smallmatrix}1&e^\tau\\e^{-\tau}&1\end{smallmatrix}\bigr)$, a matrix of norm $|a|(e^\tau+e^{-\tau})$. Further $\|e^{i\zeta\sigma_3}\|=e^{|\Im\zeta|}$ and $|\Im\zeta(z_K)|=s'\sinh\tau\,|\sin(\Gamma_K+\phi_0)|$. So $\log\|T_K\|$ is at most
+< \[
+< 2\log|a|+2\log(2\cosh\tau)+s'\sinh\tau\,|\sin(\Gamma_K+\phi_0)| ,
+< \]
+< and the same with the additional term $10^{-100}$ is a bound for $\log\|T_K^{\rm ex}\|$. For fixed $x$ the mean over $y$ of $|\sin(\Gamma_K+\phi_0)|$ is $\frac2\pi$. Hence
+---
+> \emph{A bound at $\tau=1$.} The moduli of the entries of $M_+(z_K^+)$ and of the transposed matrix of $M_-(z_K^-)$ are at most those of $|a|\bigl(\begin{smallmatrix}1&e^\tau\\e^{-\tau}&1\end{smallmatrix}\bigr)$, a matrix of norm $|a|(e^\tau+e^{-\tau})$. For $\tau=1$ we have $\|e^{i\zeta\sigma_3}\|\le e^{s'\sinh1}$. So $\log\|T_K^{\rm ex}\|\le2\log|a|+2\log(e+e^{-1})+s'\sinh1+\varpi$, and
+515c534
+< \ell\cL(\tau)\le2\log|a|+2\log(2\cosh\tau)+\tfrac2\pi s'\sinh\tau+10^{-100}\qquad(0\le\tau\le1).
+---
+> \ell\cL(1)\le\frac{s^2}4+1.2\,s'+3 .
+517d535
+< For $\tau=0$ this gives $\ell L(E)\le\frac{s^2}4+\frac1{100}+2\log2+10^{-100}\le\frac{s^2}4+1.4$.
+519c537
+< \emph{Lower bound.} Let $h$ be as in Lemma~\ref{lem:heights}. So $2h\le0.9402$. The function $\cL$ is convex and even (Lemma~\ref{lem:convex}), and $\cL(0)=L(E)$. Hence
+---
+> \emph{Conclusion.} The function $\cL$ is convex and even (Lemma~\ref{lem:convex}), and $\cL(0)=L(E)$. With $h$ as in Lemma~\ref{lem:heights} it follows that
+521c539
+< L(E)\ge2\cL(h)-\cL(2h).
+---
+> L(E)\le\cL(h)\le(1-h)L(E)+h\,\cL(1).
+523c541
+< We insert Lemmas~\ref{lem:growth} and \ref{lem:bessel} and \eqref{eq:one} for $\tau=2h$. Since $\frac2\pi s'\sinh2h=\frac{4B}\pi\cosh h$, the result is
+---
+> Let $\mathfrak K$ be the larger one of the numbers $\mathfrak K(s')$ and $\mathfrak K(s'\cosh h)$. By Lemma~\ref{lem:bessel} and $s'\ge s-\varpi$ it is at most $1.481\,s^{-1/2}<0.4$. The first inequality in \eqref{eq:conv} and Lemmas~\ref{lem:growth} and \ref{lem:bessel} give
+525c543
+< \ell L(E)\ge2\log|a|-\tfrac{4B}\pi(\cosh h-1)+2\bigl(h-\log\cosh2h\bigr)-2\log2-\tfrac{1.004}B-10^{-49}.
+---
+> \ell L(E)\le\frac{s^2}4+m(h)+9h_0\le\frac{s^2}4+\mathfrak K+h_0(3.6\,s'+15).
+527,532c545,549
+< \begin{itemize}
+< \item With $u=s'^{-1/2}\le33^{-1/2}$ we have $\frac{4B}\pi(\cosh h-1)\le\frac4\pi u^{-2}\sinh(2.7\,u)(\cosh(2.7\,u)-1)$. This increases with $u$, and it is at most $2.305$.
+< \item The function $\tau-\log\cosh2\tau$ is concave, vanishes at $0$ and is positive at $0.4701$. So $h-\log\cosh2h\ge0$.
+< \item $\frac{1.004}B\le\frac{1.004}{\sqrt{33}}\le0.175$, and $2\log|a|\ge\frac{s^2}4-\frac1{100}$.
+< \end{itemize}
+< Altogether
+---
+> In the same way $\ell\cL(h)\ge\frac{s^2}4-\mathfrak K-h-\frac\iota2-9h_0\ge\frac{s^2}4-\mathfrak K-13h_0$, and the second inequality in \eqref{eq:conv} together with \eqref{eq:one} gives
+> \[
+> \ell L(E)\ge\frac{\frac{s^2}4-\mathfrak K-13h_0-h\bigl(\frac{s^2}4+1.2\,s'+3\bigr)}{1-h}=\frac{s^2}4-\frac{\mathfrak K+13h_0+h(1.2\,s'+3)}{1-h}\ge\frac{s^2}4-\mathfrak K-h_0(4s+26).
+> \]
+> For $s\ge15$ we have $h_0(4s+26)=e^{-s^2/16}(4s+26)\le0.01\,s^{-1/2}$. Hence
+534c551
+< -3.88\le\ell L(E)-\frac{s^2}4\le1.4 .
+---
+> \Bigl|\ell L(E)-\frac{s^2}4\Bigr|\le\frac3{2\sqrt s} .
+536c553
+< Since $\ell L_*(E)=\frac{s^2}4$ and $s=\frac A{2\sin\kappa}\ge\frac A2$, this gives $-\frac{62.1}{A^2}\le\frac{L(E)}{L_*(E)}-1\le\frac{22.4}{A^2}$. \qed
+---
+> Since $\ell L_*(E)=\frac{s^2}4$ and $s=\frac A{2\sin\kappa}\ge\frac A2$, this gives $\bigl|\frac{L(E)}{L_*(E)}-1\bigr|\le6s^{-5/2}\le6\cdot2^{5/2}A^{-5/2}<34\,A^{-5/2}$. \qed
+539c556
+< The error in \eqref{eq:final} is probably not $O(1)$ but $O(s^{-1/2})$. If the upper bounds are replaced by the exact growth as in Lemma~\ref{lem:growth}, one expects
+---
+> The proof gives the next term. Let $\beta$ be the real number defined before \eqref{eq:Dtheta}. It depends on $\frac pq,\eps,A,\kappa$ and on the choice of $T$, but not on $x,y$. In the proof of Lemma~\ref{lem:bessel} we now keep the series \eqref{eq:kapteyn} instead of its bound $\mathfrak K$. This gives a lower and an upper bound for $m(h)$, and both differ from
+541c558
+< \ell L(E)=\frac{s^2}4-\sum_{k=1}^\infty\frac1kJ_{2k}(2ks)\cos(k\beta)+o(1)\qquad(\eps\to0)
+---
+> -\sum_{k=1}^\infty\frac1kJ_{2k}(2ks)\cos(k\beta)
+543c560,564
+< with Bessel functions $J_{2k}$; the series is the mean of $\log|f|$ on the real line. This is not proved here.
+---
+> by at most $C(sh_0+\varpi^{1/2})$. To see this compare the terms with $k\le N$ and $k>N$ separately; for the first ones use $|J_{2k}'(2kS)|\le Ck^{-1/2}$, which follows from $Gu^2+u'^2\le\frac2\pi$, and choose $N$ appropriately. So for every $\delta'>0$, if $\eps_0$ is small enough depending on $q,\rho,A_1,\delta'$,
+> \begin{equation}\label{eq:next}
+> \ell L(E)=\frac{s^2}4-\sum_{k=1}^\infty\frac1kJ_{2k}(2ks)\cos(k\beta)+O^*\bigl(Cse^{-s^2/16}+\delta'\bigr).
+> \end{equation}
+> The series is $O(s^{-1/2})$, and this order is attained. Indeed, if we multiply it by $\cos\beta$ and integrate over $\beta\in[0,2\pi]$, we get $\pi J_2(2s)$. So its largest modulus is at least $\frac\pi4|J_2(2s)|$, and this is at least $cs^{-1/2}$ if $s$ is large and $|\cos(2s-\frac{5\pi}4)|\ge\frac12$. Now fix $\frac pq,\kappa,A,T$. The phases $\chi_i$ in $\kappa_1$ are integrals of \eqref{eq:drift}; they are continuous in $\eps$ and $O(\log\frac1\eps)$. By \eqref{eq:second} and \eqref{eq:zpm} we have $\chi'\equiv-\frac{2\pi r\mathsf k}q-\frac{2\pi\varrho^2}{q^2\eps}$ modulo $2\pi$. So $\beta$ can be chosen as a continuous function of $\eps$ with $\beta-\frac{2\pi\varrho^2}{q^2\eps}=O(\log\frac1\eps)$, and it takes every value modulo $2\pi$ for arbitrarily small $\eps$. Hence the power $A^{-5/2}$ in \eqref{eq:main} is optimal.
+558c579
+< \emph{(a)} We apply Theorem~\ref{thm:main} with $q=1$, $\eps=\alpha$ and $A=\lambda/\sqrt\alpha\in[70,A_1]$. If $\lambda\le\lambda_0:=70\sqrt{\eps_0(1,\rho,A_1)}$, then $\alpha\le\frac{\lambda^2}{4900}\le\eps_0$. For $q=1$ the condition $\|\frac{2\kappa}\pi\|_\T\ge\rho$ means $2\sin\frac{\pi\rho}2\le|E|\le2\cos\frac{\pi\rho}2$. The complement of this set of energies in $\R$ consists of three intervals, and $N_0$ gives it the mass $2\rho$. By \eqref{eq:ids} the mass for $N_\lambda$ is at most $3\rho$, if we choose $\lambda_0$ small enough depending on $\rho$.
+---
+> \emph{(a)} We apply Theorem~\ref{thm:main} with $q=1$, $\eps=\alpha$ and $A=\lambda/\sqrt\alpha\in[30,A_1]$. If $\lambda\le\lambda_0:=30\sqrt{\eps_0(1,\rho,A_1)}$, then $\alpha\le\frac{\lambda^2}{900}\le\eps_0$. For $q=1$ the condition $\|\frac{2\kappa}\pi\|_\T\ge\rho$ means $2\sin\frac{\pi\rho}2\le|E|\le2\cos\frac{\pi\rho}2$. The complement of this set of energies in $\R$ consists of three intervals, and $N_0$ gives it the mass $2\rho$. By \eqref{eq:ids} the mass for $N_\lambda$ is at most $3\rho$, if we choose $\lambda_0$ small enough depending on $\rho$.
+562c583
+< \emph{(c)} For $n\ge1$ let $\rho_n=\frac1{16n}$. Choose $\eps_n(q)\le\eps_0(q,\rho_n,70+n)$ such that $\lambda_n(q):=(70+n)\sqrt{q\,\eps_n(q)}$ satisfies $\lambda_n(q)\le\frac1n$ and $C(2q+3)\sqrt{\lambda_n(q)}\le\frac1{2n}$ with the constant $C$ of \eqref{eq:ids}. The set $\mathcal O_n=\bigcup_{p/q}\{\alpha:0<|\alpha-\frac pq|<\eps_n(q)\}$ is open, and it is dense, because every rational number is a limit of points of it. So $\cG=\bigcap_n\mathcal O_n\setminus\mathbb Q$ is a dense $G_\delta$ set. Let $\alpha\in\cG$, $\delta\in(0,1)$, and let $n\ge70$ be so large that $\frac1n\le\delta$ and $63\,(\frac{70+n}2)^{-2}\le\delta$. There is a fraction $\frac pq$ with $0<|\alpha-\frac pq|<\eps_n(q)$. Put $\lambda_1=\frac{70+n}2\sqrt{q|\alpha-\frac pq|}$ and $\cX=\cX_{\rho_n}(q)$. For $\lambda\in[\lambda_1,2\lambda_1]$ we have $70\le A\le70+n$ in Theorem~\ref{thm:main}, and the error in \eqref{eq:main} is at most $\delta$. The length of $\cX$ is at most $4\pi\rho_n<\frac1n$. By \eqref{eq:ids} the set $\cX\cup(\R\setminus[-2,2])$, a union of at most $2q+3$ intervals, has the mass at most $2\rho_n+\frac1{2n}<\frac1n$ for $N_\lambda$. Finally $\lambda_1\le\frac1n$, and $n$ can be chosen arbitrarily large. \qed
+---
+> \emph{(c)} For $n\ge1$ let $\rho_n=\frac1{16n}$. Choose $\eps_n(q)\le\eps_0(q,\rho_n,30+n)$ such that $\lambda_n(q):=(30+n)\sqrt{q\,\eps_n(q)}$ satisfies $\lambda_n(q)\le\frac1n$ and $C(2q+3)\sqrt{\lambda_n(q)}\le\frac1{2n}$ with the constant $C$ of \eqref{eq:ids}. The set $\mathcal O_n=\bigcup_{p/q}\{\alpha:0<|\alpha-\frac pq|<\eps_n(q)\}$ is open, and it is dense, because every rational number is a limit of points of it. So $\cG=\bigcap_n\mathcal O_n\setminus\mathbb Q$ is a dense $G_\delta$ set. Let $\alpha\in\cG$, $\delta\in(0,1)$, and let $n\ge30$ be so large that $\frac1n\le\delta$ and $34\,(\frac{30+n}2)^{-5/2}\le\delta$. There is a fraction $\frac pq$ with $0<|\alpha-\frac pq|<\eps_n(q)$. Put $\lambda_1=\frac{30+n}2\sqrt{q|\alpha-\frac pq|}$ and $\cX=\cX_{\rho_n}(q)$. For $\lambda\in[\lambda_1,2\lambda_1]$ we have $30\le A\le30+n$ in Theorem~\ref{thm:main}, and the error in \eqref{eq:main} is at most $\delta$. The length of $\cX$ is at most $4\pi\rho_n<\frac1n$. By \eqref{eq:ids} the set $\cX\cup(\R\setminus[-2,2])$, a union of at most $2q+3$ intervals, has the mass at most $2\rho_n+\frac1{2n}<\frac1n$ for $N_\lambda$. Finally $\lambda_1\le\frac1n$, and $n$ can be chosen arbitrarily large. \qed
+756c777
+< The computations of this section are not part of the proofs. For $\frac pq\in\{\frac01,\frac12,\frac13,\frac25\}$ we followed one solution of $H\psi=E\psi$ along an orbit of the skew-shift with random $(x,y)$, in double precision, and measured its growth. The phases of the potential were computed as integers modulo $2^{64}$, without accumulation of rounding errors. The number in parentheses is the standard error, computed from $20$ blocks of the orbit. The errors of the computation are not controlled rigorously. The values of $A$ in the right half of Table~\ref{tab:in} are in the range of Theorem~\ref{thm:main}, but the values of $\eps$ are not small enough for our proof, see the remark on $\eps_0$ after the theorem. So the tables test the formula and not the theorem.
+---
+> The computations of this section are not part of the proofs. For $\frac pq\in\{\frac01,\frac12,\frac13,\frac25\}$ we followed one solution of $H\psi=E\psi$ along an orbit of the skew-shift with random $(x,y)$, in double precision, and measured its growth. The phases of the potential were computed as integers modulo $2^{64}$, without accumulation of rounding errors. The number in parentheses is the standard error, computed from $20$ blocks of the orbit. The errors of the computation are not controlled rigorously. The values of $A$ in Table~\ref{tab:in} are in the range of Theorem~\ref{thm:main}, but the values of $\eps$ are not small enough for our proof, see the remark on $\eps_0$ after the theorem. So the tables test the formula and not the theorem.
+759,760c780
+< In the limit $\eps\to0$ the theorem allows for $L/L_*-1$ the bound $63A^{-2}$, that is $0.013$ for $A=70$, and \eqref{eq:final} is the corresponding bound for $\ell L-\frac{s^2}4$.
+< 
+---
+> In the limit $\eps\to0$ the theorem allows for $L/L_*-1$ the bound $34A^{-5/2}$, that is $0.0069$ for $A=30$ and $0.0008$ for $A=70$, and \eqref{eq:final} allows for $\ell L-\frac{s^2}4$ the bound $\frac3{2\sqrt s}$.
+783c803
+< Some of the deviations of $\ell L$ from $\frac{s^2}4$ are larger than the standard error. We think that this is an effect of the finite $\eps$. For example, for $\frac pq=\frac25$, $A=30$ and the smaller value $\eps=10^{-8}$ we found $138.38\ (0.05)$ and $73.34\ (0.04)$ in place of the numbers in the last two lines of the table.
+---
+> Some of the deviations of $\ell L$ from $\frac{s^2}4$ are larger than the standard error. We expect two reasons. First, a deviation of the size $s^{-1/2}$, which oscillates with $\eps$, remains for $\eps\to0$, see \eqref{eq:next}. Second, $\eps$ is not small enough. For example, for $\frac pq=\frac25$, $A=30$ and the smaller value $\eps=10^{-8}$ we found $138.38\ (0.05)$ and $73.34\ (0.04)$ in place of the numbers in the last two lines of the table.
+802c822
+< The proof was generated using Grok Bot using Grok Build. All proofs and computations were made by AI agents. A first version of Theorem~\ref{thm:main}, for $A\ge A_0$ with an absolute constant $A_0$ that was not computed and with a relative error $O(\frac{\log A}A)$, was checked by two other AI agents in two separate hostile audits. Both found it valid. One of them found the proof with explicit constants that is given in Sections~\ref{sec:height} and \ref{sec:proof}. This proof was checked by another AI agent in a further hostile audit, which found it valid. Theorem~\ref{thm:mean} was checked by another AI agent in one hostile audit. Remark~\ref{rem:soft} and the statement of Corollary~\ref{cor:dos} come from this agent; the proof of Corollary~\ref{cor:dos} has not been checked separately. There was no independent reconstruction of these results. No human has checked the proofs.
+---
+> The proof was generated using Grok Bot using Grok Build. All proofs and computations were made by AI agents. A first version of Theorem~\ref{thm:main}, for $A\ge A_0$ with an absolute constant $A_0$ that was not computed and with a relative error $O(\frac{\log A}A)$, was checked by two other AI agents in two separate hostile audits. Both found it valid. One of them found the formula \eqref{eq:modf} and derived from it a version with explicit constants ($A\ge70$, relative error $63A^{-2}$). Sections~\ref{sec:height} and \ref{sec:proof} use this formula at other heights. They were checked in a further hostile audit by another AI agent, which found them valid. The same agent checked Theorem~\ref{thm:mean} in one hostile audit. The proof that the power $A^{-5/2}$ is optimal (end of Remark~\ref{rem:next}), Remark~\ref{rem:soft} and the statement of Corollary~\ref{cor:dos} come from this agent; the proof of Corollary~\ref{cor:dos} has not been checked separately. There was no independent reconstruction of these results. No human has checked the proofs.

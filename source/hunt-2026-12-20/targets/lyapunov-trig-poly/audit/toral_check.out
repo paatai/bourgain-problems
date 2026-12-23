@@ -1,0 +1,22 @@
+TORAL_EXAMPLE, every trace: identity and period 1 exact for 1494 random pairs (A, w); 65 different traces, from -56 to 58, 719 of them with negative trace
+TORAL_EXAMPLE, even trace: identity and period 1 exact for 1077 random pairs (A, w); 40 different traces, from -56 to 58, 517 of them with negative trace
+TORAL_REMARK, odd trace: identity and period 1 exact for 417 random pairs (A, w); 25 different traces, from -29 to 39, 202 of them with negative trace
+negative control (a + 1 instead of a): True
+cat map, TORAL_EXAMPLE, w=(1,0): coefficients of exp(2 pi i k.x), k >= 0: {(0, 0): -1, (0, 1): 1, (1, 0): 1, (2, 1): 1, (3, 2): 1}
+cat map, TORAL_REMARK,  w=(1,0): {(0, 0): -1, (0, 1): 1, (1, -1): 1, (1, 1): 1, (2, 1): 1}
+cat map: a_remark((A-1)x) = a_example(x): True
+t = 3 and t = -3, all entries <= 6: remark with w = w'(A-1) resp. w'(A+1) equals example with w': True
+number of frequencies (including 0) of the two potentials, value at 0, number of negative coefficients:
+  t=  3: example 9, remark 9;  values at 0: 7, 7;  negative: 1, 1
+  t= -3: example 9, remark 9;  values at 0: 7, 7;  negative: 1, 1
+  t=  5: example 25, remark 55;  values at 0: 23, 23;  negative: 1, 16
+  t= -5: example 25, remark 55;  values at 0: 23, 23;  negative: 1, 16
+  t=  7: example 49, remark 161;  values at 0: 47, 47;  negative: 1, 57
+  t= -7: example 49, remark 161;  values at 0: 47, 47;  negative: 1, 57
+  t=  9: example 81, remark 351;  values at 0: 79, 79;  negative: 1, 136
+  t= -9: example 81, remark 351;  values at 0: 79, 79;  negative: 1, 136
+  t=  4: example 14 frequencies, value at 0: 14
+  t= -4: example 14 frequencies, value at 0: 14
+  t=  6: example 34 frequencies, value at 0: 34
+  t= -6: example 34 frequencies, value at 0: 34
+  t=  8: example 62 frequencies, value at 0: 62

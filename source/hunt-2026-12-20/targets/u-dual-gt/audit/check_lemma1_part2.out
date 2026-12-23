@@ -1,0 +1,5 @@
+n=2 N=8 M=32: |sum|phi_l|-1|<=4.4e-16, |phi_l(z_i)-delta|<=7.3e-16, spectra ok: True, max ||sum a_l phi_l||_U=1.250 (<=2), ||J||>=1.132 (<=3), ||P||>=0.734 (<=3), |PJ-I|<=6.7e-15, |S_K P - P S_L|<=6.9e-15, neg.coeff.<=5.8e-15
+n=3 N=18 M=72: |sum|phi_l|-1|<=6.7e-16, |phi_l(z_i)-delta|<=7.7e-15, spectra ok: True, max ||sum a_l phi_l||_U=1.214 (<=2), ||J||>=1.103 (<=3), ||P||>=0.683 (<=3), |PJ-I|<=2.8e-14, |S_K P - P S_L|<=2.0e-14, neg.coeff.<=1.9e-14
+n=4 N=32 M=128: |sum|phi_l|-1|<=6.7e-16, |phi_l(z_i)-delta|<=5.1e-15, spectra ok: True, max ||sum a_l phi_l||_U=1.202 (<=2), ||J||>=1.095 (<=3), ||P||>=0.814 (<=3), |PJ-I|<=2.9e-14, |S_K P - P S_L|<=5.2e-14, neg.coeff.<=4.4e-14
+n=5 N=50 M=200: |sum|phi_l|-1|<=6.7e-16, |phi_l(z_i)-delta|<=9.5e-15, spectra ok: True, max ||sum a_l phi_l||_U=1.191 (<=2), ||J||>=1.095 (<=3), ||P||>=0.688 (<=3), |PJ-I|<=3.2e-14, |S_K P - P S_L|<=7.6e-14, neg.coeff.<=7.9e-14
+exit 0

@@ -36,7 +36,7 @@
 
 \section{Statement}
 \subsection{Citation}
-\paragraph{Paper.} as ZA-037. Link: as ZA-037
+\paragraph{Paper.} {\sloppy J. Bourgain, "Some results on the bidisc algebra", Colloque en l'honneur de L. Schwartz (1983), Vol. 1, Ast{\'{e}}risque 131 (1985), 279--298. Link: \url{http://www.numdam.org/item?id=AST_1985__131__279_0}\par}
 \paragraph{Location.} p. 283, after Corollaries 4--5
 \paragraph{Year.} 1985.
 \paragraph{How the text was read.} journal pdf (numdam; image-checked)
@@ -51,7 +51,8 @@
 
 \subsection{Restatement}
 The quotation is the statement as recorded. The lines below separate that statement into a question and the definitions the quotation itself contains. Notation that the quotation does not define is the notation of the cited paper.
-\paragraph{Definitions.} The quotation does not isolate a separate list of definitions.
+\paragraph{Definitions.} The two results named in the quotation are on p.~282--283 of the paper. An \(\ell^1\)-multiplier of \(A(D^2)\) is a system of numbers \(\lambda_{mn}\ge0\) with \(\sum\lambda_{mn}|\hat f(m,n)|<\infty\) for every \(f\in A(D^2)\). Corollary 4 says that \(\lambda\) is an \(\ell^1\)-multiplier of \(A(D^2)\) if and only if it is square summable. Proposition 3 is an inequality for the double Riesz projection \(K\): if \(1<p<q\) and \(1/p=\theta+(1-\theta)/q\), then \(\|K[\alpha]\|_p\le C(p,q)\,\|\alpha\|_1^{\theta}\,\|K[\alpha]\|_q^{1-\theta}\).
+So there are two questions. (a) Is every \(\ell^1\)-multiplier of \(A(D^3)\) square summable? (b) Does the inequality hold for the threefold Riesz projection on \(\T^3\)? Bourgain asked both again in Trans. Amer. Math. Soc. 286 (1984) 313--337, Section 6, Problem 2 (p.~333), and noted there that a positive answer to (b) gives a positive answer to (a).
 \paragraph{Question.}
 \begin{question}
 $\ell{}${}$^{1}$-multipliers of $A(D^3)$, and the 3-fold Riesz projection
@@ -59,19 +60,44 @@ $\ell{}${}$^{1}$-multipliers of $A(D^3)$, and the 3-fold Riesz projection
 The catalog's one-line summary of the same question is: $\ell{}${}$^{1}$-multipliers of $A(D^3)$, and the 3-fold Riesz projection.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{OPEN}.
+Literature verdict recorded on 5~December 2026: \textbf{OPEN}; evidence corrected on 22~December 2026.
 
-Pointer in the status table: Kislyakov, AIF 38 (1988) (open for T$^{3}$).
+Pointer in the status table: Kislyakov, AIF 38 (1988), p.~157 (open for \(\T^n\), \(n\ge3\)); Rutsky, Zap. Nauchn. Sem. POMI 527 (2023), p.~158 (the polydisc is still open).
 
-\paragraph{Catalog}
+\paragraph{Catalog}\sloppy
 Bourgain, Ast{\'{e}}risque 131 (1985), p. 283: "Curiously, the characterization of $\ell{}${}$^{1}$-multipliers given in Cor. 4 seems unknown for the algebra A(D$^{3}$). The validity of Prop. 3 for the 3-fold Riesz-projection is not settled."
 \paragraph{Evidence}
-S. V. Kislyakov, "Fourier coefficients of continuous functions and a class of multipliers", Ann. Inst. Fourier 38 (1988) 147--183, p. 150: [pdf] "the most natural questions on interpolation inequalities for multipliers in the case of multidimensional tori 1" are open. It is unknown, for example, whether the inequality [formula garbled in the OCR] is true for M = \^{}(Z+)H $^{d}$ n \^{} 3. ... For n = 2 this inequality was proved by the author [7]." From context, M is the Riesz projection onto ($\mathbb{Z}${}$_{+}$)$^{n}$ and n $\ge{}$ 3.
+\begin{itemize}
+\item S. V. Kislyakov, "Fourier coefficients of continuous functions and a class of multipliers", Ann. Inst. Fourier 38 (1988) 147--183, p.~157: "[...] the most natural questions on interpolation inequalities for multipliers in the case of multidimensional tori \(\T^n\) are open. It is unknown, for example, whether the inequality
+\[\|Mf\|_{L^p(\T^n)}\le C\,\|f\|^{\alpha}_{L^1(\T^n)}\,\|Mf\|^{1-\alpha}_{L^2(\T^n)}\]
+is true for \(M=M_{(\Z_+)^n}\) and \(n\ge3\). See [8] for a discussion of this problem. For \(n=2\) this inequality was proved by the author [7]." Here \(M_{(\Z_+)^n}\) is the Riesz projection onto \((\Z_+)^n\).
+\item\sloppy Question (a) is older than Bourgain's paper. J. J. F. Fournier, "Extensions of a Fourier multiplier theorem of Paley, II", Studia Math. 64 (1979) 33--63 (DOI 10.4064/sm-64-1-33-63), calls the \(\ell^1\)-multipliers of \(A(D^N)\) Paley multipliers and writes in the abstract: "it remains unknown, when \(1<N<\infty\), whether every Paley multiplier belong to \(l^2(Z_+^N)\)." (For \(N=2\) the answer is Corollary 4 above.)
+\item \emph{Partial results on (a), from the same paper.} Let \(p\) be an \(\ell^1\)-multiplier of \(A(D^N)\), and let \(\|p\|\) be its norm. Theorem 5 (p.~40): if \(W\subset\Z_+^N\) is a proper cone, that is, \(\min_n\alpha_n\ge c\,|\alpha|\) for all \(\alpha\in W\) with some \(c>0\), then \(\sum_{\alpha\in W}|p(\alpha)|^2\le K_W\|p\|^2\). Corollary 2 (p.~37): \(\sum_{\alpha\in E}|p(\alpha)|^2\le e\,\|p\|^2\) for every subset \(E\) of \(\Z_+^N\) that is totally ordered in the coordinatewise order.
+\item\sloppy Added on 22~December 2026 (refereed). \emph{The case \(n=2\) and a bound with a logarithm for every \(n\).} S.~V.~Kislyakov, Trudy Mat. Inst. Steklov 155 (1981) 77--94 (in Russian). Its Theorems~4 and~5 are the results for \(n=2\); Bourgain says on p.~282 of his paper that they "were proved by S.V. Kisliakov a few years ago", and gives other proofs. For every \(n\), Theorem~6 (p.~92) says: if \(\sum|a_k||\hat f(k)|\le K\|f\|_\infty\) for all \(f\) in the algebra of \(\T^n\), then \(\bigl(\sum_{\max k_i\le N}|a_k|^2\bigr)^{1/2}\le CK\,(n\log(Nn))^{1/2}\). So for question (a) only the logarithm has to be removed.
+\item \emph{A sufficient condition.} D. V. Rutsky, "Variations of the Bourgain method for K-closedness of certain subcouples", Zap. Nauchn. Sem. POMI 527 (2023) 155--182 (in Russian), p.~157--158, recalls the following. If the couple \((H^2(\T^n),H^\infty(\T^n))\) is \(K\)-closed in \((L^2(\T^n),L^\infty(\T^n))\), then every sequence in \(\ell^2(\Z_+^n)\) is majorized by the moduli of the Fourier coefficients of some function in \(H^\infty(\T^n)\). This would answer (a) positively. (\(K\)-closed means: if a function of \(H^2+H^\infty\) is split into a part in \(L^2\) and a part in \(L^\infty\), then it can also be split into a part in \(H^2\) and a part in \(H^\infty\) with comparable norms.) For \(n=2\) this is known; for the polydisc with \(n\ge3\) it is an open problem.
+\end{itemize}
+\paragraph{What remains}
+both questions, for every \(n\ge3\).
 \paragraph{Most recent source confirming openness}
-Kislyakov 1988 (quoted). No later solution was found for n = 3; the polydisc literature found (e.g. Ortega-Cerd{\`{a}}--Seip 2012 on Nehari) does not address it.
+Rutsky 2023, p.~158: the case of the polydisc \(n\ge3\) "remains an open problem" (our translation). The same is said about \(K\)-closedness for \(n\ge3\) by S. V. Kislyakov and I. K. Zlotnikov, arXiv:1903.09959, introduction, and by O. Bakas, arXiv:2001.09368, Remark 9. No solution for \(n=3\) was found; the polydisc literature found (e.g. Ortega-Cerd{\`{a}}--Seip 2012 on Nehari) does not address it.
 
 \section{Our progress}
-No progress yet.
+\textbf{Label: a remark, verified (passed hostile audit and blind reconstruction). It is a short corollary of a published inequality, and it does not answer (a) or (b).}
+
+For \(0<c\le1\) let \(\Lambda_c\) be the set of all \(n\in\Z_+^3\) that have two positive coordinates with ratio between \(c\) and \(1/c\). The third coordinate is arbitrary.
+
+\emph{Proposition.}
+\begin{enumerate}
+\item Every \(\ell^1\)-multiplier \(\lambda\) of \(A(D^3)\) satisfies \(\sum_{n\in\Lambda_c}\lambda_n^2\le C(c)\,\|\lambda\|^2\).
+\item Let \(1<p<q<\infty\) and let \(K\) be the threefold Riesz projection. The inequality in (b) holds for all \(\alpha\in L^q(\T^3)\) for which the spectrum of \(K[\alpha]\) is contained in \(\Lambda_c\), with a constant that depends only on \(p\), \(q\) and \(c\).
+\item What is left for (a) is the set of the \(n\) with three positive coordinates, no two of which are comparable: if for one value of \(c\) every \(\ell^1\)-multiplier of \(A(D^3)\) is square summable on this set, then the answer to (a) is yes.
+\end{enumerate}
+
+\emph{Idea of the proof.} Where \(n_i\) and \(n_j\) are comparable, the product of two Riesz projections can be replaced by a smooth homogeneous multiplier, which is of weak type \((1,1)\). Only one Riesz projection is left, and for it Corollary~4.2 of J.~Bourgain, Trans. Amer. Math. Soc. 286 (1984) 313--337, gives the inequality with the weak \(L^1\) norm on the right side.
+
+\emph{Limits.} The constant \(C(c)\) grows as \(c\to0\); a bound that does not depend on \(c\) would be equivalent to a positive answer to (a). Compared with the known theorem of Kislyakov, the gain is the factor \(\log N\), on \(\Lambda_c\) only. We did not find this proposition in the literature, but we had no access to two short notes of S.~V.~Kislyakov whose titles concern this subject (Lecture Notes in Math. 1043 (1984) 322--324; Lecture Notes in Math. 1574 (1994), Problem 10.12, p.~434).
+
+The proof was generated by an AI system (Grok Bot using Grok Build), passed a hostile audit and a blind reconstruction by other AI workers, and has not been checked by a human. It is recorded in the project's files.
 
 \bigskip\noindent\footnotesize Prepared with Grok Bot and Cursor agents.
 \end{document}

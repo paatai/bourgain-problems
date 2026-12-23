@@ -1,0 +1,11 @@
+(a) largest error of psi(x) = (K0-V_y) psi(y) g(E): 5.8e-13
+(b) largest relative error of |g det M| = |det M'|: 6.7e-16; top coefficient of det M' minus eps: 1.1e-13; random sets 1200, (d,p) counts {(1, 0): 196, (1, 1): 204, (2, 0): 65, (2, 1): 166, (2, 2): 125, (2, 3): 44, (3, 0): 33, (3, 1): 94, (3, 2): 152, (3, 3): 87, (3, 4): 30, (3, 5): 4}
+(c) sup of lam |{|F| > lam}| / nu(R) in the examples: 3.728 (bound 4; point masses give 2, one semicircle law gives values close to 4)
+(d) box (12,) eps 1.0 h 0.30: P for theta/h = 1e-2..1e-5: [1.025e-03 1.500e-04 5.000e-05 2.500e-05]   slope 0.39 (Lemma 2: at least a = 0.083)
+(d) box (12,) eps 1.0 h 0.03: P for theta/h = 1e-2..1e-5: [0.2079 0.0695 0.0224 0.0064]   slope 0.52 (Lemma 2: at least a = 0.083)
+(d) box (12,) eps 0.3 h 0.30: P for theta/h = 1e-2..1e-5: [0. 0. 0. 0.]   slope nan (Lemma 2: at least a = 0.083)
+(d) box (12,) eps 0.3 h 0.03: P for theta/h = 1e-2..1e-5: [0. 0. 0. 0.]   slope nan (Lemma 2: at least a = 0.083)
+(d) box (4, 4) eps 0.5 h 0.30: P for theta/h = 1e-2..1e-5: [0.0275 0.0087 0.0026 0.0008]   slope 0.52 (Lemma 2: at least a = 0.050)
+(d) box (4, 4) eps 0.5 h 0.03: P for theta/h = 1e-2..1e-5: [0.3417 0.1229 0.0396 0.0126]   slope 0.49 (Lemma 2: at least a = 0.050)
+(d) box (3, 3, 3) eps 0.5 h 0.30: P for theta/h = 1e-2..1e-5: [5.175e-03 1.650e-03 4.750e-04 5.000e-05]   slope 0.76 (Lemma 2: at least a = 0.016)
+(d) box (3, 3, 3) eps 0.5 h 0.03: P for theta/h = 1e-2..1e-5: [0.6232 0.2577 0.0895 0.0289]   slope 0.48 (Lemma 2: at least a = 0.016)

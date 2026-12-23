@@ -1,0 +1,33 @@
+random, coefficients g_k rho^k, k <= n
+random geometric n=10 rho=2              N=    7.76 K=    12.03     12.03 K/N=  1.551 K/(N log eN)=  0.509 K/N^2=  0.2000 len/N= 0.194 amb=0 t=2s
+random geometric n=20 rho=2              N=   15.01 K=    25.77     25.79 K/N=  1.719 K/(N log eN)=  0.463 K/N^2=  0.1145 len/N= 0.174 amb=0 t=3s
+random geometric n=40 rho=2              N=   29.28 K=    60.73     60.71 K/N=  2.074 K/(N log eN)=  0.474 K/N^2=  0.0708 len/N= 0.091 amb=0 t=6s
+random geometric n=80 rho=2              N=   56.56 K=   113.86    113.91 K/N=  2.014 K/(N log eN)=  0.400 K/N^2=  0.0356 len/N= 0.071 amb=0 t=9s
+random geometric n=160 rho=2             N=  111.97 K=   253.35    253.63 K/N=  2.265 K/(N log eN)=  0.396 K/N^2=  0.0202 len/N= 0.039 amb=0 t=17s
+random geometric n=40 rho=4              N=   53.75 K=   135.73    135.73 K/N=  2.525 K/(N log eN)=  0.507 K/N^2=  0.0470 len/N= 0.386 amb=0 t=7s
+random geometric n=80 rho=4              N=  108.45 K=   290.29    290.31 K/N=  2.677 K/(N log eN)=  0.471 K/N^2=  0.0247 len/N= 0.374 amb=0 t=20s
+random geometric n=160 rho=4             N=  219.40 K=   571.80    571.96 K/N=  2.607 K/(N log eN)=  0.408 K/N^2=  0.0119 len/N= 0.371 amb=0 t=44s
+Weyl: coefficients g_k L^k/sqrt(k!)
+Weyl L=3                                 N=    5.89 K=     4.08      4.09 K/N=  0.694 K/(N log eN)=  0.250 K/N^2=  0.1178 len/N= 0.246 amb=0 t=7s
+Weyl L=5                                 N=   12.98 K=    18.57     18.56 K/N=  1.430 K/(N log eN)=  0.401 K/N^2=  0.1102 len/N= 0.220 amb=0 t=11s
+Weyl L=7                                 N=   24.71 K=    32.82     32.63 K/N=  1.320 K/(N log eN)=  0.314 K/N^2=  0.0534 len/N= 0.214 amb=0 t=16s
+Weyl L=10                                N=   48.57 K=    85.08     85.08 K/N=  1.752 K/(N log eN)=  0.359 K/N^2=  0.0361 len/N= 0.199 amb=0 t=62s
+Weyl L=14                                N=   92.93 K=   199.62    199.56 K/N=  2.147 K/(N log eN)=  0.388 K/N^2=  0.0231 len/N= 0.189 amb=0 t=91s
+z^n + A
+z^5 + 0.45^5                             N=    4.96 K=     7.52      7.52 K/N=  1.516 K/(N log eN)=  0.583 K/N^2=  0.3056 len/N= 0.211 amb=0 t=1s
+z^10 + 0.45^10                           N=    8.98 K=    21.86     21.87 K/N=  2.434 K/(N log eN)=  0.762 K/N^2=  0.2710 len/N= 0.179 amb=0 t=1s
+z^20 + 0.45^20                           N=   16.97 K=    55.06     55.06 K/N=  3.244 K/(N log eN)=  0.847 K/N^2=  0.1912 len/N= 0.155 amb=0 t=2s
+z^40 + 0.45^40                           N=   32.94 K=   121.37    121.37 K/N=  3.685 K/(N log eN)=  0.820 K/N^2=  0.1119 len/N= 0.141 amb=0 t=3s
+z^80 + 0.45^80                           N=   64.88 K=   248.15    248.15 K/N=  3.825 K/(N log eN)=  0.739 K/N^2=  0.0590 len/N= 0.133 amb=0 t=5s
+1 + exp(L z)
+1+exp(10z)                               N=    8.42 K=     6.00      6.00 K/N=  0.712 K/(N log eN)=  0.227 K/N^2=  0.0846 len/N= 0.193 amb=0 t=1s
+1+exp(20z)                               N=   15.99 K=    10.56     10.57 K/N=  0.661 K/(N log eN)=  0.175 K/N^2=  0.0413 len/N= 0.172 amb=0 t=1s
+1+exp(40z)                               N=   31.00 K=    18.85     18.85 K/N=  0.608 K/(N log eN)=  0.137 K/N^2=  0.0196 len/N= 0.166 amb=0 t=1s
+1+exp(80z)                               N=   61.00 K=    39.17     39.15 K/N=  0.642 K/(N log eN)=  0.126 K/N^2=  0.0105 len/N= 0.168 amb=0 t=1s
+1+exp(160z)                              N=  121.00 K=    81.40     81.43 K/N=  0.673 K/(N log eN)=  0.116 K/N^2=  0.0056 len/N= 0.167 amb=0 t=1s
+P' with zeros at random points of |z|<0.5 (iid), P(z)=int_0^z P' + i*const (generic) 
+iid critical points n=10                 N=   11.86 K=    26.07     26.07 K/N=  2.198 K/(N log eN)=  0.633 K/N^2=  0.1853 len/N= 0.414 amb=0 t=1s
+iid critical points n=20                 N=   20.09 K=    67.13     67.17 K/N=  3.344 K/(N log eN)=  0.836 K/N^2=  0.1665 len/N= 0.410 amb=0 t=2s
+iid critical points n=40                 N=   42.25 K=   155.17    155.17 K/N=  3.672 K/(N log eN)=  0.774 K/N^2=  0.0869 len/N= 0.362 amb=0 t=4s
+iid critical points n=80                 N=   77.53 K=   325.94    325.82 K/N=  4.203 K/(N log eN)=  0.785 K/N^2=  0.0542 len/N= 0.340 amb=0 t=8s
+iid critical points n=120                N=  124.08 K=   504.56    504.64 K/N=  4.067 K/(N log eN)=  0.699 K/N^2=  0.0328 len/N= 0.312 amb=0 t=13s

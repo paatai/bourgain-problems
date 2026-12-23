@@ -1,0 +1,12 @@
+odd m in (nu, 800] with I_m = 0, for nu = 1..6: {1: [], 2: [], 3: [], 4: [], 5: [], 6: []}
+I_1 = 1/(2 nu) and I_m = 0 for 2 <= m <= nu: ok for nu = 1..6
+     n  nu     log rank   log rank / n      log S_n     1/(6nu)-4/(3 sqrt n)   (3.5): lower bound
+    10   2        8.157         0.8157       -0.974                  -0.3383              -1.0698
+    50   3       51.516         1.0303        6.380                  -0.1330              -0.9405
+   100   4      106.125         1.0612       13.034                  -0.0917              -0.9167
+   200   4      215.652         1.0783       31.626                  -0.0526              -0.7441
+   400   5      435.034         1.0876       75.354                  -0.0333              -0.6667
+   800   5      874.135         1.0927      155.986                  -0.0138              -0.3905
+(3.5) positive from n = 6027 ; max of f35 for n <= 100: -3.107966424909079
+(4.2) gives more than 1 from n = 48111170 , log(n 4^(n+1)) = 66696262.75319974 ; max of f42 for n <= 10^4: -45.5
+closed formula for I_m, I_m != 0 and its lower bound: ok for nu = 1..12 and all odd m with nu < m <= 201

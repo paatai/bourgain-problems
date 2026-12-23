@@ -1,0 +1,15 @@
+-- dipole, loops +1,-1 of scale 0.05 at distance 0.2
+  1/eps    32 K0  10.340 E    8.597 (start   18.211) V   1.605 M  4.925 WB   7.937 | V/(1+K0) 0.142 WB/(1+K0) 0.700 M/(1+K0) 0.434 | vort +1 -1 T in [-0.942,0.287] it 262 0s pos(x,d/eps) [(np.float64(0.406), np.float64(1.2)), (np.float64(0.583), np.float64(1.2))]
+  1/eps    64 K0  10.340 E   11.523 (start   19.765) V   2.264 M  4.228 WB   9.191 | V/(1+K0) 0.200 WB/(1+K0) 0.811 M/(1+K0) 0.373 | vort +1 -1 T in [-2.446,0.459] it 440 3s pos(x,d/eps) [(np.float64(0.401), np.float64(1.5)), (np.float64(0.594), np.float64(1.5))]
+  1/eps   128 K0  10.340 E   15.260 (start   23.392) V   2.875 M  3.644 WB  10.220 | V/(1+K0) 0.254 WB/(1+K0) 0.901 M/(1+K0) 0.321 | vort +1 -1 T in [-4.364,1.031] it 869 24s pos(x,d/eps) [(np.float64(0.401), np.float64(2.5)), (np.float64(0.596), np.float64(2.5))]
+  1/eps   256 K0  10.340 E   19.540 (start   28.661) V   3.103 M  3.463 WB  10.476 | V/(1+K0) 0.274 WB/(1+K0) 0.924 M/(1+K0) 0.305 | vort +1 -1 T in [-7.700,1.248] it 1632 236s pos(x,d/eps) [(np.float64(0.402), np.float64(4.8)), (np.float64(0.596), np.float64(4.8))]
+-- dipole, loops +1,-1 of scale 0.02 at distance 0.1
+  1/eps    32 K0  10.886 E    5.932 (start   15.719) V   0.838 M  4.799 WB   6.364 | V/(1+K0) 0.070 WB/(1+K0) 0.535 M/(1+K0) 0.404 | vort +1 -1 T in [-0.008,0.916] it 208 0s pos(x,d/eps) [(np.float64(0.448), np.float64(0.5)), (np.float64(0.542), np.float64(0.5))]
+  1/eps    64 K0  10.886 E    7.961 (start   17.563) V   1.307 M  4.825 WB   7.671 | V/(1+K0) 0.110 WB/(1+K0) 0.645 M/(1+K0) 0.406 | vort +1 -1 T in [-1.140,0.763] it 395 2s pos(x,d/eps) [(np.float64(0.448), np.float64(0.8)), (np.float64(0.547), np.float64(0.8))]
+  1/eps   128 K0  10.886 E   10.550 (start   19.034) V   1.975 M  4.570 WB   8.888 | V/(1+K0) 0.166 WB/(1+K0) 0.748 M/(1+K0) 0.384 | vort +1 -1 T in [-4.807,1.147] it 677 19s pos(x,d/eps) [(np.float64(0.451), np.float64(1.2)), (np.float64(0.547), np.float64(1.2))]
+  1/eps   256 K0  10.886 E   13.971 (start   20.904) V   2.672 M  3.964 WB  10.028 | V/(1+K0) 0.225 WB/(1+K0) 0.844 M/(1+K0) 0.334 | vort +1 -1 T in [-8.800,1.821] it 1465 203s pos(x,d/eps) [(np.float64(0.451), np.float64(2.2)), (np.float64(0.548), np.float64(2.2))]
+-- dipole, loops +1,-1 of scale 0.01 at distance 0.03
+  1/eps    32 K0   8.666 E    3.279 (start    7.970) V   0.316 M  3.306 WB   3.789 | V/(1+K0) 0.033 WB/(1+K0) 0.392 M/(1+K0) 0.342 | vort +0 -0 T in [-0.016,1.462] it 189 0s pos(x,d/eps) []
+  1/eps    64 K0   8.711 E    4.580 (start   12.202) V   0.611 M  3.033 WB   4.884 | V/(1+K0) 0.063 WB/(1+K0) 0.503 M/(1+K0) 0.312 | vort +0 -0 T in [-0.028,1.511] it 388 2s pos(x,d/eps) []
+  1/eps   128 K0   8.711 E    5.934 (start   13.830) V   0.588 M  1.095 WB   5.513 | V/(1+K0) 0.061 WB/(1+K0) 0.568 M/(1+K0) 0.113 | vort +0 -0 T in [-0.055,0.602] it 768 22s pos(x,d/eps) []
+  1/eps   256 K0   8.711 E    6.782 (start   15.800) V   0.274 M  0.219 WB   5.292 | V/(1+K0) 0.028 WB/(1+K0) 0.545 M/(1+K0) 0.023 | vort +0 -0 T in [-0.073,0.484] it 1690 220s pos(x,d/eps) []

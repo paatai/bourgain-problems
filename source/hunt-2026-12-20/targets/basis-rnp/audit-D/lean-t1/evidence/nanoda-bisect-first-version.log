@@ -1,0 +1,17 @@
+24979 (2281751, 'thm', 'WithSeminorms.withSeminorms_eq') True 10.0 Checked 26507 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+37469 (4405981, 'thm', 'Ideal.Quotient.mkₐ._proof_4') False 18.3 thread 'main' (1795000) panicked at src/tc.rs:955:71: | assertion failed: self.def_eq(u, v) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+31224 (3103670, 'thm', 'IsTopologicalAddTorsor.toContinuousVAdd') True 15.2 Checked 32920 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+34346 (3636786, 'thm', '_private.Mathlib.Order.Directed.0.directedOn_image._simp_1_3') True 19.5 Checked 36116 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+35907 (3980592, 'thm', 'DFinsupp.lsum._proof_5') False 17.5 thread 'main' (1795520) panicked at src/tc.rs:955:71: | assertion failed: self.def_eq(u, v) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+35126 (3822506, 'thm', 'IsBezout.isPrincipal_of_FG') False 23.2 thread 'main' (1795765) panicked at src/tc.rs:955:71: | assertion failed: self.def_eq(u, v) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+34736 (3746305, 'thm', 'Finsupp.split._proof_1') False 22.8 thread 'main' (1796271) panicked at src/tc.rs:955:71: | assertion failed: self.def_eq(u, v) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+34541 (3698952, 'thm', 'P003.apply_le') True 18.2 Checked 36311 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+34638 (3718758, 'thm', '_private.Mathlib.Data.Fintype.Pi.0.Fintype.mem_piFinset._simp_1_3') True 18.1 Checked 36408 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+34687 (3740491, 'thm', 'Metric.exists_isCompact_closedBall') False 18.8 thread 'main' (1797117) panicked at src/tc.rs:955:71: | assertion failed: self.def_eq(u, v) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+34662 (3737344, 'def', 'P003.St.E') False 19.2 thread 'main' (1797478) panicked at src/tc.rs:955:71: | assertion failed: self.def_eq(u, v) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+34650 (3721379, 'thm', "mul_div_assoc'") True 18.2 Checked 36420 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+34656 (3729031, 'thm', 'Mathlib.Meta.NormNum.isInt_eq_false') True 17.5 Checked 36426 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+34659 (3737311, 'inductive', ['P003.St']) False 19.6 thread 'main' (1798527) panicked at src/tc.rs:955:71: | assertion failed: self.def_eq(u, v) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+34657 (3729151, 'thm', 'P003.Cells.avg._abel_1_3') True 21.9 Checked 36427 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+34658 (3737228, 'thm', 'P003.Cells.avg') False 19.1 thread 'main' (1799669) panicked at src/tc.rs:955:71: | assertion failed: self.def_eq(u, v) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAIL 34658 (3737228, 'thm', 'P003.Cells.avg')

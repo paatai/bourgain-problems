@@ -1,0 +1,41 @@
+SL2(F_7): |G|=336, |H_p|=336, index 1 <= 2^(N-1)=2; unipotents generate H_p: ok
+   (alpha) span of rho(H_p): dimension 9, expected 9
+   Case 1: 1 subgroups  {'2 unipotents': 1}
+   Case 2: 32 subgroups  {'1 unipotent': 7, 'normaliser of a one-parameter group': 14, 'torus normaliser': 6, 'unipotent+random': 2, '1 random': 1, 'small orders': 2}
+   Case 3: 99 subgroups  {'small orders': 42, '2 random': 6, 'torus normaliser': 32, '1 random': 19}
+   132 different subgroups, all assertions hold  [1s]
+SL2(F_11): |G|=1320, |H_p|=1320, index 1 <= 2^(N-1)=2; unipotents generate H_p: ok
+   (alpha) span of rho(H_p): dimension 9, expected 9
+   Case 1: 1 subgroups  {'2 random': 1}
+   Case 2: 42 subgroups  {'torus normaliser': 6, 'normaliser of a one-parameter group': 21, '1 unipotent': 9, '1 random': 2, 'small orders': 2, 'unipotent+random': 2}
+   Case 3: 117 subgroups  {'torus normaliser': 44, 'small orders': 42, '2 random': 4, '1 random': 27}
+   160 different subgroups, all assertions hold  [2s]
+SL2(F_13): |G|=2184, |H_p|=2184, index 1 <= 2^(N-1)=2; unipotents generate H_p: ok
+   (alpha) span of rho(H_p): dimension 9, expected 9
+   Case 1: 1 subgroups  {'2 unipotents': 1}
+   Case 2: 54 subgroups  {'normaliser of a one-parameter group': 27, 'torus normaliser': 5, '1 unipotent': 11, '1 random': 1, 'unipotent+random': 3, 'small orders': 7}
+   Case 3: 121 subgroups  {'small orders': 42, '1 random': 29, 'torus normaliser': 49, '2 random': 1}
+   176 different subgroups, all assertions hold  [1s]
+PGL2(F_7): |G|=336, |H_p|=168, index 2 <= 2^(N-1)=4; unipotents generate H_p: ok
+   (alpha) span of rho(H_p): dimension 9, expected 9
+   Case 1: 2 subgroups  {'2 random': 2}
+   Case 2: 31 subgroups  {'unipotent+random': 1, '1 unipotent': 6, 'normaliser of a one-parameter group': 13, 'small orders': 5, 'torus normaliser': 5, '1 random': 1}
+   Case 3: 83 subgroups  {'torus normaliser': 49, '2 random': 2, 'small orders': 12, '1 random': 20}
+   116 different subgroups, all assertions hold  [0s]
+PGL2(F_11): |G|=1320, |H_p|=660, index 2 <= 2^(N-1)=4; unipotents generate H_p: ok
+   (alpha) span of rho(H_p): dimension 9, expected 9
+   Case 1: 2 subgroups  {'2 random': 1, 'small orders': 1}
+   Case 2: 41 subgroups  {'normaliser of a one-parameter group': 21, '1 unipotent': 11, 'unipotent+random': 2, '2 random': 1, '2 unipotents': 1, 'small orders': 2, 'torus normaliser': 3}
+   Case 3: 91 subgroups  {'torus normaliser': 49, '1 random': 27, 'small orders': 13, '2 random': 2}
+   134 different subgroups, all assertions hold  [0s]
+PGL2(F_13): |G|=2184, |H_p|=1092, index 2 <= 2^(N-1)=4; unipotents generate H_p: ok
+   (alpha) span of rho(H_p): dimension 9, expected 9
+   Case 1: 2 subgroups  {'small orders': 1, '2 random': 1}
+   Case 2: 51 subgroups  {'normaliser of a one-parameter group': 28, '1 unipotent': 11, 'unipotent+random': 2, 'small orders': 4, '1 random': 3, 'torus normaliser': 3}
+   Case 3: 103 subgroups  {'torus normaliser': 69, '1 random': 31, 'small orders': 3}
+   156 different subgroups, all assertions hold  [2s]
+all assertions passed
+
+real	0m6.853s
+user	0m2.212s
+sys	0m0.032s

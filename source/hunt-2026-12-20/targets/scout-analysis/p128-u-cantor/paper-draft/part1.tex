@@ -1,0 +1,93 @@
+%% DRAFT. Audited (../AUDIT.md, 22 Dec 2026, 18:12 UTC): VALID WITH MINOR FIXES; the fixes F1-F3 are entered here. LaTeX version of ../THEOREM-E.md (Theorem E, sha256 b7913e17...2c78) and ../CONSTRUCTOR.md (Theorem D, sha256 2aebe89c...096a),
+%% in the notation of papers/p128-null-sets-uniqueness-harmonic-functions.tex. To be inserted before \section{A necessary condition for S_3}
+%% The LaTeX text itself has not been read by the auditor. The statement (Theorem \ref{thm:cantorU}) is in intro-theorem.tex.
+
+\section{Symmetric Cantor sets in \texorpdfstring{$U$}{U}: proof of Theorem~\ref{thm:cantorU}}\label{sec:cantorU}
+
+\subsection{Conventions}\label{ss:convU}
+
+Let $E$ be as in Theorem~\ref{thm:cantorU}. We use the notation of Section~\ref{ss:cantora}. The arc $\T\setminus E_0$ is called the gap of generation $0$. The letters $C,C_0,C_1,\dots\ge1$ and $c,c_0,c_1,\dots\in(0,1)$ denote absolute constants; $C$ and $c$ may change from line to line. Let $\Phi\in\J_E$, $\Ree\Phi=0$ on $E$, $|\Phi|\le1$ and $g=\Imm\Phi|_\T$. By Lemma~\ref{lem:reform}(b) we have to show that $\Phi=0$.
+
+We write $z=e^{iw}$ and consider functions of $z$ as functions of $w$. So $\D\setminus\{0\}$ becomes the half-plane $\mathbb H=\{\Imm w>0\}$ modulo $2\pi$, and $\T$ becomes the real line modulo $2\pi$. For $w=x+iy$ and $\theta\in\T$ let $|w-\theta|=(|x-\theta|^2+y^2)^{1/2}$, where $|x-\theta|$ is the distance on $\T$, and $\kappa_w(\theta)=\cot((w-\theta)/2)$. For $|\Ree u|\le\pi/2$ we have $|\sin u|^2=\sin^2(\Ree u)+\sinh^2(\Imm u)\ge\frac4{\pi^2}|u|^2$. Hence
+\begin{equation}\label{eq:Ukap}
+|\partial_\theta\kappa_w(\theta)|=|\partial_w\kappa_w(\theta)|=\tfrac12|\sin((w-\theta)/2)|^{-2}\le C|w-\theta|^{-2}.
+\end{equation}
+In the same way we see that the Poisson integral $\omega$ of the indicator function of a set $G\subset\T$ satisfies
+\begin{equation}\label{eq:Upoi}
+\omega(w)\le C\,\Imm w\int_G|w-\theta|^{-2}\,d\theta\qquad(0<\Imm w\le1).
+\end{equation}
+
+\emph{The field of a gap.} For a gap $\ell$ with midpoint $\theta_\ell$ let
+\[
+F_\ell(w)=-\frac1{2\pi}\int_\ell g\,\kappa_w\,d\theta\qquad(w\notin\cl\ell).
+\]
+This function is analytic, real on $\T\setminus\cl\ell$, and $F_\ell(\bar w)=\overline{F_\ell(w)}$. As $(e^{i\theta}+e^{iw})/(e^{i\theta}-e^{iw})=i\kappa_w(\theta)$, the function $iH[h]$ is equal to $-\frac1{2\pi}\int_\T h\kappa_w\,d\theta$. We have $\Phi=iH[g]$ (see the proof of Lemma~\ref{lem:balanced}) and $|E|=0$. So $\Phi=\sum_\ell F_\ell$ in $\mathbb H$. As $\int_\ell g\,d\theta=0$, we may replace $\kappa_w(\theta)$ by $\kappa_w(\theta)-\kappa_w(\theta_\ell)$ in $F_\ell$, and \eqref{eq:Ukap} gives
+\begin{equation}\label{eq:Udip}
+|F_\ell(y)|\le C|\ell|^2|y-\theta_\ell|^{-2}\qquad(y\in\T,\ |y-\theta_\ell|\ge|\ell|).
+\end{equation}
+Let $b\in E$ be not an end point of a gap, and let $\sum_\ell|\ell|^2|b-\theta_\ell|^{-2}<\infty$. Then
+\begin{equation}\label{eq:Ubal}
+\sum_\ell F_\ell(b)=\Ree\Phi(b)=0 .
+\end{equation}
+To see this, apply Lemma~\ref{lem:balanced} with the gaps of generation larger than $p$ as the first family. For large $p$ these gaps satisfy $|b-\theta_\ell|\ge|\ell|$, so $\dist(b,\ell)\ge\frac12|b-\theta_\ell|$, and the right side in the lemma is at most $C\sum|\ell|^2|b-\theta_\ell|^{-2}$, where the sum is over these gaps. It tends to $0$ as $p\to\infty$.
+
+\emph{Distances.} A gap of generation $j\ge1$ lies in the middle of an arc of generation $j-1$. So the midpoints of two gaps of the same generation $j\ge1$ have distance at least $L_{j-1}$, the distance of these gaps is at least $2L_j$, and the distance of a gap of generation $j\ge1$ from each gap of smaller generation is at least $L_j$.
+
+\emph{Numbering.} When we number the arcs of a generation to the left and to the right of a point, an arc or a gap, we go around the whole circle, also through $\T\setminus E_0$. So each arc gets one number in each direction, and the lower bounds for its distance hold in the direction of the shorter way. Hence a sum over all arcs is at most the sum over both directions. In particular, let $x\in\T$ and $j\ge1$, and number the arcs of generation $j-1$ that do not contain $x$. In the direction of the shorter way
+\begin{equation}\label{eq:Unum}
+\text{the gap of generation }j\text{ in the }m\text{-th arc has distance}\ \ge(m-1)L_{j-1}+L_j\ \text{ from }x .
+\end{equation}
+It would not be enough to count inside $E_0$ if $\T\setminus E_0$ is short. For example, let $L_0=2\pi-0.01$ and $\eps_j=0.02$ for $j\le6$. Then the last gap of generation $6$ has distance less than $0.1$ from the left end point of $E_0$, although in $E_0$ there are $30$ arcs of generation $5$ between them.
+
+\subsection{Three lemmas}
+
+For a finite set $\mathcal G$ of gaps with union $G$ let $\Phi_{\mathcal G}=\sum_{\ell\in\mathcal G}F_\ell=iH[g1_G]$. This function is analytic outside $\cl G$, real on $\T\setminus\cl G$, and $\Phi_{\mathcal G}(\bar w)=\overline{\Phi_{\mathcal G}(w)}$. The first lemma is the main new tool: the field of a small gap, or of a group of gaps, is a contour integral of $\Phi_{\mathcal G}$ over a circle on which $\Phi_{\mathcal G}$ is already small.
+
+\begin{lemma}\label{lem:contour}
+Let $\mathcal G$ be a finite set of gaps with union $G$, let $C_0\ge1$, and suppose that $|\Phi_{\mathcal G}|\le C_0$ on $\T\setminus\cl G$ and almost everywhere on $G$. Let $\omega$ be the Poisson integral of $1_G$, let $M\ge0$ and $B=\max(\sup_{\T\setminus\cl G}|\Phi_{\mathcal G}|,\,e^{-M})$.
+\begin{enumerate}
+\item[(a)] $|\Phi_{\mathcal G}(w)|\le C_0Be^{M\omega(w)}$ for $w\in\mathbb H$.
+\item[(b)] Let $\theta_0\in\T$, $0<\rho\le\frac1{10}$ and $\mathcal Q\subset\mathcal G$. Suppose that the gaps in $\mathcal Q$ are contained in $\{|\theta-\theta_0|<3.1\rho\}$ and those in $\mathcal G\setminus\mathcal Q$ in $\{|\theta-\theta_0|>5\rho\}$, and that $M\omega(\zeta)\le K$ if $|\zeta-\theta_0|=4\rho$, $\zeta\in\mathbb H$. Then
+\[
+\Big|\sum_{\mu\in\mathcal Q}F_\mu(y)\Big|\le C\,C_0e^K\,\frac{B\rho^2}{|y-\theta_0|^2}\qquad(y\in\T,\ |y-\theta_0|\ge8\rho).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As $\Phi_{\mathcal G}=iH[g1_G]$ is in the Hardy space $H^2(\D)$ and its boundary values are bounded by $C_0$ almost everywhere, we have $|\Phi_{\mathcal G}|\le C_0$ in $\D$. We may assume that $\Phi_{\mathcal G}\ne0$. The function $\log|\Phi_{\mathcal G}|-M\omega$ is subharmonic in $\D$ and bounded above. The set $G$ is a finite union of open arcs. At the points of $\T\setminus\cl G$ the upper limit of this function is at most $\log B$, and at the points of $G$ it is at most $\log C_0-M\le\log(C_0B)$. Only finitely many points of $\T$ remain. So (a) follows from the maximum principle.
+
+(b) Let $\mathcal C$ be the circle $|\zeta-\theta_0|=4\rho$ and $F=\sum_{\mu\in\mathcal Q}F_\mu$. By (a), by symmetry and by continuity $|\Phi_{\mathcal G}|\le C_0e^KB$ on $\mathcal C$. Let $y\in\T$, $|y-\theta_0|\ge8\rho$, and let $\theta\in\mu\in\mathcal Q$. The function $\zeta\mapsto\kappa_y(\zeta)=\cot((y-\zeta)/2)$ is analytic on and inside $\mathcal C$, and $\frac12\cot((\zeta-\theta)/2)$ has there only the pole $\zeta=\theta$, with residue $1$. So $\kappa_y(\theta)=\frac1{2\pi i}\oint_{\mathcal C}\kappa_y(\zeta)\,\frac12\cot((\zeta-\theta)/2)\,d\zeta$. We multiply by $-g(\theta)/2\pi$, integrate over $\mu$ and sum over $\mu\in\mathcal Q$:
+\[
+F(y)=\frac1{4\pi i}\oint_{\mathcal C}\kappa_y(\zeta)F(\zeta)\,d\zeta,\qquad\text{and similarly}\qquad\oint_{\mathcal C}F(\zeta)\,d\zeta=-2i\sum_{\mu\in\mathcal Q}\int_\mu g\,d\theta=0 .
+\]
+The function $\Phi_{\mathcal G}-F$ is analytic on and inside $\mathcal C$. So we may replace $F(\zeta)$ by $\Phi_{\mathcal G}(\zeta)$ in both integrals, and
+\[
+F(y)=\frac1{4\pi i}\oint_{\mathcal C}\big(\kappa_y(\zeta)-\kappa_y(\theta_0)\big)\Phi_{\mathcal G}(\zeta)\,d\zeta .
+\]
+By \eqref{eq:Ukap} $|\kappa_y(\zeta)-\kappa_y(\theta_0)|\le C\rho|y-\theta_0|^{-2}$ on $\mathcal C$, and the length of $\mathcal C$ is $8\pi\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ujensen}
+Let $k\ge1$, let $\mathcal G$ be a finite set of gaps that contains all gaps of generation at most $k$, and let $G$ be its union. Let $M\ge0$ and $K\ge1$. Suppose that $|\Phi_{\mathcal G}|\le K$ almost everywhere on $\T$, $|\Phi_{\mathcal G}|\le Ke^{-M}$ on $\T\setminus\cl G$, and $|\T\setminus G|\ge\frac12|E_k|$. Then for each $\alpha\in\D$
+\[
+|\Phi(\alpha)|\le Ke^{-c(\alpha)P_kM}+C(\alpha)P_k,
+\]
+where $c(\alpha),C(\alpha)>0$ depend only on $\alpha$ and $L_0$.
+\end{lemma}
+
+\begin{proof}
+Let $p=(1-|\alpha|)/(1+|\alpha|)$, so $P_\alpha\ge p$ on $\T$. By Jensen's inequality
+\[
+\log|\Phi_{\mathcal G}(\alpha)|\le\frac1{2\pi}\int_\T P_\alpha\log|\Phi_{\mathcal G}|\,d\theta\le\log K-\frac p{2\pi}\cdot\frac{L_0P_k}2\,M .
+\]
+Moreover $\Phi-\Phi_{\mathcal G}=iH[g1_{\T\setminus G}]$, and $\T\setminus G\subset E_k$. So $|\Phi(\alpha)-\Phi_{\mathcal G}(\alpha)|\le|E_k|/(\pi(1-|\alpha|))$.
+\end{proof}
+
+\begin{lemma}\label{lem:Utwo}
+There is an absolute constant $c_*\in(0,1)$ with the following property. Let $x\in\R$, $r>0$, and let $Z\subset[x-r/2,x+r/2]$ be closed, $|Z|\ge r/2$. Let $u$ be subharmonic in the disc $|w-x|<r$, $u\le m_2$ in this disc and $u\le m_1$ on $Z$, where $m_1\le m_2$. Then $u(x)\le c_*m_1+(1-c_*)m_2$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $x=0$, $r=1$ and $0\notin Z$. The function $v(w)=\int_Z\log|(1-tw)/(w-t)|\,dt$ is continuous and nonnegative in $|w|\le1$, harmonic in $\{|w|<1\}\setminus Z$, and $0$ for $|w|=1$. As $|1-tw|\le\frac32$ and $\int_{-1/2}^{1/2}\log^+(1/|w-t|)\,dt$ is bounded, $v\le C_*$. The function $u-m_2+(m_2-m_1)v/C_*$ is subharmonic in $\{|w|<1\}\setminus Z$, and its upper limits at the boundary are at most $0$: for $|w|\to1$ because $v\to0$, and at $Z$ because $u$ is upper semicontinuous, $u\le m_1$ on $Z$ and $v\le C_*$. So it is at most $0$ at the point $0$. There $v(0)=\int_Z\log(1/|t|)\,dt\ge\frac12\log2$. So $c_*=(\log2)/(2C_*)$ has the property.
+\end{proof}

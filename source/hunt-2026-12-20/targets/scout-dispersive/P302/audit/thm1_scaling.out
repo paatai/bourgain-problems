@@ -1,0 +1,23 @@
+Part A: truncated Fourier space |k|_inf <= B, exact diagonalisation
+E=25 multiplicity=12 a=2.7013 ||W||_inf=49 T=0.1 c=||V||_1=23.260 dim=729
+  m=   1  ||(U_V-U_0)Sh||=0.646611   averaging error=1.893e+00  bound=1.322e+05  m^2*err=1.893  ok=True
+  m=   2  ||(U_V-U_0)Sh||=0.565516   averaging error=1.918e+00  bound=3.304e+04  m^2*err=7.674  ok=True
+  m=   4  ||(U_V-U_0)Sh||=0.584736   averaging error=1.913e+00  bound=8.261e+03  m^2*err=30.602  ok=True
+  m=   8  ||(U_V-U_0)Sh||=1.390496   averaging error=1.438e+00  bound=2.065e+03  m^2*err=92.003  ok=True
+  m=  16  ||(U_V-U_0)Sh||=1.959445   averaging error=4.007e-01  bound=5.163e+02  m^2*err=102.584  ok=True
+  m=  32  ||(U_V-U_0)Sh||=1.997405   averaging error=1.019e-01  bound=1.291e+02  m^2*err=104.300  ok=True
+  m=  64  ||(U_V-U_0)Sh||=1.999705   averaging error=3.437e-02  bound=3.227e+01  m^2*err=140.793  ok=True
+  m= 128  ||(U_V-U_0)Sh||=1.999986   averaging error=7.547e-03  bound=8.067e+00  m^2*err=123.656  ok=True
+E=65 multiplicity=16 a=2.0517 ||W||_inf=36 T=0.1 c=||V||_1=30.625 dim=1089
+  m=   1  ||(U_V-U_0)Sh||=0.693929   averaging error=1.876e+00  bound=1.238e+05  m^2*err=1.876  ok=True
+  m=   2  ||(U_V-U_0)Sh||=0.634656   averaging error=1.897e+00  bound=3.094e+04  m^2*err=7.587  ok=True
+  m=   4  ||(U_V-U_0)Sh||=0.680271   averaging error=1.881e+00  bound=7.735e+03  m^2*err=30.092  ok=True
+  m=   8  ||(U_V-U_0)Sh||=1.904943   averaging error=6.093e-01  bound=1.934e+03  m^2*err=38.992  ok=True
+  m=  16  ||(U_V-U_0)Sh||=1.981811   averaging error=2.691e-01  bound=4.834e+02  m^2*err=68.895  ok=True
+  m=  32  ||(U_V-U_0)Sh||=1.998180   averaging error=8.530e-02  bound=1.209e+02  m^2*err=87.344  ok=True
+  m=  64  ||(U_V-U_0)Sh||=1.999930   averaging error=1.670e-02  bound=3.021e+01  m^2*err=68.421  ok=True
+  m= 128  ||(U_V-U_0)Sh||=1.999993   averaging error=5.200e-03  bound=7.553e+00  m^2*err=85.190  ok=True
+Part B: original variables, V_0 + cW(m x), Strang splitting, grid N x N
+  m=2 N=96 c=62.22 mean V=62.219 (=c)  V_0=0: 0.81204 (step-halving change 3.5e-07)   V_0 bounded: 0.81204 (change 3.5e-07);  2 t||V_0|| = 0.125
+  m=4 N=144 c=62.22 mean V=62.219 (=c)  V_0=0: 1.08643 (step-halving change 3.3e-07)   V_0 bounded: 1.08641 (change 3.3e-07);  2 t||V_0|| = 0.125
+  m=8 N=256 c=62.22 mean V=62.219 (=c)  V_0=0: 1.66691 (step-halving change 5.9e-07)   V_0 bounded: 1.66687 (change 5.9e-07);  2 t||V_0|| = 0.125

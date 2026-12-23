@@ -1,0 +1,20 @@
+Lemma 2: min of sum_Z |f-rho_{exp(dZ)}f|^2/|f|^2, spectrum N<=|n|<=4N, both signs; classical limit 8 sin^2(1/8) = 0.12435031315742087
+  N=   4  even n: 0.18019   odd n: 0.27702   with |g-exp(dZ)| = 0.05 d: 0.17156
+  N=   8  even n: 0.17595   odd n: 0.22104   with |g-exp(dZ)| = 0.05 d: 0.17348
+  N=  16  even n: 0.17094   odd n: 0.19205   with |g-exp(dZ)| = 0.05 d: 0.16490
+  N=  32  even n: 0.16325   odd n: 0.17307   with |g-exp(dZ)| = 0.05 d: 0.15826
+  N=  64  even n: 0.15388   odd n: 0.15846   with |g-exp(dZ)| = 0.05 d: 0.15819
+  N= 128  even n: 0.14526   odd n: 0.14743   with |g-exp(dZ)| = 0.05 d: 0.13199
+  N= 256  even n: 0.13858   odd n: 0.13962   with |g-exp(dZ)| = 0.05 d: 0.14311
+  N= 512  even n: 0.13381   odd n: 0.13432   with |g-exp(dZ)| = 0.05 d: 0.12105
+Lemma 3: partition of unity error 6.661338147750939e-16
+  parity 0 s=0.3:  norm of sum_j [rho,chi_j]*[rho,chi_j] / s^2 = |n|<=64: 11.855  |n|<=128: 13.312  |n|<=256: 14.083  |n|<=512: 14.477
+  parity 0 s=0.1:  norm of sum_j [rho,chi_j]*[rho,chi_j] / s^2 = |n|<=64: 15.742  |n|<=128: 17.851  |n|<=256: 18.894  |n|<=512: 19.400
+  parity 0 s=0.01:  norm of sum_j [rho,chi_j]*[rho,chi_j] / s^2 = |n|<=64: 16.320  |n|<=128: 18.498  |n|<=256: 19.553  |n|<=512: 20.057
+  parity 1 s=0.3:  norm of sum_j [rho,chi_j]*[rho,chi_j] / s^2 = |n|<=64: 11.855  |n|<=128: 13.312  |n|<=256: 14.083  |n|<=512: 14.477
+  parity 1 s=0.1:  norm of sum_j [rho,chi_j]*[rho,chi_j] / s^2 = |n|<=64: 15.742  |n|<=128: 17.851  |n|<=256: 18.894  |n|<=512: 19.400
+  parity 1 s=0.01:  norm of sum_j [rho,chi_j]*[rho,chi_j] / s^2 = |n|<=64: 16.321  |n|<=128: 18.498  |n|<=256: 19.553  |n|<=512: 20.057
+Lemma 4: smallest (|G|^2-|Q^2G|^2)/D(rho_k G)^2 over 3000 random (E,lambda,G): 0.08169403282155933  (claimed >= 1/36 = 0.027777777777777776 )
+S g S^-1, k h k^-1, g+g-^-1, g+^-1g-: largest entry error 1.1397133237167623e-15 6.661338147750939e-16
+(6.1): largest |sigma^(1/2)P_1F - Q sigma^(1/2)F|/(lambda |sigma^(1/2)F|), |E|<1.5: 0.448827235020559
+exit 0

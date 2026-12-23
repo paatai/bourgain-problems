@@ -1,0 +1,9 @@
+t= 0.2500 max|P|-1=1.1e-15  max||P|-1| for |z-a|>=t: 1.1e-15  |P-id| on circle: 1.0e-15  max lip*max(|z-a|,t) = 1.593
+t= 0.0500 max|P|-1=8.9e-16  max||P|-1| for |z-a|>=t: 1.0e-15  |P-id| on circle: 9.2e-16  max lip*max(|z-a|,t) = 1.591
+t= 0.0100 max|P|-1=1.1e-15  max||P|-1| for |z-a|>=t: 1.1e-15  |P-id| on circle: 1.0e-15  max lip*max(|z-a|,t) = 1.590
+t= 0.0010 max|P|-1=8.9e-16  max||P|-1| for |z-a|>=t: 8.9e-16  |P-id| on circle: 1.0e-15  max lip*max(|z-a|,t) = 1.593
+averages over |a|<=1/2 (exact bound 4+8log(3/(2t)); 16 for |z|>=3/4; 4t^2)
+t= 0.2500  max avg =    9.542 <=   18.334;  |z|>=3/4:  2.353 <= 16;  prob/t^2 = 4.000 <= 4
+t= 0.0500  max avg =   22.483 <=   31.210;  |z|>=3/4:  2.350 <= 16;  prob/t^2 = 4.019 <= 4
+t= 0.0100  max avg =   35.171 <=   44.085;  |z|>=3/4:  2.351 <= 16;  prob/t^2 = 4.132 <= 4
+t= 0.0010  max avg =   52.308 <=   62.506;  |z|>=3/4:  2.352 <= 16;  prob/t^2 = 4.500 <= 4

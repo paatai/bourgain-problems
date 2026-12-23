@@ -1,0 +1,43 @@
+(a) degree of Pi_c in t; exact integers (integer matrices, 80 digits, then rounded)
+  n=3 m=2 k=(1, -1) c=1: points 10, degree 4, bound 4, distance to integers 1.4e-74
+  n=4 m=2 k=(1, -1) c=0: points 12, degree 6, bound 6, distance to integers 4.5e-70
+  n=4 m=2 k=(2, 3) c=5: points 12, degree 6, bound 6, distance to integers 1.7e-67
+  n=5 m=2 k=(1, -1) c=2: points 14, degree 8, bound 8, distance to integers 9.7e-62
+  n=4 m=3 k=(1, 1, -2) c=1: points 24, degree 18, bound 18, distance to integers 8.9e-55
+  n=4 m=3 k=(1, 1, 1) c=0: points 24, degree 12, bound 18, distance to integers 4.2e-59
+(b) left side / right side of the one-parameter estimate (uniform law on [-1,1], rho = 1/2)
+  ('path', 5) eps=0.5 y=2 k=(1, -1) c0=0.7: 0.3501 +- 0.0044
+  ('path', 6) eps=0.5 y=0 k=(1, -1) c0=1.0: 0.3467 +- 0.0041
+  ('path', 6) eps=0.5 y=2 k=(1, 1, -2) c0=0.3: 0.1948 +- 0.0020
+  ('path', 6) eps=0.5 y=2 k=(1, 1, -1, -1) c0=0.0: 0.2013 +- 0.0018
+  ('rect', 2, 3) eps=0.5 y=1 k=(1, -1) c0=1.0: 0.2832 +- 0.0031
+  ('rect', 2, 3) eps=0.3 y=1 k=(1, 1, -1, -1) c0=0.1: 0.2469 +- 0.0014
+  ('path', 2) eps=0.5 y=0 k=(1, -1) c0=1.0: 0.4778 +- 0.0058
+(c) nested intervals: left side / right side
+  ('path', 8) eps=0.5 lengths=(0.1, 0.2, 0.4): largest quotient 0.007 (centre 1.0)
+  ('path', 8) eps=0.2 lengths=(0.2, 0.2, 0.2): largest quotient 0.101 (centre -0.8)
+  ('rect', 3, 3) eps=0.3 lengths=(0.05, 0.3, 0.6): largest quotient 0.063 (centre 0.0)
+  ('path', 3) eps=0.5 lengths=(0.1, 0.2, 0.4): largest quotient 0.000 (centre 1.2)
+(d) P(min over m-tuples of prod_{j>=2}|E_1-E_j| <= p), path with 12 sites, eps = 0.5, 200000 samples
+  m=2: p = 9.23e-04, 3.14e-03, 1.07e-02; slopes 1.88, 1.88
+  m=3: p = 2.22e-04, 6.01e-04, 1.91e-03; slopes 2.31, 1.99
+  m=4: p = 9.76e-05, 2.33e-04, 7.13e-04; slopes 2.65, 2.06
+  m=5: p = 6.37e-05, 1.44e-04, 4.10e-04; slopes 2.82, 2.20
+(e) Lemma 3, d = 1: p = sum t_i g_i, g_i = A_l^2 or A_l B_l; largest sum|t_i| in 300 random cases
+  m= 2: log(max sum|t_i|) =   1.70, divided by m: 0.85, by m^2: 0.426
+  m= 3: log(max sum|t_i|) =   3.22, divided by m: 1.07, by m^2: 0.358
+  m= 4: log(max sum|t_i|) =   4.70, divided by m: 1.17, by m^2: 0.294
+  m= 6: log(max sum|t_i|) =   7.12, divided by m: 1.19, by m^2: 0.198
+  m= 8: log(max sum|t_i|) =   9.64, divided by m: 1.21, by m^2: 0.151
+  m=10: log(max sum|t_i|) =  11.57, divided by m: 1.16, by m^2: 0.116
+  m=12: log(max sum|t_i|) =  14.19, divided by m: 1.18, by m^2: 0.099
+  m=16: log(max sum|t_i|) =  18.41, divided by m: 1.15, by m^2: 0.072
+  m=20: log(max sum|t_i|) =  25.66, divided by m: 1.28, by m^2: 0.064
+(f) path with 24 sites, V symmetric about the middle, two equal wells at distance R; even and odd sector diagonalized separately
+  R= 3: median gap 3.18e-02, median minor 5.35e-03, log(minor)/log(gap) = 1.52
+  R= 5: median gap 1.41e-03, median minor 2.99e-04, log(minor)/log(gap) = 1.24
+  R= 7: median gap 5.27e-05, median minor 1.29e-05, log(minor)/log(gap) = 1.14
+  R= 9: median gap 1.80e-06, median minor 4.33e-07, log(minor)/log(gap) = 1.11
+  R=11: median gap 6.94e-08, median minor 1.75e-08, log(minor)/log(gap) = 1.08
+  R=13: median gap 2.54e-09, median minor 6.70e-10, log(minor)/log(gap) = 1.07
+  R=15: median gap 1.39e-10, median minor 3.80e-11, log(minor)/log(gap) = 1.06

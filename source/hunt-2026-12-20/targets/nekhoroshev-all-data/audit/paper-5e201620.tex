@@ -1,0 +1,933 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Small analytic data for the cubic-quintic nonlinear Schr\"odinger equation on the circle: most, but not all, are stable for a long time},pdfauthor={Curated by Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vphi}{\varphi}
+\newcommand{\vth}{\vartheta}
+\newcommand{\res}{\mathrm{res}}
+
+\begin{document}
+
+\title[Small analytic data for the cubic-quintic NLS on the circle]{Small analytic data for the cubic-quintic nonlinear Schr\"odinger equation on the circle: most, but not all, are stable for a long time}
+
+\author{Curated by Paata Ivanisvili}
+
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 35Q55; Secondary 37K55, 35B35, 35B34}
+\keywords{nonlinear Schr\"odinger equation, long time stability, analytic and Gevrey norms, resonances, normal forms}
+
+\begin{abstract}
+We consider the nonlinear Schr\"odinger equation $iu_t+u_{xx}=\vphi(|u|^2)u$ on the circle, where $\vphi$ is real analytic near $0$ and there are no external parameters. The data are measured in an analytic or Gevrey norm, such as the $\ell^1$ or $\ell^2$ norm of $e^{a|n|^s}u_n$, where $u_n$ are the Fourier coefficients, $a>0$ and $0<s\le1$. If $\vphi'(0)\ne0$ and $s<1$, then by a theorem of Liu and Xiang the solutions of most data of size $\eps$ stay below $2\eps$ in the $\ell^2$ norm for longer than every power of $1/\eps$. We prove that ``most'' cannot be replaced by ``all'' if $\vphi''(0)\ne0$, for example for the cubic-quintic equation. For all $A>1$, $\delta>0$ and small $\eps$ there is a trigonometric polynomial of norm at most $\eps$ whose solution has norm at least $A\eps$ at some time $t\le\eps^{-4-\delta}$. For the $\ell^1$ norm the exponent $4$ is optimal. At later times, still polynomial in $1/\eps$, the norm can exceed every given power of $1/\eps$, even if $a$ is replaced by a smaller constant. The same holds for Dirichlet and for Neumann conditions. The growth comes from resonances of degree six in which three low modes have the same amplitude. The answer depends on the norm: for Dirichlet conditions and $\vphi'(0)\ne0$, Bambusi (1999) proved for all small data in certain spaces of entire functions that the actions, measured in a norm of $H^1$ type, are almost constant for longer than every power of $1/\eps$. The paper concerns one question around the stability time $\exp(c|\log\eps|^2/\log|\log\eps|)$ conjectured by Bourgain, namely all versus most data for equations without parameters. It says nothing about the conjecture itself. The proof was generated using Grok Bot using Grok Build. It is unrefereed and has not been checked by a human.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Most data and all data}\label{subsec:question}
+We consider the nonlinear Schr\"odinger equation
+\begin{equation}\label{eq:nls}
+iu_t+u_{xx}=\vphi(|u|^2)u,\qquad x\in\T=\R/2\pi\Z,
+\end{equation}
+where $\vphi$ is a real-valued function that is real analytic in a neighbourhood of $0\in\R$. We ask how long a solution of small size $\eps$ stays of size $O(\eps)$ in a norm that measures analyticity or Gevrey regularity. For Hamiltonian PDE on tori, Bourgain writes that ``a first topic is to understand to what extent the classical Nekhoroshev long-time stability results generalize in this setting'', and that ``since the phase space is infinite dimensional, various topologies may be considered'' \cite[p.~2]{Bou00}. The classical theorem of Nekhoroshev holds for all initial data.
+
+If the equation contains external parameters, then for typical values of these parameters \emph{all} small data are stable for a very long time. For instance, Faou and Gr\'ebert \cite[Theorem~1.1]{FG13} consider the equation $iu_t=-\Delta u+V\star u+\partial_{\bar u}g(u,\bar u)$ on $\T^d$ with a typical convolution potential $V$. They prove that every datum that is analytic in a strip of width $2b$ and bounded there by $\eps$ leads to a solution that is bounded by $C\eps$ in the strip of width $b/2$ for $|t|\le\eps^{-\sigma|\ln\eps|^\beta}$. Here $\beta<1$ is arbitrary, $\sigma=\min\{\frac18,\frac b2\}$, and $\eps$ has to be small. Biasco, Massetti and Procesi \cite[Theorem~3]{BMP20} consider the equation $iu_t+u_{xx}-V\star u+f(x,|u|^2)u=0$ on the circle, also with a typical $V$. They prove that all data whose norm in a Gevrey space with exponent $\theta<1$ is at most $\delta$ lead to solutions whose norm in the same space is at most $2\delta$ for $|t|\le c\,\delta^{-2}\exp\bigl((\ln\frac c\delta)^{1+\theta/4}\bigr)$. The time $\exp(c|\log\eps|^2/\log|\log\eps|)$ is ``the optimal time expected for PDEs as conjectured by Jean Bourgain in \cite{Bou04}'' \cite[abstract]{BCGW24}. For suitable random Fourier multipliers a time of this form is reached for all small data in Sobolev spaces \cite[Theorem~1.1]{BG25}.
+
+Equation \eqref{eq:nls} contains no external parameters. The linear frequencies $n^2$ are integers, and there are many exact resonances. If $\vphi'(0)\ne0$, then the cubic term changes the frequencies by amounts that depend on the solution, and this can replace the external parameters for most data. For Sobolev norms such theorems are due to Bourgain \cite{Bou00} and to Bernier, Faou and Gr\'ebert \cite[Theorems~2.2 and~2.3]{BFG20}: for generic data of size $\eps$ the solution stays of size $O(\eps)$ for times $\eps^{-M}$, with any prescribed $M$. For Gevrey norms and longer times we quote the theorem of Liu and Xiang. They write \eqref{eq:nls} as $iu_t=-u_{xx}+\vphi(|u|^2)u$ and assume $\vphi(0)=0$ and $\vphi'(0)\ne0$. The norm is $\|u\|_{\rho,\theta}^2=\sum_{a\in\Z}e^{2\rho|a|^\theta}|u_a|^2$ with the Fourier coefficients $u_a$ of $u$, $B_{\rho,\theta}(R)$ is the open ball of radius $R$ around $0$, and $\mu$ is a Gaussian measure on this space, restricted to $B_{\rho,\theta}(1)$ and normalized there.
+
+\begin{quote}\small
+\textbf{Theorem} \cite[Theorem~2.1]{LX24}. Fix $\rho>0$ and $\theta\in(0,1)$. For any $\beta\in(0,1)$, there exist $\eps_0>0$ and an open set $\mathcal V_{\rho,\theta,\beta}\subseteq B_{\rho,\theta}(\eps_0)$ such that for any $0<\eps\le\eps_0$, if the initial datum $u(0,x)\in\mathcal V_{\rho,\theta,\beta}\cap B_{\rho,\theta}(\eps)$, then for any $|t|\le\eps^{-|\ln\eps|^\beta}$, the solution $u(t,x)$ of the nonlinear Schr\"odinger equation [\eqref{eq:nls}] satisfies
+\[
+\|u(t,x)\|_{\rho,\theta}\le2\eps,\qquad\sup_{a\in\Z}e^{2\rho|a|^\theta}|I_a(t)-I_a(0)|\le\eps^{\frac52},
+\]
+where the action $I_a=|u_a|^2$. Moreover, one has the measure estimate $\mu(\eps u\in\mathcal V_{\rho,\theta,\beta})\ge1-\eps^{\frac18}$.
+\end{quote}
+
+For the Schr\"odinger--Poisson equation, which contains no external parameters either, Bernier, Camps, Gr\'ebert and Wang \cite{BCGW24} reach the time conjectured by Bourgain, again for most data in Gevrey norms. They write: ``Finally, we'd obviously like to obtain a result that is valid for any small initial condition and not just for almost any small initial data'' \cite[Section~1]{BCGW24}. 
+
+On the other hand, it was expected that such a result does not hold in general. Bernier and Camps consider the equation $i\partial_tu+\mathrm{div}\,G\nabla u=f(|u|^2)u$ on $\T^d$. They ask on what time scales $T(\eps)$ the actions of all solutions with data of size $\eps$ in $H^s$ are almost constant, and on what time scales $\|u(t)\|_{H^s}\le C_s\|u(0)\|_{H^s}$. They ``expect'' both statements ``to be false after some polynomial time scales $T(\eps)\sim\eps^{-\alpha}$'' \cite[Section~1]{BC25}. Bourgain and Kaloshin \cite{BK05} constructed perturbations of size $\eps$ of quasi-convex integrable Hamiltonian systems for which there is no long-time stability already when the dimension is as large as $\log\frac1\eps$. According to Camps this ``strongly suggests that the restriction to typical initial data in the PDE setting is necessary, as slow diffusion mechanisms might occur'' \cite[Section~3]{Cam25}. Yu and Li remark that for ``systems with internal parameters'', where the initial values take the place of the external parameters, ``the stability conclusions may not hold universally for all initial values'' \cite[Section~2]{YL25}.
+
+For the quintic equation, where $\vphi(y)=\pm y^2$ and $\vphi'(0)=0$, the solutions of Gr\'ebert and Thomann \cite{GT12} show that not all small data are stable in Sobolev norms. Bernier, Faou and Gr\'ebert point out that this equation does not have the property that $\|u(0)\|_{H^s}\le\eps$ implies $\|u(t)\|_{H^s}\le2\eps$ for all $t\le\eps^{-M}$ with $M$ as large as we like, ``but without arbitrary growth of the high Sobolev norms'' \cite[Section~1]{BFG20}; see also \cite[Section~1]{BMP20}. 
+
+In this paper we answer, for one class of equations and norms, the question whether the theorems on most data extend to all data. The answer is negative. For equation \eqref{eq:nls} with $\vphi''(0)\ne0$ the long stability times that are known for most data do not hold for all data, if the solution is measured in the Gevrey or analytic norm of the datum, or in the same norm with a smaller constant in the exponent. The answer depends on the norm. For $\vphi'(0)\ne0$ and Dirichlet conditions Bambusi \cite[Corollary~1.4]{Bam99} proved that all small data in certain spaces of entire functions are stable for a time longer than every power of $1/\eps$, if the actions are measured in a norm of $H^1$ type; see Section~\ref{subsec:open}.
+
+\subsection{Results}\label{subsec:results}
+Let $u_n=\frac1{2\pi}\int_\T u(x)e^{-inx}\,dx$. For $a>0$, $0<s\le1$ and $1\le p\le\infty$ we put
+\[
+\|u\|_{a,s,p}=\bigl\|(e^{a|n|^s}u_n)_{n\in\Z}\bigr\|_{\ell^p(\Z)} .
+\]
+For $s=1$ these are analytic norms, and for $s<1$ they are Gevrey norms. The norm of Liu and Xiang is $\|\cdot\|_{\rho,\theta,2}$. By the solution of \eqref{eq:nls} with initial value $u_0$ we mean the solution whose Fourier coefficients are absolutely summable (see Section~\ref{subsec:equation}); for a trigonometric polynomial $u_0$ this is the usual smooth solution. If a norm is infinite, we regard every lower bound for it as true.
+
+\begin{theorem}[Instability]\label{thm:main}
+Let $\vphi''(0)\ne0$, $a>0$, $0<s\le1$ and $1\le p\le\infty$, and write $\|\cdot\|=\|\cdot\|_{a,s,p}$.
+\begin{enumerate}
+\item[(i)] For every $A>1$ and $\delta>0$ there is $\eps_0>0$ such that for every $0<\eps\le\eps_0$ there is a trigonometric polynomial $u_0$ with $\|u_0\|\le\eps$ whose solution satisfies $\|u(t)\|\ge A\eps$ for some $0<t\le\eps^{-4-\delta}$.
+\item[(ii)] For every $B>0$ there are $C,\eps_0>0$ such that for every $0<\eps\le\eps_0$ there is a trigonometric polynomial $u_0$ with $\|u_0\|\le\eps$ whose solution satisfies $\|u(t)\|\ge\eps^{-B}$ for some $0<t\le\eps^{-C}$.
+\item[(iii)] If $\vphi'(0)=0$, then in \textup{(i)} the time $\eps^{-4-\delta}$ can be replaced by $C\eps^{-4}$ with a constant $C=C(A,a,s,\vphi)$.
+\item[(iv)] Let $\xi_s=1+2^{1/s}$ and $\vth_s=\bigl(\frac{\xi_s^2-\xi_s}{\xi_s^2-\xi_s+1}\bigr)^s<1$. For every $\vth\in(\vth_s,1)$ statement \textup{(ii)} remains true if the inequality $\|u(t)\|\ge\eps^{-B}$ is replaced by $\|u(t)\|_{\vth a,s,p}\ge\eps^{-B}$.
+\end{enumerate}
+\end{theorem}
+
+For $s=1$ we have $\vth_1=\frac67$. The data in Theorem~\ref{thm:main} have four non-zero Fourier coefficients, and the growth is seen in one other coefficient, which is zero at time $0$. Part (i) says that no bound of the form $\|u(t)\|\le A\eps$ can hold for \emph{all} data of size $\eps$ beyond the time $\eps^{-4-\delta}$. For $p=1$ the exponent $4$ is optimal:
+
+\begin{theorem}[Stability of all data up to the time $c\eps^{-4}$]\label{thm:opt}
+Let $\vphi$ be real analytic near $0$, let $a>0$, $0<s\le1$ and $\|\cdot\|=\|\cdot\|_{a,s,1}$. For every $A>1$ there are $c,\eps_0>0$, which depend only on $\vphi$ and $A$, such that for all $0<\eps\le\eps_0$ and all $u_0$ with $\|u_0\|\le\eps$ the solution exists for $|t|\le c\,\eps^{-4}$ and satisfies $\|u(t)\|\le A\eps$ there.
+\end{theorem}
+
+For $0<s<1$ the same is true for $1<p<\infty$, hence also for the norm of Liu and Xiang (Remark~\ref{rem:optp}). In the other cases we do not prove that the exponent is optimal.
+
+\begin{theorem}[Dirichlet and Neumann conditions]\label{thm:odd}
+Theorem~\ref{thm:main} remains true if $u_0$ is required to be odd. In this case $u(t)$ is odd, and it solves \eqref{eq:nls} on $[0,\pi]$ with $u(t,0)=u(t,\pi)=0$. It also remains true if $u_0$ is required to be even. In this case $u(t)$ is even, and $u_x(t,0)=u_x(t,\pi)=0$.
+\end{theorem}
+
+The restriction $\vth>\vth_s$ in Theorem~\ref{thm:main}(iv) comes from the fact that its proof uses only one resonance. With a chain of resonances it disappears.
+
+\begin{theorem}[Arbitrary loss of the strip]\label{thm:loss}
+Let $\vphi''(0)\ne0$, $a>0$, $0<s\le1$ and $1\le p\le\infty$. For all $\vth\in(0,1)$ and $B>0$ there are $C,\eps_0>0$ such that for every $0<\eps\le\eps_0$ there is a trigonometric polynomial $u_0$ with
+\[
+\|u_0\|_{a,s,p}\le\eps\qquad\text{and}\qquad\|u(t)\|_{\vth a,s,p}\ge\eps^{-B}\quad\text{for some }0<t\le\eps^{-C} .
+\]
+One can choose $u_0$ odd, and one can also choose $u_0$ even.
+\end{theorem}
+
+Theorem~\ref{thm:loss} contains Theorem~\ref{thm:main}(ii) and~(iv). We state and prove these parts separately, because the proof with one resonance is simpler.
+
+\subsection{Consequences for the theorems on most data}\label{subsec:consequences}
+\emph{The theorem of Liu and Xiang.} Suppose that $\vphi'(0)\ne0$ and $\vphi''(0)\ne0$. By Theorem~\ref{thm:main}(i) with $p=2$, for every $A$, every $\delta>0$ and all small $\eps$ the ball $B_{\rho,\theta}(\eps)$ contains data for which $\|u(t)\|_{\rho,\theta}\ge A\eps$ at some time $t\le\eps^{-4-\delta}$. For these data the second estimate in the theorem of Liu and Xiang fails as well. Indeed, our proof gives a mode $N$ with $u_N(0)=0$ and $e^{\rho|N|^\theta}|u_N(t)|\ge A\eps$, hence $e^{2\rho|N|^\theta}|I_N(t)-I_N(0)|\ge A^2\eps^2$. So the exceptional set in the theorem really contains unstable data. The theorem does not hold for all data in the ball, and this does not change if the constant $2$ is replaced by a larger one and the time is reduced to $\eps^{-4-\delta}$. Liu and Xiang remark that their theorem also holds for the norms $\sum_ae^{2\alpha|a|+2\rho|a|^\theta}|u_a|^2$ with $\alpha>0$. By Remark~\ref{rem:main}(3) our conclusion holds for these norms, too.
+
+\emph{The cubic equation.} If $\vphi$ is affine and $\vphi'(0)\ne0$, then \eqref{eq:nls} is the cubic equation, which is integrable. It shows that a condition like $\vphi''(0)\ne0$ is necessary. For $\vphi'(0)>0$, $s=1$ and $1\le p\le2$ \emph{all} small data are stable for all times: Maspero \cite[Corollary~1.3]{Mas18} proves that $\|u(0)\|_{a,1,p}\le\eps$ implies $\|u(t)\|_{a,1,p}\le\eps(1+C\eps^2)$ for all $t\in\R$, if $\eps$ is small.
+
+\emph{All data with a loss of the strip.} Let $|u|_b=\sup\{|u(x+iy)|:x\in\T,\ |y|\le b\}$. We have $e^{b|n|}|u_n|\le|u|_b\le\sum_ne^{b|n|}|u_n|$. So Theorem~\ref{thm:loss} with $s=p=1$, applied with a slightly narrower strip and a slightly larger $B$, has the following consequence. If $\vphi''(0)\ne0$ and $0<b'<b$, then for every $B>0$ there is $C$ such that for all small $\eps$ there are data with $|u_0|_b\le\eps$ and $|u(t)|_{b'}\ge\eps^{-B}$ for some $t\le\eps^{-C}$. The exponent $C$ depends on $B$ and on $b'/b$. The theorem of Faou and Gr\'ebert gives times longer than every power of $1/\eps$ for all small analytic data, if there is a typical potential and one accepts a smaller strip. For \eqref{eq:nls} with $\vphi''(0)\ne0$ there is no such theorem, however narrow the smaller strip is. This does not exclude theorems for all data in which the solution is measured in a much weaker norm than the datum; see Section~\ref{subsec:open}.
+
+\subsection{Idea of the proof}\label{subsec:idea}
+Two triples of integers with equal sums and equal sums of squares form a resonance of degree six. Let $\xi$ be rational and let $K$ be an integer such that the following numbers are integers:
+\begin{equation}\label{eq:five}
+n_+=K\xi,\qquad n_-=K(1-\xi),\qquad m=K(\xi^2-\xi),\qquad N=m+K .
+\end{equation}
+Then $\{N,0,0\}$ and $\{m,n_+,n_-\}$ form a resonance. Three of its modes, $0$, $n_+$ and $n_-$, are \emph{low}, and the modes $m$ and $N$ are \emph{high} if $\xi$ is large.
+
+We give the three low modes the same amplitude $\rho$. The cubic term of the equation, with coefficient $\lambda=\vphi'(0)$, changes the frequency of the mode $n$ by $-\lambda|u_n|^2$, up to a common term. In the resonant combination the changes that come from the low modes are $-2\lambda\rho^2$ on one side and $-2\lambda\rho^2$ on the other side. They cancel. This is the main point, because these changes are much larger than the interaction of degree six, which has the strength $\rho^4$. We give the mode $m$ an amplitude $\eta$ with $\eta e^{a|m|^s}\sim\eps$. It is much smaller than $\rho$, but its contribution to the weighted norm is as large as that of the low modes. On the time scale $\rho^{-4}$ the mode $N$ reaches an amplitude comparable to $\eta$. Its weight is larger than the weight of $m$ by the factor $e^{a(|N|^s-|m|^s)}$, and this factor is a negative power of $\eps$ if $K^s\sim\log\frac1\eps$.
+
+The frequency shift $\lambda\eta^2$ that is produced by the mode $m$ itself is harmless if $\eta\lesssim\rho^2$. In terms of the weights this means $e^{a|m|^s}\gtrsim e^{2a|n_+|^s}/\eps$. For every $s\in(0,1]$ it can be arranged by taking $\xi$ large, because $m$ is of the order $K\xi^2$ and $n_+$ is only of the order $K\xi$.
+
+For Theorem~\ref{thm:odd} the resonance is translated, because the mode $0$ is not available for odd functions. For Theorem~\ref{thm:loss} we use several resonances with a common set of low modes, all of the same amplitude $\rho$. A fixed proportion of the amplitude $\eta$ of the mode $m=m_0$ is then passed on along a chain of high modes $m_0<m_1<\dots<m_J$, and the ratio $m_J/m_0$ is as large as we like.
+
+\subsection{Earlier work, and what seems to be new}\label{subsec:known}
+\emph{Resonances of degree six.} For the quintic equation the resonances $\{n,n+3k,n+3k\}\leftrightarrow\{n+4k,n+k,n+k\}$ were used by Gr\'ebert and Thomann \cite[Theorems~1.3 and~1.4]{GT12}. They constructed solutions which exchange energy between these four modes on the time scale $\eps^{-4}$, if $\eps$ is the size of the data. In both theorems the mode of largest modulus is excited from the beginning. They note that the growth of the $H^s$ norm which their result allows ``is bounded by $c^s$ for some constant $c$'', and they do not consider Gevrey or analytic norms. Haus and Thomann \cite{HT13} constructed superpositions of many such solutions, and Haus and Procesi \cite{HP17} constructed quasi-periodic solutions near them. In a paper on the quintic equation on $\T^2$, Haus and Procesi \cite[Section~1]{HP15} describe types of resonant sets of degree six that exist in every dimension: six different modes, the four modes of \cite{GT12}, and unions of the latter. They note that on these sets ``the variation of the $H^s$-norm of the solution is of order $O(1)$'', and that ``there is no orbit transferring all the energy from some modes to others''. The five modes in \eqref{eq:five} do not form a set of one of these types.
+
+\emph{Systems of large finite dimension.} The examples of Bourgain and Kaloshin \cite{BK05}, which we mentioned in Section~\ref{subsec:question}, are first constructed in the Gevrey class and then in the analytic class. According to the review in zbMATH (Zbl 0964.35143), the paper \cite{Bou00} also contains, at its end, an example of a diffusive Hamiltonian in a space of large finite dimension. These systems are constructed for the purpose, while we consider a given equation. The logarithm of $\eps$ occurs in our proof, too: the modes that we use have the size $(\log\frac1\eps)^{1/s}$ if $\vphi'(0)\ne0$.
+
+\emph{Creation of new modes.} For the cubic equation on $\T^d$ with $d\ge2$, Carles and Faou \cite[Theorem~1.1]{CF12} started with five low modes and computed the first non-zero term in the expansion of all modes of a sequence that tends to infinity. We use a similar first-order argument, but only for one mode, and we use it on the time scale of the interaction of degree six.
+
+\emph{Sharpness of long stability times.} Yu and Li \cite[Theorem~1.1]{YL26} (preprint) show for a class of equations with non-resonant frequencies that all small data are stable for a time of the form conjectured by Bourgain, and that this time cannot be improved in the class. Their unstable solutions belong to an equation with a nonlocal nonlinearity which is constructed for this purpose. According to the same preprint, for the equation $iu_t=-u_{xx}+V*u+\vphi(|u|^2)u$ and almost every $V$ from a certain family of even potentials, all small data in a Gevrey space with exponent $\theta<1$ stay below $A\eps$ for a time of the form conjectured by Bourgain. Theorem~\ref{thm:main} shows that this becomes false if the potential $V$ is dropped and $\vphi''(0)\ne0$.
+
+\emph{What seems to be new.} As we said in Section~\ref{subsec:question}, it was expected that not all small data are stable for long times, and for the quintic equation this was known in Sobolev norms. We do not count Theorem~\ref{thm:main}(iii), the case $\vphi'(0)=0$, as new. It is an easy variant of the mechanism of Gr\'ebert and Thomann, and their four modes would already suffice: one gives the modes $0,k,3k$ the same amplitude, puts nothing in the mode $4k$, and takes $k$ large and fixed. The point is that the ratio of the weights of the modes $4k$ and $3k$ tends to infinity as $k\to\infty$ if the weights are exponential, while it is bounded if they are polynomial. For $\vphi'(0)\ne0$ this choice does not work, because the frequency shifts of the cubic term do not cancel. As far as we know, the following is new: the proof that not all small data are stable if $\vphi'(0)\ne0$ and $\vphi''(0)\ne0$, in all Gevrey and analytic norms, by means of a resonance for which these frequency shifts cancel; the growth beyond every power of $1/\eps$, also in narrower strips; the optimal exponent $4$ for $p=1$; and the versions for Dirichlet and Neumann conditions. We found no earlier proof of a statement of this kind (December 2026). Our search was not complete. In particular, we had access only to small parts of \cite{Bou00}, \cite{Bou04} and \cite{BK05}, and we cannot exclude that they contain a related remark or example.
+
+\subsection{What remains open}\label{subsec:open}
+\emph{Bourgain's time.} We do not prove or improve any stability time for most data. We also do not decide whether the time conjectured by Bourgain is reached for most data of \eqref{eq:nls}, or whether it is optimal there.
+
+\emph{Sobolev norms.} For $\vphi'(0)\ne0$ we do not know whether all small data are stable in Sobolev norms for times longer than $\eps^{-4}$. Bernier and Camps expect that they are not stable beyond some polynomial time (Section~\ref{subsec:question}), but our solutions do not show it. The proof needs $w_m\gtrsim w_{n_+}^2/\eps$ for the weights $w_n$. For polynomial weights this is impossible if $\eps$ is small, because $m\le n_+^2$ for all $K\ge1$, so that $w_m\le Cw_{n_+}^2$. The same question is open for weights between the Sobolev and the Gevrey weights, such as $w_n=\exp\bigl(a(\log(2+|n|))^b\bigr)$ with $b>1$. For these weights the same condition forces $\xi\to\infty$ as $\eps\to0$, and then the gain $w_N/w_m$ from one resonance tends to $1$.
+
+\emph{Other nonlinearities.} We do not treat the case that $\vphi''(0)=0$ and $\vphi$ is not affine. We also do not treat nonlocal equations. So the question of Bernier, Camps, Gr\'ebert and Wang that we quoted in Section~\ref{subsec:question}, which they ask for the Schr\"odinger--Poisson equation, is not answered here.
+
+\emph{The set of unstable data.} We only show that it contains open sets (Remark~\ref{rem:main}(1)).
+
+\emph{Weaker norms: theorems of Bambusi.} There are theorems for all small data if the solution is measured in a much weaker norm than the datum. Bambusi \cite{Bam99} considers $iu_t=u_{xx}-\nu u-u\vphi(|u|^2)$ on $[0,\pi]$ with Dirichlet conditions, where $\nu\in\R$, $\vphi(0)=0$ and $\vphi'(0)\ne0$. This is \eqref{eq:nls} for $\bar u$, with $\nu+\vphi$ in place of $\vphi$. Let $u_k$ be the coefficients of $u$ in the orthonormal basis $\sqrt{2/\pi}\,\sin kx$, and let $\alpha>1$ and $\beta,R>0$. If $\sum_ke^{\beta k^\alpha}|u_k(0)|^2\le R$ and the $H^1$ norm $\eps$ of $u(0)$ is small enough, depending on $\alpha$, $\beta$, $R$ and $\vphi$, then
+\[
+\sum_{k\ge1}k^2\bigl||u_k(t)|^2-|u_k(0)|^2\bigr|\le C\eps^2\sigma(\eps)\quad\text{for }|t|\le c\,\exp\Bigl(\frac c{\sigma(\eps)}\Bigr),\qquad\sigma(\eps)=\exp\bigl(-C|\log\eps|^{(\alpha-1)/\alpha}\bigr),
+\]
+with constants $c,C>0$ that depend on $\alpha$, $\beta$ and $\vphi$ \cite[Corollary~1.4]{Bam99}. This time is longer than every power of $1/\eps$. A second result of this kind, \cite[Corollary~6.4]{Bam99}, concerns Sobolev data, but the Sobolev exponent has to grow as $\eps\to0$. These results do not contradict ours. First, a function that satisfies the condition on $u(0)$ is entire, and for $\vphi'(0)\ne0$ the data in our proofs do not satisfy this condition with a fixed $R$ as $\eps\to0$: they contain frequencies of the size $(\log\frac1\eps)^{1/s}$ with coefficients that are not smaller than a fixed power of $\eps$. Secondly, the changes of the actions are measured with the weights $k^2$, and not with the weights of the data. Bambusi writes: ``the present method does not allow to control higher Sobolev norms'' \cite[Section~3]{Bam99}.
+
+\emph{A question of P\"oschel.} The main theorem of Bambusi \cite[Theorem~1.1]{Bam99} concerns the same equation and data that are concentrated on finitely many modes. P\"oschel gave a simpler proof. In his version the theorem bounds the change of the actions in an \emph{unweighted} norm for exponentially long times \cite[Theorem~1.1]{Poe99}. He notes that the assumption is satisfied for certain classes of entire functions, and he writes: ``It is an open question, however, whether the result extends to general analytic initial data'' \cite[Remark~3]{Poe99}. We do not answer this question. By Proposition~\ref{prop:transfer} the solutions in our proofs of Theorems~\ref{thm:main} and~\ref{thm:odd} satisfy $\sum_n\bigl||u_n(t)|^2-|u_n(0)|^2\bigr|\le C\rho^4$ up to the time considered if $\vphi'(0)\ne0$, where $\rho$ is comparable to the $L^2$ norm of the data. So in an unweighted norm the actions hardly move, although the small action $|u_N|^2$ grows from $0$ to a fixed proportion of $|u_m(0)|^2$. What Theorems~\ref{thm:odd} and~\ref{thm:loss} exclude is an extension to all analytic data in which the solution or its actions are controlled with exponential weights.
+
+\section{\texorpdfstring{The equation in $\ell^1$ and a normal form}{The equation in l1 and a normal form}}\label{sec:normalform}
+
+\subsection{Conventions}\label{subsec:conventions}
+If $u$ solves \eqref{eq:nls}, then $e^{i\vphi(0)t}u$ solves \eqref{eq:nls} with $\vphi-\vphi(0)$ in place of $\vphi$, and the numbers $|u_n(t)|$ are the same. So we may and shall assume $\vphi(0)=0$. We write
+\[
+\vphi(y)=\lambda y+\mu y^2+\sum_{j\ge3}\vphi_jy^j,\qquad\lambda=\vphi'(0),\quad\mu=\tfrac12\vphi''(0),
+\]
+put $\vphi_1=\lambda$ and $\vphi_2=\mu$, and fix $r_*\in(0,1]$ such that $\sum_{j\ge1}|\vphi_j|(2r_*)^{2j}<\infty$.
+
+For a sequence $h=(h_n)_{n\in\Z}$ let $\|h\|_1=\sum_n|h_n|$. There is no weight in this norm. The letter $C$ denotes constants $\ge1$ that depend only on $\vphi$ and may change from line to line, and $O(X)$ denotes a quantity that is bounded by $CX$. If $X_n$ is a sequence, then $X=O(Y)$ in $\ell^1$ means $\|X\|_1\le CY$. \emph{The constants $C$ never depend on the modes, on the integers $k$ and $K$, on $\xi$, on $a,s,p$, or on the amplitudes $\rho$ and $\eta$ that are introduced below.}
+
+\subsection{The equation}\label{subsec:equation}
+If $\sum_n|u_n|<r_*$, then the Fourier coefficients $[\vphi(|u|^2)u]_n$ are given by absolutely convergent sums. Put $u_n=e^{-in^2t}\tilde h_n$. Then \eqref{eq:nls} becomes the ordinary differential equation
+\[
+i\tilde h_n'=e^{in^2t}\bigl[\vphi(|u|^2)u\bigr]_n
+\]
+in $\ell^1$. Its right-hand side is continuous in $(t,\tilde h)$, where the continuity in $t$ follows by dominated convergence. On every ball $\|\tilde h\|_1\le r$ with $r<r_*$ it is bounded and Lipschitz continuous in $\tilde h$, uniformly in $t$. So for every initial value in the ball of radius $r_*$ there is a unique maximal solution. If its life time to the right is finite, then for each $r<r_*$ there are times at which $\|\tilde h(t)\|_1>r$. This is what we mean by the solution of \eqref{eq:nls}. If $\sum_n(1+|n|)^\sigma|u_n(0)|<\infty$ for some $\sigma>0$, then this sum stays finite as long as the solution exists. This follows from Gronwall's lemma, because $(1+|n|)^\sigma\le j^\sigma\sum_{i\le j}(1+|n_i|)^\sigma$ for $n=\pm n_1\pm\dots\pm n_j$. So the solution is smooth if $u_0$ is a trigonometric polynomial. The quantity $M=\sum_n|u_n|^2$ is constant in time, because $\sum_n\bar u_n[\vphi(|u|^2)u]_n=\frac1{2\pi}\int_\T\vphi(|u|^2)|u|^2\,dx$ is real.
+
+Consider the cubic term. If $n_1-n_2+n_3=n$, then
+\begin{equation}\label{eq:omega}
+\omega:=n^2-n_1^2+n_2^2-n_3^2=2(n-n_1)(n-n_3) .
+\end{equation}
+So $\omega=0$ means that $n_1=n$ and $n_2=n_3$, or $n_3=n$ and $n_1=n_2$. The sum of $\tilde h_{n_1}\overline{\tilde h_{n_2}}\tilde h_{n_3}$ over all these triples is $(2M-|\tilde h_n|^2)\tilde h_n$. Put $h_n=e^{2i\lambda Mt}\tilde h_n$, that is,
+\begin{equation}\label{eq:uh}
+u_n(t)=e^{-in^2t-2i\lambda Mt}\,h_n(t),\qquad|u_n(t)|=|h_n(t)| .
+\end{equation}
+Every term of the nonlinearity contains one more factor $u$ than factors $\bar u$, so the exponential $e^{2i\lambda Mt}$ drops out, and
+\begin{equation}\label{eq:h}
+ih_n'=-\lambda|h_n|^2h_n+\lambda\sum_{(3)}e^{i\omega t}h_{n_1}\bar h_{n_2}h_{n_3}+\mu\sum_{(5)}e^{i\Omega t}h_{n_1}\bar h_{n_2}h_{n_3}\bar h_{n_4}h_{n_5}+P_n .
+\end{equation}
+Here $\sum_{(3)}$ is the sum over all $(n_1,n_2,n_3)$ with $n_1-n_2+n_3=n$ and $\omega\ne0$, and $\sum_{(5)}$ is the sum over all $(n_1,\dots,n_5)$ with $n_1-n_2+n_3-n_4+n_5=n$. Moreover
+\[
+\Omega=n^2-n_1^2+n_2^2-n_3^2+n_4^2-n_5^2,\qquad\|P\|_1\le C\|h\|_1^7\quad\text{for }\|h\|_1\le r_* .
+\]
+
+\emph{Invariant subspaces.} Let $k\ge1$ be an integer. If $h_n(0)=0$ for all $n\notin k\Z$, then $h_n(t)=0$ for all $n\notin k\Z$, because the right-hand side of \eqref{eq:h} maps this closed subspace of $\ell^1$ into itself. In the same way the equation preserves the odd sequences, $h_{-n}=-h_n$ for all $n$, and the even sequences, $h_{-n}=h_n$ for all $n$.
+
+\subsection{Normal form}\label{subsec:nf}
+We call $(n_1,\dots,n_5)\in\Z^5$ a \emph{resonant $5$-tuple ending at $n$} if
+\begin{equation}\label{eq:res}
+n_1-n_2+n_3-n_4+n_5=n\qquad\text{and}\qquad n_1^2-n_2^2+n_3^2-n_4^2+n_5^2=n^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:nf}
+There are $r_1\in(0,r_*]$ and $C$, which depend only on $\vphi$, such that the following holds. Let $k\ge1$, and let $h$ be a solution of \eqref{eq:h} on $[0,T]$ with $h_n=0$ for $n\notin k\Z$ and $\|h(t)\|_1\le r_1$. Then there is $v\in C^1([0,T];\ell^1)$ with $v_n=0$ for $n\notin k\Z$ such that
+\begin{gather}
+\|v(t)-h(t)\|_1\le C\|h(t)\|_1^3,\label{eq:vh}\\
+iv_n'=-\lambda|v_n|^2v_n+\sum_{\res}\mu_{n_1\dots n_5}\,v_{n_1}\bar v_{n_2}v_{n_3}\bar v_{n_4}v_{n_5}+R_n,\qquad\|R(t)\|_1\le C\|h(t)\|_1^7 .\label{eq:v}
+\end{gather}
+The sum is over all resonant $5$-tuples $(n_1,\dots,n_5)\in(k\Z)^5$ ending at $n$. The numbers $\mu_{n_1\dots n_5}$ are real, do not depend on $t$, and satisfy
+\begin{equation}\label{eq:muc}
+|\mu_{n_1\dots n_5}-\mu|\le C\lambda^2k^{-2} .
+\end{equation}
+If $h$ is odd or even, then $v$ is odd or even, respectively.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: removal of the cubic terms.} Put
+\[
+D_n=\sum_{(3)}\frac{e^{i\omega t}}\omega\,h_{n_1}\bar h_{n_2}h_{n_3},\qquad g_n=h_n+\lambda D_n .
+\]
+For $n_1,n_2,n_3,n\in k\Z$ the number $\omega\ne0$ in \eqref{eq:omega} is a multiple of $2k^2$. So $\|D\|_1\le\|h\|_1^3/(2k^2)$. As a function of $t$ with values in $\ell^1$ the sequence $D$ is differentiable, and we may differentiate term by term. Indeed, the difference quotients of $e^{i\omega t}/\omega$ are bounded by $1$, so that dominated convergence applies, and $D$ is a bounded trilinear expression in $h$, $\bar h$, $h$ with $h\in C^1([0,T];\ell^1)$. Since $i\bar h'=-\overline{ih'}$, we get
+\begin{multline}\label{eq:dg}
+ig_n'=ih_n'-\lambda\sum_{(3)}e^{i\omega t}h_{n_1}\bar h_{n_2}h_{n_3}\\
++\lambda\sum_{(3)}\frac{e^{i\omega t}}\omega\Bigl[(ih_{n_1}')\bar h_{n_2}h_{n_3}-h_{n_1}\overline{(ih_{n_2}')}h_{n_3}+h_{n_1}\bar h_{n_2}(ih_{n_3}')\Bigr].
+\end{multline}
+By \eqref{eq:h} we have $ih'=\lambda Q+Y$ with
+\[
+Q_n=-|h_n|^2h_n+\sum_{(3)}e^{i\omega t}h_{n_1}\bar h_{n_2}h_{n_3},\qquad\|Y\|_1\le C\|h\|_1^5 .
+\]
+In the bracket of \eqref{eq:dg} the part $Y$ contributes $O(\|h\|_1^7)$ in $\ell^1$. Moreover, $h_n=g_n-\lambda D_n$ gives
+\[
+-\lambda|h_n|^2h_n=-\lambda|g_n|^2g_n+\lambda^2\bigl(2|h_n|^2D_n+h_n^2\bar D_n\bigr)+O_n,
+\]
+where $\sum_n|O_n|\le C(\|h\|_1\|D\|_1^2+\|D\|_1^3)\le C\|h\|_1^7$. Altogether
+\begin{equation}\label{eq:gW}
+ig_n'=-\lambda|g_n|^2g_n+\mu\sum_{(5)}e^{i\Omega t}h_{n_1}\bar h_{n_2}h_{n_3}\bar h_{n_4}h_{n_5}+\lambda^2W_n+O(\|h\|_1^7)
+\end{equation}
+with
+\[
+W_n=2|h_n|^2D_n+h_n^2\bar D_n+\sum_{(3)}\frac{e^{i\omega t}}\omega\Bigl[Q_{n_1}\bar h_{n_2}h_{n_3}-h_{n_1}\bar Q_{n_2}h_{n_3}+h_{n_1}\bar h_{n_2}Q_{n_3}\Bigr].
+\]
+
+\emph{Claim.} We have $W_n=\sum_{(5)}c_{n_1\dots n_5}e^{i\Omega t}h_{n_1}\bar h_{n_2}h_{n_3}\bar h_{n_4}h_{n_5}$ with real numbers $c_{n_1\dots n_5}$ that do not depend on $t$ and satisfy $|c_{n_1\dots n_5}|\le5k^{-2}$.
+
+To see this, insert the definitions of $D$ and $Q$. Every term becomes a real number $\pm1/\omega$ times a unimodular factor times a product of three factors $h$ and two factors $\bar h$. In each product the sum of the indices of the factors $h$ minus the sum of the indices of the factors $\bar h$ is $n$. We have to check that the unimodular factor is $e^{i\Omega t}$, where $\Omega$ is $n^2$ minus the sum of the squares of the indices of the factors $h$ plus the sum of the squares of the indices of the factors $\bar h$.
+\begin{itemize}
+\item $|h_n|^2D_n$: the product $h_n\bar h_nh_{n_1}\bar h_{n_2}h_{n_3}$ has $\Omega=\omega$, and $\omega$ is the exponent in $D_n$.
+\item $h_n^2\bar D_n$: here $\bar D_n$ contains $e^{-i\omega t}\bar h_{n_1}h_{n_2}\bar h_{n_3}$, and the product $h_nh_nh_{n_2}\bar h_{n_1}\bar h_{n_3}$ has $\Omega=n^2-2n^2-n_2^2+n_1^2+n_3^2=-\omega$.
+\item $Q_{n_1}$: the term $-|h_{n_1}|^2h_{n_1}$ gives $\Omega=\omega$. A term $e^{i\omega't}h_{m_1}\bar h_{m_2}h_{m_3}$ of $Q_{n_1}$ has $\omega'=n_1^2-m_1^2+m_2^2-m_3^2$, and the product $h_{m_1}\bar h_{m_2}h_{m_3}\bar h_{n_2}h_{n_3}$ has $\Omega=n^2-m_1^2+m_2^2-m_3^2+n_2^2-n_3^2=\omega+\omega'$. The same holds for $Q_{n_3}$.
+\item $\bar Q_{n_2}$: the term $-|h_{n_2}|^2\bar h_{n_2}$ again gives $\Omega=\omega$. A term $e^{-i\omega't}\bar h_{m_1}h_{m_2}\bar h_{m_3}$ with $\omega'=n_2^2-m_1^2+m_2^2-m_3^2$ gives $\Omega=n^2-n_1^2-n_3^2-m_2^2+m_1^2+m_3^2=\omega-\omega'$.
+\end{itemize}
+We order the factors as $h\bar hh\bar hh$, where the factors $h$ and the factors $\bar h$ keep the order in which they appear. There are nine sums if $2|h_n|^2D_n$ is counted twice. Each of them attaches to an ordered $5$-tuple at most one coefficient, and its size is at most $1/(2k^2)$. This proves the claim.
+
+Put $\mu_{n_1\dots n_5}=\mu+\lambda^2c_{n_1\dots n_5}$. In the terms of degree five in \eqref{eq:gW} we may replace $h$ by $g$, because $\|h-g\|_1\le C\|h\|_1^3$ and the coefficients are bounded; the error is $O(\|h\|_1^7)$. Hence
+\begin{equation}\label{eq:g}
+ig_n'=-\lambda|g_n|^2g_n+\sum_{(5)}\mu_{n_1\dots n_5}e^{i\Omega t}g_{n_1}\bar g_{n_2}g_{n_3}\bar g_{n_4}g_{n_5}+O(\|h\|_1^7) .
+\end{equation}
+
+\emph{Step 2: removal of the non-resonant terms of degree five.} Put
+\[
+v_n=g_n+\sum_{(5),\,\Omega\ne0}\frac{\mu_{n_1\dots n_5}}\Omega\,e^{i\Omega t}g_{n_1}\bar g_{n_2}g_{n_3}\bar g_{n_4}g_{n_5} .
+\]
+Since $\Omega$ is an integer, $|\Omega|\ge1$ and $\|v-g\|_1\le C\|h\|_1^5$. We differentiate as in Step~1. The terms with $\Omega\ne0$ in \eqref{eq:g} cancel. The terms in which the derivative falls on a factor $g$ are $O(\|h\|_1^4\|g'\|_1)=O(\|h\|_1^7)$, because $\|g'\|_1\le C\|h\|_1^3$ by \eqref{eq:g}. Finally, $|g_n|^2g_n$ and the products of degree five in $g$ may be replaced by the same expressions in $v$, with an error $O(\|h\|_1^2\|v-g\|_1)=O(\|h\|_1^7)$ in $\ell^1$. For $\Omega=0$ the conditions on $(n_1,\dots,n_5)$ are exactly \eqref{eq:res}. This gives \eqref{eq:v}, and \eqref{eq:vh} follows from $\|D\|_1\le\|h\|_1^3$ and $\|v-g\|_1\le C\|h\|_1^5$.
+
+\emph{Symmetry.} The numbers $\omega$, $\Omega$ and the coefficients do not change if all indices change their sign. So the maps $h\mapsto g\mapsto v$ commute with the reflection $n\mapsto-n$ and with the multiplication by $-1$.
+\end{proof}
+
+\subsection{The cubic term only turns the phases}\label{subsec:phases}
+In the situation of Lemma~\ref{lem:nf} let
+\[
+\theta_n(t)=\lambda\int_0^t|v_n(t')|^2\,dt' .
+\]
+This is a real number, and \eqref{eq:v} gives
+\begin{equation}\label{eq:phase}
+i\bigl(e^{-i\theta_n}v_n\bigr)'=e^{-i\theta_n}\Bigl(\sum_{\res}\mu_{n_1\dots n_5}v_{n_1}\bar v_{n_2}v_{n_3}\bar v_{n_4}v_{n_5}+R_n\Bigr).
+\end{equation}
+In particular, $|v_n(t)|\le|v_n(0)|+\int_0^t\bigl(|S_n|+|R_n|\bigr)\,dt'$, where $S_n$ denotes the sum over the resonant $5$-tuples ending at $n$.
+
+\section{Resonances with three low modes}\label{sec:arith}
+
+\begin{lemma}\label{lem:arith}
+Let $\xi\ge3$ be a real number, $X=\{0,\xi,1-\xi\}$, $m=\xi^2-\xi$ and $N=m+1$.
+\begin{enumerate}
+\item[(a)] Let $n_1,\dots,n_6$ be real numbers with
+\[
+n_1+n_3+n_5=n_2+n_4+n_6,\qquad n_1^2+n_3^2+n_5^2=n_2^2+n_4^2+n_6^2,
+\]
+and suppose that at least five of the six numbers lie in $X$. Then $\{n_1,n_3,n_5\}=\{n_2,n_4,n_6\}$ as multisets. In particular, all six numbers lie in $X$.
+\item[(b)] Let $n_1-n_2+n_3-n_4+n_5=N$, where exactly one of the numbers $n_1,\dots,n_5$ equals $m$ and the other four lie in $X$. Then $n_2=n_4=0$, and $(n_1,n_3,n_5)$ is one of the six permutations of $(m,\xi,1-\xi)$. Conversely, these six $5$-tuples also satisfy $n_1^2-n_2^2+n_3^2-n_4^2+n_5^2=N^2$.
+\end{enumerate}
+\end{lemma}
+
+Note that $m\ge2\xi>\xi=\max X$, so $m,N\notin X$.
+
+\begin{proof}
+(a) Let $\cP=\{n_1,n_3,n_5\}$ and $\cQ=\{n_2,n_4,n_6\}$ as multisets. The assumptions are symmetric in $\cP$ and $\cQ$. So we may assume that all elements of $\cP$ and two elements of $\cQ$ lie in $X$. If $\cP$ and $\cQ$ have a common element, we remove it from both. The remaining pairs have the same sum and the same sum of squares, hence the same product, and so they are equal. Suppose now that $\cP$ and $\cQ$ have no common element.
+
+\emph{Case $\cP=\{x,x,x\}$.} Then $\sum_{q\in\cQ}(q-x)^2=3x^2-2x\cdot3x+3x^2=0$. So $\cQ=\{x,x,x\}$, a contradiction.
+
+\emph{Case $\cP=\{x,x,y\}$ with $x\ne y$.} The two elements of $\cQ$ that lie in $X$ are equal to the third element $z$ of $X$, so $\cQ=\{z,z,n\}$. Put $p=x-z\ne0$, $q=y-z$ and $r=n-z$. Then $2p+q=r$ and $2p^2+q^2=r^2$. So $2p^2+4pq=0$ and $p=-2q$, that is, $x+2y=3z$. For the six possible orders of $0,\xi,1-\xi$ this reads:
+\begin{align*}
+z=0&:\quad\xi+2(1-\xi)=0,\ \xi=2,&\text{or}\quad&(1-\xi)+2\xi=0,\ \xi=-1;\\
+z=\xi&:\quad2(1-\xi)=3\xi,\ \xi=\tfrac25,&\text{or}\quad&1-\xi=3\xi,\ \xi=\tfrac14;\\
+z=1-\xi&:\quad2\xi=3-3\xi,\ \xi=\tfrac35,&\text{or}\quad&\xi=3-3\xi,\ \xi=\tfrac34.
+\end{align*}
+None of this is possible for $\xi\ge3$.
+
+\emph{Case $\cP=\{0,\xi,1-\xi\}$.} Two elements of $\cQ$ lie in $X=\cP$, a contradiction.
+
+(b) Suppose first that $n_2=m$ or $n_4=m$. Then $n_1+n_3+n_5=N+m+x$ with $x\in X$. The left-hand side is at most $3\xi$, and the right-hand side is at least $2\xi^2-2\xi+1+(1-\xi)=2\xi^2-3\xi+2$. But $2\xi^2-3\xi+2-3\xi=2\xi(\xi-3)+2>0$, a contradiction. So $m$ is one of $n_1,n_3,n_5$. Let $z,w\in X$ be the other two. Then $z+w=1+n_2+n_4$. Let $\alpha$ and $\beta$ be the numbers of entries of the pair $(z,w)$ that are equal to $\xi$ and to $1-\xi$, respectively, and let $\alpha'$ and $\beta'$ be the same numbers for the pair $(n_2,n_4)$. With $\delta_1=\alpha-\alpha'$ and $\delta_2=\beta-\beta'$ we get $\delta_1\xi+\delta_2(1-\xi)=1$, that is, $(\delta_1-\delta_2)\xi=1-\delta_2$, where $|\delta_2|\le2$.
+
+If $\delta_1=\delta_2$, then $\delta_1=\delta_2=1$. So $\alpha,\beta\ge1$, and since $\alpha+\beta\le2$ we get $\alpha=\beta=1$ and $\alpha'=\beta'=0$. This is the assertion.
+
+If $\delta_1\ne\delta_2$, then $|1-\delta_2|\ge\xi\ge3$ and $|\delta_2|\le2$ give $\delta_2=-2$. Then $(\delta_1-\delta_2)\xi=3$ gives $\delta_1-\delta_2=1$ and $\delta_1=-1$. But $\delta_2=-2$ means $\beta'=2$, so $\alpha'=0$ and $\delta_1\ge0$, a contradiction.
+
+The last statement follows from $\xi^2+(1-\xi)^2=2\xi^2-2\xi+1=2m+1=N^2-m^2$.
+\end{proof}
+
+\subsection*{Configurations}
+We state what we need from the modes in a form that also covers odd and even functions. Let $\cS$ be one of the following three spaces: all sequences, the odd sequences, or the even sequences. A \emph{configuration in $k\Z$ for $\cS$} consists of finite sets $X,Y\subset k\Z$ with $|X|\le6$, $|Y|\le2$ and $X\cap Y=\emptyset$, a number $N\in k\Z\setminus(X\cup Y)$, three elements $x_0,x_1,x_2\in X$ and an element $m\in Y$ such that the following two conditions hold.
+\begin{enumerate}
+\item[(C1)] If $(n_1,\dots,n_5)$ is a resonant $5$-tuple ending at $n$, and if at least five of the six numbers $n_1,\dots,n_5,n$ lie in $X$, then all six lie in $X$. Moreover, for every $w\in\cS$ the product $w_{n_1}\bar w_{n_2}w_{n_3}\bar w_{n_4}w_{n_5}$ is then equal to $|w_p|^2|w_q|^2w_n$ or to $-|w_p|^2|w_q|^2w_n$ with some $p,q\in X$.
+\item[(C2)] There are exactly six resonant $5$-tuples ending at $N$ with exactly one entry in $Y$ and four entries in $X$. They are given by $n_2=n_4=x_0$, where $(n_1,n_3,n_5)$ is a permutation of $(m,x_1,x_2)$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:periodic}
+Let $\xi\ge3$ be rational, let $q\ge1$ be an integer with $q\xi\in\Z$, let $k\ge1$ and $K=kq^2$. Then $X=\{0,K\xi,K(1-\xi)\}$, $Y=\{m\}$ with $m=K(\xi^2-\xi)$, $N=m+K$, $x_0=0$, $x_1=K\xi$ and $x_2=K(1-\xi)$ form a configuration in $k\Z$ for the space of all sequences.
+\end{lemma}
+
+\begin{proof}
+All these numbers are multiples of $k$. The conditions \eqref{eq:res} are homogeneous, so we may divide all indices by $K$ and apply Lemma~\ref{lem:arith}. In (C1) we have $\{n_1,n_3,n_5\}=\{n_2,n_4,n\}$, so the product is $|w_{n_2}|^2|w_{n_4}|^2w_n$.
+\end{proof}
+
+\section{\texorpdfstring{Transfer to the mode $N$}{Transfer to the mode N}}\label{sec:transfer}
+
+\begin{proposition}\label{prop:transfer}
+Let $\mu\ne0$. There are $\tau_0,c_0\in(0,1)$ and an integer $k_0\ge1$, which depend only on $\vphi$, with $k_0=1$ if $\lambda=0$, such that the following holds. Let $k\ge k_0$, let $(X,Y,N,x_0,x_1,x_2,m)$ be a configuration in $k\Z$ for $\cS$, and let $\rho,\eta>0$ satisfy
+\begin{equation}\label{eq:cond}
+\rho\le c_0,\qquad\eta\le c_0\rho,\qquad\rho^3\le c_0\eta,\qquad\text{and, if }\lambda\ne0,\quad\eta\le8\rho^2 .
+\end{equation}
+Let $u_0\in\cS$ have Fourier coefficients of modulus $\rho$ for $n\in X$, of modulus $\eta$ for $n\in Y$, and $0$ for all other $n$. Then the solution of \eqref{eq:nls} with $u(0)=u_0$ exists on $[0,T]$, $T=\tau_0\rho^{-4}$, and
+\begin{equation}\label{eq:gain}
+|u_N(T)|\ge4|\mu|\tau_0\,\eta .
+\end{equation}
+Moreover, $\sum_n\bigl||u_n(t)|^2-|u_n(0)|^2\bigr|\le C(\rho^4+\eta^2)$ for $0\le t\le T$.
+\end{proposition}
+
+The phases of the coefficients of $u_0$ are arbitrary. The weights $e^{a|n|^s}$ do not occur here. We use them only later, to measure the result.
+
+\begin{proof}
+The numbers $\tau_0,c_0\in(0,1)$ and $k_0$ are chosen at the end of the proof, first $\tau_0$, then $c_0$, then $k_0$. The constants $C$ do not depend on them. We use $h$, $v$, $R$ and $\theta_n$ from Section~\ref{sec:normalform}. All sequences are supported on $k\Z$ and belong to $\cS$.
+
+\emph{Step 1: bounds in $\ell^1$.} We have $\|h(0)\|_1\le6\rho+2\eta\le8\rho$. Let $[0,T_1)\subset[0,T]$ be the maximal interval on which the solution exists and $\|h\|_1<16\rho$. We take $c_0$ so small that $16\rho\le r_1/2$. Then Lemma~\ref{lem:nf} applies on this interval. By \eqref{eq:vh}, $\|v(0)\|_1\le8\rho+C\rho^3\le9\rho$ and $\|v\|_1\le17\rho$, if $c_0$ is small. We sum the last inequality of Section~\ref{subsec:phases} over $n$ and obtain for $t<T_1$
+\[
+\|v(t)\|_1\le9\rho+C\int_0^t\bigl(\|v\|_1^5+\|h\|_1^7\bigr)\,dt'\le9\rho+CT\rho^5=9\rho+C\tau_0\rho\le10\rho,
+\]
+if $C\tau_0\le1$. So $\|h(t)\|_1\le10\rho+C\rho^3\le11\rho$. Hence $T_1=T$, the solution exists on $[0,T]$, and there $\|h\|_1\le16\rho$, $\|v\|_1\le10\rho$ and $\|R\|_1\le C\rho^7$.
+
+\emph{Step 2: the modes outside $X$.} Let $y=\sum_{n\notin X}|v_n|$ and $z=\sum_{n\notin X\cup Y}|v_n|$. By (C1) every resonant $5$-tuple ending at some $n\notin X$ has at least one entry outside $X$. So the sum over the resonant $5$-tuples satisfies $\sum_{n\notin X}|S_n|\le C\|v\|_1^4y\le C\rho^4y$, and by Section~\ref{subsec:phases}
+\[
+y(t)\le y(0)+\int_0^t\bigl(C\rho^4y+C\rho^7\bigr)\,dt',\qquad y(0)\le2\eta+C\rho^3 .
+\]
+Since $T\rho^4=\tau_0\le1$, Gronwall's lemma and $\rho^3\le\eta$ give $y\le C(\eta+\rho^3)\le C\eta$ on $[0,T]$. For $n\notin X\cup Y$ we have $h_n(0)=0$, so $z(0)\le C\rho^3$. We use the same argument for $z$, insert the bound for $y$, and get
+\begin{equation}\label{eq:yz}
+y\le C\eta,\qquad z\le z(0)+\int_0^T\bigl(C\rho^4y+C\rho^7\bigr)\,dt'\le C(\tau_0\eta+\rho^3)\qquad\text{on }[0,T] .
+\end{equation}
+
+\emph{Step 3: the modes in $X$.} Let $n\in X$. By (C1) the resonant $5$-tuples ending at $n$ are of two kinds. If all entries lie in $X$, then the product is $\pm|v_p|^2|v_q|^2v_n$, which is a real multiple of $v_n$. Otherwise at least two entries lie outside $X$, because exactly one is impossible. Hence
+\[
+iv_n'=\bigl(-\lambda|v_n|^2+\Theta_n(t)\bigr)v_n+r_n,\qquad\Theta_n\in\R,\quad|\Theta_n|\le C\rho^4,\quad|r_n|\le C(\rho^3y^2+\rho^7)\le C(\rho^3\eta^2+\rho^7) .
+\]
+With $\psi_n(t)=\int_0^t(\lambda|v_n|^2-\Theta_n)\,dt'$ we have $|e^{-i\psi_n(t)}v_n(t)-v_n(0)|\le\int_0^T|r_n|\,dt'\le C\tau_0(\eta^2/\rho+\rho^3)$. Since $|v_n(0)-h_n(0)|\le C\rho^3$ and $|h_n(0)|=\rho$,
+\begin{equation}\label{eq:low}
+v_n(t)=e^{i\psi_n(t)}\bigl(h_n(0)+O(\rho^3+\tau_0\eta^2/\rho)\bigr),\qquad|v_n(t)|^2=\rho^2+O(\rho^4+\tau_0\eta^2) .
+\end{equation}
+So $\psi_n(t)=\lambda\rho^2t+O\bigl(|\lambda|T(\rho^4+\tau_0\eta^2)\bigr)+O(T\rho^4)$. By \eqref{eq:cond}, $|\lambda|T\eta^2\le64|\lambda|T\rho^4=64|\lambda|\tau_0$. Hence, for $n\in X$ and $0\le t\le T$,
+\begin{equation}\label{eq:lowphase}
+\psi_n(t)=\lambda\rho^2t+O(\tau_0),\qquad v_n(t)=e^{i\lambda\rho^2t}\,h_n(0)\,\bigl(1+O(\tau_0+c_0)\bigr),
+\end{equation}
+where we used $\rho^2\le c_0$ and $\eta\le c_0\rho$. \emph{The phase $e^{i\lambda\rho^2t}$ is the same for all $n\in X$.}
+
+\emph{Step 4: the modes in $Y$.} Let $n\in Y$. Every resonant $5$-tuple ending at $n$ has an entry outside $X$. So by \eqref{eq:phase}
+\[
+|e^{-i\theta_n(t)}v_n(t)-v_n(0)|\le\int_0^T\bigl(C\rho^4y+C\rho^7\bigr)\,dt'\le C\tau_0(\eta+\rho^3) .
+\]
+Here $|\theta_n|\le|\lambda|T\sup y^2\le C|\lambda|T\eta^2\le C\tau_0$ by \eqref{eq:cond}. Moreover $v_n(0)=h_n(0)+O(\rho^3)$ and $|h_n(0)|=\eta$. So
+\begin{equation}\label{eq:modem}
+v_n(t)=h_n(0)\bigl(1+O(\tau_0+\rho^3/\eta)\bigr)=h_n(0)\bigl(1+O(\tau_0+c_0)\bigr) .
+\end{equation}
+
+\emph{Step 5: the mode $N$.} Since $N\notin X$, every resonant $5$-tuple ending at $N$ has at least one entry outside $X$. We split the resonant sum in \eqref{eq:phase} for $n=N$ into three parts.
+\begin{itemize}
+\item Exactly one entry lies outside $X$, and it lies in $Y$. By (C2) this part is $6\mu_*\,v_mv_{x_1}v_{x_2}\bar v_{x_0}^2$, where $\mu_*$ is the mean value of the six coefficients. By \eqref{eq:muc} it is real and $|\mu_*-\mu|\le C\lambda^2k^{-2}$.
+\item Exactly one entry lies outside $X$, and it does not lie in $Y$. This part is at most $C\rho^4z$.
+\item At least two entries lie outside $X$. This part is at most $C\rho^3y^2$.
+\end{itemize}
+Put $\Gamma=h_m(0)h_{x_1}(0)h_{x_2}(0)\overline{h_{x_0}(0)}^{\,2}$. Then $|\Gamma|=\rho^4\eta$. By \eqref{eq:lowphase} and \eqref{eq:modem} the first part is $6\mu_*\Gamma(1+O(\tau_0+c_0))$, because the phases $e^{i\lambda\rho^2t}$ cancel: two factors $v$ and two factors $\bar v$ belong to modes in $X$. Moreover $|\theta_N|\le|\lambda|T\sup z^2\le C|\lambda|T(\eta^2+\rho^6)\le C\tau_0$. We integrate \eqref{eq:phase} from $0$ to $T$ and use $|v_N(0)|\le C\rho^3$ and \eqref{eq:yz}:
+\begin{multline*}
+\bigl|e^{-i\theta_N(T)}v_N(T)+6i\mu_*\Gamma T\bigr|\\
+\le C\rho^4\eta T(\tau_0+c_0)+CT\bigl(\rho^4(\tau_0\eta+\rho^3)+\rho^3\eta^2+\rho^7\bigr)+C\rho^3 .
+\end{multline*}
+Now $\rho^4T=\tau_0$, $\rho^3\le c_0\eta$ and $\eta\le c_0\rho$. So the right-hand side is at most $C\tau_0\eta(\tau_0+c_0)+Cc_0\eta$. Since $|u_N|=|h_N|\ge|v_N|-C\rho^3$,
+\[
+|u_N(T)|\ge6|\mu_*|\tau_0\eta-C_*\tau_0\eta(\tau_0+c_0)-C_*c_0\eta
+\]
+with a constant $C_*$ that depends only on $\vphi$. We choose $\tau_0$ so small that Step~1 works and $C_*\tau_0\le\frac12|\mu|$. Then we choose $c_0$ so small that all the conditions ``$c_0$ is small'' above hold and $C_*c_0\le\frac14|\mu|\tau_0$. Finally we choose $k_0$ such that $C\lambda^2k_0^{-2}\le\frac16|\mu|$ in \eqref{eq:muc}, with $k_0=1$ if $\lambda=0$. Then $6|\mu_*|\ge5|\mu|$ and
+\[
+|u_N(T)|\ge\bigl(5-\tfrac12-\tfrac14-\tfrac14\bigr)|\mu|\tau_0\eta=4|\mu|\tau_0\eta .
+\]
+
+\emph{The actions.} We have $\sum_n\bigl||h_n|^2-|v_n|^2\bigr|\le\|h-v\|_1(\|h\|_1+\|v\|_1)\le C\rho^4$. For $n\in X$ we use \eqref{eq:low}, and for the other $n$ we use $\sum_{n\notin X}|v_n|^2\le y^2\le C\eta^2$.
+\end{proof}
+
+\begin{remark*}
+(Not used below.) One can always take $k_0=1$, because the six coefficients in Step~5 are equal to $\mu$. More generally, $\mu_{n_1\dots n_5}=\mu$ for every resonant $5$-tuple ending at $n$ for which $\{n_1,n_3,n_5\}$ and $\{n_2,n_4,n\}$ have no common element. (The $5$-tuples in (C2) are of this kind. If there were a common element, we could remove it, the remaining pairs would be equal, and $N$ would lie in $X\cup Y$.) To see this, put $\mathsf a=n-n_1$, $\mathsf b=n_1-n_2$, $\mathsf c=n_5-n_4$ and $\mathsf d=n-n_5$. These numbers are not zero. In the proof of Lemma~\ref{lem:nf} such a $5$-tuple does not occur in $|h_n|^2D_n$, in $h_n^2\bar D_n$, or in the terms that contain the part $-|h_j|^2h_j$ of some $Q_j$. So its coefficient comes from the three other sums, and with $\Omega=2(\mathsf a\mathsf b-\mathsf b\mathsf c+\mathsf c\mathsf d)$ we get
+\[
+c_{n_1\dots n_5}=\frac1{2\mathsf c\mathsf d}-\frac1{2\mathsf a\mathsf d}+\frac1{2\mathsf a\mathsf b}=\frac{\Omega}{4\,\mathsf a\mathsf b\mathsf c\mathsf d}=0 .
+\]
+This reflects the integrability of the cubic equation.
+\end{remark*}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}}{Proof of Theorem 1}}\label{sec:proofmain}
+
+Let $w_n=e^{a|n|^s}$. Since $\|\cdot\|_{a,s,p}\le\|\cdot\|_{a,s,1}$ and $\|u\|_{a,s,p}\ge w_N|u_N|$, it is enough to bound the norm of the data for $p=1$ and to bound $w_N|u_N(t)|$ from below.
+
+\subsection{The data}\label{subsec:data}
+Let $\xi\ge3$ be rational, and let $q,k,K,X,m,N$ be as in Lemma~\ref{lem:periodic}. Put
+\begin{equation}\label{eq:data}
+E=w_{K\xi}=\max_{n\in X}w_n,\quad\rho=\frac\eps{4E},\quad\eta=\frac\eps{4w_m},\quad u_0=\rho\bigl(1+e^{iK\xi x}+e^{iK(1-\xi)x}\bigr)+\eta\,e^{imx} .
+\end{equation}
+Then $\|u_0\|_{a,s,1}\le3\rho E+\eta w_m=\eps$. Put also
+\[
+\gamma=(\xi^2-\xi)^s-2\xi^s,\qquad G=(\xi^2-\xi+1)^s-(\xi^2-\xi)^s>0 .
+\]
+Then
+\begin{equation}\label{eq:ratios}
+\frac{w_m}{E^2}=e^{aK^s\gamma},\qquad\frac{w_N}{w_m}=e^{aK^sG} .
+\end{equation}
+If Proposition~\ref{prop:transfer} applies, then at the time $T=\tau_0\rho^{-4}=256\,\tau_0E^4\eps^{-4}$ we have
+\begin{equation}\label{eq:growth}
+w_N|u_N(T)|\ge4|\mu|\tau_0\eta w_N=|\mu|\tau_0\,\eps\,e^{aK^sG} .
+\end{equation}
+
+\subsection{Proof of (i), (ii) and (iv)}\label{subsec:i-ii-iv}
+We have $\gamma>0$ if and only if $(\xi-1)^s>2$, that is, $\xi>\xi_s=1+2^{1/s}$. Note that $\xi_s\ge3$. Fix a rational $\xi>\xi_s$ and $q$. For given $\eps<1$ let $k$ be the least positive integer with $aK^s\gamma\ge\log\frac1\eps$, where $K=kq^2$. Since $k^s\le(k-1)^s+1$, we have with $C_1=aq^{2s}\gamma$
+\begin{equation}\label{eq:choicek}
+\log\tfrac1\eps\le aK^s\gamma\le\log\tfrac1\eps+C_1,\qquad\text{so}\qquad\frac{E^2}\eps\le w_m\le e^{C_1}\frac{E^2}\eps .
+\end{equation}
+\emph{The conditions \eqref{eq:cond}.} We have $\rho\le\eps$, and by \eqref{eq:choicek}
+\[
+\frac\eta\rho=\frac E{w_m}\le\frac\eps E\le\eps,\qquad\frac{\rho^3}\eta=\frac{\eps^2w_m}{16E^3}\le e^{C_1}\eps,\qquad\frac\eta{\rho^2}=\frac{4E^2}{\eps w_m}\le4 .
+\]
+As $\eps\to0$ we have $k\to\infty$. So Proposition~\ref{prop:transfer} applies for all sufficiently small $\eps$. From \eqref{eq:growth} and $aK^s\ge\gamma^{-1}\log\frac1\eps$ we get
+\begin{equation}\label{eq:growth2}
+w_N|u_N(T)|\ge|\mu|\tau_0\,\eps^{1-G/\gamma} .
+\end{equation}
+From \eqref{eq:choicek} we get $E^4=e^{4aK^s\xi^s}\le e^{4C_1\xi^s/\gamma}\eps^{-4\xi^s/\gamma}$, and $\xi^s/\gamma=1/((\xi-1)^s-2)$. So
+\begin{equation}\label{eq:time}
+T\le C_2\,\eps^{-4-\kappa},\qquad\kappa=\frac4{(\xi-1)^s-2},
+\end{equation}
+where $C_2$ does not depend on $\eps$.
+
+(i) Let $\xi$ be an integer that is so large that $\kappa<\delta$. For small $\eps$ we have $C_2\eps^{-4-\kappa}\le\eps^{-4-\delta}$ and $|\mu|\tau_0\eps^{1-G/\gamma}\ge A\eps$.
+
+(ii) Let $\xi$ tend to $\xi_s$ from above through rational numbers. Then $\gamma$ tends to $0$ from above, and $G$ tends to a positive limit. So there is a rational $\xi>\xi_s$ with $G/\gamma\ge B+2$. By \eqref{eq:growth2} the norm at the time $T$ is at least $|\mu|\tau_0\eps^{-B-1}\ge\eps^{-B}$ for small $\eps$, and $T\le C_2\eps^{-4-\kappa}$.
+
+(iv) Let $G_\vth=\vth(\xi^2-\xi+1)^s-(\xi^2-\xi)^s$. As in \eqref{eq:growth} we get
+\[
+e^{\vth aN^s}|u_N(T)|\ge4|\mu|\tau_0\eta e^{\vth aN^s}=|\mu|\tau_0\,\eps\,e^{aK^sG_\vth} .
+\]
+At $\xi=\xi_s$ the number $G_\vth$ is positive if and only if $\vth>\vth_s$. So for $\vth>\vth_s$ there is a rational $\xi>\xi_s$ close to $\xi_s$ with $G_\vth>0$ and $G_\vth/\gamma\ge B+2$, and we conclude as in~(ii).
+
+\subsection{Proof of (iii)}\label{subsec:iii}
+Let $\lambda=0$. We take $\xi=3$, $q=1$ and $K=k$. The modes are $0,3k,-2k$ with amplitude $\rho$, $m=6k$ with amplitude $\eta$, and $N=7k$. We fix $k$, depending on $A,a,s,\vphi$, so large that
+\[
+|\mu|\tau_0e^{ak^s(7^s-6^s)}\ge A,\qquad\frac\eta\rho=\frac E{w_m}=e^{-ak^s(6^s-3^s)}\le c_0 .
+\]
+Now let $\eps\to0$ with this fixed $k$. Then $\rho=\eps/(4E)\to0$ and $\rho^3/\eta=\eps^2w_m/(16E^3)\to0$. The last condition in \eqref{eq:cond} is not needed, because $\lambda=0$, and $k_0=1$. So Proposition~\ref{prop:transfer} applies for small $\eps$, and \eqref{eq:growth} gives $w_N|u_N(T)|\ge A\eps$ with $T=256\,\tau_0E^4\eps^{-4}$. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\begin{remark}\label{rem:main}
+(1) \emph{Open sets of unstable data.} For every small $\eps$ the unstable data in Theorem~\ref{thm:main}(i) contain a non-empty open subset of the ball $\{\|u_0\|_{a,s,p}<\eps\}$. To see this, apply the theorem with $\frac\eps2$, $4A$ and $\frac\delta2$ in place of $\eps$, $A$ and $\delta$. It gives a datum $u_0$ with $\|u_0\|\le\frac\eps2$, a time $T\le(\eps/2)^{-4-\delta/2}\le\eps^{-4-\delta}$ and a mode $N$ with $w_N|u_N(T)|\ge2A\eps$. The number $u_N(T)$ depends continuously on $u_0\in\ell^1$, and $\ell^1$ contains the space with the norm $\|\cdot\|_{a,s,p}$ with a continuous embedding. So $\|u(T)\|\ge A\eps$ for all data in a small ball around $u_0$.
+
+(2) \emph{A sharper time.} In Theorem~\ref{thm:main}(i) one can take
+\[
+t\le\eps^{-4}\exp\bigl(C(\log\tfrac1\eps)^{1-s/2}\bigr),\qquad C=C(A,a,s,\vphi) .
+\]
+Let $q=1$ and $\xi=l=\lfloor(c_1\log\frac1\eps)^{1/2}\rfloor$ with a small constant $c_1=c_1(A,a,s,\vphi)$, and let $k$ be as in Section~\ref{subsec:i-ii-iv}. Now $C_1=a\gamma\le al^{2s}$. \emph{The gain.} We have $G\ge s(l^2-l+1)^{s-1}\ge s\,l^{2s-2}$ and $\gamma\le l^{2s}$. So $aK^sG\ge\frac G\gamma\log\frac1\eps\ge s\,l^{-2}\log\frac1\eps\ge s/c_1$, and this is at least $\log\frac A{|\mu|\tau_0}$ if $c_1$ is small. \emph{The conditions \eqref{eq:cond}.} The first, the second and the fourth condition hold as before. For the third we have $\rho^3/\eta\le e^{C_1}\eps$ and $C_1\le a(c_1\log\frac1\eps)^s\le\frac12\log\frac1\eps$ for small $\eps$, if $ac_1\le\frac12$. \emph{The size of $k$.} We have $k^s\ge\log\frac1\eps/(al^{2s})\ge(\log\frac1\eps)^{1-s}/(ac_1^s)\ge k_0^s$ if $c_1$ is small. \emph{The time.} We have $\xi^s/\gamma=1/((l-1)^s-2)\le Cl^{-s}$. So $E^4\le\exp\bigl(Cl^{-s}(\log\frac1\eps+C_1)\bigr)\le\exp\bigl(C(\log\frac1\eps)^{1-s/2}\bigr)$, where these constants depend on $A,a,s,\vphi$.
+
+(3) \emph{Other weights.} For general weights we used only $E$ and the ratios $w_m/E^2$ and $w_N/w_m$. Let $w_n=e^{\alpha|n|+a|n|^\theta}$ with $\alpha>0$ and $0<\theta<1$, and let $\xi>3$ be a fixed rational number. Then
+\[
+\log\frac{w_m}{E^2}=\alpha K(\xi^2-3\xi)+aK^\theta\bigl((\xi^2-\xi)^\theta-2\xi^\theta\bigr),\quad\log\frac{w_N}{w_m}\ge\alpha K,\quad\log E=\alpha K\xi+aK^\theta\xi^\theta .
+\]
+As $K\to\infty$, the terms that are linear in $K$ dominate. Let $k$ be the least positive integer with $w_m/E^2\ge\eps^{-1}$. Then $w_m/E^2\le C\eps^{-1}$ with a constant $C$ that does not depend on $\eps$, and $\alpha K=(1+o(1))(\xi^2-3\xi)^{-1}\log\frac1\eps$ as $\eps\to0$. As in Section~\ref{subsec:i-ii-iv} it follows that $w_N|u_N(T)|\ge|\mu|\tau_0\,\eps^{1-1/(\xi^2-3\xi)+o(1)}$ and $T\le\eps^{-4-4/(\xi-3)-o(1)}$. So (i) and (ii) hold for these weights, too: for (i) we take $\xi$ large, and for (ii) we take $\xi$ close to $3$.
+
+If $\vphi'(0)=0$, then (iii) holds for all weights with $w_n=w_{-n}$ that are non-decreasing in $|n|$ and for which there are integers $k$ such that $w_{7k}/w_{6k}$ and $w_{6k}/w_{3k}$ are both as large as we like. An example is $w_n=\exp\bigl(a(\log(2+|n|))^b\bigr)$ with $b>1$.
+\end{remark}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:opt}}{Proof of Theorem 2}}\label{sec:opt}
+
+Let $w_n=e^{a|n|^s}$ and $\|h\|=\sum_nw_n|h_n|$. If $n=\pm n_1\pm\dots\pm n_j$, then $|n|^s\le\sum_i|n_i|^s$, because $0<s\le1$. So $w_n\le w_{n_1}\cdots w_{n_j}$, and all estimates of Section~\ref{sec:normalform} for $\|\cdot\|_1$ also hold for $\|\cdot\|$, with the same constants. In particular, the initial value problem can be solved in the weighted space as long as $\|h\|$ stays below a constant that depends only on $\vphi$. We need only Step~1 of the proof of Lemma~\ref{lem:nf} with $k=1$. So let $g=h+\lambda D$, where $\|D\|\le\|h\|^3$. By \eqref{eq:dg} and \eqref{eq:h}, and since all terms of degree at least five are $O(\|h\|^5)$,
+\[
+ig_n'=-\lambda|g_n|^2g_n+Z_n,\qquad\|Z\|\le C\|h\|^5 .
+\]
+As in Section~\ref{subsec:phases}, $|g_n(t)|\le|g_n(0)|+\int_0^t|Z_n|\,dt'$, and so $\|g(t)\|\le\|g(0)\|+C\int_0^t\|h\|^5\,dt'$. Suppose that $\|h(0)\|\le\eps$ and $\|h\|\le A\eps$ on $[0,t]$. Then
+\[
+\|h(t)\|\le\|g(t)\|+C(A\eps)^3\le\eps+2C(A\eps)^3+Ct(A\eps)^5 .
+\]
+This is smaller than $A\eps$ if $t\le c\,\eps^{-4}$ with $c=(A-1)/(2CA^5)$ and $\eps$ is small. By continuity $\|h\|\le A\eps$ on $[0,c\,\eps^{-4}]$. For negative times we note that $\overline{u(-t,x)}$ solves the same equation. This completes the proof of Theorem~\ref{thm:opt}.\qed
+
+\begin{remark}\label{rem:optp}
+For $0<s<1$ the statement of Theorem~\ref{thm:opt} also holds for the norms $\|\cdot\|_{a,s,p}$ with $1<p<\infty$, where $c$ and $\eps_0$ now depend on $a,s,p$, too. In particular, it holds for the norm of Liu and Xiang. For the proof we only need that these norms satisfy $\|f*g\|\le C\|f\|\|g\|$. By H\"older's inequality this follows if $\sum_j\bigl(w_n/(w_jw_{n-j})\bigr)^{p'}$ is bounded in $n$, where $\frac1p+\frac1{p'}=1$. For $x\ge y\ge0$ we have $x^s+y^s-(x+y)^s\ge(2-2^s)y^s$, because the left-hand side is non-decreasing in $x$. So the sum is at most $2\sum_je^{-ap'(2-2^s)|j|^s}<\infty$.
+\end{remark}
+
+\section{\texorpdfstring{Odd and even solutions: proof of Theorem~\ref{thm:odd}}{Odd and even solutions: proof of Theorem 3}}\label{sec:odd}
+
+We use the same resonance, translated by a number $\zeta$. For real $\zeta$ and $\xi$ put
+\begin{equation}\label{eq:shift}
+x_0=\zeta,\quad x_1=\xi+\zeta,\quad x_2=1-\xi+\zeta,\quad m=\xi^2-\xi+\zeta,\quad N=m+1 .
+\end{equation}
+Then $N+2x_0=m+x_1+x_2$ and $N^2+2x_0^2=m^2+x_1^2+x_2^2$. The second relation holds because
+\begin{equation}\label{eq:shiftsq}
+x_1^2+x_2^2-2x_0^2=(\xi+\zeta)^2+(1-\xi+\zeta)^2-2\zeta^2=2\xi^2-2\xi+1+2\zeta=2m+1=N^2-m^2 .
+\end{equation}
+We consider $0<\zeta<1$ and $\xi\ge3$. Then $0<x_0<1<|x_2|=\xi-1-\zeta<x_1$ and $m-x_1=\xi(\xi-2)>0$. Let
+\[
+X=\{\pm x_0,\pm x_1,\pm x_2\},\qquad Y=\{\pm m\} .
+\]
+
+\begin{lemma}\label{lem:generic}
+There are finitely many polynomials $F_1,\dots,F_r$ in $(\zeta,\xi)$, none of them identically zero, such that the following holds for all $0<\zeta<1$ and $\xi\ge3$ with $F_1F_2\cdots F_r(\zeta,\xi)\ne0$.
+\begin{enumerate}
+\item[(a)] Let $n_1+n_3+n_5=n_2+n_4+n_6$ and $n_1^2+n_3^2+n_5^2=n_2^2+n_4^2+n_6^2$, and let at least five of these six real numbers lie in $X$. Then all six lie in $X$, and $\{|n_1|,|n_3|,|n_5|\}=\{|n_2|,|n_4|,|n_6|\}$ as multisets.
+\item[(b)] Let $n_1-n_2+n_3-n_4+n_5=N$ and $n_1^2-n_2^2+n_3^2-n_4^2+n_5^2=N^2$, where exactly one of $n_1,\dots,n_5$ lies in $Y$ and the other four lie in $X$. Then $n_2=n_4=x_0$, and $(n_1,n_3,n_5)$ is a permutation of $(m,x_1,x_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map $(\zeta,\xi)\mapsto(x_0,x_1,x_2)$ is an affine bijection from $\R^2$ onto the plane $\Pi=\{x_1+x_2-2x_0=1\}$ in $\R^3$. We use the following fact.
+
+($*$) \emph{A homogeneous polynomial in $(x_0,x_1,x_2)$ that vanishes on $\Pi$ is zero.} Indeed, it vanishes on all lines through $0$ and a point of $\Pi$, and these lines cover the dense set $\{x_1+x_2-2x_0\ne0\}$.
+
+(a) The assumptions and the assertion are symmetric. So we may assume $n_1,\dots,n_5\in X$; if necessary, we exchange the two sides and permute the numbers on one side. So $n_i=\pm x_{j_i}$ with $j_i\in\{0,1,2\}$. There are $6^5$ choices of signs and labels. For each choice write
+\[
+n_1-n_2+n_3-n_4+n_5=\sum_je_jx_j,\qquad n_1^2-n_2^2+n_3^2-n_4^2+n_5^2=\sum_jc_jx_j^2
+\]
+with integers $e_j,c_j$, where $c_0+c_1+c_2=1$. The two equations in (a) give
+\[
+F:=\Bigl(\sum_je_jx_j\Bigr)^2-\sum_jc_jx_j^2=0 .
+\]
+Here $F$ is a polynomial in $(\zeta,\xi)$. If it is not identically zero, we put it on the list. If it is identically zero, then by ($*$) $(\sum_je_jx_j)^2=\sum_jc_jx_j^2$ on $\R^3$. So $e_ie_j=0$ for $i\ne j$, and $c_j=e_j^2\ge0$. Since $\sum_jc_j=1$, exactly one $c_j$ is equal to $1$ and the other two are $0$. Then $n_6^2=x_j^2$, so $n_6=\pm x_j\in X$. And $c_l=\delta_{lj}$ for all $l$ says that every label $l$ occurs among $n_1,n_3,n_5$ as often as among $n_2,n_4,n_6$.
+
+(b) Again there are finitely many choices of signs and labels. For each choice we consider the polynomials
+\[
+F'=N-(n_1-n_2+n_3-n_4+n_5),\qquad F''=N^2-(n_1^2-n_2^2+n_3^2-n_4^2+n_5^2)
+\]
+in $(\zeta,\xi)$. If one of them is not identically zero, we put it on the list. Suppose that both are identically zero. If the entry $\pm m$ were $n_2$ or $n_4$, then $F''$ would be $N^2+m^2$ minus a quadratic form in $x_0,x_1,x_2$, and it would contain the monomial $2\xi^4$, a contradiction. So $\pm m$ is one of $n_1,n_3,n_5$, and by \eqref{eq:shiftsq} $F''=x_1^2+x_2^2-2x_0^2-\sum_jc_jx_j^2$, where $\sum_jc_jx_j^2$ comes from the four other entries, two of them with the sign $+$ and two with the sign $-$. By ($*$), $c_1=c_2=1$ and $c_0=-2$. So $n_2,n_4\in\{\pm x_0\}$, and the two other entries with odd number are $s_1x_1$ and $s_2x_2$ with $s_1,s_2\in\{1,-1\}$, in some order. Write $n_2=s_3x_0$, $n_4=s_4x_0$, and $sm$ for the entry in $Y$. The coefficient of $\xi^2$ in $F'$ is $1-s$, so $s=1$, and $F'\equiv0$ becomes $1=s_1x_1+s_2x_2-(s_3+s_4)x_0$. On $\Pi$ we have $1=x_1+x_2-2x_0$. We subtract these equations and use ($*$). This gives $s_1=s_2=1$ and $s_3+s_4=2$, which is the assertion.
+\end{proof}
+
+\subsection*{Configurations}
+Let $(\zeta,\xi)$ be a rational point as in Lemma~\ref{lem:generic}. Let $q\ge1$ be an integer with $q\zeta,q\xi\in\Z$, let $k\ge1$ and $K=kq^2$. We multiply $x_0,x_1,x_2,m,N$ and the sets $X,Y$ by $K$. Then all these numbers are multiples of $k$, and we obtain a configuration in $k\Z$ for $\cS$ = odd sequences and also for $\cS$ = even sequences. Condition (C2) is Lemma~\ref{lem:generic}(b); the six permutations give resonant $5$-tuples by \eqref{eq:shiftsq}, and they are distinct, because $m,x_1,x_2$ are distinct. For (C1), let $\{|n_1|,|n_3|,|n_5|\}=\{|n_2|,|n_4|,|n|\}$. Since $w_{-j}=\pm w_j$ for $w\in\cS$, the product $w_{n_1}\bar w_{n_2}w_{n_3}\bar w_{n_4}w_{n_5}$ is $\pm|w_{n_2}|^2|w_{n_4}|^2w_n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+Let $w_n=e^{a|n|^s}$, $E=w_{Kx_1}=\max_{x\in X}w_{Kx}$, $\rho=\eps/(8E)$ and $\eta=\eps/(8w_{Km})$. Let $u_0$ be the odd (even) trigonometric polynomial with Fourier coefficients $\rho$ at the indices $Kx$ for $x\in\{x_0,x_1,|x_2|\}$ and $\eta$ at the index $Km$, extended to the negative indices by oddness (evenness), and no other non-zero coefficients. Then $\|u_0\|_{a,s,1}\le6\rho E+2\eta w_{Km}=\eps$. Put
+\[
+\gamma(\zeta,\xi)=(\xi^2-\xi+\zeta)^s-2(\xi+\zeta)^s,\qquad G(\zeta,\xi)=(\xi^2-\xi+\zeta+1)^s-(\xi^2-\xi+\zeta)^s .
+\]
+Again $w_{Km}/E^2=e^{aK^s\gamma}$ and $w_{KN}/w_{Km}=e^{aK^sG}$. If $\gamma>0$, we choose $k$ as in Section~\ref{subsec:i-ii-iv}. The conditions \eqref{eq:cond} hold for small $\eps$, because
+\[
+\frac\eta\rho=\frac E{w_{Km}}\le\eps,\qquad\frac{\rho^3}\eta=\frac{\eps^2w_{Km}}{64E^3}\le e^{C_1}\eps,\qquad\frac\eta{\rho^2}=\frac{8E^2}{\eps w_{Km}}\le8 .
+\]
+As in Section~\ref{subsec:i-ii-iv} we get at the time $T=\tau_0\rho^{-4}$
+\begin{equation}\label{eq:growthodd}
+w_{KN}|u_{KN}(T)|\ge\tfrac12|\mu|\tau_0\,\eps^{1-G/\gamma},\qquad T\le C_2\,\eps^{-4-4(\xi+\zeta)^s/\gamma} .
+\end{equation}
+It remains to choose $(\zeta,\xi)$. The zero set of a non-zero polynomial is closed and has empty interior. So every non-empty open subset of $(0,1)\times(3,\infty)$ contains a rational point with $F_1\cdots F_r\ne0$.
+
+(i) As $\xi\to\infty$, $(\xi+\zeta)^s/\gamma\to0$ uniformly in $\zeta\in(0,1)$. So the set where $\gamma>0$ and $4(\xi+\zeta)^s/\gamma<\delta$ contains a non-empty open set.
+
+(ii) It is enough to show that the open set $\{\gamma>0,\ G/\gamma>B+2\}$ is not empty. The function $\gamma(0,\xi)=\xi^s((\xi-1)^s-2)$ vanishes at $\xi_s$ and is positive for $\xi>\xi_s$, and $G(0,\xi_s)>0$. So $\gamma>0$ and $G/\gamma>B+2$ at $(0,\xi)$ for $\xi>\xi_s$ close to $\xi_s$, and by continuity also at $(\zeta,\xi)$ with small $\zeta>0$.
+
+(iv) We argue as in (ii), with $G$ replaced by $\vth(\xi^2-\xi+\zeta+1)^s-(\xi^2-\xi+\zeta)^s$. At $(0,\xi_s)$ this is positive for $\vth>\vth_s$.
+
+(iii) Let $\lambda=0$. We fix any admissible rational point $(\zeta,\xi)$ with $\xi>3$, and then $k$ so large that $\frac12|\mu|\tau_0e^{aK^sG}\ge A$ and $E/w_{Km}\le c_0$. This is possible since $m>x_1$. Then we let $\eps\to0$.
+
+Finally, an odd $2\pi$-periodic function vanishes at $0$ and at $\pi$, and for an even one $u_x$ vanishes there.
+\end{proof}
+
+\begin{remark*}
+(An explicit configuration, not used in this paper.) In \eqref{eq:shift} we could also take $\zeta=-\frac12$. Then $x_2=-x_1$. We multiply by an even number $K=2\kappa$ and put $r=2\xi-1$. The resonance becomes
+\[
+\{r\kappa,-r\kappa,m\}\leftrightarrow\{-\kappa,-\kappa,N\},\qquad m=\tfrac12(r^2-3)\kappa,\quad N=m+2\kappa,
+\]
+for example $7^2+7^2+23^2=1^2+1^2+25^2$. The set $X=\{\pm\kappa,\pm r\kappa\}$ has only four elements. \emph{If $r\ge7$ is an odd integer, then $X$, $Y=\{\pm m\}$ and $N$ form a configuration in $\kappa\Z$ for the odd sequences and for the even sequences.} The corresponding data are $2\rho(\cos\kappa x+\cos r\kappa x)+2\eta\cos mx$, or the same with sines. Configurations of this form are used in the independent proof of Theorems~\ref{thm:main} and~\ref{thm:odd} that is mentioned in the section Provenance.
+
+We prove (C1) and (C2) for $\kappa=1$. For (C1) let $p_1+p_2+p_3=q_1+q_2+q_3$ and $\sum p_i^2=\sum q_i^2$. By symmetry we may assume that all these numbers except possibly $q_3$ lie in $X$. Let $d$ be the number of entries $\pm r$ among the $p_i$ minus their number in $(q_1,q_2)$. Then $q_3^2=1+d(r^2-1)$, so $d\ge0$. If $d\le1$, then $|q_3|\in\{1,r\}$ and $\{|p_1|,|p_2|,|p_3|\}=\{|q_1|,|q_2|,|q_3|\}$, which gives (C1). Write $q_3=p_1+p_2+p_3-q_1-q_2=er+f$, where $er$ is the sum of the terms $\pm r$ and $f$ is the sum of the terms $\pm1$. If $d=2$, then $q_3^2=2r^2-1$, $e$ is even and $|f|\le3$. But $|q_3|\le3$ for $e=0$, and $q_3^2\ge(2r-3)^2=2r^2-1+2(r-1)(r-5)>2r^2-1$ for $e\ne0$. If $d=3$, then $q_3^2=3r^2-2$, $e\in\{\pm1,\pm3\}$ and $|f|\le2$. But $q_3^2\le(r+2)^2=3r^2-2-2(r-3)(r+1)<3r^2-2$ for $|e|=1$, and $q_3^2\ge(3r-2)^2=3r^2-2+6(r-1)^2>3r^2-2$ for $|e|=3$. So $d\ge2$ is impossible.
+
+For (C2) let $n'\in Y$ be the exceptional entry. If $n'$ is $n_2$ or $n_4$, then $N^2+m^2$ is less than the sum of three squares of elements of $X$, so $2m^2<3r^2$, which is false. So $n'$ is $n_1$, $n_3$ or $n_5$. If $n'=-m$, then $N+m=r^2-1$ is a sum of four numbers $\pm x$ with $x\in X$, so $r^2-1\le4r$, which is false. So $n'=m$. Let $z,w$ be the two other entries with odd number. Then $z+w-n_2-n_4=2$ and $z^2+w^2-n_2^2-n_4^2=N^2-m^2=2(r^2-1)$. The second relation gives $|z|=|w|=r$ and $|n_2|=|n_4|=1$, and then the first one gives $z+w=0$ and $n_2=n_4=-1$. These are the six $5$-tuples in (C2) with $x_0=-1$, $x_1=r$ and $x_2=-r$.
+\end{remark*}
+
+\section{\texorpdfstring{Chains of resonances: proof of Theorem~\ref{thm:loss}}{Chains of resonances: proof of Theorem 4}}\label{sec:chains}
+
+In the proof of Theorem~\ref{thm:main}(iv) one resonance raises the high frequency by the fixed factor $N/m$. We now use $J$ resonances, one after the other. The low modes of all resonances are present from the beginning, and they all have the same amplitude $\rho$.
+
+\subsection{Chains}\label{subsec:chains}
+Let $J\ge1$ and let $\xi_1,\dots,\xi_J>1$ be real numbers. Put $M_0=1$ and, for $1\le j\le J$,
+\begin{equation}\label{eq:chain}
+\alpha_j=\frac{M_{j-1}}{\xi_j-1},\qquad\beta_j=-\frac{M_{j-1}}{\xi_j},\qquad M_j=M_{j-1}+\alpha_j+\beta_j .
+\end{equation}
+Then $\alpha_j+\beta_j=M_{j-1}/(\xi_j^2-\xi_j)>0$, so $1=M_0<M_1<\dots<M_J$. Moreover
+\begin{equation}\label{eq:prod}
+\alpha_j\beta_j=-M_{j-1}(\alpha_j+\beta_j),\qquad M_j^2=M_{j-1}^2+\alpha_j^2+\beta_j^2 .
+\end{equation}
+The first relation is clear, and the second follows from the first, because $(\alpha_j+\beta_j)^2+2M_{j-1}(\alpha_j+\beta_j)=\alpha_j^2+\beta_j^2$. So $\{M_j,0,0\}$ and $\{M_{j-1},\alpha_j,\beta_j\}$ have the same sum and the same sum of squares. This is the resonance of Section~\ref{sec:arith} with $\xi=\xi_j$ and $K=\alpha_j+\beta_j$.
+
+Let $\cL$ be the set of the $2J+1$ labels $0$ and $(j,1)$, $(j,2)$ with $1\le j\le J$, and put
+\[
+f_0=0,\qquad f_{(j,1)}=\alpha_j,\qquad f_{(j,2)}=\beta_j .
+\]
+We call $j$ the index of the labels $(j,1)$ and $(j,2)$. We regard $\alpha_j,\beta_j,M_j$ as rational functions of $(\xi_1,\dots,\xi_J)$. They depend only on $\xi_1,\dots,\xi_j$.
+
+\begin{lemma}\label{lem:indep}
+The functions $1,\alpha_1,\beta_1,\dots,\alpha_J,\beta_J$ are linearly independent over $\R$. So $M_i=1+\sum_{j\le i}(\alpha_j+\beta_j)$ is not a linear combination of $\alpha_1,\beta_1,\dots,\alpha_J,\beta_J$, for $0\le i\le J$.
+\end{lemma}
+
+\begin{proof}
+Let $c+\sum_j(a_j\alpha_j+b_j\beta_j)=0$. If not all $a_j,b_j$ vanish, let $i$ be the largest index with $(a_i,b_i)\ne(0,0)$. As a function of $\xi_i$, the left-hand side is $M_{i-1}\bigl(\frac{a_i}{\xi_i-1}-\frac{b_i}{\xi_i}\bigr)$ plus a term that does not depend on $\xi_i$, and $M_{i-1}\ne0$. The poles at $\xi_i=1$ and $\xi_i=0$ show that $a_i=b_i=0$, a contradiction. So all $a_j,b_j$ vanish, and then $c=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:identities}
+Let $e_\ell$, $\ell\in\cL$, be integers.
+\begin{enumerate}
+\item[(a)] Suppose that $\sum_\ell e_\ell=1$ and that $\bigl(\sum_\ell e_\ell f_\ell\bigr)^2=\sum_\ell e_\ell f_\ell^2$ holds identically in $(\xi_1,\dots,\xi_J)$. Then $e_\ell=1$ for one label $\ell$, and $e_\ell=0$ for all others.
+\item[(b)] Let $0\le j\le J$. Suppose that $\sum_\ell e_\ell=0$, that $\sum_\ell\max(e_\ell,0)\le2$, and that
+\begin{equation}\label{eq:edge}
+\Bigl(M_j+\sum_\ell e_\ell f_\ell\Bigr)^2=M_j^2+\sum_\ell e_\ell f_\ell^2
+\end{equation}
+holds identically in $(\xi_1,\dots,\xi_J)$. Then one of the following three cases occurs:
+\begin{enumerate}
+\item[(0)] $e_\ell=0$ for all $\ell$;
+\item[($+$)] $j<J$, $e_{(j+1,1)}=e_{(j+1,2)}=1$, $e_0=-2$, and the other $e_\ell$ are $0$;
+\item[($-$)] $j\ge1$, $e_{(j,1)}=e_{(j,2)}=-1$, $e_0=2$, and the other $e_\ell$ are $0$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{A computation.} Let $1\le i\le J$, let $p,q$ be integers, and let $A$ and $D$ be functions of $\xi_1,\dots,\xi_{i-1}$ only. Suppose that $(A+p\alpha_i+q\beta_i)^2=D+p\alpha_i^2+q\beta_i^2$ identically. Then
+\begin{equation}\label{eq:pq}
+p,q\in\{0,1\},\qquad p\,(A-qM_{i-1})=0,\qquad q\,(A-pM_{i-1})=0,\qquad A^2=D .
+\end{equation}
+Indeed, as a function of $\xi_i$ the function $\alpha_i$ has a simple pole at $1$ and no other pole, and $\beta_i$ has a simple pole at $0$ and no other pole. We compare the terms of order two at the poles and get $p^2=p$ and $q^2=q$. By \eqref{eq:prod} the remaining terms are
+\[
+2p\,(A-qM_{i-1})\,\alpha_i+2q\,(A-pM_{i-1})\,\beta_i+A^2-D=0 .
+\]
+As functions of $\xi_i$, $1$, $\alpha_i$ and $\beta_i$ are linearly independent. This gives \eqref{eq:pq}.
+
+(a) If $e_\ell=0$ for all $\ell\ne0$, then $e_0=1$. Otherwise let $i$ be the largest index with $(p,q):=(e_{(i,1)},e_{(i,2)})\ne(0,0)$. We use \eqref{eq:pq}, where $A$ and $D$ are the sums of $e_\ell f_\ell$ and of $e_\ell f_\ell^2$ over the labels of index less than $i$. If $p=q=1$, then $A=M_{i-1}$, which contradicts Lemma~\ref{lem:indep}. So one of $p,q$ is $1$ and the other is $0$. Then $A=0$, and by Lemma~\ref{lem:indep} all $e_\ell$ of index less than $i$ vanish. Finally $e_0=0$, because $\sum_\ell e_\ell=1$.
+
+(b) \emph{Case 1: there is an index $i>j$ with $(e_{(i,1)},e_{(i,2)})\ne(0,0)$.} Let $i$ be the largest such index and let $(p,q)$ be this pair. Since $i>j$, $M_j$ does not depend on $\xi_i$. So \eqref{eq:pq} holds with $A=M_j+\sum'e_\ell f_\ell$ and $D=M_j^2+\sum'e_\ell f_\ell^2$, where $\sum'$ is the sum over the labels of index less than $i$. If only one of $p,q$ is $1$, then $A=0$, and $M_j$ is a linear combination of the $f_\ell$. This contradicts Lemma~\ref{lem:indep}. So $p=q=1$ and $A=M_{i-1}$, that is,
+\[
+\sum{}'e_\ell f_\ell=M_{i-1}-M_j=\sum_{j<r<i}(\alpha_r+\beta_r) .
+\]
+By Lemma~\ref{lem:indep}, $e_{(r,1)}=e_{(r,2)}=1$ for $j<r<i$, and $e_\ell=0$ for all labels of index at most $j$. Since $\sum_\ell\max(e_\ell,0)\le2$ and $p=q=1$, there is no such $r$, that is, $i=j+1$. Finally $e_0=-2$, because $\sum_\ell e_\ell=0$. This is case ($+$).
+
+\emph{Case 2: $e_\ell=0$ for all labels of index greater than $j$.} If $j=0$, then $e_\ell=0$ for all $\ell\ne0$, hence also $e_0=0$. Let $j\ge1$. Put $(p,q)=(e_{(j,1)},e_{(j,2)})$, which may be $(0,0)$, and let $\sum'$ be the sum over the labels of index less than $j$. We insert $M_j=M_{j-1}+\alpha_j+\beta_j$ on the left-hand side of \eqref{eq:edge} and $M_j^2=M_{j-1}^2+\alpha_j^2+\beta_j^2$ on the right-hand side. Then \eqref{eq:edge} becomes
+\[
+\bigl(A+(1+p)\alpha_j+(1+q)\beta_j\bigr)^2=D+(1+p)\alpha_j^2+(1+q)\beta_j^2
+\]
+with $A=M_{j-1}+\sum'e_\ell f_\ell$ and $D=M_{j-1}^2+\sum'e_\ell f_\ell^2$. By \eqref{eq:pq} with $i=j$, both $1+p$ and $1+q$ are $0$ or $1$. We distinguish three possibilities.
+\begin{itemize}
+\item $1+p=1+q=1$. Then $A=M_{j-1}$, so $\sum'e_\ell f_\ell=0$. By Lemma~\ref{lem:indep} and $\sum_\ell e_\ell=0$ all $e_\ell$ vanish. This is case (0).
+\item Exactly one of $1+p$ and $1+q$ is $1$. Then $A=0$, and $M_{j-1}$ is a linear combination of the $f_\ell$. This contradicts Lemma~\ref{lem:indep}.
+\item $1+p=1+q=0$, that is, $p=q=-1$. Since $\sum_\ell e_\ell=0$ and $\sum_\ell\max(e_\ell,0)\le2$, the sum of the negative parts of the $e_\ell$ is at most $2$. So all other $e_\ell$ are $\ge0$. We claim that $e_\ell=0$ for all labels of index less than $j$. For $j=1$ there are no such labels. Let $j\ge2$. By \eqref{eq:pq} we have $A^2=D$, that is, $(M_{j-1}+\sum'e_\ell f_\ell)^2=M_{j-1}^2+\sum'e_\ell f_\ell^2$. This is \eqref{eq:edge} with $j-1$ in place of $j$, for the labels of index less than $j$. As above it follows that $1+e_{(j-1,1)}$ and $1+e_{(j-1,2)}$ are $0$ or $1$. Since $e_\ell\ge0$ for these labels, both numbers are $1$. As in the first possibility, it follows that $e_\ell=0$ for all labels of index less than $j$. This proves the claim, and $\sum_\ell e_\ell=0$ gives $e_0=2$. This is case ($-$).\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{The resonances of a chain}\label{subsec:chainres}
+Let $\zeta\ge0$ and put
+\begin{equation}\label{eq:chainmodes}
+x_\ell=f_\ell+\zeta\quad(\ell\in\cL),\qquad m_j=M_j+\zeta\quad(0\le j\le J) .
+\end{equation}
+For $\cS$ = all sequences (the periodic case) let $\zeta=0$ and $X=\{x_\ell:\ell\in\cL\}$. For $\cS$ = odd sequences and for $\cS$ = even sequences let $\zeta>0$ and $X=\{\pm x_\ell:\ell\in\cL\}$. We consider only parameters with
+\begin{equation}\label{eq:region}
+0\le\zeta<\tfrac1{10},\qquad\xi_j>1\quad\text{and}\quad\alpha_j<\tfrac12\qquad(1\le j\le J) .
+\end{equation}
+Since both sides of the relations below have three terms, they are not affected by the translation by $\zeta$: for $1\le j\le J$
+\begin{equation}\label{eq:chainres}
+m_j+2x_0=m_{j-1}+x_{(j,1)}+x_{(j,2)},\qquad m_j^2+2x_0^2=m_{j-1}^2+x_{(j,1)}^2+x_{(j,2)}^2 .
+\end{equation}
+In this subsection we use the word ``resonant $5$-tuple'' also for real numbers that satisfy \eqref{eq:res}.
+
+\begin{lemma}\label{lem:chain}
+There are finitely many polynomials, none of them identically zero, in the variables $(\xi_1,\dots,\xi_J)$ in the periodic case and $(\zeta,\xi_1,\dots,\xi_J)$ in the odd and even case, such that the following holds at every point with \eqref{eq:region} at which none of these polynomials vanishes. The numbers $x_\ell$, together with the numbers $-x_\ell$ in the odd and even case, are pairwise distinct. The numbers $\pm m_0,\dots,\pm m_J$ do not lie in $X$. Moreover:
+\begin{enumerate}
+\item[(K1)] Condition \textup{(C1)} of Section~\ref{sec:arith} holds for real $n_1,\dots,n_5,n$.
+\item[(K2)] Let $0\le j\le J$, and let $(n_1,\dots,n_5)$ be a resonant $5$-tuple ending at $m_j$ with exactly one entry $n'$ outside $X$. Then one of the following cases occurs.
+\begin{enumerate}
+\item[(0)] $n'=m_j$, and for $w\in\cS$ the product $w_{n_1}\bar w_{n_2}w_{n_3}\bar w_{n_4}w_{n_5}$ is $\pm|w_p|^2|w_q|^2w_{m_j}$ with $p,q\in X$.
+\item[($+$)] $j<J$, $n'=m_{j+1}$, $(n_1,n_3,n_5)$ is a permutation of $(m_{j+1},x_0,x_0)$, and $(n_2,n_4)$ is a permutation of $(x_{(j+1,1)},x_{(j+1,2)})$.
+\item[($-$)] $j\ge1$, $n'=m_{j-1}$, $n_2=n_4=x_0$, and $(n_1,n_3,n_5)$ is one of the six permutations of $(m_{j-1},x_{(j,1)},x_{(j,2)})$. By \eqref{eq:chainres} these six $5$-tuples are resonant and end at $m_j$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The functions that occur in this proof are polynomials in $\zeta$, $\alpha_j,\beta_j,M_j$. So they are quotients of polynomials in $(\zeta,\xi_1,\dots,\xi_J)$ with denominators that do not vanish for $\xi_j>1$. When we say that such a function is put on the list, we mean its numerator.
+
+\emph{Distinct numbers.} For $\ell\ne\ell'$ the function $x_\ell-x_{\ell'}=f_\ell-f_{\ell'}$ is not identically zero by Lemma~\ref{lem:indep}. In the odd and even case $x_\ell+x_{\ell'}=2\zeta+f_\ell+f_{\ell'}$ is not identically zero either, for all $\ell,\ell'$. We put these functions on the list. By \eqref{eq:region} we have $|\beta_j|<\alpha_j<\frac12$, so $|x|<\frac12+\zeta<1\le m_j$ for $x\in X$.
+
+(K1) As in the proof of Lemma~\ref{lem:generic}(a) we may assume that $n_1,\dots,n_5\in X$, because the assumptions and the assertion are symmetric in $(n_1,n_3,n_5)$ and $(n_2,n_4,n)$. Write $n_i=\sigma_ix_{\ell_i}$ with $\ell_i\in\cL$ and $\sigma_i\in\{1,-1\}$, where $\sigma_i=1$ in the periodic case. Let $\pi_i=1$ for odd $i$ and $\pi_i=-1$ for even $i$, and put
+\[
+e_\ell=\sum_{i:\,\ell_i=\ell}\pi_i\sigma_i,\qquad c_\ell=\sum_{i:\,\ell_i=\ell}\pi_i,\qquad\text{so that}\quad\sum_\ell c_\ell=1 .
+\]
+Then $n=\sum_\ell e_\ell x_\ell$ and $n^2=\sum_\ell c_\ell x_\ell^2$, so
+\[
+F:=\Bigl(\sum_\ell e_\ell(f_\ell+\zeta)\Bigr)^2-\sum_\ell c_\ell(f_\ell+\zeta)^2=0 .
+\]
+There are finitely many choices of the $\ell_i$ and $\sigma_i$. If $F$ is not identically zero, we put it on the list. Suppose that $F$ is identically zero. We claim that there is $\sigma\in\{1,-1\}$ with
+\begin{equation}\label{eq:csigma}
+c_\ell=\sigma e_\ell\quad(\ell\in\cL)\qquad\text{and}\qquad\Bigl(\sum_\ell c_\ell f_\ell\Bigr)^2=\sum_\ell c_\ell f_\ell^2 .
+\end{equation}
+In the periodic case this is clear with $\sigma=1$. In the odd and even case we compare the coefficients of the powers of $\zeta$ in $F$. The coefficient of $\zeta^2$ gives $\bigl(\sum_\ell e_\ell\bigr)^2=1$; let $\sigma=\sum_\ell e_\ell$. The coefficient of $\zeta$ gives $\sigma\sum_\ell e_\ell f_\ell=\sum_\ell c_\ell f_\ell$. By Lemma~\ref{lem:indep}, $c_\ell=\sigma e_\ell$ for $\ell\ne0$, and then also for $\ell=0$, because $\sum_\ell c_\ell=1=\sigma\sum_\ell e_\ell$. The terms without $\zeta$ give the second relation in \eqref{eq:csigma}. This proves the claim.
+
+By Lemma~\ref{lem:identities}(a) there is a label $\ell_*$ with $c_{\ell_*}=1$ and $c_\ell=0$ for $\ell\ne\ell_*$. So $n=\sigma x_{\ell_*}\in X$, and every label occurs among $n_1,n_3,n_5$ as often as among $n_2,n_4,n$. Since $w_{-j}=\pm w_j$ for $w\in\cS$ in the odd and even case, the product is $\pm|w_{n_2}|^2|w_{n_4}|^2w_n$.
+
+(K2) First we show that $n'$ is $n_1$, $n_3$ or $n_5$. Suppose that $n'$ is $n_2$ or $n_4$. Then $m_j^2+n'^2+x^2$ is the sum of three squares of elements of $X$, where $x\in X$ is the other entry with even number. So $m_j^2\le3\max_{x\in X}|x|^2<3(\frac12+\zeta)^2$. But for $0\le\zeta<\frac1{10}$ we have $3(\frac12+\zeta)^2<(1+\zeta)^2\le m_j^2$, a contradiction.
+
+Write the four other entries as $n_i=\sigma_ix_{\ell_i}$, with $\sigma_i=1$ in the periodic case. Now let $\pi_i=1$ for even $i$ and $\pi_i=-1$ for odd $i$, and define $e_\ell$ and $c_\ell$ by the same formulas as above, where $i$ runs through the four numbers of these entries. Then $\sum_\ell c_\ell=0$ and $\sum_\ell\max(c_\ell,0)\le2$. Since $n'=m_j+\sum_\ell e_\ell x_\ell$ and $n'^2=m_j^2+\sum_\ell c_\ell x_\ell^2$, we have
+\[
+F:=\Bigl(M_j+\zeta+\sum_\ell e_\ell(f_\ell+\zeta)\Bigr)^2-(M_j+\zeta)^2-\sum_\ell c_\ell(f_\ell+\zeta)^2=0 .
+\]
+If $F$ is not identically zero, we put it on the list. Suppose that $F$ is identically zero. We claim that $c_\ell=e_\ell$ for all $\ell$. In the periodic case this is clear. In the odd and even case the coefficient of $\zeta^2$ gives $\bigl(1+\sum_\ell e_\ell\bigr)^2=1$, so $\sum_\ell e_\ell$ is $0$ or $-2$. The coefficient of $\zeta$ gives
+\[
+\Bigl(1+\sum_\ell e_\ell\Bigr)\Bigl(M_j+\sum_\ell e_\ell f_\ell\Bigr)=M_j+\sum_\ell c_\ell f_\ell .
+\]
+If $\sum_\ell e_\ell=-2$, this says that $2M_j=-\sum_\ell(e_\ell+c_\ell)f_\ell$, which contradicts Lemma~\ref{lem:indep}. So $\sum_\ell e_\ell=0$ and $\sum_\ell(e_\ell-c_\ell)f_\ell=0$. By Lemma~\ref{lem:indep}, $c_\ell=e_\ell$ for $\ell\ne0$, and then also for $\ell=0$, because both sums over all labels are $0$. This proves the claim.
+
+The terms of $F$ without $\zeta$ now show that $(e_\ell)$ satisfies the assumptions of Lemma~\ref{lem:identities}(b). We go through its three cases. Recall that $c_\ell$ is the number of entries with even number and label $\ell$ minus the number of entries with odd number and label $\ell$, not counting $n'$.
+
+\emph{Case} (0). Then $n'=m_j$, and every label occurs among $n_2,n_4$ as often as among the two entries with odd number other than $n'$. So the product is $\pm|w_{n_2}|^2|w_{n_4}|^2w_{m_j}$.
+
+\emph{Case} ($+$). Then $n'=m_j+x_{(j+1,1)}+x_{(j+1,2)}-2x_0=m_{j+1}$. Since $c_{(j+1,1)}=c_{(j+1,2)}=1$ and $c_0=-2$, the entries $n_2,n_4$ have the labels $(j+1,1)$ and $(j+1,2)$ in some order, and the two entries with odd number other than $n'$ have the label $0$. Since $e_\ell=c_\ell$, all four signs $\sigma_i$ are $+1$.
+
+\emph{Case} ($-$). In the same way $n'=m_j+2x_0-x_{(j,1)}-x_{(j,2)}=m_{j-1}$, $n_2=n_4=x_0$, and the two entries with odd number other than $n'$ are $x_{(j,1)}$ and $x_{(j,2)}$ in some order.
+\end{proof}
+
+\subsection{Transfer along a chain}\label{subsec:chaintransfer}
+Fix a point with rational coordinates as in Lemma~\ref{lem:chain}. Let $q\ge1$ be an integer such that $qx_\ell$ and $qm_j$ are integers for all $\ell$ and $j$. Let $k\ge1$ and $K=kq$. The conditions \eqref{eq:res} are homogeneous. So (K1) and (K2) also hold for the modes $Kx$, $x\in X$, and $Km_j$, which are multiples of $k$.
+
+\begin{proposition}\label{prop:chain}
+Let $\mu\ne0$ and $J\ge1$. There are $\tau_0,c_0,c_1\in(0,1)$ and an integer $k_0\ge1$, which depend only on $\vphi$ and $J$, such that the following holds for all $k\ge k_0$. Let $\rho,\eta>0$ satisfy
+\[
+\rho\le c_0,\qquad\eta\le c_0\rho,\qquad\rho^3\le c_0\eta,\qquad\text{and, if }\lambda\ne0,\quad\eta\le(4J+4)\rho^2 .
+\]
+Let $u_0\in\cS$ have Fourier coefficients of modulus $\rho$ at the indices $Kx$, $x\in X$, of modulus $\eta$ at the index $Km_0$, and in the odd and even case also at $-Km_0$, and $0$ at all other indices. Then the solution exists on $[0,T]$, $T=\tau_0\rho^{-4}$, and $|u_{Km_J}(T)|\ge c_1\eta$.
+\end{proposition}
+
+\begin{proof}
+In this proof $C$ depends on $\vphi$ and $J$. To simplify the notation we write $n$ instead of $Kn$ for the modes in $X$ and the modes $m_j$. Let $Y=\{m_0\}$ in the periodic case and $Y=\{m_0,-m_0\}$ in the other two cases. The set $X$ has at most $4J+2$ elements. Steps~1 to~3 in the proof of Proposition~\ref{prop:transfer} used only (C1), the conditions on $\rho$ and $\eta$, and bounds for the numbers of elements of $X$ and $Y$. With other constants they give, for small $\tau_0$ and $c_0$: the solution exists on $[0,T]$, and there $\|h\|_1+\|v\|_1\le C\rho$, $\|R\|_1\le C\rho^7$, $y=\sum_{n\notin X}|v_n|\le C\eta$ and
+\begin{equation}\label{eq:chainlow}
+v_n(t)=e^{i\lambda\rho^2t}\,h_n(0)\,\bigl(1+O(\tau_0+c_0)\bigr)\qquad(n\in X) .
+\end{equation}
+
+\emph{The equations for the modes $m_j$.} Put $V_j=e^{-i\theta_{m_j}}v_{m_j}$ for $0\le j\le J$, and $V_{-1}=V_{J+1}=0$. The condition on $\eta$ gives $|\theta_{m_j}|\le|\lambda|T\sup y^2\le C|\lambda|T\eta^2\le C\tau_0$. By (K1) every resonant $5$-tuple ending at $m_j$ has an entry outside $X$. The $5$-tuples with at least two such entries contribute at most $C\rho^3y^2\le C\rho^3\eta^2$. The others are described in (K2). In case ($-$) there are six of them. So \eqref{eq:phase} gives for $0\le j\le J$
+\begin{equation}\label{eq:Vj}
+iV_j'=6\mu_j\gamma_jV_{j-1}+O\bigl(\rho^4(|V_j|+|V_{j+1}|)\bigr)+O(\rho^3\eta^2+\rho^7) .
+\end{equation}
+Here, for $j\ge1$, $\mu_j$ is the mean value of the six coefficients, so it is real with $|\mu_j-\mu|\le C\lambda^2k^{-2}$, and
+\[
+\gamma_j(t)=e^{i(\theta_{m_{j-1}}-\theta_{m_j})}\,v_{x_{(j,1)}}v_{x_{(j,2)}}\bar v_{x_0}^{\,2} .
+\]
+By \eqref{eq:chainlow} the phases $e^{i\lambda\rho^2t}$ cancel in $\gamma_j$, and
+\[
+\gamma_j(t)=\Gamma_j\bigl(1+O(\tau_0+c_0)\bigr),\qquad\Gamma_j=h_{x_{(j,1)}}(0)h_{x_{(j,2)}}(0)\overline{h_{x_0}(0)}^{\,2},\qquad|\Gamma_j|=\rho^4 .
+\]
+The integral of the last term in \eqref{eq:Vj} over $[0,T]$ is at most $C\tau_0(\eta^2/\rho+\rho^3)\le Cc_0\eta$. Moreover $V_j(0)=O(\rho^3)=O(c_0\eta)$ for $j\ge1$, because $h_{m_j}(0)=0$, and $V_0(0)=h_{m_0}(0)+O(c_0\eta)$.
+
+\emph{Upper bounds.} We claim that on $[0,T]$
+\begin{equation}\label{eq:Vbound}
+|V_j|\le C(\tau_0^{\,j}+c_0)\eta\qquad(0\le j\le J) .
+\end{equation}
+We show by induction on $i$ that $|V_j|\le C(\tau_0^{\min(i,j)}+c_0)\eta$ for all $j$. For $i=0$ this follows from $|V_j|\le y\le C\eta$. Suppose that it holds for some $i$. We integrate \eqref{eq:Vj}. Since $\rho^4T=\tau_0$, we get for $j\ge1$
+\[
+|V_j|\le Cc_0\eta+C\tau_0\sup\bigl(|V_{j-1}|+|V_j|+|V_{j+1}|\bigr)\le Cc_0\eta+C\tau_0\bigl(\tau_0^{\min(i,j-1)}+c_0\bigr)\eta .
+\]
+This is the claim for $i+1$, because $1+\min(i,j-1)=\min(i+1,j)$. After $J$ steps we obtain \eqref{eq:Vbound}.
+
+\emph{The leading terms.} We insert \eqref{eq:Vbound} in \eqref{eq:Vj} and integrate. For $j\ge1$ this gives
+\[
+V_j(t)=-6i\mu_j\Gamma_j\int_0^tV_{j-1}(t')\,dt'+O\bigl((\tau_0^{\,j+1}+c_0)\eta\bigr)\qquad(0\le t\le T),
+\]
+and $V_0(t)=h_{m_0}(0)+O((\tau_0+c_0)\eta)$. By induction on $j$
+\[
+V_j(t)=h_{m_0}(0)\,\frac{t^j}{j!}\prod_{l=1}^j(-6i\mu_l\Gamma_l)+O\bigl((\tau_0^{\,j+1}+c_0)\eta\bigr) .
+\]
+We choose $k_0$ such that $|\mu_l|\ge\frac12|\mu|$ for all $l$. For $j=J$ and $t=T$ the modulus of the first term is then at least $(3|\mu|\tau_0)^J\eta/J!$. Since $|u_{m_J}|=|h_{m_J}|\ge|v_{m_J}|-C\rho^3$, we get
+\[
+|u_{m_J}(T)|\ge\Bigl(\frac{(3|\mu|\tau_0)^J}{J!}-C_*\tau_0^{\,J+1}-C_*c_0\Bigr)\eta
+\]
+with a constant $C_*$ that depends only on $\vphi$ and $J$. We choose first $\tau_0$ and then $c_0$ so small that the bracket is at least $c_1:=(3|\mu|\tau_0)^J/(2\,J!)$ and $c_1<1$.
+\end{proof}
+
+\subsection{\texorpdfstring{End of the proof of Theorem~\ref{thm:loss}}{End of the proof of Theorem 4}}\label{subsec:lossend}
+Let $\vth\in(0,1)$ and $B>0$.
+
+\emph{The number $J$.} For $r\ge2^{1/s}$ we consider the chain with
+\begin{equation}\label{eq:xir}
+\xi_j=\xi_j(r)=1+rM_{j-1}\qquad(j=1,2,\dots) .
+\end{equation}
+Its numbers $M_j=M_j(r)$ are defined recursively by \eqref{eq:chain}. We have $\alpha_j=\frac1r$ for all $j$ and
+\[
+M_j-M_{j-1}=\frac{M_{j-1}}{\xi_j(\xi_j-1)}=\frac1{r(1+rM_{j-1})}\ge\frac1{r(1+r)M_{j-1}},
+\]
+because $M_{j-1}\ge1$. So $M_j^2\ge M_{j-1}^2+\frac2{r(1+r)}$, and $M_J^2\ge1+\frac{2J}{r(1+r)}$. Hence $M_J(2^{1/s})\to\infty$ as $J\to\infty$. We fix $J$ such that $\vth M_J(2^{1/s})^s>1$.
+
+\emph{The parameters.} Let $L_0=\max_j\alpha_j$. On the set of parameters $(\zeta,\xi_1,\dots,\xi_J)$ with $\zeta\ge0$ and $\xi_j>1$ we consider the continuous functions
+\[
+\gamma=(1+\zeta)^s-2(L_0+\zeta)^s,\qquad G=\vth(M_J+\zeta)^s-(1+\zeta)^s .
+\]
+At the point $\zeta=0$, $\xi_j=\xi_j(r)$ we have $\gamma=1-2r^{-s}$. For $r>2^{1/s}$ this is positive, and it tends to $0$ as $r$ tends to $2^{1/s}$, while $G$ tends to $\vth M_J(2^{1/s})^s-1>0$. So we can fix $r>2^{1/s}$ such that at this point
+\begin{equation}\label{eq:open}
+\gamma>0,\qquad G>(B+2)\gamma,\qquad\alpha_j<\tfrac12\quad(1\le j\le J) .
+\end{equation}
+The last condition holds because $\alpha_j=\frac1r<2^{-1/s}\le\frac12$. By continuity \eqref{eq:open} holds in a neighbourhood of this point. The zero set of a non-zero polynomial is closed and has empty interior. So in this neighbourhood there is a rational point with \eqref{eq:region} at which none of the polynomials of Lemma~\ref{lem:chain} vanishes, with $\zeta=0$ in the periodic case and with $\zeta>0$ in the odd and even case. We fix this point, and $q$ as in Section~\ref{subsec:chaintransfer}.
+
+\emph{The data.} Let $w_n=e^{a|n|^s}$ and $\kappa=4J+4$. For $x\in X$ we have $|x|\le L_0+\zeta$, because $|\beta_j|<\alpha_j$. So $E:=\max_{x\in X}w_{Kx}=e^{aK^s(L_0+\zeta)^s}$. Put
+\[
+\rho=\frac\eps{\kappa E},\qquad\eta=\frac\eps{\kappa w_{Km_0}},
+\]
+and let $u_0\in\cS$ be a trigonometric polynomial as in Proposition~\ref{prop:chain}. Then $\|u_0\|_{a,s,1}\le(4J+2)\rho E+2\eta w_{Km_0}=\eps$. We have $w_{Km_0}/E^2=e^{aK^s\gamma}$. For given $\eps<1$ let $k$ be the least positive integer with $aK^s\gamma\ge\log\frac1\eps$, where $K=kq$. As in \eqref{eq:choicek}, with $C_1=aq^s\gamma$,
+\[
+\log\tfrac1\eps\le aK^s\gamma\le\log\tfrac1\eps+C_1,\qquad\frac{E^2}\eps\le w_{Km_0}\le e^{C_1}\frac{E^2}\eps .
+\]
+So $\rho\le\eps$ and
+\[
+\frac\eta\rho=\frac E{w_{Km_0}}\le\eps,\qquad\frac{\rho^3}\eta=\frac{\eps^2w_{Km_0}}{\kappa^2E^3}\le e^{C_1}\eps,\qquad\frac\eta{\rho^2}=\frac{\kappa E^2}{\eps w_{Km_0}}\le\kappa .
+\]
+Since $k\to\infty$ as $\eps\to0$, Proposition~\ref{prop:chain} applies for all small $\eps$.
+
+\emph{The growth.} At the time $T=\tau_0\rho^{-4}$ we have
+\[
+\|u(T)\|_{\vth a,s,p}\ge e^{\vth a(Km_J)^s}|u_{Km_J}(T)|\ge c_1\eta\,e^{\vth a(Km_J)^s}=\frac{c_1}\kappa\,\eps\,e^{aK^sG}\ge\frac{c_1}\kappa\,\eps^{1-G/\gamma}\ge\frac{c_1}\kappa\,\eps^{-B-1},
+\]
+and this is at least $\eps^{-B}$ for small $\eps$. Finally
+\[
+T=\tau_0\kappa^4E^4\eps^{-4},\qquad E^4=e^{4aK^s(L_0+\zeta)^s}\le\bigl(e^{C_1}\eps^{-1}\bigr)^{4(L_0+\zeta)^s/\gamma},
+\]
+so $T\le\eps^{-C}$ for small $\eps$ with a constant $C$ that does not depend on $\eps$. This completes the proof of Theorem~\ref{thm:loss}.\qed
+
+\section{A numerical illustration}\label{sec:numerics}
+
+\emph{This section is not used in the proofs.} We integrated \eqref{eq:nls} with $\vphi(y)=\lambda y+\mu y^2$ by a splitting method of order four with $64$ Fourier modes.
+
+\emph{One resonance.} We took $\xi=3$ and $K=1$. The modes $0,3,-2$ have the amplitude $\rho=0.05$, the mode $6$ has the amplitude $\eta=\rho^2/2$, and all other modes are zero at the beginning. For small $\rho^4t$ the proof of Proposition~\ref{prop:transfer} predicts $|u_7(t)|\approx6|\mu|\rho^4\eta t$. The following table shows the prediction for $\mu=1$ and the computed values of $|u_7(t)|$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rccccc@{}}
+\hline
+$t$ & $6\rho^4\eta t$ & $\lambda=1$, $\mu=1$ & $\lambda=-1$, $\mu=1$ & $\lambda=0$, $\mu=1$ & $\lambda=1$, $\mu=0$\\
+\hline
+$5000$ & $2.344\cdot10^{-4}$ & $2.340\cdot10^{-4}$ & $2.321\cdot10^{-4}$ & $2.331\cdot10^{-4}$ & $5.9\cdot10^{-9}$\\
+$10000$ & $4.688\cdot10^{-4}$ & $4.598\cdot10^{-4}$ & $4.560\cdot10^{-4}$ & $4.579\cdot10^{-4}$ & $4.2\cdot10^{-9}$\\
+$20000$ & $9.375\cdot10^{-4}$ & $8.558\cdot10^{-4}$ & $8.484\cdot10^{-4}$ & $8.522\cdot10^{-4}$ & $1.9\cdot10^{-9}$\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent For $\lambda=\mu=1$ the mode $7$ reaches $1.249\cdot10^{-3}$ at $t=40000$. This is almost all of $\eta=1.25\cdot10^{-3}$. It agrees with a simple model: if one neglects the influence of $\eta$ on the low modes and on the frequencies, and replaces the coefficients $\mu_{n_1\dots n_5}$ in \eqref{eq:v} by $\mu$, then the modes $m$ and $N$ form a linear system with $|v_N(t)|=\eta\,|\sin(6\mu\rho^4t)|$, and all of $\eta$ has arrived in the mode $N$ at the time $\frac\pi{12|\mu|}\rho^{-4}$, here $t\approx41900$. In the last column of the table the equation is the integrable cubic equation, and there is no transfer.
+
+\emph{A chain of two resonances.} With $256$ Fourier modes and $\lambda=\mu=1$ we took the low modes $0,36,-24,28,-21$ with the amplitude $\rho=0.1$ and the mode $72$ with the amplitude $\eta=\rho^2/2$. This is the chain with $\xi_1=3$ and $\xi_2=4$, multiplied by $72$, and the high modes are $72,84,91$. At $t=3600$ the amplitudes of the modes $72$, $84$ and $91$ were $0.03\,\eta$, $0.20\,\eta$ and $0.98\,\eta$. So almost all of $\eta$ had arrived in the last mode of the chain.
+
+\section*{Provenance}
+The proof was generated by an AI system (Grok Bot using Grok Build) on 22 December 2026. So far it has been checked only by other AI agents, on the same day.
+
+\emph{Audit.} A second AI agent, which had no part in finding the proof, checked the proofs of Theorems~\ref{thm:main} to~\ref{thm:odd} line by line, with the task to refute them. It found no gap. It also read the proof of Theorem~\ref{thm:loss} twice and found no gap. Its corrections concerned the title, the scope of the statements and the credits. After the audit the title, the abstract, the introduction, Section~\ref{sec:numerics} and this section were revised, and the two remarks without a number, at the end of Sections~\ref{sec:transfer} and~\ref{sec:odd}, were added. The proofs of the theorems were not changed.
+
+\emph{Independent proof.} A third AI agent saw only the statements of Theorems~\ref{thm:main} to~\ref{thm:odd} and found a complete proof of its own. It uses resonances of the same kind, but with the configurations in the remark at the end of Section~\ref{sec:odd} in place of Lemmas~\ref{lem:arith} and~\ref{lem:generic}, and with a Birkhoff normal form of the Galerkin systems in place of Lemma~\ref{lem:nf}. Theorem~\ref{thm:loss} was not part of its task. So Theorems~\ref{thm:main} to~\ref{thm:odd} were audited and proved a second time independently, while Theorem~\ref{thm:loss} was only audited.
+
+As a sanity check, the statements about resonances in Lemmas~\ref{lem:arith}, \ref{lem:generic} and~\ref{lem:chain} and in the two remarks without a number were tested by exact computation at some values of the parameters. The proofs do not depend on these computations or on the numerical experiments of Section~\ref{sec:numerics}. The paper is unrefereed, and no human has checked the proof.
+
+\emph{Sources.} The papers in the list of references were read at the cited places, with the following exceptions. We could read only the first two pages of \cite{Bou00}, the first page of \cite{Bou04} and the abstract of \cite{BK05}. For the theorem of \cite{Bou00} on most data we rely on \cite{BFG20} and \cite{LX24}, and for the example at its end on the review by B.~Kruglikov in zbMATH. For the conjecture in \cite{Bou04} we rely on \cite{BCGW24}. We read \cite{Bam99} in the preprint version, mp\_arc 98-153. The papers \cite{YL25} and \cite{YL26} are preprints and have not been refereed, as far as we know. For papers that are also on arXiv we use the numbering of the arXiv version.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bam99]{Bam99} D.~Bambusi, \emph{Nekhoroshev theorem for small amplitude solutions in nonlinear Schr\"odinger equations}, Math. Z. \textbf{230} (1999), no.~2, 345--387.
+
+\bibitem[BC25]{BC25} J.~Bernier and N.~Camps, \emph{Long time stability for cubic nonlinear Schr\"odinger equations on non-rectangular flat tori}, J. \'Ec. polytech. Math. \textbf{12} (2025), 713--800; arXiv:2402.04122.
+
+\bibitem[BCGW24]{BCGW24} J.~Bernier, N.~Camps, B.~Gr\'ebert and Z.~Wang, \emph{Exponential stability of solutions to the Schr\"odinger--Poisson equation}, Discrete Contin. Dyn. Syst. \textbf{44} (2024), no.~11, 3398--3442; arXiv:2310.16476.
+
+\bibitem[BFG20]{BFG20} J.~Bernier, E.~Faou and B.~Gr\'ebert, \emph{Rational normal forms and stability of small solutions to nonlinear Schr\"odinger equations}, Ann. PDE \textbf{6} (2020), no.~2, Paper No.~14; arXiv:1812.11414.
+
+\bibitem[BG25]{BG25} J.~Bernier and B.~Gr\'ebert, \emph{Almost global existence for some nonlinear Schr\"odinger equations on $\mathbb T^d$ in low regularity}, Ann. Inst. Fourier (Grenoble) \textbf{75} (2025), no.~5, 2189--2232; arXiv:2203.05799.
+
+\bibitem[BK05]{BK05} J.~Bourgain and V.~Kaloshin, \emph{On diffusion in high-dimensional Hamiltonian systems}, J. Funct. Anal. \textbf{229} (2005), no.~1, 1--61.
+
+\bibitem[BMP20]{BMP20} L.~Biasco, J.~E.~Massetti and M.~Procesi, \emph{An abstract Birkhoff normal form theorem and exponential type stability of the 1d NLS}, Comm. Math. Phys. \textbf{375} (2020), no.~3, 2089--2153; arXiv:1810.06440.
+
+\bibitem[Bou00]{Bou00} J.~Bourgain, \emph{On diffusion in high-dimensional Hamiltonian systems and PDE}, J. Anal. Math. \textbf{80} (2000), 1--35.
+
+\bibitem[Bou04]{Bou04} J.~Bourgain, \emph{Remarks on stability and diffusion in high-dimensional Hamiltonian systems and partial differential equations}, Ergodic Theory Dynam. Systems \textbf{24} (2004), no.~5, 1331--1357.
+
+\bibitem[Cam25]{Cam25} N.~Camps, \emph{Stability results for the nonlinear Schr\"odinger equation on Diophantine tori}, Journ\'ees \'equations aux d\'eriv\'ees partielles (2024), Talk no.~3, 15~pp., published in 2025; doi:10.5802/jedp.684.
+
+\bibitem[CF12]{CF12} R.~Carles and E.~Faou, \emph{Energy cascades for NLS on the torus}, Discrete Contin. Dyn. Syst. \textbf{32} (2012), no.~6, 2063--2077; arXiv:1010.5173.
+
+\bibitem[FG13]{FG13} E.~Faou and B.~Gr\'ebert, \emph{A Nekhoroshev-type theorem for the nonlinear Schr\"odinger equation on the torus}, Anal. PDE \textbf{6} (2013), no.~6, 1243--1262; arXiv:1003.4845.
+
+\bibitem[GT12]{GT12} B.~Gr\'ebert and L.~Thomann, \emph{Resonant dynamics for the quintic nonlinear Schr\"odinger equation}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{29} (2012), no.~3, 455--477; arXiv:1111.6827.
+
+\bibitem[HP15]{HP15} E.~Haus and M.~Procesi, \emph{Growth of Sobolev norms for the quintic NLS on $\mathbb T^2$}, Anal. PDE \textbf{8} (2015), no.~4, 883--922; arXiv:1405.1538.
+
+\bibitem[HP17]{HP17} E.~Haus and M.~Procesi, \emph{KAM for beating solutions of the quintic NLS}, Comm. Math. Phys. \textbf{354} (2017), no.~3, 1101--1132; arXiv:1609.01684.
+
+\bibitem[HT13]{HT13} E.~Haus and L.~Thomann, \emph{Dynamics on resonant clusters for the quintic non linear Schr\"odinger equation}, Dyn. Partial Differ. Equ. \textbf{10} (2013), no.~2, 157--169; arXiv:1210.7291.
+
+\bibitem[LX24]{LX24} J.~Liu and D.~Xiang, \emph{Exact global control of small divisors in rational normal form}, Nonlinearity \textbf{37} (2024), no.~7, 075020; arXiv:2307.12652.
+
+\bibitem[Mas18]{Mas18} A.~Maspero, \emph{Tame majorant analyticity for the Birkhoff map of the defocusing nonlinear Schr\"odinger equation on the circle}, Nonlinearity \textbf{31} (2018), no.~5, 1981--2030; arXiv:1707.01668.
+
+\bibitem[P\"o99]{Poe99} J.~P\"oschel, \emph{On Nekhoroshev estimates for a nonlinear Schr\"odinger equation and a theorem by Bambusi}, Nonlinearity \textbf{12} (1999), no.~6, 1587--1600.
+
+\bibitem[YL25]{YL25} B.~Yu and Y.~Li, \emph{Nekhoroshev type stability for non-local semilinear Schr\"odinger equations}, preprint (2025), version~3 of July 2026, not refereed; arXiv:2512.16299.
+
+\bibitem[YL26]{YL26} B.~Yu and Y.~Li, \emph{Effective stability and sharp logarithmic time scales for Hamiltonian PDEs on the circle}, preprint (October 2026), not refereed; arXiv:2610.29307.
+
+\end{thebibliography}
+
+\end{document}

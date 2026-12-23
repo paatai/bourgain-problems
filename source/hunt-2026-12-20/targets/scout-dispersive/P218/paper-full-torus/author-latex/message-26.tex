@@ -1,0 +1,135 @@
+% MESSAGE 26. New plan understood (no kappa > 1). LaTeX PART 1 of the section "General nonlinearities" (compiled here with amsart; parts 2-4 follow). Everything below the line is source.
+-----
+% Labels from the section on p=1 used below (please match them):
+% thm:F main theorem, p=1; eq:Loc hypothesis (Loc); eq:wegner Wegner estimate for tuples;
+% lem:flow estimates for flows (5'); lem:cell localized modes on a cell (20); lem:shell shell blocks (23);
+% prop:kam KAM step (24); eq:smalldiv its small divisor conditions (11.8); sec:scales scales and modes (12.1);
+% lem:modes (28); prop:tworadii KAM step with two radii (29); sec:induction induction hypothesis (12.3);
+% sec:nf normal form (12.4); eq:HK formula (12.3); prop:nf (30); lem:opening (31); eq:Mhat bound (12.6);
+% lem:bdry (32); prop:twist (33); eq:dV formula (12.7); prop:measure (34); sec:end end of proof (12.7);
+% lem:basis eigenfunctions of H (35).
+
+\section{General nonlinearities}\label{sec:general}
+
+Let $f$ be real analytic in a neighbourhood of $0\in\mathbb R$,
+\begin{equation}\label{eq:f}
+f(t)=\lambda t^{p}+O(t^{p+1})\quad (t\to 0),\qquad \lambda\neq 0,\quad p\in\{1,2,3,\dots\},
+\end{equation}
+and consider the equation
+\begin{equation}\label{eq:NLSf}
+i\dot u_x=\varepsilon(\Delta u)_x+V_xu_x+f(|u_x|^2)u_x,\qquad x\in\mathbb Z^d .
+\end{equation}
+For $f(t)=\lambda t^p$ this is the equation of Bourgain and Wang. A constant $f(0)\ne 0$ would only be added to $V$; so every non-constant function which is analytic near $0$ is covered.
+
+\begin{thm}\label{thm:G}
+Let $V_x$ $(x\in\mathbb Z^d)$ be independent random variables with densities bounded by $D_0$ and $|V_x|\le V_*$, and let $\varepsilon\neq 0$ be such that \eqref{eq:Loc} holds. Let $\beta\in(0,1)$ and let $f$ be as in \eqref{eq:f}. Then all statements of Theorem~\ref{thm:F} are true for the equation \eqref{eq:NLSf} instead of the cubic one. The number $A=A(\beta,p)$ depends now also on $p$, and the exceptional null set of potentials and $L(V)$ depend also on $f$.
+\end{thm}
+
+The solutions which we construct are uniformly small, so $f$ is used only near $0$. The Wegner estimate \eqref{eq:wegner} is needed for tuples of length $\le 2J+2$ with $J=500p^2(p+1)(p+2)$. We describe the changes in the proof of Theorem~\ref{thm:F}; everything which is not mentioned is unchanged. The new points are the following.
+
+(1) \emph{Twist.} For $p\ge2$ the derivative of $k\cdot\omega$ with respect to an amplitude $\tau_{n_0}$ may vanish. But if the speeds $D_x=\sum_nc_n\psi_n(x)^2$ of the frequency combination under changes of $V_x$ are all small, then $k\cdot\omega$ contains, as a function of the single amplitude $\tau_{n_0}$, the power $\tau_{n_0}^p$ with a coefficient which is not small (Lemma~\ref{lem:identity}). So the $p$-th divided difference in $\tau_{n_0}$ is bounded from below, and $|k\cdot\omega|<\delta$ holds only on a set of measure $O(\delta^{1/p})$.
+
+(2) \emph{Norms.} Therefore all functions of the parameters are estimated together with their divided differences of order $\le p$ in every single $\tau_n$ (Subsection~\ref{sec:dd}).
+
+(3) \emph{Terms of intermediate degree.} For $p\ge2$ the torus of stage $m$ produces terms of the degrees $3,\dots,2p+1$ in the new variables, for instance $\rho_mI_cI_{c'}$ for $p=2$. We show that they are functions of the actions only, up to very small errors. Then they are polynomials of degree $<p$ in $\tau_{n_0}$, and the $p$-th divided difference does not see them.
+
+\subsection{The averaged nonlinearity}
+Let $g(t):=\int_0^tf=\frac{\lambda}{p+1}t^{p+1}+\sum_{i\ge p+2}g_it^i$, $|g_i|\le C^i$. The Hamiltonian is $\mathcal H(u)=\langle u,Hu\rangle+\sum_xg(|u_x|^2)$. For normalized modes $\psi_n,\psi_{n_0}$ we put
+\[
+T^{(p)}_{nn_0}:=\sum_x\psi_n(x)^2\psi_{n_0}(x)^{2p}.
+\]
+
+\begin{lem}\label{lem:identity}
+Let $a_n(x)$ be real numbers ($n$ in a finite set, finitely many $x$), $q_n$ complex variables, $I_n:=|q_n|^2$, and let $Z_0(I)$ be the sum of all monomials $q^\alpha\bar q^\beta$ with $\alpha=\beta$ of $\frac{\lambda}{p+1}\sum_x|\sum_na_n(x)q_n|^{2p+2}$. Then the coefficient of $I_{n_0}^p$ in $\partial Z_0/\partial I_n$ is
+\begin{equation}\label{eq:coeff}
+\lambda\,(p+1-p\,\delta_{nn_0})\sum_xa_n(x)^2a_{n_0}(x)^{2p}.
+\end{equation}
+In particular, for $a_n=\psi_n$, real numbers $c_n$ and $D_x:=\sum_nc_n\psi_n(x)^2$, the coefficient of $I_{n_0}^p$ in $\sum_nc_n\,\partial Z_0/\partial I_n$ is
+\begin{equation}\label{eq:identity}
+\lambda\Bigl[(p+1)\sum_x\psi_{n_0}(x)^{2p}D_x-p\,c_{n_0}T^{(p)}_{n_0n_0}\Bigr],
+\end{equation}
+and $T^{(p)}_{n_0n_0}\ge|\operatorname{supp}\psi_{n_0}|^{-p}$, $\sum_x\psi_{n_0}(x)^{2p}\le 1$.
+\end{lem}
+\begin{proof}
+For fixed $x$ we have $(\sum_na_nq_n)^{p+1}=\sum_{|\gamma|=p+1}\frac{(p+1)!}{\gamma!}\prod_n(a_nq_n)^{\gamma_n}$. So the monomials with $\alpha=\beta$ of $|\sum_na_nq_n|^{2p+2}$ are $\sum_{|\gamma|=p+1}\bigl(\frac{(p+1)!}{\gamma!}\bigr)^2\prod_n(a_n^2I_n)^{\gamma_n}$. The power $I_{n_0}^p$ occurs in the derivative with respect to $I_n$ only for $\gamma=pe_{n_0}+e_n$. If $n\ne n_0$, the square of the multinomial coefficient is $(p+1)^2$; if $n=n_0$, it is $1$, but $\partial I_{n_0}^{p+1}/\partial I_{n_0}=(p+1)I_{n_0}^p$. This gives \eqref{eq:coeff}, and \eqref{eq:identity} follows by summation. The lower bound for $T^{(p)}_{n_0n_0}=\sum_x\psi_{n_0}(x)^{2p+2}$ is H\"older's inequality for $1=\sum_x\psi_{n_0}(x)^2$.
+\end{proof}
+
+\subsection{Constants}\label{sec:gconst}
+Put
+\[
+P_0:=(p+1)(p+2),\quad b_0:=P_0+4,\quad M:=100p^2P_0,\quad J:=5M;
+\]
+let $A$ be the least integer with $A^\beta\ge10^4p\,(2Jb_0+2)$, $N$ the least integer with $(6/5)^N\ge10A^\beta$, and $N_*:=N+2J+1$. With these numbers $R_m=A^mL$, $\ell_m=R_m^{(1+\beta)/2}$, $\rho_m=\exp(-R_m^\beta)$, the rings, the modes, the strips $s^{(m)}$, their losses $\sigma^{(m)}$ and $\varsigma_m$ are defined as for $p=1$, but now $e_m:=\rho_m^M$. The non-resonance conditions for the potential on the rings $B_m$ and $\hat B_m$ are required for the new $J$, and the cells are chosen so small that $\psi_n(x)^2$ varies on a cell by at most $R_{q(n)}^{-(p+4)d-10}$. We replace $W_k$ by its $p$-th power,
+\[
+W_k:=\prod_n\bigl(1+k_n^2R_{q(n)}^{d+1}\bigr)^p,\qquad\text{so that}\quad\sum_kW_k^{-1/p}\le2 .
+\]
+In the small divisor conditions \eqref{eq:smalldiv} of Propositions~\ref{prop:kam} and \ref{prop:tworadii} we take $\gamma:=e^{1/(50(p+1))}$ and $\gamma:=\hat e^{1/(50(p+1))}$, respectively, and
+\[
+\mathcal L:=\sup_k\,(1+|k|)^pW_k^{p+1}\exp\Bigl(-\sum_l\sigma_l|k_l|\Bigr).
+\]
+As for $p=1$, for every constant $C$ (depending on the data and on constants chosen before) and $L\ge L_0(C)$ we have for all $m\ge0$
+\begin{equation}\label{eq:scales}
+R_{m+2}^C\le\rho_m^{-1/1000},\qquad \rho_{m+2}^{-C}\le\exp(\nu\ell_m/10),\qquad \mathcal L_m\le\exp(R_m^{\beta/2}).
+\end{equation}
+This is used without comment. $C$ denotes constants which do not depend on $L$, $m$, $k$.
+
+\subsection{A norm with divided differences}\label{sec:dd}
+Let $F$ be a function on a set $\Pi$ of parameters $(V,\tau)$, $V$ in a cell. If $t_0,\dots,t_i$ are different values of $\tau_n$, and the $i+1$ points with these values of $\tau_n$ and the same other parameters are in $\Pi$, let $F[t_0,\dots,t_i]_n$ be the divided difference: $F[t_0]_n=F(t_0)$, $F[t_0,\dots,t_i]_n=(F[t_1,\dots,t_i]_n-F[t_0,\dots,t_{i-1}]_n)/(t_i-t_0)$. Put
+\[
+|F|^*:=\max\Bigl\{\sup|F|+\operatorname{Lip}_V(F),\ \max_n\sum_{i=0}^p\sup|F[t_0,\dots,t_i]_n|\Bigr\},
+\]
+where $\operatorname{Lip}_V(F)$ is the supremum of $|F-F'|/|V_x-V_x'|$ over all pairs of points of $\Pi$ which differ only in one $V_x$.
+
+\begin{lem}\label{lem:dd}
+\textup{(a)} $|FG|^*\le|F|^*|G|^*$. \textup{(b)} If $|F|\ge1/a$ on $\Pi$, then $|1/F|^*\le a(1+a|F|^*)^p$. \textup{(c)} $|(\rho\tau_n)^i|^*\le(3\rho)^i$ for $i\ge1$, $0<\rho\le1$. If $F$ is a polynomial of degree $<p$ in $\tau_n$, then $F[t_0,\dots,t_p]_n=0$; and $(\tau_n^p)[t_0,\dots,t_p]_n=1$. \textup{(d)} Let $E\subset[1,2]$ be measurable, and let $F$ be a function on $E$ with $|F|\le\delta$ and $|F[t_0,\dots,t_p]|\ge c>0$ for all different $t_0,\dots,t_p\in E$. Then $|E|\le(2p+1)\bigl((p+1)\delta/c\bigr)^{1/p}$.
+\end{lem}
+\begin{proof}
+(a) $(FG)[t_0,\dots,t_i]=\sum_{h=0}^iF[t_0,\dots,t_h]\,G[t_h,\dots,t_i]$. (b) This formula for $F\cdot(1/F)=1$ gives, for $i\ge1$,
+\[
+(1/F)[t_0,\dots,t_i]=-F(t_0)^{-1}\sum_{h=1}^iF[t_0,\dots,t_h]\,(1/F)[t_h,\dots,t_i].
+\]
+So the numbers $\Sigma_i:=\sum_{h\le i}\sup|(1/F)[t_0,\dots,t_h]|$ satisfy $\Sigma_0\le a$ and $\Sigma_i\le a+a|F|^*\Sigma_{i-1}$, which gives $\Sigma_p\le a(1+a|F|^*)^p$. The part with $\operatorname{Lip}_V$ is clear. (c) On $[1,2]$ we have $|(t^i)[t_0,\dots,t_h]|\le\binom ih2^{i-h}$. (d) Let $|E|>0$. Divide $E$ into $2p+1$ consecutive parts of equal measure and choose one point in the first, third, \dots, $(2p+1)$-th part. Then $|t_i-t_j|\ge|E|/(2p+1)$ for $i\ne j$, and
+\[
+c\le|F[t_0,\dots,t_p]|=\Bigl|\sum_iF(t_i)\prod_{j\ne i}(t_i-t_j)^{-1}\Bigr|\le(p+1)\delta\Bigl(\frac{2p+1}{|E|}\Bigr)^p.\qedhere
+\]
+\end{proof}
+
+The norms $|\cdot|_{s,r,w}$ are now defined with this $|\cdot|^*$. The proof of Lemma~\ref{lem:flow} uses only (a) and $\sup|F|\le|F|^*$; so the lemma remains true.
+
+\emph{The KAM step.} Propositions~\ref{prop:kam} and \ref{prop:tworadii} remain true with a constant $\kappa_0$ which depends also on $p$. Only the bound for the inverse divisors changes. A divisor $\mathsf d$ in \eqref{eq:smalldiv} satisfies $|\mathsf d|\ge\gamma/W_k$ and $|\mathsf d|^*\le(2+|k|)Q$; so $|1/\mathsf d|^*\le(W_k/\gamma)^{p+1}(3Q(1+|k|))^p$ by Lemma~\ref{lem:dd}(b), and in Proposition~\ref{prop:tworadii}
+\[
+|F|_{s-\sigma,r,w}\le(3Q)^p\mathcal L\,\gamma^{-p-1}|P|_{s,r,w}=(3Q)^p\mathcal L\,\hat e^{-1/50}|P|_{s,r,w}\le\hat e^{0.9}.
+\]
+
+\subsection{Shell blocks}\label{sec:gshell}
+We need Lemmas~\ref{lem:shell} and \ref{lem:modes} for the new norm $|\cdot|^*$.
+
+\begin{lem}\label{lem:gshell}
+Let $V$ be in an admissible cell of $\hat B_{m+1}$ and $\mathfrak B=\mathfrak B^0_{m+1}+\operatorname{diag}(D)$, where the $D_a$ are functions on $\Pi$ with $\delta:=\max_a|D_a|^*\le\rho_m^{1/2}$. With suitable signs of the eigenvectors,
+\[
+|\eta_c(a)|^*\le R_{m+1}^C,\quad|\eta_c(a)-\eta_c^0(a)|^*\le R_{m+1}^C\delta,\quad\Bigl|\mu_c-\mu_c^0-\sum_a\eta_c^0(a)^2D_a\Bigr|^*\le R_{m+1}^C\delta^2 .
+\]
+\end{lem}
+\begin{proof}
+Let $V^\circ$ be a point of the cell and $\mathsf C_c$ the circle $|E-\mu_c^0(V^\circ)|=g_{m+1}/8$, positively oriented. By Lemma~\ref{lem:shell}(a), and since the cell is small, the entries of $(\mathfrak B^0-E)^{-1}$, $E\in\mathsf C_c$, are $\le R_{m+1}^C$ in $|\cdot|^*$; they do not depend on $\tau$. So the series $(\mathfrak B-E)^{-1}=\sum_i(-1)^i(\mathfrak B^0-E)^{-1}(D(\mathfrak B^0-E)^{-1})^i$ converges in $|\cdot|^*$, and its $i$-th term is $\le R_{m+1}^C(R_{m+1}^C\delta)^i$. We integrate over $\mathsf C_c$:
+\[
+P_c:=\eta_c\eta_c^T=-\frac1{2\pi i}\oint(\mathfrak B-E)^{-1}dE,\qquad\mu_c=-\frac1{2\pi i}\oint E\operatorname{tr}(\mathfrak B-E)^{-1}dE .
+\]
+The term of first order in $\mu_c$ is $\frac1{2\pi i}\oint E\operatorname{tr}(D(\mathfrak B^0-E)^{-2})dE=-\frac1{2\pi i}\oint\operatorname{tr}(D(\mathfrak B^0-E)^{-1})dE=\sum_aD_a\eta^0_c(a)^2$. Finally $\eta_c(a)=P_c(a,a_c)P_c(a_c,a_c)^{-1/2}$, where $a_c$ is a maximum point of $|\eta_c^0|$ at $V^\circ$; as $P^0_c(a_c,a_c)\ge1/(2|\mathcal Y_{m+1}|)$, the root can be expanded in powers of $P_c(a_c,a_c)-P_c^0(a_c,a_c)$.
+\end{proof}
+
+\begin{lem}\label{lem:gmodes}
+Let $m\ge1$, and let $\mathfrak B$ be as in Lemma~\ref{lem:gshell}. \textup{(a)} For every active $a\in\mathrm{out}_m$ there is an index $c(a)$, which depends only on the cell, such that $|\eta_c(a)|^*\le e^{-\nu\ell_m}$ for all $c\ne c(a)$; and $c(a)\ne c(b)$ for active $a\ne b$. \textup{(b)} For $l\in S_m$, $n_0\in S^{(m)}$, inactive $a\in\mathrm{out}_m$, $n=(m+1,c)^*$ and all $x$,
+\begin{gather}\label{eq:Tp}
+|\psi_l(x)\psi_a(x)|\le e^{-\nu\ell_m},\qquad T^{(p)}_{an_0}\le e^{-\nu\ell_m},\\
+\Bigl|\sum_{b\in\mathrm{out}_m}\eta_c^0(b)^2T^{(p)}_{bn_0}-T^{(p)}_{nn_0}\Bigr|\le e^{-\nu\ell_m/2}.\notag
+\end{gather}
+\textup{(c)} The other statements of Lemma~\ref{lem:modes} remain true.
+\end{lem}
+\begin{proof}
+(a) If $a$ is active, then $|\psi_a(x)|^*\le R_m^Ce^{-2\nu\ell_m}$ for $x$ next to $B_{m+1}$; so the entries $(a,a')$, $a'\ne a$, of $\mathfrak B$ are $\le R_{m+1}^Ce^{-2\nu\ell_m}$ in $|\cdot|^*$. Let $\mathfrak B_1$ be $\mathfrak B$ without the entries $(a,a')$ and $(a',a)$, $a'\ne a$. By the last proof and a Neumann series the entries of $(\mathfrak B-E)^{-1}$ and $(\mathfrak B_1-E)^{-1}$, $E\in\mathsf C_c$, are $\le R_{m+1}^C$ in $|\cdot|^*$, and $(\mathfrak B_1-E)^{-1}(a,a')=0$. By the resolvent identity $|P_c(a,a')|^*\le R_{m+1}^Ce^{-2\nu\ell_m}$ for all $c$ and all $a'\ne a$. Hence $|\eta_c(a)|^*\le e^{-\nu\ell_m}$ if $a_c\ne a$. Since $\sum_c\eta_c(a)^2=1$, there is a $c$ with $a_c=a$; for such a $c$ the other components of $\eta_c$ are $\le e^{-\nu\ell_m}$, so $\eta_c(a)^2\ge3/4$, and there is only one such $c=:c(a)$. As $a_{c(a)}=a$, (a) follows.
+
+(b) The first two estimates are proved as in Lemma~\ref{lem:modes}. For $x\in B_m$ we have $\psi_n(x)=\sum_{b\in\mathrm{out}_m}\eta^0_c(b)\psi_b(x)$, and $\psi_{n_0}\psi_n=0$ outside of $B_m$. So the difference in \eqref{eq:Tp} consists of the terms $\eta_c^0(b)\eta_c^0(b')\sum_x\psi_b\psi_{b'}\psi_{n_0}^{2p}$, $b\ne b'$. They are $\le R_{m+1}^Ce^{-\nu\ell_m}$ if $b$ or $b'$ is inactive, by the first estimate, and also if both are active, by (a).
+\end{proof}
+-----
+(End of part 1.)

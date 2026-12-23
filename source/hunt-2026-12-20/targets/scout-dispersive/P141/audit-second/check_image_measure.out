@@ -1,0 +1,12 @@
+m(K) = 0.556939
+    g     kappa    exp(-kappa)m(K)   A) change of var.    B) hit or miss      statistical error of B
+   0.30   0.4444     0.357116          0.556968            0.556435            0.000786
+           min over K of y_n o Phi: 0.0775 (has to be > c/4 = 0.0250 for method B)
+   0.10   0.1721     0.468873          0.556939            0.556120            0.000786
+           min over K of y_n o Phi: 0.0942 (has to be > c/4 = 0.0250 for method B)
+   0.03   0.0498     0.529871          0.556940            0.555517            0.000786
+           min over K of y_n o Phi: 0.0981 (has to be > c/4 = 0.0250 for method B)
+
+real	1m16.120s
+user	1m10.371s
+sys	0m3.558s
