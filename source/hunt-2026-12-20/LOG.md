@@ -1318,3 +1318,10 @@
   coordinator in `p128-u-cantor/AUDIT-SPARSE.md` says that row 8 is wrong for Remark 64(iv) (the paper is right); the
   sentence on the second proof in `dpp-biduals/SHEET-TEXT.md` is the one of the sheet; `P218/SHA256-PAPERS.txt` is
   deleted, because it had the checksums of older versions.
+- 2026-12-22 16:23 PT: P185, almost every frequency: one half sentence in the proof of Lemma 18 corrected ("The sums
+  over single intervals can have the size log(1/eta)"; for two of the six intervals they are bounded). Found by the
+  first auditor; the proof uses only that the total is bounded, so nothing else changes. His text is added to his
+  report as 9.5. Sheets P181 and P178: two wordings (the paper that contains Proposition 6.2 is named; one auditor
+  also corrected a remark). `ATTEMPTS.md`: the list of sources that were not read completely for P181 and P178 is
+  corrected by the author of the papers. `scout-schroedinger/FINAL-REPORT.md`, idea 2: "on a part of the spectrum",
+  not "on the spectrum".

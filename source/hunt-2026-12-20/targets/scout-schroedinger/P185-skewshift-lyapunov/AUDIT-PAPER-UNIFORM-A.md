@@ -402,3 +402,9 @@ its corrections concern only the abstract, some credits, the wording and Section
 ```
 
 The added sentence is true for `11d84809…` with N1 to N3 and with no other change.
+
+### 9.5 Added after the commit
+
+In the proof of Lemma 18 the remark that the sums over single intervals \(\mathcal H\) have the size \(\log\frac1\eta\) is wrong for the two intervals next to \(m_0\), where the sums are bounded (`t9_drift_sums.py`). The proof uses only that the total is bounded, and this is right. Also, the last sentence on \(\chi_0\) in 9.2 says too much: Lemma 15 shows that this dependence disappears for the matrices of the cells; for the exponent itself it is not proved.
+
+*(Text of the auditor, entered by the coordinator. The paper now says "can have the size".)*

@@ -239,8 +239,10 @@ not given to other agents.
 - P151, P191: Bourgain, ETDS 24 (2004); Bourgain, J. Anal. Math. 80 (2000); Bourgain-Kaloshin 2005; Bourgain's problem paper in
   GAFA 2000 only through quotations; Guardia-Kaloshin 2015; Kuksin 1997 only a review.
 - P181, P178: Sandier 1998 (abstract and erratum only); Brezis-Mironescu 2021, Section 13.6; lecture notes of Smets 2006;
-  the survey of Bethuel and Orlandi 2004; Jerrard-Soner 2002; Comte-Mironescu; Mironescu 1994 after page 1; Chapter XI of
-  Bethuel-Brezis-Helein; Riviere 2000; Hardt-Kinderlehrer-Lin 1986; Modica 1989 (only through Villegas).
+  the survey of Bethuel and Orlandi 2004. Only the abstract or the first pages: Bethuel-Bourgain-Brezis-Orlandi 2001,
+  Bethuel-Orlandi-Smets 2004, Jerrard-Soner 2002, Comte-Mironescu 1995 and 1996, Mironescu 1994, Struwe 1993, Modica 1985.
+  Only a few lines: Bethuel-Brezis-Helein 1994. Only through citations: Federer-Fleming 1960, Riviere 2000, Struwe 1994,
+  Modica 1989.
 - P185, P192: Kruger's preprint of 2010 (introduction, Sections 3 and 5 read); Chulaevsky-Spencer 1995, Bourgain-Schlag 2000,
   Thouless 1988 and Brenner-Fishman 1992 only the abstracts; Bourgain LNM 1745 and J. Anal. Math. 87 and 88 (2002) only the first
   pages; Chapter 15 of Bourgain's book and Griniasty-Fishman 1988 in machine-made texts; Young 1936.
