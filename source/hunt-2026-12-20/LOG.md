@@ -1304,3 +1304,6 @@
   audited and reconstructed since the morning, and its status line now says so. The files README.md, STATE.md and
   ATTEMPTS.md now explain that the other status lines in the working files give the state at the time when they were
   written.
+- 2026-12-22 16:13 PT: ATTEMPTS.md: new list of the statements in the working files that only their author has checked
+  (P191 for odd and even data; notes on P003 for the point of continuity property; a sketch on P217). They are not
+  used in the papers or on the sheets.

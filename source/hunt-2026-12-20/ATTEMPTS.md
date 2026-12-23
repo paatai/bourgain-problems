@@ -193,6 +193,15 @@ continued them. P273 was not attempted (blocked by content safeguards in the fir
 source: no result beyond the remark. P003 for the PCP: positive for subspaces of L_1 and for lattices without c_0, open in
 general. P128: the case b = 1 for the regular sequence is open. P185 and P192: nothing for the golden mean.
 
+## Statements that only their author has checked
+These files contain proofs by one AI agent that no other agent has audited. They are not used in the papers or on the sheets.
+- P191: the theorem on nonlinearities that are not affine also for odd and for even data with phi''(0) = 0
+  (`nekhoroshev-all-data/next/SYMMETRIC.md`).
+- P003, version for the point of continuity property: conditions that a counterexample must satisfy
+  (`basis-rnp/PCP-PARTIAL-3-v2.md`; its first version was audited), and two notes on the constants in one step of the
+  construction (`basis-rnp/PCP-PARTIAL-4.md` and `PCP-PARTIAL-5.md`).
+- P217: a sketch of a proof without Proposition 7 of Salehi Golsefidy and Varju (`llr-tau/next/DIRECT-ESCAPE.md`).
+
 ## Scopes that the platform stopped
 The platform stopped some agents under its usage policy. By the rule of the owner they stayed stopped, and their scopes were
 not given to other agents.
