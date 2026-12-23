@@ -1,0 +1,28 @@
+diff --git i/OAI/NumberTheory/Transcendence/Shared/Batcher.lean w/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+index f12c54d..7ba3f15 100644
+--- i/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
++++ w/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+@@ -0,0 +1 @@
++-- P232 adaptation for Mathlib v4.35.0. See mathlib-435.patch.
+@@ -413 +414 @@ def partner (j x : ℕ) : ℕ := x ^^^ 2 ^ j
+-  Nat.xor_xor_cancel_right x (2 ^ j)
++  by unfold partner; rw [Nat.xor_assoc, Nat.xor_self, Nat.xor_zero]
+@@ -418 +419 @@ theorem partner_ne (j x : ℕ) : partner j x ≠ x := by
+-  simp [partner] at h
++  simp [partner, ← Nat.xor_assoc] at h
+diff --git i/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean w/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+index 544cfab..17cd5b0 100644
+--- i/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
++++ w/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+@@ -0,0 +1 @@
++-- P232 adaptation for Mathlib v4.35.0. See mathlib-435.patch.
+@@ -1,0 +3 @@ module
++public import Mathlib.Data.Finset.Max
+diff --git i/OAI/NumberTheory/Vojta/Geometry/JetCounting/MonomialCosts.lean w/OAI/NumberTheory/Vojta/Geometry/JetCounting/MonomialCosts.lean
+index c0280e8..2841281 100644
+--- i/OAI/NumberTheory/Vojta/Geometry/JetCounting/MonomialCosts.lean
++++ w/OAI/NumberTheory/Vojta/Geometry/JetCounting/MonomialCosts.lean
+@@ -0,0 +1 @@
++-- P232 adaptation for Mathlib v4.35.0. See mathlib-435.patch.
+@@ -4,0 +6 @@ public import Mathlib.RingTheory.Finiteness.Subalgebra
++public import Mathlib.RingTheory.Finiteness.Basic

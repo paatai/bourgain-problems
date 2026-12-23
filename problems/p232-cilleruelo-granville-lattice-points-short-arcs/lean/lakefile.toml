@@ -1,0 +1,40 @@
+name = "Bourgain232"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "OAI"
+srcDir = "vendor"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Access"
+srcDir = "vendor"
+
+[[lean_lib]]
+name = "ArcGeometry"
+
+[[lean_lib]]
+name = "ChordData"
+
+[[lean_lib]]
+name = "ChordGeometry"
+
+[[lean_lib]]
+name = "ChordLocal"
+
+[[lean_lib]]
+name = "ChordObstruction"
+
+[[lean_lib]]
+name = "P232"
+
+[[lean_lib]]
+name = "AllRadii"
+
+[[lean_lib]]
+name = "Audit"

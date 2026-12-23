@@ -1,0 +1,39 @@
+'grid_bound_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortArc.Rational.rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortArc.Rational.of_rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortArc.cilleruelo_granville' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortArc.short_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ShortArc.short_arcs : ∀ (δ : ℝ),
+  0 < δ →
+    δ < 1 →
+      ∃ B,
+        ∀ (R : ℝ),
+          1 ≤ R →
+            ∀ (a : ℝ) (S : Finset GaussianInt),
+              (∀ z ∈ S,
+                  ∃ t ∈ Set.Icc a (a + R ^ (δ - 1)), GaussianInt.toComplex z = ↑R * Complex.exp (Complex.I * ↑t)) →
+                S.card ≤ B :=
+ShortArc.cilleruelo_granville
+'ShortArc.integer_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShortArc.integer_pairs (δ : ℝ) :
+  0 < δ →
+    δ < 1 →
+      ∃ B,
+        ∀ (R : ℝ),
+          1 ≤ R →
+            ∀ (a L : ℝ),
+              0 ≤ L →
+                L ≤ R ^ δ →
+                  have T := {p | ∃ t ∈ Set.Icc a (a + L / R), ↑p.1 = R * Real.cos t ∧ ↑p.2 = R * Real.sin t};
+                  T.Finite ∧ T.ncard ≤ B
+'ShortArc.conjecture_12_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShortArc.conjecture_12_1 (ε : ℝ) :
+  0 < ε →
+    ∃ B,
+      ∀ (R : ℝ),
+        0 < R →
+          ∀ (a L : ℝ),
+            0 ≤ L →
+              L ≤ R ^ (1 - ε) →
+                have T := {p | ∃ t ∈ Set.Icc a (a + L / R), ↑p.1 = R * Real.cos t ∧ ↑p.2 = R * Real.sin t};
+                T.Finite ∧ T.ncard ≤ B
