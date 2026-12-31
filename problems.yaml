@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only), P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316, P061, P277, P281, P092 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column), P045, P060, P067, P110, P161, P162, P368, P370, P372, P423 (22 December, see the Solution column) and P028, P037, P041, P064, P068, P070, P122, P151, P152, P223, P262, P266, P301, P305, P317, P344, P345, P350, P403, P406, P408 (29-31 December, see the Solution column: unrefereed texts of 2026 checked by this project; exceptions: the answer to P122 rests on refereed papers of 1996-2021, and of the two preprints for P064 only one was checked) and P199 (30 December: open again, because the authors withdrew its only source, arXiv:2008.10171). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only), P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316, P061, P277, P281, P092 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column), P045, P060, P067, P110, P161, P162, P368, P370, P372, P423 (22 December, see the Solution column) and P028, P037, P041, P064, P068, P070, P122, P151, P152, P223, P262, P301, P305, P317, P344, P345, P350, P403, P406, P408 (29-31 December, see the Solution column: unrefereed texts of 2026 checked by this project; exceptions: the answer to P122 rests on refereed papers of 1996-2021, and of the two preprints for P064 only one was checked) and P199 (30 December: open again, because the authors withdrew its only source, arXiv:2008.10171). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -3241,12 +3241,12 @@ problems:
   area: Number theory
   year: 2011
   paper: Bourgain–Rudnick, GAFA 22 (2012)
-  status: SOLVED
-  status_label: 'SOLVED (claimed; unrefereed, AI-assisted)'
-  our_progress: ''
-  slug: ''
-  pdf: ''
-  solution: 'Yes (claimed): for every ε > 0, every R ≥ 1 and every r > 0, a cap of size r on the sphere of radius R in R³ contains at most C(ε) R^ε (1 + r²/R) integer points, uniformly in the centre of the cap; so caps of size R^{1/2} contain at most C(ε) R^ε points. Z. Wang, "The Bourgain–Rudnick cap bound from Vojta''s height inequality", hexagon:2612.08516v1 and Zenodo 25675017, 27 December 2026, Theorem 1.1 (unrefereed, AI-assisted; proof checked by this project, our check). The proof uses Vojta''s height inequality for rational points, which comes from an AI-generated preprint of OpenAI without a referee; that inequality has a formal proof in Lean, which was checked independently'
+  status: PARTIALLY SOLVED
+  status_label: PARTIALLY SOLVED
+  our_progress: No progress yet.
+  slug: lattice-points-small-caps-sphere
+  pdf: problems/p266-lattice-points-small-caps-sphere/problem.pdf
+  solution: ''
 - id: P267
   title: Apollonian local-global principle (and density (A))
   area: Number theory
@@ -3574,8 +3574,8 @@ problems:
   area: Additive combinatorics
   year: 2012
   paper: Bourgain, C. R. Math. Acad. Sci. Paris 350 (2012)
-  status: PARTIALLY SOLVED
-  status_label: PARTIALLY SOLVED (part claimed)
+  status: OPEN
+  status_label: OPEN
   our_progress: No progress yet.
   slug: kenyon-s-hall-type-question-rationals
   pdf: problems/p295-kenyon-s-hall-type-question-rationals/problem.pdf
@@ -4629,7 +4629,7 @@ problems:
   paper: Chang–Bourgain, arXiv:1509.08411 (2015)
   status: PARTIALLY SOLVED
   status_label: PARTIALLY SOLVED
-  our_progress: 'verified (passed hostile audit and blind reconstruction): constants above 2 for products whose coefficient mass is not concentrated at the two ends; the combinatorial conjecture reducing the general case is proved for n <= 6, giving f(n) > 2.0085 sqrt n for 2 <= n <= 6 (f(4) > 2.01256 sqrt 4, f(5) > 2.0244 sqrt 5, f(6) > 2.0215 sqrt 6) (with known computations also n = 7, 9, 10, 11); for every n, Tang''s bound f(n) >= 2 sqrt n is strict with an explicit but super-exponentially small margin; a uniform constant above 2 is not proved here; the constant 2 + 10^(-100) for all n >= 2 was claimed by Z. Wang on 27 December 2026 (Zenodo 25712857, unrefereed, AI-assisted)'
+  our_progress: 'verified (passed hostile audit and blind reconstruction): constants above 2 for products whose coefficient mass is not concentrated at the two ends; the combinatorial conjecture reducing the general case is proved for n <= 6, giving f(n) > 2.0085 sqrt n for 2 <= n <= 6 (f(4) > 2.01256 sqrt 4, f(5) > 2.0244 sqrt 5, f(6) > 2.0215 sqrt 6) (with known computations also n = 7, 9, 10, 11); for every n, Tang''s bound f(n) >= 2 sqrt n is strict with an explicit but super-exponentially small margin; a uniform constant above 2 remains open'
   slug: erdos-szekeres-products-improve-lower-bound-f-n
   pdf: problems/p385-erdos-szekeres-products-improve-lower-bound-f-n/problem.pdf
   solution: ''
