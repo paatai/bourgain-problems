@@ -1,0 +1,43 @@
+== vertex bound op(B, N<->s_k) <= M^{-1} as in (B)
+  k = M^(1*b       ) omega op: own bound -1/2 + -1*b                corr. 50: -1/2 + -1*b + 1*c5           ok   with '+M^(-1+c5)': ok
+  k = M^(2*b       ) omega op: own bound -1/2 + -2*b                corr. 50: -1/2 + -3/2*b + 1*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(1*c1      ) omega op: own bound -1/2 + -1/2*c1 + -3/2*b    corr. 50: -1/2 + -1/2*c1 + -1/2*b + 1*c5 ok   with '+M^(-1+c5)': ok
+  k = M^(1/10      ) omega op: own bound -11/20 + -3/2*b            corr. 50: -11/20 + -1/2*b + 1*c5       ok   with '+M^(-1+c5)': ok
+  k = M^(1/4       ) omega op: own bound -5/8 + -3/2*b              corr. 50: -5/8 + -1/2*b + 1*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(1/2       ) omega op: own bound -3/4 + -3/2*b              corr. 50: -3/4 + -1/2*b + 1*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(3/4       ) omega op: own bound -7/8 + -3/2*b              corr. 50: -7/8 + -1/2*b + 1*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(9/10      ) omega op: own bound -19/20 + -3/2*b            corr. 50: -19/20 + -1/2*b + 1*c5       ok   with '+M^(-1+c5)': ok
+  k = M^(1 + -1*c1 ) omega op: own bound -1 + 1/2*c1 + -3/2*b       corr. 50: -1 + 1/2*c1 + -1/2*b + 1*c5  ok   with '+M^(-1+c5)': ok
+  k = M^(1 + -1*b  ) omega op: own bound -1                         corr. 50: -1 + 1*c5                    ok   with '+M^(-1+c5)': ok
+  k = M^(1 + -1*c  ) omega op: own bound -1                         corr. 50: -1 + -1/2*b + 1/2*c + 1*c5   NOT PROVED   with '+M^(-1+c5)': ok
+  k = M^(1 + -1*c5 ) omega op: own bound -1                         corr. 50: -1 + -1/2*b + 3/2*c5         NOT PROVED   with '+M^(-1+c5)': ok
+  k = M^(1         ) omega op: own bound -1                         corr. 50: -1 + -1/2*b + 1*c5           NOT PROVED   with '+M^(-1+c5)': ok
+== improved vertex bound op(B, N<->s_k) <= M^{-1} k^{-1/2}
+  k = M^(1*b       ) omega op: own bound -1/2 + -1*b                corr. 50: -1/2 + -1*b + 1*c5           ok   with '+M^(-1+c5)': ok
+  k = M^(2*b       ) omega op: own bound -1/2 + -2*b                corr. 50: -1/2 + -3/2*b + 1*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(1*c1      ) omega op: own bound -1/2 + -1/2*c1 + -3/2*b    corr. 50: -1/2 + -1/2*c1 + -1/2*b + 1*c5 ok   with '+M^(-1+c5)': ok
+  k = M^(1/10      ) omega op: own bound -11/20 + -3/2*b            corr. 50: -11/20 + -1/2*b + 1*c5       ok   with '+M^(-1+c5)': ok
+  k = M^(1/4       ) omega op: own bound -5/8 + -3/2*b              corr. 50: -5/8 + -1/2*b + 1*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(1/2       ) omega op: own bound -3/4 + -3/2*b              corr. 50: -3/4 + -1/2*b + 1*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(3/4       ) omega op: own bound -7/8 + -3/2*b              corr. 50: -7/8 + -1/2*b + 1*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(9/10      ) omega op: own bound -19/20 + -3/2*b            corr. 50: -19/20 + -1/2*b + 1*c5       ok   with '+M^(-1+c5)': ok
+  k = M^(1 + -1*c1 ) omega op: own bound -1 + 1/2*c1 + -3/2*b       corr. 50: -1 + 1/2*c1 + -1/2*b + 1*c5  ok   with '+M^(-1+c5)': ok
+  k = M^(1 + -1*b  ) omega op: own bound -1 + -1*b                  corr. 50: -1 + 1*c5                    ok   with '+M^(-1+c5)': ok
+  k = M^(1 + -1*c  ) omega op: own bound -1 + -3/2*b + 1/2*c        corr. 50: -1 + -1/2*b + 1/2*c + 1*c5   ok   with '+M^(-1+c5)': ok
+  k = M^(1 + -1*c5 ) omega op: own bound -1 + -3/2*b + 1/2*c5       corr. 50: -1 + -1/2*b + 3/2*c5         ok   with '+M^(-1+c5)': ok
+  k = M^(1         ) omega op: own bound -1 + -3/2*b                corr. 50: -1 + -1/2*b + 1*c5           ok   with '+M^(-1+c5)': ok
+== HS entries
+  k = M^(1*b       ) xi HS: own -5/2*b                 corr. 49: -1/2*b + 1*c5        ok | omega HS: own -1/2                     corr. 51: -1/2 + 2*c5          ok
+  k = M^(2*b       ) xi HS: own -5/2*b                 corr. 49: -1*b + 1*c5          ok | omega HS: own -1/2                     corr. 51: -1/2 + 2*c5          ok
+  k = M^(1*c1      ) xi HS: own -1/2*c1 + -5/2*b       corr. 49: -1/2*c1 + 1*c5       ok | omega HS: own -1/2                     corr. 51: -1/2 + 2*c5          ok
+  k = M^(1/10      ) xi HS: own -1/20 + -5/2*b         corr. 49: -1/20 + 1*c5         ok | omega HS: own -1/2                     corr. 51: -1/2 + 2*c5          ok
+  k = M^(1/4       ) xi HS: own -1/8 + -5/2*b          corr. 49: -1/8 + 1*c5          ok | omega HS: own -1/2                     corr. 51: -1/2 + 2*c5          ok
+  k = M^(1/2       ) xi HS: own -1/4 + -5/2*b          corr. 49: -1/4 + 1*c5          ok | omega HS: own -1/2 + -5/2*b            corr. 51: -1/2 + 2*c5          ok
+  k = M^(3/4       ) xi HS: own -3/8 + -5/2*b          corr. 49: -3/8 + 1*c5          ok | omega HS: own -3/4 + -5/2*b            corr. 51: -3/4 + 2*c5          ok
+  k = M^(9/10      ) xi HS: own -9/20 + -5/2*b         corr. 49: -9/20 + 1*c5         ok | omega HS: own -9/10 + -5/2*b           corr. 51: -9/10 + 2*c5         ok
+  k = M^(1 + -1*c1 ) xi HS: own -1/2 + 1/2*c1 + -5/2*b corr. 49: -1/2 + 1/2*c1 + 1*c5 ok | omega HS: own -1 + 1*c1 + -5/2*b       corr. 51: -1 + 1*c1 + 2*c5     ok
+  k = M^(1 + -1*b  ) xi HS: own -1/2                   corr. 49: -1/2 + 1/2*b + 1*c5  ok | omega HS: own -1 + 1/2*b               corr. 51: -1 + 1*b + 2*c5      ok
+  k = M^(1 + -1*c  ) xi HS: own -1/2                   corr. 49: -1/2 + 1/2*c + 1*c5  ok | omega HS: own -1 + 1/2*c               corr. 51: -1 + 1*c + 2*c5      ok
+  k = M^(1 + -1*c5 ) xi HS: own -1/2                   corr. 49: -1/2 + 3/2*c5        ok | omega HS: own -1 + 1/2*c5              corr. 51: -1 + 3*c5            ok
+  k = M^(1         ) xi HS: own -1/2 + -5/2*b          corr. 49: -1/2 + 1*c5          ok | omega HS: own -1                       corr. 51: -1 + 2*c5            ok
+stability of the table with the repaired entry under G*A: violations: []

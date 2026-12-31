@@ -1,0 +1,46 @@
+# packet_test.cpp: B_0 with the means of the phases alpha_i only
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=1 n2= 2 | |q0| 1.310e-03 |q1-q0| 9.786e-04 |B0| 8.197e-04 | rel. error 0.478 (B0 from copy 1: 0.478, mean: 0.478) | projection on B0 1.098
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=2 n2= 2 | |q0| 1.132e-03 |q1-q0| 8.810e-04 |B0| 5.914e-04 | rel. error 1.122 (B0 from copy 1: 1.122, mean: 1.122) | projection on B0 0.980
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=3 n2= 2 | |q0| 2.968e-03 |q1-q0| 1.477e-03 |B0| 1.478e-03 | rel. error 0.418 (B0 from copy 1: 0.418, mean: 0.418) | projection on B0 0.912
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=4 n2= 2 | |q0| 2.230e-03 |q1-q0| 1.377e-03 |B0| 1.306e-03 | rel. error 0.348 (B0 from copy 1: 0.348, mean: 0.348) | projection on B0 0.995
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=5 n2= 2 | |q0| 2.100e-03 |q1-q0| 1.602e-03 |B0| 1.431e-03 | rel. error 0.397 (B0 from copy 1: 0.397, mean: 0.397) | projection on B0 1.048
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=6 n2= 2 | |q0| 1.610e-03 |q1-q0| 5.257e-04 |B0| 4.647e-04 | rel. error 0.340 (B0 from copy 1: 0.340, mean: 0.340) | projection on B0 1.082
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=1 n2= 4 | |q0| 4.160e-04 |q1-q0| 3.576e-04 |B0| 3.491e-04 | rel. error 0.238 (B0 from copy 1: 0.238, mean: 0.238) | projection on B0 0.996
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=2 n2= 4 | |q0| 4.863e-04 |q1-q0| 3.451e-04 |B0| 3.372e-04 | rel. error 0.211 (B0 from copy 1: 0.211, mean: 0.211) | projection on B0 1.001
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=3 n2= 4 | |q0| 3.913e-04 |q1-q0| 1.404e-04 |B0| 1.367e-04 | rel. error 0.355 (B0 from copy 1: 0.355, mean: 0.355) | projection on B0 0.964
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=4 n2= 4 | |q0| 7.493e-04 |q1-q0| 2.413e-04 |B0| 2.407e-04 | rel. error 0.181 (B0 from copy 1: 0.181, mean: 0.181) | projection on B0 0.986
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=5 n2= 4 | |q0| 6.048e-04 |q1-q0| 4.829e-04 |B0| 4.814e-04 | rel. error 0.182 (B0 from copy 1: 0.183, mean: 0.183) | projection on B0 0.987
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=6 n2= 4 | |q0| 4.042e-04 |q1-q0| 2.885e-04 |B0| 2.802e-04 | rel. error 0.242 (B0 from copy 1: 0.242, mean: 0.242) | projection on B0 1.000
+M= 32 W= 4 L=1 amp=0.50 T=0.50 seed=1 n2= 8 | |q0| 1.588e-04 |q1-q0| 1.194e-04 |B0| 1.186e-04 | rel. error 0.138 (B0 from copy 1: 0.138, mean: 0.138) | projection on B0 0.997
+M=  8 W= 1 L=4 amp=0.50 T=0.50 seed=1 n2= 2 | |q0| 3.079e-03 |q1-q0| 1.642e-03 |B0| 1.598e-03 | rel. error 0.514 (B0 from copy 1: 0.514, mean: 0.514) | projection on B0 0.896
+M=  8 W= 1 L=4 amp=0.50 T=0.50 seed=2 n2= 2 | |q0| 3.688e-03 |q1-q0| 1.815e-03 |B0| 1.729e-03 | rel. error 0.345 (B0 from copy 1: 0.345, mean: 0.345) | projection on B0 0.992
+M=  8 W= 1 L=4 amp=0.50 T=0.50 seed=3 n2= 2 | |q0| 2.915e-03 |q1-q0| 2.449e-03 |B0| 1.966e-03 | rel. error 0.818 (B0 from copy 1: 0.818, mean: 0.818) | projection on B0 0.941
+M= 16 W= 2 L=4 amp=0.50 T=0.50 seed=1 n2= 4 | |q0| 1.273e-03 |q1-q0| 7.006e-04 |B0| 6.659e-04 | rel. error 0.517 (B0 from copy 1: 0.517, mean: 0.517) | projection on B0 0.920
+M= 16 W= 2 L=4 amp=0.50 T=0.50 seed=2 n2= 4 | |q0| 1.481e-03 |q1-q0| 7.829e-04 |B0| 7.784e-04 | rel. error 0.437 (B0 from copy 1: 0.437, mean: 0.437) | projection on B0 0.910
+# packet_test.cpp, amplitude 1 (full free field)
+M=  8 W= 1 L=1 amp=1.00 T=0.50 seed=1 n2= 2 | |q0| 1.030e-02 |q1-q0| 6.898e-03 |B0| 5.043e-03 | rel. error 0.759 (B0 from copy 1: 0.759, mean: 0.759) | projection on B0 1.148
+M= 16 W= 2 L=1 amp=1.00 T=0.50 seed=1 n2= 4 | |q0| 1.950e-03 |q1-q0| 1.640e-03 |B0| 1.442e-03 | rel. error 0.537 (B0 from copy 1: 0.537, mean: 0.537) | projection on B0 1.002
+M=  8 W= 1 L=1 amp=1.00 T=0.50 seed=2 n2= 2 | |q0| 8.032e-03 |q1-q0| 6.266e-03 |B0| 2.670e-03 | rel. error 1.980 (B0 from copy 1: 1.980, mean: 1.980) | projection on B0 1.294
+M= 16 W= 2 L=1 amp=1.00 T=0.50 seed=2 n2= 4 | |q0| 3.309e-03 |q1-q0| 1.719e-03 |B0| 1.503e-03 | rel. error 0.555 (B0 from copy 1: 0.555, mean: 0.555) | projection on B0 1.000
+M=  8 W= 1 L=1 amp=1.00 T=0.50 seed=3 n2= 2 | |q0| 1.914e-02 |q1-q0| 9.195e-03 |B0| 9.741e-03 | rel. error 0.616 (B0 from copy 1: 0.615, mean: 0.616) | projection on B0 0.756
+M= 16 W= 2 L=1 amp=1.00 T=0.50 seed=3 n2= 4 | |q0| 2.802e-03 |q1-q0| 7.060e-04 |B0| 5.859e-04 | rel. error 0.734 (B0 from copy 1: 0.734, mean: 0.734) | projection on B0 0.957
+# packet_test2.cpp: (a) means of alpha_i, (b) alpha_i(t,x) as in (3.11), (c) also the phases of the small transitions
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=1 n2= 2 | |q0| 1.31e-03 |q1-q0| 9.79e-04 |B0| 8.39e-04 | rel. error, projection:  (a) 0.478 1.098  (b) 0.428 1.088  (c) 0.441 1.098  | (b)-(c) 0.062
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=1 n2= 4 | |q0| 4.16e-04 |q1-q0| 3.58e-04 |B0| 3.50e-04 | rel. error, projection:  (a) 0.238 0.996  (b) 0.240 0.992  (c) 0.246 0.998  | (b)-(c) 0.042
+M=  8 W= 1 L=4 amp=0.50 T=0.50 seed=1 n2= 2 | |q0| 3.08e-03 |q1-q0| 1.64e-03 |B0| 1.55e-03 | rel. error, projection:  (a) 0.514 0.896  (b) 0.492 0.939  (c) 0.417 0.961  | (b)-(c) 0.257
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=2 n2= 2 | |q0| 1.13e-03 |q1-q0| 8.81e-04 |B0| 6.04e-04 | rel. error, projection:  (a) 1.122 0.980  (b) 1.060 1.001  (c) 1.060 0.994  | (b)-(c) 0.098
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=2 n2= 4 | |q0| 4.86e-04 |q1-q0| 3.45e-04 |B0| 3.39e-04 | rel. error, projection:  (a) 0.211 1.001  (b) 0.208 0.997  (c) 0.209 0.998  | (b)-(c) 0.032
+M=  8 W= 1 L=4 amp=0.50 T=0.50 seed=2 n2= 2 | |q0| 3.69e-03 |q1-q0| 1.82e-03 |B0| 1.79e-03 | rel. error, projection:  (a) 0.345 0.992  (b) 0.340 0.959  (c) 0.341 0.973  | (b)-(c) 0.108
+M=  8 W= 1 L=1 amp=0.50 T=0.50 seed=3 n2= 2 | |q0| 2.97e-03 |q1-q0| 1.48e-03 |B0| 1.51e-03 | rel. error, projection:  (a) 0.418 0.912  (b) 0.377 0.905  (c) 0.371 0.882  | (b)-(c) 0.075
+M= 16 W= 2 L=1 amp=0.50 T=0.50 seed=3 n2= 4 | |q0| 3.91e-04 |q1-q0| 1.40e-04 |B0| 1.37e-04 | rel. error, projection:  (a) 0.355 0.964  (b) 0.347 0.964  (c) 0.350 0.958  | (b)-(c) 0.042
+M=  8 W= 1 L=4 amp=0.50 T=0.50 seed=3 n2= 2 | |q0| 2.92e-03 |q1-q0| 2.45e-03 |B0| 2.02e-03 | rel. error, projection:  (a) 0.818 0.941  (b) 0.809 0.907  (c) 0.725 0.963  | (b)-(c) 0.358
+M= 16 W= 2 L=4 amp=0.50 T=0.50 seed=1 n2= 4 | |q0| 1.27e-03 |q1-q0| 7.01e-04 |B0| 6.76e-04 | rel. error, projection:  (a) 0.517 0.920  (b) 0.503 0.910  (c) 0.374 0.981  | (b)-(c) 0.362
+M=  8 W= 1 L=2 amp=0.50 T=0.50 seed=1 n2= 2 | |q0| 2.49e-03 |q1-q0| 1.47e-03 |B0| 1.28e-03 | rel. error, projection:  (a) 0.780 0.862  (b) 0.752 0.877  (c) 0.617 0.897  | (b)-(c) 0.300
+M= 16 W= 2 L=2 amp=0.50 T=0.50 seed=1 n2= 4 | |q0| 7.49e-04 |q1-q0| 4.27e-04 |B0| 4.10e-04 | rel. error, projection:  (a) 0.324 1.000  (b) 0.314 0.994  (c) 0.304 0.982  | (b)-(c) 0.096
+M=  8 W= 1 L=2 amp=0.50 T=0.50 seed=2 n2= 2 | |q0| 1.89e-03 |q1-q0| 1.37e-03 |B0| 1.19e-03 | rel. error, projection:  (a) 0.591 1.038  (b) 0.554 1.004  (c) 0.546 1.001  | (b)-(c) 0.138
+M= 16 W= 2 L=2 amp=0.50 T=0.50 seed=2 n2= 4 | |q0| 7.85e-04 |q1-q0| 3.02e-04 |B0| 3.00e-04 | rel. error, projection:  (a) 0.313 0.972  (b) 0.306 0.961  (c) 0.306 0.967  | (b)-(c) 0.079
+M=  8 W= 1 L=2 amp=0.50 T=0.50 seed=3 n2= 2 | |q0| 1.92e-03 |q1-q0| 6.04e-04 |B0| 4.42e-04 | rel. error, projection:  (a) 0.912 1.045  (b) 0.904 1.022  (c) 0.929 1.024  | (b)-(c) 0.087
+M= 16 W= 2 L=2 amp=0.50 T=0.50 seed=3 n2= 4 | |q0| 6.74e-04 |q1-q0| 5.21e-04 |B0| 4.67e-04 | rel. error, projection:  (a) 0.526 1.016  (b) 0.504 0.994  (c) 0.504 0.998  | (b)-(c) 0.089
+M= 32 W= 4 L=2 amp=0.50 T=0.50 seed=1 n2= 8 | |q0| 2.20e-04 |q1-q0| 1.37e-04 |B0| 1.35e-04 | rel. error, projection:  (a) 0.225 0.997  (b) 0.220 0.993  (c) 0.220 0.997  | (b)-(c) 0.041
+M= 24 W= 3 L=4 amp=0.50 T=0.50 seed=1 n2= 6 | |q0| 6.28e-04 |q1-q0| 3.31e-04 |B0| 3.24e-04 | rel. error, projection:  (a) 0.260 0.990  (b) 0.257 0.988  (c) 0.235 0.991  | (b)-(c) 0.108
+M= 16 W= 2 L=4 amp=0.50 T=0.50 seed=2 n2= 4 | |q0| 1.48e-03 |q1-q0| 7.83e-04 |B0| 7.58e-04 | rel. error, projection:  (a) 0.437 0.910  (b) 0.376 0.963  (c) 0.251 1.000  | (b)-(c) 0.272

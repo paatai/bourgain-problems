@@ -1,0 +1,177 @@
+== xi,zeta op
+  U                     computed -1 + 1/2*c                         claimed 0                                  ok
+  UW                    computed 0                                  claimed 0                                  ok
+  mU                    computed -1                                 claimed -1 + 1*c5                          ok
+  N'                    computed -1                                 claimed -1 + 1*c5                          ok
+  Nlow                  computed -1                                 claimed -1 + 1*c5                          ok
+  Nhigh                 computed -1                                 claimed -1 + 1*c5                          ok
+  s      1*b            computed -1/2 + -1/2*b                      claimed -1/2 + -1/2*b + 1*c5               ok
+  s      2*b            computed -1/2 + -1*b                        claimed -1/2 + -1*b + 1*c5                 ok
+  s      1*c1           computed -1/2 + -1/2*c1                     claimed -1/2 + -1/2*c1 + 1*c5              ok
+  s      1/10           computed -11/20                             claimed -11/20 + 1*c5                      ok
+  s      1/4            computed -5/8                               claimed -5/8 + 1*c5                        ok
+  s      1/2            computed -3/4                               claimed -3/4 + 1*c5                        ok
+  s      3/4            computed -7/8                               claimed -7/8 + 1*c5                        ok
+  s      9/10           computed -19/20                             claimed -19/20 + 1*c5                      ok
+  s      1 + -1*c1      computed -1 + 1/2*c1                        claimed -1 + 1/2*c1 + 1*c5                 ok
+  s      1 + -1*b       computed -1 + 1/2*b                         claimed -1 + 1/2*b + 1*c5                  ok
+  s      1 + -1*c       computed -1 + 1/2*c                         claimed -1 + 1/2*c + 1*c5                  ok
+  s      1 + -1*c5      computed -1 + 1/2*c5                        claimed -1 + 3/2*c5                        ok
+  s      1              computed -1                                 claimed -1 + 1*c5                          ok
+  L                     computed -1/2 + -3*b                        claimed -1/2 + -2*b + 1*c5                 ok
+  f      1              computed -1                                 claimed -1 + 2*c5                          ok
+  f      1 + 1*c5       computed -1 + -1/2*c5                       claimed -1 + 3/2*c5                        ok
+  f      1 + 1*c        computed -1 + -1/2*c                        claimed -1 + -1/2*c + 2*c5                 ok
+  f      1 + 1*b        computed -1 + -1/2*b                        claimed -1 + -1/2*b + 2*c5                 ok
+  f      1 + 1*c1       computed -1 + -1/2*c1                       claimed -1 + -1/2*c1 + 2*c5                ok
+  f      5/4            computed -9/8                               claimed -9/8 + 2*c5                        ok
+  f      3/2            computed -5/4                               claimed -5/4 + 2*c5                        ok
+  f      7/4            computed -11/8                              claimed -11/8 + 2*c5                       ok
+  f      2 + -2*c1      computed -3/2 + 1*c1                        claimed -3/2 + 1*c1 + 2*c5                 ok
+  -> all entries ok
+== omega op
+  U                     computed -1 + 1/2*c                         claimed -1/2                               ok
+  UW                    computed -1/2                               claimed -1/2                               ok
+  mU                    computed -1                                 claimed -1 + 1*c5                          ok
+  N'                    computed -1                                 claimed -1 + 1*c5                          ok
+  Nlow                  computed -1                                 claimed -1 + 1*c5                          ok
+  Nhigh                 computed -1                                 claimed -1 + 1*c5                          ok
+  s      1*b            computed -1/2 + -1*b                        claimed -1/2 + -1*b + 1*c5                 ok
+  s      2*b            computed -1/2 + -2*b                        claimed -1/2 + -1*b + 1*c5                 ok
+  s      1*c1           computed -1/2 + -1/2*c1 + -3/2*b            claimed -1/2 + -1*b + 1*c5                 ok
+  s      1/10           computed -11/20 + -3/2*b                    claimed -1/2 + -1*b + 1*c5                 ok
+  s      1/4            computed -5/8 + -3/2*b                      claimed -1/2 + -1*b + 1*c5                 ok
+  s      1/2            computed -3/4 + -3/2*b                      claimed -1/2 + -1*b + 1*c5                 ok
+  s      3/4            computed -7/8 + -3/2*b                      claimed -1/2 + -1*b + 1*c5                 ok
+  s      9/10           computed -19/20 + -3/2*b                    claimed -1/2 + -1*b + 1*c5                 ok
+  s      1 + -1*c1      computed -1 + 1/2*c1 + -3/2*b               claimed -1/2 + -1*b + 1*c5                 ok
+  s      1 + -1*b       computed -1                                 claimed -1/2 + -1*b + 1*c5                 ok
+  s      1 + -1*c       computed -1                                 claimed -1/2 + -1*b + 1*c5                 ok
+  s      1 + -1*c5      computed -1                                 claimed -1/2 + -1*b + 1*c5                 ok
+  s      1              computed -1                                 claimed -1/2 + -1*b + 1*c5                 ok
+  L                     computed -1/2 + -3*b                        claimed -1/2 + -3*b + 1*c5                 ok
+  f      1              computed -1                                 claimed -1 + 2*c5                          ok
+  f      1 + 1*c5       computed -1 + -1*c5                         claimed -1 + 3/2*c5                        ok
+  f      1 + 1*c        computed -1 + -1*c                          claimed -1 + -1/2*c + 2*c5                 ok
+  f      1 + 1*b        computed -1 + -1*b                          claimed -1 + -1/2*b + 2*c5                 ok
+  f      1 + 1*c1       computed -1 + -1/2*c1 + -3/2*b              claimed -1 + -1/2*c1 + 2*c5                ok
+  f      5/4            computed -9/8 + -3/2*b                      claimed -9/8 + 2*c5                        ok
+  f      3/2            computed -5/4 + -3/2*b                      claimed -5/4 + 2*c5                        ok
+  f      7/4            computed -11/8 + -3/2*b                     claimed -11/8 + 2*c5                       ok
+  f      2 + -2*c1      computed -3/2 + 1*c1 + -3/2*b               claimed -3/2 + 1*c1 + 2*c5                 ok
+  -> all entries ok
+  omega in U_i outside of the window:  -1 + 1/2*c  (claim (c): <= -3/4)
+== stability of the table omega (uniform entry in s_k) under G*A
+   not stable: ('s', 1) -> ('Nlow', 1) -3/4 + -1*b + 1*c5 > -1 + 1*c5
+== xi,zeta HS
+  mU                    computed 0                                  claimed 0                                  ok
+  N'                    computed -1/2                               claimed -1/2 + 1*c5                        ok
+  Nlow                  computed -1/2                               claimed -1/2 + 1*c5                        ok
+  Nhigh                 computed -1/2                               claimed -1/2 + 1*c5                        ok
+  f      1              computed -1/2 + -5/2*b                      claimed -1/2 + 1*c5                        ok
+  f      1 + 1*c5       computed -1/2 + -1*c5                       claimed -1/2 + 1/2*c5                      ok
+  f      1 + 1*c        computed -1/2 + -1*c                        claimed -1/2 + -1/2*c + 1*c5               ok
+  f      1 + 1*b        computed -1/2 + -1*b                        claimed -1/2 + -1/2*b + 1*c5               ok
+  f      1 + 1*c1       computed -1/2 + -1/2*c1 + -5/2*b            claimed -1/2 + -1/2*c1 + 1*c5              ok
+  f      5/4            computed -5/8 + -5/2*b                      claimed -5/8 + 1*c5                        ok
+  f      3/2            computed -3/4 + -5/2*b                      claimed -3/4 + 1*c5                        ok
+  f      7/4            computed -7/8 + -5/2*b                      claimed -7/8 + 1*c5                        ok
+  f      2 + -2*c1      computed -1 + 1*c1 + -5/2*b                 claimed -1 + 1*c1 + 1*c5                   ok
+  -> all entries ok
+   (blank entries of the text) s: [('1*b', '-5/2*b'), ('2*b', '-5/2*b'), ('1*c1', '-1/2*c1 + -5/2*b'), ('1/10', '-1/20 + -5/2*b'), ('1/4', '-1/8 + -5/2*b'), ('1/2', '-1/4 + -5/2*b'), ('3/4', '-3/8 + -5/2*b'), ('9/10', '-9/20 + -5/2*b'), ('1 + -1*c1', '-1/2 + 1/2*c1 + -5/2*b'), ('1 + -1*b', '-1/2'), ('1 + -1*c', '-1/2'), ('1 + -1*c5', '-1/2'), ('1', '-1/2 + -5/2*b')]  L: -5/2*b
+no HS bound available for B: ('U', 1) -> ('s', 1)
+no HS bound available for B: ('UW', 1) -> ('s', 1)
+no HS bound available for B: ('U', 1) -> ('f', 1)
+no HS bound available for B: ('UW', 1) -> ('f', 1)
+== omega HS
+  mU                    computed -1/2                               claimed -1/2 + 1*c5                        ok
+  N'                    computed -1                                 claimed -1 + 3*c5                          ok
+  Nlow                  computed -1                                 claimed -1 + 3*c5                          ok
+  Nhigh                 computed -1                                 claimed -1 + 3*c5                          ok
+  s      1*b            computed -1/2                               claimed -1/2 + 2*c5                        ok
+  s      2*b            computed -1/2                               claimed -1/2 + 2*c5                        ok
+  s      1*c1           computed -1/2                               claimed -1/2 + 2*c5                        ok
+  s      1/10           computed -1/2                               claimed -1/2 + 2*c5                        ok
+  s      1/4            computed -1/2                               claimed -1/2 + 2*c5                        ok
+  s      1/2            computed -1/2 + -5/2*b                      claimed -1/2 + 2*c5                        ok
+  s      3/4            computed -3/4 + -5/2*b                      claimed -1/2 + 2*c5                        ok
+  s      9/10           computed -9/10 + -5/2*b                     claimed -1/2 + 2*c5                        ok
+  s      1 + -1*c1      computed -1 + 1*c1 + -5/2*b                 claimed -1/2 + 2*c5                        ok
+  s      1 + -1*b       computed -1 + 1/2*b                         claimed -1/2 + 2*c5                        ok
+  s      1 + -1*c       computed -1 + 1/2*c                         claimed -1/2 + 2*c5                        ok
+  s      1 + -1*c5      computed -1 + 1/2*c5                        claimed -1/2 + 2*c5                        ok
+  s      1              computed -1                                 claimed -1/2 + 2*c5                        ok
+  L                     computed -1/2 + -5/2*b                      claimed -1/2 + -5/2*b + 2*c5               ok
+  f      1              computed -1                                 claimed -1 + 2*c5                          ok
+  f      1 + 1*c5       computed -1 + -1*c5                         claimed -1 + 3/2*c5                        ok
+  f      1 + 1*c        computed -1 + -1*c                          claimed -1 + -1/2*c + 2*c5                 ok
+  f      1 + 1*b        computed -1 + -1*b                          claimed -1 + -1/2*b + 2*c5                 ok
+  f      1 + 1*c1       computed -1 + -1/2*c1 + -1/2*b              claimed -1 + -1/2*c1 + 2*c5                ok
+  f      5/4            computed -9/8 + -1/2*b                      claimed -9/8 + 2*c5                        ok
+  f      3/2            computed -5/4 + -1/2*b                      claimed -5/4 + 2*c5                        ok
+  f      7/4            computed -11/8 + -1/2*b                     claimed -11/8 + 2*c5                       ok
+  f      2 + -2*c1      computed -3/2 + 1*c1 + -1/2*b               claimed -3/2 + 1*c1 + 2*c5                 ok
+  -> all entries ok
+== etilde
+  U                     computed -1                                 claimed -1/2*c                             ok
+  UW                    computed -1/2*c                             claimed -1/2*c                             ok
+  mU                    computed -1 + -1/2*c                        claimed -1 + -1/2*c + 1*c5                 ok
+  N'                    computed -1 + -1/2*c                        claimed -1 + -1/2*c + 1*c5                 ok
+  Nlow                  computed -1 + -1/2*c                        claimed -1 + -1/2*c + 1*c5                 ok
+  Nhigh                 computed -1 + -1/2*c                        claimed -1 + -1/2*c + 1*c5                 ok
+  s      1*b            computed -1/2 + -1/2*b + -1/2*c             claimed -1/2 + -1/2*b + -1/2*c + 1*c5      ok
+  s      2*b            computed -1/2 + -1*b + -1/2*c               claimed -1/2 + -1*b + -1/2*c + 1*c5        ok
+  s      1*c1           computed -1/2 + -1/2*c1 + -1/2*c            claimed -1/2 + -1/2*c1 + -1/2*c + 1*c5     ok
+  s      1/10           computed -11/20 + -1/2*c                    claimed -11/20 + -1/2*c + 1*c5             ok
+  s      1/4            computed -5/8 + -1/2*c                      claimed -5/8 + -1/2*c + 1*c5               ok
+  s      1/2            computed -3/4 + -1/2*c                      claimed -3/4 + -1/2*c + 1*c5               ok
+  s      3/4            computed -7/8 + -1/2*c                      claimed -7/8 + -1/2*c + 1*c5               ok
+  s      9/10           computed -19/20 + -1/2*c                    claimed -19/20 + -1/2*c + 1*c5             ok
+  s      1 + -1*c1      computed -1 + 1/2*c1 + -1/2*c               claimed -1 + 1/2*c1 + -1/2*c + 1*c5        ok
+  s      1 + -1*b       computed -1 + 1/2*b + -1/2*c                claimed -1 + 1/2*b + -1/2*c + 1*c5         ok
+  s      1 + -1*c       computed -1                                 claimed -1 + 1*c5                          ok
+  s      1 + -1*c5      computed -1 + -1/2*c + 1/2*c5               claimed -1 + -1/2*c + 3/2*c5               ok
+  s      1              computed -1 + -1/2*c                        claimed -1 + -1/2*c + 1*c5                 ok
+  L                     computed -1/2 + -3*b + -1/2*c               claimed -1/2 + -2*b + -1/2*c + 1*c5        ok
+  f      1              computed -1 + -1/2*c                        claimed -1 + -1/2*c + 2*c5                 ok
+  f      1 + 1*c5       computed -1 + -1/2*c + -1/2*c5              claimed -1 + -1/2*c + 3/2*c5               ok
+  f      1 + 1*c        computed -1 + -1*c                          claimed -1 + -1*c + 2*c5                   ok
+  f      1 + 1*b        computed -1 + -1/2*b + -1/2*c               claimed -1 + -1/2*b + -1/2*c + 2*c5        ok
+  f      1 + 1*c1       computed -1 + -1/2*c1 + -1/2*c              claimed -1 + -1/2*c1 + -1/2*c + 2*c5       ok
+  f      5/4            computed -9/8 + -1/2*c                      claimed -9/8 + -1/2*c + 2*c5               ok
+  f      3/2            computed -5/4 + -1/2*c                      claimed -5/4 + -1/2*c + 2*c5               ok
+  f      7/4            computed -11/8 + -1/2*c                     claimed -11/8 + -1/2*c + 2*c5              ok
+  f      2 + -2*c1      computed -3/2 + 1*c1 + -1/2*c               claimed -3/2 + 1*c1 + -1/2*c + 2*c5        ok
+  -> all entries ok
+== Delta Z
+  U                     computed -1                                 claimed -1/2 + -1/2*c                      ok
+  UW                    computed -1/2 + -1/2*c                      claimed -1/2 + -1/2*c                      ok
+  mU                    computed -1 + -1*b + -1/2*c                 claimed -1 + -1/2*b + -1/2*c + 1*c5        ok
+  N'                    computed -1 + -1*b + -1/2*c                 claimed -1 + -1/2*b + -1/2*c + 1*c5        ok
+  Nlow                  computed -1 + -1*b + -1/2*c                 claimed -1 + -1/2*b + -1/2*c + 1*c5        ok
+  Nhigh                 computed -1 + -1*b + -1/2*c                 claimed -1 + -1/2*b + -1/2*c + 1*c5        ok
+  s      1*b            computed -1/2 + -1*b + -1/2*c               claimed -1/2 + -1*b + -1/2*c + 1*c5        ok
+  s      2*b            computed -1/2 + -2*b + -1/2*c               claimed -1/2 + -3/2*b + -1/2*c + 1*c5      ok
+  s      1*c1           computed -1/2 + -1/2*c1 + -1*b + -1/2*c     claimed -1/2 + -1/2*c1 + -1/2*b + -1/2*c + 1*c5 ok
+  s      1/10           computed -11/20 + -1*b + -1/2*c             claimed -11/20 + -1/2*b + -1/2*c + 1*c5    ok
+  s      1/4            computed -5/8 + -1*b + -1/2*c               claimed -5/8 + -1/2*b + -1/2*c + 1*c5      ok
+  s      1/2            computed -3/4 + -1*b + -1/2*c               claimed -3/4 + -1/2*b + -1/2*c + 1*c5      ok
+  s      3/4            computed -7/8 + -1*b + -1/2*c               claimed -7/8 + -1/2*b + -1/2*c + 1*c5      ok
+  s      9/10           computed -19/20 + -1*b + -1/2*c             claimed -19/20 + -1/2*b + -1/2*c + 1*c5    ok
+  s      1 + -1*c1      computed -1 + 1/2*c1 + -1*b + -1/2*c        claimed -1 + 1/2*c1 + -1/2*b + -1/2*c + 1*c5 ok
+  s      1 + -1*b       computed -1 + -1/2*c                        claimed -1 + -1/2*c + 1*c5                 ok
+  s      1 + -1*c       computed -1 + -1/2*c                        claimed -1 + -1/2*c                        ok
+  s      1 + -1*c5      computed -1 + -1/2*c                        claimed -1 + -1/2*c                        ok
+  s      1              computed -1 + -1/2*c                        claimed -1 + -1/2*c                        ok
+  L                     computed -1/2 + -4*b + -1/2*c               claimed -1/2 + -7/2*b + -1/2*c + 1*c5      ok
+  f      1              computed -1 + -1/2*c                        claimed -1 + -1/2*c + 1*c5                 ok
+  f      1 + 1*c5       computed -1 + -1/2*c + -1/2*c5              claimed -1 + -1/2*c + 1/2*c5               ok
+  f      1 + 1*c        computed -1 + -1*c                          claimed -1 + -1*c + 1*c5                   ok
+  f      1 + 1*b        computed -1 + -1/2*b + -1/2*c               claimed -1 + -1/2*b + -1/2*c + 1*c5        ok
+  f      1 + 1*c1       computed -1 + -1/2*c1 + -1/2*c              claimed -1 + -1/2*c1 + -1/2*c + 1*c5       ok
+  f      5/4            computed -9/8 + -1/2*c                      claimed -9/8 + -1/2*c + 1*c5               ok
+  f      3/2            computed -5/4 + -1/2*c                      claimed -5/4 + -1/2*c + 1*c5               ok
+  f      7/4            computed -11/8 + -1/2*c                     claimed -11/8 + -1/2*c + 1*c5              ok
+  f      2 + -2*c1      computed -3/2 + 1*c1                        claimed -3/2 + 1*c1                        ok
+  -> all entries ok
+  Delta Z in U_6 outside of the window: -1 (claim (c): <= a - 1/4 = -3/4 + -1/2*c )

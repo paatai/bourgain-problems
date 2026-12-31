@@ -1,0 +1,76 @@
+=== Section 6 (needed: eps0 = -3 + 4*c1) ===
+ Lemma 6.2 source pieces (per R^{1/2}), needed -3 + 3*c1
+  OK  three big waves                                                                exp -3 + 3*c1                              minus needed: -c''
+  OK  pair h wbar_l (edge), j0=M^0, further wave (j0 L6)^-1/4                        exp -9/2 + 9/2*c1                          minus needed: -3/2 + 3/2*c1 - c''
+  OK  pair |h|^2-4s, j0=M^0, further wave (j0 L6)^-1/4                               exp -7/2 + 7/2*c1                          minus needed: -1/2 + 1/2*c1 - c''
+  OK  three big waves                                                                exp -3 + 3*c1                              minus needed: -c''
+  OK  pair h wbar_l (edge), j0=M^1/2, further wave (j0 L6)^-1/4                      exp -33/8 + 9/2*c1                         minus needed: -9/8 + 3/2*c1 - c''
+  OK  pair |h|^2-4s, j0=M^1/2, further wave (j0 L6)^-1/4                             exp -27/8 + 7/2*c1                         minus needed: -3/8 + 1/2*c1 - c''
+  OK  three big waves                                                                exp -3 + 3*c1                              minus needed: -c''
+  OK  pair h wbar_l (edge), j0=M^1, further wave (j0 L6)^-1/4                        exp -15/4 + 9/2*c1                         minus needed: -3/4 + 3/2*c1 - c''
+  OK  pair |h|^2-4s, j0=M^1, further wave (j0 L6)^-1/4                               exp -13/4 + 7/2*c1                         minus needed: -1/4 + 1/2*c1 - c''
+  OK  three big waves                                                                exp -3 + 3*c1                              minus needed: -c''
+  OK  pair h wbar_l (edge), j0=M^2 - 2*c1, further wave (j0 L6)^-1/4                 exp -3 + 3*c1                              minus needed: -c''
+  OK  pair |h|^2-4s, j0=M^2 - 2*c1, further wave (j0 L6)^-1/4                        exp -3 + 3*c1                              minus needed: -c''
+  OK  H big, one wave of same type (edge), first alternative, j0=M^-2 + 2*c1         exp -3 + 3*c1                              minus needed: -c''
+  OK  H big, one wave of same type (edge), second alternative, j0=M^-2 + 2*c1        exp -3 + 3*c1                              minus needed: -c''
+  OK  H big, one wave of same type (edge), first alternative, j0=M^-1                exp -3 + 3*c1                              minus needed: -c''
+  OK  H big, one wave of same type (edge), second alternative, j0=M^-1               exp -3 + 3*c1                              minus needed: -c''
+  OK  H big, one wave of same type (edge), first alternative, j0=M^0                 exp -3 + 3*c1                              minus needed: -c''
+  OK  H big, one wave of same type (edge), second alternative, j0=M^0                exp -3 + 3*c1                              minus needed: -c''
+  OK  H big, one wave of same type (edge), first alternative, j0=M^1                 exp -7/2 + 3*c1                            minus needed: -1/2 - c''
+  OK  H big, one wave of same type (edge), second alternative, j0=M^1                exp -3 + 3*c1                              minus needed: -c''
+  OK  H big, one wave of same type (edge), first alternative, j0=M^2 - 2*c1          exp -4 + 4*c1                              minus needed: -1 + c1 - c''
+  OK  H big, one wave of same type (edge), second alternative, j0=M^2 - 2*c1         exp -3 + 3*c1                              minus needed: -c''
+ T1:
+  OK  mu=M (1) wave of w, L4 L4 L2                                                   exp -3 + 3*c1                              minus needed: -c1
+  OK  mu=M (2) Z_k big                                                               exp -3 + 3*c1                              minus needed: -c1
+  OK  mu=M (3) only s_kappa big, bilinear                                            exp -3 + 3*c1                              minus needed: -c1
+  OK  mu=M lambda<=M_-  zeta small: M^{-1/2+c5}                                      exp -3 + 3*c1 + c5                         minus needed: -c1 + c5
+  OK  mu=1 + c'': lambda<<mu                                                         exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=1 + c'': lambda~mu with another big factor mu^-1/2                          exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=5/4: lambda<<mu                                                             exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=5/4: lambda~mu with another big factor mu^-1/2                              exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=3/2: lambda<<mu                                                             exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=3/2: lambda~mu with another big factor mu^-1/2                              exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=7/4: lambda<<mu                                                             exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=7/4: lambda~mu with another big factor mu^-1/2                              exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=2 - 2*c1: lambda<<mu                                                        exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  mu=2 - 2*c1: lambda~mu with another big factor mu^-1/2                         exp -4 + 3*c1 + c5                         minus needed: -1 - c1 + c5
+  OK  several s (sup of one s: L6^-1/2)                                              exp -7/2 + 4*c1                            minus needed: -1/2
+ T2:
+  OK  (A) three big waves of u                                                       exp -3 + 3*c1                              minus needed: -c1
+  OK  (A) two big waves and Z_k                                                      exp -3 + 3*c1                              minus needed: -c1
+  OK  (A) zeta big + two others                                                      exp -3 + 2*c1 + 3*c5                       minus needed: -2*c1 + 3*c5
+  OK  (B) zeta big, wave of other type                                               exp -4 + 3*c1 + 3*c5                       minus needed: -1 - c1 + 3*c5
+  OK  (B) zeta big, edge pair                                                        exp -3 + 2*c1 + 3*c5                       minus needed: -2*c1 + 3*c5
+  OK  (C) zeta, Z big, edge                                                          exp -3 + 2*c1 + 3*c5                       minus needed: -2*c1 + 3*c5
+  OK  (C) zeta, Z big, other type                                                    exp -4 + 3*c1 + 3*c5                       minus needed: -1 - c1 + 3*c5
+  OK  (D) two waves, both conj.                                                      exp -4 + 4*c1                              minus needed: -1
+  OK  (D) edge pair h wbar, j0=M^0, factor M^-1/2                                    exp -9/2 + 4*c1 + c5                       minus needed: -3/2 + c5
+  OK  (D) |h|^2-4s, j0=M^0, factor M^-1/2                                            exp -7/2 + 3*c1 + c5                       minus needed: -1/2 - c1 + c5
+  OK  (D) edge pair h wbar, j0=M^1/2, factor M^-1/2                                  exp -4 + 4*c1 + c5                         minus needed: -1 + c5
+  OK  (D) |h|^2-4s, j0=M^1/2, factor M^-1/2                                          exp -13/4 + 3*c1 + c5                      minus needed: -1/4 - c1 + c5
+  OK  (D) edge pair h wbar, j0=M^1 - c'', factor M^-1/2                              exp -7/2 + 4*c1 + c5 - c''                 minus needed: -1/2 + c5 - c''
+  OK  (D) |h|^2-4s, j0=M^1 - c'', factor M^-1/2                                      exp -3 + 3*c1 + c5 - 1/2*c''               minus needed: -c1 + c5 - 1/2*c''
+  OK  (D) j0>=M/10: edge pair with (j0 L6)^-1/2                                      exp -9/2 + 5*c1 - 1/2*c''                  minus needed: -3/2 + c1 - 1/2*c''
+  OK  (D) j0>=M/10: |h|^2-4s with (j0 L6)^-1/2                                       exp -4 + 4*c1                              minus needed: -1
+  OK  (D) j0>=M/10: edge pair with (j0 L6)^-1/2                                      exp -17/4 + 5*c1                           minus needed: -5/4 + c1
+  OK  (D) j0>=M/10: |h|^2-4s with (j0 L6)^-1/2                                       exp -4 + 4*c1                              minus needed: -1
+  OK  (D) j0>=M/10: edge pair with (j0 L6)^-1/2                                      exp -4 + 4*c1                              minus needed: -1
+  OK  (D) j0>=M/10: |h|^2-4s with (j0 L6)^-1/2                                       exp -4 + 4*c1                              minus needed: -1
+  OK  (D) mu>=M_+: edge pair j0<=L6 with M^{-1+3c5}, gain/further (j0L6)^-1/4 ignored exp -3 + 2*c1 + 3*c5                       minus needed: -2*c1 + 3*c5
+  OK  (D) mu>=M_+: |h|^2 j0<=L6                                                      exp -3 + 2*c1 + 3*c5                       minus needed: -2*c1 + 3*c5
+  BAD (E) trivial bound without Lemma 3.4: L6^-1 M^-1/2  (must be BAD)               exp -5/2 + 2*c1 + c5                       minus needed: 1/2 - 2*c1 + c5
+  OK  (E) with Lemma 3.4                                                             exp -3 + 3*c1 + c5                         minus needed: -c1 + c5
+  OK  (E) frequencies [j*,M/10]                                                      exp -7/2 + 3/2*c1 + c5                     minus needed: -1/2 - 5/2*c1 + c5
+  OK  (E) j0>=M/10                                                                   exp -7/2 + 3*c1                            minus needed: -1/2 - c1
+  OK  (E) mu>=M_+ trivial                                                            exp -3 + 2*c1 + 3*c5                       minus needed: -2*c1 + 3*c5
+  OK  (E) edge pair h Zbar_l, j0=M^{1-}                                              exp -7/2 + 4*c1 + c5                       minus needed: -1/2 + c5
+ Lemma 3.4 pieces, needed L6^-1 M^{-1/2+c1} = -5/2 + 3*c1
+  OK  g>=M^3                                                                         exp -3 + c''                               minus needed: -1/2 - 3*c1
+  OK  Step1 g^-1/4 at g=L6                                                           exp -5/2 + 5/2*c1                          minus needed: -1/2*c1 - c''
+  OK  Step1 (g m')^-1/2 at g=L6                                                      exp -5/2 + 5/2*c1                          minus needed: -1/2*c1 - c''
+  OK  Step2 (m'M)^1/2 g^-1/4                                                         exp -5/2 + 3*c1                            minus needed: -c''
+  OK  Step2 (m'M)^1/2 W^-1/2                                                         exp -5/2 + 5/2*c1 + 1/2*c                  minus needed: -1/2*c1 + 1/2*c - c''
+  OK  Step3 j* m'                                                                    exp -3 + 6*c1                              minus needed: -1/2 + 3*c1 - c''

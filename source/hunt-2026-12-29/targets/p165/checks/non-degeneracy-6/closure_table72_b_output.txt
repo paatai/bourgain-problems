@@ -1,0 +1,14 @@
+xi,zeta op                         violations   0; smallest reserve +0.00e+00 at U
+omega op, table v2                 violations   0; smallest reserve +0.00e+00 at U
+omega op, table c                  violations   2; smallest reserve -2.50e-06 at ('s', 0.999999999975)
+      e.g. ('s', 1.0): closure -1.000000 > table -1.000002
+      e.g. ('s', 0.999997): closure -1.000000 > table -1.000001
+omega op, table c+                 violations   0; smallest reserve +0.00e+00 at U
+omega op, table v2                 table stable under G*A: NO [(0.25, ('s', 1.0), 'V2')]
+omega op, table c                  table stable under G*A: yes []
+omega op, table c+                 table stable under G*A: yes []
+xi,zeta HS (corr. 49)              violations   0; smallest reserve +1.25e-09 at V2
+omega HS, table v2                 violations   0; smallest reserve +1.24e-09 at ('f', 1.000000000025)
+omega HS, table c                  violations   0; smallest reserve +1.24e-09 at ('f', 1.000000000025)
+omega HS, table v2                 table stable: NO [(0.25, ('s', 1.0), 'V2')]
+omega HS, table c                  table stable: yes []

@@ -1,0 +1,20 @@
+M=4 dt=6.10e-05 steps=8192 reversibility=4.4e-15
+  |Z7|/eps^3 = 0.69673, |pred|/eps^3 = 0.72848, relative error = 5.04e-02
+  sizes of the five terms / eps^3: {'DzS': 0.4496, 'a6': 0.112, 'a3': 0.1983, 'a-2': 0.3666, 'a7': 0.0979}
+  least squares coefficients of (DzS,i a6 S,i a3 S,i a-2 S,i a7 S): [ 0.927  1.48   0.879  0.992 -1.38 ]  cond=6.7e+01
+  (6 s)
+M=8 dt=1.53e-05 steps=32768 reversibility=1.2e-15
+  |Z7|/eps^3 = 0.72542, |pred|/eps^3 = 0.73380, relative error = 1.28e-02
+  sizes of the five terms / eps^3: {'DzS': 0.4436, 'a6': 0.1113, 'a3': 0.1983, 'a-2': 0.3664, 'a7': 0.097}
+  least squares coefficients of (DzS,i a6 S,i a3 S,i a-2 S,i a7 S): [ 0.981  1.142  0.967  0.998 -1.115]  cond=6.9e+01
+  (25 s)
+M=16 dt=3.81e-06 steps=131072 reversibility=3.0e-16
+  |Z7|/eps^3 = 0.73297, |pred|/eps^3 = 0.73508, relative error = 3.20e-03
+  sizes of the five terms / eps^3: {'DzS': 0.4422, 'a6': 0.1112, 'a3': 0.1983, 'a-2': 0.3663, 'a7': 0.0968}
+  least squares coefficients of (DzS,i a6 S,i a3 S,i a-2 S,i a7 S): [ 0.995  1.036  0.992  1.    -1.029]  cond=6.9e+01
+  (99 s)
+M=24 dt=1.70e-06 steps=294912 reversibility=1.3e-16
+  |Z7|/eps^3 = 0.73439, |pred|/eps^3 = 0.73531, relative error = 1.41e-03
+  sizes of the five terms / eps^3: {'DzS': 0.4419, 'a6': 0.1111, 'a3': 0.1983, 'a-2': 0.3662, 'a7': 0.0967}
+  least squares coefficients of (DzS,i a6 S,i a3 S,i a-2 S,i a7 S): [ 0.998  1.016  0.996  1.    -1.013]  cond=6.9e+01
+  (221 s)

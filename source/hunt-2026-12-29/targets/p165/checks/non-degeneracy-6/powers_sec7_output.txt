@@ -1,0 +1,101 @@
+=== Section 7/8/9: H = -3/2 - c , negligible if <= -3/2 - 21/20*c ===
+ xi: op N\U -1 + c5 ; HS N' -1/2 + c5
+ omega: HS N' -1 + 3*c5
+ op(B'_e small) = -1/2 - 3/2*b - 1/2*c + c5   (text (7.4):  -1/2 - 3/2*b - 1/2*c + c5 )
+ --- term II (III is symmetric)
+  OK  1 U3->U7 e~_{N\U6}                                                             exp -2 - 1/2*c + c5                        minus needed: -1/2 + 11/20*c + c5
+  OK  1 U3->U7 e~_s u_b  [||e~_s u_b||_2 <= M^{-1/2}||e~_s||; text has sup version]  exp -2 - 1/2*b - 1/2*c + c5                minus needed: -1/2 - 1/2*b + 11/20*c + c5
+  OK  1 U3->U7 e~_L u_b                                                              exp -3/2 - 3/2*b - 1/2*c + c5              minus needed: -3/2*b + 11/20*c + c5
+  OK  1 U3->U7 e~_{U6}, 2 big waves                                                  exp -2 - 1/2*c                             minus needed: -1/2 + 11/20*c
+  BAD 1 U3->U7 e~_{U6}, 1 big wave full dyadic window (MUST be cut to window):   [must be BAD without windows] exp -3/2 - 1/2*c                           minus needed: 11/20*c
+  OK  1 same with M^{-1/4} from a sharp part                                         exp -7/4 - 1/2*c                           minus needed: -1/4 + 11/20*c
+  BAD 1 main term size  [must be > threshold]                                        exp -3/2 - c                               minus needed: 1/20*c
+  OK  1 extra wave u_y, y>=n1                                                        exp -3/2 - 1/2*b - c                       minus needed: -1/2*b + 1/20*c
+  OK  1 pure non-resonant (h3)                                                       exp -2 - c                                 minus needed: -1/2 + 1/20*c
+  OK  1 error omega - i alpha S psi (rel M^{-c/16})                                  exp -3/2 - 17/16*c                         minus needed: -1/80*c
+  OK  1 error u_x-v_2                                                                exp -7/4 - c                               minus needed: -1/4 + 1/20*c
+  OK  2 U3->N\U7 large, e~_{U6} alone (h3)                                           exp -2 + c5                                minus needed: -1/2 + 21/20*c + c5
+  OK  2 U3->N\U7 large, other                                                        exp -2 + 2*c5                              minus needed: -1/2 + 21/20*c + 2*c5
+  OK  2 U3->N7' small: HS(om)*(7.4)                                                  exp -3/2 - 3/2*b - 1/2*c + 4*c5            minus needed: -3/2*b + 11/20*c + 4*c5
+  OK  3 U3->s                                                                        exp -3/2 - b - 1/2*c + 2*c5                minus needed: -b + 11/20*c + 2*c5
+  OK  4 U3->L                                                                        exp -3/2 - 5/2*b + 3*c5                    minus needed: -5/2*b + 21/20*c + 3*c5
+  OK  5 N\U3->U7 large                                                               exp -2 + c5                                minus needed: -1/2 + 21/20*c + c5
+  OK  5 N3'->U7 small                                                                exp -3/2 - 3/2*b - 1/2*c + 2*c5            minus needed: -3/2*b + 11/20*c + 2*c5
+  OK  5 N\U3->N\U7,s,L : HS(om) sup|e~| op xi                                        exp -2 + 4*c5                              minus needed: -1/2 + 21/20*c + 4*c5
+  OK  6 s->U7                                                                        exp -3/2 - 1/2*b - 1/2*c + c5              minus needed: -1/2*b + 11/20*c + c5
+  OK  6 s->s                                                                         exp -3/2 - b - 1/2*c + 4*c5                minus needed: -b + 11/20*c + 4*c5
+  OK  7 L->U7                                                                        exp -3/2 - 3/2*b - 1/2*c + 2*c5            minus needed: -3/2*b + 11/20*c + 2*c5
+  OK  7 L->N\U7                                                                      exp -3/2 - 3/2*b - 1/2*c + 2*c5            minus needed: -3/2*b + 11/20*c + 2*c5
+  OK  7 L->s,L                                                                       exp -3/2 - 3/2*b + 4*c5                    minus needed: -3/2*b + 21/20*c + 4*c5
+  OK  8 f_k, k=M^1 + c''                                                             exp -2 + 2*c5 - 3/2*c''                    minus needed: -1/2 + 21/20*c + 2*c5 - 3/2*c''
+  OK  8 f_k, k=M^5/4                                                                 exp -19/8 + 2*c5                           minus needed: -7/8 + 21/20*c + 2*c5
+  OK  8 f_k, k=M^3/2                                                                 exp -11/4 + 2*c5                           minus needed: -5/4 + 21/20*c + 2*c5
+  OK  8 f_k, k=M^2 - 2*c1                                                            exp -7/2 + 3*c1 + 2*c5                     minus needed: -2 + 3*c1 + 21/20*c + 2*c5
+  OK  8 both f_k                                                                     exp -2 + 2*c5                              minus needed: -1/2 + 21/20*c + 2*c5
+ --- term I
+ op(C small) = -1 - 1/2*c + c5  (text (7.7): -1 - 1/2*c + c5 )
+  OK  1 U3->U7 e~_{N\U6} Z , dZ_{N\U6}, low*u_b                                      exp -3/2 - 1/2*b - 1/2*c + c5              minus needed: -1/2*b + 11/20*c + c5
+  BAD 1 e~_{U6}/dZ_{U6} with a big factor, full window  [must be BAD without windows] exp -3/2 - 1/2*c                           minus needed: 11/20*c
+  OK  1 same with M^{-1/4}                                                           exp -7/4 - 1/2*c                           minus needed: -1/4 + 11/20*c
+  BAD 1 main term size  [must be > threshold]                                        exp -3/2 - c                               minus needed: 1/20*c
+  OK  1 extra wave y>=n1                                                             exp -3/2 - 1/2*b - c                       minus needed: -1/2*b + 1/20*c
+  OK  1 pure non-resonant (h3)                                                       exp -5/2 - c                               minus needed: -1 + 1/20*c
+  OK  2 U3->N\U7 large                                                               exp -2 - 1/2*c + c5                        minus needed: -1/2 + 11/20*c + c5
+  BAD 2 small, NAIVE: HS(zeta_N')*op(C)  [must be BAD: this is why (7.2) is needed]  exp -3/2 - 1/2*c + 2*c5                    minus needed: 11/20*c + 2*c5
+  OK  2 small via (7.2), beta=U7, one big wave (h3)                                  exp -2 - 1/2*c + c5                        minus needed: -1/2 + 11/20*c + c5
+  OK  2 small via (7.2), beta=U7, two big waves (h1)                                 exp -2 - 1/2*c + c5                        minus needed: -1/2 + 11/20*c + c5
+  OK  2 small via (7.2), beta=N\(U,U7) large                                         exp -2 - 1/2*c + 2*c5                      minus needed: -1/2 + 11/20*c + 2*c5
+  OK  2 small via (7.2), border                                                      exp -7/4 - 1/2*c + 2*c5                    minus needed: -1/4 + 11/20*c + 2*c5
+  OK  2 small via (7.2), beta=s                                                      exp -2 - 1/2*b - 1/2*c + 2*c5              minus needed: -1/2 - 1/2*b + 11/20*c + 2*c5
+  OK  2 small via (7.2), beta=L                                                      exp -3/2 - 3/2*b - 1/2*c + 2*c5            minus needed: -3/2*b + 11/20*c + 2*c5
+  OK  3 U3->s                                                                        exp -3/2 - 1/2*b - 1/2*c + c5              minus needed: -1/2*b + 11/20*c + c5
+  OK  3 U3->L                                                                        exp -3/2 - 3/2*b - 1/2*c + 2*c5            minus needed: -3/2*b + 11/20*c + 2*c5
+  OK  4 N\U3->N\U7 large                                                             exp -3 - 1/2*c + 2*c5                      minus needed: -3/2 + 11/20*c + 2*c5
+  OK  4 N\U3->N\U7 small                                                             exp -2 - 1/2*c + 2*c5                      minus needed: -1/2 + 11/20*c + 2*c5
+  OK  5 s,L->s,L                                                                     exp -3/2 - 1/2*b - 1/2*c + 3*c5            minus needed: -1/2*b + 11/20*c + 3*c5
+  OK  5 s,L<->N\U                                                                    exp -2 - 1/2*c + 2*c5                      minus needed: -1/2 + 11/20*c + 2*c5
+  OK  6 one f_k, k=M^1 + c''  [(h1) J0~k]                                            exp -5/2 - 1/2*c + 2*c5 - 3/2*c''          minus needed: -1 + 11/20*c + 2*c5 - 3/2*c''
+  OK  6 one f_k, k=M^5/4  [(h1) J0~k]                                                exp -23/8 - 1/2*c + 2*c5                   minus needed: -11/8 + 11/20*c + 2*c5
+  OK  6 one f_k, k=M^3/2  [(h1) J0~k]                                                exp -13/4 - 1/2*c + 2*c5                   minus needed: -7/4 + 11/20*c + 2*c5
+  OK  6 one f_k, k=M^2 - 2*c1  [(h1) J0~k]                                           exp -4 + 3*c1 - 1/2*c + 2*c5               minus needed: -5/2 + 3*c1 + 11/20*c + 2*c5
+  OK  6 one f_k, k=M^1 + c'', without J0-gain                                        exp -2 - 1/2*c + 2*c5 - c''                minus needed: -1/2 + 11/20*c + 2*c5 - c''
+  OK  6 one f_k, k=M^5/4, without J0-gain                                            exp -9/4 - 1/2*c + 2*c5                    minus needed: -3/4 + 11/20*c + 2*c5
+  OK  6 one f_k, k=M^3/2, without J0-gain                                            exp -5/2 - 1/2*c + 2*c5                    minus needed: -1 + 11/20*c + 2*c5
+  OK  6 one f_k, k=M^2 - 2*c1, without J0-gain                                       exp -3 + 2*c1 - 1/2*c + 2*c5               minus needed: -3/2 + 2*c1 + 11/20*c + 2*c5
+  OK  6 both f_k, k=M^1 + c''                                                        exp -2 - 1/2*c + 3*c5 - c''                minus needed: -1/2 + 11/20*c + 3*c5 - c''
+  OK  6 both f_k, k=M^5/4                                                            exp -9/4 - 1/2*c + 3*c5                    minus needed: -3/4 + 11/20*c + 3*c5
+  OK  6 both f_k, k=M^3/2                                                            exp -5/2 - 1/2*c + 3*c5                    minus needed: -1 + 11/20*c + 3*c5
+  OK  6 both f_k, k=M^2 - 2*c1                                                       exp -3 + 2*c1 - 1/2*c + 3*c5               minus needed: -3/2 + 2*c1 + 11/20*c + 3*c5
+ --- conclusion 7.7 / Lemma 7.3
+  OK  alpha^T+alpha^0                                                                exp -3/2 - 17/16*c                         minus needed: -1/80*c
+  OK  representative truth n1^-3                                                     exp -3/2 - 3*b - c                         minus needed: -3*b + 1/20*c
+  OK  Lemma 7.3 s-terms (h2)                                                         exp -2 + 3*c1                              minus needed: -1/2 + 3*c1 + 21/20*c
+  OK  Lemma 7.3 d, large (h1)                                                        exp -5/2 + 2*c1                            minus needed: -1 + 2*c1 + 21/20*c
+  OK  Lemma 7.3 d, small                                                             exp -5/2 + 2*c1                            minus needed: -1 + 2*c1 + 21/20*c
+  OK  Lemma 7.3 d_L                                                                  exp -2 + 2*c1 + 1/2*b                      minus needed: -1/2 + 2*c1 + 1/2*b + 21/20*c
+  OK  Lemma 7.3 s,L with (h2)                                                        exp -5/2 + 2*c1 + c5                       minus needed: -1 + 2*c1 + 21/20*c + c5
+  OK  Lemma 7.3 f_k at k=L6                                                          exp -2 + c1 + c5                           minus needed: -1/2 + c1 + 21/20*c + c5
+
+ smallest margins (largest exponent relative to the threshold, main terms and deliberate BAD lines removed):
+    -1/80*c                            1 error omega - i alpha S psi (rel M^{-c/16})
+    -1/80*c                            alpha^T+alpha^0
+    -1/2*b + 11/20*c + 3*c5            5 s,L->s,L
+    -1/2*b + 11/20*c + c5              6 s->U7
+    -1/2*b + 11/20*c + c5              1 U3->U7 e~_{N\U6} Z , dZ_{N\U6}, low*u_b
+    -1/2*b + 11/20*c + c5              3 U3->s
+    -1/2*b + 1/20*c                    1 extra wave u_y, y>=n1
+    -1/2*b + 1/20*c                    1 extra wave y>=n1
+    -b + 11/20*c + 4*c5                6 s->s
+    -b + 11/20*c + 2*c5                3 U3->s
+    -3/2*b + 21/20*c + 4*c5            7 L->s,L
+    -3/2*b + 11/20*c + 4*c5            2 U3->N7' small: HS(om)*(7.4)
+    -3/2*b + 11/20*c + 2*c5            5 N3'->U7 small
+    -3/2*b + 11/20*c + 2*c5            7 L->U7
+    -3/2*b + 11/20*c + 2*c5            7 L->N\U7
+    -3/2*b + 11/20*c + 2*c5            2 small via (7.2), beta=L
+    -3/2*b + 11/20*c + 2*c5            3 U3->L
+    -3/2*b + 11/20*c + c5              1 U3->U7 e~_L u_b
+    -5/2*b + 21/20*c + 3*c5            4 U3->L
+    -3*b + 1/20*c                      representative truth n1^-3
+    -1/4 + 11/20*c + 2*c5              2 small via (7.2), border
+    -1/4 + 11/20*c                     1 same with M^{-1/4} from a sharp part

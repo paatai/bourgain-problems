@@ -1,0 +1,14 @@
+L=32 theta=128 T=0.1 seed=2: V0=2.0055 (+-0.0357) E|u|^2=0.6027  sampling 3s
+steps 2048 grid 24640
+ t=0.0250 mass drift 9.5e-11 elapsed 6s
+   smooth+s     rms s:   8:6.818e-03  16:2.676e-03  32:8.222e-04  slope -1.53  | |k|<=Lam/2: 3.865e-03 1.139e-03 3.113e-04  slope -1.82
+   sharp+s      rms s:   8:7.474e-03  16:2.913e-03  32:8.656e-04  slope -1.56  | |k|<=Lam/2: 4.395e-03 1.207e-03 3.289e-04  slope -1.87
+   smooth,s=0   rms s:   8:1.078e-02  16:5.077e-03  32:2.148e-03  slope -1.16  | |k|<=Lam/2: 8.235e-03 4.276e-03 1.974e-03  slope -1.03
+ t=0.0500 mass drift 1.8e-10 elapsed 12s
+   smooth+s     rms s:   8:1.014e-02  16:3.305e-03  32:9.061e-04  slope -1.74  | |k|<=Lam/2: 6.190e-03 1.796e-03 4.729e-04  slope -1.86
+   sharp+s      rms s:   8:1.120e-02  16:3.577e-03  32:1.016e-03  slope -1.73  | |k|<=Lam/2: 6.812e-03 1.840e-03 4.916e-04  slope -1.90
+   smooth,s=0   rms s:   8:1.925e-02  16:8.998e-03  32:3.879e-03  slope -1.16  | |k|<=Lam/2: 1.576e-02 8.159e-03 3.734e-03  slope -1.04
+ t=0.1000 mass drift 3.4e-10 elapsed 23s
+   smooth+s     rms s:   8:1.482e-02  16:4.091e-03  32:1.050e-03  slope -1.91  | |k|<=Lam/2: 9.636e-03 2.741e-03 5.570e-04  slope -2.06
+   sharp+s      rms s:   8:1.608e-02  16:4.287e-03  32:1.179e-03  slope -1.89  | |k|<=Lam/2: 1.028e-02 2.654e-03 5.566e-04  slope -2.10
+   smooth,s=0   rms s:   8:3.478e-02  16:1.662e-02  32:7.256e-03  slope -1.13  | |k|<=Lam/2: 2.992e-02 1.564e-02 7.067e-03  slope -1.04
