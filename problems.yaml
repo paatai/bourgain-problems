@@ -1198,10 +1198,14 @@ problems:
   our_progress: 'verified (passed hostile audit and blind reconstruction): rigorous lower bound liminf g_n^(1/n)
     >= 1.1604978313513987 (certified three-point construction of Arman-Bondarenko-Prymak-Radchenko,
     whose rigorous bound was 1.160235457), with a further certified asymptotic gain of 4.2e-21 by a
-    four-atom construction; the exponential base remains open below sqrt(3/2)'
+    four-atom construction. In a separate preprint, mingyu reports a strict improvement of
+    the upper bound sqrt(3/2). The exact base remains open.'
   slug: covering-diameter-sets-diameter-balls-exponentia
   pdf: problems/p098-covering-diameter-sets-diameter-balls-exponentia/problem.pdf
   solution: ''
+  links:
+  - - mingyu’s preprint and Lean files (Zenodo)
+    - https://doi.org/10.5281/zenodo.25761660
 - id: P099
   title: Busemann–Petty (local) problem in dims 4, 5, 6
   area: Convex and metric geometry

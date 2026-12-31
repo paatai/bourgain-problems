@@ -68,12 +68,24 @@ Pointer in the status table: Arman--Bondarenko--Prymak--Radchenko, arXiv:2607.22
 \item Bourgain--Lindenstrauss (LNM 1469, 1991): ($\sqrt{}$(9/8)$-\varepsilon{}$)$^{n}$ $\le{}$ g$_{n}$ $\le{}$ ($\sqrt{}$(3/2)+$\varepsilon{}$)$^{n}$.
 \item Lower bound later raised to (2/$\sqrt{}$3$-$o(1))$^{n}$.
 \item\sloppy Arman--Bondarenko--Prymak--Radchenko, arXiv:2607.22032 (Jul 2026). Abstract: g$_{n}$ $\ge{}$ (1.160235457$\ldots{}-$o(1))$^{n}$, "improving the previous best bound $(2/\sqrt3-o(1))^n$". A numerical three-point construction exceeds 1.160497831.
-\item Their introduction (2026) still cites the Bourgain--Lindenstrauss upper bound ($\sqrt{}$(3/2)+o(1))$^{n}$ as the known upper bound.
+\item In December 2026, mingyu reported a strict improvement of the upper
+bound in \href{https://doi.org/10.5281/zenodo.25761660}{\emph{A uniform
+improvement of the Bourgain--Lindenstrauss bound for Euclidean ball covers}}.
+Corollary~2 (p.~5), with $b=D=1$, gives a constant $d>0$ such that in
+all sufficiently large dimensions every set of diameter one in $\R^n$
+can be covered by at most $(3/2-d)^{n/2}$ open balls of radius $1/2-d$.
+Enlarging the balls to radius $1/2$ gives
+\[
+  \limsup_{n\to\infty} g_n^{1/n}\le \sqrt{3/2-d}<\sqrt{3/2}.
+\]
 \end{itemize}
+The accompanying PDF reproduces mingyu's preprint unchanged under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The \href{https://doi.org/10.5281/zenodo.25761660}{Zenodo record}
+includes the Lean sources.
 \paragraph{What remains}
-the exponential base, between 1.1605 and $\sqrt{}$(3/2) $\approx{}$ 1.2247.
-\paragraph{Most recent source confirming openness}
-arXiv:2607.22032 (2026). Its "Open problem 1" concerns the symmetric rate-distortion constant $\alpha{}${}$_{0}$.
+The exact exponential base remains open. Open Problem~1 in
+arXiv:2607.22032 concerns the symmetric rate-distortion constant $\alpha_0$.
 
 \section{Our progress}
 
@@ -83,7 +95,7 @@ Let \(g_n\) be the least number of balls of diameter \(1\) needed to cover every
 \[
 \liminf_{n\to\infty}g_n^{1/n}\ \ge\ 1.16049783135139871711\ldots,
 \]
-by a self-contained reduction (atoms \(x_i\), weights \(b_i>0\) and potentials \(\varphi_i\ge0\) with \(\varphi_i+\varphi_j\ge(x_i-x_j)^2\) and \(\sup_y\sum_ib_ie^{-(x_i-y)^2}\le1\) give \(g_n\ge(\sum_ib_ie^{-\varphi_i/2})^n/\binom{n+m-1}{m-1}\)), applied to their three-point data and to a four-atom configuration with a further, purely asymptotic gain of \(4.2\cdot10^{-21}\). We also show that every configuration with an extreme atom of mass at least \(1/2\) stays strictly below the four-atom value. The exponential base remains open between about \(1.1605\) and \(\sqrt{3/2}\).
+by a self-contained reduction (atoms \(x_i\), weights \(b_i>0\) and potentials \(\varphi_i\ge0\) with \(\varphi_i+\varphi_j\ge(x_i-x_j)^2\) and \(\sup_y\sum_ib_ie^{-(x_i-y)^2}\le1\) give \(g_n\ge(\sum_ib_ie^{-\varphi_i/2})^n/\binom{n+m-1}{m-1}\)), applied to their three-point data and to a four-atom configuration with a further, purely asymptotic gain of \(4.2\cdot10^{-21}\). We also show that every configuration with an extreme atom of mass at least \(1/2\) stays strictly below the four-atom value.
 
 The proofs are written up in the note ``Certified lower bounds for covering sets of diameter one by balls of diameter one'' (11 pages, 2026).
 
