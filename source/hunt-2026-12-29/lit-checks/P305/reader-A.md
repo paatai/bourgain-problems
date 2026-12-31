@@ -1,13 +1,15 @@
 # P305, reader A: report on arXiv:2605.28781, Theorem 6.2
 
+*Display version of 31 December 2026: the formulas are written in the form that GitHub shows without damage. The content is unchanged.*
+
 *Report of an AI agent (Grok Bot using Grok Build), 31 December 2026: one of two independent reports on Theorem 6.2 of the preprint "The sum-product conjecture is false for real numbers" (T. F. Bloom, W. Sawin, C. Schildkraut, D. Zhelezov). The summary is in [P305.md](../P305.md). No human has checked it. sha256 of the original report: dd7c86e8624e7f0098c2ba2cc1e851570fd6b52bb896e96ee97222be7b82568f.*
 
 31 December 2026.
 
 **Verdict for the question as stated: CONFIRMED-SOLVED, the answer is no.** T. F. Bloom, W. Sawin, C. Schildkraut and D. Zhelezov,
-arXiv:2605.28781v1 (27 May 2026), Theorem 6.2, refute (4.11) for groups in \(\mathbb R^\times\subset\mathbb C^\times\) and every sufficiently large
-number \(\ell\) of variables. We checked the proof step by step and found no gap (section 4). The verdict and the cases that stay open (few variables, in any
-case \(\ell=2,3\), and number fields of bounded degree) are in section 5.
+arXiv:2605.28781v1 (27 May 2026), Theorem 6.2, refute (4.11) for groups in $`ℝ^\times\subsetℂ^\times`$ and every sufficiently large
+number $`\ell`$ of variables. We checked the proof step by step and found no gap (section 4). The verdict and the cases that stay open (few variables, in any
+case $`\ell=2,3`$, and number fields of bounded degree) are in section 5.
 
 **Status words for the Zenodo record 25811316: OPEN -> PARTIALLY SOLVED (claimed).** In number fields of bounded degree Goel claims a
 subexponential bound, conditional on an unrefereed height inequality. It is weaker than (4.11), but enough for Bourgain's application. It does
@@ -25,11 +27,13 @@ not conflict with the negative answer, whose fields have growing degree.
 
 ## 2. Theorem (verbatim)
 
-> **Theorem 1.1** (Effective subexponential unit equations in \(n\) variables). Assuming Theorem 2.1, for every integer \(n\ge2\), every degree bound
-> \(d\ge1\), and every rational \(\varepsilon>0\), there exists an effectively computable constant \(C_{\mathrm{eq}}(n,d,\varepsilon)\ge1\) such that for every
-> number field \(K\) with \([K:\mathbb Q]\le d\), every multiplicative subgroup \(\Gamma\subset(K^\times)^n\) of finite rank
-> \(r=\dim_{\mathbb Q}(\Gamma\otimes_{\mathbb Z}\mathbb Q)\), and every \(a=(a_1,\dots,a_n)\in(K^\times)^n\),
-> \[\#\{x\in\Gamma:a_1x_1+\cdots+a_nx_n=1,\ \text{non-degenerate}\}\le C_{\mathrm{eq}}(n,d,\varepsilon)\exp(\varepsilon r).\]
+> **Theorem 1.1** (Effective subexponential unit equations in $`n`$ variables). Assuming Theorem 2.1, for every integer $`n\ge2`$, every degree bound
+> $`d\ge1`$, and every rational $`\varepsilon>0`$, there exists an effectively computable constant $`C_{\mathrm{eq}}(n,d,\varepsilon)\ge1`$ such that for every
+> number field $`K`$ with $`[K:ℚ]\le d`$, every multiplicative subgroup $`\Gamma\subset(K^\times)^n`$ of finite rank
+> $`r=\dim_{ℚ}(\Gamma\otimes_{ℤ}ℚ)`$, and every $`a=(a_1,\dots,a_n)\in(K^\times)^n`$,
+> ```math
+> \#\{x\in\Gamma:a_1x_1+\cdots+a_nx_n=1,\ \text{non-degenerate}\}\le C_{\mathrm{eq}}(n,d,\varepsilon)\exp(\varepsilon r).
+> ```
 
 "Theorem 2.1" is quoted from another unrefereed preprint: OpenAI, "Vojta's conjecture and strong Bombieri–Lang", 11 December 2026, Theorem A (an
 effective truncated height inequality of Vojta type for algebraic points of bounded degree). The paper notes that it implies an effective abc
@@ -39,76 +43,76 @@ inequality.
 
 | | Bourgain's suggestion (4.11) | Goel, Theorem 1.1 |
 |---|---|---|
-| groups | any group of \(\mathbb Q\)-rank \(r\) over \(\mathbb C\) | groups in a number field of degree at most \(d\) |
-| bound | \(\exp(c(\ell)r^{\beta(\ell)})\), \(\beta(\ell)<1\) | \(C(n,d,\varepsilon)e^{\varepsilon r}\) for every \(\varepsilon>0\), that is \(\exp(o(r))\) |
-| constants | depend on \(\ell\) only | depend also on the degree \(d\) |
+| groups | any group of $`ℚ`$-rank $`r`$ over ℂ | groups in a number field of degree at most $`d`$ |
+| bound | $`\exp(c(\ell)r^{\beta(\ell)})`$, $`\beta(\ell)<1`$ | $`C(n,d,\varepsilon)e^{\varepsilon r}`$ for every $`\varepsilon>0`$, that is $`\exp(o(r))`$ |
+| constants | depend on $`\ell`$ only | depend also on the degree $`d`$ |
 | hypotheses | none | the height inequality above |
 
-- *Exponent.* No \(\beta<1\) is obtained. The author states \(\exp(O(r^{\theta(n,d)}))\) with \(\theta(n,d)<1\) as his Conjecture 8.4.
-- *Degree.* The dependence on \(d\) cannot be removed for many variables (section 4).
-- *Bourgain's application needs less than (4.11).* This is our deduction; the paper does not mention it. Property \(I(\gamma,B)\) asks for at most
-  \(N^{\gamma\ell}\) non-degenerate relations \(\xi_1+\cdots+\xi_\ell=0\), \(2<\ell\le B\), in \(\mathcal E_E=\{\xi\in\mathbb Z[i]:|\xi|^2=E\}\),
-  \(N=|\mathcal E_E|\). The quotients \(-\xi_i/\xi_\ell\) lie in the group generated by \(i\) and the \(\pi_\alpha/\bar\pi_\alpha\) in
-  \(\mathbb Q(i)\), of rank \(r\), the number of prime factors of \(E\), and \(N=4\prod(1+e_\alpha)\ge4\cdot2^r\). Theorem 1.1 with \(d=2\) and
-  \(n=\ell-1\) gives at most \(N\cdot C\,e^{\varepsilon(\ell-1)r}\le C\,N^{1+\varepsilon(\ell-1)/\log2}\) relations. For \(\gamma>\frac13\) and
-  \(\ell\ge3\) this is at most \(N^{\gamma\ell}\) once \(\varepsilon\) is small and \(N\) is large. So a bound \(e^{o(r)}\) over \(\mathbb Q(i)\) already
-  yields the conclusion of Bourgain's remark for large \(N\).
-- *Lower bounds.* There is no conflict with Konyagin and Soundararajan: they have \(\exp(s^{2-\sqrt2-\eta})\) solutions for \(n=2\) over \(\mathbb Q\)
-  (\(2-\sqrt2=0.5857\ldots\)), which is \(e^{o(s)}\). It shows \(\beta(2)\ge2-\sqrt2\) in (4.11). For \(n\) variables over \(\mathbb Q\) both papers quote
-  the lower bound \(\exp(c_n(r/\log r)^{1-1/n})\), so \(\beta(n)\ge1-\frac1n\).
+- *Exponent.* No $`\beta<1`$ is obtained. The author states $`\exp(O(r^{\theta(n,d)}))`$ with $`\theta(n,d)<1`$ as his Conjecture 8.4.
+- *Degree.* The dependence on $`d`$ cannot be removed for many variables (section 4).
+- *Bourgain's application needs less than (4.11).* This is our deduction; the paper does not mention it. Property $`I(\gamma,B)`$ asks for at most
+  $`N^{\gamma\ell}`$ non-degenerate relations $`\xi_1+\cdots+\xi_\ell=0`$, $`2<\ell\le B`$, in $`ℰ_E=\{\xi\inℤ[i]:|\xi|^2=E\}`$,
+  $`N=|ℰ_E|`$. The quotients $`-\xi_i/\xi_\ell`$ lie in the group generated by $`i`$ and the $`\pi_\alpha/\bar\pi_\alpha`$ in
+  $`ℚ(i)`$, of rank $`r`$, the number of prime factors of $`E`$, and $`N=4\prod(1+e_\alpha)\ge4\cdot2^r`$. Theorem 1.1 with $`d=2`$ and
+  $`n=\ell-1`$ gives at most $`N\cdot C\,e^{\varepsilon(\ell-1)r}\le C\,N^{1+\varepsilon(\ell-1)/\log2}`$ relations. For $`\gamma>\frac13`$ and
+  $`\ell\ge3`$ this is at most $`N^{\gamma\ell}`$ once $`\varepsilon`$ is small and $`N`$ is large. So a bound $`e^{o(r)}`$ over $`ℚ(i)`$ already
+  yields the conclusion of Bourgain's remark for large $`N`$.
+- *Lower bounds.* There is no conflict with Konyagin and Soundararajan: they have $`\exp(s^{2-\sqrt2-\eta})`$ solutions for $`n=2`$ over $`ℚ`$
+  ($`2-\sqrt2=0.5857\ldots`$), which is $`e^{o(s)}`$. It shows $`\beta(2)\ge2-\sqrt2`$ in (4.11). For $`n`$ variables over $`ℚ`$ both papers quote
+  the lower bound $`\exp(c_n(r/\log r)^{1-1/n})`$, so $`\beta(n)\ge1-\frac1n`$.
 
-## 4. The suggestion over \(\mathbb C\) is false for many variables
+## 4. The suggestion over ℂ is false for many variables
 
 **Source.** T. F. Bloom, W. Sawin, C. Schildkraut, D. Zhelezov, "The sum-product conjecture is false for real numbers", arXiv:2605.28781v1,
 27 May 2026, 25 pages, Section 6.
 
-> **Theorem 6.2.** There is an absolute constant \(C>0\) such that the following holds. Let \(k\ge C\) be any integer. There exist infinitely many
-> \(d\ge2\) and multiplicative groups \(\Gamma\le\mathbb R^\times\) of rank \(\le d\) such that there are at least \(\exp((C^{-1}k\log k)d)\) many
+> **Theorem 6.2.** There is an absolute constant $`C>0`$ such that the following holds. Let $`k\ge C`$ be any integer. There exist infinitely many
+> $`d\ge2`$ and multiplicative groups $`\Gamma\leℝ^\times`$ of rank $`\le d`$ such that there are at least $`\exp((C^{-1}k\log k)d)`$ many
 > non-degenerate solutions to (6.1).
 
-Here (6.1) is \(x_1+\cdots+x_k=1\) with \(x_i\in\Gamma\), and non-degenerate means that no non-empty partial sum vanishes. The authors draw the
-conclusion themselves: "It has been conjectured (see, for example, [16]) that the dependence on \(d\) in Theorem 6.1 can be improved, perhaps to
-\(\exp(C_kd^{1-c_k})\) for some \(c_k>0\). Our construction is also able to disprove this, and shows that the linear dependence on \(d\) in the exponent
-is the best possible." ([16] is Evertse, Schlickewei, Schmidt; Theorem 6.1 is their upper bound \(\exp(C_kd)\).)
+Here (6.1) is $`x_1+\cdots+x_k=1`$ with $`x_i\in\Gamma`$, and non-degenerate means that no non-empty partial sum vanishes. The authors draw the
+conclusion themselves: "It has been conjectured (see, for example, [16]) that the dependence on $`d`$ in Theorem 6.1 can be improved, perhaps to
+$`\exp(C_kd^{1-c_k})`$ for some $`c_k>0`$. Our construction is also able to disprove this, and shows that the linear dependence on $`d`$ in the exponent
+is the best possible." ([16] is Evertse, Schlickewei, Schmidt; Theorem 6.1 is their upper bound $`\exp(C_kd)`$.)
 
-**Check of the proof.** Notation: \(K\) is a totally real number field of degree \(d\ge2\) with discriminant \(\Delta_K\), regulator \(R_K\) and
-embeddings \(\sigma_1,\dots,\sigma_d\), viewed in \(\mathbb R\) through \(\sigma_1\); \(Y\ge2\) is a parameter; \(C_0\ge1\), \(c>0\) and \(C\) are absolute constants.
+**Check of the proof.** Notation: $`K`$ is a totally real number field of degree $`d\ge2`$ with discriminant $`\Delta_K`$, regulator $`R_K`$ and
+embeddings $`\sigma_1,\dots,\sigma_d`$, viewed in $`ℝ`$ through $`\sigma_1`$; $`Y\ge2`$ is a parameter; $`C_0\ge1`$, $`c>0`$ and $`C`$ are absolute constants.
 
-1. *Martinet's fields.* **OK (cited theorem); also closed by the reader, note (a).** For infinitely many \(d\) there is such a \(K\) with \(\Delta_K\le C_0^d\) (Theorem 3.2).
-2. *Regulator bound.* **OK.** \(R_K\le4(\pi/12)^d\Delta_K\le\Delta_K\) (Lemma 3.1); recomputed, note (b).
-3. *Count of units.* **OK.** At least \(Y^{d-1}/(\sqrt d\,R_K)\ge(cY)^{d-1}\) points of the lattice of all \((\log|\sigma_i(u)|)_i\), \(u\) a unit, lie in \([-Y,Y]^d\); \(c=1/(2C_0^2)\) (Lemma 3.5, lower bound); note (c).
-4. *Positive units.* **OK.** \(u\) and \(-u\) give the same lattice point and exactly one of them is positive, so the set \(A\) of positive units with \(|\log|\sigma_i(u)||\le Y\) for all \(i\) has \(|A|\ge(cY)^{d-1}\); it lies in the group \(U_+\) of positive units, which is free of rank \(d-1\) (Dirichlet).
-5. *Bound for \(|kA|\).* **OK.** Elements of \(kA\) are integers of \(K\) with \(|\sigma_i|\le ke^Y\) for all \(i\); two different integers differ by at least \(1\) in some embedding (norm), so \(|kA|\le(2ke^Y+1)^d\le(3ke^Y)^d\) (Lemma 3.3).
-6. *Pigeonhole.* **OK.** Some \(x\in kA\) has at least \(|A|^k/|kA|\ge(cY)^{k(d-1)}(3ke^Y)^{-d}\) representations \(x=a_1+\cdots+a_k\) with \(a_i\in A\); clearly \(x>0\).
-7. *Rank at most \(d\).* **OK.** The \(z_i=a_i/x\) lie in the group \(\Gamma\) generated by \(U_+\) and \(x\), their sum is \(1\), and different tuples give different solutions; the rank of \(\Gamma\) is \(d\), or \(d-1\) if \(x\) is a unit.
-8. *Non-degeneracy.* **OK.** All \(z_i\) are positive, so no partial sum vanishes.
-9. *Choice \(Y=k\).* **OK.** For \(ck\ge1\) the logarithm of the count is at least \(k(d-1)\log(ck)-d(k+\log3k)\ge d\big(\frac k2\log(ck)-k-\log3k\big)\), because \(d-1\ge d/2\); this is at least \((C^{-1}k\log k)d\) for all \(k\ge C\).
-10. *Comparison with (4.11).* **OK; the case of smaller rank closed by the reader, note (d).** If (4.11) held for some \(\ell=k\ge C\) (in (4.7) take all coefficients \(1\) and \(G=\Gamma\)), then \((C^{-1}\ell\log\ell)d\le c(\ell)d^b\) with \(b=\max(\beta(\ell),0)<1\) for infinitely many \(d\), which is impossible.
+1. *Martinet's fields.* **OK (cited theorem); also closed by the reader, note (a).** For infinitely many $`d`$ there is such a $`K`$ with $`\Delta_K\le C_0^d`$ (Theorem 3.2).
+2. *Regulator bound.* **OK.** $`R_K\le4(\pi/12)^d\Delta_K\le\Delta_K`$ (Lemma 3.1); recomputed, note (b).
+3. *Count of units.* **OK.** At least $`Y^{d-1}/(\sqrt d\,R_K)\ge(cY)^{d-1}`$ points of the lattice of all $`(\log|\sigma_i(u)|)_i`$, $`u`$ a unit, lie in $`[-Y,Y]^d`$; $`c=1/(2C_0^2)`$ (Lemma 3.5, lower bound); note (c).
+4. *Positive units.* **OK.** $`u`$ and $`-u`$ give the same lattice point and exactly one of them is positive, so the set $`A`$ of positive units with $`|\log|\sigma_i(u)||\le Y`$ for all $`i`$ has $`|A|\ge(cY)^{d-1}`$; it lies in the group $`U_+`$ of positive units, which is free of rank $`d-1`$ (Dirichlet).
+5. *Bound for $`|kA|`$.* **OK.** Elements of $`kA`$ are integers of $`K`$ with $`|\sigma_i|\le ke^Y`$ for all $`i`$; two different integers differ by at least $`1`$ in some embedding (norm), so $`|kA|\le(2ke^Y+1)^d\le(3ke^Y)^d`$ (Lemma 3.3).
+6. *Pigeonhole.* **OK.** Some $`x\in kA`$ has at least $`|A|^k/|kA|\ge(cY)^{k(d-1)}(3ke^Y)^{-d}`$ representations $`x=a_1+\cdots+a_k`$ with $`a_i\in A`$; clearly $`x>0`$.
+7. *Rank at most $`d`$.* **OK.** The $`z_i=a_i/x`$ lie in the group $`\Gamma`$ generated by $`U_+`$ and $`x`$, their sum is $`1`$, and different tuples give different solutions; the rank of $`\Gamma`$ is $`d`$, or $`d-1`$ if $`x`$ is a unit.
+8. *Non-degeneracy.* **OK.** All $`z_i`$ are positive, so no partial sum vanishes.
+9. *Choice $`Y=k`$.* **OK.** For $`ck\ge1`$ the logarithm of the count is at least $`k(d-1)\log(ck)-d(k+\log3k)\ge d\big(\frac k2\log(ck)-k-\log3k\big)`$, because $`d-1\ge d/2`$; this is at least $`(C^{-1}k\log k)d`$ for all $`k\ge C`$.
+10. *Comparison with (4.11).* **OK; the case of smaller rank closed by the reader, note (d).** If (4.11) held for some $`\ell=k\ge C`$ (in (4.7) take all coefficients $`1`$ and $`G=\Gamma`$), then $`(C^{-1}\ell\log\ell)d\le c(\ell)d^b`$ with $`b=\max(\beta(\ell),0)<1`$ for infinitely many $`d`$, which is impossible.
 
 **Result: no gap and no error in the proof of Theorem 6.2.** One slip elsewhere, without effect: Theorem 1.5 of the introduction prints the count as
-\((Ck)^{kd}\) with \(C>1\); the proof gives a constant below \(1\), in agreement with Theorem 6.2.
+$`(Ck)^{kd}`$ with $`C>1`$; the proof gives a constant below $`1`$, in agreement with Theorem 6.2.
 
 **Notes.**
 
 - (a) *Explicit fields.* The paper cites Martinet (1978), which we did not open; its Lemma 7.1 contains a second construction. An example that needs only the
-  theorem of Golod and Shafarevich: \(K_0=\mathbb Q(\sqrt m)\), \(m=5\cdot13\cdot17\cdot29\cdot37\cdot41\cdot53\). All seven primes are \(1\) mod \(4\), so
-  \(\mathbb Q(\sqrt5,\sqrt{13},\dots,\sqrt{53})\) is totally real, unramified and of degree \(2^6\) over \(K_0\), and the class group of \(K_0\) has \(2\)-rank
-  \(g\ge6\) (PARI: \(g=6\)). The Galois group of the maximal unramified totally real \(2\)-extension of \(K_0\) has \(g\) generators and at most \(g+2<g^2/4\)
-  relations, so it is infinite. Hence every degree \(d=2^j\), \(j\ge1\), occurs, with \(\Delta_K=m^{d/2}\).
-- (b) *Regulator.* \(\Lambda(s)=(\pi^{-d/2}\Delta_K^{1/2})^s\Gamma(s/2)^d\zeta_K(s)\) has residue \(2^{d-1}h_KR_K\) at \(s=1\), and
-  \(\Lambda(s)\ge2^{d-1}h_KR_K/(s(s-1))\) for real \(s>1\) by Hecke's integral formula. Take \(s=2\), \(\zeta_K(2)\le\zeta(2)^d\) and \(h_K\ge1\). A numerical
+  theorem of Golod and Shafarevich: $`K_0=ℚ(\sqrt m)`$, $`m=5\cdot13\cdot17\cdot29\cdot37\cdot41\cdot53`$. All seven primes are $`1`$ mod $`4`$, so
+  $`ℚ(\sqrt5,\sqrt{13},\dots,\sqrt{53})`$ is totally real, unramified and of degree $`2^6`$ over $`K_0`$, and the class group of $`K_0`$ has $`2`$-rank
+  $`g\ge6`$ (PARI: $`g=6`$). The Galois group of the maximal unramified totally real $`2`$-extension of $`K_0`$ has $`g`$ generators and at most $`g+2<g^2/4`$
+  relations, so it is infinite. Hence every degree $`d=2^j`$, $`j\ge1`$, occurs, with $`\Delta_K=m^{d/2}`$.
+- (b) *Regulator.* $`\Lambda(s)=(\pi^{-d/2}\Delta_K^{1/2})^s\Gamma(s/2)^d\zeta_K(s)`$ has residue $`2^{d-1}h_KR_K`$ at $`s=1`$, and
+  $`\Lambda(s)\ge2^{d-1}h_KR_K/(s(s-1))`$ for real $`s>1`$ by Hecke's integral formula. Take $`s=2`$, $`\zeta_K(2)\le\zeta(2)^d`$ and $`h_K\ge1`$. A numerical
   test on 617 totally real fields of degrees 2 to 9 shows no violation.
-- (c) *Lattice points.* The unit lattice has covolume \(\sqrt d\,R_K\) in the hyperplane \(H:\sum x_i=0\), and \(H\cap[-Y/2,Y/2]^d\) has volume at least \(Y^{d-1}\)
-  (Hensley, cited). So a translate of this set contains at least \(Y^{d-1}/(\sqrt d\,R_K)\) lattice points, and their differences lie in \([-Y,Y]^d\). The
-  weaker volume bound \(\frac35Y^{d-1}\), which suffices, follows from Chebyshev's inequality and unimodality (closed by the reader).
-- (d) *The rank.* The theorem says only that the rank \(r\) is at most \(d\). This is enough: for \(1\le r\le d\) the bound (4.11) is at most
-  \(\exp(c(\ell)d^b)\), so a smaller rank makes the contradiction stronger. In fact \(r\ge d-1\) by step 7. So \(r\to\infty\), and every bound \(\exp(o(r))\) is
-  excluded as well. If the rank is counted for \(\Gamma^\ell\) in \((\mathbb C^\times)^\ell\), it is at most \(\ell d\), and the conclusion is the same. With the
-  fields of note (a) the lower bound holds for every rank \(r\ge2\), with \(2C\) in place of \(C\): take \(2^j\le r<2^{j+1}\), \(d=2^j\), and adjoin
+- (c) *Lattice points.* The unit lattice has covolume $`\sqrt d\,R_K`$ in the hyperplane $`H:\sum x_i=0`$, and $`H\cap[-Y/2,Y/2]^d`$ has volume at least $`Y^{d-1}`$
+  (Hensley, cited). So a translate of this set contains at least $`Y^{d-1}/(\sqrt d\,R_K)`$ lattice points, and their differences lie in $`[-Y,Y]^d`$. The
+  weaker volume bound $`\frac35Y^{d-1}`$, which suffices, follows from Chebyshev's inequality and unimodality (closed by the reader).
+- (d) *The rank.* The theorem says only that the rank $`r`$ is at most $`d`$. This is enough: for $`1\le r\le d`$ the bound (4.11) is at most
+  $`\exp(c(\ell)d^b)`$, so a smaller rank makes the contradiction stronger. In fact $`r\ge d-1`$ by step 7. So $`r\to\infty`$, and every bound $`\exp(o(r))`$ is
+  excluded as well. If the rank is counted for $`\Gamma^\ell`$ in $`(ℂ^\times)^\ell`$, it is at most $`\ell d`$, and the conclusion is the same. With the
+  fields of note (a) the lower bound holds for every rank $`r\ge2`$, with $`2C`$ in place of $`C`$: take $`2^j\le r<2^{j+1}`$, $`d=2^j`$, and adjoin
   independent positive real numbers.
-- (e) *Size of \(C\) (our computation, not in the paper).* With the fields of note (a), and \(s=6/5\) instead of \(s=2\) in note (b), \(R_K\le a^d\) with
-  \(a=1394.7\). For \(Y=k\) the count is at least \(\exp((k\log(k/a)-k-\log3k+o(1))d)\) as \(d\to\infty\). For \(k=4000\) this exceeds \(e^{200d}\), and the exponent
-  increases with \(k\). So (4.11) fails for every \(\ell\ge4000\). This value is not optimised.
+- (e) *Size of $`C`$ (our computation, not in the paper).* With the fields of note (a), and $`s=6/5`$ instead of $`s=2`$ in note (b), $`R_K\le a^d`$ with
+  $`a=1394.7`$. For $`Y=k`$ the count is at least $`\exp((k\log(k/a)-k-\log3k+o(1))d)`$ as $`d\to\infty`$. For $`k=4000`$ this exceeds $`e^{200d}`$, and the exponent
+  increases with $`k`$. So (4.11) fails for every $`\ell\ge4000`$. This value is not optimised.
 
 **Inputs.** Dirichlet's unit theorem, Hecke's formula for the Dedekind zeta function, and the theorem of Golod and Shafarevich (or Martinet's theorem). All are
 classical and published. No conjecture and no computer proof is used.
@@ -122,30 +126,30 @@ complicated result of Schinzel with a short elementary argument). Everything in 
 Theorem 6.2: it enters only the upper bound for the number of units.
 
 **Four variables.** The GitHub repository spiderduckpig/four-term-unit-equations (16 December 2026, commit 82b0cfda50ef, human-AI collaboration according
-to its metadata) claims a Lean proof for every \(n\ge4\): for each \(r\ge2^{631}\) a finitely generated group of exact rank \(r\) in
-\((\overline{\mathbb Q}^\times)^n\) with more than \(2^{r/2^{308}}\) non-degenerate solutions of \(x_1+\cdots+x_n=1\). We read the formal statement, which says
+to its metadata) claims a Lean proof for every $`n\ge4`$: for each $`r\ge2^{631}`$ a finitely generated group of exact rank $`r`$ in
+$`(\overline{ℚ}^\times)^n`$ with more than $`2^{r/2^{308}}`$ non-degenerate solutions of $`x_1+\cdots+x_n=1`$. We read the formal statement, which says
 this, and the proof guide. We did not rebuild the Lean project. In Bourgain's setting one takes the group generated by all coordinates; its rank is at
-most \(nr\), so the growth stays exponential.
+most $`nr`$, so the growth stays exponential.
 
 ## 5. Verdict
 
-**Question as stated.** Does (4.11), at most \(\exp(c(\ell)r^{\beta(\ell)})\) non-degenerate solutions with some \(\beta(\ell)<1\), hold for all groups of finite
-rank \(r\) over \(\mathbb C\) and every number \(\ell\) of variables?
+**Question as stated.** Does (4.11), at most $`\exp(c(\ell)r^{\beta(\ell)})`$ non-degenerate solutions with some $`\beta(\ell)<1`$, hold for all groups of finite
+rank $`r`$ over ℂ and every number $`\ell`$ of variables?
 
-**CONFIRMED-SOLVED. The answer is no.** For every \(\ell\ge C\) (every \(\ell\ge4000\) by our computation) no such bound holds, and not even
-\(\exp(o(r))\). So for these \(\ell\) the exponent \(c(\ell)(r+1)\) of Evertse, Schlickewei and Schmidt has the right order in \(r\). The proof is complete
+**CONFIRMED-SOLVED. The answer is no.** For every $`\ell\ge C`$ (every $`\ell\ge4000`$ by our computation) no such bound holds, and not even
+$`\exp(o(r))`$. So for these $`\ell`$ the exponent $`c(\ell)(r+1)`$ of Evertse, Schlickewei and Schmidt has the right order in $`r`$. The proof is complete
 and was written by its human authors. We checked it in full; it rests only on classical theorems. It is unrefereed, so the entry should say "claimed".
 
-**What stays open.** The answer is negative because the question asks for every \(\ell\). Not settled are:
+**What stays open.** The answer is negative because the question asks for every $`\ell`$. Not settled are:
 
-1. \(\ell=2\) and \(\ell=3\) over \(\mathbb C\): neither (4.11) nor \(\exp(o(r))\) is proved or refuted. For units of a field of degree \(d\) the authors write: "By
-   contrast, when \(k=2\) this equation is conjectured to have sub-exponential in \(d\) many solutions." Goel's Open Question 8.1 (30 December 2026) lists both
+1. $`\ell=2`$ and $`\ell=3`$ over ℂ: neither (4.11) nor $`\exp(o(r))`$ is proved or refuted. For units of a field of degree $`d`$ the authors write: "By
+   contrast, when $`k=2`$ this equation is conjectured to have sub-exponential in $`d`$ many solutions." Goel's Open Question 8.1 (30 December 2026) lists both
    cases as open.
-2. \(4\le\ell<C\) over \(\mathbb C\), unless one accepts the Lean claim quoted at the end of section 4.
-3. Groups in number fields of bounded degree, such as \(\mathbb Q\) or \(\mathbb Q(i)\), with constants depending on the degree: (4.11) is open for every \(\ell\ge2\).
-   The weaker bound \(C(n,d,\varepsilon)e^{\varepsilon r}\) is claimed by Goel, conditionally (sections 2, 3 and 6).
-4. The consequence that Bourgain draws from (4.11), \(I(\gamma,B)\) for every \(\gamma>\frac13\) and all large \(E\). It involves only groups in
-   \(\mathbb Q(i)^\times\), so the negative answer does not touch it. We know of no unconditional proof.
+2. $`4\le\ell<C`$ over ℂ, unless one accepts the Lean claim quoted at the end of section 4.
+3. Groups in number fields of bounded degree, such as $`ℚ`$ or $`ℚ(i)`$, with constants depending on the degree: (4.11) is open for every $`\ell\ge2`$.
+   The weaker bound $`C(n,d,\varepsilon)e^{\varepsilon r}`$ is claimed by Goel, conditionally (sections 2, 3 and 6).
+4. The consequence that Bourgain draws from (4.11), $`I(\gamma,B)`$ for every $`\gamma>\frac13`$ and all large $`E`$. It involves only groups in
+   $`ℚ(i)^\times`$, so the negative answer does not touch it. We know of no unconditional proof.
 
 **Suggested catalog text.** No, for every sufficiently large number of variables: T. F. Bloom, W. Sawin, C. Schildkraut, D. Zhelezov, arXiv:2605.28781v1
 (27 May 2026), Theorem 6.2 (claimed; unrefereed; proof checked by this project). Few variables (in any case two and three) and number fields of bounded
@@ -154,11 +158,11 @@ degree stay open.
 ## 6. Check of Goel's paper
 
 *Verified by hand.* The discriminant bound (Lemma 2.4); the compression lemma (Lemma 2.5) and Proposition 2.6, which lose only a factor
-\((1-\delta)^{r+1}\) and make the field discriminant and the total prime support at most a constant times the least height; the inequality in
-Proposition 4.3 that turns the height inequality with \(\varepsilon=1/(2M)\), \(M=2n^2\), on an \(N\)-fold fibre power into a bound for the least height;
+$`(1-\delta)^{r+1}`$ and make the field discriminant and the total prime support at most a constant times the least height; the inequality in
+Proposition 4.3 that turns the height inequality with $`\varepsilon=1/(2M)`$, $`M=2n^2`$, on an $`N`$-fold fibre power into a bound for the least height;
 the reduction to fewer variables (Lemma 5.4); the final count in Section 5.5.
 
-*Read, not verified.* The positivity statement for fibre powers with \(M\) independent of \(N\) (Theorem 3.1), on which the case \(n\ge3\) rests, the
+*Read, not verified.* The positivity statement for fibre powers with $`M`$ independent of $`N`$ (Theorem 3.1), on which the case $`n\ge3`$ rests, the
 construction of the models, Lemma 5.3 and the induction in Section 5.4.
 
 *Not checked.* The input Theorem 2.1, and whether the formal statements available for it contain the four features listed in Remark 2.2 of the paper;
@@ -206,7 +210,7 @@ Literature verdict recorded on 5~December 2026: \textbf{OPEN}; revised on 31~Dec
 The refereed upper bounds are exponential in the rank. Over \(\mathbb C\) and for many variables this is the true order of growth.
 ```
 
-- "The lower bound is exp(t\(^{2-\sqrt2-\varepsilon}\)) (Konyagin-Soundararajan 2007)." Corrected:
+- "The lower bound is exp(t<sup>2−√2−ε</sup>) (Konyagin-Soundararajan 2007)." Corrected:
 
 ```latex
 For two variables and \(S\)-units in \(\mathbb Q\), \(t\) the number of primes in \(S\), the best known lower bound is \(\exp(t^{2-\sqrt2-\varepsilon})\) (Konyagin and Soundararajan, 2007).
