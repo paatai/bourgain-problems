@@ -27,9 +27,9 @@ The following results are used. *Facts 1 to 4 do not depend on Theorem Q.* Some 
 * **Fact 3** ([LS], Lemmas 2.1, 2.2, 4.1, 4.3 and Section 5; [QR], Section 6), as quoted in Section 2.
 * **Fact 4** ([TR], Theorem 1 and Fact 3; [QR], Theorem 1), as quoted in Section 4.
 * **Theorem Q** ([Q]). $`|q(T)\,T_0|\le\mathrm e^{97q(T)}`$ for every finite T ⊂ Γ with $`q(T)\ge1`$. *(By another author of this collection; two audits, `AUDIT-QUESTION-Q-1.md` and `AUDIT-QUESTION-Q-2.md`, are positive.)* **It is used only in Corollary 2 (not in the examples there), in Theorem 2, in Corollary 6, in Proposition 6.2 and in the remark that (M) would give a positive answer.** The other results, that is Theorem 1, Corollaries 1, 3, 4, 5, Lemmas 3.1, 3.2, 5.1 and Propositions 3.3, 5.2, 5.3, 6.1, do not use it. With [SF], Proposition C(a), it gives for all k ≥ 1 and $`q=q(T)\ge1`$
-  ```math
-  |kT_0|\le\exp\bigl(97q\,(3+\log_2^+(k/q))\bigr):\qquad(0.1)
-  ```
+
+  $`\displaystyle |kT_0|\le\exp\bigl(97q\,(3+\log_2^+(k/q))\bigr):\qquad(0.1)`$
+
   for k ≤ q this is clear; for k > q let $`u=\lceil k/q\rceil\le2k/q`$; then $`|uqT_0|\le|qT_0|^{1+\lceil\log_2u\rceil}`$ and $`1+\lceil\log_2u\rceil\le2+\log_2u\le3+\log_2(k/q)`$.
 
 ## 1. Results on layered sets
@@ -72,7 +72,7 @@ No relation between X (or Y) and H is assumed, and nothing is assumed on the str
 
 **Corollary 3 (integers; also a consequence of [SD]; without Theorem Q).** *Let $`\Lambda\subsetℤ`$ have (S), and $`\varepsilon\in(0,1]`$. There are K and R<sub>1</sub>, depending only on Λ and ε, such that the following holds. Let N ≥ 2, and let $`x_1,\dots,x_m`$ be integers with*
 ```math
-|x_1|\ge R_1N,\qquad|x_{i+1}|\ge3|x_i|\ (1\le i<m),\qquad|\Lambda\cap[x_i,x_i+N]|\ge K\ (1\le i\le m).
+|x_1|\ge R_1N,\qquad|x_{i+1}|\ge3|x_i|\ (1\le i< m),\qquad|\Lambda\cap[x_i,x_i+N]|\ge K\ (1\le i\le m).
 ```
 *Then $`m<\varepsilon\log N`$.*
 

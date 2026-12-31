@@ -129,7 +129,7 @@ We write $`q\mid c`$ in this sense also for $`q=\infty`$, i.e. $`\infty\mid c`$ 
 
 Let $`|H|`$ be so large that $`|H|^{2^{-t}}>(m(2m+1)^d)^2`$. Then $`|H^*|>1`$, so $`q\ne1`$. Choose successively $`h_1,\dots,h_d\in H^*`$ such that, with $`g_j=h_j-v`$,
 ```math
-cg_i\ne\sum_{j<i}c_jg_j\qquad\text{for all }c\in\{1,\dots,m\},\ q\nmid c,\text{ and all integers }|c_j|\le m .
+cg_i\ne\sum_{j< i}c_jg_j\qquad\text{for all }c\in\{1,\dots,m\},\ q\nmid c,\text{ and all integers }|c_j|\le m .
 ```
 This is possible: for each of the at most $`m(2m+1)^{d}`$ choices of $`c,(c_j)`$ at most $`|H^*|^{1/2}`$ elements are forbidden by (2.1), and $`m(2m+1)^d|H^*|^{1/2}<|H^*|`$. The case $`c=1`$ shows that $`h_1,\dots,h_d`$ are distinct. (F2) holds for $`H'-v=\{g_1,\dots,g_d\}`$. If (F1) fails, let $`\sum_jc_jg_j=0`$, $`|c_j|\le m`$, and let *i* be the largest index with $`q\nmid c_i`$. The terms with $`j>i`$ vanish, so $`|c_i|g_i=\sum_{j<i}(\mp c_j)g_j`$, which was excluded. □
 
@@ -395,7 +395,7 @@ Suppose that $`\Gamma_1,X,(H_x)`$ are as in the theorem, with this number *K* in
 
 **5.2 Partners.** Call $`x\ne x'`$ in *X* *partners* if $`\mathrm{ov}(H^1_x,H^1_{x'})\ge\theta d`$. We claim that every $`x_0\in X`$ has fewer than *M* partners. Let $`x_1,\dots,x_l`$ be partners of *x*₀. For each *i* there are $`v_i\in\Gamma`$ and $`s_i=\pm1`$ such that $`Q_i=\{h\in H^1_{x_0}:h+v_i\in s_iH^1_{x_i}\}`$ has at least θ*d* elements; as $`Q_i\ne\emptyset`$, $`v_i\in\Gamma_1`$. We have $`|Q_i|\ge\theta d\ge\theta_1d_1`$ and $`|Q_i|\ge2N_1`$. So (as $`d_1\ge|Q_i|\ge2N_1`$, there are *N*₁-element subsets) the proportion of the *N*₁-element subsets of $`H^1_{x_0}`$ which are contained in *Q*ᵢ is
 ```math
-\prod_{j<N_1}\frac{|Q_i|-j}{d_1-j}\ge\Bigl(\frac{|Q_i|-N_1}{d_1}\Bigr)^{N_1}\ge\Bigl(\frac{\theta_1}2\Bigr)^{N_1}.
+\prod_{j< N_1}\frac{|Q_i|-j}{d_1-j}\ge\Bigl(\frac{|Q_i|-N_1}{d_1}\Bigr)^{N_1}\ge\Bigl(\frac{\theta_1}2\Bigr)^{N_1}.
 ```
 Counting the pairs $`(Q,i)`$ with $`Q\subset Q_i`$ in two ways we see that some *N*₁-element set $`Q\subset H^1_{x_0}`$ is contained in *Q*ᵢ for at least $`l(\theta_1/2)^{N_1}`$ indices *i*, and for at least half of these *s*ᵢ has the same value *s*. Let *i* run through this set *R* of indices. Then $`sQ+sv_i\subset H^1_{x_i}`$, so $`x_i+sv_i+sQ\subset\Lambda`$. The elements $`x_i+sv_i`$, $`i\in R`$, are pairwise distinct, because the *x*ᵢ are distinct modulo Γ₁. So Λ contains the sumset $`\{x_i+sv_i:i\in R\}+sQ`$. By the choice of *N*₁ we have $`|R|<N_1`$, i.e. $`\frac l2(\theta_1/2)^{N_1}<N_1`$ and $`l<M`$.
 

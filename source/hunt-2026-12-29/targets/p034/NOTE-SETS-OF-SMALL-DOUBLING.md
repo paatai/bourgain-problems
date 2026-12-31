@@ -101,7 +101,7 @@ Hence every $`b`$ belongs to at most $`\beta^{-2}`$ of the sets $`A_x`$. So for 
 
 **Step 2: partners.** Call $`x\ne x'`$ in $`X`$ *partners* if $`\mathrm{ov}(A^1_x,A^1_{x'})\ge\theta d`$. We claim that every $`x_0\in X`$ has fewer than $`M`$ partners. Let $`x_1,\dots,x_l`$ be partners of $`x_0`$. For each $`i`$ there are $`v'_i\in\Gamma`$ and $`s_i=\pm1`$ such that $`Q_i=\{b\in A^1_{x_0}:b+v'_i\in s_iA^1_{x_i}\}`$ has at least $`\theta d`$ elements. We have $`|Q_i|\ge\theta d\ge\theta_1d_1`$ and $`|Q_i|\ge2N_1`$. So the proportion of the $`N_1`$-element subsets of $`A^1_{x_0}`$ which are contained in $`Q_i`$ is
 ```math
-\prod_{j<N_1}\frac{|Q_i|-j}{d_1-j}\ge\Bigl(\frac{|Q_i|-N_1}{d_1}\Bigr)^{N_1}\ge\Bigl(\frac{\theta_1}2\Bigr)^{N_1}.
+\prod_{j< N_1}\frac{|Q_i|-j}{d_1-j}\ge\Bigl(\frac{|Q_i|-N_1}{d_1}\Bigr)^{N_1}\ge\Bigl(\frac{\theta_1}2\Bigr)^{N_1}.
 ```
 Hence some $`N_1`$-element set $`Q\subset A^1_{x_0}`$ is contained in $`Q_i`$ for at least $`l(\theta_1/2)^{N_1}`$ indices $`i`$, and for at least half of these $`s_i`$ has the same value $`s`$. Let $`R`$ be this set of indices. For $`i\in R`$ we have $`sv'_i+sQ\subset A^1_{x_i}`$. The elements $`sv'_i`$, $`i\in R`$, are pairwise distinct, because the sets $`A^1_{x_i}`$ are pairwise disjoint and $`Q\ne\emptyset`$. So $`\Lambda`$ contains the set $`\{sv'_i:i\in R\}+sQ`$. By the choice of $`N_1`$ we have $`|R|<N_1`$, that is $`\frac l2(\theta_1/2)^{N_1}<N_1`$ and $`l<M`$.
 
@@ -214,7 +214,7 @@ For $`w\in𝕋^{X_0}`$ let $`T_w=\prod_{x\in X_0}(1+\mathrm{Re}(\overline{w_x}\,
 ```
 As $`X_0\subset X`$ is quasi-independent modulo $`2A-2A`$, for $`\chi=0`$ only the term $`n=0`$ is different from $`0`$. So $`\hat T_w(0)=1`$, and $`(T_w)`$ is a probability kernel. By (4.2) its influences are $`a(b,x)=\frac12\hat J(b-x)`$. Let $`A_x=\Lambda\cap(x+A-A)`$ and $`z_x=x`$ for $`x\in X_0`$. By (4.1) $`|a(b,x)|\ge\frac1{2D}=\beta`$ for $`b\in A_x`$. Theorem 2 gives
 ```math
-C(D)L\,|X_0|<n_B\Bigl(\bigcup_{x\in X_0}(A_x-x)\Bigr)\le n_B(A-A)\le C(D)\log|A| ,
+C(D)L\,|X_0|< n_B\Bigl(\bigcup_{x\in X_0}(A_x-x)\Bigr)\le n_B(A-A)\le C(D)\log|A| ,
 ```
 that is, $`|X_0|<\frac1L\log|A|`$. $`\square`$
 

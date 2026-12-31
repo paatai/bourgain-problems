@@ -217,7 +217,7 @@ An element $`b+b'+h(b,b')`$ *contains* the letters $`b,b'`$. For $`e\ne e'`$ in 
 
 **Proof of 3.** Regard $`E`$ as a graph on the letters, and let $`E''\subset E`$ be a maximal forest, $`f=|E''|`$. A component with $`v`$ vertices has at most $`v^2/4\le(v-1)^2`$ edges, so $`|E|\le f^2`$. It remains to show that $`E''`$ is quasi-independent. Let $`\sum_{e\in E''}c_ee=0`$ with $`c_e\in\{-1,0,1\}`$, not all 0, and let $`M_a`$ be the sum of the $`c_e`$ over all $`e\in E''`$ which contain $`Z_a`$. So $`|M_a|\le k(a)`$. A nonempty forest has a leaf. So there is a largest $`a`$ with $`M_a\ne0`$, and all $`e`$ with $`c_e\ne0`$ belong to the blocks $`E_j`$, $`j\le k(a)`$. Hence
 ```math
-Z_a\le\sum_{a'<a}k(a')Z_{a'}+S_{k(a)}N_{k(a)}\le\bigl(\tfrac1{15}+\tfrac1{16}\bigr)Z_a,
+Z_a\le\sum_{a'< a}k(a')Z_{a'}+S_{k(a)}N_{k(a)}\le\bigl(\tfrac1{15}+\tfrac1{16}\bigr)Z_a,
 ```
 a contradiction.
 

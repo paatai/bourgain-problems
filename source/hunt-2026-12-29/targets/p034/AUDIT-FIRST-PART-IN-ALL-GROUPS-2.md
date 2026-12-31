@@ -313,7 +313,7 @@ and the sum tends to $`0`$ for $`n\to\infty`$. With $`N_\delta(A_n)\ge\frac\kapp
 *The sets $`X_i`$ are tight,* that is, $`\tau^*(X_i)=r(X_i)`$. If $`\tau^*+\varepsilon(1_x-1_y)\in B`$ for small $`\varepsilon>0`$, then maximality gives $`1/\rho(x)\le1/\rho(y)`$. So the smallest tight set which contains $`x`$ is contained in $`\{\rho\le\rho(x)\}`$, and $`X_i`$ is a union of tight sets, hence tight. *$`\tau^*`$ is optimal for all convex functions at the same time.* Let $`g`$ be convex on $`(0,\infty)`$ and $`\tau\in B`$ positive. As $`\tau(X_i)\le r(X_i)=\tau^*(X_i)`$ for $`i<k`$, with equality for $`i=k`$,
 
 ```math
-\sum_x\nu\,g\Bigl(\frac\tau\nu\Bigr)-\sum_x\nu\,g\Bigl(\frac{\tau^*}\nu\Bigr)\ge\sum_xg'(\rho)(\tau-\tau^*)=-\sum_{i<k}\bigl(g'(\rho_{i+1})-g'(\rho_i)\bigr)(\tau-\tau^*)(X_i)\ge0 .
+\sum_x\nu\,g\Bigl(\frac\tau\nu\Bigr)-\sum_x\nu\,g\Bigl(\frac{\tau^*}\nu\Bigr)\ge\sum_xg'(\rho)(\tau-\tau^*)=-\sum_{i< k}\bigl(g'(\rho_{i+1})-g'(\rho_i)\bigr)(\tau-\tau^*)(X_i)\ge0 .
 ```
 
 For $`g(s)=s^2`$ the minimiser is the lexicographically optimal base with respect to $`\nu`$ (Fujishige; Theorem 19 of his survey); so $`\tau^*`$ is this base. *Principal partition.* For $`\rho_i\le\lambda\le\rho_{i+1}`$ and every $`X`$ we have $`r(X)-\lambda\nu(X)\ge\tau^*(X)-\lambda\nu(X)\ge\tau^*(X_i)-\lambda\nu(X_i)=r(X_i)-\lambda\nu(X_i)`$. So the $`X_i`$ are minimisers of $`r-\lambda\nu`$, and the $`D_i`$ are unions of pieces of the principal partition.

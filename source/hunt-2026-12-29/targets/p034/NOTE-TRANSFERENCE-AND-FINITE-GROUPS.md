@@ -157,7 +157,7 @@ For $`u\in\{0,3rg,2\cdot3rg,\dots,r\cdot3rg\}`$ consider the blocks $`[u+Lm,u+L(
 
 So $`D_r(q)`$ is the union of $`r(r+1)`$ sets $`D^{\iota,u}`$ of numbers $`a`$ for which $`\iota`$ and $`u`$ have the properties described. Fix $`\iota`$ and $`u`$. Since $`0\le u<L`$, only blocks with $`m\ge-1`$ contain integers $`j\ge0`$. For $`m\ge-1`$ let $`B_m\subsetℤ`$ be the set of all sums $`\sum n_jq^j`$ over the integers $`j\ge0`$ with $`u+Lm+rg\le j<u+L(m+1)-rg`$, where $`n_j\inℤ`$, $`\sum|n_j|\le r`$. Then $`0\in B_m=-B_m`$, $`|B_m|\le(2r+1)^L`$, and every $`a\in D^{\iota,u}`$ is a sum $`\sum_mx_m`$ with $`x_m\in B_m`$ and at most $`r`$ of the $`x_m`$ different from $`0`$. Such representations are unique: suppose that $`\sum_mx_m=\sum_mx_m'`$ with $`x_m,x_m'\in B_m`$, almost all $`0`$, and $`(x_m)\ne(x_m')`$, and let $`m`$ be the largest index with $`x_m\ne x_m'`$. The integer $`x_m-x_m'\ne0`$ is a multiple of $`q^{j_0}`$, where $`j_0=\max(0,u+Lm+rg)`$, so $`|x_m-x'_m|\ge q^{u+Lm+rg}`$. On the other hand
 ```math
-\sum_{m'<m}|x_{m'}-x'_{m'}|\le\sum_{m'<m}2r\,q^{u+L(m'+1)-rg-1}\le4r\,q^{u+Lm-rg-1},
+\sum_{m'< m}|x_{m'}-x'_{m'}|\le\sum_{m'< m}2r\,q^{u+L(m'+1)-rg-1}\le4r\,q^{u+Lm-rg-1},
 ```
 because $`\sum_{l\ge0}q^{-Ll}\le2`$. This is smaller than $`q^{u+Lm+rg}`$, since $`q^{2rg+1}\ge2\cdot4^r>4r`$. This is a contradiction.
 

@@ -153,7 +153,7 @@ The sum over $`J`$ is at most $`c/8`$. Hence for every $`t`$ the coefficients co
 ```
 Take the Haar probability measure on $`G^{ℕ}`$. The coordinates are independent, so
 ```math
-𝔼 X_{j,j}=\int_G𝔼\bigl[(p_jg_j)(x-t_j)\bigr]\prod_{i<j}𝔼\bigl[g_i(x-t_i)\bigr]dx=\int p_jg_j\,dx>c .
+𝔼 X_{j,j}=\int_G𝔼\bigl[(p_jg_j)(x-t_j)\bigr]\prod_{i< j}𝔼\bigl[g_i(x-t_i)\bigr]dx=\int p_jg_j\,dx>c .
 ```
 Hence $`𝔼|X_j|>\frac{15}{16}c`$. Let $`\Omega_j=\{|X_j|\ge c/4\}`$. As $`|X_j|\le\frac98`$, we get $`\frac{15}{16}c\le\frac c4+\frac98P(\Omega_j)`$, so $`P(\Omega_j)\ge\frac{11}{18}c>\frac c2`$.
 

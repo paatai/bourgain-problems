@@ -451,11 +451,11 @@ by (8.2) and (8.3) we get then (8.1) with $`C_5=2048+10(1+r)`$. Here $`Q_1,\dots
 
 *Small neighbourhoods.* Let $`V_1=G`$, and for $`2\le j\le s`$ let
 ```math
-V_j=\bigl\{v\in G:\ |g(v)-1|\le2^{i-j}/100\ \text{ for all }g\in Q_i,\ 1\le i<j\bigr\} .
+V_j=\bigl\{v\in G:\ |g(v)-1|\le2^{i-j}/100\ \text{ for all }g\in Q_i,\ 1\le i< j\bigr\} .
 ```
 For $`1\le i<j`$ divide $`𝕋`$ into $`a_{ij}=\lceil700\cdot2^{j-i}\rceil`$ arcs of equal length $`2\pi/a_{ij}\le2^{i-j}/100`$. So *G* is the union of $`\prod_{i<j}a_{ij}^{n_i}`$ Borel sets *Y* such that $`|g(x)-g(y)|\le2^{i-j}/100`$ for $`x,y\in Y`$, $`g\in Q_i`$, $`i<j`$. One of these sets has measure at least $`\prod_{i<j}a_{ij}^{-n_i}`$, and $`Y-y\subset V_j`$ for $`y\in Y`$. Since $`n_i\le r^{-(j-i)}n_j`$ and $`\log a_{ij}\le7+(j-i)`$,
 ```math
-\log\frac1{|V_j|}\le\sum_{i<j}n_i\log a_{ij}\le n_j\sum_{t\ge1}r^{-t}(7+t)\le\frac{n_j}{512},
+\log\frac1{|V_j|}\le\sum_{i< j}n_i\log a_{ij}\le n_j\sum_{t\ge1}r^{-t}(7+t)\le\frac{n_j}{512},
 ```
 if the absolute constant $`r`$ is large enough; for example $`r=5000`$ will do, since the sum is $`\frac7{r-1}+\frac r{(r-1)^2}`$. This fixes $`r`$.
 

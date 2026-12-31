@@ -242,11 +242,11 @@ then (6.1) holds with $`C_5=8D+\frac{5(1+r)}{4\theta}`$. Here $`n_1\ge2D`$ and $
 
 *Small neighbourhoods.* Let $`\varepsilon=\theta/10`$, $`W_1=G`$, and for $`2\le j\le s`$ let
 ```math
-W_j=\bigl\{v\in G:\ |\gamma(v)-1|\le2^{i-j}\varepsilon\ \text{ for all }\gamma\in Q_i,\ 1\le i<j\bigr\} .
+W_j=\bigl\{v\in G:\ |\gamma(v)-1|\le2^{i-j}\varepsilon\ \text{ for all }\gamma\in Q_i,\ 1\le i< j\bigr\} .
 ```
 For $`1\le i<j`$ divide $`𝕋`$ into $`a_{ij}=\lceil7\cdot2^{j-i}/\varepsilon\rceil`$ arcs of equal length $`2\pi/a_{ij}\le2^{i-j}\varepsilon`$. So *G* is the union of $`\prod_{i<j}a_{ij}^{n_i}`$ Borel sets *Y* such that $`|\gamma(x)-\gamma(y)|\le2^{i-j}\varepsilon`$ for $`x,y\in Y`$, $`\gamma\in Q_i`$, $`i<j`$. One of these sets has measure at least $`\prod_{i<j}a_{ij}^{-n_i}`$, and $`Y-y\subset W_j`$ for $`y\in Y`$. Since $`n_i\le r^{-(j-i)}n_j`$ and $`\log a_{ij}\le\log(8/\varepsilon)+(j-i)`$,
 ```math
-\log\frac1{|W_j|}\le\sum_{i<j}n_i\log a_{ij}\le n_j\sum_{m\ge1}r^{-m}\bigl(\log(8/\varepsilon)+m\bigr)\le\frac{3n_j}{8D},
+\log\frac1{|W_j|}\le\sum_{i< j}n_i\log a_{ij}\le n_j\sum_{m\ge1}r^{-m}\bigl(\log(8/\varepsilon)+m\bigr)\le\frac{3n_j}{8D},
 ```
 if *r* is large enough, depending only on *D*. This fixes *r*.
 

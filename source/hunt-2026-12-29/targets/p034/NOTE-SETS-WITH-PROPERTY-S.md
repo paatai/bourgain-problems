@@ -184,7 +184,7 @@ Indeed, the left side is the supremum over $`a\in𝕋^{X_1}`$ of $`|R(a,y)|`$, $
 
 *Case B: some $`x_0\in X`$ has more than $`M`$ partners.* Let $`a=\lceil\theta d\rceil`$, $`k=\lceil\theta d/2\rceil`$. For each partner $`x`$ of $`x_0`$ there are at least $`\binom ak`$ sets $`Q\subset P_x\cap P_{x_0}`$ with $`|Q|=k`$. There are $`\binom dk`$ sets $`Q\subset P_{x_0}`$ of size $`k`$. So some $`Q\subset P_{x_0}`$, $`|Q|=k`$, is contained in $`P_x`$ for at least
 ```math
-M\binom ak\Big/\binom dk=M\prod_{i<k}\frac{a-i}{d-i}\ \ge\ M(\theta/2)^k\ \ge\ \exp\Bigl(\tfrac{\delta_1^2d}8-\bigl(\tfrac{\theta d}2+1\bigr)\log\tfrac2\theta\Bigr)\ \ge\ \exp\Bigl(\tfrac{3\delta_1^2d}{32}-\log\tfrac2\theta\Bigr)
+M\binom ak\Big/\binom dk=M\prod_{i< k}\frac{a-i}{d-i}\ \ge\ M(\theta/2)^k\ \ge\ \exp\Bigl(\tfrac{\delta_1^2d}8-\bigl(\tfrac{\theta d}2+1\bigr)\log\tfrac2\theta\Bigr)\ \ge\ \exp\Bigl(\tfrac{3\delta_1^2d}{32}-\log\tfrac2\theta\Bigr)
 ```
 elements $`x\in X`$ (here $`a-i\ge a-k+1\ge\theta d/2`$). If $`d`$ is large this is at least $`jk`$. Let $`X'`$ be a set of exactly $`jk`$ such $`x`$, $`P'_x=Q`$ and $`d'=k`$. Let $`\varepsilon_{xp}`$, $`x\in X'`$, $`p\in Q`$, be independent and uniform. By (4.2) the probability that (4.3) fails for some pair is at most $`\frac12(jk)^2\cdot4\exp(-\delta_1^2k/2)\le1/4`$ if $`k`$ is large. The set $`\bigcup Q`$ has at most $`(j-1)k\le(j-1)|X'|`$ elements, so (4.5) can be applied with $`X_1=X'`$, $`P^1_x=Q`$. Hence some choice satisfies (4.3) and (4.4).
 

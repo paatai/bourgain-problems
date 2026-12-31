@@ -214,7 +214,7 @@ By Lemma 3 $`\Lambda'`$ is then a Sidon set, and so is $`\Lambda`$, because $`\L
 
 Let $`D\ge p-1`$ and suppose that $`|A_0|>D\dim\mathrm{span}\,A_0`$ for some finite nonempty $`A_0\subset\Lambda'`$. Among all finite-dimensional subspaces $`U\subset\Gamma`$ with $`|\Lambda'\cap U|>D\dim U`$ (such as $`\mathrm{span}\,A_0`$) let $`W`$ be one of smallest dimension $`m`$. As $`0\notin\Lambda'`$, we have $`|\Lambda'\cap U|\le p-1\le D`$ if $`\dim U=1`$ and $`\Lambda'\cap U=\emptyset`$ if $`U=\{0\}`$; so $`m\ge2`$. By the choice of $`W`$
 ```math
-|\Lambda'\cap U|\le D\dim U\qquad\text{for every subspace }U\subset\Gamma\text{ with }\dim U<m.\qquad(5.1)
+|\Lambda'\cap U|\le D\dim U\qquad\text{for every subspace }U\subset\Gamma\text{ with }\dim U< m.\qquad(5.1)
 ```
 
 *(a) For $`\psi\in\Gamma`$ and $`V_\psi=W+𝔽_p\psi`$ we have $`|\Lambda'\cap V_\psi|\le(p^2+p+1)Dm`$.* Let $`M=\dim V_\psi\in\{m,m+1\}`$, and let $`U`$ be a uniformly distributed random subspace of $`V_\psi`$ of dimension $`m-1`$. Since the linear automorphisms of $`V_\psi`$ act transitively on $`V_\psi\setminus\{0\}`$, every $`v\in V_\psi\setminus\{0\}`$ belongs to $`U`$ with probability $`(p^{m-1}-1)/(p^M-1)`$. Taking expectations in (5.1) and using $`0\notin\Lambda'`$ we get
@@ -238,7 +238,7 @@ m\le32\,\delta^{-2}\,m\log2\le k\le32\,\delta^{-2}(m\log p+\log4)+1\le C_p\,\del
 ```
 where $`C_p`$ depends only on $`p`$. In particular $`|S|/k\le|S|/m\le|\Psi|((p^2+p+1)D+|\Phi|+1)`$, and we get
 ```math
-Dm<n\le2C_p\,\delta^{-2}\,m\,\log\Bigl(e\bigl(1+4|\Psi|\,((p^2+p+1)D+|\Phi|+1)\bigr)\Bigr).
+Dm< n\le2C_p\,\delta^{-2}\,m\,\log\Bigl(e\bigl(1+4|\Psi|\,((p^2+p+1)D+|\Phi|+1)\bigr)\Bigr).
 ```
 After division by $`m`$ the right side grows only logarithmically in $`D`$. So the inequality is false for all $`D\ge D_0`$, where $`D_0\ge p-1`$ depends only on $`p`$, $`\delta`$, $`|\Phi|`$ and $`|\Psi|`$. Hence for $`D=D_0`$ our assumption leads to a contradiction. $`\square`$
 

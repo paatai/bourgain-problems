@@ -273,7 +273,7 @@ With probability at least $`1-\frac38\ge\frac12`$ the events in (a), (b), (d) oc
 
 **4.3 Proof of (b), if $`p_n\le C_0n^{-\alpha}`$.** Note $`P_n\le n`$. For $`i=1,2,\dots`$ let $`\delta_i=1/(i+1)`$, $`K_i=\max(1,K_{\delta_i})`$ and $`r_i=n(\delta_i,K_i)`$, with the numbers from 4.2. Let $`n_0=1`$. We choose integers $`n_1<n_2<\cdots`$ one after the other with
 ```math
-n_i>n_{i-1}^2,\qquad n_i\ge\max(r_i,4),\qquad\sum_{\sqrt{n_i}<m\le n_i}p_m\ge K_iC_2\log(n_i+1).\qquad(4.2)
+n_i>n_{i-1}^2,\qquad n_i\ge\max(r_i,4),\qquad\sum_{\sqrt{n_i}< m\le n_i}p_m\ge K_iC_2\log(n_i+1).\qquad(4.2)
 ```
 Suppose that $`n_{i-1}`$ has been chosen. Let $`B`$ be a number with $`B\log2>\max(n_{i-1}^2,r_i,3)`$ and $`B\ge4K_iC_2`$. By hypothesis there are integers $`n\ge2`$ with $`P_n\ge B\log n`$; let $`n_i`$ be the smallest one. As $`P_n\le n`$, we have $`n_i\ge B\log2`$, which gives the first two conditions in (4.2). Let $`n'=\lfloor\sqrt{n_i}\rfloor`$; so $`2\le n'<n_i`$, and by the minimality $`P_{n'}<B\log n'\le\frac12B\log n_i`$. Hence the sum in (4.2), which is $`P_{n_i}-P_{n'}`$, is at least $`\frac12B\log n_i\ge2K_iC_2\log n_i\ge K_iC_2\log(n_i+1)`$.
 

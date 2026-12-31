@@ -190,7 +190,7 @@ A positive answer would give good partitions for each single set $`T`$. It is no
 
 **Example 3 (refining step by step).** Let $`0<\eta\le1`$. Consider sequences $`\psi_1,\psi_2,\dots`$ in $`T_n`$ in which no character is controlled by the preceding ones, in the sense that for every $`i`$ there is $`z\in𝕋^n`$ with
 ```math
-|\psi_j(z)-1|\le\tfrac\eta{10}\quad(j<i),\qquad|\psi_i(z)-1|>\eta .
+|\psi_j(z)-1|\le\tfrac\eta{10}\quad(j< i),\qquad|\psi_i(z)-1|>\eta .
 ```
 *Every such sequence that cannot be prolonged has more than $`e^{cn}`$ members, if $`n\ge n_0`$; here $`c=10^{-4}`$ and $`n_0`$ is an absolute constant.* This is much more than the rank (2.3).
 

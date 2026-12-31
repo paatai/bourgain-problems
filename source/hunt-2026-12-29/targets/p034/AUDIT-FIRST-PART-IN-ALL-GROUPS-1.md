@@ -115,7 +115,7 @@ Let $`S'\subset\Gamma`$ be nonempty, $`n=|S'|`$. For $`X\subset G`$ let $`r(X)`$
 
 **5.2. Upper bound: $`J(w\,\mathrm{span}(S'))\le\Theta^*`$ for all $`w>0`$.** Let $`W=w\,\mathrm{span}(S')`$ and $`\tau(X)=\int_X𝒦_W(x,x)\,d\nu=\|1_XP_W\|_{HS}^2`$. The norm of $`1_XP_W`$ is at most $`1`$ and its rank is $`r(X)`$; so $`\tau(X)\le r(X)`$, and $`\tau(G)=n`$. From $`\log s\le s-1`$ with $`s=𝒦_W(x,x)/\lambda_i`$ on $`Y_i`$ and from $`\nu(Y_i)=d_i/\lambda_i`$ we get, by partial summation,
 ```math
-J(W)-\Theta^*\le\sum_i\frac{\tau(Y_i)-d_i}{\lambda_i}=\sum_{i<l}\bigl(\tau(X_i)-r(X_i)\bigr)\Bigl(\frac1{\lambda_i}-\frac1{\lambda_{i+1}}\Bigr)\le0 .
+J(W)-\Theta^*\le\sum_i\frac{\tau(Y_i)-d_i}{\lambda_i}=\sum_{i< l}\bigl(\tau(X_i)-r(X_i)\bigr)\Bigl(\frac1{\lambda_i}-\frac1{\lambda_{i+1}}\Bigr)\le0 .
 ```
 The same is true for limits $`W`$ of such spaces, and then equality holds only if $`𝒦_W(x,x)=\lambda_i`$ on $`Y_i`$ for all $`i`$.
 
@@ -125,7 +125,7 @@ M(t)=\sum_{x\in Y_i}e^{t_x}u_xu_x^*,\qquad\Phi(t)=\log\det M(t)-\lambda_i\sum_{x
 ```
 By Cauchy–Binet $`\det M(t)\ge c_0\max_B\exp\sum_{x\in B}t_x`$ with $`c_0>0`$, where $`B`$ runs over the sets for which $`(u_x)_{x\in B}`$ is a basis. Let $`t_1\ge\dots\ge t_m`$ be the values in decreasing order, at the points $`x_1,\dots,x_m`$. The greedy basis has $`r_i(\{x_1,\dots,x_j\})`$ elements among the first $`j`$ points. By partial summation, and since $`d_i=\lambda_i\nu(Y_i)`$,
 ```math
-\Phi(t)\ge\log c_0+\sum_{j<m}(t_j-t_{j+1})\bigl(r_i(\{x_1,\dots,x_j\})-\lambda_i\nu(\{x_1,\dots,x_j\})\bigr)\ge\log c_0+\varepsilon(t_1-t_m),\qquad\varepsilon>0 .
+\Phi(t)\ge\log c_0+\sum_{j< m}(t_j-t_{j+1})\bigl(r_i(\{x_1,\dots,x_j\})-\lambda_i\nu(\{x_1,\dots,x_j\})\bigr)\ge\log c_0+\varepsilon(t_1-t_m),\qquad\varepsilon>0 .
 ```
 $`\Phi`$ does not change if a constant is added to $`t`$. So $`\Phi`$ has a minimum. There $`e^{t_x}u_x^*M(t)^{-1}u_x=\lambda_i\nu(x)`$ for all $`x\in Y_i`$. With $`w(x)^2=e^{t_x}/\nu(x)`$ this says that the kernel of $`wV_i\subset L^2(Y_i,\nu)`$ is equal to $`\lambda_i`$ on the diagonal.
 
@@ -172,7 +172,7 @@ Divide by $`\rho(y)`$ and integrate over $`y`$: by (2.5) both sides become $`\in
 
 *$`\Theta`$.* By Jensen on $`H`$ and on $`G\setminus H`$, and by $`\tau(H)\le r(H)=|V(S)|`$ (5.2),
 ```math
-\Theta(S)\le\max\Bigl\{p\log\frac xp+(1-p)\log\frac{|S|-x}{1-p}:\ 0<x<|S|,\ x\le|V(S)|\Bigr\}.
+\Theta(S)\le\max\Bigl\{p\log\frac xp+(1-p)\log\frac{|S|-x}{1-p}:\ 0< x<|S|,\ x\le|V(S)|\Bigr\}.
 ```
 The weights which are constant on $`H`$ and on $`G\setminus H`$ show that this is an equality: for them the kernel on the diagonal is $`x/p`$ on $`H`$ and $`(|S|-x)/(1-p)`$ on $`G\setminus H`$ with $`x=|V_2(S)|+\theta\,(|V(S)|-|V_2(S)|)`$, and $`\theta`$ takes all values in $`(0,1)`$. So $`\Theta(S)=\log|S|`$ if $`p|S|\le|V(S)|`$, and $`\Theta(S)=p\log\frac{|V(S)|}p+(1-p)\log\frac{|V_2(S)|}{1-p}`$ if $`p|S|>|V(S)|`$. In the second case the supremum is not attained if $`V_2(S)\ne V(S)`$. In all cases $`\Theta(S)`$ is at least the second expression, if $`V_2(S)\ne\emptyset`$.
 

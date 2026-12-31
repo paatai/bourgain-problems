@@ -111,7 +111,7 @@ Hence every $`b`$ belongs to at most $`\beta^{-2}`$ of the sets $`A_x`$. So for 
 
 *Step 2: partners.* Call $`x\ne x'`$ in $`X`$ *partners* if $`\mathrm{ov}(A^1_x,A^1_{x'})\ge\theta d`$. We claim that every $`x_0\in X`$ has fewer than $`M`$ partners. Let $`x_1,\dots,x_l`$ be partners of $`x_0`$. For each $`i`$ there are $`v'_i\in\Gamma`$ and $`s_i=\pm1`$ such that $`Q_i=\{b\in A^1_{x_0}:b+v'_i\in s_iA^1_{x_i}\}`$ has at least $`\theta d`$ elements. We have $`|Q_i|\ge\theta d\ge\theta_1d_1`$ and $`|Q_i|\ge2N_1`$. So the proportion of the $`N_1`$-element subsets of $`A^1_{x_0}`$ which are contained in $`Q_i`$ is
 ```math
-\prod_{j<N_1}\frac{|Q_i|-j}{d_1-j}\ge\Bigl(\frac{|Q_i|-N_1}{d_1}\Bigr)^{N_1}\ge\Bigl(\frac{\theta_1}2\Bigr)^{N_1}.
+\prod_{j< N_1}\frac{|Q_i|-j}{d_1-j}\ge\Bigl(\frac{|Q_i|-N_1}{d_1}\Bigr)^{N_1}\ge\Bigl(\frac{\theta_1}2\Bigr)^{N_1}.
 ```
 Hence some $`N_1`$-element set $`Q\subset A^1_{x_0}`$ is contained in $`Q_i`$ for at least $`l(\theta_1/2)^{N_1}`$ indices $`i`$, and for at least half of these $`s_i`$ has the same value $`s`$. Let $`I`$ be this set of indices. For $`i\in I`$ we have $`sv'_i+sQ\subset A^1_{x_i}`$. The elements $`sv'_i`$, $`i\in I`$, are pairwise distinct, because the sets $`A^1_{x_i}`$ are pairwise disjoint and $`Q\ne\emptyset`$. So $`\Lambda`$ contains the set $`\{sv'_i:i\in I\}+sQ`$. By the choice of $`N_1`$ we have $`|I|<N_1`$, that is $`\frac l2(\theta_1/2)^{N_1}<N_1`$ and $`l<M`$.
 

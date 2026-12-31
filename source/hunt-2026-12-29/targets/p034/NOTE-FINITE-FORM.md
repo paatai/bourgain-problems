@@ -74,7 +74,7 @@ In B2 and B3 the elements of $`C_i`$ can have any length with respect to any bas
 
 For a trigonometric polynomial $`q`$ let $`\|q\|_A=\sum|\hat q|`$, and $`q_t(x)=q(x+t)`$. We choose inductively $`F_j,p_j,g_j,t_j`$ and trigonometric polynomials $`G_j\ge0`$. Let $`G_0=1`$. If $`G_0,\dots,G_{j-1}`$ and $`F_i,p_i`$ $`(i<j)`$ have been chosen, let
 ```math
-\delta_j=\frac{2^{-j}c}{4\,\|G_{j-1}\|_A\,(1+\max_{i<j}\|p_i\|_A)},\qquad \Phi_j=\bigcup_{i<j}F_i ,
+\delta_j=\frac{2^{-j}c}{4\,\|G_{j-1}\|_A\,(1+\max_{i< j}\|p_i\|_A)},\qquad \Phi_j=\bigcup_{i< j}F_i ,
 ```
 (the maximum over the empty set is $`0`$; by (3.1) below for the smaller indices $`\hat G_{j-1}(0)\ge1-\frac c4\ge\frac34`$, so $`G_{j-1}\ne0`$), and let $`F_j,p_j,g_j`$ be $`F,p,g`$ as above for $`\delta=\delta_j`$, $`\Phi=\Phi_j`$. Since $`\int_G\int_GG_{j-1}(x)g_j(x+t)p_j(x+t)\,dx\,dt=\hat G_{j-1}(0)\int g_jp_j`$, there is $`t_j`$ with
 ```math
@@ -82,7 +82,7 @@ For a trigonometric polynomial $`q`$ let $`\|q\|_A=\sum|\hat q|`$, and $`q_t(x)=
 ```
 Put $`G_j=G_{j-1}(g_j)_{t_j}`$. The coefficients of $`(g_j)_{t_j}`$ are $`1`$ at $`0`$ and at most $`\delta_j`$ in modulus elsewhere, so
 ```math
-|\hat G_j(\chi)-\hat G_{j-1}(\chi)|\le\delta_j\|G_{j-1}\|_A\le\frac{2^{-j}c}{4(1+\max_{i<j}\|p_i\|_A)}\qquad(\chi\in\Gamma).\qquad(3.1)
+|\hat G_j(\chi)-\hat G_{j-1}(\chi)|\le\delta_j\|G_{j-1}\|_A\le\frac{2^{-j}c}{4(1+\max_{i< j}\|p_i\|_A)}\qquad(\chi\in\Gamma).\qquad(3.1)
 ```
 By (3.1) the functions $`\hat G_j`$ converge uniformly, $`|\hat G_j(0)-1|\le\frac14`$, and the measures $`G_jdx\ge0`$ converge weak* to a measure $`\mu\ge0`$ with $`\hat\mu=\lim\hat G_j`$ uniformly on $`\Gamma`$; hence $`\hat\mu\in c_0(\Gamma)`$. Put $`P_j=(p_j)_{t_j}\in C_{F_j}`$; then $`\|P_j\|_\infty\le1`$, $`\|P_j\|_A=\|p_j\|_A`$, and by (3.1) for the indices larger than $`j`$
 ```math
