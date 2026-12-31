@@ -18,7 +18,7 @@ The proof is that of Part 8 with three changes. The cells of the chain get longe
 ```
 *a function $`u_0^*\in𝒦_\kappa`$ and $`\varepsilon_0=\varepsilon_0(\kappa)>0`$, and for every $`0<\varepsilon\le\varepsilon_0`$ there are a number*
 ```math
-0<T_\varepsilon\le\varepsilon^{-1}\exp\big((\log\tfrac1\varepsilon)^{2/3}\big)\qquad(47.1)
+0< T_\varepsilon\le\varepsilon^{-1}\exp\big((\log\tfrac1\varepsilon)^{2/3}\big)\qquad(47.1)
 ```
 *and a solution $`u^\varepsilon\in C^\infty([0,T_\varepsilon]\times𝕋)`$ of (33.2) with*
 
@@ -86,7 +86,7 @@ As in 34.1 let $`P_i`$ be the point of $`\{𝗁\le\frac12\}`$ at which $`P\cdot 
 
 For $`j\ge0`$ let $`\lambda_j=\log_2(j+1)`$ and
 ```math
-r_j=\max\big(5,\lfloor\tfrac12\lambda_j\rfloor\big),\quad\beta_j=2^{r_j+1},\quad L_j=2\beta_j+1,\quad s_j=\sum_{i<j}L_i,\quad𝖼_j=\frac{\beta_j}{64},\quad\rho_j=2^{-\lambda_j^2/8}.\qquad(49.1)
+r_j=\max\big(5,\lfloor\tfrac12\lambda_j\rfloor\big),\quad\beta_j=2^{r_j+1},\quad L_j=2\beta_j+1,\quad s_j=\sum_{i< j}L_i,\quad𝖼_j=\frac{\beta_j}{64},\quad\rho_j=2^{-\lambda_j^2/8}.\qquad(49.1)
 ```
 For $`j\le4094`$ we have $`r_j=5`$, $`\beta_j=64`$, $`L_j=129`$, $`𝖼_j=1`$; these are the numbers of the chain $`\nu=0`$ in Part 8. We use the following facts.
 
@@ -208,7 +208,7 @@ the affine space $`\{J^0+\Delta(P)\}`$ is invariant, and for $`P`$ and $`X=(d_0,
 ```
 This gives a Hamiltonian $`𝖧=𝗁(P)-V(P,X)`$ of the form (34.2) with
 ```math
-\begin{gathered}U_j=\tfrac\varepsilon{1536}\kappa^{\beta_j+2\beta_{j+1}-2}\tilde J_{S(D_j)}\tilde J_{S(D_{j+1})}^2\ (j<m),\quad U_m=\tfrac\varepsilon{1536}\kappa^{\beta_{m+1}-1}\rho\,\tilde J_{S(Y_{m+1})},\\ W_j=\tfrac\varepsilon{1536}\kappa^{3\beta_j+2\beta_{j+1}-2}\tilde J_{S(D_j)}\tilde J_{S(Y_j)}^2\tilde J_{S(Y_{j+1})}^2,\\ 𝗁(P)=\tfrac12|P|_{𝖼}^2-\frac{V_3(\kappa\tilde J(P))-V_3(\kappa J^0)}{1536\,\kappa^2}+\sum_{j=0}^m\big[U_j(P)-U_j(0)+W_j(P)-W_j(0)\big].\end{gathered}\qquad(51.4)
+\begin{gathered}U_j=\tfrac\varepsilon{1536}\kappa^{\beta_j+2\beta_{j+1}-2}\tilde J_{S(D_j)}\tilde J_{S(D_{j+1})}^2\ (j< m),\quad U_m=\tfrac\varepsilon{1536}\kappa^{\beta_{m+1}-1}\rho\,\tilde J_{S(Y_{m+1})},\\ W_j=\tfrac\varepsilon{1536}\kappa^{3\beta_j+2\beta_{j+1}-2}\tilde J_{S(D_j)}\tilde J_{S(Y_j)}^2\tilde J_{S(Y_{j+1})}^2,\\ 𝗁(P)=\tfrac12|P|_{𝖼}^2-\frac{V_3(\kappa\tilde J(P))-V_3(\kappa J^0)}{1536\,\kappa^2}+\sum_{j=0}^m\big[U_j(P)-U_j(0)+W_j(P)-W_j(0)\big].\end{gathered}\qquad(51.4)
 ```
 
 ### 51.3 The hypotheses of Proposition 48.1

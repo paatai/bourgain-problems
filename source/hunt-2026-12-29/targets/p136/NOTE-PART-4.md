@@ -52,9 +52,9 @@ F_{2j}=\sum_{n,m\in(ℤ^d)^j,\ \sum n_i=\sum m_i}f_{n,m}\,u_{n_1}\cdots u_{n_j}\
 
 * *Almost every $`𝖦`$ satisfies (DC).* $`\mathrm{tr}(𝖦S)=\sum_ig_{ii}S_{ii}+2\sum_{i<j}g_{ij}S_{ij}`$ is a linear form with integer coefficients in the $`d_*=d(d+1)/2`$ numbers $`g_{ij}`$, $`i\le j`$. The set of all $`𝖦`$ in a ball for which (DC) fails for a given $`S`$ has measure $`\le C\gamma|S|^{-\tau-1}`$, and $`\sum_S|S|^{-\tau-1}<\infty`$ for $`\tau>d_*-1`$. So (DC) holds for almost every $`𝖦`$ with every $`\tau\ge1`$, $`\tau>d_*-1`$.
 * *Explicit examples.* Let $`\vartheta_1,\dots,\vartheta_{d_*}`$ be a basis of a real number field of degree $`d_*`$, and let the numbers $`g_{ii}`$ and $`2g_{ij}`$ $`(i<j)`$ be these $`\vartheta`$'s in some order. If $`𝖦`$ is positive definite, (DC) holds with $`\tau=\max(1,d_*-1)`$. (Such examples exist for every $`d`$: multiply the basis elements which are used for the $`g_{ii}`$ by a large integer, after a choice of their signs.) For instance, for $`d=2`$ and $`\theta=2^{1/3}`$ the form
-  ```math
-  \omega_n=n_1^2+\theta\,n_1n_2+\theta^2n_2^2
-  ```
+
+  $`\displaystyle \omega_n=n_1^2+\theta\,n_1n_2+\theta^2n_2^2`$
+
   satisfies (DC) with $`\tau=2`$: for integers $`(k_1,k_2,k_3)\ne0`$ the number $`k_1+k_2\theta+k_3\theta^2`$ is not $`0`$, its norm is a non-zero integer, and the norm is the product of this number and of $`|k_1+k_2\theta\zeta+k_3\theta^2\zeta^2|^2\le C|k|^2`$, $`\zeta=e^{2\pi i/3}`$. The general case is the same, up to a common denominator.
 * For $`d=1`$ and $`𝖦=1`$, (DC) is trivial.
 * (DC) fails for every torus with $`\langle𝖦p,q\rangle=0`$ for some $`p,q\inℤ^d\setminus\{0\}`$ (take $`S=p\otimes q+q\otimes p`$), in particular for the square torus and for all rectangular tori if $`d\ge2`$. These are the tori with two orthogonal frequencies: $`\langle𝖦p,q\rangle`$ is the scalar product of the frequency vectors $`(M^T)^{-1}p`$ and $`(M^T)^{-1}q`$, which are vectors of the dual lattice. They have to be excluded: for them the trivial time is $`\varepsilon^{-2}`$, and it is optimal (Proposition 19.1). A condition weaker than (DC) is considered in 19.3.

@@ -156,7 +156,7 @@ where a bracket is 1 if the condition is true and 0 otherwise. Multiply by $`b_\
 $`E_A`$ is isometric to $`\ell_\infty^{|H|}(h_q)`$ with $`h_q=\{x\in\ell_\infty^q:\sum x_i=0\}`$. Let $`\bar y=(q-1)^{-1}\sum_{i<q}y_i`$ and $`\alpha=1+2/(q-1)`$. The map
 
 ```math
-u:\ell_\infty^{q-1}\to h_q,\qquad u(y)_i=y_i-\alpha\bar y\ (i<q),\qquad u(y)_q=2\bar y
+u:\ell_\infty^{q-1}\to h_q,\qquad u(y)_i=y_i-\alpha\bar y\ (i< q),\qquad u(y)_q=2\bar y
 ```
 
 has the inverse $`x\mapsto(x_i+\alpha x_q/2)_{i<q}`$. By the row sums $`\|u\|=2`$ and $`\|u^{-1}\|\le\frac32+\frac1{q-1}`$. So

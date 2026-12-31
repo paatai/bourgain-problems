@@ -95,7 +95,7 @@ Indeed, $`u=\Phi^{-1}(v)`$ satisfies $`|u-v|_a\le C\varepsilon^3`$, hence $`||u_
 
 Let $`D=\lceil4e^{10a}\rceil\ge4`$, $`m_0=\lceil 2\log(1/\varepsilon)/\log D\rceil`$, $`N=5m_0+4`$. So
 ```math
-\varepsilon^2/D<D^{-m_0}\le\varepsilon^2,\qquad N\le C\log(1/\varepsilon). \qquad(3.1)
+\varepsilon^2/D< D^{-m_0}\le\varepsilon^2,\qquad N\le C\log(1/\varepsilon). \qquad(3.1)
 ```
 Let $`𝒦_N`$ be the set of $`k\in𝒦`$ with support in $`[0,N]`$. The space $`\{v_n=0\ \text{for}\ n\notin[0,7+N]\}`$ is invariant under the flow of $`K`$: if $`v`$ belongs to it and $`n\notin[0,7+N]`$ then $`\partial K/\partial\bar v_n=0`$ at $`v`$, because in every $`v^{2k}`$, $`\overline{v^{2k}}`$ the variable of the mode $`n`$ occurs, if at all, with a power $`\ge2`$; $`S`$ and $`|v_3|^2`$ contain only the modes $`0,\dots,6`$; and the assertion is obvious for $`E`$, $`L^2`$, $`\sum|v_n|^4`$. On this space we put
 ```math
@@ -265,7 +265,7 @@ with a measurable function $`\zeta=(\zeta_y,\zeta_p)`$ such that $`|\zeta_y(t)-y
 ```
 $`W(q)=\int_\pi^qp_0`$. Define $`\varphi(x,q)=y\cdot x+\varphi_1(x,q)`$ with
 ```math
-\varphi_1=\begin{cases} 0,&q\le\pi/2,\\ \mu\,(2q/\pi-1)\,\Sigma^s(x,\pi),&\pi/2\le q\le\pi,\\ W(q)+\mu\Sigma^s(x,q),&\pi\le q<2\pi,\\ W(q)+\mu\Sigma^u(x,q-2\pi),&2\pi<q\le3\pi,\\ A_0+\mu\,(7-2q/\pi)\,\Sigma^u(x,\pi),&3\pi\le q\le7\pi/2,\\ A_0,&q\ge7\pi/2, \end{cases}
+\varphi_1=\begin{cases} 0,&q\le\pi/2,\\ \mu\,(2q/\pi-1)\,\Sigma^s(x,\pi),&\pi/2\le q\le\pi,\\ W(q)+\mu\Sigma^s(x,q),&\pi\le q<2\pi,\\ W(q)+\mu\Sigma^u(x,q-2\pi),&2\pi< q\le3\pi,\\ A_0+\mu\,(7-2q/\pi)\,\Sigma^u(x,\pi),&3\pi\le q\le7\pi/2,\\ A_0,&q\ge7\pi/2, \end{cases}
 ```
 and $`\varphi_1(x,2\pi)=W(2\pi)`$. Note $`\tau(\pi)=0`$, $`W(3\pi)=A_0`$, so
 ```math

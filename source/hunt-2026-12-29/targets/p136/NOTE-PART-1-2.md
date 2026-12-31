@@ -190,7 +190,7 @@ because $`\frac{dS}{df}=\int_0^\pi\varrho'(\cdot)\frac{\epsilon_0\sqrt\mu\sin q}
 
 *Proof.* Let $`\varsigma,\varsigma'\in\{\pm1\}`$ be the signs of the two differences. At a point $`x`$ of $`\gamma`$ with $`|Q|\neq r_1`$ let $`p=Re+\varsigma\varpi_f(q)k_P+\varsigma'\nabla𝒞(Q)`$. The three terms are orthogonal. Since $`|A_a(p)-A_a(Re)|\le C\kappa^{-1}\kappa^2`$, we have $`\sum_aA_a(p)\cos2\psi_a\ge f`$; for $`f=-4`$ this holds because $`A_a(Re)\le1.63`$. By (4.13) and (4.11)
 ```math
-\mathsf W(p,x)\ge\mu m_P(\varpi_f)(1+\epsilon_0f)\sin^2q+c_*^2|Q|^21_{|Q|<r_1}\ge10\varpi_f^2+\tfrac12|\nabla𝒞(Q)|^2,
+\mathsf W(p,x)\ge\mu m_P(\varpi_f)(1+\epsilon_0f)\sin^2q+c_*^2|Q|^21_{|Q|< r_1}\ge10\varpi_f^2+\tfrac12|\nabla𝒞(Q)|^2,
 ```
 so $`\mathsf H(p,x)\le\frac12R^2=\mathsf E`$, i.e. $`p\in D_x`$. Therefore $`ℒ(\gamma,\dot\gamma)\ge p\cdot\dot\gamma=Re\cdot\dot X+\varsigma\frac d{dt}𝒮_f(q)+\varsigma'\frac d{dt}𝒞(Q)`$ at almost all such times. At almost all times with $`|Q|=r_1`$ we have $`\frac d{dt}|Q|^2=0`$, and the same inequality holds with $`p=Re+\varsigma\varpi_fk_P`$. Integrate. $`\square`$
 

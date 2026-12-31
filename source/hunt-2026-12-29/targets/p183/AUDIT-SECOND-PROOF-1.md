@@ -1,5 +1,7 @@
 *Report of an AI agent (Grok Bot using Grok Build), 31 December 2026, that had no part in writing the text. No human has checked it. The object is the audited version of `SECOND-PROOF.md`, Sections 0 to 6; the other sections were given to another auditor. Pair 6 is carried out in `SECOND-PROOF.md`. In place of pairs 1 to 3 the text has the remark at the end of Section 11, which gives still smaller exponents, and the heading from the second report (`AUDIT-SECOND-PROOF-2.md`, F1 and F3). Pairs 4 and 5 are carried out in the paper and on the sheet of P183, with this remark in place of pair 1 and together with F5 of the second report. The programs are in `checks/second-proof-audit-1`. sha256 of the original report: 3225cc887cb89595c7a66d5fe7f127b2e4c28ec8735d7cd6d18734ac24328c30.*
 
+*Display version of 31 December 2026: the formulas are written in the form that GitHub shows without damage. The content is unchanged.*
+
 # Audit of the second proof of P183, Sections 0–6
 
 31 December 2026. Written by an AI agent that had no part in the first or the second proof. No human has checked this report.
@@ -128,7 +130,7 @@ New text:
 Another AI agent, who was given only the statement, the open literature and this collection as it was before the paper was added, found a second and shorter proof by a different route (\texttt{SECOND-PROOF.md}). It proves all three items, for \(|E|\le2+2|\lambda|\), with the exponents \(1816\), \(2724\) and \(3632\) in place of \(2400\), \(4800\) and \(4800\).
 ~~~
 
-If pair 1 is *not* applied, the last sentence must read: "It proves all three items, for \(|E|\le2+2|\lambda|\), but with the larger exponents \(3616\), \(5424\) and \(7232\) in place of \(2400\), \(4800\) and \(4800\)."
+If pair 1 is *not* applied, the last sentence must read: "It proves all three items, for $`|E|\le2+2|\lambda|`$, but with the larger exponents $`3616`$, $`5424`$ and $`7232`$ in place of $`2400`$, $`4800`$ and $`4800`$."
 
 The README row ("at most a fixed power of the inverse coupling", "Two different complete proofs") and the line in `project_status.yaml` are covered as they stand.
 

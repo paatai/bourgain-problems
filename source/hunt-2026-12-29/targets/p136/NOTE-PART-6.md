@@ -52,7 +52,7 @@ We write $`\ell=\log\frac1\varepsilon`$. $`I_n(u)`$, $`n\ge1`$, are the actions 
 
 *such that the following holds for every $`p\ge2`$. There are $`C_p`$ and $`\varepsilon_p>0`$ such that for every $`0<\varepsilon\le\varepsilon_p`$ there are a number*
 ```math
-0<T\le\varepsilon^{-1}\,\ell^{\,1196p+2820}\qquad(33.3)
+0< T\le\varepsilon^{-1}\,\ell^{\,1196p+2820}\qquad(33.3)
 ```
 *and a solution $`u\in C^\infty([0,T]\times𝕋)`$ of (33.2) with*
 ```math
@@ -196,7 +196,7 @@ K\le\ell,\qquad\rho K^{2p+2}\le\ell^{-1},\qquad\kappa K^{7/2}\le\rho^2,\qquad\ka
 
 Let $`E=\bigcup_{j=0}^mS(D_j)\cup\bigcup_{j=0}^{m+1}S(Y_j)\cup\{s_m\}`$. Then $`\max E=24K`$. Let $`h_E`$ be the finite-dimensional space of all $`v`$ with $`v_{\pm n}=0`$ for $`n\notin E`$. *$`h_E`$ is invariant for the Hamiltonian $`H_K(I)+\varepsilon𝖯(v)`$.* For $`H_K(I)`$ this is clear. Every monomial in (35.3) whose modes are not all in $`E`$ contains at least two factors $`\zeta_n,\bar\zeta_n`$ with $`n\notin E`$, so its gradient vanishes on $`h_E`$: for $`\mathrm{Re}\,\zeta^{D_j-2D_{j+1}}`$, $`j\ge m`$, take $`n\in S(D_{j+1})`$; for $`I_{s_j}\,\mathrm{Re}\,\zeta^{Y_{j+1}}`$, $`j\ne m`$, take $`n=s_j`$; for the terms of $`R_j`$, $`j\ge m+1`$, take $`n\in S(D_j)`$. The other terms are supported in $`E`$. So on $`h_E`$ (35.6) becomes, with the forms (34.1),
 ```math
--𝖯=\sum_{j<m}I_{S(D_j)}I_{S(D_{j+1})}^2\cos e_j+I_{s_m}I_{S(Y_{m+1})}\cos e_m+\sum_{j=0}^mI_{S(D_j)}I_{S(Y_j)}^2I_{S(Y_{j+1})}^2\big[1-(1-\cos A_j)(1-\cos B_j)\big].\qquad(36.3)
+-𝖯=\sum_{j< m}I_{S(D_j)}I_{S(D_{j+1})}^2\cos e_j+I_{s_m}I_{S(Y_{m+1})}\cos e_m+\sum_{j=0}^mI_{S(D_j)}I_{S(Y_j)}^2I_{S(Y_{j+1})}^2\big[1-(1-\cos A_j)(1-\cos B_j)\big].\qquad(36.3)
 ```
 
 ### 36.3 The Hamiltonian of KdV near the origin
@@ -245,7 +245,7 @@ Since $`\sum_n(D_j)_n=\sum_n(Y_j)_n=0`$ and $`J^0`$ is constant on each of the s
 ```
 We replace $`J`$ by $`\tilde J(P)`$ in $`V_3`$ and $`𝖯`$, but not in $`|J|^2`$, and subtract the constant which makes the value at $`(P,X)=(0,0)`$ zero. This gives a Hamiltonian $`𝖧(P,X)=𝗁(P)-V(P,X)`$ of the form (34.2) with
 ```math
-\begin{gathered}U_j=\tfrac\varepsilon{192}\kappa^{22}\tilde J_{S(D_j)}\tilde J_{S(D_{j+1})}^2\ (j<m),\qquad U_m=\tfrac\varepsilon{192}\kappa^7\rho\,\tilde J_{S(Y_{m+1})},\qquad W_j=\tfrac\varepsilon{192}\kappa^{38}\tilde J_{S(D_j)}\tilde J_{S(Y_j)}^2\tilde J_{S(Y_{j+1})}^2,\\ 𝗁(P)=\tfrac12|P|^2-\frac{V_3(\kappa\tilde J)-V_3(\kappa J^0)}{192\kappa^2}+\sum_{j=0}^m\big[U_j(P)-U_j(0)+W_j(P)-W_j(0)\big],\end{gathered}\qquad(36.8)
+\begin{gathered}U_j=\tfrac\varepsilon{192}\kappa^{22}\tilde J_{S(D_j)}\tilde J_{S(D_{j+1})}^2\ (j< m),\qquad U_m=\tfrac\varepsilon{192}\kappa^7\rho\,\tilde J_{S(Y_{m+1})},\qquad W_j=\tfrac\varepsilon{192}\kappa^{38}\tilde J_{S(D_j)}\tilde J_{S(Y_j)}^2\tilde J_{S(Y_{j+1})}^2,\\ 𝗁(P)=\tfrac12|P|^2-\frac{V_3(\kappa\tilde J)-V_3(\kappa J^0)}{192\kappa^2}+\sum_{j=0}^m\big[U_j(P)-U_j(0)+W_j(P)-W_j(0)\big],\end{gathered}\qquad(36.8)
 ```
 where $`\tilde J_S=\prod_{n\in S}\tilde J_n`$. (The three kinds of terms in (36.3) have the degrees $`24`$, $`9`$ and $`40`$ in $`I`$; one divides by $`192\kappa^2`$.) As long as $`\frac12\le J_n/J_n^0\le\frac32`$ for all $`n\in E`$, (36.7) and (34.3) are the same equations.
 

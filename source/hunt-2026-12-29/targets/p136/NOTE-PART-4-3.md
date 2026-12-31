@@ -10,7 +10,7 @@ We return to $`d=1`$ and to the setting and notation of Part 1: $`\omega_n=n^2`$
 
 **Definition.** Let $`K\inℕ`$ and let $`J\in\ell^2(ℤ)`$ be real. A number $`r>0`$ is called *$`K`$-good for* $`J`$ if there is a real $`J^*\in\ell^2(ℤ)`$ with
 ```math
-|J-J^*|<r\qquad\text{and, for every }k\inℛ_K,\text{ either } k\cdot J^*=0\text{ or }|k\cdot J^*|>2Kr.\qquad(21.1)
+|J-J^*|< r\qquad\text{and, for every }k\inℛ_K,\text{ either } k\cdot J^*=0\text{ or }|k\cdot J^*|>2Kr.\qquad(21.1)
 ```
 Let $`𝒢`$ be the set of all $`v_0\in H^1(𝕋)`$ such that for every $`K\inℕ`$ there are arbitrarily small $`K`$-good numbers for $`J(v_0)=(|v_{0,n}|^2)_{n\inℤ}`$.
 
@@ -230,7 +230,7 @@ In the one-sided case $`e=p+y+z`$, so $`x_1x_2=yz`$, $`|x_1|,|x_2|\le C`$, $`q_1
 
 *Proof.* We use Section 1.3 with this $`N`$ and write $`v(t)`$ for the scaled variable, $`J(v)=(|v_n|^2)_n`$. By (1.6) $`\sum\langle n\rangle^2|J_n(v(0))-J_n|\le C\eta`$. We divide $`ℛ_K`$ into the sets $`ℛ^0=\{k\cdot J^L=0\}`$, $`ℛ^\flat=\{0<|k\cdot J^L|\le2Kr\}`$ (critical) and $`ℛ^\natural=\{|k\cdot J^L|>2Kr\}`$, and put
 ```math
-𝒰=\Big\{v\in H^1:\ \|v\|_1<4,\ |J(v)-J^L|<\tfrac32r,\ \sum_{|n|>L}\langle n\rangle^2|v_n|^2<C_3L^{5/2}r\Big\},
+𝒰=\Big\{v\in H^1:\ \|v\|_1<4,\ |J(v)-J^L|<\tfrac32r,\ \sum_{|n|>L}\langle n\rangle^2|v_n|^2< C_3L^{5/2}r\Big\},
 ```
 with a constant $`C_3\ge1`$ which depends only on $`a,\lambda,C_0,N`$ and is chosen in Step 5; $`c`$ and $`L_1`$ are chosen after $`C_3`$. We assume $`L\ge4C_3^2`$ and $`r\le1`$; then the constants $`C`$ in Steps 1 to 4 do not depend on $`C_3`$. For $`k\inℛ^\natural`$, $`v\in𝒰`$ we have $`|k\cdot(J(v)-J^L)|\le\frac32Kr<\frac34|k\cdot J^L|`$. So $`|k\cdot J(v)|\ge\frac12Kr`$ and $`\rho_k(v)=\frac{k\cdot J^L}{k\cdot J(v)}\in[\frac47,4]`$.
 
@@ -350,7 +350,7 @@ Corollary 1.2 says that for such data the actions change by $`o(\varepsilon^2)`$
 ```
 *and*
 ```math
-\big||u_4^j(T_j)|^2-|u_4^j(0)|^2\big|\ge\tfrac1{21}\varepsilon_j^2\qquad\text{for some }0<T_j\le\varepsilon_j^{-p(\varepsilon_j)} .
+\big||u_4^j(T_j)|^2-|u_4^j(0)|^2\big|\ge\tfrac1{21}\varepsilon_j^2\qquad\text{for some }0< T_j\le\varepsilon_j^{-p(\varepsilon_j)} .
 ```
 
 Together with Corollary 1.2 this gives: *for this $`F`$ and a function $`T(\varepsilon)>1`$ the actions of the solutions with the data (22.1) change by $`o(\varepsilon^2)`$ up to the time $`T(\varepsilon)`$ for all families $`(K_a)`$, uniformly in each family, if and only if there is a number $`M`$ with $`T(\varepsilon)\le\varepsilon^{-M}`$ for all small $`\varepsilon`$.* (If there is no such $`M`$, take $`p=\log T/\log\frac1\varepsilon`$.) So no time like $`\exp(\varepsilon^{-b})`$, $`b>0`$, or $`\exp\big(\log\frac1\varepsilon\cdot\log\log\log\frac1\varepsilon\big)`$ is possible for all families. An exponent $`b`$ which depends on the family does not help either: with $`p=\log\log\log\frac1\varepsilon`$ (for small $`\varepsilon`$) we obtain one family $`(K_a)`$ for which no time $`\exp(\varepsilon^{-b})`$, $`b>0`$, is possible. This concerns only the time; the size of the change is another question. The function $`F`$ is not local. For local equations the question is open, and it is also open for data $`\varepsilon v_0`$ with one fixed entire $`v_0`$.
@@ -380,7 +380,7 @@ $`\Phi`$ is the time one map of a function $`\chi\in𝒫_2`$ with $`|\chi|\le\fr
 
 Let $`a>0`$. There is $`j(a)`$ such that $`B_j\ge e^{20(a+1)}`$ and $`14e^{10a}\varepsilon_j\le c_3`$ for all $`j\ge j(a)`$. For these $`j`$ we have $`|u^j(0)|_a\le|\Phi(w^j(0))|_a\le28e^{10a}\varepsilon_j`$ by Step 2. For the finitely many $`j<j(a)`$ the number $`|u^j(0)|_a`$ is finite, because $`u^j(0)`$ is a trigonometric polynomial. So
 ```math
-K_a:=\max\Big(28\,e^{10a},\ \max_{j<j(a)}\varepsilon_j^{-1}|u^j(0)|_a\Big)<\infty
+K_a:=\max\Big(28\,e^{10a},\ \max_{j< j(a)}\varepsilon_j^{-1}|u^j(0)|_a\Big)<\infty
 ```
 has the required property. $`\square`$
 

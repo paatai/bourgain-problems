@@ -400,7 +400,7 @@ Y'=\varepsilon\,dJ_p(u)[\partial_xf(x,u)]\le\varepsilon\,𝒞_M(1+\|u\|_p^2)\le4
 ```
 So $`Y(t)\le Y_0e^{4𝒞_MT_0}`$, and
 ```math
-\|u(t)\|_p\le R':=2\,Y_0^{1/2}\,e^{2𝒞_MT_0}\qquad(0\le t<t_1).\qquad(57.9)
+\|u(t)\|_p\le R':=2\,Y_0^{1/2}\,e^{2𝒞_MT_0}\qquad(0\le t< t_1).\qquad(57.9)
 ```
 $`R'`$ depends only on $`p,f,R,T_0`$.
 
@@ -408,7 +408,7 @@ $`R'`$ depends only on $`p,f,R,T_0`$.
 
 *Conclusion.* Let $`0<\varepsilon\le\varepsilon_0`$, $`u_0`$ smooth, $`\|u_0\|_p\le R`$, and let $`u`$ be the smooth solution on the maximal interval $`[0,T^*)`$. Let $`t_1`$ be the supremum of the numbers $`t<T^*`$, $`t\le T_0/\varepsilon`$, for which $`\|u(s)\|_{p-1}\le M`$ for all $`s\in[0,t]`$. Then $`t_1>0`$. By (57.9) $`\|u(t)\|_p\le R'`$ for $`0\le t<t_1`$. So Theorem 20 can be applied on $`[0,T]`$ for every $`T<t_1`$. It gives (55.5) and, since $`𝒯(u_0)\subset𝒯_R`$,
 ```math
-\|u(t)\|_{p-1}\le(M-1)+\tfrac12=M-\tfrac12\qquad(0\le t<t_1).
+\|u(t)\|_{p-1}\le(M-1)+\tfrac12=M-\tfrac12\qquad(0\le t< t_1).
 ```
 If $`t_1=T^*`$, then $`T^*<\infty`$ and $`\|u\|_3\le\|u\|_p\le R'`$ on $`[0,T^*)`$, in contradiction to Lemma 57.4. So $`t_1<T^*`$. If $`t_1<T_0/\varepsilon`$, then $`\|u(t_1)\|_{p-1}\le M-\frac12`$, and by continuity $`\|u\|_{p-1}\le M`$ on a longer interval, in contradiction to the choice of $`t_1`$. So $`t_1=T_0/\varepsilon<T^*`$, and by continuity $`\|u(t)\|_p\le R'`$ and (55.5), with $`\min(\delta,\frac12)`$, hold for $`0\le t\le T_0/\varepsilon`$. $`\square`$
 

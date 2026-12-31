@@ -10,7 +10,7 @@ This section treats an abstract Hamiltonian system on $`ℝ^n\timesℝ^n`$. All 
 
 Let $`m\ge1`$ be an integer, $`K=m+2`$ and $`n=2m+3`$. We write the points of $`ℝ^n`$ as $`X=(d_0,\dots,d_m,y_0,\dots,y_{m+1})`$ and accordingly $`P=(P_{d_0},\dots,P_{d_m},P_{y_0},\dots,P_{y_{m+1}})`$. Consider the linear forms
 ```math
-e_j=d_j-2d_{j+1}\ (0\le j<m),\quad e_m=y_{m+1},\qquad A_j=y_{j+1}-y_j,\quad B_j=y_{j+1}+y_j-d_j\ (0\le j\le m)\qquad(34.1)
+e_j=d_j-2d_{j+1}\ (0\le j< m),\quad e_m=y_{m+1},\qquad A_j=y_{j+1}-y_j,\quad B_j=y_{j+1}+y_j-d_j\ (0\le j\le m)\qquad(34.1)
 ```
 and a Hamiltonian
 ```math
@@ -111,7 +111,7 @@ where $`s`$ is the arc length and $`\phi`$ the angle between the tangent vector 
 
 $`z=d_0`$, $`e=(e_0,\dots,e_m)`$ and $`y=(y_0,\dots,y_m)`$ are linear coordinates on $`ℝ^n`$: we have $`y_{m+1}=e_m`$ and, by induction,
 ```math
-d_j=2^{-j}z-\sum_{i<j}2^{i-j}e_i\qquad(0\le j\le m).\qquad(34.10)
+d_j=2^{-j}z-\sum_{i< j}2^{i-j}e_i\qquad(0\le j\le m).\qquad(34.10)
 ```
 If $`z=0`$, then $`|d_j|\le|e|_\infty`$. Let
 ```math

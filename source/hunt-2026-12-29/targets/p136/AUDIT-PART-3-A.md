@@ -152,7 +152,7 @@ The claim implies the lemma: $`|u|^2=\sum c_k(k\cdot u)\le|c|\big(\sum(k\cdot u)
 
 All coefficients are bounded in $`\ell^2`$ by $`C|u|`$. The rest is still in $`V_2`$, because $`𝒦_{per}\subset V_2`$. Orthogonality to all $`v(z,y)`$ now reads
 ```math
-(y_1-y_0)A_0+\sum_{j<m}y_{j+1}G_j+zZ_0=0\quad\text{for all }(z,y),
+(y_1-y_0)A_0+\sum_{j< m}y_{j+1}G_j+zZ_0=0\quad\text{for all }(z,y),
 ```
 so $`A_0=G_j=Z_0=0`$. Call the rest $`u'`$. It is orthogonal to all patterns and to $`𝒩`$, and it vanishes on the switch modes.
 

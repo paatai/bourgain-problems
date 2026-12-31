@@ -352,7 +352,7 @@ By 3.2 and 3.3 the hypotheses of Theorem 1 hold for $`B`$. Let $`\varepsilon_0\i
 
 *Continuity argument.* Let $`0<\varepsilon\le\varepsilon_0`$, $`u_0\in H_0^\infty`$, $`\|u_0\|_{H^p}\le R`$, and let $`u`$ be the maximal smooth solution on $`[0,T_{\max})`$. Let $`T^\sharp`$ be the supremum of all $`T<T_{\max}`$, $`T\le T_0/\varepsilon`$, such that $`\|u(t)\|_{H^2}\le M+1`$ on $`[0,T]`$. By (3.2), $`\|u_0\|_{H^2}\le M`$, so $`T^\sharp>0`$. For $`T<T^\sharp`$ Lemma 2.4 gives $`u(t)\inℬ_{R'}`$ on $`[0,T]`$. So $`z(t)=\Phi(u(t))\in B`$ is a solution of (1) by Lemma 3.1, and Theorem 1 and (3.3) give
 ```math
-\sum_nn^{2p-1}|I_n(u(t))-I_n(u_0)|\le\min(\delta,\delta_0^2)\qquad(0\le t<T^\sharp).\qquad(3.4)
+\sum_nn^{2p-1}|I_n(u(t))-I_n(u_0)|\le\min(\delta,\delta_0^2)\qquad(0\le t< T^\sharp).\qquad(3.4)
 ```
 For such $`t`$ choose $`\theta\in T^\infty`$ such that $`\theta_n`$ rotates $`z_n(0)`$ to the argument of $`z_n(t)`$ ($`\theta_n`$ is arbitrary if one of the two numbers is 0). Then $`|z_n(t)-(\theta\cdot z(0))_n|^2=(|z_n(t)|-|z_n(0)|)^2\le|I_n(u(t))-I_n(u_0)|`$. Since $`5\le2p-1`$, $`|z(t)-\theta\cdot z(0)|_{5/2}^2\le\delta_0^2`$. As $`\theta\cdot z(0)\in𝒞`$, (3.2) gives $`\|u(t)\|_{H^2}\le M`$ for $`0\le t<T^\sharp`$.
 If $`T_{\max}\le T_0/\varepsilon`$, then $`T^\sharp<T_{\max}`$ by Lemma 2.3, and by continuity $`\|u\|_{H^2}\le M+1`$ on a longer interval, which contradicts the definition of $`T^\sharp`$. So $`T_{\max}>T_0/\varepsilon`$, and in the same way $`T^\sharp=T_0/\varepsilon`$. By continuity (3.4) and $`\|u(t)\|_{H^p}\le R'`$ hold on $`[0,T_0/\varepsilon]`$. ∎

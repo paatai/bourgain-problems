@@ -32,7 +32,7 @@ Let $`|u|_\omega=\sum_n\omega(n)|u_n|`$; so $`\|u\|_1\le|u|_\omega`$. Examples: 
 
 **Theorem 7.** *Let $`\lambda\ne0`$. There are $`C_0=C_0(\lambda)`$ and one function $`F\in𝒫(C_0)`$ with the following property. Let $`\omega`$ be a weight and $`K`$ the constant in (W3). There are $`C`$, depending only on $`K`$, and $`\varepsilon_0>0`$, depending only on $`K`$ and $`\lambda`$, such that for every $`0<\varepsilon\le\varepsilon_0`$ with $`\Omega(\varepsilon)\le\varepsilon^{-1/10^4}`$ there are a number*
 ```math
-0<T\le\varepsilon^{-4}\,\Omega(\varepsilon)^{804}\qquad(14.2)
+0< T\le\varepsilon^{-4}\,\Omega(\varepsilon)^{804}\qquad(14.2)
 ```
 *and a solution $`u(t)`$, $`0\le t\le T`$, of the system with the Hamiltonian $`H_\lambda+F`$ with*
 ```math

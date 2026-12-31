@@ -53,7 +53,7 @@ w_n=\max(\omega_n^*,\Theta)^s-\Theta^s,\qquad W(v)=\sum_nw_n|v_n|^2,\qquad x_\Th
 ```
 $`w`$ is constant on clusters. By Lemma 20.2(i) $`\omega_n\le\omega_n^*\le4\omega_n`$ for $`|n|\ge R_0`$ (if $`R_0`$ is large), and $`\omega_n^*\le4g_+R_0^2\le\Theta_1`$ for $`|n|<R_0`$. Hence
 ```math
-0\le w_n\le4^s\omega_n^s\le C_s|n|^{2s},\qquad w_n=0\ \text{ if }|n|<x_\Theta,\qquad w_n\ge\tfrac12\omega_n^s\ \text{ if }\omega_n\ge2\Theta.\qquad(20.4)
+0\le w_n\le4^s\omega_n^s\le C_s|n|^{2s},\qquad w_n=0\ \text{ if }|n|< x_\Theta,\qquad w_n\ge\tfrac12\omega_n^s\ \text{ if }\omega_n\ge2\Theta.\qquad(20.4)
 ```
 
 **Lemma 20.3.** *Let $`\Theta_1`$ be large. Consider a monomial of degree $`4`$ or $`6`$ with $`g\ne0`$, where $`g`$ belongs to the weights $`w_n`$ as in (20.2). Order its indices, $`|p_1|\ge|p_2|\ge|p_3|\ge\dots`$, and put $`x=|p_1|`$, $`y=\max(1,|p_3|)`$. Then $`x\ge x_\Theta`$, $`|p_2|\ge x/5`$, $`|g|\le C_sx^{2s}`$, and at least one of the following is true:*
@@ -138,7 +138,7 @@ h_1=\big[F_6+\tfrac12\{H_4,\chi_2\}\big]_{\rm res},\qquad\chi_2=\frac\lambda2\su
 
 *Proof.* This is the procedure of Lemma 1.1, now with small divisors. For monomials of degree $`\le8`$ with indices in $`B_N`$ we have $`|S|\le8N^2`$, so by (DC) $`\Omega=0`$ or $`|\Omega|^{-1}\le CN^{2\tau}`$. We write $`G\prec B`$ for a sum $`G=\sum_{i\ge2}\eta^{i-1}G_i`$ with $`G_i\in𝒫_i(N)`$, $`|G_i|\le B^{i-1}`$, $`B\geq1`$. For instance $`ℋ_N-\Lambda_N\prec\max(1,|\lambda|,C_0^2)`$. Suppose that $`j\in\{2,3,4\}`$, that the current Hamiltonian is $`\Lambda_N+G`$ with $`G\prec B`$, and that $`G_i`$ is resonant for $`i<j`$. Let $`\chi_j\in𝒫_j(N)`$ have the coefficients $`ic/\Omega`$ on the non-resonant monomials of $`G_j`$ (with coefficient $`c`$) and $`0`$ on the resonant ones. Then $`\chi_j`$ is real, $`|\chi_j|\le CN^{2\tau}B^{j-1}`$, and $`\{\Lambda_N,\chi_j\}=[G_j]_{\rm res}-G_j`$. Let $`\Phi_j`$ be the time one map of the flow of $`\eta^{j-1}\chi_j`$. The part of $`G_i\circ\Phi_j`$ of degree $`2(i+k(j-1))`$ is $`\eta^{k(j-1)}\frac1{k!}\mathrm{ad}^k_{\chi_j}G_i`$, with $`\mathrm{ad}_\chi G=\{G,\chi\}`$, and by (20.11) its coefficients are at most
 ```math
-\frac{\eta^{k(j-1)}}{k!}\prod_{l<k}2j\big(i+l(j-1)\big)\,|\chi_j|^k|G_i|\le\eta^{k(j-1)}C^{i+k}|\chi_j|^k|G_i| .
+\frac{\eta^{k(j-1)}}{k!}\prod_{l< k}2j\big(i+l(j-1)\big)\,|\chi_j|^k|G_i|\le\eta^{k(j-1)}C^{i+k}|\chi_j|^k|G_i| .
 ```
 The same holds for $`\Lambda_N\circ\Phi_j-\Lambda_N=\sum_{k\ge1}\frac{\eta^{k(j-1)}}{k!}\mathrm{ad}^{k-1}_{\chi_j}\{\Lambda_N,\chi_j\}`$. So $`(\Lambda_N+G)\circ\Phi_j=\Lambda_N+G'`$ with $`G'\prec CN^{2\tau}B`$, $`G'_i=G_i`$ for $`i<j`$ and $`G'_j=[G_j]_{\rm res}`$. After the steps $`j=2,3,4`$ we have $`G\prec𝐁`$ if $`C_4`$ is large, and $`\Phi=\Phi_2\circ\Phi_3\circ\Phi_4`$. As $`\eta𝐁`$ is small, everything converges for $`|z|\le3R`$; the terms with $`i\ge5`$ form $`\eta^4R_\varepsilon`$. The estimates (20.12) follow from (20.11) for $`X_{\chi_j}`$ and its derivative. The resonant part of $`H_4`$ consists of the trivial quadruples, which gives $`h_0`$. Finally the coefficient of $`\eta^2`$ after the first step is
 ```math
@@ -291,9 +291,8 @@ which is smaller than $`\frac14`$ for small $`\varepsilon`$. So by the general s
 * *$`|n|<L/5`$:* by (20.16) $`\sum_{|n|<L/5}\langle n\rangle^{2s}\Delta_n\le C\eta^{0.9}+CL^{2s+d/2}D\le C\eta^{0.9}+CL^{2s}P`$.
 * *$`|n|\ge L/5`$, $`\omega_n\le2\Theta`$:* here $`\langle n\rangle^{2s}\le C_s\Theta^{s-1}|n|^2`$, and $`|n|\le N`$, because $`\Theta\le\eta^{-1/(200s)}`$. So $`\sum\langle n\rangle^{2s}\Delta_n\le C\Theta^{s-1}\sup_t\big(𝒯_{L/5}(z(t))+\eta^{0.9}\big)\le C\Theta^{s-1}P\le CP^{1/2}`$.
 * *$`\omega_n>2\Theta`$:* by (20.4) $`\sum\langle n\rangle^{2s}\Delta_n\le C_s\big(W(v(t))+W(v(0))\big)`$. By (19.3) $`W(v(0))\le C_s\exp(-c\,\Theta^{\beta/2})\le CP`$, and by Lemma 20.4
-  ```math
-  W(v(t))\le W(v(0))+C\big(\eta+e^{a_2L^{\beta/2}}x_\Theta^{-\rho}+\eta^{0.9}\big),\qquad x_\Theta^{-\rho}\le C\,\Theta^{-\rho/2}=C\exp\big(-\tfrac{\rho a_1}{4s}L^\beta\big).
-  ```
+
+  $`\displaystyle W(v(t))\le W(v(0))+C\big(\eta+e^{a_2L^{\beta/2}}x_\Theta^{-\rho}+\eta^{0.9}\big),\qquad x_\Theta^{-\rho}\le C\,\Theta^{-\rho/2}=C\exp\big(-\tfrac{\rho a_1}{4s}L^\beta\big).`$
 
 Altogether, for $`t<T_*`$ and small $`\varepsilon`$,
 ```math
@@ -343,11 +342,11 @@ for small $`\varepsilon`$. For $`\beta>d`$ this is clear, since $`e^{-cL^\beta}`
 ```
 Now we use the first part of the proof of Proposition 20.8 with this $`J^*`$, $`r`$ and $`t_0=0`$. Since $`\kappa\cdot J^*=0`$ for all $`\kappa\inℛ_6\setminus𝒩^*`$, we have $`\{Q,h_1\}+\{Q_1,h_0\}=0`$, and therefore, as long as $`z\in𝒰`$,
 ```math
-|J(z(t))-J^*|^2\le r^2+C_5\eta^{0.9}+C_5\frac{\eta^{2.9}t}r\le r^2+C\eta^{0.55}\qquad(t<T_*),
+|J(z(t))-J^*|^2\le r^2+C_5\eta^{0.9}+C_5\frac{\eta^{2.9}t}r\le r^2+C\eta^{0.55}\qquad(t< T_*),
 ```
 because $`t\le\eta^{-2.1}`$ and $`r\ge\eta^{1/4}`$. As $`\eta^{0.55}`$ is much smaller than $`r_0^2=\eta^{0.5}`$, the solution stays in $`𝒰`$, and
 ```math
-|J(z(t))-J(z(0))|\le\tfrac52r\le3\eta^{1/8}\qquad(0\le t<T_*).
+|J(z(t))-J(z(0))|\le\tfrac52r\le3\eta^{1/8}\qquad(0\le t< T_*).
 ```
 With (20.20) and (20.25) $`𝒯_{L/5}(z(t))\le C\big(\eta^{2c_8}+L^{2+d/2}\eta^{1/8}+\eta^{1.8}\big)\le C\eta^{2c_8}`$.
 
@@ -357,7 +356,7 @@ W(v(t))+W(v(0))\le C\big(\eta+\eta^2T\,\eta^{2\delta_1}+\eta^3T\big)\le C\eta^{\
 ```
 Since $`\delta_1<c_8<0.1`$, we have proved
 ```math
-\sum_n\langle n\rangle^{2s}\big||v_n(t)|^2-|v_n(0)|^2\big|\le C\eta^{\delta_1}\qquad(0\le t<T_*).
+\sum_n\langle n\rangle^{2s}\big||v_n(t)|^2-|v_n(0)|^2\big|\le C\eta^{\delta_1}\qquad(0\le t< T_*).
 ```
 For small $`\varepsilon`$ it follows that $`\|v(t)\|_s^2\le\frac14K^2+\frac14<K^2`$, so $`T_*=T`$. This is (c) with $`\delta=2\delta_1`$. $`\square`$
 

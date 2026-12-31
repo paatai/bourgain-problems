@@ -207,7 +207,7 @@ D_{c,k}=\big(1+2\mathrm{Re}(\mu\bar\nu)\big)\Big(\frac p2+\mathrm{Re}(q\mu\nu)\B
 ```
 Since no $`D_{c,k}`$ vanishes, (27.2) shows that no $`1+x_j`$ vanishes. We have $`\sum x_j=0`$ and $`\sum x_j^2=6`$, so $`\sum_{i<j}x_ix_j=-3`$. Hence
 ```math
-\sum_j\frac1{1+x_j}=\frac{3+2\sum_jx_j+\sum_{i<j}x_ix_j}{\prod_j(1+x_j)}=0 .
+\sum_j\frac1{1+x_j}=\frac{3+2\sum_jx_j+\sum_{i< j}x_ix_j}{\prod_j(1+x_j)}=0 .
 ```
 So already the three partial sums with fixed $`c+k`$ vanish. $`\square`$
 

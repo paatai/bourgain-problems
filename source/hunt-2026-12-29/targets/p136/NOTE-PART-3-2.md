@@ -240,7 +240,7 @@ c_4\sum_{i=i_--1}^{i_+}ℐ_i(\gamma_i)\ge2w^{1/2}\Lambda_*^{-3}+2(n-1)w^{1/2}\La
 ```
 since $`2^{-m}\le w^{1/2}\Lambda_*^{-32}`$ and $`\varepsilon^2\le\varepsilon\,w^{1/2}\Lambda_*^{102}\le w^{1/2}\Lambda_*^{-32}`$. With $`\sup|\chi_i|\le w^{1/2}\Lambda_*^{-36}`$ the old sum minus the new sum is at least
 ```math
-w^{1/2}\Big[2\Lambda_*^{-3}+2(n-1)\Lambda_*^{-27}-2\Lambda_*^{-7}-2n\Lambda_*^{-31}-2(n+1)\Lambda_*^{-30}-4(n+1)\Lambda_*^{-36}\Big]>0
+w^{1/2}\Big[2\Lambda_*^{-3}+2(n-1)\Lambda_*^{-27}-2\Lambda_*^{-7}-2n\Lambda_*^{-31}-2(n+1)\Lambda_*^{-30}-4(n+1)\Lambda_*^{-36}\Big] >0
 ```
 for small $`\varepsilon`$. This contradicts the choice of $`(\xi_i)`$.
 

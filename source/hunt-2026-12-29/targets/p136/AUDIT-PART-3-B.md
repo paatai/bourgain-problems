@@ -64,7 +64,7 @@ For $`|Q|\le\frac14`$ all signs are as claimed; (15.31) is correct. Part (b) is 
 
 **Step 1.** By maximality the neighbours of the block are good or equal to $`\xi_0=0`$, $`\xi_{N+1}=0`$. Only the $`n+1`$ edges $`i_--1,\dots,i_+`$ change; each bad index of the block is an end of two of them, and the two arcs of length $`L_1`$ on one edge are disjoint. The summation by parts is correct. I confirm the lower bound for old sum minus new sum,
 ```math
-w^{1/2}\big[2\Lambda^{-3}+2(n-1)\Lambda^{-27}-2\Lambda^{-7}-2n\Lambda^{-31}-2(n+1)\Lambda^{-30}-4(n+1)\Lambda^{-36}\big]>0 .
+w^{1/2}\big[2\Lambda^{-3}+2(n-1)\Lambda^{-27}-2\Lambda^{-7}-2n\Lambda^{-31}-2(n+1)\Lambda^{-30}-4(n+1)\Lambda^{-36}\big] >0 .
 ```
 
 **Step 2.** Correct. $`z`$ is strictly increasing on $`\gamma_{i-1}`$ and $`\gamma_i`$, so the section is met in one point, and every uniformly close curve meets it in a point $`x^*`$ near $`\mathsf g_i+\xi_i`$. By Step 1 $`x^*-\mathsf g_i\in𝒢`$. The inequality for $`ℒ(\gamma^*)`$ uses the global distance $`\mathsf d`$. Together with R2 this gives the hypothesis of 15.7(ii).

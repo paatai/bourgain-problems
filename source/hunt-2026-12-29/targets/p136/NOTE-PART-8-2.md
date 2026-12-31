@@ -131,7 +131,7 @@ Let $`m\ge1`$, and let $`E`$ be the set (43.7). For $`n\in E`$ let $`j(n)`$ be t
 
 **Proposition 44.3.** *There are $`\kappa_1>0`$ and $`C_1`$, which depend only on $`p`$, such that for all $`m\ge1`$, $`0<\kappa\le\kappa_1`$ and all $`I`$ with*
 ```math
-0<I_n\le9\kappa\rho_{j(n)}\ (n\in E),\qquad I_n=0\ (n\notin E)\qquad(44.14)
+0< I_n\le9\kappa\rho_{j(n)}\ (n\in E),\qquad I_n=0\ (n\notin E)\qquad(44.14)
 ```
 *we have*
 ```math
@@ -181,7 +181,7 @@ Here and below $`O(\dots)`$ stands for terms which are bounded by $`C|\dots|`$.
 
 *Step 6 (blocks $`j\ge4`$).* Let $`S=D_j`$ or $`S=Y_j`$ with $`j\ge4`$. The support of $`S`$ consists of the modes
 ```math
-n=N+2^{\nu+1}a,\quad0\le a<B,\qquad N\ge2^\nu(2jL+1)\ge2^{\nu+4}B .
+n=N+2^{\nu+1}a,\quad0\le a< B,\qquad N\ge2^\nu(2jL+1)\ge2^{\nu+4}B .
 ```
 So $`N\le n\le\frac98N`$. We divide $`\pm E`$ into the sets $`E_<`$ of all $`k`$ with $`|k|<\frac N2`$ and $`E_\ge`$ of all $`k`$ with $`|k|\ge\frac N2`$, and put
 ```math

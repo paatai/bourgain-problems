@@ -34,7 +34,7 @@ For example $`𝒩_2=\{129,131,\dots,255\}`$.
 
 **Theorem 16.** *There is a function $`F:H^0\toℝ`$ with the properties* (F1), (F2) *of Theorem 12 (analytic, bounded on bounded sets, $`\partial_x\nabla F`$ analytic from $`H^p`$ to $`H^p`$ for every $`p\ge0`$, translation invariant) such that the following holds for every integer $`p\ge2`$. There are numbers $`C_p\geq1`$ and $`\kappa_p>0`$, and for every $`0<\kappa\le\kappa_p`$ there are a function $`u_0^*\in H^p`$ and $`\varepsilon_0=\varepsilon_0(p,\kappa)>0`$, and for every $`0<\varepsilon\le\varepsilon_0`$ there are a number*
 ```math
-0<T_\varepsilon\le\varepsilon^{-1}\big(\log\tfrac1\varepsilon\big)^{C(p)}\qquad(42.2)
+0< T_\varepsilon\le\varepsilon^{-1}\big(\log\tfrac1\varepsilon\big)^{C(p)}\qquad(42.2)
 ```
 *and a solution $`u^\varepsilon\in C^\infty([0,T_\varepsilon]\times𝕋)`$ of (33.2) with*
 
@@ -143,7 +143,7 @@ E=\bigcup_{j=0}^mS(D_j)\cup\bigcup_{j=0}^{m+1}S(Y_j)\cup\{b_m\}\qquad(43.7)
 ```
 with the sets of the chain $`\nu`$. The space $`h_E`$ of all $`v`$ with $`v_{\pm n}=0`$ for $`n\notin E`$ is invariant for the Hamiltonian $`H_K(I)+\varepsilon𝖯(v)`$, and on $`h_E`$
 ```math
--𝖯=a_\nu\Big\{\sum_{j<m}I_{S(D_j)}I_{S(D_{j+1})}^2\cos(d_j-2d_{j+1})+I_{b_m}I_{S(Y_{m+1})}\cos y_{m+1}+\sum_{j=0}^mI_{S(D_j)}I_{S(Y_j)}^2I_{S(Y_{j+1})}^2\big[1-(1-\cos A_j)(1-\cos B_j)\big]\Big\}.\qquad(43.8)
+-𝖯=a_\nu\Big\{\sum_{j< m}I_{S(D_j)}I_{S(D_{j+1})}^2\cos(d_j-2d_{j+1})+I_{b_m}I_{S(Y_{m+1})}\cos y_{m+1}+\sum_{j=0}^mI_{S(D_j)}I_{S(Y_j)}^2I_{S(Y_{j+1})}^2\big[1-(1-\cos A_j)(1-\cos B_j)\big]\Big\}.\qquad(43.8)
 ```
 Indeed, every monomial of $`𝖯`$ whose modes are not all in $`E`$ contains at least two factors $`\zeta_n,\bar\zeta_n`$ with $`n\notin E`$, so its gradient vanishes on $`h_E`$. For the monomials of the other chains this is clear. For $`\mathrm{Re}\,\zeta^{D_j-2D_{j+1}}`$, $`j\ge m`$, take $`n\in S(D_{j+1})`$; for $`I_{b_j}\,\mathrm{Re}\,\zeta^{Y_{j+1}}`$, $`j\ne m`$, take $`n=b_j`$; for the monomials of $`R_j`$, $`j\ge m+1`$, take $`n\in S(D_j)`$.
 
@@ -202,7 +202,7 @@ Since the components of $`D_j,Y_j`$ are $`\pm2`$,
 ```
 We replace $`J`$ by $`\tilde J(P)`$ in $`V_3`$ and $`𝖯`$, but not in $`|J|^2`$, and subtract the constant which makes the value at $`(P,X)=(0,0)`$ zero. By (43.8) this gives a Hamiltonian $`𝖧(P,X)=𝗁(P)-V(P,X)`$ of the form (34.2) with
 ```math
-\begin{gathered}U_j=\tfrac{a\varepsilon}{24B}\kappa^{3B-2}\tilde J_{S(D_j)}\tilde J_{S(D_{j+1})}^2\ (j<m),\qquad U_m=\tfrac{a\varepsilon}{24B}\kappa^{B-1}\rho\,\tilde J_{S(Y_{m+1})},\qquad W_j=\tfrac{a\varepsilon}{24B}\kappa^{5B-2}\tilde J_{S(D_j)}\tilde J_{S(Y_j)}^2\tilde J_{S(Y_{j+1})}^2,\\ 𝗁(P)=\tfrac12|P|^2-\frac{V_3(\kappa\tilde J(P))-V_3(\kappa J^0)}{24B\,\kappa^2}+\sum_{j=0}^m\big[U_j(P)-U_j(0)+W_j(P)-W_j(0)\big].\end{gathered}\qquad(45.6)
+\begin{gathered}U_j=\tfrac{a\varepsilon}{24B}\kappa^{3B-2}\tilde J_{S(D_j)}\tilde J_{S(D_{j+1})}^2\ (j< m),\qquad U_m=\tfrac{a\varepsilon}{24B}\kappa^{B-1}\rho\,\tilde J_{S(Y_{m+1})},\qquad W_j=\tfrac{a\varepsilon}{24B}\kappa^{5B-2}\tilde J_{S(D_j)}\tilde J_{S(Y_j)}^2\tilde J_{S(Y_{j+1})}^2,\\ 𝗁(P)=\tfrac12|P|^2-\frac{V_3(\kappa\tilde J(P))-V_3(\kappa J^0)}{24B\,\kappa^2}+\sum_{j=0}^m\big[U_j(P)-U_j(0)+W_j(P)-W_j(0)\big].\end{gathered}\qquad(45.6)
 ```
 As long as $`|P_k|\le1.1\,\rho_k`$ for all $`k`$, (45.4) and (34.3) are the same equations.
 

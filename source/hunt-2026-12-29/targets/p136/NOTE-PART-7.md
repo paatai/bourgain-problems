@@ -46,7 +46,7 @@ is an integral of (39.1); the integrals $`\langle L_u^k1|1\rangle`$ for $`k=2`$ 
 
 *such that the following holds. Let $`\kappa>0`$. There are a function $`u_0^*\in C^\infty_{r,0}`$, which depends only on $`\kappa`$, a number $`\varepsilon_0>0`$, and for every $`0<\varepsilon\le\varepsilon_0`$ a number*
 ```math
-0<T_\varepsilon\le\varepsilon^{-1}\exp\big(205\,(\log\tfrac1\varepsilon)^{1/2}\big)\qquad(39.4)
+0< T_\varepsilon\le\varepsilon^{-1}\exp\big(205\,(\log\tfrac1\varepsilon)^{1/2}\big)\qquad(39.4)
 ```
 *and a solution $`u^\varepsilon\in C^\infty([0,T_\varepsilon]\times𝕋)`$ of (39.2) with*
 
@@ -170,7 +170,7 @@ Let $`\omega_n(\zeta)=\partialℋ_{BO}/\partial\gamma_n=n^2-2\sum_{k\ge1}\min(k,
 
 *What is used from Part 6.* Let $`m\ge1`$ be an integer and $`K=m+2`$. We write the points of $`ℝ^{2m+3}`$ as $`X=(d_0,\dots,d_m,y_0,\dots,y_{m+1})`$ and $`P=(P_{d_0},\dots,P_{d_m},P_{y_0},\dots,P_{y_{m+1}})`$. Section 34 concerns the linear forms
 ```math
-e_j=d_j-2d_{j+1}\ (0\le j<m),\quad e_m=y_{m+1},\qquad A_j=y_{j+1}-y_j,\quad B_j=y_{j+1}+y_j-d_j\ (0\le j\le m)\qquad(34.1)
+e_j=d_j-2d_{j+1}\ (0\le j< m),\quad e_m=y_{m+1},\qquad A_j=y_{j+1}-y_j,\quad B_j=y_{j+1}+y_j-d_j\ (0\le j\le m)\qquad(34.1)
 ```
 and Hamiltonians of the form
 ```math
@@ -214,7 +214,7 @@ v_0=(1,\tfrac12,\dots,2^{-m};\,0,\dots,0),\qquad v_N=(1,\tfrac12,\dots,2^{-m};\,
 
 **Proposition 40.4.** *For small $`\varepsilon`$ there are a number $`T`$ with*
 ```math
-0<T\le\varepsilon^{-1}\ell^{31}\rho^{-204}\qquad(40.9)
+0< T\le\varepsilon^{-1}\ell^{31}\rho^{-204}\qquad(40.9)
 ```
 *and a smooth function $`P:[0,T]\toℝ^{2m+3}`$, both depending on $`\varepsilon,\kappa`$ and $`\rho`$ but not on $`\nu`$, with the following properties.*
 
@@ -250,7 +250,7 @@ and in the same way for $`y_j`$. Therefore $`D_{c_j}\cdot\varphi(t)=d_j(t)`$, $`
 
 **Step 3: Proposition 34.1.** Let $`\Upsilon`$ be a smooth function on $`ℝ`$ with values in $`[\frac14,2]`$, bounded derivatives and $`\Upsilon(r)=r`$ on $`[\frac12,\frac32]`$ (as in 36.4), and let $`\tilde J_n(P)=J_n^0\Upsilon(1+\Delta(P)_n/J_n^0)`$, $`n\in E`$. We replace $`J^0+\Delta(P)`$ in (40.11) by $`\tilde J(P)`$ and subtract the constant which makes the value at $`(0,0)`$ zero. By (40.3) this gives a Hamiltonian $`𝖧(P,X)=𝗁(P)-V(P,X)`$ of the form (34.2) with
 ```math
-\begin{gathered}U_j=\tfrac\varepsilon{48}\kappa^{22}\tilde J^{[D_{c_j}]}\big(\tilde J^{[D_{c_{j+1}}]}\big)^2\ (j<m),\qquad U_m=\tfrac\varepsilon{48}\kappa^7\rho\,\tilde J^{[Y_{c_{m+1}}]},\qquad W_j=\tfrac\varepsilon{48}\kappa^{38}\tilde J^{[D_{c_j}]}\big(\tilde J^{[Y_{c_j}]}\tilde J^{[Y_{c_{j+1}}]}\big)^2,\\𝗁(P)=\tfrac12|P|^2+\sum_{j=0}^m\big[U_j(P)-U_j(0)+W_j(P)-W_j(0)\big].\end{gathered}
+\begin{gathered}U_j=\tfrac\varepsilon{48}\kappa^{22}\tilde J^{[D_{c_j}]}\big(\tilde J^{[D_{c_{j+1}}]}\big)^2\ (j< m),\qquad U_m=\tfrac\varepsilon{48}\kappa^7\rho\,\tilde J^{[Y_{c_{m+1}}]},\qquad W_j=\tfrac\varepsilon{48}\kappa^{38}\tilde J^{[D_{c_j}]}\big(\tilde J^{[Y_{c_j}]}\tilde J^{[Y_{c_{j+1}}]}\big)^2,\\𝗁(P)=\tfrac12|P|^2+\sum_{j=0}^m\big[U_j(P)-U_j(0)+W_j(P)-W_j(0)\big].\end{gathered}
 ```
 (The three kinds of terms have the degrees $`24`$, $`9`$, $`40`$ in $`\gamma`$, and one divides by $`48\kappa^2`$.) We check the hypotheses for small $`\varepsilon`$; $`C`$ denotes constants which depend only on $`\kappa`$.
 

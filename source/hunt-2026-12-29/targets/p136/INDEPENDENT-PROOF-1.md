@@ -183,7 +183,7 @@ where the $`Z_j\in𝒫_j`$ are constant families with $`[Z_j]\le C_1`$ that cont
 
 *Proof.* $`C`$ denotes constants depending only on $`p,R,\lambda,C_0`$. Let $`r_q=5R-(q-2)R/(p-1)`$ and $`ℬ_q=\{\|y\|<r_q\}`$, $`2\le q\le p+1`$; so $`r_2=5R`$, $`r_{p+1}=4R`$. We construct $`\Phi^{(q)}:ℬ_q\toℬ_2`$ with
 ```math
-ℋ\circ\Phi^{(q)}=h_0+\sum_{2\le j<q}\varepsilon^{2j-2}Z_j+\sum_{q\le j\le p}\varepsilon^{2j-2}Y^{(q)}_j+ℛ^{(q)}, \qquad(4.2)
+ℋ\circ\Phi^{(q)}=h_0+\sum_{2\le j< q}\varepsilon^{2j-2}Z_j+\sum_{q\le j\le p}\varepsilon^{2j-2}Y^{(q)}_j+ℛ^{(q)}, \qquad(4.2)
 ```
 where $`Z_j,Y_j^{(q)}\in𝒫_j`$ are constant and bounded by $`C`$, $`\Omega=0`$ in $`Z_j`$, and $`\|X_{ℛ^{(q)}}\|\le C\varepsilon^{2p}`$ on $`ℬ_q`$. For $`q=2`$ take $`\Phi^{(2)}=\mathrm{id}`$, $`Y^{(2)}_2=T_4`$, $`Y_j^{(2)}=F_{2j}`$, $`ℛ^{(2)}=\sum_{j>p}\varepsilon^{2j-2}F_{2j}`$; by (2.3) $`\|X_{ℛ^{(2)}}\|\le\sum_{j>p}\varepsilon^{2j-2}C_0^j\,2j^2(10R)^{2j-1}\le C\varepsilon^{2p}`$ for small $`\varepsilon`$.
 

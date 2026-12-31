@@ -352,7 +352,7 @@ For small $`\varepsilon`$ the right side is at most $`\frac14`$, so $`\|v(t)\|_s
 
 Let $`s\ge s_0`$ and $`\|v(0)\|_s\le K_0`$. First let $`v(0)`$ be a trigonometric polynomial. In this proof $`C'`$ denotes constants which depend on $`s`$ and $`K_0`$, but not on the number $`K\ge1`$, which is chosen below; $`C`$ may depend on $`K`$. Let
 ```math
-M=\frac s4,\qquad\Theta=L^2,\qquad\Theta_h=N^{1/50},\qquad T=c_7\,\eta^{-3}L^M\quad(0<c_7\le1).
+M=\frac s4,\qquad\Theta=L^2,\qquad\Theta_h=N^{1/50},\qquad T=c_7\,\eta^{-3}L^M\quad(0< c_7\le1).
 ```
 For small $`\varepsilon`$ we have $`\Theta_1\le\Theta\le\Theta_h`$ and $`T\le\eta^{-3.1}`$, because $`L^M`$ is at most a power of $`\log\frac1\eta`$; and $`\Theta_h^s=\varepsilon^{-2/5}=\eta^{-1/5}`$. Let $`T_*\le T`$ be the largest number such that the solution exists and $`\|v(t)\|_s\le K`$ for $`0\le t<T_*`$.
 
@@ -389,16 +389,16 @@ and with the estimate of $`h_2^\kappa`$ in Lemma 28.2
 ```
 We sum over $`\kappa`$ as for (28.7). If $`q_3,q_4,\dots`$ and all signs are given, then $`q_2`$ is an injective function of $`q_1`$, so by the Cauchy–Schwarz inequality the sum over $`(q_1,q_2)`$ is at most $`\|z\|_s^2`$. The sum over $`q_3`$ is at most $`C\|z\|_s`$, because $`s-2M-8\tau=\frac s2-8\tau>\frac d2`$. The other sums are at most $`|z|\le R`$. So
 ```math
-|\{W_b,h_2\}(z(t))|\le C\,L^{-M}\qquad(0\le t<T_*).\qquad(30.8)
+|\{W_b,h_2\}(z(t))|\le C\,L^{-M}\qquad(0\le t< T_*).\qquad(30.8)
 ```
 With (30.7), $`\eta^3T=c_7L^M`$ and $`T\le\eta^{-3.1}`$ we get $`W_b(z(t))\le W_b(z(0))+C(c_7+\eta^{0.6})`$. By (28.3) $`W_b(z(0))\le C'+C\eta^{0.9}`$, and, again by (28.3),
 ```math
-\sum_{2\Theta<\omega_n\le2\Theta_h}\langle n\rangle^{2s}|v_n(t)|^2\le C_sW_b(z(t))+C\eta^{0.9}\le C'+C\big(c_7+\eta^{0.6}\big)\qquad(0\le t<T_*).
+\sum_{2\Theta<\omega_n\le2\Theta_h}\langle n\rangle^{2s}|v_n(t)|^2\le C_sW_b(z(t))+C\eta^{0.9}\le C'+C\big(c_7+\eta^{0.6}\big)\qquad(0\le t< T_*).
 ```
 
 *Step 3: the modes with $`\omega_n>2\Theta_h`$.* We use Lemma 29.4 with $`\Theta_h`$ in the place of $`\Theta`$; let $`W_h`$ be the function $`W`$ which belongs to $`\Theta_h`$. Since $`x_{\Theta_h}^{-\rho}\le C\,\Theta_h^{-\rho/2}=C\,N^{-\rho/100}=C\,\varepsilon^{\rho/(5s)}`$, we have
 ```math
-W_h(v(t))\le W_h(v(0))+C\big(\eta+c_7L^M\varepsilon^{\rho/(5s)}+\eta^{0.9}\big)\qquad(0\le t<T_*),
+W_h(v(t))\le W_h(v(0))+C\big(\eta+c_7L^M\varepsilon^{\rho/(5s)}+\eta^{0.9}\big)\qquad(0\le t< T_*),
 ```
 and the bracket tends to $`0`$ for $`\varepsilon\to0`$, because $`L^M`$ is at most a power of $`\log\frac1\varepsilon`$. By (20.4) $`\sum_{\omega_n>2\Theta_h}\langle n\rangle^{2s}|v_n(t)|^2\le C_sW_h(v(t))\le C'+C\,o(1)`$.
 
@@ -432,7 +432,7 @@ For $`\beta>d`$ this is clear, since $`e^{-cL^\beta}`$ is smaller than every pow
 ```
 Now we use the first part of the proof of Proposition 30.2 with this $`J^*`$, $`r`$ and $`t_0=0`$. The right side of (30.2) vanishes, and therefore, as long as $`z\in𝒰`$,
 ```math
-|J(z(t))-J^*|^2\le r^2+C_5\eta^{0.9}+C_5\frac{\eta^{3.9}t}r\le r^2+C\eta^{0.55}\qquad(t<T_*),
+|J(z(t))-J^*|^2\le r^2+C_5\eta^{0.9}+C_5\frac{\eta^{3.9}t}r\le r^2+C\eta^{0.55}\qquad(t< T_*),
 ```
 because $`t\le\eta^{-3.1}`$ and $`r\ge\eta^{1/4}`$. As $`\eta^{0.55}`$ is much smaller than $`r_0^2=\eta^{0.5}`$, the solution stays in $`𝒰`$, and $`|J(z(t))-J(z(0))|\le\frac52r\le3\eta^{1/8}`$ for $`0\le t<T_*`$. With (28.8) and (30.9) $`𝒯_{L/7}(z(t))\le C\big(\eta^{2c_8}+L^{2+d/2}\eta^{1/8}+\eta^{1.8}\big)\le C\eta^{2c_8}`$.
 

@@ -86,7 +86,7 @@ The next result needs no decay at all beyond $`H^1`$, but it only reaches the fi
 
 **Theorem 3.** *Let $`\lambda\ne0`$. There are $`C_0`$ and one perturbation $`F\in𝒫(C_0)`$ with the following property. For every $`a>0`$ there are $`M,C,\varepsilon_0`$ such that for every $`0<\varepsilon\le\varepsilon_0`$ there is a solution $`u(t)`$ of the system with Hamiltonian $`H_\lambda+F`$ with*
 ```math
-\sum_n|u_n(0)|\,e^{a|n|}\le C\varepsilon \qquad\text{and}\qquad \big||u_4(T)|^2-|u_4(0)|^2\big|\ge\tfrac1{20}\varepsilon^2\quad\text{for some }0<T\le\varepsilon^{-M}. \qquad(0.5)
+\sum_n|u_n(0)|\,e^{a|n|}\le C\varepsilon \qquad\text{and}\qquad \big||u_4(T)|^2-|u_4(0)|^2\big|\ge\tfrac1{20}\varepsilon^2\quad\text{for some }0< T\le\varepsilon^{-M}. \qquad(0.5)
 ```
 *One can take $`M\le C_1e^{20a}`$ with an absolute constant $`C_1`$.*
 

@@ -107,7 +107,7 @@ The third result concerns the instability for data in a strip and improves Theor
 
 **Theorem 6 (the exponential rate of Theorem 1 is sharp in the class $`𝒫`$).** *Let $`\lambda\ne0`$ and $`\delta\in(0,1)`$. There are a number $`C_0`$ and one function $`F\in𝒫(C_0)`$, depending only on $`\lambda`$ and $`\delta`$, and numbers $`C_1,c_1>0`$ and $`\nu_1\inℕ`$, depending only on $`\delta`$, with the following property. For every $`a>0`$ there are $`M\le C_1e^{(1+\delta)a}`$, $`C(a)`$ and $`\varepsilon_0(a)>0`$ (the last two may also depend on $`\delta`$ and $`\lambda`$) such that for every $`0<\varepsilon\le\varepsilon_0(a)`$ there is a solution $`u(t)`$ of the system with the Hamiltonian $`H_\lambda+F`$ with*
 ```math
-\sum_n|u_n(0)|\,e^{a|n|}\le C(a)\,\varepsilon\qquad\text{and}\qquad|u_{\nu_1}(T)|^2-|u_{\nu_1}(0)|^2\ge c_1\varepsilon^2\quad\text{for some }0<T\le\varepsilon^{-M}.\qquad(7.7)
+\sum_n|u_n(0)|\,e^{a|n|}\le C(a)\,\varepsilon\qquad\text{and}\qquad|u_{\nu_1}(T)|^2-|u_{\nu_1}(0)|^2\ge c_1\varepsilon^2\quad\text{for some }0< T\le\varepsilon^{-M}.\qquad(7.7)
 ```
 
 **Corollary 6.1.** *$`\displaystyle\frac{e^a}{3\sqrt5}\le M_c(a)\le C_\delta\,e^{(1+\delta)a}`$ for all $`a>0`$ and $`\delta\in(0,1)`$, and therefore $`\displaystyle\lim_{a\to\infty}\frac{\log M_c(a)}a=1`$.*
@@ -201,7 +201,7 @@ We may assume $`C_3\ge1`$. Put $`\omega=24\eta^2\theta_L(v)+C_3\eta^3r_0^{-2}`$;
 
 *Many steps.* Let $`s_0=0`$, and given $`s_i`$ let $`r_i`$ be the number $`r`$ of the step which starts at $`s=s_i`$, and $`s_{i+1}>s_i`$ the time with $`\int_{s_i}^{s_{i+1}}\omega=\frac12r_i`$; it exists, because $`\omega\ge C_3\eta^3r_0^{-2}>0`$. Since $`\omega`$ is bounded and $`r_i\ge r_0`$, there are only finitely many $`s_i`$ in $`[0,t]`$; let $`s_m`$ be the last one. (8.8) gives
 ```math
-|J(t)-J(0)|\le\sum_{i<m}\tfrac52r_i+\tfrac52r_m\le5\int_0^{t}\omega\,d\tau+\tfrac52A^{2L+1}r_0.
+|J(t)-J(0)|\le\sum_{i< m}\tfrac52r_i+\tfrac52r_m\le5\int_0^{t}\omega\,d\tau+\tfrac52A^{2L+1}r_0.
 ```
 This is (8.3) with $`C_2=\max(120,5C_3)`$. $`\square`$
 

@@ -240,7 +240,7 @@ Let $`N_1\ge1`$ be an integer. Then $`\sum_{|l|\le N_1}|d_l|\le(2N_1+1)^{1/2}|d|
 
 **10D. Proof of Theorem 4.** Now $`C`$ may also depend on $`a,K_0`$. Let $`R=\max(1,K_0(\sum\langle n\rangle^2e^{-2a|n|})^{1/2})`$, so $`\|v(0)\|\le R`$, $`\|v(t)\|\le2R`$. Let $`\vartheta=1/(20\log B)`$, $`N=\lfloor\vartheta\log(1/\varepsilon)\rfloor`$; then $`B^{2N+1}\le B\varepsilon^{-1/10}\le\varepsilon^{-1/8}`$ for small $`\varepsilon`$. For $`x\ge1`$ we have $`𝒯_x(v(0))\le Cx^2e^{-2ax}`$. Let $`\Xi(t)=\sup_{0\le t'\le t}|J(v(t'))-J(v(0))|_2`$. As in the proof of Theorem 1(b), conservation of $`ℋ`$ and $`L`$ and (2.9) give for $`x\ge1`$
 ```math
-𝒯_x(v(t))\le 𝒯_x(v(0))+C\varepsilon^2+\sum_{|l|<x}\langle l\rangle^2|J_l(v(t))-J_l(v(0))|\le Cx^2e^{-2ax}+C\varepsilon^2+Cx^{5/2}\Xi(t). \qquad(10.8)
+𝒯_x(v(t))\le 𝒯_x(v(0))+C\varepsilon^2+\sum_{|l|< x}\langle l\rangle^2|J_l(v(t))-J_l(v(0))|\le Cx^2e^{-2ax}+C\varepsilon^2+Cx^{5/2}\Xi(t). \qquad(10.8)
 ```
 Let $`2c_2=\min(a\vartheta/r,\frac18)`$, $`c_3=a\sqrt\vartheta/(2r)`$, $`𝔰=\exp(c_3(\log\frac1\varepsilon)^{1/2})`$, and let $`t_*\le\varepsilon^{-4}𝔰`$ be the largest number with $`\Xi(t_*)\le\varepsilon^{c_2}`$; it exists and is positive, since $`\Xi`$ is continuous and $`\Xi(0)=0`$. By (10.8) with $`x=N/2r`$ and $`x=\sqrt N/r`$, which are $`\ge1`$ for small $`\varepsilon`$, we have for $`0\le t\le t_*`$ and small $`\varepsilon`$
 ```math

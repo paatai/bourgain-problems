@@ -251,7 +251,7 @@ $`J_p`$ is constant along the solutions for $`\varepsilon=0`$, so $`Y'=\varepsil
 
 *Conclusion.* Let $`0<\varepsilon\le\varepsilon_0`$, $`\|u_0\|_p\le R`$, and let $`u\in C([0,T^*),H^p)`$ be the solution on the maximal interval. We have $`\|u_0\|_{p-1}\le M-1`$. Let $`t_1>0`$ be the supremum of the numbers $`t<T^*`$, $`t\le T_0/\varepsilon`$, for which $`\|u(s)\|_{p-1}\le M`$ for all $`s\in[0,t]`$. By (61.4) $`\|u(t)\|_p\le R'`$ for $`0\le t<t_1`$. So Theorem 23 can be applied on $`[0,T]`$ for every $`T<t_1`$. It gives (59.5) and, since $`𝒯(u_0)\subset𝒯_R`$,
 ```math
-\|u(t)\|_{p-1}\le(M-1)+\tfrac12=M-\tfrac12\qquad(0\le t<t_1).
+\|u(t)\|_{p-1}\le(M-1)+\tfrac12=M-\tfrac12\qquad(0\le t< t_1).
 ```
 If $`t_1=T^*`$, then $`T^*<\infty`$ and $`\|u\|_1`$ is bounded on $`[0,T^*)`$, in contradiction to Lemma 61.1. So $`t_1<T^*`$. If $`t_1<T_0/\varepsilon`$, then by continuity $`\|u\|_{p-1}\le M`$ on a longer interval, in contradiction to the choice of $`t_1`$. So $`t_1=T_0/\varepsilon<T^*`$, and by continuity $`\|u(t)\|_p\le R'`$ and (59.5) hold for $`0\le t\le T_0/\varepsilon`$. The uniqueness and the last claim of the theorem are contained in Lemma 61.1. $`\square`$
 

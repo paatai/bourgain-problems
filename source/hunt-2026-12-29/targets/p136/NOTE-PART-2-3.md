@@ -139,7 +139,7 @@ because $`\frac{dS}{df}=\int_0^\pi\varrho'(\cdot)\frac{\varsigma\sqrt\mu\sin q}{
 
 *Proof.* Let $`\iota,\iota'\in\{\pm1\}`$ be the signs of the two differences. At a point $`x`$ of $`\gamma`$ with $`|Q|\ne r_1`$ let $`p=Re+\iota\varpi_f(q)k_P+\iota'\nabla𝒞_*(Q)`$. The three terms are orthogonal, and $`m_P(-\varpi)=m_P(\varpi)`$. By the choice of $`D_*`$ we have $`|A_b(p)-A_b(Re)|\le10^{-4}a_*(e)`$. So $`\sum_bA_b(p)\cos\varphi_b\ge f`$; for $`f=-f_{\max}`$ this holds because $`\sum_bA_b(Re)\le f_{\max}-4`$. By (10.20) and (10.14)
 ```math
-\mathsf W(p,x)\ge\mu m_P(\varpi_f)(1+\varsigma f)\sin^2q+c_*^2|Q|^21_{|Q|<r_1}\ge10\varpi_f^2+\tfrac12|\nabla𝒞_*(Q)|^2,
+\mathsf W(p,x)\ge\mu m_P(\varpi_f)(1+\varsigma f)\sin^2q+c_*^2|Q|^21_{|Q|< r_1}\ge10\varpi_f^2+\tfrac12|\nabla𝒞_*(Q)|^2,
 ```
 so $`\mathsf H(p,x)\le\frac12R^2=\mathsf E`$, i.e. $`p\in D_x`$. Therefore $`ℒ(\gamma,\dot\gamma)\ge p\cdot\dot\gamma=Re\cdot\dot X+\iota\frac d{dt}𝒮_f(q)+\iota'\frac d{dt}𝒞_*(Q)`$ at almost all such times. At almost all times with $`|Q|=r_1`$ we have $`\frac d{dt}|Q|^2=0`$, and the same inequality holds with $`p=Re+\iota\varpi_fk_P`$. Integrate. $`\square`$
 
