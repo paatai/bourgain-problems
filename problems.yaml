@@ -1,4 +1,4 @@
-description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only), P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316, P061, P277, P281, P092 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column), P045, P060, P067, P110, P161, P162, P368, P370, P372, P423 (22 December, see the Solution column) and P028, P037, P041, P064, P068, P070, P122, P151, P152, P223, P262, P266, P301, P317, P344, P345, P350, P403, P406, P408 (29-31 December, see the Solution column: unrefereed texts of 2026 checked by this project; exceptions: the answer to P122 rests on refereed papers of 1996-2021, and of the two preprints for P064 only one was checked) and P199 (30 December: open again, because the authors withdrew its only source, arXiv:2008.10171). Sheets exist for every problem that is not solved and not excluded.'
+description: 'Index of problems stated in Jean Bourgain''s papers. Status is the literature verdict of 5 December 2026, revised for P079, P080, P081, P144 and P159 (7 December), P302 (Kerdelhue 2013, found by this project''s audit), P272, P389 (9 December: Bourgain''s conditional theorems with the unrefereed November 2026 formal proofs in Lean of the Riemann hypothesis, certified, and of GRH for Dirichlet L-functions, kernel-checked only), P171, P205, P106, P023, P054, P404, P175, P109, P117, P232, P418, P428, P072, P116, P050, P030, P315, P316, P061, P277, P281, P092 (21 December: unrefereed 2026 preprints and formal proofs, see the Solution column), P045, P060, P067, P110, P161, P162, P368, P370, P372, P423 (22 December, see the Solution column) and P028, P037, P041, P064, P068, P070, P122, P151, P152, P223, P262, P266, P301, P305, P317, P344, P345, P350, P403, P406, P408 (29-31 December, see the Solution column: unrefereed texts of 2026 checked by this project; exceptions: the answer to P122 rests on refereed papers of 1996-2021, and of the two preprints for P064 only one was checked) and P199 (30 December: open again, because the authors withdrew its only source, arXiv:2008.10171). Sheets exist for every problem that is not solved and not excluded.'
 areas:
 - Harmonic analysis
 - Geometric measure theory
@@ -3693,12 +3693,12 @@ problems:
   area: Number theory
   year: 2013
   paper: Bourgain, arXiv:1303.2881 (2013)
-  status: OPEN
-  status_label: OPEN
-  our_progress: No progress yet.
-  slug: subexponential-bound-unit-equations
-  pdf: problems/p305-subexponential-bound-unit-equations/problem.pdf
-  solution: ''
+  status: SOLVED
+  status_label: 'SOLVED (claimed; unrefereed)'
+  our_progress: ''
+  slug: ''
+  pdf: ''
+  solution: 'No, as stated (claimed): for groups over ℂ the bound exp(c(ℓ) r^β(ℓ)) with β(ℓ) < 1 fails for every large number ℓ of variables, so an exponential bound in the rank r is best possible. T. F. Bloom, W. Sawin, C. Schildkraut, D. Zhelezov, "The sum-product conjecture is false for real numbers", arXiv:2605.28781, 27 May 2026, Theorem 6.2 (unrefereed; proof checked by this project, our check). Not decided: two and three variables, and groups in number fields of bounded degree, which is the case that Bourgain needs; there D. Goel claims the weaker bound C(ℓ, d, ε) e^{εr} for every ε > 0 (Zenodo 25811316, 30 December 2026, unrefereed, AI-assisted, from OpenAI''s height inequality of Vojta type)'
 - id: P306
   title: Deterministic random wave model beyond tori
   area: Partial differential equations and mathematical physics
