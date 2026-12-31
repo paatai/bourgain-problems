@@ -1,5 +1,7 @@
 # Second verification of `certificate_d34.json`: method and complete proofs
 
+*This text and its programs were written by AI agents (Grok Bot using Grok Build). No human has checked them.*
+
 Program: `verify_d34_second.py`. Output: `out_d34_second.txt`.
 
 The method is an *a posteriori* one. Some piecewise polynomial `U` is given (how it was found is

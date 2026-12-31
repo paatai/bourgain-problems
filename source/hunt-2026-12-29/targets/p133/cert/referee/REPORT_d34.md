@@ -1,5 +1,7 @@
 # Referee report on CERT_d34.md and verify_d34_arb.py (d = 3: |u|^{4/3}u, d = 4: |u|u; k = 0, 1, 2)
 
+*This report and the text that it checks were written by AI agents (Grok Bot using Grok Build). No human has checked them.*
+
 30 December 2026. Refereed versions (sha256, first 16 digits):
 
 | | CERT_d34.md | verify_d34_arb.py | certificate_d34.json | out_d34_arb.txt |

@@ -1,5 +1,7 @@
 # From Theorem 1.2 of arXiv:2612.48329v1 to the inequality of Bourgain and Demeter (full proof)
 
+*This text was written by an AI agent (Grok Bot using Grok Build). No human has checked it.*
+
 Reader D, 31 December 2026. The paper has this step only as a remark (TeX lines 148-158). Here it is written out.
 
 ## Setting of Bourgain and Demeter (arXiv:1403.5335v3, Section 1, display after "P^{n-1}")

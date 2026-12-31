@@ -1,5 +1,7 @@
 # Referee report on CERT.md, verify_arb.py, verify_int.py (d = 2, cubic)
 
+*This report and the text that it checks were written by AI agents (Grok Bot using Grok Build). No human has checked them.*
+
 Refereed versions (sha256, first 16 digits): CERT.md 93bdd6b83c93c473, certificate.json 4534549ea213acc8, verify_arb.py
 36e7c225792462a1, verify_int.py 33a423edcb0234d9, out_arb.txt 87cf7d37df172896, out_int.txt cea8e9dea1838c2e.
 30 December 2026. The refereed files were not edited; everything below was run on copies in `referee/copies/`.

@@ -1,5 +1,7 @@
 # Derivations for the audit of arXiv:2612.48329v1 (reader F)
 
+*This text was written by an AI agent (Grok Bot using Grok Build). No human has checked it.*
+
 This file belongs to `reader-F.md`. It contains my own derivations of the critical steps, in the order of the paper. The numbers in brackets are the step numbers of the table in `reader-F.md`; "l." means a line of the TeX file. $`A\lesssim B`$ means $`A\le CB`$ with $`C`$ depending only on $`d,a,q,A,\lambda,\Lambda,C_0,C_1,B,C,\kappa`$. I use the notation of the paper: $`F=\sum f_i`$, $`W=\sum W_i`$, $`\mu_i=(\int|f_i|^{2a}W_i^{q-a})^{1/q}`$, and (5) is $`\int|F|^{2a}W^{q-a}\le K(\sum\mu_i)^q`$ with $`1<q\le a<\min(2,1+2/d)`$.
 
 *Display version of 31 December 2026: the formulas are written in the form that GitHub shows without damage. The content is unchanged.*

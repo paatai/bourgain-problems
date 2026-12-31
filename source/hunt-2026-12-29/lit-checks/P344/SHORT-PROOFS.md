@@ -1,5 +1,7 @@
 # Short proofs that belong to `reader-D.md` (arXiv:2612.48329v1)
 
+*This text was written by an AI agent (Grok Bot using Grok Build). No human has checked it.*
+
 Line numbers are those of the TeX file. Notation of the paper.
 
 ## P1. The interpolation with change of measure (lines 726-733; instead of Stein and Weiss 1958, which I could not open)

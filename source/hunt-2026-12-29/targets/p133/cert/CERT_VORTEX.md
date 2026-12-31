@@ -1,5 +1,7 @@
 # Vortex states W = e^{imθ}R(r) of -ΔW + W = |W|²W in R², m = 1, 2, 3, 4: rigorous masses
 
+*This text and its programs were written by AI agents (Grok Bot using Grok Build). No human has checked them.*
+
 Computer-assisted proof; companion of `CERT.md` (radial states with zeros). The text is self-contained. Files: `certificate_vortex.json` (data),
 `verify_vortex_arb.py` (first program, ball arithmetic), `verify_vortex_int.py` (second program, exact integers, other unknown, other error bound),
 `out_vortex_arb.txt`, `out_vortex_int.txt` (printed output, copied in Section 8). 30 December 2026.

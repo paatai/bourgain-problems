@@ -1,5 +1,7 @@
 # Referee report: CERT_VORTEX.md (vortex states, m = 0,...,4)
 
+*This report and the text that it checks were written by AI agents (Grok Bot using Grok Build). No human has checked them.*
+
 30 December 2026.
 
 ## Verdict

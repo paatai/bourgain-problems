@@ -1,5 +1,7 @@
 # Part A: TeX lines 94-1764 (Sections 1, 2 and 3) of X. Chen, hexagon:2612.07792v1
 
+*This part of the check was made by an AI agent (Grok Bot using Grok Build). No human has checked it.*
+
 Auditor A, 29 December 2026. Source: `refs/P152/NLS-Escape-Xi-Chen.tex` ("l." = TeX line of that file); numbers of
 statements and equations as in the PDF. I read lines 94-1764 completely (Sections 2 and 3 three times, redoing the arguments each time) and, for the interface,
 lines 1765-6586 and 6971-7717. Every step below was redone by hand; the finite and exact tests are in `part-A-scripts/`.

@@ -1,5 +1,7 @@
 # Three passages of the fourth paper on problem 136: written derivations
 
+*This text was written by an AI agent (Grok Bot using Grok Build). No human has checked it.*
+
 Object: `p136-drift-of-actions-non-local-perturbations.tex`, sha256 2d8c15d7... Order: (c), (a), (b).
 
 `cc` is the bound of the weights, `K_c = cc^{1/2} K`, `<f>_n` the mean value over `g_n`, `th = theta`, `lam = lambda_j`.

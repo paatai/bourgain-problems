@@ -1,5 +1,7 @@
 # Part C audit (P152): Sections 7, 8 and Appendix B of X. Chen, hexagon:2612.07792v1
 
+*This part of the check was made by an AI agent (Grok Bot using Grok Build). No human has checked it.*
+
 Auditor C, 29 December 2026 (started 16:11 UTC). TeX lines 3713-4797 (Sections 7, 8) and 8807-8980 (Appendix B) of
 `refs/P152/NLS-Escape-Xi-Chen.tex`. "l." = line of that file; numbers of statements and equations as in the PDF.
 Every step below was redone by hand; I read my part three times completely. Scripts and outputs: `part-C-scripts/`

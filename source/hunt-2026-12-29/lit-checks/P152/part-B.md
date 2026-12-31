@@ -1,5 +1,7 @@
 # Part B audit (P152): TeX lines 1765-3712 of NLS-Escape-Xi-Chen.tex, Sections 4, 5, 6
 
+*This part of the check was made by an AI agent (Grok Bot using Grok Build). No human has checked it.*
+
 Auditor B, 29 December 2026 (16:11-17:29 UTC).
 Paper: Xi Chen, "Escape of kinetic energy for the defocusing cubic Schroedinger equation on the square torus",
 hexagon:2612.07792v1, 25 December 2026, 106 pp. (preprint, unrefereed, no formal proof).

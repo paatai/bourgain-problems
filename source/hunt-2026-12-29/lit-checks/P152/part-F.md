@@ -1,5 +1,7 @@
 # Part F audit (P152): Appendix A of X. Chen, hexagon:2612.07792v1 (axial / Birkhoff coordinates)
 
+*This part of the check was made by an AI agent (Grok Bot using Grok Build). No human has checked it.*
+
 Auditor F. TeX lines 7716-8806 of `refs/P152/NLS-Escape-Xi-Chen.tex`. All line numbers are lines of that file.
 Started 29 December 2026, 16:11 UTC, finished 17:03 UTC. Scripts and outputs: `part-F-scripts/` (exact rational arithmetic unless marked "numerical").
 For comparison I also read Section 3 of the earlier paper (`hex_2612.00529v2.txt`, Prop. 3.1, 3.2 and their proofs): same argument, same formulas.
