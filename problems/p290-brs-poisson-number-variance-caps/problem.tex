@@ -78,9 +78,10 @@ The quotation is the statement as recorded. The lines below separate that statem
 Bourgain--Rudnick--Sarnak: Poisson number variance for lattice points of the sphere in shrinking caps/annuli (with the other BRS local-statistics conjectures: nearest neighbours, covering radius)
 \end{question}
 The catalog's one-line summary of the same question is: Bourgain--Rudnick--Sarnak: Poisson number variance for lattice points of the sphere in shrinking caps/annuli (with the other BRS local-statistics conjectures: nearest neighbours, covering radius).
+\paragraph{Remark (31~December 2026).} As stated, the conjecture on the variance fails for annuli that are symmetric about the equator, because the lattice points come in antipodal pairs (J.~Chen 2026, see below). So the question is meant for caps, and for annuli with a main term that is corrected for antipodal pairs.
 
 \section{Previous results}
-Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}.
+Literature verdict recorded on 5~December 2026: \textbf{PARTIALLY SOLVED}; evidence updated on 31~December 2026.
 
 Pointer in the status table: Humphries-Radziwill arXiv:1910.01360; Lutsko arXiv:2402.12822.
 
@@ -91,8 +92,10 @@ Pointer in the status table: Humphries-Radziwill arXiv:1910.01360; Lutsko arXiv:
 \item Lutsko, arXiv:2402.12822 (v2 Jul 2026): an unconditional upper bound of the conjectured order after averaging over n.
 \item Burrin-Groebner, arXiv:2502.17678: an unconditional variance estimate for primitive square-level Linnik sets.
 \end{itemize}
+
+{\sloppy Added on 31~December 2026: J.~Chen, ``Antipodal pairs and the variance of lattice points in thin spherical annuli'', Zenodo 25756916 (29~December 2026, unrefereed). The conjecture on the variance is false for annuli as stated. The points come in pairs \(\pm x\). So a rotated band \(\{|x_3|\le a\}\) contains almost surely twice as many points as its half \(\{0\le x_3\le a\}\), and its variance is four times that of the half, while the conjectured value is only two times that of the half. By Theorem~1 the variance of the band is at least \(2-o(1)\) times the conjectured value for \(a=N^{-3/4}\), where \(N\) is the number of points on the sphere. We checked this counterexample completely; no audit of the rest. Caps, and annuli on one side of the equator, are not affected. The asymptotic variance in Theorem~1.3 of Humphries and Radziwi\l\l{} (arXiv version~2) is stated also for symmetric bands, where it cannot hold for the same reason.\par}
 \paragraph{What remains}
-the asymptotic (Poisson) variance for individual n, for caps (balls) over the whole range N$^{-1+eps}$ << sigma << N$^{-eps}$.
+the asymptotic (Poisson) variance for individual n, for caps (balls) over the whole range N$^{-1+eps}$ << sigma << N$^{-eps}$. For annuli the same question is open with the main term \(N\big(\sigma(\Omega)+\sigma(\Omega\cap(-\Omega))\big)\), which is \(N\sigma(\Omega)\) for annuli on one side of the equator.
 \paragraph{Most recent source confirming openness}
 Lutsko 2026 (v2), introduction: "Although the full conjecture remains out of reach", and "The regime sigma(Omega$_{n}$) $\asymp{}$ n$^{-eps}$ remains open and, as they observed, is equivalent to the Lindel{\"{o}}f hypothesis for a family of L-functions."
 
