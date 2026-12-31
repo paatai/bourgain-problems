@@ -169,7 +169,7 @@ because $`r_A\le r_l`$ for $`l\in A`$. The best $`\tau`$ gives $`|S|^{1/2}\sup_{
 **4.2 Corollary 4.1 without Theorem 4.** Let the event of 3.6 hold. Let $`\eta>0`$, $`|z|\ge\eta`$, $`|s|\le\delta\le\eta/2`$, and let $`k`$ be so large that $`M_k\ge2/\eta`$. Then $`r_l(w)=(1-M_l|w|)_+=0`$ for $`w\in\{z,z-s\}`$ and all $`l\ge k`$, that is, $`\pi_{l,w}=\pi_l\otimes\pi_l`$. By L1, for Borel sets $`A,B`$ and these $`w`$,
 
 ```math
-|E(A)\cap(E(B)+w)|=\int_{E^{(k)}\cap(E^{(k)}+w)}F_A(y)F_B(y-w)\,dy+O_1(2^{1-k}),\qquad F_A(y)=\pi_{\ge k}\Bigl(\sum_{i<k}\varphi_i(y)+\sum_{l\ge k}v_l\in A\Bigr)\in[0,1],
+|E(A)\cap(E(B)+w)|=\int_{E^{(k)}\cap(E^{(k)}+w)}F_A(y)F_B(y-w)\,dy+O_1(2^{1-k}),\qquad F_A(y)=\pi_{\ge k}\Bigl(\sum_{i< k}\varphi_i(y)+\sum_{l\ge k}v_l\in A\Bigr)\in[0,1],
 ```
 
 and $`1_{E^{(k)}}F_B`$ is constant on at most $`n_k`$ intervals. So $`R_\delta(z)\le2^{2-k}+2n_k\delta`$ for all $`|z|\ge\eta`$. Choose first $`k`$, then $`\delta`$: $`\sup_{|z|\ge\eta}R_\delta(z)\to0`$. $`\mu`$ has no atoms. By Theorem 3(b), second statement, (K)$`_E`$ holds. This uses L1, L2, L3 and Theorem 3, but not 3.2 to 3.4. So the Corollary has two proofs that are independent in their main step.
@@ -181,7 +181,7 @@ and $`1_{E^{(k)}}F_B`$ is constant on at most $`n_k`$ intervals. So $`R_\delta(z
 *Proof.* Almost surely the numbers $`U_{l,j}`$ are linearly independent over $`ℚ`$ (countably many relations, each of probability 0). Fix such values. We choose *rational* $`\omega_l`$; then the numbers $`\omega_iU_{i,j}`$ are linearly independent over $`ℚ`$ as well. If $`\omega_1,\dots,\omega_l`$ are chosen, Kronecker's theorem gives $`\lambda_l>0`$ with
 
 ```math
-|\lambda_l\omega_iU_{i,j}|_{𝕋}\le2^{-l}/l\ (i<l,\ j<M_i),\qquad|\lambda_l\omega_lU_{l,j}+lj/M_l|_{𝕋}\le2^{-l}\ (j<M_l).
+|\lambda_l\omega_iU_{i,j}|_{𝕋}\le2^{-l}/l\ (i< l,\ j< M_i),\qquad|\lambda_l\omega_lU_{l,j}+lj/M_l|_{𝕋}\le2^{-l}\ (j< M_l).
 ```
 
 Then choose $`\omega_{l+1}\le2^{-l}/\lambda_l`$, small enough for the other conditions. For $`y\in E`$ in the cell $`j`$ of level $`l`$, $`\lambda_l\beta(y)+ly`$ is mod 1 the sum of the terms with $`i<l`$, of $`\lambda_l\omega_lU_{l,j}+lj/M_l`$, of $`l(y-j/M_l)\in[0,l/M_l]`$ and of $`\lambda_l\sum_{i>l}\omega_iU_{i,\cdot}\le\frac43\lambda_l\omega_{l+1}`$. So $`|\lambda_l\beta(y)+ly|_{𝕋}\le4\cdot2^{-l}+l/M_l\to0`$ uniformly on $`E`$, and $`|\int_Ee(\lambda_l\beta(y)+ly)dy|\to|E|`$. So $`(*)_1`$ fails, and (K)$`_E`$ fails. The map is in $`C^\infty`$ by Lemma L2 with $`a_l(y)=U_{l,\lfloor M_ly\rfloor}\in[0,1]`$. $`\square`$
@@ -205,7 +205,7 @@ So the statement of Corollary 4.1 "for all admissible $`\omega_l`$" is false for
 Choose $`y`$ uniformly in $`E\cap I`$, and then $`y'`$ uniformly in the set of all $`y'\in E`$ with $`|y'-y|<t`$, $`\varphi(y')=\varphi(y)`$; let $`n(y)\le2t`$ be the measure of this set, which is positive for almost all $`y`$. The density of $`y'`$ is at most $`2/|E\cap I|`$: if $`Y`$ is the set of the $`y\in E`$ with $`\varphi(y)=\varphi(y')`$ and $`0\le y-y'<t`$, or the one with $`0\le y'-y<t`$, then $`n(y)\ge|Y|`$ for $`y\in Y`$, so $`\int_Ydy/n(y)\le1`$. So by (R), for $`|w|\le|I|`$, the probability that $`y-w,\,y'-w\in E`$ and $`\varphi(y-w)\ne\varphi(y'-w)`$ is at most $`3\epsilon_l/|E\cap I|`$. Integrate this over $`|w|\le|I|`$. As $`x=y-w`$ runs through an interval that contains $`I`$, the mean value of $`g(y'-y)`$ is at most $`6\epsilon_l/|E\cap I|`$. On the other hand, this mean value is at least
 
 ```math
-\frac1{2t\,|I|}\int_{|s|<t}g(s)\,\bigl|\{y\in E\cap I:y+s\in E,\ \varphi(y+s)=\varphi(y)\}\bigr|\,ds\ge\frac{0.87}{2t}\int_0^tg(s)\,ds\ge0.019 .
+\frac1{2t\,|I|}\int_{|s|< t}g(s)\,\bigl|\{y\in E\cap I:y+s\in E,\ \varphi(y+s)=\varphi(y)\}\bigr|\,ds\ge\frac{0.87}{2t}\int_0^tg(s)\,ds\ge0.019 .
 ```
 
 For large $`l`$ this is impossible. So for large $`l`$ we have $`g<\frac1{10}`$ on $`[-c_2,c_2]`$. Then the mean value over $`x\in E\cap I`$ of $`|\{x'\in E:|x'-x|<c_2,\varphi(x')=\varphi(x)\}|`$ is at least $`2c_2\cdot0.87>c_2`$, and the claim follows.

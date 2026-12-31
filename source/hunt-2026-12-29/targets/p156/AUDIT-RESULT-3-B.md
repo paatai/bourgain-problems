@@ -115,7 +115,7 @@ I went through these sections eight times, with [R2] open at each "as in [R2]". 
 
 ### 3.1 Order of the constants
 
-ε → ε', β, σ, κ, d₁, d₂, d₃, d. Then (A, ε) → C₃, C₄; (v, 𝒦) → ρ₁, M, C_R; (v, 𝒦, d) → η₁, r₁, C₁; then A₂, C_*, N₁; then c₀ = 1/(16M), a₀, a' in AZ, and c₀ = 1/(20Mr₁), q_D, λ_D(q_max) in DZ; then the thresholds of BZ, CZ, EZ (that of EZ may depend on a'); then N₀ → q_* → λ₀.
+ε → ε', β, σ, κ, d₁, d₂, d₃, d. Then (A, ε) → C₃, C₄; (v, 𝒦) → ρ₁, M, C_R; (v, 𝒦, d) → η₁, r₁, C₁; then A₂, C_\*, N₁; then c₀ = 1/(16M), a₀, a' in AZ, and c₀ = 1/(20Mr₁), q_D, λ_D(q_max) in DZ; then the thresholds of BZ, CZ, EZ (that of EZ may depend on a'); then N₀ → q_\* → λ₀.
 
 Every constant depends on earlier ones only. None depends on e, z, N or q. In Section 8 λ_D depends on q_max, and the text says so.
 
@@ -191,7 +191,7 @@ Every constant depends on earlier ones only. None depends on e, z, N or q. In Se
 
 ### 3.10 Section 10
 
-* FZ: for q ≥ q_* we have N₀ ≤ D₁(b(q)) < q ≤ b(q) ≤ D(N) < N along the chain q_{i+1} = Φ(q_i), so the induction hypothesis applies. The chain is strictly decreasing and ends in [q_D, q_*], where DZ with q_max = q_* applies. λ₀^(a') ≥ N₀, so AZ starts the induction. There is no circle.
+* FZ: for q ≥ q_\* we have N₀ ≤ D₁(b(q)) < q ≤ b(q) ≤ D(N) < N along the chain q_{i+1} = Φ(q_i), so the induction hypothesis applies. The chain is strictly decreasing and ends in [q_D, q_\*], where DZ with q_max = q_\* applies. λ₀^(a') ≥ N₀, so AZ starts the induction. There is no circle.
 * Theorem 2Z: (10.1) is right, 2λ^(5D(N)+2−N^σ) ≤ λ^(−N^σ/2) and σ = 1 − 9ε' ≥ 1 − ¾ε > 1 − ε.
 * Equidistribution for every z: for (a,b) ≠ 0 one of the two geometric sums is bounded. Existence of the IDS: the boundary error for a polynomial f is O_f(1/L), uniformly in z.
 * 17Z: |m−q| ≥ N/2 − 1; each q' occurs for at most 4N values of m; #{m : Q_m ⊄ [0,L)²} ≤ 2(N−1)L. The bad set is closed (upper bound for its frequency), J_N is open (lower semicontinuity). Both are used in the right direction.

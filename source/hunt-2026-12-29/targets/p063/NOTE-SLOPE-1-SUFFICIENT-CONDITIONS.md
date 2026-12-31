@@ -104,7 +104,7 @@ Let $`\alpha'=1`$ on $`E`$, $`|E|>0`$, and let $`\mu`$ be the image of $`1_Edy`$
 
 For fixed $`A,B`$ the function $`w\mapsto|E(A)\cap(E(B)+w)|`$ is continuous. So $`R_\delta`$ is a supremum of continuous functions of $`z`$, and $`P_\delta(c)`$ is open. Suppose that (K)$`_E`$ fails. By Theorem A of 1G there is $`c>0`$ such that for every $`\delta>0`$ there are a Borel set $`S`$, $`|S|<\infty`$, and $`|s|\le\delta`$ with $`|Z|>c|S|`$, $`Z=\{z:|m_S(z,s)-m_S(z,0)|>c\}`$. Then $`|S|>0`$, since $`|S|=0`$ implies $`m_S(z,\cdot)=0`$ for almost all $`z`$ by (1.3). By (1.1) and (1.5) with $`A=S-z`$, $`B=S`$ we have $`Z\subset P_\delta(c)`$, and $`|E(S-z)|>c`$ on $`Z`$ by (1.3). Hence, again by (1.3),
 ```math
-c^2|S|<c\,|Z|\le\int_Z|E(S-z)|\,dz=\int_S|\{y\in E:t-\beta(y)\in Z\}|\,dt\le|S|\,\sup_t|\{y\in E:\ t-\beta(y)\in P_\delta(c)\}| .
+c^2|S|< c\,|Z|\le\int_Z|E(S-z)|\,dz=\int_S|\{y\in E:t-\beta(y)\in Z\}|\,dt\le|S|\,\sup_t|\{y\in E:\ t-\beta(y)\in P_\delta(c)\}| .
 ```
 This is (a), and the first statement of (b) is (a) read backwards. For the second statement let $`c,\eta>0`$. If $`\delta`$ is small, then $`P_\delta(c)\subset(-\eta,\eta)`$, and the supremum in (b) is at most $`\sup_t\mu((t-\eta,t+\eta))`$, where $`\mu`$ is the image of $`1_Edy`$ under $`\beta`$. $`\mu`$ has compact support and no atoms, so this tends to 0 as $`\eta\to0`$. $`\square`$
 
@@ -222,7 +222,7 @@ So $`\mu`$ has no atoms, and $`\{y\in E:r_l(t-\beta(y))\ge c\}\subset\{y\in E:|\
 
 *(Found by the agent that audited this note. It uses Lemmas L1, L2, L3 and Theorem 3, but not Sections 3.2 to 3.4.)* Let the estimate of Lemma L3 hold for all $`l`$, as in 3.6. Let $`\eta>0`$, $`|z|\ge\eta`$, $`|s|\le\delta\le\eta/2`$, and let $`k`$ be so large that $`M_k\ge2/\eta`$. For $`w\in\{z,z-s\}`$ and $`l\ge k`$ we have $`|w|\ge\eta/2\ge1/M_l`$, so $`\pi_{l,w}=\pi_l\otimes\pi_l`$. By Lemma L1, for all Borel sets $`A,B`$ and these two $`w`$,
 ```math
-|E(A)\cap(E(B)+w)|=\int_{E^{(k)}\cap(E^{(k)}+w)}F_A(y)F_B(y-w)\,dy+O_1(2^{1-k}),\qquad F_A(y)=\pi_{\ge k}\Bigl(\sum_{i<k}\varphi_i(y)+\sum_{l\ge k}v_l\in A\Bigr)\in[0,1].
+|E(A)\cap(E(B)+w)|=\int_{E^{(k)}\cap(E^{(k)}+w)}F_A(y)F_B(y-w)\,dy+O_1(2^{1-k}),\qquad F_A(y)=\pi_{\ge k}\Bigl(\sum_{i< k}\varphi_i(y)+\sum_{l\ge k}v_l\in A\Bigr)\in[0,1].
 ```
 $`1_{E^{(k)}}F_B`$ is constant on each of at most $`n_k`$ intervals and vanishes off their union. So $`R_\delta(z)\le2^{2-k}+2n_k\delta`$ for all $`|z|\ge\eta`$. If we choose first $`k`$ and then $`\delta`$, we see that $`\sup_{|z|\ge\eta}R_\delta(z)\to0`$ as $`\delta\to0`$. Since $`\mu`$ has no atoms (3.6), (K)$`_E`$ holds by Theorem 3(b), second statement. $`\square`$
 
@@ -236,7 +236,7 @@ $`1_{E^{(k)}}F_B`$ is constant on each of at most $`n_k`$ intervals and vanishes
 
 *Proof.* Almost surely the numbers $`U_{l,j}`$ are linearly independent over $`ℚ`$, since each of the countably many non-trivial relations has probability 0. We fix such values. We shall choose *rational* numbers $`\omega_l`$; then the numbers $`\omega_iU_{i,j}`$ are linearly independent over $`ℚ`$ as well. If $`\omega_1,\dots,\omega_l`$ are chosen, then by Kronecker's theorem there is $`\lambda_l>0`$ with
 ```math
-|\lambda_l\omega_iU_{i,j}|_{𝕋}\le2^{-l}/l\quad(i<l,\ j<M_i),\qquad|\lambda_l\omega_lU_{l,j}+lj/M_l|_{𝕋}\le2^{-l}\quad(j<M_l).
+|\lambda_l\omega_iU_{i,j}|_{𝕋}\le2^{-l}/l\quad(i< l,\ j< M_i),\qquad|\lambda_l\omega_lU_{l,j}+lj/M_l|_{𝕋}\le2^{-l}\quad(j< M_l).
 ```
 Then we choose $`\omega_{l+1}\le2^{-l}/\lambda_l`$, small enough for the two other conditions. Let $`y\in E`$ be in the cell $`j`$ of level $`l`$. Modulo 1, $`\lambda_l\beta(y)+ly`$ is the sum of the terms $`\lambda_l\omega_ia_i(y)`$ with $`i<l`$, of $`\lambda_l\omega_lU_{l,j}+lj/M_l`$, of $`l(y-j/M_l)\in[0,l/M_l]`$ and of $`\lambda_l\sum_{i>l}\omega_ia_i(y)\le\frac43\lambda_l\omega_{l+1}`$. So $`|\lambda_l\beta(y)+ly|_{𝕋}\le4\cdot2^{-l}+l/M_l\to0`$ uniformly on $`E`$, and $`|\int_Ee(\lambda_l\beta(y)+ly)\,dy|\to|E|>0`$. So $`(*)_1`$ fails. Let $`f_l(u)=1_{[-3,3]}(u)e(\lambda_lu)`$ and $`g_l(u)=1_{[-3,3]}(u)e((l-\lambda_l)u)`$. As $`0\le\beta\le1`$ on $`E`$, we have $`T_E(f_l,g_l)(x)=e(lx)\int_Ee(\lambda_l\beta(y)+ly)\,dy`$ for $`x\in[0,1]`$. These functions converge weakly to 0 in $`L^2[0,1]`$, but their norms tend to $`|E|`$. So (K)$`_E`$ fails.
 
@@ -267,7 +267,7 @@ Suppose that $`g(s)\ge\frac1{10}`$ for some $`|s|\le c_2`$. We consider the smal
 
 We choose $`y`$ uniformly in $`E\cap I`$ and then $`y'`$ uniformly in the set of all $`y'\in E`$ with $`|y'-y|<t`$, $`\varphi(y')=\varphi(y)`$. Let $`n(y)\le2t`$ be the measure of this set; it is positive for almost all $`y`$. The density of $`y'`$ is at most $`2/|E\cap I|`$. Indeed, for given $`y'`$ let $`Y`$ be the set of all $`y\in E`$ with $`\varphi(y)=\varphi(y')`$ and $`0\le y-y'<t`$, or the set with $`0\le y'-y<t`$. Then $`n(y)\ge|Y|`$ for $`y\in Y`$, so $`\int_Ydy/n(y)\le1`$. So by (R), for $`|w|\le|I|`$, the probability that $`y-w,\,y'-w\in E`$ and $`\varphi(y-w)\ne\varphi(y'-w)`$ is at most $`3\epsilon_l/|E\cap I|`$. We integrate this over $`|w|\le|I|`$. For fixed $`y,y'`$ the point $`x=y-w`$ runs through an interval that contains $`I`$, so the integral of the indicator function of this event is at least $`|I|g(y'-y)`$. So the mean value of $`g(y'-y)`$ is at most $`6\epsilon_l/|E\cap I|`$. On the other hand, by $`n(y)\le2t`$ and (4.a) this mean value is at least
 ```math
-\frac1{2t\,|I|}\int_{|s|<t}g(s)\,\bigl|\{y\in E\cap I:\ y+s\in E,\ \varphi(y+s)=\varphi(y)\}\bigr|\,ds\ge\frac{0.87}{2t}\int_0^tg(s)\,ds\ge0.019 .
+\frac1{2t\,|I|}\int_{|s|< t}g(s)\,\bigl|\{y\in E\cap I:\ y+s\in E,\ \varphi(y+s)=\varphi(y)\}\bigr|\,ds\ge\frac{0.87}{2t}\int_0^tg(s)\,ds\ge0.019 .
 ```
 For large $`l`$ this is impossible. So for large $`l`$ we have $`g<\frac1{10}`$ on $`[-c_2,c_2]`$. Then by (4.a) the mean value over $`x\in E\cap I`$ of $`|\{x'\in E:|x'-x|<c_2,\ \varphi(x')=\varphi(x)\}|`$ is at least $`2c_2\cdot0.87>c_2`$, and the claim follows.
 

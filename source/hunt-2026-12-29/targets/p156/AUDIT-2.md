@@ -59,7 +59,7 @@ The title given is that of v2, the content that of v1. In v2 (4 October 2026) th
 Corrected text: "v1 (22 June 2026): σ < 1/(24d), for a set of ω of positive measure; v2 (4 October 2026): all ω in a vector Diophantine class, σ ∈ (0,1) not specified."
 
 **F6. Section 10, Remark 1: "for most v, F_v = ∅".** *Minor: stated without proof.*
-Either write "one expects", or replace it by the following, which is easy to prove. *If v is a trigonometric polynomial, then F_v ≠ ∅ if and only if v − ∫v is odd about some point p; F_v is then the set of all 2p − 2x_* with such p and v(x_*) = ∫v.* Proof: a nonconstant real trigonometric polynomial takes every complex value on C/Z, and (10.1) extends to complex x. So M has no finite pole and is affine. M fixes v(x_*) with derivative −1, so v(s−x) + v(x) = 2v(x_*). Integrate. The converse is immediate.
+Either write "one expects", or replace it by the following, which is easy to prove. *If v is a trigonometric polynomial, then F_v ≠ ∅ if and only if v − ∫v is odd about some point p; F_v is then the set of all 2p − 2x_\* with such p and v(x_\*) = ∫v.* Proof: a nonconstant real trigonometric polynomial takes every complex value on C/Z, and (10.1) extends to complex x. So M has no finite pole and is affine. M fixes v(x_\*) with derivative −1, so v(s−x) + v(x) = 2v(x_\*). Integrate. The converse is immediate.
 
 **F7. Section 11.4.** *Wording.*
 The logs agree with the numbers in the text. But `visits.py` uses the linearised curve x = ζ + λ^{-2}R/v'(ζ) with λ = 8, e = 0.3, and the poles of R are cut off smoothly. This should be said. "So the counting statement is far from sharp, and algebraic curves are indeed the obstruction" should read "This suggests that …".
@@ -105,7 +105,7 @@ The quantifiers of the final contradiction are right: P(q) is used for one q = q
 
 ## 5. Section 9
 
-**Proposition F.** N_0 (thresholds of A, B, E) → q_* (threshold of C, q_D, D_1(b(q_*)) ≥ N_0, Φ(q_*) ≥ q_D) → λ_0. None of the thresholds in N or q depends on λ. For N > λ^{a'}: N > D(N) = b(q(N)) ≥ b(q_*) ≥ N_0 and D_1(N) < N, so the induction hypothesis covers all scales used. Φ has integer values and Φ(q) < q for q ≥ q_*, so the inner chain ends in [q_D, q_*), where Proposition D holds. Induction on N with a true start at N_0 ≤ N ≤ λ^{a'}. The thresholds can be met at the same time; for A = 1, ε' = 1/40, (6.1) holds from about log q = 225 and the last step of 8.5 from about log N = 6·10⁶.
+**Proposition F.** N_0 (thresholds of A, B, E) → q_\* (threshold of C, q_D, D_1(b(q_\*)) ≥ N_0, Φ(q_\*) ≥ q_D) → λ_0. None of the thresholds in N or q depends on λ. For N > λ^{a'}: N > D(N) = b(q(N)) ≥ b(q_\*) ≥ N_0 and D_1(N) < N, so the induction hypothesis covers all scales used. Φ has integer values and Φ(q) < q for q ≥ q_\*, so the inner chain ends in [q_D, q_\*), where Proposition D holds. Induction on N with a true start at N_0 ≤ N ≤ λ^{a'}. The thresholds can be met at the same time; for A = 1, ε' = 1/40, (6.1) holds from about log q = 225 and the last step of 8.5 from about log N = 6·10⁶.
 
 **From N^{ε'} bad blocks to LDT(N)** (Proposition B): H = 6N^{ε'}DD_1 ≤ N^{2ε'}/40 and (½N^β−2H)/(4H) ≥ N^{β−2ε'} = N^{σ+ε'}, for every real y and every |e| ≤ e_0. Correct.
 
@@ -119,7 +119,7 @@ The quantifiers of the final contradiction are right: P(q) is used for one q = q
 
 ## 6. Section 10
 
-From f + g = cfg one gets g = f/(cf−1), where cf−1 has no zero. So (10.1) holds with M(v_*) = v_* and M'(v_*) = −1. For given s, M_s is unique and x_* lies in finitely many level sets. If 𝒮_v were infinite, 𝒢 would be an infinite closed subgroup, so 𝒢 = T, and v' = p(v) with deg p ≤ 2; at a critical point of v uniqueness makes v constant. All steps are right, including closedness of 𝒢 (three point values) and analyticity of A_τ. For the cosine: s ∈ {0,½}; s = 0 gives M = id; s = ½ gives M(u) = −u, x_* = ±¼, ω = 0. The example in 0.1 is right: cos 2πx_* = −5/8 gives 4z²+5z+4 = 0 for z = e^{2πix_*}, so z is not an algebraic integer.
+From f + g = cfg one gets g = f/(cf−1), where cf−1 has no zero. So (10.1) holds with M(v_\*) = v_\* and M'(v_\*) = −1. For given s, M_s is unique and x_\* lies in finitely many level sets. If 𝒮_v were infinite, 𝒢 would be an infinite closed subgroup, so 𝒢 = T, and v' = p(v) with deg p ≤ 2; at a critical point of v uniqueness makes v constant. All steps are right, including closedness of 𝒢 (three point values) and analyticity of A_τ. For the cosine: s ∈ {0,½}; s = 0 gives M = id; s = ½ gives M(u) = −u, x_\* = ±¼, ω = 0. The example in 0.1 is right: cos 2πx_\* = −5/8 gives 4z²+5z+4 = 0 for z = e^{2πix_\*}, so z is not an algebraic integer.
 
 ## 7. Answers to the five questions
 
